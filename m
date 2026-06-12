@@ -1,19 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makePythonWriter: remove a useless (and incorrect) check
-Date: Thu, 11 Jun 2026 12:02:38 +0000
-Message-ID: <521741.r4476451213@nixpkgs.nixlore.dev>
-In-Reply-To: <521741@nixpkgs.nixlore.dev>
-References: <521741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] poppler: 25.10.0 -> 26.06.0
+Date: Fri, 12 Jun 2026 19:02:44 +0000
+Message-ID: <521663.r4488418787@nixpkgs.nixlore.dev>
+In-Reply-To: <521663@nixpkgs.nixlore.dev>
+References: <521663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521741#pullrequestreview-4476451213
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663#pullrequestreview-4488418787
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please have a separate commit per package.
 
-This looks good to me, the comparison was always true anyway, so I cannot really see a functional change. The fact that this forced evaluation and what that may have done is hard for me to fully compute, but it seems that not forcing computation should be a strict speed win.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+I say we merge and then Darwin people can fix it on staging.
