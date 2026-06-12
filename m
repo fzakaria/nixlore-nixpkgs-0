@@ -1,17 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watt: init at 1.2.0
-Date: Fri, 12 Jun 2026 06:02:20 +0000
-Message-ID: <530895.r4482923788@nixpkgs.nixlore.dev>
-In-Reply-To: <530895@nixpkgs.nixlore.dev>
-References: <530895@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_skim:_4.0.0_=E2=86=92_4.7.0?=
+Date: Fri, 12 Jun 2026 06:06:53 +0000
+Message-ID: <530891.r4482952398@nixpkgs.nixlore.dev>
+In-Reply-To: <530891@nixpkgs.nixlore.dev>
+References: <530891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895#pullrequestreview-4482923788
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530891#pullrequestreview-4482952398
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-One tiny nit, LGTM otherwise. You'll also want to populate the PR description.
+Reviewed-by: krovuxdev <krovuxdev@users.noreply.github.com>
