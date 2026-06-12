@@ -1,45 +1,50 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl: fix Darwin build
-Date: Fri, 12 Jun 2026 02:30:29 +0000
-Message-ID: <530907.patch.ffc75d7b6e06@nixpkgs.nixlore.dev>
-In-Reply-To: <530907@nixpkgs.nixlore.dev>
-References: <530907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zfs_2_3: 2.3.7 -> 2.3.8, zfs_2_4: 2.4.2 -> 2.4.3
+Date: Fri, 12 Jun 2026 02:35:39 +0000
+Message-ID: <530908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530907/commits/ffc75d7b6e066c3d06fc8e07c4ef19cbb6faba9b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530908
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/331199232
-(cherry picked from commit 3b6967c20926a7c6423ebd9875a6cd18a7f254d5)
----
- pkgs/by-name/li/libressl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Tags were pushed a few hours ago but doesn't have github releases yet.
 
-diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
-index 4ccc79407ba7..4bf139efc381 100644
---- a/pkgs/by-name/li/libressl/default.nix
-+++ b/pkgs/by-name/li/libressl/default.nix
-@@ -61,6 +61,10 @@ let
- 
-       doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
-       preCheck = ''
-+        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
-+        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
-+      ''
-+      + lib.optionalString stdenv.hostPlatform.isElf ''
-         # Bail if any shared object has executable stack enabled. This can
-         # happen when an object produced from an assmbly file in libcrypto is
-         # missing a .note.GNU-stack section. An executable stack is dangerous
-@@ -76,9 +80,6 @@ let
-           }
-           END { exit res }
-         '
--
--        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
--        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
-       '';
-       postCheck = ''
-         export ${ldLibPathEnvName}=$PREVIOUS_${ldLibPathEnvName}
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/530908
+base-commit: 173d0ad7a974f8543a9ab01d2271b2e290341b33
