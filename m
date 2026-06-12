@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bookstack: 26.05 -> 26.05.1
-Date: Fri, 12 Jun 2026 08:33:28 +0000
-Message-ID: <530736.c4689160181@nixpkgs.nixlore.dev>
-In-Reply-To: <530736@nixpkgs.nixlore.dev>
-References: <530736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_4_0: 4.0.0 -> 4.0.1; openssl_3_5: 3.5.6 -> 3.5.7; openssl_3: 3.0.20 -> 3.0.21
+Date: Fri, 12 Jun 2026 08:34:56 +0000
+Message-ID: <530955.c4689170461@nixpkgs.nixlore.dev>
+In-Reply-To: <530955@nixpkgs.nixlore.dev>
+References: <530955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530736#issuecomment-4689160181
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530955#issuecomment-4689170461
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks. Sorry, for messing things up.
