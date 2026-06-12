@@ -1,68 +1,87 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] aml: 0.3.0 -> 1.0.0
+Subject: [PATCH 1/1] cloudquery: init at 6.36.1
 Date: Fri, 12 Jun 2026 21:13:31 +0000
-Message-ID: <531152.patch.d0bb95c64785@nixpkgs.nixlore.dev>
-In-Reply-To: <531152@nixpkgs.nixlore.dev>
-References: <531152@nixpkgs.nixlore.dev>
+Message-ID: <531153.patch.2985ed912bba@nixpkgs.nixlore.dev>
+In-Reply-To: <531153@nixpkgs.nixlore.dev>
+References: <531153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531152/commits/d0bb95c6478576344d305e0361952ef090b640d0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531153/commits/2985ed912bba646a5446788c97fbb3fba1b8ea20
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/aml/compare/v0.3.0...v1.0.0
-(cherry picked from commit 668c37f70926e93e93a9262296b38ab87e662d95)
 ---
- pkgs/by-name/am/aml/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/by-name/cl/cloudquery/package.nix | 62 ++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cloudquery/package.nix
 
-diff --git a/pkgs/by-name/am/aml/package.nix b/pkgs/by-name/am/aml/package.nix
-index c55e9dc25011..b185ffb70378 100644
---- a/pkgs/by-name/am/aml/package.nix
-+++ b/pkgs/by-name/am/aml/package.nix
-@@ -3,33 +3,34 @@
-   stdenv,
-   fetchFromGitHub,
-   meson,
--  pkg-config,
-   ninja,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aml";
--  version = "0.3.0";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "aml";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-BX+MRqvnwwLPhz22m0gfJ2EkW31KQEi/YTgOCMcQk2Q=";
-+    hash = "sha256-10gm6YphZrpLShj3NUj/AG24dSVLZAZbbnXr7GiF4DI=";
-   };
- 
-   nativeBuildInputs = [
-     meson
--    pkg-config
-     ninja
-   ];
- 
-+  strictDeps = true;
+diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
+new file mode 100644
+index 000000000000..08f046705476
+--- /dev/null
++++ b/pkgs/by-name/cl/cloudquery/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  installShellFiles,
++  versionCheckHook,
++}:
 +
++buildGoModule (finalAttrs: {
++  pname = "cloudquery";
++  version = "6.36.1";
 +  __structuredAttrs = true;
 +
-   meta = {
--    description = "Another main loop";
--    inherit (finalAttrs.src.meta) homepage;
-+    description = "Andri's Main Loop";
-+    homepage = "https://github.com/any1/aml";
-     license = lib.licenses.isc;
--    platforms = lib.platforms.unix;
--    maintainers = [ ];
--    broken = stdenv.hostPlatform.isDarwin;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- })
++  src = fetchFromGitHub {
++    owner = "cloudquery";
++    repo = "cloudquery";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-D0gciTH5OwYXBPabOmn6bMHyWZwS6y5uAQIdNS+WugE=";
++  };
++
++  modRoot = "cli";
++
++  vendorHash = "sha256-gY/FQ71Nwk9i7QXgMmOVlJe9lEW9ViPZ3Eh1NusIizE=";
++
++  subPackages = [
++    "."
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major finalAttrs.version}/cmd.Version=${finalAttrs.version}"
++  ];
++
++  doInstallCheck = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++    versionCheckHook
++  ];
++
++  postInstall = ''
++    mv $out/bin/cli $out/bin/cloudquery
++
++    installShellCompletion --cmd cloudquery \
++       --bash <($out/bin/cloudquery completion bash) \
++       --fish <($out/bin/cloudquery completion fish) \
++       --zsh <($out/bin/cloudquery completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Data pipelines for cloud config and security data";
++    homepage = "https://github.com/cloudquery/cloudquery";
++    changelog = "https://github.com/cloudquery/cloudquery/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ jlesquembre ];
++    mainProgram = "cloudquery";
++  };
++})
