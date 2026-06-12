@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport staging-26.05] python3Packages.aiohttp: 3.13.5 -> 3.14.1
-Date: Fri, 12 Jun 2026 18:43:54 +0000
-Message-ID: <531109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.aiohttp: 3.13.5 -> 3.14.0
+Date: Fri, 12 Jun 2026 18:43:55 +0000
+Message-ID: <531109.patch.98a50c8eadc2@nixpkgs.nixlore.dev>
+In-Reply-To: <531109@nixpkgs.nixlore.dev>
+References: <531109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531109/commits/98a50c8eadc231d4d4f4d5d0c7869a041d5ba49b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #526853.
+Diff: https://github.com/aio-libs/aiohttp/compare/v3.13.5...v3.14.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://docs.aiohttp.org/en/v3.14.0/changes.html
+(cherry picked from commit 783b53f760b46e44e1cf98dd94018566030b67c2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531109
-base-commit: 943a5ff9cc8e2ae32e5ca1aaf0a6ae32f5f28780
+ pkgs/development/python-modules/aiohttp/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index 9b76c5565090..b9c21b556fc3 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -50,14 +50,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.13.5";
++  version = "3.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     tag = "v${version}";
+-    hash = "sha256-bAP1/a2COHbe+39KY3GHXSo1Iq9x9xX8O2mLhmFlMlE=";
++    hash = "sha256-RRXdDDkQlL7erfYgs4+gSy6GMlVUG7PrDLTQBYJJ1To=";
+   };
+ 
+   postPatch = ''
+@@ -68,6 +68,10 @@ buildPythonPackage rec {
+     # don't install Cython using pip
+     substituteInPlace Makefile \
+       --replace-fail "cythonize: .install-cython" "cythonize:"
++
++    # don't depend on coverage for tests
++    substituteInPlace setup.cfg \
++      --replace-fail "ignore:Couldn't import C tracer:coverage.exceptions.CoverageWarning" ""
+   '';
+ 
+   build-system = [
