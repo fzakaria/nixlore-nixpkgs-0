@@ -1,34 +1,39 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libfaketime: use `CFLAGS` instead of `NIX_CFLAGS_COMPILE`
-Date: Fri, 12 Jun 2026 23:14:59 +0000
-Message-ID: <531182.patch.e2464bbe5958@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libfaketime: split `doc` & `man` outputs
+Date: Fri, 12 Jun 2026 23:15:00 +0000
+Message-ID: <531182.patch.e1b1a2cdccc9@nixpkgs.nixlore.dev>
 In-Reply-To: <531182@nixpkgs.nixlore.dev>
 References: <531182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531182/commits/e2464bbe5958ac199df0e823dcf232cc8272151e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531182/commits/e1b1a2cdccc95db57900409002a08e5bee979a6e
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsLLVM.libfaketime wouldn't link both before or after this change,
-but pkgsCross.loongarch64-linux.libfaketime would and gave the same output
-after `nix store make-content-addressed` before and after this change.
+output size changes:
+- out: 232K -> 180K
+- man: 0 -> 4K
+- doc: 0 -> 48K
 ---
- pkgs/by-name/li/libfaketime/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libfaketime/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
-index cf5c047850da..ecdb04678b32 100644
+index ecdb04678b32..36874a53f40c 100644
 --- a/pkgs/by-name/li/libfaketime/package.nix
 +++ b/pkgs/by-name/li/libfaketime/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env = {
-     PREFIX = placeholder "out";
-     LIBDIRNAME = "/lib";
--    NIX_CFLAGS_COMPILE = toString (
-+    CFLAGS = toString (
-       lib.optionals stdenv.cc.isClang [
-         "-Wno-error=cast-function-type"
-         "-Wno-error=format-truncation"
+@@ -26,6 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = hashes.${finalAttrs.version};
+   };
+ 
++  outputs = [
++    "out"
++    "doc"
++    "man"
++  ];
++
+   patches = [
+     ./nix-store-date.patch
+   ]
