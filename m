@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] veracrypt: 1.26.24 -> 1.26.29
-Date: Fri, 12 Jun 2026 20:20:11 +0000
-Message-ID: <531141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veracrypt: 1.26.24 -> 1.26.29
+Date: Fri, 12 Jun 2026 20:20:12 +0000
+Message-ID: <531141.patch.f4850dda607b@nixpkgs.nixlore.dev>
+In-Reply-To: <531141@nixpkgs.nixlore.dev>
+References: <531141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531141/commits/f4850dda607b49e2f1d1193fb7fa2a0eba004a50
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531029.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7634b8f49b43b561d797f1c3829d6415f631e51f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531141
-base-commit: d8d5e5c27d9990d4bb706613bffff7cd06376b61
+ pkgs/by-name/ve/veracrypt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veracrypt/package.nix b/pkgs/by-name/ve/veracrypt/package.nix
+index dc19606ebea4..25bfcf8663b8 100644
+--- a/pkgs/by-name/ve/veracrypt/package.nix
++++ b/pkgs/by-name/ve/veracrypt/package.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "veracrypt";
+-  version = "1.26.24";
++  version = "1.26.29";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/veracrypt/trunk/${finalAttrs.version}/+download/VeraCrypt_${finalAttrs.version}_Source.tar.bz2";
+-    hash = "sha256-f1wgr0KTd6tW97UsqGiTa5kj14T0YG2piGw2KXiQPng=";
++    hash = "sha256-YIJnMeKYK0vSMeOTDoWkQ5EWljhnGhsgDFGPjItGyyo=";
+   };
+ 
+   patches = [
