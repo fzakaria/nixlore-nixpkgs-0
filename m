@@ -1,48 +1,24 @@
-From: "jade" <software@lfcode.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "rr: enable 32bit support"
-Date: Fri, 12 Jun 2026 20:19:29 +0000
-Message-ID: <531138.patch.1c4869b23991@nixpkgs.nixlore.dev>
-In-Reply-To: <531138@nixpkgs.nixlore.dev>
-References: <531138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] veracrypt: 1.26.24 -> 1.26.29
+Date: Fri, 12 Jun 2026 20:19:35 +0000
+Message-ID: <531139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531138/commits/1c4869b23991cc6941df21c02008b2587f436b96
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/rr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #531029.
 
-diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-index 2aabf266e193..d704b9b9b8fb 100644
---- a/pkgs/development/tools/analysis/rr/default.nix
-+++ b/pkgs/development/tools/analysis/rr/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  gccMultiStdenv,
-+  stdenv,
-   fetchFromGitHub,
-   fetchpatch,
-   bash,
-@@ -18,7 +18,7 @@
-   zstd,
- }:
- 
--gccMultiStdenv.mkDerivation (finalAttrs: {
-+stdenv.mkDerivation (finalAttrs: {
-   version = "5.9.0";
-   pname = "rr";
- 
-@@ -77,7 +77,7 @@ gccMultiStdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "disable32bit" false)
-+    (lib.cmakeBool "disable32bit" true)
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531139
+base-commit: f39bca43f5dae71da548874bf51e436227190397
