@@ -1,57 +1,116 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] nixos/tests/timekpr: hook up in all-tests, migrate to container
-Date: Fri, 12 Jun 2026 03:18:07 +0000
-Message-ID: <530915.patch.aa7f76a9bd3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] nixos/security/run0: enable guard, polkit, refactor
+Date: Fri, 12 Jun 2026 03:18:08 +0000
+Message-ID: <530915.patch.e6d096907af1@nixpkgs.nixlore.dev>
 In-Reply-To: <530915@nixpkgs.nixlore.dev>
 References: <530915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530915/commits/aa7f76a9bd3f4927bf1640954ff0cbf3a0aa7066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530915/commits/e6d096907af100ae8d35fae65ad4ac1f15436ae1
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/timekpr.nix   | 14 ++++++++------
- 2 files changed, 9 insertions(+), 6 deletions(-)
+The module now enables polkit, which run0 requires to faciliate
+elevation. This warrants guarding the config by an opt-in enable toggle.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 6f6f295a4ec0..3abcd3a653b7 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1700,6 +1700,7 @@ in
-   tiddlywiki = runTest ./tiddlywiki.nix;
-   tigervnc = handleTest ./tigervnc.nix { };
-   tika = runTest ./tika.nix;
-+  timekpr = runTest ./timekpr.nix;
-   timezone = runTest ./timezone.nix;
-   timidity = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./timidity { };
-   tinc = handleTest ./tinc { };
-diff --git a/nixos/tests/timekpr.nix b/nixos/tests/timekpr.nix
-index 1ae793d8f70e..9f832d2b62dd 100644
---- a/nixos/tests/timekpr.nix
-+++ b/nixos/tests/timekpr.nix
-@@ -1,13 +1,15 @@
--{ pkgs, lib, ... }:
-+{
-+  lib,
-+  ...
-+}:
+For the options that existed prior to the enable toggle we now assert
+that users need to opt into the module for them to have an effect.
+---
+ nixos/modules/security/run0.nix | 66 +++++++++++++++++++++++----------
+ 1 file changed, 47 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
+index 22296a76c95e..6aa7f9ad3155 100644
+--- a/nixos/modules/security/run0.nix
++++ b/nixos/modules/security/run0.nix
+@@ -6,6 +6,13 @@
+ }:
+ 
+ let
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    mkMerge
++    mkOption
++    ;
 +
+   cfg = config.security.run0;
+ 
+   sudoAlias = pkgs.writeShellScriptBin "sudo" ''
+@@ -18,7 +25,9 @@ let
+ in
  {
-   name = "timekpr";
-   meta.maintainers = [ lib.maintainers.atry ];
+   options.security.run0 = {
+-    wheelNeedsPassword = lib.mkOption {
++    enable = mkEnableOption "support for run0";
++
++    wheelNeedsPassword = mkOption {
+       type = lib.types.bool;
+       default = true;
+       description = ''
+@@ -27,26 +36,45 @@ in
+       '';
+     };
  
--  nodes.machine =
--    { pkgs, lib, ... }:
--    {
--      services.timekpr.enable = true;
--    };
-+  containers.machine = {
-+    services.timekpr.enable = true;
-+  };
+-    enableSudoAlias = lib.mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
++    enableSudoAlias = mkEnableOption "make {command}`sudo` an alias to {command}`run0`.";
+   };
  
-   testScript = ''
-     start_all()
+-  config = {
+-    assertions = [
+-      {
+-        assertion =
+-          cfg.enableSudoAlias -> (!config.security.sudo.enable && !config.security.sudo-rs.enable);
+-        message = "`security.run0.enableSudoAlias` cannot be enabled if `security.sudo` or `security.sudo-rs` are enabled.";
+-      }
+-    ];
+-
+-    security.polkit.extraConfig = lib.mkIf (!cfg.wheelNeedsPassword) ''
+-      polkit.addRule(function(action, subject) {
+-        if (action.id == "org.freedesktop.systemd1.manage-units" && subject.isInGroup("wheel")) {
+-          return polkit.Result.YES;
++  config = mkMerge [
++    {
++      # Late introduction of the enable toggle, this should help during migration.
++      # TODO: Remove after 26.11 release
++      assertions = [
++        {
++          assertion = !cfg.wheelNeedsPassword -> cfg.enable;
++          message = "`security.run0.enable` is currently disabled, but is required for the `security.run0.wheelNeedsPassword` option to take effect";
++        }
++        {
++          assertion = cfg.enableSudoAlias -> cfg.enable;
++          message = "`security.run0.enableSudoAlias` depends on `security.run0.enable`, which is disabled.";
+         }
+-      });
+-    '';
++      ];
++    }
++    (mkIf cfg.enable {
++      assertions = [
++        {
++          assertion =
++            cfg.enableSudoAlias -> (!config.security.sudo.enable && !config.security.sudo-rs.enable);
++          message = "`security.run0.enableSudoAlias` cannot be enabled if `security.sudo` or `security.sudo-rs` are enabled.";
++        }
++      ];
+ 
+-    environment.systemPackages = lib.optional cfg.enableSudoAlias sudoAlias;
+-  };
++      security.polkit = {
++        enable = true;
++        extraConfig = mkIf (!cfg.wheelNeedsPassword) ''
++          polkit.addRule(function(action, subject) {
++            if (action.id == "org.freedesktop.systemd1.manage-units" && subject.isInGroup("wheel")) {
++              return polkit.Result.YES;
++            }
++          });
++        '';
++      };
++
++      environment.systemPackages = lib.optional cfg.enableSudoAlias sudoAlias;
++    })
++  ];
+ }
