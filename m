@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonearm: 1.4.1 -> 1.4.2
-Date: Fri, 12 Jun 2026 19:06:11 +0000
-Message-ID: <530776.r4488438947@nixpkgs.nixlore.dev>
-In-Reply-To: <530776@nixpkgs.nixlore.dev>
-References: <530776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stasis: 1.2.0 -> 1.3.0
+Date: Fri, 12 Jun 2026 19:07:10 +0000
+Message-ID: <530792.r4488444865@nixpkgs.nixlore.dev>
+In-Reply-To: <530792@nixpkgs.nixlore.dev>
+References: <530792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530776#pullrequestreview-4488438947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530792#pullrequestreview-4488444865
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Install the icon: https://github.com/saltnpepper97/stasis/compare/v1.2.0...v1.3.0#diff-4e3bd328e4c998f53b19da7639df45b2db63601be4b4343534880adfbeaa5840
