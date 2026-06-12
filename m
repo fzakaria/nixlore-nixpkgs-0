@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pythonfinder: 3.0.3 -> 3.0.4
-Date: Fri, 12 Jun 2026 18:34:48 +0000
-Message-ID: <531108.patch.b1542dedc505@nixpkgs.nixlore.dev>
-In-Reply-To: <531108@nixpkgs.nixlore.dev>
-References: <531108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.5.0 -> 17.6.0
+Date: Fri, 12 Jun 2026 18:35:43 +0000
+Message-ID: <531099.c4694179014@nixpkgs.nixlore.dev>
+In-Reply-To: <531099@nixpkgs.nixlore.dev>
+References: <531099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531108/commits/b1542dedc50515007fad64099fc15a367f2b8de5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531099#issuecomment-4694179014
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythonfinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pythonfinder/default.nix b/pkgs/development/python-modules/pythonfinder/default.nix
-index acac75dd4fc5..5ae952fd4572 100644
---- a/pkgs/development/python-modules/pythonfinder/default.nix
-+++ b/pkgs/development/python-modules/pythonfinder/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pythonfinder";
--  version = "3.0.3";
-+  version = "3.0.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sarugaku";
-     repo = "pythonfinder";
-     tag = finalAttrs.version;
--    hash = "sha256-p+r/0MjxhMcc0n5gPEbdGjC2M+yGqGT/YvxlyU8xTtA=";
-+    hash = "sha256-MX5o8KIMpZjUj93QwL54CDp6OjAnhw8TtuEGT8wkKtw=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531099`
+Commit: `167992c3305f2fc6e4f3d2cb0974191fddcd3e09`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ocrmypdf (python313Packages.ocrmypdf)
+- python314Packages.ocrmypdf
+- scantpaper
