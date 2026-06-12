@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "non-bin" <non-bin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Thu, 11 Jun 2026 08:49:55 +0000
-Message-ID: <513364.c4678818975@nixpkgs.nixlore.dev>
-In-Reply-To: <513364@nixpkgs.nixlore.dev>
-References: <513364@nixpkgs.nixlore.dev>
+Subject: Re: orca-slicer: Crashes and No preview
+Date: Fri, 12 Jun 2026 06:33:05 +0000
+Message-ID: <513195.c4688106438@nixpkgs.nixlore.dev>
+In-Reply-To: <513195@nixpkgs.nixlore.dev>
+References: <513195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#issuecomment-4678818975
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513195#issuecomment-4688106438
+X-GitHub-Login: non-bin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Updating orca-slicer to 2.4.0-beta also fixes it
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7055
+Could you please share your config? Or does anyone have a more general fix?
