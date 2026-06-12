@@ -1,29 +1,29 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-vandelay: init at 1.0.2
-Date: Fri, 12 Jun 2026 21:43:11 +0000
-Message-ID: <530899.rc3406387919@nixpkgs.nixlore.dev>
-In-Reply-To: <530899.patch.06a0e10bd7da@nixpkgs.nixlore.dev>
-References: <530899@nixpkgs.nixlore.dev> <530899.patch.06a0e10bd7da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] arpa2cm: 1.0.4 -> 1.0.7, modernize, add ngi team
+Date: Fri, 12 Jun 2026 21:43:38 +0000
+Message-ID: <530967.c4695682670@nixpkgs.nixlore.dev>
+In-Reply-To: <530967@nixpkgs.nixlore.dev>
+References: <530967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530899#discussion_r3406387919
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530967#issuecomment-4695682670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    repo = "vandelay";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-RwcSwgzAqagm4JpNXptnXbHhtl7KoyPoiuSf2kBwzt8=";
-> +  };
-> +  cargoHash = "sha256-hxnnBy7YpwYhxw1jtGckNt0zU/6sdsXC8geFuwIJjWE=";
-> +  __structuredAttrs = true;
-> +  __darwinAllowLocalNetworking = true;
-> +  doCheck = true;
+@fufexan wants to merge this PR.
 
-I believe this is already `true` by default, we can omit
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: fufexan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fufexan is a maintainer of all touched packages on the release-26.05 branch.
 
-https://github.com/NixOS/nixpkgs/blob/20115f00177bba00963d9ca6ebbdf26171184b0c/pkgs/build-support/rust/build-rust-package/default.nix#L174
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
