@@ -1,15 +1,16 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: update pinned
-Date: Fri, 12 Jun 2026 16:20:04 +0000
-Message-ID: <530903.merged.1781281204@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jun 2026 16:20:50 +0000
+Message-ID: <530903.c4693105087@nixpkgs.nixlore.dev>
 In-Reply-To: <530903@nixpkgs.nixlore.dev>
 References: <530903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530903
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530903#issuecomment-4693105087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b92da2f2657ac53385da92d40c5f0b0d13640507.
+Successfully created backport PR for `release-25.11`:
+- #531073
