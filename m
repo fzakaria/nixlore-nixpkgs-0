@@ -1,87 +1,54 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] wayvnc: 0.9.1 -> 0.10.0
-Date: Fri, 12 Jun 2026 21:13:33 +0000
-Message-ID: <531152.patch.db6647a0b51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] weston: 15.0.0 -> 15.0.1
+Date: Fri, 12 Jun 2026 21:13:34 +0000
+Message-ID: <531152.patch.2e7b76815c5f@nixpkgs.nixlore.dev>
 In-Reply-To: <531152@nixpkgs.nixlore.dev>
 References: <531152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531152/commits/db6647a0b51cde3b4ecc791a1e29b3667d668399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531152/commits/2e7b76815c5f2a552a02ffe0aa6480490b521a1c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/any1/wayvnc/compare/v0.9.1...v0.10.0
-
-Changelog: https://github.com/any1/wayvnc/releases/tag/v0.10.0
-(cherry picked from commit e7362d22b944e6a6cbf781b1593dd11db02af011)
+Diff: https://gitlab.freedesktop.org/wayland/weston/-/compare/15.0.0...15.0.1
+(cherry picked from commit 09d3dec8cb42950e46f6543f07205097325165c7)
 ---
- pkgs/by-name/wa/wayvnc/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ pkgs/by-name/we/weston/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wayvnc/package.nix b/pkgs/by-name/wa/wayvnc/package.nix
-index d300c7b36fe7..e9adab82fde4 100644
---- a/pkgs/by-name/wa/wayvnc/package.nix
-+++ b/pkgs/by-name/wa/wayvnc/package.nix
-@@ -9,6 +9,7 @@
-   wayland-scanner,
-   aml,
-   jansson,
-+  libdrm,
-   libxkbcommon,
-   libgbm,
-   neatvnc,
-@@ -19,13 +20,13 @@
+diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
+index 0a552ce1b95c..921656aae6ca 100644
+--- a/pkgs/by-name/we/weston/package.nix
++++ b/pkgs/by-name/we/weston/package.nix
+@@ -56,22 +56,23 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wayvnc";
--  version = "0.9.1";
-+  version = "0.10.0";
+   pname = "weston";
+-  version = "15.0.0";
++  version = "15.0.1";
  
-   src = fetchFromGitHub {
-     owner = "any1";
-     repo = "wayvnc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LINzkC18gitj1a8Giqlt/6LyydOdV+8YXRJmuxT/Nq8=";
-+    hash = "sha256-+CAH2jcIIQqImonWeWxMQyTtEEuuQlaGyl/ajPfClh8=";
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "wayland";
+     repo = "weston";
+     rev = finalAttrs.version;
+-    hash = "sha256-7FbQkXazsf6FkkNbE+Q6ilKACFa/CoOL2Q1oXHuaVX8=";
++    hash = "sha256-c6h8GQt1S3t2+K+8A4ncxBtWLtaV61EABdYA55o9i4o=";
    };
  
-   strictDeps = true;
-@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     aml
-     jansson
-+    libdrm
-     libxkbcommon
-     libgbm
-     neatvnc
-@@ -54,10 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
+-  # Backport for https://gitlab.freedesktop.org/wayland/weston/-/issues/1100
+   patches = [
++    # backend-vnc, gitlab-ci: Update to Neat VNC 1.0.0, aml 1.0.0
++    # https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2064
+     (fetchpatch {
+-      name = "weston-upstream-assertion-fix.patch";
+-      url = "https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1993.patch";
+-      hash = "sha256-705GIM7drTzv0N5Hk5dO18LWBnhhi1VoX8sfITHRYc4=";
++      url = "https://gitlab.freedesktop.org/wayland/weston/-/commit/8a1c91e771312d1e0d0cd92495ef717402784dae.patch";
++      hash = "sha256-9eBONM7OfzHhCuT8Wnq534KS51q2VtUyOOLjYHohEds=";
++      excludes = [ ".gitlab-ci.yml" ];
+     })
    ];
  
-   mesonFlags = [
--    (lib.mesonBool "tests" true)
-+    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-   ];
- 
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  __structuredAttrs = true;
- 
-   meta = {
-     description = "VNC server for wlroots based Wayland compositors";
-@@ -68,11 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
-       headless one, so it is also possible to run wayvnc without a physical
-       display attached.
-     '';
--    mainProgram = "wayvnc";
--    inherit (finalAttrs.src.meta) homepage;
-+    homepage = "https://github.com/any1/wayvnc";
-     changelog = "https://github.com/any1/wayvnc/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.isc;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ nickcao ];
-+    mainProgram = "wayvnc";
-   };
- })
