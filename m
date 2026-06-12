@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 26.6.2 -> 26.6.5
-Date: Fri, 12 Jun 2026 18:32:56 +0000
-Message-ID: <530933.merged.1781289176@nixpkgs.nixlore.dev>
-In-Reply-To: <530933@nixpkgs.nixlore.dev>
-References: <530933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Fri, 12 Jun 2026 18:36:09 +0000
+Message-ID: <530947.rc3405500588@nixpkgs.nixlore.dev>
+In-Reply-To: <530947.rc3404773285@nixpkgs.nixlore.dev>
+References: <530947@nixpkgs.nixlore.dev> <530947.rc3404773285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947#discussion_r3405500588
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83c40c9d32db4e4a5ce122b3a0ee512d9923ef6c.
+> diff --git a/shell.nix b/shell.nix
+> @@ -28,15 +28,17 @@ let
+> [...]
+> -    # See CONTRIBUTING.md
+> -    nixpkgs-reviewFull
+> -    # Command-line utility for working with GitHub
+> -    # Used by nixpkgs-review to fetch eval results
+> -    gh
+> -  ];
+> +  packages =
+> +    with pkgs;
+
+```suggestion
+```
