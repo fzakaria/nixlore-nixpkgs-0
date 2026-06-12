@@ -1,17 +1,15 @@
-From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-rdme: 1.5.0 -> 1.5.1
-Date: Fri, 12 Jun 2026 07:50:13 +0000
-Message-ID: <530864.r4483588501@nixpkgs.nixlore.dev>
-In-Reply-To: <530864@nixpkgs.nixlore.dev>
-References: <530864@nixpkgs.nixlore.dev>
+Subject: Re: fwupd-refresh.service fails with `Failed to obtain auth`
+Date: Fri, 12 Jun 2026 07:50:49 +0000
+Message-ID: <530906.c4688853463@nixpkgs.nixlore.dev>
+In-Reply-To: <530906@nixpkgs.nixlore.dev>
+References: <530906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530864#pullrequestreview-4483588501
-X-GitHub-Login: GoldsteinE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530906#issuecomment-4688853463
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GoldsteinE <GoldsteinE@users.noreply.github.com>
+Should already be fixed by https://github.com/NixOS/nixpkgs/pull/526476
