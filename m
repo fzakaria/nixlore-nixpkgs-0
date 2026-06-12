@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalingo: 1.44.1 -> 1.45.0
-Date: Fri, 12 Jun 2026 14:04:53 +0000
-Message-ID: <531042.patch.9ecd895fb127@nixpkgs.nixlore.dev>
-In-Reply-To: <531042@nixpkgs.nixlore.dev>
-References: <531042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.05] whichllm: init at 0.5.7
+Date: Fri, 12 Jun 2026 14:07:46 +0000
+Message-ID: <531043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531042/commits/9ecd895fb12741a8612e1fad9acb3f94dcd03d40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531043
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+backport to `release-26.05`, triggered by https://github.com/NixOS/nixpkgs/pull/527747#issuecomment-4690144776
 
-diff --git a/pkgs/by-name/sc/scalingo/package.nix b/pkgs/by-name/sc/scalingo/package.nix
-index 9c9de873ec41..3c0c8465b21c 100644
---- a/pkgs/by-name/sc/scalingo/package.nix
-+++ b/pkgs/by-name/sc/scalingo/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "scalingo";
--  version = "1.44.1";
-+  version = "1.45.0";
- 
-   src = fetchFromGitHub {
-     owner = "scalingo";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-fLP7t1cgLOgU+xHLPFqDH+KbNuVxupuit5FBZ5iuQBE=";
-+    hash = "sha256-UVXHhJEUqkVs/sMXl1wfYTIJkbZca5oJyoQ4byPw18s=";
-   };
- 
-   vendorHash = null;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531043
+base-commit: b1c93e7b9fea8a7e647e9aef018737acf8bb9a8b
