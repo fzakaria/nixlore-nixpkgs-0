@@ -1,42 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python3Packages.reolink-aio: 0.20.1 -> 0.21.0
-Date: Fri, 12 Jun 2026 20:21:34 +0000
-Message-ID: <531142.patch.5d57dbb29310@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] home-assistant.frontend: 20260527.5 -> 20260527.6
+Date: Fri, 12 Jun 2026 20:21:35 +0000
+Message-ID: <531142.patch.25a36905be6e@nixpkgs.nixlore.dev>
 In-Reply-To: <531142@nixpkgs.nixlore.dev>
 References: <531142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531142/commits/5d57dbb29310cc9716a978ba8324805491a95fd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531142/commits/25a36905be6e9a39def20406bc9018aa469d4638
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.20.1...0.21.0
-
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.21.0
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20260527.6
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 2d30c70055e1..616cb5aaab56 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index 45e989922e15..fb2368b8e5f2 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage (finalAttrs: {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20260527.5";
++  version = "20260527.6";
+   format = "wheel";
  
- buildPythonPackage (finalAttrs: {
-   pname = "reolink-aio";
--  version = "0.20.1";
-+  version = "0.21.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = finalAttrs.version;
--    hash = "sha256-0uJ1iGWbGy6sFhWVxUwLhkR9U1MtqF+82AYU0/gHhdU=";
-+    hash = "sha256-MbIU4Hk/9b491EBzNktZiZU5UJddAIx3wVeS0mCk6No=";
+   src = fetchPypi {
+@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-DLuwjy3Gyqp8Y2N7Vbv4AbhFbFwaMOEvDzvkRncqmQE=";
++    hash = "sha256-tvJXB+lFrlDA3eUnE5NPQwXbWn8XGggPJ9I1f9U1ddk=";
    };
  
-   build-system = [ setuptools ];
+   # there is nothing to strip in this package
