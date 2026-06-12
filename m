@@ -1,31 +1,31 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] netboxPlugins.netbox-napalm-plugin: set passthru.pluginName
-Date: Fri, 12 Jun 2026 23:03:11 +0000
-Message-ID: <531178.patch.fb4fcf240dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] netboxPlugins.netbox-plugin-prometheus-sd: set passthru.pluginName
+Date: Fri, 12 Jun 2026 23:03:12 +0000
+Message-ID: <531178.patch.34b1167e1f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <531178@nixpkgs.nixlore.dev>
 References: <531178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531178/commits/fb4fcf240dfe15e5997ffc3c34e6c86041df4368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531178/commits/34b1167e1f7ca4b8d11cb6104eea69b278ec53d2
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ne/netbox_4_5/plugins/netbox-napalm-plugin/package.nix      | 2 ++
+ .../netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix  | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-napalm-plugin/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-napalm-plugin/package.nix
-index 4b0bb3f76d3a..945998c63c31 100644
---- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-napalm-plugin/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-napalm-plugin/package.nix
-@@ -43,6 +43,8 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix
+index a6b0084eb39c..77558279e0bc 100644
+--- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-plugin-prometheus-sd/package.nix
+@@ -47,6 +47,8 @@ buildPythonPackage (finalAttrs: {
  
-   pythonImportsCheck = [ "netbox_napalm_plugin" ];
+   pythonImportsCheck = [ "netbox_prometheus_sd" ];
  
-+  passthru.pluginName = "netbox_napalm_plugin";
++  passthru.pluginName = "netbox_prometheus_sd";
 +
    meta = {
-     description = "Netbox plugin for Napalm integration";
-     homepage = "https://github.com/netbox-community/netbox-napalm-plugin";
+     description = "Netbox plugin to provide Netbox entires to Prometheus HTTP service discovery";
+     homepage = "https://github.com/FlxPeters/netbox-plugin-prometheus-sd";
