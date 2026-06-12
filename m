@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.scala-lang.scala: 0.5.9 -> 0.5.10
-Date: Fri, 12 Jun 2026 19:07:52 +0000
-Message-ID: <531030.r4488449201@nixpkgs.nixlore.dev>
-In-Reply-To: <531030@nixpkgs.nixlore.dev>
-References: <531030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunatask: 2.1.28 -> 2.1.29
+Date: Fri, 12 Jun 2026 19:08:50 +0000
+Message-ID: <530728.r4488454008@nixpkgs.nixlore.dev>
+In-Reply-To: <530728@nixpkgs.nixlore.dev>
+References: <530728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531030#pullrequestreview-4488449201
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530728#pullrequestreview-4488454008
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
