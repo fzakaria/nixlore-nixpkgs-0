@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli_0_2_120: init at 0.2.120
-Date: Fri, 12 Jun 2026 13:34:18 +0000
-Message-ID: <514867.c4691748145@nixpkgs.nixlore.dev>
-In-Reply-To: <514867@nixpkgs.nixlore.dev>
-References: <514867@nixpkgs.nixlore.dev>
+Subject: Re: wivrn: consider splitting NVENC support from full cudatoolkit/cudaSupport
+Date: Fri, 12 Jun 2026 17:04:34 +0000
+Message-ID: <514926.c4693450156@nixpkgs.nixlore.dev>
+In-Reply-To: <514926@nixpkgs.nixlore.dev>
+References: <514926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514867#issuecomment-4691748145
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514926#issuecomment-4693450156
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Javier-varez seems like https://github.com/NixOS/nixpkgs/pull/519952 has been merged in the meantime. Could you remove the first and last commits and rebase over master?
+@NovaViper Would you mind revisiting this too? Seeing as you were the one who suggested adding this flag [here](https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1874100415)
