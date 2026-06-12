@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rain-bittorrent: 2.3.0 -> 2.3.1
-Date: Fri, 12 Jun 2026 19:17:47 +0000
-Message-ID: <530730.merged.1781291867@nixpkgs.nixlore.dev>
-In-Reply-To: <530730@nixpkgs.nixlore.dev>
-References: <530730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skim: 4.0.0 -> 4.7.0
+Date: Fri, 12 Jun 2026 19:17:59 +0000
+Message-ID: <530974.c4694491033@nixpkgs.nixlore.dev>
+In-Reply-To: <530974@nixpkgs.nixlore.dev>
+References: <530974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530730
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530974#issuecomment-4694491033
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4c4071be5a72829ae35891706b69300b2880d16.
+duplicate #530891
