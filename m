@@ -1,19 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: 1.3.4 -> 1.3.5
-Date: Fri, 12 Jun 2026 19:25:36 +0000
-Message-ID: <530982.r4488546245@nixpkgs.nixlore.dev>
-In-Reply-To: <530982@nixpkgs.nixlore.dev>
-References: <530982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.26.24 -> 1.26.29
+Date: Fri, 12 Jun 2026 19:26:00 +0000
+Message-ID: <531029.c4694546248@nixpkgs.nixlore.dev>
+In-Reply-To: <531029@nixpkgs.nixlore.dev>
+References: <531029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530982#pullrequestreview-4488546245
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531029#issuecomment-4694546248
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 531029`
+Commit: `7634b8f49b43b561d797f1c3829d6415f631e51f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- veracrypt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- veracrypt
