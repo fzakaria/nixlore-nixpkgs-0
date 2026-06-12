@@ -1,19 +1,19 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "cardboardcpu" <cardboardcpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustical: 0.12.15 -> 0.13.1
-Date: Fri, 12 Jun 2026 10:33:43 +0000
-Message-ID: <531003.r4484790133@nixpkgs.nixlore.dev>
-In-Reply-To: <531003@nixpkgs.nixlore.dev>
-References: <531003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] varlpenis: init at 3.0.4
+Date: Fri, 12 Jun 2026 10:36:38 +0000
+Message-ID: <530893.r4484815484@nixpkgs.nixlore.dev>
+In-Reply-To: <530893@nixpkgs.nixlore.dev>
+References: <530893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531003#pullrequestreview-4484790133
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530893#pullrequestreview-4484815484
+X-GitHub-Login: cardboardcpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-bind changes lgtm
+Absolute cinema.
 
-Reviewed-by: networkException <networkException@users.noreply.github.com>
+Reviewed-by: cardboardcpu <cardboardcpu@users.noreply.github.com>
