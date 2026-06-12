@@ -1,59 +1,15 @@
-From: "nick-linux8" <nick.stationengineer@proton.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vlc: remove unused variables and update --replace
-Date: Fri, 12 Jun 2026 22:49:31 +0000
-Message-ID: <531177.patch.98cbdb32153f@nixpkgs.nixlore.dev>
-In-Reply-To: <531177@nixpkgs.nixlore.dev>
-References: <531177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.checkly_checkly: 1.24.0 -> 1.25.0
+Date: Fri, 12 Jun 2026 22:51:44 +0000
+Message-ID: <531155.merged.1781304704@nixpkgs.nixlore.dev>
+In-Reply-To: <531155@nixpkgs.nixlore.dev>
+References: <531155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531177/commits/98cbdb32153f860fc2a9fc7f1c12734e19bcfe25
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531155
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vl/vlc/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index c49a83ff4704..070f6c31eaac 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -5,7 +5,6 @@
-   avahi,
-   bison,
-   cairo,
--  curl,
-   dbus,
-   faad2,
-   fetchFromGitLab,
-@@ -83,10 +82,8 @@
-   wayland-protocols,
-   wayland-scanner,
-   wrapGAppsHook3,
--  writeShellScript,
-   libxcb-keysyms,
-   zlib,
--
-   chromecastSupport ? true,
-   jackSupport ? false,
-   onlyLibVLC ? false,
-@@ -248,7 +245,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     echo "$version" > src/revision.txt
-     substituteInPlace modules/text_renderer/freetype/platform_fonts.h \
--      --replace \
-+      --replace-fail \
-         /usr/share/fonts/truetype/freefont \
-         ${freefont_ttf}/share/fonts/truetype
-   ''
-@@ -257,7 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # https://www.lua.org/wshop13/Jericke.pdf#page=39
-   + lib.optionalString (!stdenv.hostPlatform.canExecute stdenv.buildPlatform) ''
-     substituteInPlace share/Makefile.am \
--      --replace $'.luac \\\n' $'.lua \\\n'
-+      --replace-fail $'.luac \\\n' $'.lua \\\n'
-   '';
- 
-   enableParallelBuilding = true;
+Merged into master as 38560d50534abe47775be222ab67d572090ff36a.
