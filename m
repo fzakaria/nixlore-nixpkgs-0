@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_4_0: 4.0.0 -> 4.0.1; openssl_3_5: 3.5.6 -> 3.5.7; openssl_3: 3.0.20 -> 3.0.21
-Date: Fri, 12 Jun 2026 08:16:20 +0000
-Message-ID: <530955.c4689043424@nixpkgs.nixlore.dev>
-In-Reply-To: <530955@nixpkgs.nixlore.dev>
-References: <530955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.26 -> 6.27
+Date: Fri, 12 Jun 2026 08:18:29 +0000
+Message-ID: <530976.r4483754541@nixpkgs.nixlore.dev>
+In-Reply-To: <530976@nixpkgs.nixlore.dev>
+References: <530976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530955#issuecomment-4689043424
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530976#pullrequestreview-4483754541
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tweaked the commits, targets and labels to be correct.  I expect my last post could be misleading and interpreted in reverse.
+The PR's base branch is set to `master`, and this PR causes 751 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
