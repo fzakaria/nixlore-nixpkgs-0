@@ -1,12 +1,12 @@
 From: "Sergey Makarov" <12733495+SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] far2l: 2.7.0 -> 2.8.0
-Date: Sat, 13 Jun 2026 20:59:10 +0000
-Message-ID: <531472.patch.69234dcce0dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] far2l: add smakarov as maintainer
+Date: Sat, 13 Jun 2026 20:59:11 +0000
+Message-ID: <531472.patch.2c1393b50cc1@nixpkgs.nixlore.dev>
 In-Reply-To: <531472@nixpkgs.nixlore.dev>
 References: <531472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531472/commits/69234dcce0dc3ae9c851a45d110e16f83196250d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531472/commits/2c1393b50cc19ed15935df0368d11eb96af7dc72
 X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sergey Makarov <12733495+SeTSeR@users.noreply.github.com>
 ---
- pkgs/by-name/fa/far2l/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fa/far2l/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
-index ea771b7d03cd..0288a3dfaa7c 100644
+index 0288a3dfaa7c..ab3e3d2f5c9d 100644
 --- a/pkgs/by-name/fa/far2l/package.nix
 +++ b/pkgs/by-name/fa/far2l/package.nix
-@@ -44,13 +44,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "far2l";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "elfmz";
-     repo = "far2l";
-     tag = "v_${version}";
--    hash = "sha256-pqyAZtVeE3awejx1/glJgAQN6fjAe4YHJX/fLHlF1+Y=";
-+    hash = "sha256-LP+agJrYxjH6vLAg6cJTU4/9jYGF9iaZzxA7hozDKNY=";
+@@ -130,7 +130,10 @@ stdenv.mkDerivation rec {
+     description = "Linux port of FAR Manager v2, a program for managing files and archives in Windows operating systems";
+     homepage = "https://github.com/elfmz/far2l";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ hypersw ];
++    maintainers = with lib.maintainers; [
++      hypersw
++      smakarov
++    ];
+     platforms = lib.platforms.unix;
    };
- 
-   nativeBuildInputs = [
+ }
