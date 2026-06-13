@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: 0.14.0 -> 0.15.0
-Date: Sat, 13 Jun 2026 18:43:59 +0000
-Message-ID: <528539.r4491866285@nixpkgs.nixlore.dev>
-In-Reply-To: <528539@nixpkgs.nixlore.dev>
-References: <528539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.maubot: migrate to pyproject
+Date: Sat, 13 Jun 2026 19:10:58 +0000
+Message-ID: <528120.merged.1781377858@nixpkgs.nixlore.dev>
+In-Reply-To: <528120@nixpkgs.nixlore.dev>
+References: <528120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528539#pullrequestreview-4491866285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528120
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 5136acbcacaa3258c4ac1ce0ac45e2d0b30c9f93.
