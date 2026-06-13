@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] melos: fix hashing in update script
-Date: Sat, 13 Jun 2026 07:22:15 +0000
-Message-ID: <531264.c4697854613@nixpkgs.nixlore.dev>
-In-Reply-To: <531264@nixpkgs.nixlore.dev>
-References: <531264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] melos: 7.4.1 -> 7.8.1
+Date: Sat, 13 Jun 2026 07:23:04 +0000
+Message-ID: <531265.c4697856252@nixpkgs.nixlore.dev>
+In-Reply-To: <531265@nixpkgs.nixlore.dev>
+References: <531265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531264#issuecomment-4697854613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531265#issuecomment-4697856252
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
