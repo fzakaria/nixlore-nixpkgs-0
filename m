@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coulomb: fix wrapper injection and missing GUI icons
-Date: Sat, 13 Jun 2026 16:19:58 +0000
-Message-ID: <526664.merged.1781367598@nixpkgs.nixlore.dev>
-In-Reply-To: <526664@nixpkgs.nixlore.dev>
-References: <526664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.chromadb: 1.5.8 -> 1.5.9
+Date: Sat, 13 Jun 2026 18:10:08 +0000
+Message-ID: <526852.c4699360458@nixpkgs.nixlore.dev>
+In-Reply-To: <526852@nixpkgs.nixlore.dev>
+References: <526852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526664
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526852#issuecomment-4699360458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af84268c30ab86562cca3e256e8d845813ef0b2.
+Successfully created backport PR for `release-26.05`:
+- #531431
