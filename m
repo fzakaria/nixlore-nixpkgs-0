@@ -1,42 +1,54 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.psycopg: move postgresql tests to passthru
-Date: Sat, 13 Jun 2026 11:10:48 +0000
-Message-ID: <531328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.psycopg: use finalAttrs
+Date: Sat, 13 Jun 2026 11:10:49 +0000
+Message-ID: <531328.patch.f83408362cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <531328@nixpkgs.nixlore.dev>
+References: <531328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531328/commits/f83408362cc77ccdaecc3ee85f21c7496ab288c6
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the number of rebuilds for PostgreSQL.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests`.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Needed in the next commit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531328
-base-commit: 8062d5607ba874a286451a706e218f4e7aaa790c
+ pkgs/development/python-modules/psycopg/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index cd9a4d7d6c05..50cfe766cdb7 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -117,7 +117,7 @@ let
+   };
+ in
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   inherit
+     pname
+     version
+@@ -171,12 +171,12 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     anyio
+     pproxy
++    psycopg-c
++    psycopg-pool
+     pytestCheckHook
+     postgresql
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux postgresqlTestHook
+-  ++ optional-dependencies.c
+-  ++ optional-dependencies.pool;
++  ++ lib.optional stdenv.hostPlatform.isLinux postgresqlTestHook;
+ 
+   env = {
+     # Introduce this file necessary for the docs build via environment var
+@@ -240,4 +240,4 @@ buildPythonPackage rec {
+   meta = baseMeta // {
+     description = "PostgreSQL database adapter for Python";
+   };
+-}
++})
