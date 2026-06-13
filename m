@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nezha-agent: 2.0.4 -> 2.2.2
-Date: Sat, 13 Jun 2026 04:03:25 +0000
-Message-ID: <531228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha-agent: 2.0.4 -> 2.2.2
+Date: Sat, 13 Jun 2026 04:03:26 +0000
+Message-ID: <531228.patch.6e9397235a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <531228@nixpkgs.nixlore.dev>
+References: <531228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531228/commits/6e9397235a1d69deafcfc611883c2a84e768615e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #527624.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a7a8e1628ff76f9652ef9ed375650e294cf6059e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531228
-base-commit: fdb187a3b8bede69b299e363eafa0e4c2578b9f4
+ pkgs/by-name/ne/nezha-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
+index 885968b0b1ae..2b27bf85d0c6 100644
+--- a/pkgs/by-name/ne/nezha-agent/package.nix
++++ b/pkgs/by-name/ne/nezha-agent/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "nezha-agent";
+-  version = "2.0.4";
++  version = "2.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nezhahq";
+     repo = "agent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ftPJhbh3dnJotJ5J9rlTkYVpmppBb5UWvx5Qy5Y5zGA=";
++    hash = "sha256-KaONvjQY204VUppt2h78IE92LP+YJQ128BCuHGgMsBk=";
+   };
+ 
+-  vendorHash = "sha256-0dwrwUeHbPdI5O8KeX4PQP1jN6P+AwPznqX78kxSleM=";
++  vendorHash = "sha256-/pygqSThb3YQ188Ro0vjP4yDN/yfPNRJQWP5FQ7sJ8c=";
+ 
+   ldflags = [
+     "-s"
