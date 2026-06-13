@@ -1,17 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-desktop: disabling bundled gmmlib
-Date: Sat, 13 Jun 2026 00:01:48 +0000
-Message-ID: <528535.r4489958819@nixpkgs.nixlore.dev>
-In-Reply-To: <528535@nixpkgs.nixlore.dev>
-References: <528535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hassil: 3.5.0 -> 3.6.0
+Date: Sat, 13 Jun 2026 00:16:52 +0000
+Message-ID: <528172.c4696707793@nixpkgs.nixlore.dev>
+In-Reply-To: <528172@nixpkgs.nixlore.dev>
+References: <528172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528535#pullrequestreview-4489958819
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528172#issuecomment-4696707793
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/531142
