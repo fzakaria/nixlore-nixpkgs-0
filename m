@@ -1,42 +1,32 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bazelisk: modernize
-Date: Sat, 13 Jun 2026 12:57:45 +0000
-Message-ID: <531358.patch.27d7c706bfaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bazelisk: add hythera as maintainer
+Date: Sat, 13 Jun 2026 12:57:46 +0000
+Message-ID: <531358.patch.daf7407e4e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <531358@nixpkgs.nixlore.dev>
 References: <531358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531358/commits/27d7c706bfaa868ed11ea14454f5531e58cb4785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531358/commits/daf7407e4e6c47660cb6b1820dbf53da8317e51c
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bazelisk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ba/bazelisk/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ba/bazelisk/package.nix b/pkgs/by-name/ba/bazelisk/package.nix
-index 0e7d9c457962..d8690b890fcb 100644
+index d8690b890fcb..31ce4fda2dc3 100644
 --- a/pkgs/by-name/ba/bazelisk/package.nix
 +++ b/pkgs/by-name/ba/bazelisk/package.nix
-@@ -11,8 +11,8 @@ buildGoModule (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = "bazelisk";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-NijRYjJyWOqSkfDKOdki3nrc1OIhfooKLhusuiMY/Js=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NijRYjJyWOqSkfDKOdki3nrc1OIhfooKLhusuiMY/Js=";
-   };
- 
-   vendorHash = "sha256-oycCqzUAn/lNFjeLjM+PQfYNscaTi5E9D7Pnv8jrO8M=";
-@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
-       BEWARE: This package does not work on NixOS.
-     '';
+@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
      homepage = "https://github.com/bazelbuild/bazelisk";
--    changelog = "https://github.com/bazelbuild/bazelisk/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/bazelbuild/bazelisk/releases/tag/${finalAttrs.src.tag}";
+     changelog = "https://github.com/bazelbuild/bazelisk/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.asl20;
-     maintainers = [ ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      hythera
++    ];
    };
+ })
