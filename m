@@ -1,15 +1,24 @@
-From: "elasticdog" <elasticdog@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove elasticdog
-Date: Sat, 13 Jun 2026 13:07:04 +0000
-Message-ID: <531356.c4698607207@nixpkgs.nixlore.dev>
-In-Reply-To: <531356@nixpkgs.nixlore.dev>
-References: <531356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] go-httpbin: 2.23.0 -> 2.23.1
+Date: Sat, 13 Jun 2026 13:07:20 +0000
+Message-ID: <531360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531356#issuecomment-4698607207
-X-GitHub-Login: elasticdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do. I apologize, and should have removed myself as a maintainer on those packages years ago.
+Bot-based backport to `release-26.05`, triggered by a label in #531327.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531360
+base-commit: 19e94e98375139e1bf741e1ce3bfdf0826dfbb3c
