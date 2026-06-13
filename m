@@ -1,95 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] nixos/netbox: harden systemd units
-Date: Sat, 13 Jun 2026 19:52:19 +0000
-Message-ID: <531455.patch.f0cd25ba33f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] nixos/netbox: add services to redis group conditionally
+Date: Sat, 13 Jun 2026 19:52:20 +0000
+Message-ID: <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
 In-Reply-To: <531455@nixpkgs.nixlore.dev>
 References: <531455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455/commits/f0cd25ba33f3160214c67e1deb94058411125e55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455/commits/7f7d069ad7fdcee7762b512a167ff58aa90c9d15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Limits what the netbox services can do down to a reasonable scope.
+This only makes sense when there is a local redis group, and then we
+can scope the group membership to the service instead of the whole user.
 ---
- nixos/modules/services/web-apps/netbox.nix | 37 ++++++++++++++++++++++
- nixos/tests/web-apps/netbox/default.nix    |  4 +++
- nixos/tests/web-apps/netbox/testScript.py  |  3 ++
- 3 files changed, 44 insertions(+)
+ nixos/modules/services/web-apps/netbox.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index e3373f3c962d..0065fd382ab8 100644
+index 0065fd382ab8..d74c9c926b80 100644
 --- a/nixos/modules/services/web-apps/netbox.nix
 +++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -608,6 +608,43 @@ in
+@@ -81,6 +81,7 @@ let
+             lib.cli.toCommandLineShellGNU { } {
+               preserve-environment = true;
+               user = "netbox";
++              supp-group = if cfg.redis.createLocally then config.services.redis.servers.netbox.group else null;
+             }
+           } -- ${finalPackage}/bin/netbox "$@";;
+         "netbox")
+@@ -608,6 +609,9 @@ in
                RestartSec = 30;
                Slice = "system-netbox.slice";
                EnvironmentFile = cfg.environmentFiles;
-+
-+              AmbientCapabilities = [ "" ];
-+              CapabilityBoundingSet = [ "" ];
-+              DevicePolicy = "closed";
-+              LockPersonality = true;
-+              MemoryDenyWriteExecute = true;
-+              NoNewPrivileges = true;
-+              PrivateDevices = true;
-+              PrivateTmp = true;
-+              ProcSubset = "pid";
-+              ProtectClock = true;
-+              ProtectControlGroups = true;
-+              ProtectHome = true;
-+              ProtectHostname = true;
-+              ProtectKernelLogs = true;
-+              ProtectKernelModules = true;
-+              ProtectKernelTunables = true;
-+              ProtectProc = "invisible";
-+              ProtectSystem = "strict";
-+              RemoveIPC = true;
-+              RestrictAddressFamilies = [
-+                "AF_INET"
-+                "AF_INET6"
-+                "AF_UNIX"
++              SupplementaryGroups = lib.optionals cfg.redis.createLocally [
++                config.services.redis.servers.netbox.group
 +              ];
-+              RestrictNamespaces = true;
-+              RestrictRealtime = true;
-+              RestrictSUIDSGID = true;
-+              SystemCallArchitectures = "native";
-+              SystemCallErrorNumber = "EPERM";
-+              SystemCallFilter = [
-+                "@system-service"
-+                "~@privileged"
-+                "~@resources"
-+                "@chown"
-+              ];
-+              UMask = "0027";
-             };
-           in
-           {
-diff --git a/nixos/tests/web-apps/netbox/default.nix b/nixos/tests/web-apps/netbox/default.nix
-index 8ece8d8703fa..4b72f703df89 100644
---- a/nixos/tests/web-apps/netbox/default.nix
-+++ b/nixos/tests/web-apps/netbox/default.nix
-@@ -30,6 +30,10 @@ import ../../make-test-python.nix (
-     containers.machine =
-       { config, ... }:
-       {
-+        boot.kernelParams = [
-+          # helps debugging seccomp filter issues
-+          "audit=1"
-+        ];
-         services.netbox = {
-           enable = true;
-           package = netbox;
-diff --git a/nixos/tests/web-apps/netbox/testScript.py b/nixos/tests/web-apps/netbox/testScript.py
-index 9a38b7288bd6..2e98cf4d87ef 100644
---- a/nixos/tests/web-apps/netbox/testScript.py
-+++ b/nixos/tests/web-apps/netbox/testScript.py
-@@ -285,3 +285,6 @@ if compare(netbox_version, '4.5.2') < 0:
  
-         t.assertEqual(result["count"], 1)
-         t.assertTrue(any(group["name"] == "${testGroup}" for group in result["results"][0]["groups"]))
-+
-+# Print systemd unit hardening state
-+machine.log(machine.execute("systemd-analyze security netbox.service netbox-rq.service netbox-housekeeping.service | grep -v ✓")[1])
+               AmbientCapabilities = [ "" ];
+               CapabilityBoundingSet = [ "" ];
+@@ -775,7 +779,6 @@ in
+           group = "netbox";
+         };
+         users.groups.netbox = { };
+-        users.groups."${config.services.redis.servers.netbox.user}".members = [ "netbox" ];
+       }
+ 
+       (lib.mkIf cfg.nginx.enable {
