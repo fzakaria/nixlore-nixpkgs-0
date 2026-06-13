@@ -1,48 +1,63 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.zstd: migrate to pyproject
-Date: Sat, 13 Jun 2026 19:20:03 +0000
-Message-ID: <531451.patch.c78a70f97a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.zstd: modernize
+Date: Sat, 13 Jun 2026 19:20:04 +0000
+Message-ID: <531451.patch.078caf3f4d93@nixpkgs.nixlore.dev>
 In-Reply-To: <531451@nixpkgs.nixlore.dev>
 References: <531451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531451/commits/c78a70f97a1a099a744762d9af4006b427253cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531451/commits/078caf3f4d931cba10f5a6ca37c9376a8aa9cd9a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zstd/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/zstd/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-index b2ad8de91863..b88d845155ba 100644
+index b88d845155ba..660c77da23c7 100644
 --- a/pkgs/development/python-modules/zstd/default.nix
 +++ b/pkgs/development/python-modules/zstd/default.nix
-@@ -3,6 +3,7 @@
-   pkg-config,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
-   buildPackages,
-   zstd,
+@@ -9,13 +9,15 @@
    pytest,
-@@ -11,7 +12,7 @@
- buildPythonPackage rec {
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "zstd";
    version = "1.5.7.3";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
-@@ -23,6 +24,8 @@ buildPythonPackage rec {
-       --replace "/usr/bin/pkg-config" "${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-QD5SBfSsBLkuawzaZUvi9R3iaCKKDbAGe8CH+qzy9JU=";
+   };
+ 
+@@ -40,7 +42,7 @@ buildPythonPackage rec {
+     # Running tests via setup.py triggers an attempt to recompile with the vendored zstd
+     ZSTD_EXTERNAL = 1;
+     VERSION = zstd.version;
+-    PKG_VERSION = version;
++    PKG_VERSION = finalAttrs.version;
+   };
+ 
+   nativeCheckInputs = [ pytest ];
+@@ -48,10 +50,12 @@ buildPythonPackage rec {
+     pytest
    '';
  
-+  build-system = [ setuptools ];
++  pythonImportsCheck = [ "zstd" ];
 +
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ zstd ];
- 
+   meta = {
+     description = "Simple python bindings to Yann Collet ZSTD compression library";
+     homepage = "https://github.com/sergey-dryabzhinsky/python-zstd";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [ eadwu ];
+   };
+-}
++})
