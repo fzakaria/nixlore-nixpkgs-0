@@ -1,19 +1,36 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.doctest: 0.8.1 -> 0.8.2
-Date: Sat, 13 Jun 2026 19:43:36 +0000
-Message-ID: <530256.r4491948883@nixpkgs.nixlore.dev>
-In-Reply-To: <530256@nixpkgs.nixlore.dev>
-References: <530256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.beets-filetote: 1.1.1 -> 1.3.5, add returntoreality as maintainer
+Date: Sat, 13 Jun 2026 20:19:07 +0000
+Message-ID: <530492.c4699677151@nixpkgs.nixlore.dev>
+In-Reply-To: <530492@nixpkgs.nixlore.dev>
+References: <530492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530256#pullrequestreview-4491948883
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530492#issuecomment-4699677151
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Do not merge this. I am talking with the doctest maintainers to enable doctest's tests to be run by the `octavePackage` infrastructure we have in Nixpkgs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/gnu-octave/octave-doctest/issues/297
+Command: `nixpkgs-review pr 530492`
+Commit: `0f063025b9b8a6cc469869afb0e4db9903c68647`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.beets-filetote
+- python314Packages.beets-filetote
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.beets-filetote
+- python314Packages.beets-filetote
