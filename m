@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-05-24 -> 2026.06.12-19-59-36-f6aba9a
-Date: Sat, 13 Jun 2026 12:15:40 +0000
-Message-ID: <527793.merged.1781352940@nixpkgs.nixlore.dev>
-In-Reply-To: <527793@nixpkgs.nixlore.dev>
-References: <527793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-surgeon: init at 0.1.17
+Date: Sat, 13 Jun 2026 12:38:49 +0000
+Message-ID: <528046.rc3407963004@nixpkgs.nixlore.dev>
+In-Reply-To: <528046.patch.2df07b04e8a5@nixpkgs.nixlore.dev>
+References: <528046@nixpkgs.nixlore.dev> <528046.patch.2df07b04e8a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527793
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528046#discussion_r3407963004
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 747285370f3caa3d4237ac24ddb8f1a7f8418860.
+> diff --git a/pkgs/by-name/gi/git-surgeon/package.nix b/pkgs/by-name/gi/git-surgeon/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Git primitives for autonomous coding agents";
+> +    homepage = "https://github.com/raine/git-surgeon";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ jhol ];
+> +    mainProgram = "git-surgeon";
+
+Missing `meta.platforms`, upstream just ships `linux ++ darwin`, so that's probably what we should set as well...
