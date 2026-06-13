@@ -1,27 +1,15 @@
-From: "Onuphrius" <Onuphrius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireshark: doesn't allow capturing enp3s0 packets
-Date: Sat, 13 Jun 2026 18:43:55 +0000
-Message-ID: <530923.c4699442517@nixpkgs.nixlore.dev>
-In-Reply-To: <530923@nixpkgs.nixlore.dev>
-References: <530923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python314: 3.14.5 -> 3.14.6; python313: 3.13.13 -> 3.13.14
+Date: Sat, 13 Jun 2026 18:46:42 +0000
+Message-ID: <530773.merged.1781376402@nixpkgs.nixlore.dev>
+In-Reply-To: <530773@nixpkgs.nixlore.dev>
+References: <530773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530923#issuecomment-4699442517
-X-GitHub-Login: Onuphrius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530773
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The user group should be changed after you relogged.
-
-You can use the package option like that:
-```
-  programs.wireshark = {
-    enable = true;
-    package = pkgs.wireshark;
-    dumpcap.enable = true;
-    usbmon.enable = true;
-  };
-
-```
-Then you dont need to use environment.systemPackages.
+Merged into staging as 97d4dc8b6569ffc5c560b46675e0839143542a7f.
