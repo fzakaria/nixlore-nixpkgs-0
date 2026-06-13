@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.58.0 -> 2.59.0
-Date: Sat, 13 Jun 2026 16:35:07 +0000
-Message-ID: <530318.c4699122048@nixpkgs.nixlore.dev>
-In-Reply-To: <530318@nixpkgs.nixlore.dev>
-References: <530318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.stravaweblib: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Sat, 13 Jun 2026 16:47:54 +0000
+Message-ID: <530403.r4491715247@nixpkgs.nixlore.dev>
+In-Reply-To: <530403@nixpkgs.nixlore.dev>
+References: <530403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530318#issuecomment-4699122048
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530403#pullrequestreview-4491715247
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531409
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
