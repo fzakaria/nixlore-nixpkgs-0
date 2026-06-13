@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noriskclient-launcher-unwrapped: 0.6.22 -> 0.6.24
-Date: Sat, 13 Jun 2026 09:49:30 +0000
-Message-ID: <531310.patch.5a2674ee629b@nixpkgs.nixlore.dev>
-In-Reply-To: <531310@nixpkgs.nixlore.dev>
-References: <531310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: remove openssl_1_1, mark as broken with RS3
+Date: Sat, 13 Jun 2026 09:51:33 +0000
+Message-ID: <531289.c4698176631@nixpkgs.nixlore.dev>
+In-Reply-To: <531289@nixpkgs.nixlore.dev>
+References: <531289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531310/commits/5a2674ee629b01948b940a21325caa9360cbe07d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531289#issuecomment-4698176631
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfc4947fb2f1bcdac69f5bdfeade0101dfb35a56)
----
- pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Indeed, RS3 itself does not work without it. What would this mean for its users, they have to pin it to an older nixpkgs version?
 
-diff --git a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-index 1e785d9f1660..571a6837f3b0 100644
---- a/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/no/noriskclient-launcher-unwrapped/package.nix
-@@ -18,13 +18,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "noriskclient-launcher-unwrapped";
--  version = "0.6.22";
-+  version = "0.6.24";
- 
-   src = fetchFromGitHub {
-     owner = "NoRiskClient";
-     repo = "noriskclient-launcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-X6oc6DTwIseNvWHhHoHv1Ur2zoaaGCdxYVe4+5+zjvA=";
-+    hash = "sha256-X0j5cWAIMdpLSUSDAUx7oSJ42xvRLL1PY8JK9i4wGhA=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
+Yes, here is a quick snippets for users who are unsure how to do that, but feel free to ask for additional help:
+
+with flakes
+```nix
+# file: flake.nix
+{
+  inputs.nixpkgs-bolt-launcher.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # or the latest stable, currently nixos-26.05
+
+  outputs =
+    { nixpkgs-bolt-launcher, nixpkgs, ... }@inputs:
+    {
+      nixosConfigurations.yourSystem = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./configuration.nix
+          ./hardware-configuration.nix
+        ];
+        specialArgs = { inherit inputs; };
+      };
+    };
+}
+```
+```nix
+# file: configuration.nix
+{ inputs, pkgs, ... }:
+
+{
+  nixpkgs.overlays = [
+    (final: prev: {
+      bolt-launcher =
+        let
+          pkgs-bolt-launcher = import inputs.nixpkgs-bolt-launcher {
+            inherit (pkgs.stdenv.hostPlatform) system;
+            config.permittedInsecurePackages = [
+              "openssl-1.1.1w"
+            ];
+          };
+        in
+        pkgs-bolt-launcher.bolt-launcher;
+    })
+  ];
+
+  environment.systemPackages = with pkgs; [
+    (bolt-launcher.override { enableRS3 = true; })
+  ];
+}
+```
+Also if RS3 is used by many people with Nix, someone should consider maintaining it outside nixpkgs with the old `openssl_1_1` for example in their own [NUR](https://github.com/nix-community/nur).
