@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yarn-berry-fetchers: Allow impure env vars
-Date: Sat, 13 Jun 2026 08:33:14 +0000
-Message-ID: <531274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn-berry-fetchers: Allow impure env vars
+Date: Sat, 13 Jun 2026 08:33:15 +0000
+Message-ID: <531274.patch.cc4981f9958f@nixpkgs.nixlore.dev>
+In-Reply-To: <531274@nixpkgs.nixlore.dev>
+References: <531274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531274/commits/cc4981f9958f3945bee8a97ef836e16ebff219f7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #522626.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 255aa6d6620f54b7e807ba0925e4d24419313eb6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531274
-base-commit: 29b23f760ef20db11c36793376d89f98bbbd7c15
+ pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix | 2 ++
+ pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix    | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
+index f54ba6291c82..66cc92ab8bec 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
+@@ -47,6 +47,8 @@ stdenv.mkDerivation (
+       cacert
+     ];
+ 
++    impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+     buildPhase = ''
+       runHook preBuild
+ 
+diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+index 2ab308b5901c..6f11739cfc1d 100644
+--- a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
++++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+@@ -28,6 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
+   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
+ 
++  impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+     pkg-config
