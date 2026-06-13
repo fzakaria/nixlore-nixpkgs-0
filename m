@@ -1,30 +1,23 @@
 From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Sat, 13 Jun 2026 01:58:48 +0000
-Message-ID: <527062.rc3407141697@nixpkgs.nixlore.dev>
-In-Reply-To: <527062.patch.0b28b20a4196@nixpkgs.nixlore.dev>
-References: <527062@nixpkgs.nixlore.dev> <527062.patch.0b28b20a4196@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 02:01:05 +0000
+Message-ID: <527062.r4490412691@nixpkgs.nixlore.dev>
+In-Reply-To: <527062@nixpkgs.nixlore.dev>
+References: <527062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#discussion_r3407141697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#pullrequestreview-4490412691
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
-> @@ -1,23 +1,53 @@
-> [...]
-> +    // sources.${stdenvNoCC.hostPlatform.system}
-> +      or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
->  
->    meta = {
->      description = "Provides a unified python environment experience";
->      downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs";
->      homepage = "https://github.com/microsoft/vscode-python-environments";
-> +    changelog = "https://marketplace.visualstudio.com/items/ms-python.vscode-python-envs/changelog";
+Changes requested.
 
-```suggestion
-    # extension does not provide changelogs via marketplace
-```
-Please remove the changelog line as the marketplace does publish no changelog for this extension (the link produces a 404 for me)
+Thanks for your contribution & sorry for taking so long to answer.
+
+Through I cannot confirm that the VSIX contains a Windows binary, I see that it contains a x86-64 binary only compatible to Linux (`result/share/vscode/extensions/ms-python.vscode-python-envs/python-env-tools/bin/pet` after building the derivation).
+
+I confirm that with your changes the extension continues to work on my x86_64-linux system. For aarch64-linux, I can at least confirm that the extension can be packaged & that the binary listed above is built for the correct architecture & platform. For both darwin systems I can only confirm that the source VSIX can be downloaded. (I only own x86_64_linux systems & it seems that I cannot cross-compiling for darwin systems without having a darwin system.)
+
+I am willing to accept the change if you fix my minor remark about the changelog.
