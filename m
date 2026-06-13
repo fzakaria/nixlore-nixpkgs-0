@@ -1,49 +1,48 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] euphonica: 0.99.4-beta -> 0.99.5-beta
-Date: Sat, 13 Jun 2026 18:08:39 +0000
-Message-ID: <531429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] euphonica: 0.99.4-beta -> 0.99.5-beta
+Date: Sat, 13 Jun 2026 18:08:40 +0000
+Message-ID: <531429.patch.84c58efee027@nixpkgs.nixlore.dev>
+In-Reply-To: <531429@nixpkgs.nixlore.dev>
+References: <531429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531429/commits/84c58efee027b4b5d9e2139e8c90818d89f92492
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/htkhiem/euphonica/compare/v0.99.4-beta...v0.99.5-beta
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531429
-base-commit: b294847af6c20e265ff41a9279238010cb2e45e6
+ pkgs/by-name/eu/euphonica/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/eu/euphonica/package.nix b/pkgs/by-name/eu/euphonica/package.nix
+index 3e0534acfbd6..0c047a630348 100644
+--- a/pkgs/by-name/eu/euphonica/package.nix
++++ b/pkgs/by-name/eu/euphonica/package.nix
+@@ -27,13 +27,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "euphonica";
+-  version = "0.99.4-beta";
++  version = "0.99.5-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "htkhiem";
+     repo = "euphonica";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TDW3at2NXbdfUvHAZg7KK0HEqF8xDm0cIYfGuTSlYCQ=";
++    hash = "sha256-/U0ugG6refcMliHO1Eouk+yQyzXWh7Y/mzSTskU6/co=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-cXlfJ3MrW8n34KxE5uD+6dTqzaazmwgNQC3hHNPqzcE=";
++    hash = "sha256-eB5m2wa61k3m3uKzo7sgKxJZ3hZqvNqP8fs15e6tiZA=";
+   };
+ 
+   mesonBuildType = "release";
