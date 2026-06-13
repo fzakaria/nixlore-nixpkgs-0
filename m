@@ -1,27 +1,27 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "kayskayskays" <kayskayskays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergohaven-entropy: init at 0.3.1
-Date: Sat, 13 Jun 2026 15:52:58 +0000
-Message-ID: <531390.rc3408202801@nixpkgs.nixlore.dev>
-In-Reply-To: <531390.patch.023cd6adce56@nixpkgs.nixlore.dev>
-References: <531390@nixpkgs.nixlore.dev> <531390.patch.023cd6adce56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cocoa-archive: init at 0.1.0
+Date: Sat, 13 Jun 2026 15:54:59 +0000
+Message-ID: <531392.rc3408205053@nixpkgs.nixlore.dev>
+In-Reply-To: <531392.rc3408178065@nixpkgs.nixlore.dev>
+References: <531392@nixpkgs.nixlore.dev> <531392.rc3408178065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531390#discussion_r3408202801
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531392#discussion_r3408205053
+X-GitHub-Login: kayskayskays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/er/ergohaven-entropy/package.nix b/pkgs/by-name/er/ergohaven-entropy/package.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/by-name/co/cocoa-archive/package.nix b/pkgs/by-name/co/cocoa-archive/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "ergohaven-entropy";
-> +  version = "1.13.151";
-> +  __structuredAttrs = true;
 > +
-> +  # TODO: switch back to ergohaven/entropy once upstream provides Cargo.lock and tags
-> +  src = fetchFromGitHub {
-> +    owner = "geekiot-hub";
+> +  cargoHash = "sha256-gDEMQQJn/bgHpviI38BjYqu/r0SRwh9K1m4cC0pQusM=";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +
+> +    tests = {
+> +      simple = runCommand "${finalAttrs.pname}-test" { } ''
 
-Instead of using a fork, we generally prefer to pin against a revision and incorporate the lockfile within Nixpkgs itself. I see you've put in a lockfile PR upstream -- have you also asked about version tagging?
+This makes sense, thank you for the suggestion - I agree. I've patched that up now :)
