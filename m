@@ -1,15 +1,22 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "epireyn" <epireyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: 3.3.0 -> 3.5.0
-Date: Sat, 13 Jun 2026 03:39:38 +0000
-Message-ID: <507466.closed.1781321978@nixpkgs.nixlore.dev>
-In-Reply-To: <507466@nixpkgs.nixlore.dev>
-References: <507466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/frp: add 'extraConfig' option
+Date: Sat, 13 Jun 2026 19:26:10 +0000
+Message-ID: <507312.c4699545952@nixpkgs.nixlore.dev>
+In-Reply-To: <507312@nixpkgs.nixlore.dev>
+References: <507312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507466
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507312#issuecomment-4699545952
+X-GitHub-Login: epireyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hello @mweinelt,
+
+I'm sorry for the ping, I would hope this PR could be merged soon and I noticed you're a committer :).
+I've been waiting for anyone to notice the PR, but no one has for more than a month. So I'm pushing my luck.
+
+While you're at it, could you also further #516105?
+
+Thank you for your work and time!
