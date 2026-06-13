@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scalib: make portable and add nix-update-script
-Date: Sat, 13 Jun 2026 12:35:18 +0000
-Message-ID: <529070.c4698534541@nixpkgs.nixlore.dev>
-In-Reply-To: <529070@nixpkgs.nixlore.dev>
-References: <529070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove maintainers with deleted GitHub accounts
+Date: Sat, 13 Jun 2026 15:35:58 +0000
+Message-ID: <529195.merged.1781364958@nixpkgs.nixlore.dev>
+In-Reply-To: <529195@nixpkgs.nixlore.dev>
+References: <529195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529070#issuecomment-4698534541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529195
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3093
+Merged into master as 6698cd042bbcfd91fe218f0b709a68917e384d86.
