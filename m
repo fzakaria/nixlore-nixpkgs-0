@@ -1,48 +1,99 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-arctis-manager: init at 2.4.1; nixos/linux-arctis-manager: init
-Date: Sat, 13 Jun 2026 13:01:38 +0000
-Message-ID: <531359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/linux-arctis-manager: init
+Date: Sat, 13 Jun 2026 13:01:39 +0000
+Message-ID: <531359.patch.8b680f417b48@nixpkgs.nixlore.dev>
+In-Reply-To: <531359@nixpkgs.nixlore.dev>
+References: <531359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531359/commits/8b680f417b48d69c7485660e855e4a7557eb7f33
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [X] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531359
-base-commit: 4075084799e3b017552a3860291fa80065fb8018
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/programs/linux-arctis-manager.nix | 47 +++++++++++++++++++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 nixos/modules/programs/linux-arctis-manager.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 939b86f7d236..94228005f082 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -14,6 +14,8 @@
+ 
+ - [scx_loader](https://github.com/sched-ext/scx-loader), a system daemon and DBus-based loader for sched_ext schedulers. `scxctl` is the command-line client for interacting with the loader, allowing users to switch schedulers, modes, and arguments dynamically. Available as [services.scx-loader](#opt-services.scx-loader.enable)
+ 
++- [Linux Arctis Manager](https://github.com/elegos/Linux-Arctis-Manager) is an open-source replacement for SteelSeries GG, to manage your Arctis headset on Linux. Available as [programs.linux-arctis-manager](#opt-programs.linux-arctis-manager.enable).
++
+ - [FlapAlerted](https://github.com/Kioubit/FlapAlerted), detects BGP flapping events and provides statistics based on BGP update messages. Available as [services.flap-alerted](#opt-services.flap-alerted.enable).
+ 
+ ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a96e30cac837..1720de83151c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -260,6 +260,7 @@
+   ./programs/less.nix
+   ./programs/liboping.nix
+   ./programs/librepods.nix
++  ./programs/linux-arctis-manager.nix
+   ./programs/lix.nix
+   ./programs/localsend.nix
+   ./programs/mdevctl.nix
+diff --git a/nixos/modules/programs/linux-arctis-manager.nix b/nixos/modules/programs/linux-arctis-manager.nix
+new file mode 100644
+index 000000000000..94f11725c96f
+--- /dev/null
++++ b/nixos/modules/programs/linux-arctis-manager.nix
+@@ -0,0 +1,47 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.programs.linux-arctis-manager;
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    maintainers
++    mkPackageOption
++    ;
++in
++{
++  options.programs.linux-arctis-manager = {
++    enable = mkEnableOption "Linux Arctis Manager the opensource UI for Stealseries HeadSets";
++    package = mkPackageOption pkgs "linux-arctis-manager" { };
++  };
++
++  config = mkIf cfg.enable {
++    services.udev.packages = [ cfg.package ];
++
++    environment.systemPackages = [ cfg.package ];
++
++    systemd.user.services.arctis-manager = {
++      description = "Arctis Manager";
++      unitConfig = {
++        StartLimitInterval = "1min";
++        StartLimitBurst = 5;
++      };
++      wantedBy = [ "graphical-session.target" ];
++      serviceConfig = {
++        Type = "simple";
++        ExecStart = "${lib.getExe' cfg.package "lam-daemon"}";
++        Restart = "on-failure";
++        RestartSec = "5";
++      };
++    };
++
++    meta = {
++      maintainers = [ maintainers.Svenum ];
++    };
++  };
++}
