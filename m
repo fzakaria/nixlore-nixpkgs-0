@@ -1,35 +1,19 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Module system types.attrTag implement declaration info in options
-Date: Sat, 13 Jun 2026 20:01:14 +0000
-Message-ID: <531031.rc3408533046@nixpkgs.nixlore.dev>
-In-Reply-To: <531031.patch.495906d50abd@nixpkgs.nixlore.dev>
-References: <531031@nixpkgs.nixlore.dev> <531031.patch.495906d50abd@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 20:08:41 +0000
+Message-ID: <531031.r4491962723@nixpkgs.nixlore.dev>
+In-Reply-To: <531031@nixpkgs.nixlore.dev>
+References: <531031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531031#discussion_r3408533046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531031#pullrequestreview-4491962723
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
+The earlier issue is addressed, thanks!
 
-Orthogonal to this PR, but somewhat related:
+I don't currently feel comfortable _approving_ the PR's core changes, as I'm not confident enough with the parts involved, but I don't see any obvious semantic issues. Maybe if I took some time to test/explore locally, but I've not done that in this review.
 
-The existing `getSubOptions` impl looks like it wouldn't propagate sub-options from tags-options of a submodule-type.
-
-We could do something like:
-```nix
-getSubOptions = prefix: mapAttrs (
-  tagName: tagOption:
-  let
-    opt = tagOption // { loc = prefix ++ [ tagName ]; }
-  in
-  {
-    inherit opt;
-    subopts = opt.type.getSubOptions opt.loc;
-  }
-) tags;
-```
-
-...which `lib.optionAttrSetToDocList` will flatten when collecting sub-options.
+Some discussion and nitpicks below, but no structural feedback.
