@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy-server: 0.19.18 -> 0.19.19
-Date: Sat, 13 Jun 2026 15:57:15 +0000
-Message-ID: <531402.patch.ac0ed2b63696@nixpkgs.nixlore.dev>
-In-Reply-To: <531402@nixpkgs.nixlore.dev>
-References: <531402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergohaven-entropy: init at 0.3.1
+Date: Sat, 13 Jun 2026 15:59:39 +0000
+Message-ID: <531390.r4491655397@nixpkgs.nixlore.dev>
+In-Reply-To: <531390@nixpkgs.nixlore.dev>
+References: <531390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531402/commits/ac0ed2b6369639196984701897f113cc20c811b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531390#pullrequestreview-4491655397
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/lemmy/pin.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Welcome to Nixpkgs! Thanks for working on this.
 
-diff --git a/pkgs/servers/web-apps/lemmy/pin.json b/pkgs/servers/web-apps/lemmy/pin.json
-index faa9a5e851fb..d419fa5b0c1e 100644
---- a/pkgs/servers/web-apps/lemmy/pin.json
-+++ b/pkgs/servers/web-apps/lemmy/pin.json
-@@ -1,8 +1,8 @@
- {
--  "serverVersion": "0.19.18",
--  "uiVersion": "0.19.18",
--  "serverHash": "sha256-NUr96dsH3Gd+1ouOAgPheU0hnDI37a87EN642u482Sg=",
--  "serverCargoHash": "sha256-oI8o+29kqjkAP2DIoSopPMQb5YlZNja1hV1bVmfMIvU=",
--  "uiHash": "sha256-7WcPujev7VrkoX5vvGUvS0hUVJnCZjsceO5zK36jPbw=",
--  "uiPNPMDepsHash": "sha256-dRUD/R7Qtlfy2saX7grfdi5qBDP8gc3L3+C2m7ro1CU="
-+  "serverVersion": "0.19.19",
-+  "uiVersion": "0.19.19",
-+  "serverHash": "sha256-JcJV1dEWlFsbv9eH2yQMGYEZEFB/Pe1xtL1UNtKI6c4=",
-+  "serverCargoHash": "sha256-cwmz8Gf7T1IsCRyxo3ap+byX+Aj7+iCTHmZ/IeMN2no=",
-+  "uiHash": "sha256-67OMwzOGl+dMX5YNPPBG/QwKOVerkSa7ICbrQl4YBp4=",
-+  "uiPNPMDepsHash": "sha256-T7vHfeewwT8fCH6AM6u2GFRkd+KWsp4lKj5I7I+yJAo="
- }
+To start, please split the commit adding the package into two commits: the first adding the package, and the second adding the module.
+
+The code looks good for the most part; I've left you just a one comment. However, I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
+
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being?
