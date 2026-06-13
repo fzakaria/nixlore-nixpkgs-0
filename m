@@ -1,23 +1,48 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove aherrmann
-Date: Sat, 13 Jun 2026 12:02:14 +0000
-Message-ID: <531341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove aherrmann
+Date: Sat, 13 Jun 2026 12:02:15 +0000
+Message-ID: <531341.patch.f0fc7aee9c68@nixpkgs.nixlore.dev>
+In-Reply-To: <531341@nixpkgs.nixlore.dev>
+References: <531341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531341/commits/f0fc7aee9c682906ef9f65fcab806233def3c0c7
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Reasons
-
-- Last commented in [January 2024](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aaherrmann)
-- Hasn't created any PRs / Issues since [October 2023](https://github.com/NixOS/nixpkgs/issues?q=author%3Aaherrmann)
-- About 170 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Aaherrmann%20-commenter%3Aaherrmann%20-author%3Aaherrmann%20-reviewed-by%3Aaherrmann) PRs / Issues
-
-See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531341
-base-commit: 5cfbf925a595ff5249a02e0d55a3a267c1895766
+ maintainers/maintainer-list.nix | 6 ------
+ maintainers/team-list.nix       | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 636b32cb7c78..d3d289df0936 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -846,12 +846,6 @@
+     githubId = 207841739;
+     name = "Savchenko Dmitriy";
+   };
+-  aherrmann = {
+-    email = "andreash87@gmx.ch";
+-    github = "aherrmann";
+-    githubId = 732652;
+-    name = "Andreas Herrmann";
+-  };
+   ahirner = {
+     email = "a.hirner+nixpkgs@gmail.com";
+     github = "ahirner";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a9f5c134c9e3..1480b3733b92 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -70,7 +70,6 @@ with lib.maintainers;
+     members = [
+       cbley
+       groodt
+-      aherrmann
+       boltzmannrain
+     ];
+     scope = "Bazel build tool & related tools https://bazel.build/";
