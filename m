@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amiberry: 8.1.6 -> 8.3.0
-Date: Sat, 13 Jun 2026 14:25:37 +0000
-Message-ID: <531337.c4698792167@nixpkgs.nixlore.dev>
-In-Reply-To: <531337@nixpkgs.nixlore.dev>
-References: <531337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter344: init at 3.44.2
+Date: Sat, 13 Jun 2026 14:26:03 +0000
+Message-ID: <531252.c4698793226@nixpkgs.nixlore.dev>
+In-Reply-To: <531252@nixpkgs.nixlore.dev>
+References: <531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531337#issuecomment-4698792167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531252#issuecomment-4698793226
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a40ba13`](https://github.com/Defelo/nixpkgs-review-gha/commit/a40ba132501ffaf5a9922ae364324d0308f14f75))
 
-Command: `nixpkgs-review pr 531337`
-Commit: [`b0ccf5046380409c651f5e18bf651920d0207091`](https://github.com/NixOS/nixpkgs/commit/b0ccf5046380409c651f5e18bf651920d0207091) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0ccf5046380409c651f5e18bf651920d0207091..pull/531337/head))
-Merge: [`2b36419aa773c3c31ea37d5663fce0b76f7e5dfa`](https://github.com/NixOS/nixpkgs/commit/2b36419aa773c3c31ea37d5663fce0b76f7e5dfa)
+Command: `nixpkgs-review pr 531252`
+Commit: [`6eeea8f6fe645af1b20ef85aefc68f6538a94078`](https://github.com/NixOS/nixpkgs/commit/6eeea8f6fe645af1b20ef85aefc68f6538a94078) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6eeea8f6fe645af1b20ef85aefc68f6538a94078..pull/531252/head))
+Merge: [`ee9428463c8e493b356f76da63c18661f5d1270a`](https://github.com/NixOS/nixpkgs/commit/ee9428463c8e493b356f76da63c18661f5d1270a)
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27469204543/attempts/1
+Triggered by @ccicnce113424 (30774232)
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/27468841753/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/zcyzx4gpk0gy40l4rq6ybi0p377yy26j-amiberry-8.2.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/mnxw2bf7dbmmizkmwsdp4ymx5kqbrz2f-amiberry-8.2.0
-```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- amiberry
+- flutterPackages-source.v3_44 (flutterPackages-source.stable)
+:white_check_mark: 4 packages built:
+
+- flutter (flutter344, flutterPackages-bin.stable, flutterPackages-bin.v3_44, flutterPackages.stable, flutterPackages.v3_44)
+- hover
+- kazumi
+- pana
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:x: 1 package failed to build:
 
-- amiberry
+- flutterPackages-source.v3_44 (flutterPackages-source.stable)
+:white_check_mark: 4 packages built:
+
+- flutter (flutter344, flutterPackages-bin.stable, flutterPackages-bin.v3_44, flutterPackages.stable, flutterPackages.v3_44)
+- hover
+- kazumi
+- pana
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- flutter (flutter344, flutterPackages-bin.stable, flutterPackages-bin.v3_44, flutterPackages.stable, flutterPackages.v3_44)
+- pana
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- flutter (flutter344, flutterPackages-bin.stable, flutterPackages-bin.v3_44, flutterPackages.stable, flutterPackages.v3_44)
+- pana
