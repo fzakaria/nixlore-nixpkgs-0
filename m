@@ -1,46 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangolin-cli: 0.8.3 -> 0.10.1
-Date: Sat, 13 Jun 2026 08:26:11 +0000
-Message-ID: <531273.patch.f3423127d811@nixpkgs.nixlore.dev>
-In-Reply-To: <531273@nixpkgs.nixlore.dev>
-References: <531273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakeasy-cli: 1.770.0 -> 1.778.0
+Date: Sat, 13 Jun 2026 08:26:52 +0000
+Message-ID: <531193.c4697994272@nixpkgs.nixlore.dev>
+In-Reply-To: <531193@nixpkgs.nixlore.dev>
+References: <531193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531273/commits/f3423127d8113ee8a1d1b6ea7e903bee63f461fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531193#issuecomment-4697994272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pangolin-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Eveeifyeve wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/pangolin-cli/package.nix b/pkgs/by-name/pa/pangolin-cli/package.nix
-index f558700c7a2e..3cee1faf7112 100644
---- a/pkgs/by-name/pa/pangolin-cli/package.nix
-+++ b/pkgs/by-name/pa/pangolin-cli/package.nix
-@@ -10,20 +10,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pangolin-cli";
--  version = "0.8.3";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "cli";
-     tag = finalAttrs.version;
--    hash = "sha256-y+B29E6wXUcMQsWLAcLYIpg0uuqjr+zfxf2WVt0oY9A=";
-+    hash = "sha256-6TRO7tBrWH6EeMFEA6FrpvmlCkUcMtiZ5qr/LQjcLeY=";
-   };
- 
-   ldflags = [
-     "-X github.com/fosrl/cli/internal/version.Version=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-r7Tbs05jRlIX1zLRMVqzvDth4+yaMUck2q6R3uPHAWs=";
-+  vendorHash = "sha256-UmzzZDO2lz/HsrUlnV8Wa4GM8lYgoI0ggJlOvxrd79Q=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Eveeifyeve is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Eveeifyeve is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
