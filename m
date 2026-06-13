@@ -1,56 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] protobuf: 35.0 -> 35.1
-Date: Sat, 13 Jun 2026 20:28:37 +0000
-Message-ID: <531464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] protobuf: 35.0 -> 35.1
+Date: Sat, 13 Jun 2026 20:28:38 +0000
+Message-ID: <531464.patch.f8981908fa01@nixpkgs.nixlore.dev>
+In-Reply-To: <531464@nixpkgs.nixlore.dev>
+References: <531464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531464/commits/f8981908fa0149134072cb0ede100e51358841be
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/protocolbuffers/protobuf/compare/v35.0...v35.1
 
-- **protobuf: 35.0 -> 35.1**
-  - Diff: https://github.com/protocolbuffers/protobuf/compare/v35.0...v35.1
-  - Changelog: https://github.com/protocolbuffers/protobuf/releases/tag/v35.1
-- **python3Packages.protobuf5: enable __structuredAttrs**
-- **python3Packages.protobuf5: enable __structuredAttrs**
-
+Changelog:
+https://github.com/protocolbuffers/protobuf/releases/tag/v35.1
 ---
+ pkgs/development/libraries/protobuf/35.nix     | 4 ++--
+ pkgs/development/python-modules/protobuf/7.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/531464
-base-commit: 97d4dc8b6569ffc5c560b46675e0839143542a7f
+diff --git a/pkgs/development/libraries/protobuf/35.nix b/pkgs/development/libraries/protobuf/35.nix
+index 0dba884f1ecf..c1addeb59840 100644
+--- a/pkgs/development/libraries/protobuf/35.nix
++++ b/pkgs/development/libraries/protobuf/35.nix
+@@ -2,8 +2,8 @@
+ 
+ callPackage ./generic.nix (
+   {
+-    version = "35.0";
+-    hash = "sha256-J0NA19W44CzgSjKv3A+1An6vDRTDjaWMhDzQGEOtrCk=";
++    version = "35.1";
++    hash = "sha256-nif9xjd+3ASR2pvvSXkzTEWoKi2oKLzV9gMQ3EevBVk=";
+   }
+   // args
+ )
+diff --git a/pkgs/development/python-modules/protobuf/7.nix b/pkgs/development/python-modules/protobuf/7.nix
+index 3cb696c0110a..c0465363a84f 100644
+--- a/pkgs/development/python-modules/protobuf/7.nix
++++ b/pkgs/development/python-modules/protobuf/7.nix
+@@ -9,12 +9,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "protobuf";
+-  version = "7.35.0";
++  version = "7.35.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-ou/YRgX0HlWfGIGwkStECZ0KKsm/RrNHSCPxD7OTsOY=";
++    hash = "sha256-zhFaJv4MOaLCmXPZFNMn5RamRVRkSJ/jzR5RobNU+Bo=";
+   };
+ 
+   build-system = [ setuptools ];
