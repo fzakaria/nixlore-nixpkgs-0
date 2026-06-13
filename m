@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: add team argument
-Date: Sat, 13 Jun 2026 06:38:31 +0000
-Message-ID: <531248.r4491028142@nixpkgs.nixlore.dev>
-In-Reply-To: <531248@nixpkgs.nixlore.dev>
-References: <531248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dvc-gs: 3.0.2 -> 3.1.0
+Date: Sat, 13 Jun 2026 06:39:51 +0000
+Message-ID: <531210.merged.1781332791@nixpkgs.nixlore.dev>
+In-Reply-To: <531210@nixpkgs.nixlore.dev>
+References: <531210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531248#pullrequestreview-4491028142
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531210
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Merged into master as 15ec92036087fe466d94ee5ab4547ff2ddf1dcfc.
