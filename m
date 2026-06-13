@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "luytan" <luytan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jasp-desktop: 0.96.0 -> 0.97.1, add module fetcher script
-Date: Sat, 13 Jun 2026 01:31:33 +0000
-Message-ID: <520562.merged.1781314293@nixpkgs.nixlore.dev>
-In-Reply-To: <520562@nixpkgs.nixlore.dev>
-References: <520562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
+Date: Sat, 13 Jun 2026 08:59:54 +0000
+Message-ID: <520557.c4698064386@nixpkgs.nixlore.dev>
+In-Reply-To: <520557@nixpkgs.nixlore.dev>
+References: <520557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520562
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-4698064386
+X-GitHub-Login: luytan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090d417c506323d02e9c31e30018f144b655b406.
+Hi @NyCodeGHG and @Prince213, sorry for the ping, just wondering if you might have time to review this whenever you get a chance, thanks!
