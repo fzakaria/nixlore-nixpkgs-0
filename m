@@ -1,19 +1,16 @@
-From: "0xSA7" <0xSA7@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coulomb: fix wrapper injection and missing GUI icons
-Date: Fri, 12 Jun 2026 20:36:29 +0000
-Message-ID: <526664.c4695195858@nixpkgs.nixlore.dev>
-In-Reply-To: <526664@nixpkgs.nixlore.dev>
-References: <526664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gir-rs: 0.21.0 -> 0.22.1
+Date: Sat, 13 Jun 2026 04:11:27 +0000
+Message-ID: <527054.c4697452325@nixpkgs.nixlore.dev>
+In-Reply-To: <527054@nixpkgs.nixlore.dev>
+References: <527054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526664#issuecomment-4695195858
-X-GitHub-Login: 0xSA7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527054#issuecomment-4697452325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Aleksanaa, and @drupol (sorry for extra ping)
- 
-i've added myself as a co-maintainer alongside @thtrf in this PR to look after that package moving forward
- 
-@thtrf, please let me know if  you'd prefer to handle it differently
+Successfully created backport PR for `release-26.05`:
+- #531231
