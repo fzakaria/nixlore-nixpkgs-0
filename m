@@ -1,19 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tikz-uml: init at 2.0a
-Date: Sat, 13 Jun 2026 18:02:43 +0000
-Message-ID: <523436.r4491813584@nixpkgs.nixlore.dev>
-In-Reply-To: <523436@nixpkgs.nixlore.dev>
-References: <523436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
+Date: Sat, 13 Jun 2026 20:42:45 +0000
+Message-ID: <523179.rc3408582095@nixpkgs.nixlore.dev>
+In-Reply-To: <523179.r4432123946@nixpkgs.nixlore.dev>
+References: <523179@nixpkgs.nixlore.dev> <523179.r4432123946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523436#pullrequestreview-4491813584
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408582095
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/aiosendspin/default.nix b/pkgs/development/python-modules/aiosendspin/default.nix
 
-It works well on my machine (thanks for including the test), happy to go ahead with it.
-
-Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
+changelog url is just one version, but the jump is many versions.
