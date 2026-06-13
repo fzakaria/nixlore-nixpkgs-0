@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] noriskclient-launcher-unwrapped: 0.6.22 -> 0.6.24
-Date: Sat, 13 Jun 2026 12:11:31 +0000
-Message-ID: <531310.c4698480108@nixpkgs.nixlore.dev>
-In-Reply-To: <531310@nixpkgs.nixlore.dev>
-References: <531310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tabbyapi: 0-unstable-2026-05-29 -> 0-unstable-2026-06-13
+Date: Sat, 13 Jun 2026 12:11:32 +0000
+Message-ID: <531336.c4698480142@nixpkgs.nixlore.dev>
+In-Reply-To: <531336@nixpkgs.nixlore.dev>
+References: <531336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531310#issuecomment-4698480108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531336#issuecomment-4698480142
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+@BatteredBunny wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: BatteredBunny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: BatteredBunny is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+:x: Pull Request could not be merged (#305350)
