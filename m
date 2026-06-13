@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics: 8.4.48 -> 8.4.51
-Date: Wed, 10 Jun 2026 21:05:20 +0000
-Message-ID: <516110.merged.1781125520@nixpkgs.nixlore.dev>
-In-Reply-To: <516110@nixpkgs.nixlore.dev>
-References: <516110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.debugpy: 2025.18.0 -> 2026.6.0
+Date: Sat, 13 Jun 2026 17:07:10 +0000
+Message-ID: <516380.merged.1781370430@nixpkgs.nixlore.dev>
+In-Reply-To: <516380@nixpkgs.nixlore.dev>
+References: <516380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516110
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516380
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 013d3009eb693baf8ffced22f326e024f7bac4f1.
+Merged into master as 077dc3f018ef0075d784ff7648a8b64288de4aa7.
