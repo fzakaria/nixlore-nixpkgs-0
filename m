@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shikane: 1.1.0 -> 1.1.1
-Date: Sat, 13 Jun 2026 14:25:35 +0000
-Message-ID: <530637.c4698792078@nixpkgs.nixlore.dev>
-In-Reply-To: <530637@nixpkgs.nixlore.dev>
-References: <530637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_6: 3.6.2 -> 3.6.3
+Date: Sat, 13 Jun 2026 14:26:00 +0000
+Message-ID: <530964.r4491533812@nixpkgs.nixlore.dev>
+In-Reply-To: <530964@nixpkgs.nixlore.dev>
+References: <530964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530637#issuecomment-4698792078
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530964#pullrequestreview-4491533812
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3094
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
