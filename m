@@ -1,13 +1,13 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghidra: 12.0.4 -> 12.1.2
-Date: Sat, 13 Jun 2026 00:02:43 +0000
-Message-ID: <522475.c4696653209@nixpkgs.nixlore.dev>
-In-Reply-To: <522475@nixpkgs.nixlore.dev>
-References: <522475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iqmol: init at 3.2.2
+Date: Sat, 13 Jun 2026 07:00:22 +0000
+Message-ID: <522151.c4697808453@nixpkgs.nixlore.dev>
+In-Reply-To: <522151@nixpkgs.nixlore.dev>
+References: <522151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522475#issuecomment-4696653209
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522151#issuecomment-4697808453
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,85 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Command: `nixpkgs-review pr 522475`
-Commit: [`4c193ae1e6b84b743a43b688d26f8bf9e9f92ec1`](https://github.com/NixOS/nixpkgs/commit/4c193ae1e6b84b743a43b688d26f8bf9e9f92ec1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c193ae1e6b84b743a43b688d26f8bf9e9f92ec1..pull/522475/head))
-Merge: [`eca9bd010aafc4dad90d47efbccde0e662c7c0c7`](https://github.com/NixOS/nixpkgs/commit/eca9bd010aafc4dad90d47efbccde0e662c7c0c7)
+Command: `nixpkgs-review pr 522151`
+Commit: [`d9388998a6611b678fad9447488ab60d90421de8`](https://github.com/NixOS/nixpkgs/commit/d9388998a6611b678fad9447488ab60d90421de8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9388998a6611b678fad9447488ab60d90421de8..pull/522151/head))
+Merge: [`d83b8b67a73634ad49384328df6d02bb1fe350c9`](https://github.com/NixOS/nixpkgs/commit/d83b8b67a73634ad49384328df6d02bb1fe350c9)
 
-Logs: https://github.com/tree-sapii/nixpkgs-review-gha/actions/runs/27449114295/attempts/1
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/27459714169/attempts/1
 
 ---
 ### `x86_64-linux`
+:x: 1 package failed to build:
 
-  :x: 3 packages failed to build:
-
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.wasm
-
-  :white_check_mark: 11 packages built:
-
-- ghidra
-- ghidra-bin
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-
----
-### `aarch64-linux`
-
-  :x: 3 packages failed to build:
-
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.wasm
-
-  :white_check_mark: 11 packages built:
-
-- ghidra
-- ghidra-bin
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ghidra-bin
-- ghidra-extensions.ghidraninja-ghidra-scripts
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 12 packages failed to build:
-
-- ghidra
-- ghidra-extensions.findcrypt
-- ghidra-extensions.ghidra-delinker-extension
-- ghidra-extensions.ghidra-firmware-utils
-- ghidra-extensions.ghidra-golanganalyzerextension
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.kaiju
-- ghidra-extensions.lightkeeper
-- ghidra-extensions.machinelearning
-- ghidra-extensions.ret-sync
-- ghidra-extensions.sleighdevtools
-- ghidra-extensions.wasm
-
-  :white_check_mark: 2 packages built:
-
-- ghidra-bin
-- ghidra-extensions.ghidraninja-ghidra-scripts
+- iqmol
