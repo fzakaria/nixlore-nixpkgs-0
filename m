@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sonos-websocket: 0.1.3 -> 0.2.0
-Date: Sat, 13 Jun 2026 15:07:32 +0000
-Message-ID: <531362.c4698895923@nixpkgs.nixlore.dev>
-In-Reply-To: <531362@nixpkgs.nixlore.dev>
-References: <531362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asana: 5.2.4 -> 5.5.1
+Date: Sat, 13 Jun 2026 15:08:10 +0000
+Message-ID: <531344.c4698897611@nixpkgs.nixlore.dev>
+In-Reply-To: <531344@nixpkgs.nixlore.dev>
+References: <531344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531362#issuecomment-4698895923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531344#issuecomment-4698897611
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Command: `nixpkgs-review pr 531362`
-Commit: [`fcadc5e1ce96516a8d169068e5a2b2f48c31c9fb`](https://github.com/NixOS/nixpkgs/commit/fcadc5e1ce96516a8d169068e5a2b2f48c31c9fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fcadc5e1ce96516a8d169068e5a2b2f48c31c9fb..pull/531362/head))
-Merge: [`844b5f5e14dddfd83ce4cb514c8ee0d638565aee`](https://github.com/NixOS/nixpkgs/commit/844b5f5e14dddfd83ce4cb514c8ee0d638565aee)
+Command: `nixpkgs-review pr 531344`
+Commit: [`58807d5d1a97013deb850c5002a433d6169217bd`](https://github.com/NixOS/nixpkgs/commit/58807d5d1a97013deb850c5002a433d6169217bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58807d5d1a97013deb850c5002a433d6169217bd..pull/531344/head))
+Merge: [`cd3d2f5f13af0d977dd0be142e51bb466e6ddfff`](https://github.com/NixOS/nixpkgs/commit/cd3d2f5f13af0d977dd0be142e51bb466e6ddfff)
 
 Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27470266076/attempts/1
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27470304868/attempts/1
 
 Download packages from cache:
 
@@ -33,11 +33,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/8q9jg68c7vf21667kid3n57pps9aakqc-homeassistant-test-sonos-2026.6.2 \
-  /nix/store/2n4181anlgzmq5h32xyq79f3pqk8w8ay-python3.13-sonos-websocket-0.2.0 \
-  /nix/store/njps7739sfy9a6mdni3z6xvifcrkm790-python3.14-sonos-websocket-0.2.0-dist \
-  /nix/store/qpxscg939bl5f3j5i0x14yzf7krax36y-python3.13-sonos-websocket-0.2.0-dist \
-  /nix/store/b0cbc7a6rwywx2fnb5kmsmaxr7dgzl3s-python3.14-sonos-websocket-0.2.0
+  /nix/store/nnvn1lvlj0zl5l5f2xs79zqj6id0xm9n-python3.14-asana-5.2.5 \
+  /nix/store/i7yv0nvkw942bza273gpw3irh3wm6zgp-python3.14-asana-5.2.5-dist \
+  /nix/store/abdmlf67623q42rzig6g6kzrcrczxxfi-python3.13-asana-5.2.5-dist \
+  /nix/store/hkqymzvh1yhjy5bzy7axlvr4m1ydiwfk-python3.13-asana-5.2.5
 ```
 - `aarch64-linux`
 ```shell
@@ -47,11 +46,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/gis4xqkqpj2m8sx16fbkcdf0l29715si-python3.14-sonos-websocket-0.2.0 \
-  /nix/store/2j5mrm1ixm29vra9pgsjg876minp1imn-python3.14-sonos-websocket-0.2.0-dist \
-  /nix/store/fwginx9zfsmywgzyznicnqcm9i1ffyiv-homeassistant-test-sonos-2026.6.2 \
-  /nix/store/z4wxzvfsz7dsxzqianz9fwqx53i5fn2m-python3.13-sonos-websocket-0.2.0-dist \
-  /nix/store/jhb2csy826rxjyv9hi9vzgi3ni9yal9a-python3.13-sonos-websocket-0.2.0
+  /nix/store/9znrp3nc8nk34zxifx82gfv2y05sjpls-python3.13-asana-5.2.5 \
+  /nix/store/irmpk3s9129k5xgqidvrpdnjrvm5c2vn-python3.13-asana-5.2.5-dist \
+  /nix/store/8r9bz38pwqgi92v5171s09f9fiiaw9ky-python3.14-asana-5.2.5-dist \
+  /nix/store/k5kxpjl7fhwc9c9hl7ig239n2g2n4fbb-python3.14-asana-5.2.5
 ```
 - `x86_64-darwin`
 ```shell
@@ -61,10 +59,10 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/ldp730r423j0dwvyr1717bwr5zhc734m-python3.14-sonos-websocket-0.2.0-dist \
-  /nix/store/k59fimkfwp8mbqzb4bi02m4vpv9yq7ip-python3.14-sonos-websocket-0.2.0 \
-  /nix/store/h7l3qwpym10l20i8h3n82cra1pyq9a1w-python3.13-sonos-websocket-0.2.0-dist \
-  /nix/store/zqgfdi8i49sj300368rfxmsb7g5j7lp5-python3.13-sonos-websocket-0.2.0
+  /nix/store/9yw11i67518c0szhzmkny6zf2hp4hy9k-python3.14-asana-5.2.5 \
+  /nix/store/90fnygplvilfgllnw2226n6h68i82iqg-python3.13-asana-5.2.5 \
+  /nix/store/jmcl9s381sxscjvybdby646sd1jrgs60-python3.14-asana-5.2.5-dist \
+  /nix/store/wal3w0bz2vknk1ir86jpb98q2k4gzclq-python3.13-asana-5.2.5-dist
 ```
 - `aarch64-darwin`
 ```shell
@@ -74,37 +72,35 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/9xdqf5j55mxqk5l483svl926sk9p9gcb-python3.14-sonos-websocket-0.2.0 \
-  /nix/store/8dwvmsfx2l54xa992vd2cxjh4kwhnfxn-python3.14-sonos-websocket-0.2.0-dist \
-  /nix/store/0fdh2yncx9aw7z688a7w7xy2v3xwd1y3-python3.13-sonos-websocket-0.2.0 \
-  /nix/store/3ah8f8vbmzxgs9828373bddrs9dy5x1f-python3.13-sonos-websocket-0.2.0-dist
+  /nix/store/nv8rrmz5k89v4qvh6mq7lmkrqvpjck2p-python3.14-asana-5.2.5 \
+  /nix/store/p7b02vfmcz0hy5knafnf4ivh8n8vbq82-python3.14-asana-5.2.5-dist \
+  /nix/store/5lbvh80nf29ld77sx31m2qw9g9b30vy8-python3.13-asana-5.2.5-dist \
+  /nix/store/39lv1w7p7gmrs4g5fj1mg0j5z1idmv7s-python3.13-asana-5.2.5
 ```
 ---
 ### `x86_64-linux`
-:white_check_mark: 3 packages built:
+:white_check_mark: 2 packages built:
 
-- python313Packages.sonos-websocket
-- python314Packages.sonos-websocket
-- tests.home-assistant-components.sonos
+- python313Packages.asana
+- python314Packages.asana
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 3 packages built:
+:white_check_mark: 2 packages built:
 
-- python313Packages.sonos-websocket
-- python314Packages.sonos-websocket
-- tests.home-assistant-components.sonos
+- python313Packages.asana
+- python314Packages.asana
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 :white_check_mark: 2 packages built:
 
-- python313Packages.sonos-websocket
-- python314Packages.sonos-websocket
+- python313Packages.asana
+- python314Packages.asana
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 2 packages built:
 
-- python313Packages.sonos-websocket
-- python314Packages.sonos-websocket
+- python313Packages.asana
+- python314Packages.asana
