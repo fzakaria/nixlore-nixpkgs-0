@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efficient-compression-tool: fix segfault with gcc15
-Date: Fri, 12 Jun 2026 13:48:26 +0000
-Message-ID: <517041.c4691865120@nixpkgs.nixlore.dev>
-In-Reply-To: <517041@nixpkgs.nixlore.dev>
-References: <517041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.bmewburn.vscode-intelephense-client: 1.16.5 -> 1.18.4
+Date: Sat, 13 Jun 2026 17:11:37 +0000
+Message-ID: <516559.merged.1781370697@nixpkgs.nixlore.dev>
+In-Reply-To: <516559@nixpkgs.nixlore.dev>
+References: <516559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517041#issuecomment-4691865120
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516559
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531038
+Merged into master as 2f3c1a65d2f3d28eb612bd01a05df0bfd437bf6e.
