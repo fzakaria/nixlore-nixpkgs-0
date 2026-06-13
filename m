@@ -1,17 +1,32 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "DPDmancul" <DPDmancul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergohaven-entropy: init at 0.3.1
-Date: Sat, 13 Jun 2026 21:05:25 +0000
-Message-ID: <531390.c4699789920@nixpkgs.nixlore.dev>
-In-Reply-To: <531390@nixpkgs.nixlore.dev>
-References: <531390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gcr-ssh-agent: fix env SSH_AUTH_SOCK
+Date: Sat, 13 Jun 2026 21:08:12 +0000
+Message-ID: <531473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531390#issuecomment-4699789920
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531473
+X-GitHub-Login: DPDmancul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing those up. The issue is that, unlike vial, entropy just isn't proven software yet: through no fault of its own it hasn't attracted enough attention to show us that it would be worth the very real build and caching costs. You are of course welcome to become a maintainer of vial and work on fixing its issues, should you desire to.
+The `SSH_AUTH_SOCK` environment variable was not set, and so the ssh agent was not invoked when needed.
 
-On an unrelated note.. Apologies if I've read this wrong, but I get the impression you might be using some level of AI in your messages. Is this the case? If so, please make sure you've read our AI policy (linked in the PR template you filled out.), especially if you've used it for code.
+This fix is inspired by [nixos/modules/programs/ssh.nix (line 400)](https://github.com/NixOS/nixpkgs/blob/a0374025a863d007d98e3297f6aa46cc3141c2f0/nixos/modules/programs/ssh.nix#L400).
+
+## Things done
+
+Not applicable steps are crossed out.
+
+- [X] changes are backward compatible
+- [ ] ~~removed options are declared with `mkRemovedOptionModule`~~
+- [ ] ~~changes that are not backward compatible are documented in release notes~~
+- [x] module tests succeed on x86_64-linux
+- [ ] ~~options types are appropriate~~
+- [ ] ~~options description is set~~
+- [ ] ~~options example is provided~~
+- [ ] ~~documentation affected by the changes is updated~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531473
+base-commit: d788c73c0f412c477ce143f5e85f6b37145cc624
