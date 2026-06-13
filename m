@@ -1,19 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy-server: 0.19.18 -> 0.19.19
-Date: Sat, 13 Jun 2026 21:23:37 +0000
-Message-ID: <531402.c4699833912@nixpkgs.nixlore.dev>
-In-Reply-To: <531402@nixpkgs.nixlore.dev>
-References: <531402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvibrant: 1.2.0-unstable-595.58.03 -> 1.2.1-unstable-610.43.02
+Date: Sat, 13 Jun 2026 21:27:14 +0000
+Message-ID: <531233.merged.1781386034@nixpkgs.nixlore.dev>
+In-Reply-To: <531233@nixpkgs.nixlore.dev>
+References: <531233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531402#issuecomment-4699833912
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error seems completely unrelated
-
-rm: cannot remove '/nix/store/
-
-It didn't copy everything, but its an .so file that doesnt exist on Darwin builds
+Merged into master as 1d35258b56e3653b87512a334a557a5599104047.
