@@ -1,24 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pope" <pope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-mcp: fix readonly profile destination
-Date: Sat, 13 Jun 2026 21:17:16 +0000
-Message-ID: <525695.rc3408620300@nixpkgs.nixlore.dev>
-In-Reply-To: <525695.patch.e18cf3abea0e@nixpkgs.nixlore.dev>
-References: <525695@nixpkgs.nixlore.dev> <525695.patch.e18cf3abea0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: fix command sandbox on Linux
+Date: Sat, 13 Jun 2026 22:12:44 +0000
+Message-ID: <526033.c4699946851@nixpkgs.nixlore.dev>
+In-Reply-To: <526033@nixpkgs.nixlore.dev>
+References: <526033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525695#discussion_r3408620300
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526033#issuecomment-4699946851
+X-GitHub-Login: pope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
-> @@ -38,7 +38,8 @@ buildNpmPackage rec {
->  
->      wrapProgram $out/bin/playwright-mcp \
->        --set PLAYWRIGHT_BROWSERS_PATH ${playwright-driver.browsers} \
-> -      --set-default PLAYWRIGHT_MCP_BROWSER chromium
-> +      --set-default PLAYWRIGHT_MCP_BROWSER chromium \
-> +      --run 'if [ -z "$PLAYWRIGHT_MCP_USER_DATA_DIR" ]; then PLAYWRIGHT_MCP_USER_DATA_DIR="$(mktemp -d -t mcp-pw-XXXXXX)"; export PLAYWRIGHT_MCP_USER_DATA_DIR; trap "rm -rf \"$PLAYWRIGHT_MCP_USER_DATA_DIR\"" EXIT; fi'
+Sorry for a drive-by comment, but if we just need glibc, could that be added to the $PATH instead of the whole store? 
 
-Is it useful to keep this after shutdown? maybe we should instead use XDG_CACHE_DIR?
+I have an intuition that giving it /nix/store and letting it find random things could also be a source of bugs/unexpected behavior (like having an expected version of something in my real $PATH, but agy picks some random path. Though I could very well not be grokking how it all comes together.
+
+ Also, how can I reproduce the bug to help validate the bug is fixed?
