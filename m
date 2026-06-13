@@ -1,32 +1,42 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bazelisk: add hythera as maintainer
-Date: Sat, 13 Jun 2026 12:57:46 +0000
-Message-ID: <531358.patch.daf7407e4e6c@nixpkgs.nixlore.dev>
-In-Reply-To: <531358@nixpkgs.nixlore.dev>
-References: <531358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-cli: 0.15.5 -> 1.0.8
+Date: Sat, 13 Jun 2026 12:59:01 +0000
+Message-ID: <531352.c4698586740@nixpkgs.nixlore.dev>
+In-Reply-To: <531352@nixpkgs.nixlore.dev>
+References: <531352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531358/commits/daf7407e4e6c47660cb6b1820dbf53da8317e51c
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531352#issuecomment-4698586740
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazelisk/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bazelisk/package.nix b/pkgs/by-name/ba/bazelisk/package.nix
-index d8690b890fcb..31ce4fda2dc3 100644
---- a/pkgs/by-name/ba/bazelisk/package.nix
-+++ b/pkgs/by-name/ba/bazelisk/package.nix
-@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/bazelbuild/bazelisk";
-     changelog = "https://github.com/bazelbuild/bazelisk/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      hythera
-+    ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531352`
+Commit: [`e35c3ceffae739852f282364a1e98485330802e5`](https://github.com/NixOS/nixpkgs/commit/e35c3ceffae739852f282364a1e98485330802e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e35c3ceffae739852f282364a1e98485330802e5..pull/531352/head))
+Merge: [`caec833942abd9165b40b0f4e9da352b96003ffa`](https://github.com/NixOS/nixpkgs/commit/caec833942abd9165b40b0f4e9da352b96003ffa)
+
+Triggered by @debtquity (225436867)
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/27467274072/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- stalwart-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stalwart-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- stalwart-cli
