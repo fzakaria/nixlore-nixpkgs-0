@@ -1,51 +1,55 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "Rexiel Scarlet" <37258415+Rexcrazy804@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishPlugins.done: include jq dependency
-Date: Sat, 13 Jun 2026 08:57:55 +0000
-Message-ID: <531287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishPlugins.done: include jq dependency
+Date: Sat, 13 Jun 2026 08:57:56 +0000
+Message-ID: <531287.patch.7efec6ef948d@nixpkgs.nixlore.dev>
+In-Reply-To: <531287@nixpkgs.nixlore.dev>
+References: <531287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531287/commits/7efec6ef948d00da99255b678b862bc14c119a51
 X-GitHub-Login: Rexcrazy804
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added jq dependency
 added self to maintainers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531287
-base-commit: 87c14e67d05ccb8ea8a34a912c19d059a0c2d4df
+ pkgs/shells/fish/plugins/done.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/shells/fish/plugins/done.nix b/pkgs/shells/fish/plugins/done.nix
+index 5f0fd672adf6..bc580f35e396 100644
+--- a/pkgs/shells/fish/plugins/done.nix
++++ b/pkgs/shells/fish/plugins/done.nix
+@@ -3,6 +3,7 @@
+   buildFishPlugin,
+   fetchFromGitHub,
+   fishtape,
++  jq,
+ }:
+ 
+ buildFishPlugin rec {
+@@ -16,6 +17,12 @@ buildFishPlugin rec {
+     hash = "sha256-GZ1ZpcaEfbcex6XvxOFJDJqoD9C5out0W4bkkn768r0=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace conf.d/done.fish \
++      --replace-fail " jq " " ${lib.getExe jq} " \
++      --replace-fail "and type -q jq" "and type -q ${lib.getExe jq}"
++  '';
++
+   checkPlugins = [ fishtape ];
+   checkPhase = ''
+     fishtape test/done.fish
+@@ -25,6 +32,9 @@ buildFishPlugin rec {
+     description = "Automatically receive notifications when long processes finish";
+     homepage = "https://github.com/franciscolourenco/done";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.malo ];
++    maintainers = with lib.maintainers; [
++      malo
++      rexies
++    ];
+   };
+ }
