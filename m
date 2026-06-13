@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jitsi-meet-prosody: 1.0.8737 -> 1.0.9365
-Date: Mon, 25 May 2026 17:17:50 +0000
-Message-ID: <448130.c4535973360@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 01:46:01 +0000
+Message-ID: <448130.c4697030022@nixpkgs.nixlore.dev>
 In-Reply-To: <448130@nixpkgs.nixlore.dev>
 References: <448130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448130#issuecomment-4535973360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448130#issuecomment-4697030022
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,7 +33,7 @@ meta.homepage for jitsi-meet-prosody is: https://github.com/jitsi/jitsi-meet/
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 1.0.9222 in filename of file in /nix/store/15vdg86wlhqm8jacxm84qm2x6pj4915a-jitsi-meet-prosody-1.0.9222
+- found 1.0.9268 in filename of file in /nix/store/6fzqk2i63133lr5kmgrkgwpnwblikzaw-jitsi-meet-prosody-1.0.9268
 
 ---
 
@@ -52,7 +52,7 @@ jitsi-meet-prosody
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/15vdg86wlhqm8jacxm84qm2x6pj4915a-jitsi-meet-prosody-1.0.9222 \
+nix-store -r /nix/store/6fzqk2i63133lr5kmgrkgwpnwblikzaw-jitsi-meet-prosody-1.0.9268 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A jitsi-meet-prosody https://github.com/r-ryantm/nixpkgs/archive/ba3419faee51d02dda6f386bd11cf38377791ab0.tar.gz
+nix-build -A jitsi-meet-prosody https://github.com/r-ryantm/nixpkgs/archive/c3419bcd1f51b655294e65b12d751d169213ed37.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/ba3419faee51d02dda6f386bd11cf38377791ab0#jitsi-meet-prosody
+nix build github:r-ryantm/nixpkgs/c3419bcd1f51b655294e65b12d751d169213ed37#jitsi-meet-prosody
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/15vdg86wlhqm8jacxm84qm2x6pj4915a-jitsi-meet-prosody-1.0.9222
-ls -la /nix/store/15vdg86wlhqm8jacxm84qm2x6pj4915a-jitsi-meet-prosody-1.0.9222/bin
+ls -la /nix/store/6fzqk2i63133lr5kmgrkgwpnwblikzaw-jitsi-meet-prosody-1.0.9268
+ls -la /nix/store/6fzqk2i63133lr5kmgrkgwpnwblikzaw-jitsi-meet-prosody-1.0.9268/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `ba3419faee51d02dda6f386bd11cf38377791ab0`
+Commit: `c3419bcd1f51b655294e65b12d751d169213ed37`
 
 ---
 ### `x86_64-linux`
