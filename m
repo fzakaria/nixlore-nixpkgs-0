@@ -1,49 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.temporalio: 1.27.2 -> 1.28.0
-Date: Sat, 13 Jun 2026 04:28:25 +0000
-Message-ID: <531234.patch.ab44759955d8@nixpkgs.nixlore.dev>
-In-Reply-To: <531234@nixpkgs.nixlore.dev>
-References: <531234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] veracrypt: 1.26.24 -> 1.26.29
+Date: Sat, 13 Jun 2026 04:30:29 +0000
+Message-ID: <531141.c4697497776@nixpkgs.nixlore.dev>
+In-Reply-To: <531141@nixpkgs.nixlore.dev>
+References: <531141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531234/commits/ab44759955d8b1185e0e2b785f7d394942c33c14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531141#issuecomment-4697497776
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/temporalio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result for [#531141](https://github.com/NixOS/nixpkgs/pull/531141)
 
-diff --git a/pkgs/development/python-modules/temporalio/default.nix b/pkgs/development/python-modules/temporalio/default.nix
-index 1a05b9974c44..d51ed92be55d 100644
---- a/pkgs/development/python-modules/temporalio/default.nix
-+++ b/pkgs/development/python-modules/temporalio/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "temporalio";
--  version = "1.27.2";
-+  version = "1.28.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     repo = "sdk-python";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-AwWcZJlYysGfNuhM2jgCWoT1MblNt6oof4/uMOsdCMk=";
-+    hash = "sha256-1Lztl2e9aQgqJPZQqdMTO0mVaPaZDa8w7psiUGh5EbA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-       src
-       cargoRoot
-       ;
--    hash = "sha256-aWceWxm53DbFv9O7jboPv0oSnRbVx6tObSTlD28fIHc=";
-+    hash = "sha256-HQrayXfpsyGfX9GSp+FukMic/UGTExsw2a0n1oymOac=";
-   };
- 
-   cargoRoot = "temporalio/bridge";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 531141`
+Commit: [`f4850dda607b49e2f1d1193fb7fa2a0eba004a50`](https://github.com/NixOS/nixpkgs/commit/f4850dda607b49e2f1d1193fb7fa2a0eba004a50) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4850dda607b49e2f1d1193fb7fa2a0eba004a50..pull/531141/head))
+Merge: [`a512cb296162b31f300ec9604ebda3e4d32724fb`](https://github.com/NixOS/nixpkgs/commit/a512cb296162b31f300ec9604ebda3e4d32724fb)
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/27456433536
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- veracrypt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- veracrypt
