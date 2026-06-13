@@ -1,41 +1,15 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limine{,-full}: 12.3.2 -> 12.3.3
-Date: Sat, 13 Jun 2026 00:10:58 +0000
-Message-ID: <531196.patch.c9f98fc507ab@nixpkgs.nixlore.dev>
-In-Reply-To: <531196@nixpkgs.nixlore.dev>
-References: <531196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numactl: 2.0.18 -> 2.0.19, adopt
+Date: Sat, 13 Jun 2026 00:11:08 +0000
+Message-ID: <531190.reopened.1781309468@nixpkgs.nixlore.dev>
+In-Reply-To: <531190@nixpkgs.nixlore.dev>
+References: <531190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531196/commits/c9f98fc507ab2993f42f9f03a3bf7fa0aa3cd424
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531190
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Limine-Bootloader/Limine/releases/tag/v12.3.3
-Diff: https://github.com/Limine-Bootloader/Limine/compare/v12.3.2...v12.3.3
----
- pkgs/by-name/li/limine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-index 885c64f795f8..6296234c02df 100644
---- a/pkgs/by-name/li/limine/package.nix
-+++ b/pkgs/by-name/li/limine/package.nix
-@@ -47,14 +47,14 @@ in
- # as bootloader for various platforms and corresponding binary and helper files.
- stdenv.mkDerivation (finalAttrs: {
-   pname = "limine";
--  version = "12.3.2";
-+  version = "12.3.3";
- 
-   # We don't use the Git source but the release tarball, as the source has a
-   # `./bootstrap` script performing network access to download resources.
-   # Packaging that in Nix is very cumbersome.
-   src = fetchurl {
-     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
--    hash = "sha256-xQUoMQbq3fpbvFbYwbHPMz0SZU3LN/gOaF01duhwKGU=";
-+    hash = "sha256-8aUp2lzVClyje6WHMTOnuOclhLEn1zMf6U5VTl5gEvc=";
-   };
- 
-   enableParallelBuilding = true;
+Reopened.
