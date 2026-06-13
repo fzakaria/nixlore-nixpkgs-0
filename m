@@ -1,29 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Sat, 13 Jun 2026 20:50:40 +0000
-Message-ID: <523179.rc3408590895@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 20:56:59 +0000
+Message-ID: <523179.rc3408598138@nixpkgs.nixlore.dev>
 In-Reply-To: <523179.r4432123946@nixpkgs.nixlore.dev>
 References: <523179@nixpkgs.nixlore.dev> <523179.r4432123946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408590895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408598138
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beat-this/default.nix b/pkgs/development/python-modules/beat-this/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/development/python-modules/nnaudio/default.nix b/pkgs/development/python-modules/nnaudio/default.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +    };
-> +    small0Ckpt = fetchurl {
-> +      url = "https://cloud.cp.jku.at/public.php/dav/files/7ik4RrBKTS273gp/small0.ckpt";
-> +      hash = "sha256-YHS+LE1JDF9hAfzDdKHscq6TRW4ju2AZeDuEn13H1Hs=";
-> +    };
-> +  };
+> +  pname = "nnaudio";
+> +  version = "0.3.4";
+> +  pyproject = true;
 > +
-> +  meta = {
+> +  src = fetchFromGitHub {
+> +    owner = "KinWaiCheuk";
+> +    repo = "nnAudio";
+> +    rev = "e77d9f874cf37b273f44f68aefbd32fb0b979912";
 
-meta.changelog
-
-https://github.com/CPJKU/beat_this/blob/main/CHANGELOG.md
+file an issue upstream about creating tags
