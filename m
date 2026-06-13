@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgsodium: 3.1.9 -> 3.1.11
-Date: Sat, 13 Jun 2026 03:15:57 +0000
-Message-ID: <531220.patch.6831b4b82c70@nixpkgs.nixlore.dev>
-In-Reply-To: <531220@nixpkgs.nixlore.dev>
-References: <531220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-language-server: 0.14.28 -> 0.14.29
+Date: Sat, 13 Jun 2026 03:18:03 +0000
+Message-ID: <531212.c4697295487@nixpkgs.nixlore.dev>
+In-Reply-To: <531212@nixpkgs.nixlore.dev>
+References: <531212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531220/commits/6831b4b82c706d3d9246f31c5d130e56c8ac51fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531212#issuecomment-4697295487
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgsodium.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/pgsodium.nix b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-index 7c825eaafdf7..9504f8c4edb1 100644
---- a/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgsodium.nix
-@@ -10,13 +10,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgsodium";
--  version = "3.1.9";
-+  version = "3.1.11";
- 
-   src = fetchFromGitHub {
-     owner = "michelp";
-     repo = "pgsodium";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y8xL3PxF1GQV1JIgolMI1e8oGcUvWAgrPv84om7wKP8=";
-+    hash = "sha256-2Hv4rc7Q0jdd112KRm7SsdfAzFDSC8LYIDAObuA7yUg=";
-   };
- 
-   buildInputs = [
+It builds on my system but i am not sure why nixpkgs review doesnt
+```
+tailwindcss-language-server> /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/lib/tailwindcss-language-server/packages/tailwindcss-language-service/node_modules/.bin/vitest: interpreter directive changed from "#!/bin/sh" to "/nix/store/gik3rh1vz2jlgnifb9dh6vc6sxwwz9jj-bash-5.3p9/bin/sh"
+tailwindcss-language-server> /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/lib/tailwindcss-language-server/packages/tailwindcss-language-service/node_modules/.bin/semver: interpreter directive changed from "#!/bin/sh" to "/nix/store/gik3rh1vz2jlgnifb9dh6vc6sxwwz9jj-bash-5.3p9/bin/sh"
+tailwindcss-language-server> /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/lib/tailwindcss-language-server/packages/tailwindcss-language-service/node_modules/.bin/installServerIntoExtension: interpreter directive changed from "#!/bin/sh" to "/nix/store/gik3rh1vz2jlgnifb9dh6vc6sxwwz9jj-bash-5.3p9/bin/sh"
+tailwindcss-language-server> /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/lib/tailwindcss-language-server/packages/tailwindcss-language-service/node_modules/.bin/tsc: interpreter directive changed from "#!/bin/sh" to "/nix/store/gik3rh1vz2jlgnifb9dh6vc6sxwwz9jj-bash-5.3p9/bin/sh"
+tailwindcss-language-server> stripping (with command strip and flags -S -p) in  /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/lib /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/bin
+tailwindcss-language-server> making symlink relative: /nix/store/s8fcghgy3h0h9b0z2911hd13dpwbwd55-tailwindcss-language-server-0.14.29/bin/tailwindcss-language-server
+┏━ Dependency Graph:
+┃ ✔ tailwindcss-language-server-0.14.29 ⏱ 33s
+┣━━━ Builds
+┗━ ∑ ⏵ 0 │ ✔ 1 │ ⏸ 0 │ Finished at 23:15:40 after 44s
+```
