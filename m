@@ -1,64 +1,50 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: remove openssl_1_1, mark as broken with RS3
-Date: Sat, 13 Jun 2026 09:51:33 +0000
-Message-ID: <531289.c4698176631@nixpkgs.nixlore.dev>
-In-Reply-To: <531289@nixpkgs.nixlore.dev>
-References: <531289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.47.2->0.47.4
+Date: Sat, 13 Jun 2026 09:51:35 +0000
+Message-ID: <531311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531289#issuecomment-4698176631
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531311
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indeed, RS3 itself does not work without it. What would this mean for its users, they have to pin it to an older nixpkgs version?
+Fixes #531280
 
-Yes, here is a quick snippets for users who are unsure how to do that, but feel free to ask for additional help:
+## Things done
 
-with flakes
-```nix
-# file: flake.nix
-{
-  inputs.nixpkgs-bolt-launcher.url = "github:NixOS/nixpkgs/nixos-26.05";
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable"; # or the latest stable, currently nixos-26.05
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-  outputs =
-    { nixpkgs-bolt-launcher, nixpkgs, ... }@inputs:
-    {
-      nixosConfigurations.yourSystem = nixpkgs.lib.nixosSystem {
-        modules = [
-          ./configuration.nix
-          ./hardware-configuration.nix
-        ];
-        specialArgs = { inherit inputs; };
-      };
-    };
-}
-```
-```nix
-# file: configuration.nix
-{ inputs, pkgs, ... }:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-{
-  nixpkgs.overlays = [
-    (final: prev: {
-      bolt-launcher =
-        let
-          pkgs-bolt-launcher = import inputs.nixpkgs-bolt-launcher {
-            inherit (pkgs.stdenv.hostPlatform) system;
-            config.permittedInsecurePackages = [
-              "openssl-1.1.1w"
-            ];
-          };
-        in
-        pkgs-bolt-launcher.bolt-launcher;
-    })
-  ];
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-  environment.systemPackages = with pkgs; [
-    (bolt-launcher.override { enableRS3 = true; })
-  ];
-}
-```
-Also if RS3 is used by many people with Nix, someone should consider maintaining it outside nixpkgs with the old `openssl_1_1` for example in their own [NUR](https://github.com/nix-community/nur).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531311
+base-commit: 0ac6f87c1921676ff384009800429350cf0ef91b
