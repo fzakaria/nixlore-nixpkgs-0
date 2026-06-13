@@ -1,29 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] melos: 7.8.1 -> 7.8.2
-Date: Sat, 13 Jun 2026 07:35:05 +0000
-Message-ID: <531266.c4697882647@nixpkgs.nixlore.dev>
-In-Reply-To: <531266@nixpkgs.nixlore.dev>
-References: <531266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgsodium: 3.1.9 -> 3.1.11
+Date: Sat, 13 Jun 2026 07:39:45 +0000
+Message-ID: <531220.c4697892600@nixpkgs.nixlore.dev>
+In-Reply-To: <531220@nixpkgs.nixlore.dev>
+References: <531220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531266#issuecomment-4697882647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531220#issuecomment-4697892600
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hatch01 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: hatch01 is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 531220`
+Commit: `6831b4b82c706d3d9246f31c5d130e56c8ac51fe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgsodium
+- postgresql15Packages.pgsodium
+- postgresql16Packages.pgsodium
+- postgresqlPackages.pgsodium (postgresql17Packages.pgsodium)
+- postgresql18Packages.pgsodium
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgsodium
+- postgresql15Packages.pgsodium
+- postgresql16Packages.pgsodium
+- postgresqlPackages.pgsodium (postgresql17Packages.pgsodium)
+- postgresql18Packages.pgsodium
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgsodium
+- postgresql15Packages.pgsodium
+- postgresql16Packages.pgsodium
+- postgresqlPackages.pgsodium (postgresql17Packages.pgsodium)
+- postgresql18Packages.pgsodium
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.pgsodium
+- postgresql15Packages.pgsodium
+- postgresql16Packages.pgsodium
+- postgresqlPackages.pgsodium (postgresql17Packages.pgsodium)
+- postgresql18Packages.pgsodium
