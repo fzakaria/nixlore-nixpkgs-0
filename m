@@ -1,15 +1,24 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parselmouth: disable test
-Date: Sat, 13 Jun 2026 19:00:21 +0000
-Message-ID: <531421.c4699482334@nixpkgs.nixlore.dev>
-In-Reply-To: <531421@nixpkgs.nixlore.dev>
-References: <531421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] forgejo-runner: 12.10.2 -> 12.11.1
+Date: Sat, 13 Jun 2026 19:00:22 +0000
+Message-ID: <531443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531421#issuecomment-4699482334
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What test don't build? Do we need to disable all tests?
+Bot-based backport to `release-26.05`, triggered by a label in #531433.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531443
+base-commit: bd5fbac0513837a8ee03fa0b4d7df2c64caef59c
