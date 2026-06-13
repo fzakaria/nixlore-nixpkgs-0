@@ -1,15 +1,34 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.plover: fix plover_build_utils for GUI plugins
-Date: Sat, 13 Jun 2026 19:35:07 +0000
-Message-ID: <531389.c4699568384@nixpkgs.nixlore.dev>
-In-Reply-To: <531389@nixpkgs.nixlore.dev>
-References: <531389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-viewer: 3.34 -> 3.35
+Date: Sat, 13 Jun 2026 19:37:53 +0000
+Message-ID: <531165.c4699575157@nixpkgs.nixlore.dev>
+In-Reply-To: <531165@nixpkgs.nixlore.dev>
+References: <531165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531389#issuecomment-4699568384
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531165#issuecomment-4699575157
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I adjusted `python3Packages.plover-combo`'s import test to test the module that provides the Plover entry points, so that all provided modules will get covered under the import tests (directly or indirectly).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531165`
+Commit: `852fa1bf52e20c39714d19ae03760d5db9ebb6f6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpu-viewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gpu-viewer
