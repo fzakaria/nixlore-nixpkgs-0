@@ -1,19 +1,21 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "vojkovic" <vojkovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
-Date: Fri, 12 Jun 2026 20:47:17 +0000
-Message-ID: <511880.c4695325620@nixpkgs.nixlore.dev>
-In-Reply-To: <511880@nixpkgs.nixlore.dev>
-References: <511880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-04-11 -> 0-unstable-2026-05-16
+Date: Sat, 13 Jun 2026 04:06:01 +0000
+Message-ID: <512020.c4697429929@nixpkgs.nixlore.dev>
+In-Reply-To: <512020@nixpkgs.nixlore.dev>
+References: <512020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4695325620
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512020#issuecomment-4697429929
+X-GitHub-Login: vojkovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I raised 2 pull requests -- #530899 and #530918 -- as these will help operators to migrate off of `0.15.x` to `0.16.x`.
+@SuperSandro2000 @999eagle - Can you please fix the version string? SearXNG doesn't use preceding 0s in the month.
 
-Regarding the stalwart module, would this be a good time to get rid of all of the backwards compatibility? `0.16.x` will essentially be incompatible with `0.15.x` and force operators to start fresh anyways. Plus this will make maintaining the module easier.
+i.e. `2026.05.16+dce3bb69`, the normal version string would be `2026.5.16+dce3bb69`.
 
-https://github.com/NixOS/nixpkgs/blob/84625eceb7d6b9b341945a0a742a1710cd029281/nixos/modules/services/mail/stalwart.nix#L11-L14
+I noticed this issue in https://github.com/searxng/searx-instances/issues/734#issuecomment-4693431773
+
+It should be a small change in how you generate VERSION_STRING in version_frozen.py.
