@@ -1,13 +1,13 @@
-From: "ljxfstorm" <ljxfstorm@users.noreply.github.com>
+From: "mikaeladev" <mikaeladev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gemini-cli-bin: 0.42.0 -> 0.53.0 and deprecate
-Date: Sat, 13 Jun 2026 06:21:58 +0000
-Message-ID: <527065.c4697728234@nixpkgs.nixlore.dev>
-In-Reply-To: <527065@nixpkgs.nixlore.dev>
-References: <527065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stellar-core: 26.1.0 -> 27.0.0, disable flaky PostgreSQL test
+Date: Sat, 13 Jun 2026 07:05:37 +0000
+Message-ID: <527392.c4697818838@nixpkgs.nixlore.dev>
+In-Reply-To: <527392@nixpkgs.nixlore.dev>
+References: <527392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527065#issuecomment-4697728234
-X-GitHub-Login: ljxfstorm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527392#issuecomment-4697818838
+X-GitHub-Login: mikaeladev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Command: `nixpkgs-review pr 527065`
-Commit: [`b4a220b0b2fe5414009baad4640b3142755ccc6b`](https://github.com/NixOS/nixpkgs/commit/b4a220b0b2fe5414009baad4640b3142755ccc6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4a220b0b2fe5414009baad4640b3142755ccc6b..pull/527065/head))
-Merge: [`14345f496acffaad7c8b10ccadc5c0d4fde29ac5`](https://github.com/NixOS/nixpkgs/commit/14345f496acffaad7c8b10ccadc5c0d4fde29ac5)
+Command: `nixpkgs-review pr 527392`
+Commit: [`cb960045a04485141c5bf386c7c213d1d558ae1f`](https://github.com/NixOS/nixpkgs/commit/cb960045a04485141c5bf386c7c213d1d558ae1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb960045a04485141c5bf386c7c213d1d558ae1f..pull/527392/head))
+Merge: [`b6fb7025488842dcbbc89d4b1cb96f5ceeef83bd`](https://github.com/NixOS/nixpkgs/commit/b6fb7025488842dcbbc89d4b1cb96f5ceeef83bd)
 
-Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/27458780459/attempts/1
+Logs: https://github.com/mikaeladev/nixpkgs-review-gha/actions/runs/27456975104/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gemini-cli-bin
+- stellar-core
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- gemini-cli-bin
+- stellar-core
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- gemini-cli-bin
+- stellar-core
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- gemini-cli-bin
+- stellar-core
