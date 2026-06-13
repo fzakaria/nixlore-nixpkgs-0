@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [25.11] electron_{40,41,42}: updates
-Date: Sat, 13 Jun 2026 11:37:45 +0000
-Message-ID: <530963.c4698407428@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 11:55:11 +0000
+Message-ID: <530963.merged.1781351711@nixpkgs.nixlore.dev>
 In-Reply-To: <530963@nixpkgs.nixlore.dev>
 References: <530963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530963#issuecomment-4698407428
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530963
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `electron_42`, `electron_41`, `electron_40` with success on `x86_64-linux`.
+Merged into release-25.11 as 0952aec71f13d8caea0da0ce26d103dd4def6b0e.
