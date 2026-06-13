@@ -1,86 +1,29 @@
-From: "Edgar Pireyn" <edgar@pireyn.be>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stalwart: Add extraConfig option
-Date: Sat, 13 Jun 2026 21:43:38 +0000
-Message-ID: <531484.patch.39d657773ced@nixpkgs.nixlore.dev>
-In-Reply-To: <531484@nixpkgs.nixlore.dev>
-References: <531484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nirius: 0.7.1 -> 0.7.2
+Date: Sat, 13 Jun 2026 21:50:53 +0000
+Message-ID: <531357.c4699897896@nixpkgs.nixlore.dev>
+In-Reply-To: <531357@nixpkgs.nixlore.dev>
+References: <531357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531484/commits/39d657773cedb294e2d91771eb7f184576195f14
-X-GitHub-Login: epireyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531357#issuecomment-4699897896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Especially useful for custom patterns such as conditions.
----
- nixos/modules/services/mail/stalwart.nix | 18 +++++++++++++++++-
- nixos/tests/stalwart/stalwart-config.nix |  6 ++++++
- nixos/tests/stalwart/stalwart.nix        |  1 +
- 3 files changed, 24 insertions(+), 1 deletion(-)
+@tylerjl wants to merge this PR.
 
-diff --git a/nixos/modules/services/mail/stalwart.nix b/nixos/modules/services/mail/stalwart.nix
-index 4e596ad3e572..93f5d5019d18 100644
---- a/nixos/modules/services/mail/stalwart.nix
-+++ b/nixos/modules/services/mail/stalwart.nix
-@@ -7,7 +7,9 @@
- let
-   cfg = config.services.stalwart;
-   configFormat = pkgs.formats.toml { };
--  configFile = configFormat.generate "stalwart.toml" cfg.settings;
-+  configFile = pkgs.writers.writeText "stalwart-mail.toml" (
-+    (lib.readFile (configFormat.generate "stalwart-mail-generated.toml" cfg.settings)) + cfg.extraConfig
-+  );
-   useLegacyStorage = lib.versionOlder cfg.stateVersion "24.11";
-   pre2605 = lib.versionOlder cfg.stateVersion "26.05";
-   stalwartIdentifier = if pre2605 then "stalwart-mail" else "stalwart";
-@@ -103,6 +105,20 @@ in
-         user_admin_password = "/run/keys/stalwart_admin_password";
-       };
-     };
-+    extraConfig = lib.mkOption {
-+      description = ''
-+        Settings to append to the end of the configuration file.
-+        Especially useful for non-standard TOML patterns such as conditions (see example).
-+      '';
-+      type = lib.types.lines;
-+      default = "";
-+      example = ''
-+        [auth.dkim]
-+        sign = [ { if = "listener != 'smtp'", then = "['rsa', 'ed25519']" },
-+                  { "else" = false } ]
-+        verify = "relaxed"
-+      '';
-+    };
- 
-   };
- 
-diff --git a/nixos/tests/stalwart/stalwart-config.nix b/nixos/tests/stalwart/stalwart-config.nix
-index 399b527ea1d4..807f80d529d0 100644
---- a/nixos/tests/stalwart/stalwart-config.nix
-+++ b/nixos/tests/stalwart/stalwart-config.nix
-@@ -79,6 +79,12 @@ in
-         ];
-       };
-     };
-+
-+    extraConfig = ''
-+      [server.listener.http-extra]
-+      bind = ["[::]:8888"]
-+      protocol = "http"
-+    '';
-   };
- 
- }
-diff --git a/nixos/tests/stalwart/stalwart.nix b/nixos/tests/stalwart/stalwart.nix
-index dd47543eea90..1aa23d32feec 100644
---- a/nixos/tests/stalwart/stalwart.nix
-+++ b/nixos/tests/stalwart/stalwart.nix
-@@ -74,6 +74,7 @@ in
- 
-       main.succeed("test -d /var/cache/stalwart-mail/STALWART_WEBADMIN || test -d /var/cache/stalwart/STALWART_WEBADMIN")
-       main.succeed("curl --fail http://localhost")
-+      main.succeed("curl --fail http://localhost:8888")
-     '';
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: tylerjl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tylerjl is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
