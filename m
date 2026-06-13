@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] linuxcnc: module init
-Date: Sat, 13 Jun 2026 21:57:07 +0000
-Message-ID: <513364.rc3408664805@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 21:57:27 +0000
+Message-ID: <513364.rc3408665096@nixpkgs.nixlore.dev>
 In-Reply-To: <513364.patch.4723cb28b3b9@nixpkgs.nixlore.dev>
 References: <513364@nixpkgs.nixlore.dev> <513364.patch.4723cb28b3b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408664805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513364#discussion_r3408665096
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/linuxcnc/package.nix b/pkgs/by-name/li/linuxcnc/package.nix
 > @@ -0,0 +1,414 @@
 > [...]
-> +    Whether to compile the user-space implementation for use on Linux with PREEMPT_RT. See
-> +    https://linuxcnc.org/docs/html/code/building-linuxcnc.html#_building_for_run_in_place for more
-> +    details.
-> +  */
-> +  enableUspace ? true,
+> +  enableQt ? false,
+> +}:
 > +
-> +  /*
-> +    LinuxCNC uses a couple of executable files with the setuid bit set to elevate privileges. It
+> +let
+> +  pythonEnv = (
+> +    python3.withPackages (
+> +      ps:
+> +      [
 
-Can't we patch in code?
+Use `with ps;`
