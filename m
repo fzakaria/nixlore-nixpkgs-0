@@ -1,48 +1,97 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: 26.2.3 -> 26.6.1
-Date: Sat, 13 Jun 2026 22:08:40 +0000
-Message-ID: <531078.c4699938288@nixpkgs.nixlore.dev>
-In-Reply-To: <531078@nixpkgs.nixlore.dev>
-References: <531078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxtyping: 0.3.10 -> 0.3.11
+Date: Sat, 13 Jun 2026 22:10:13 +0000
+Message-ID: <531437.c4699941507@nixpkgs.nixlore.dev>
+In-Reply-To: <531437@nixpkgs.nixlore.dev>
+References: <531437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531078#issuecomment-4699938288
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531437#issuecomment-4699941507
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Conversation with Xytovl in the LVRA Discord server:
-What are the `GIT_COMMIT` and `GIT_DESC` cmake flags for? Would there be any side-effects if the values I pass are in the form of `vX.Y.Z`?
-
-> GIT_DESC is used for pretty printing versions (logs, dashboard)
-> GIT_COMMIT is used for fetching the APK, except if GIT_DESC looks like a tag > (https://github.com/WiVRn/WiVRn/blob/master/dashboard/apk_installer.cpp#L40)
->
-> If possible, GIT_COMMIT should remain a sha, but for tags this has no effect
-> GIT_DESC should be the actual git tag being used
-
-hm okay, so in my case at least, I don’t have to worry about what COMMIT is because DESC is the release tag, in terms of functionally at least
-
-> That's right, I don't know if I can easily remove the GIT_COMMIT requirement for tag builds
-
-So we don't need to worry about the value of `GIT_COMMIT` and can leave it as is because DESC is already the release tag. Functionally this shouldn't have any side-effects.
-
-I also decided to address https://github.com/NixOS/nixpkgs/issues/514926 in this PR. It builds, and I tested it in Beat Saber for a bit (with an NVIDIA GPU):
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
-Commit: `67a2cb0ba141df83a9b5625b54d0a9023ebd05f2`
+Command: `nixpkgs-review pr 531437`
+Commit: `074a86bc3870ac52cc014a1a4cdd09a57361bb88`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 20 packages built:
 
-- envision
+- python313Packages.bambi
+- python313Packages.daft
+- python313Packages.equinox
+- python313Packages.flowjax
+- python313Packages.flowmc
+- python313Packages.jaxtyping
+- python313Packages.lineax
+- python313Packages.numpyro
+- python313Packages.nutpie
+- python313Packages.optimistix
+- python313Packages.orbax-export
+- python313Packages.paramax
+- python313Packages.torchio
+- python314Packages.equinox
+- python314Packages.flowmc
+- python314Packages.jaxtyping
+- python314Packages.lineax
+- python314Packages.optimistix
+- python314Packages.paramax
+- python314Packages.torchio
 
-  :white_check_mark: 1 package built:
+---
+### `aarch64-linux`
 
-- wivrn
+  :white_check_mark: 18 packages built:
+
+- python313Packages.bambi
+- python313Packages.daft
+- python313Packages.equinox
+- python313Packages.flowjax
+- python313Packages.flowmc
+- python313Packages.jaxtyping
+- python313Packages.lineax
+- python313Packages.numpyro
+- python313Packages.nutpie
+- python313Packages.optimistix
+- python313Packages.orbax-export
+- python313Packages.paramax
+- python314Packages.equinox
+- python314Packages.flowmc
+- python314Packages.jaxtyping
+- python314Packages.lineax
+- python314Packages.optimistix
+- python314Packages.paramax
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.jaxtyping
+- python314Packages.jaxtyping
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- python313Packages.equinox
+- python313Packages.flowmc
+- python313Packages.jaxtyping
+- python313Packages.lineax
+- python313Packages.optimistix
+- python313Packages.orbax-export
+- python313Packages.paramax
+- python314Packages.equinox
+- python314Packages.flowmc
+- python314Packages.jaxtyping
+- python314Packages.lineax
+- python314Packages.optimistix
+- python314Packages.paramax
