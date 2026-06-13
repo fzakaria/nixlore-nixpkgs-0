@@ -1,27 +1,19 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore-evolution: 3.7.0-unstable-2026-03-03 -> 3.7.0-unstable-2026-06-10
-Date: Sat, 13 Jun 2026 01:04:53 +0000
-Message-ID: <530469.c4696874257@nixpkgs.nixlore.dev>
-In-Reply-To: <530469@nixpkgs.nixlore.dev>
-References: <530469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: remove discontinued package
+Date: Sat, 13 Jun 2026 02:08:27 +0000
+Message-ID: <530186.c4697110787@nixpkgs.nixlore.dev>
+In-Reply-To: <530186@nixpkgs.nixlore.dev>
+References: <530186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530469#issuecomment-4696874257
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530186#issuecomment-4697110787
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> In #480338 we marked the package as "insecure". Now that we're in the 26.11 cycle, we should consider removing the package altogether.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Need to consider whether this timeline aligns with #520061, which suggests a warning should exist for a _full_ release cycle before converting to a throw.
 
-Command: `nixpkgs-review pr 530469`
-Commit: `e05f6640a28480bed85e253b1f3f218c3dcc3c7a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- musescore-evolution
+If we think that should apply to nexusmods-app, then we shouldn't remove it until after 26.11 is released, as the `knownVulnerabilities` was introduced in 26.05.
