@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: pnpm 9 EOL
-Date: Sat, 13 Jun 2026 01:29:00 +0000
-Message-ID: <529285.c4696961511@nixpkgs.nixlore.dev>
-In-Reply-To: <529285@nixpkgs.nixlore.dev>
-References: <529285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.dart-code.dart-code: 3.134.0 -> 3.136.0
+Date: Sat, 13 Jun 2026 04:47:27 +0000
+Message-ID: <529211.merged.1781326047@nixpkgs.nixlore.dev>
+In-Reply-To: <529211@nixpkgs.nixlore.dev>
+References: <529211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529285#issuecomment-4696961511
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529211
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-garage-webui seems to be abandoned upstream, so it may be worth dropping
+Merged into master as c87eca7803cdffb552433d7223ba73ce62cb0b7c.
