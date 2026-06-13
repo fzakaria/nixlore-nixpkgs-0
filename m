@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vzeroc-ice: 2.7.3 -> 2.7.2.20
-Date: Fri, 12 Jun 2026 23:35:30 +0000
-Message-ID: <530824.c4696514984@nixpkgs.nixlore.dev>
-In-Reply-To: <530824@nixpkgs.nixlore.dev>
-References: <530824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: fix version, add versionCheckHook
+Date: Sat, 13 Jun 2026 00:14:23 +0000
+Message-ID: <531022.r4490021033@nixpkgs.nixlore.dev>
+In-Reply-To: <531022@nixpkgs.nixlore.dev>
+References: <531022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530824#issuecomment-4696514984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531022#pullrequestreview-4490021033
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531187
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>
