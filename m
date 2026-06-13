@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] phpExtensions.xdebug: 3.5.1 -> 3.5.3
-Date: Sat, 13 Jun 2026 09:12:23 +0000
-Message-ID: <531295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.xdebug: 3.5.1 -> 3.5.3
+Date: Sat, 13 Jun 2026 09:12:24 +0000
+Message-ID: <531295.patch.0b982698f125@nixpkgs.nixlore.dev>
+In-Reply-To: <531295@nixpkgs.nixlore.dev>
+References: <531295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531295/commits/0b982698f12585d69935f2fbf7f0468fa581bacb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530927.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ba5ae1ad5a4ea64e99bf4d00e012e01176c8aa3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531295
-base-commit: 9fbd94bf44eb956da5a0f5601f39ec5454f12052
+ pkgs/development/php-packages/xdebug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+index 2fbcfdb340c6..96d30a5223c3 100644
+--- a/pkgs/development/php-packages/xdebug/default.nix
++++ b/pkgs/development/php-packages/xdebug/default.nix
+@@ -5,7 +5,7 @@
+ }:
+ 
+ let
+-  version = "3.5.1";
++  version = "3.5.3";
+ in
+ buildPecl {
+   inherit version;
+@@ -16,7 +16,7 @@ buildPecl {
+     owner = "xdebug";
+     repo = "xdebug";
+     rev = version;
+-    hash = "sha256-GOlWCKDLwptsHV9SvOOlR4uScvcw8V/DjwXIpfWjSkM=";
++    hash = "sha256-UrRQqnWEE0y8I4DTDWn21yGScG42+XaFFl6UjcJXbtM=";
+   };
+ 
+   doCheck = true;
