@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dbgate: 6.6.9 -> 7.2.1
-Date: Thu, 04 Jun 2026 10:07:10 +0000
-Message-ID: <459945.c4621117683@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 15:59:46 +0000
+Message-ID: <459945.c4699029575@nixpkgs.nixlore.dev>
 In-Reply-To: <459945@nixpkgs.nixlore.dev>
 References: <459945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459945#issuecomment-4621117683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/459945#issuecomment-4699029575
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,16 +18,16 @@ meta.description for dbgate is: Database manager for MySQL, PostgreSQL, SQL Serv
 
 meta.homepage for dbgate is: https://dbgate.org/
 
-meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.1.13
+meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.2.0
 
 ###### Updates performed
 - Ran passthru.UpdateScript
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/dbgate/dbgate/releases/tag/v7.1.13)
+- [Release on GitHub](https://github.com/dbgate/dbgate/releases/tag/v7.2.0)
 
-- [Compare changes on GitHub](https://github.com/dbgate/dbgate/compare/v6.6.9...v7.1.13)
+- [Compare changes on GitHub](https://github.com/dbgate/dbgate/compare/v6.6.9...v7.2.0)
 
 ###### Impact
 
@@ -37,8 +37,8 @@ meta.changelog for dbgate is: https://github.com/dbgate/dbgate/releases/tag/v7.1
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7.1.13 with grep in /nix/store/wi1j0j4w43ls7bjlfbdq18ilpmli7ah8-dbgate-7.1.13
-- found 7.1.13 in filename of file in /nix/store/wi1j0j4w43ls7bjlfbdq18ilpmli7ah8-dbgate-7.1.13
+- found 7.2.0 with grep in /nix/store/z5ys6vd36nxv28sxbwgiiyin43a6295m-dbgate-7.2.0
+- found 7.2.0 in filename of file in /nix/store/z5ys6vd36nxv28sxbwgiiyin43a6295m-dbgate-7.2.0
 
 ---
 
@@ -57,7 +57,7 @@ dbgate
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/wi1j0j4w43ls7bjlfbdq18ilpmli7ah8-dbgate-7.1.13 \
+nix-store -r /nix/store/z5ys6vd36nxv28sxbwgiiyin43a6295m-dbgate-7.2.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -69,16 +69,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A dbgate https://github.com/r-ryantm/nixpkgs/archive/732d79eab898801a41d79e4ee0c0beba3576d50c.tar.gz
+nix-build -A dbgate https://github.com/r-ryantm/nixpkgs/archive/a46a371992b1f87a8d1ed4755d08bfde6e081b24.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/732d79eab898801a41d79e4ee0c0beba3576d50c#dbgate
+nix build github:r-ryantm/nixpkgs/a46a371992b1f87a8d1ed4755d08bfde6e081b24#dbgate
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/wi1j0j4w43ls7bjlfbdq18ilpmli7ah8-dbgate-7.1.13
-ls -la /nix/store/wi1j0j4w43ls7bjlfbdq18ilpmli7ah8-dbgate-7.1.13/bin
+ls -la /nix/store/z5ys6vd36nxv28sxbwgiiyin43a6295m-dbgate-7.2.0
+ls -la /nix/store/z5ys6vd36nxv28sxbwgiiyin43a6295m-dbgate-7.2.0/bin
 ```
 ---
 
@@ -96,7 +96,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `732d79eab898801a41d79e4ee0c0beba3576d50c`
+Commit: `a46a371992b1f87a8d1ed4755d08bfde6e081b24`
 
 ---
 ### `x86_64-linux`
