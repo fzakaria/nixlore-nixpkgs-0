@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove elasticdog
-Date: Sat, 13 Jun 2026 13:27:40 +0000
-Message-ID: <531356.c4698655016@nixpkgs.nixlore.dev>
-In-Reply-To: <531356@nixpkgs.nixlore.dev>
-References: <531356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.{rvar,QuickCheck-safe}: fix build
+Date: Sat, 13 Jun 2026 13:30:13 +0000
+Message-ID: <531374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531356#issuecomment-4698655016
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531374
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick response!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531374
+base-commit: b1528a1baf98d86a564c0b6113493850970f4602
