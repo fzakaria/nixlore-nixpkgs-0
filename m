@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoa-archive: init at 0.1.0
-Date: Sat, 13 Jun 2026 18:59:18 +0000
-Message-ID: <531392.rc3408440757@nixpkgs.nixlore.dev>
-In-Reply-To: <531392.patch.ca256ddcb8ff@nixpkgs.nixlore.dev>
-References: <531392@nixpkgs.nixlore.dev> <531392.patch.ca256ddcb8ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] forgejo-runner: 12.10.2 -> 12.11.1
+Date: Sat, 13 Jun 2026 18:59:50 +0000
+Message-ID: <531442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531392#discussion_r3408440757
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531442
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cocoa-archive/package.nix b/pkgs/by-name/co/cocoa-archive/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  version = "0.1.0";
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchCrate {
-> +    inherit (finalAttrs) pname version;
-> +    hash = "sha256-4QoGeW3Pk1NNZtD1o00xzp2RZBFiaX+iLW2PhPa6SL4=";
-> +  };
+Bot-based backport to `release-25.11`, triggered by a label in #531433.
 
-fetchFromGitHub is preferred in nixpkgs :)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531442
+base-commit: d4ba5ffae45b012282c60d89c49e892943fef88b
