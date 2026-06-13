@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cproto: 4.7y -> 4.8
-Date: Fri, 12 Jun 2026 21:08:03 +0000
-Message-ID: <519969.merged.1781298483@nixpkgs.nixlore.dev>
-In-Reply-To: <519969@nixpkgs.nixlore.dev>
-References: <519969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.39.3 -> 0.39.5
+Date: Sat, 13 Jun 2026 17:01:55 +0000
+Message-ID: <520014.merged.1781370115@nixpkgs.nixlore.dev>
+In-Reply-To: <520014@nixpkgs.nixlore.dev>
+References: <520014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519969
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520014
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f0b1087a1c07d93a71861748a5c3bd1deff2ee0.
+Merged into master as 760e7ee2cb4673a2cb04ec0c0ab136cc00c582d4.
