@@ -1,35 +1,36 @@
-From: "uku" <hi@uku.moe>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memos: set version in go code
-Date: Sat, 13 Jun 2026 18:06:07 +0000
-Message-ID: <531428.patch.82ba60cac5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <531428@nixpkgs.nixlore.dev>
-References: <531428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy-server: 0.19.18 -> 0.19.19
+Date: Sat, 13 Jun 2026 18:06:22 +0000
+Message-ID: <531402.c4699350709@nixpkgs.nixlore.dev>
+In-Reply-To: <531402@nixpkgs.nixlore.dev>
+References: <531402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531428/commits/82ba60cac5a8cc84d3d45a5ef3df243fd6b58da0
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531402#issuecomment-4699350709
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes apps like Moe Memos which rely on the server properly
-advertising its version (via the /api/v1/instance/profile endpoint)
----
- pkgs/by-name/me/memos/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-index ba786d2f0ec6..a036672cfb39 100644
---- a/pkgs/by-name/me/memos/package.nix
-+++ b/pkgs/by-name/me/memos/package.nix
-@@ -52,6 +52,10 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-6oJgxhGS7aD3I0umTQuVMLzcOhzf53g4TZcCtkKrrc8=";
- 
-+  ldflags = [
-+    "-X github.com/usememos/memos/internal/version.Version=${finalAttrs.version}"
-+  ];
-+
-   preBuild = ''
-     rm -rf server/router/frontend/dist
-     cp -r ${finalAttrs.memos-web} server/router/frontend/dist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531402 --package lemmy-server`
+Commit: [`ac0ed2b6369639196984701897f113cc20c811b5`](https://github.com/NixOS/nixpkgs/commit/ac0ed2b6369639196984701897f113cc20c811b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ac0ed2b6369639196984701897f113cc20c811b5..pull/531402/head))
+Merge: [`7346840e010c1e88684feee62274c4fd6f1f90b3`](https://github.com/NixOS/nixpkgs/commit/7346840e010c1e88684feee62274c4fd6f1f90b3)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27473920527/attempts/1
+
+---
+### `x86_64-darwin` (sandbox = false)
+:x: 1 package failed to build:
+
+- lemmy-server
+
+---
+### `aarch64-darwin` (sandbox = false)
+:x: 1 package failed to build:
+
+- lemmy-server
