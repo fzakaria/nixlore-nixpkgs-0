@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-temp: 0.4.0 -> 0.4.1
-Date: Sat, 13 Jun 2026 17:04:32 +0000
-Message-ID: <531257.c4699196031@nixpkgs.nixlore.dev>
-In-Reply-To: <531257@nixpkgs.nixlore.dev>
-References: <531257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.24.0 -> 1.24.1
+Date: Sat, 13 Jun 2026 17:04:33 +0000
+Message-ID: <531259.c4699196069@nixpkgs.nixlore.dev>
+In-Reply-To: <531259@nixpkgs.nixlore.dev>
+References: <531259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531257#issuecomment-4699196031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531259#issuecomment-4699196069
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
