@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dulwich: 1.2.1 -> 1.2.6
-Date: Sat, 13 Jun 2026 18:32:27 +0000
-Message-ID: <528874.merged.1781375547@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 18:33:17 +0000
+Message-ID: <528874.c4699416093@nixpkgs.nixlore.dev>
 In-Reply-To: <528874@nixpkgs.nixlore.dev>
 References: <528874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528874
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528874#issuecomment-4699416093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa1a19ae5f8170d9cdde1938d5c65c0956604ee2.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-528874-to-release-25.11 origin/release-25.11
+cd .worktree/backport-528874-to-release-25.11
+git switch --create backport-528874-to-release-25.11
+git cherry-pick -x 01969555eec8b8732979a675ab5ed153dc42d635
+```
