@@ -1,17 +1,15 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: add doc output
-Date: Thu, 11 Jun 2026 08:54:43 +0000
-Message-ID: <524487.r4475209303@nixpkgs.nixlore.dev>
-In-Reply-To: <524487@nixpkgs.nixlore.dev>
-References: <524487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] identity: add glycin-loaders
+Date: Sat, 13 Jun 2026 21:07:29 +0000
+Message-ID: <524495.merged.1781384849@nixpkgs.nixlore.dev>
+In-Reply-To: <524495@nixpkgs.nixlore.dev>
+References: <524495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524487#pullrequestreview-4475209303
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azuwis <azuwis@users.noreply.github.com>
+Merged into master as d788c73c0f412c477ce143f5e85f6b37145cc624.
