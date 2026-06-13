@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davmail: 6.7.0 -> 6.8.0
-Date: Sat, 13 Jun 2026 03:51:13 +0000
-Message-ID: <531226.patch.b2737626a03d@nixpkgs.nixlore.dev>
-In-Reply-To: <531226@nixpkgs.nixlore.dev>
-References: <531226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.316 -> 2.15.335
+Date: Sat, 13 Jun 2026 03:57:39 +0000
+Message-ID: <531147.c4697405732@nixpkgs.nixlore.dev>
+In-Reply-To: <531147@nixpkgs.nixlore.dev>
+References: <531147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531226/commits/b2737626a03d2a2c5027a1a48a7678a55ce5243d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531147#issuecomment-4697405732
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/davmail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/by-name/da/davmail/package.nix b/pkgs/by-name/da/davmail/package.nix
-index 771510a5ff7d..60c07cfa4630 100644
---- a/pkgs/by-name/da/davmail/package.nix
-+++ b/pkgs/by-name/da/davmail/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "davmail";
--  version = "6.7.0";
-+  version = "6.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "mguessan";
-     repo = "davmail";
-     tag = finalAttrs.version;
--    hash = "sha256-bQyZ+Sela70fOle+uqqG+y3fACeItvkmidXOFXW+DOk=";
-+    hash = "sha256-I5MQTxCU3SCIAj6Y6idJ9KbBRhvSbzZhZ9nY82BXM7k=";
-   };
- 
-   buildPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
