@@ -1,15 +1,16 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "JasperSurmont" <JasperSurmont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komari-agent: 1.2.0 -> 1.2.13
-Date: Sat, 13 Jun 2026 09:03:20 +0000
-Message-ID: <531279.c4698071540@nixpkgs.nixlore.dev>
-In-Reply-To: <531279@nixpkgs.nixlore.dev>
-References: <531279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt-launcher: remove openssl_1_1, mark as broken with RS3
+Date: Sat, 13 Jun 2026 09:06:49 +0000
+Message-ID: <531289.c4698079256@nixpkgs.nixlore.dev>
+In-Reply-To: <531289@nixpkgs.nixlore.dev>
+References: <531289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531279#issuecomment-4698071540
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531289#issuecomment-4698079256
+X-GitHub-Login: JasperSurmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Indeed, RS3 itself does not work without it. 
+What would this mean for its users, they have to pin it to an older nixpkgs version?
