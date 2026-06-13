@@ -1,37 +1,90 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bintools: create unprefixed symlinks for musl systems using pkgsStatic
-Date: Sat, 13 Jun 2026 16:27:06 +0000
-Message-ID: <531406.patch.093428af339c@nixpkgs.nixlore.dev>
-In-Reply-To: <531406@nixpkgs.nixlore.dev>
-References: <531406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.3 -> 3.3.5
+Date: Sat, 13 Jun 2026 16:30:50 +0000
+Message-ID: <531262.c4699110573@nixpkgs.nixlore.dev>
+In-Reply-To: <531262@nixpkgs.nixlore.dev>
+References: <531262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531406/commits/093428af339cd0a9531012bf76952470c10811f9
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531262#issuecomment-4699110573
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/bintools-wrapper/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 1a9ce996c0dd..e43a65e451bc 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -271,6 +271,14 @@ stdenvNoCC.mkDerivation {
-       basename=$(basename "${if exeSuffix != "" then "\${variant%${exeSuffix}}" else "$variant"}")
-       wrap $basename ${./ld-wrapper.sh} $variant
-     done
-+  ''
-+
-+  # targetPlatform and hostPlatform have the same config (e.g. differ only in isStatic),
-+  # so also create unprefixed symlinks for native toolchain compatibility
-+  + optionalString (targetPlatform.config == hostPlatform.config && targetPlatform != hostPlatform) ''
-+    for f in $out/bin/${targetPrefix}*; do
-+      ln -s "$f" "$out/bin/''${f##*${targetPrefix}}" 2>/dev/null || true
-+    done
-   '';
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531262`
+Commit: [`02f3c435d7d09e5fcaa54161817d0da4147ef5f6`](https://github.com/NixOS/nixpkgs/commit/02f3c435d7d09e5fcaa54161817d0da4147ef5f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02f3c435d7d09e5fcaa54161817d0da4147ef5f6..pull/531262/head))
+Merge: [`aa6ec4035880387b38e8a3199826ff8c904ad890`](https://github.com/NixOS/nixpkgs/commit/aa6ec4035880387b38e8a3199826ff8c904ad890)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27472369307/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/8gkz2y3726mnbpbr1f512ywlg6hgrbrx-vscode-extension-Vue-volar-3.3.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/36wq4s53zfkgwiwsanbyp8ashj1d3yi5-vscode-extension-Vue-volar-3.3.5
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/ys2n0pvi8dvhzfyrb097r4gc53cac3lr-vscode-extension-Vue-volar-3.3.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/3hlvd09gx6m69a5d663sq8f35jz45xcm-vscode-extension-Vue-volar-3.3.5
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vscode-extensions.vue.volar
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vscode-extensions.vue.volar
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vscode-extensions.vue.volar
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vscode-extensions.vue.volar
