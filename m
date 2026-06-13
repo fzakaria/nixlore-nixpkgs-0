@@ -1,30 +1,32 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcan: init at v1.1.1
-Date: Sat, 13 Jun 2026 12:53:36 +0000
-Message-ID: <531350.rc3407979461@nixpkgs.nixlore.dev>
-In-Reply-To: <531350.patch.f674066c06f2@nixpkgs.nixlore.dev>
-References: <531350@nixpkgs.nixlore.dev> <531350.patch.f674066c06f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: remove elasticdog
+Date: Sat, 13 Jun 2026 12:54:09 +0000
+Message-ID: <531356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531350#discussion_r3407979461
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531356
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gc/gcan/package.nix b/pkgs/by-name/gc/gcan/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-BVFKBizDSYsz46ESKCLN9jdcEhiYNxQGbG9LSkvNERo=";
-> +
-> +  passthru.tests.version = testers.testVersion { package = gcan; };
-> +
-> +  meta = {
-> +    description = "Analyze, filter, and prune Nix GC roots (transitive closure size, age, location)";
+## Reasons
 
-```suggestion
-    description = "Analyze, filter, and prune Nix GC roots";
-```
-[Be short.](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes) maybe this parenthesis is just too much. If you want you could add a longDescription
+- Last commented in [June 2019](https://github.com/NixOS/nixpkgs/issues?q=commenter%3Aelasticdog)
+- Hasn't created any PRs / Issues since [April 2019](https://github.com/NixOS/nixpkgs/issues?q=author%3Aelasticdog)
+- About 106 [unanswered](https://github.com/NixOS/nixpkgs/issues?q=involves%3Aelasticdog%20-commenter%3Aelasticdog%20-author%3Aelasticdog%20-reviewed-by%3Aelasticdog) PRs / Issues
+
+See [losing maintainer status](https://github.com/NixOS/nixpkgs/tree/master/maintainers#losing-maintainer-status) in the docs. You have one week to respond to this if you don't want to be removed from the maintainer list.
+
+## Packages
+
+Those packages only have them as their maintainer and would need at least one new maintainer.
+
+- [ ] bazelisk
+- [ ] transcrypt
+- [ ] python3Packages.masky
+- [ ] python3Packages.requests-ntlm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531356
+base-commit: 3a663bc9f69c212a3ef228bff5c57c01016013d0
