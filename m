@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] filebrowser: use nodejs-slim for frontend, refactor
-Date: Sat, 13 Jun 2026 10:05:10 +0000
-Message-ID: <528537.c4698205137@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 10:05:27 +0000
+Message-ID: <528537.c4698205860@nixpkgs.nixlore.dev>
 In-Reply-To: <528537@nixpkgs.nixlore.dev>
 References: <528537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528537#issuecomment-4698205137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528537#issuecomment-4698205860
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
