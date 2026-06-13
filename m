@@ -1,72 +1,53 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Post-authentication use-after-free in server-side JavaScript BSON-to-array conversion
-Date: Sat, 13 Jun 2026 08:53:19 +0000
-Message-ID: <531284@nixpkgs.nixlore.dev>
+Subject: Qemu-kvm: heap buffer overflow in virtio-blk scsi request handling
+Date: Sat, 13 Jun 2026 08:53:34 +0000
+Message-ID: <531285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531285
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1916)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1917)
 
-## [CVE-2026-11933](https://nvd.nist.gov/vuln/detail/CVE-2026-11933)
+## [CVE-2026-48914](https://nvd.nist.gov/vuln/detail/CVE-2026-48914)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**6.7 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:N/I:L/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Scope (S): Changed (C)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): High (H)
 
-**Post-authentication use-after-free in server-side JavaScript BSON-to-array conversion**
-A use-after-free vulnerability exists in MongoDB Server's server-side JavaScript engine when converting BSON documents to JavaScript arrays. An authenticated user with read privileges who is able to run server-side JavaScript (for example, via $where or $function) can cause the server to access memory that has already been freed. This may result in disclosure of information from the mongod process memory or a denial of service through a server crash.
+**Qemu-kvm: heap buffer overflow in virtio-blk scsi request handling**
+A flaw was found in QEMU's virtio-blk device. The issue arises because the device does not properly validate the size of input descriptors before writing data. A malicious guest with high privileges could exploit this vulnerability by submitting a malformed virtio-blk SCSI request, leading to an out-of-bounds write in the host heap memory and a potential denial of service (DoS) for the QEMU process.
 
 ### References
 
-- https://jira.mongodb.org/browse/SERVER-128125
+- https://access.redhat.com/security/cve/CVE-2026-48914 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2488283](https://bugzilla.redhat.com/show_bug.cgi?id=2488283) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://lore.kernel.org/qemu-devel/20260526154957.1741622-1-stefanha@redhat.com/
 
 ### Affected packages
 
-- `mongodb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mongodb+in%3Atitle+-%3E+in%3Atitle))
-  - 7.0.34@nixos-26.05
-  - 7.0.34@nixos-unstable
-- `mongodb-ce` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mongodb-ce+in%3Atitle+-%3E+in%3Atitle))
-  - 8.2.7@nixos-26.05
-  - 8.2.7@nixos-unstable
-- `mongodb-7_0` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mongodb-7_0+in%3Atitle+-%3E+in%3Atitle))
-  - 7.0.34@nixos-26.05
-  - 7.0.34@nixos-unstable
+- `qemu_kvm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+qemu_kvm+in%3Atitle+-%3E+in%3Atitle))
+  - 10.2.2@nixos-26.05
+  - 10.2.2@nixos-unstable
+Affected package maintainers: cc @alyssais
 
 # Next steps
 
@@ -74,4 +55,4 @@ A use-after-free vulnerability exists in MongoDB Server's server-side JavaScript
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/531284
+GitHub: https://github.com/NixOS/nixpkgs/issues/531285
