@@ -1,99 +1,105 @@
 From: "Svenum" <s.ziegler@holypenguin.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/linux-arctis-manager: init
-Date: Sat, 13 Jun 2026 13:01:39 +0000
-Message-ID: <531359.patch.8b680f417b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux-arctis-manager: init at 2.4.1
+Date: Sat, 13 Jun 2026 13:01:40 +0000
+Message-ID: <531359.patch.dd86aaa72d25@nixpkgs.nixlore.dev>
 In-Reply-To: <531359@nixpkgs.nixlore.dev>
 References: <531359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531359/commits/8b680f417b48d69c7485660e855e4a7557eb7f33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531359/commits/dd86aaa72d258428ed75a1d24b3b0946c7cd9dea
 X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2611.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- .../modules/programs/linux-arctis-manager.nix | 47 +++++++++++++++++++
- 3 files changed, 50 insertions(+)
- create mode 100644 nixos/modules/programs/linux-arctis-manager.nix
+ .../li/linux-arctis-manager/package.nix       | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
+ create mode 100644 pkgs/by-name/li/linux-arctis-manager/package.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 939b86f7d236..94228005f082 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -14,6 +14,8 @@
- 
- - [scx_loader](https://github.com/sched-ext/scx-loader), a system daemon and DBus-based loader for sched_ext schedulers. `scxctl` is the command-line client for interacting with the loader, allowing users to switch schedulers, modes, and arguments dynamically. Available as [services.scx-loader](#opt-services.scx-loader.enable)
- 
-+- [Linux Arctis Manager](https://github.com/elegos/Linux-Arctis-Manager) is an open-source replacement for SteelSeries GG, to manage your Arctis headset on Linux. Available as [programs.linux-arctis-manager](#opt-programs.linux-arctis-manager.enable).
-+
- - [FlapAlerted](https://github.com/Kioubit/FlapAlerted), detects BGP flapping events and provides statistics based on BGP update messages. Available as [services.flap-alerted](#opt-services.flap-alerted.enable).
- 
- ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a96e30cac837..1720de83151c 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -260,6 +260,7 @@
-   ./programs/less.nix
-   ./programs/liboping.nix
-   ./programs/librepods.nix
-+  ./programs/linux-arctis-manager.nix
-   ./programs/lix.nix
-   ./programs/localsend.nix
-   ./programs/mdevctl.nix
-diff --git a/nixos/modules/programs/linux-arctis-manager.nix b/nixos/modules/programs/linux-arctis-manager.nix
+diff --git a/pkgs/by-name/li/linux-arctis-manager/package.nix b/pkgs/by-name/li/linux-arctis-manager/package.nix
 new file mode 100644
-index 000000000000..94f11725c96f
+index 000000000000..cab247c1a5f6
 --- /dev/null
-+++ b/nixos/modules/programs/linux-arctis-manager.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/li/linux-arctis-manager/package.nix
+@@ -0,0 +1,80 @@
 +{
-+  config,
++  python3Packages,
++  fetchFromGitHub,
++  rustPlatform,
++  udevCheckHook,
 +  lib,
-+  pkgs,
-+  ...
 +}:
 +
 +let
-+  cfg = config.programs.linux-arctis-manager;
-+  inherit (lib)
-+    mkEnableOption
-+    mkIf
-+    maintainers
-+    mkPackageOption
-+    ;
++  uv-build = python3Packages.uv-build.overrideAttrs (old: rec {
++    pname = "uv-build";
++    version = "0.10.9";
++    src = fetchFromGitHub {
++      owner = "astral-sh";
++      repo = "uv";
++      tag = version;
++      hash = "sha256-IAbewFab4X21SYqhjfxfWI9LsNSNVMIChbNc3j3EJQA=";
++    };
++    cargoDeps = rustPlatform.fetchCargoVendor {
++      inherit pname version src;
++      hash = "sha256-LqrHze1MVaWq31Td/EGDeJCG+hRmPOSV1t7+ayQorlA=";
++    };
++  });
 +in
-+{
-+  options.programs.linux-arctis-manager = {
-+    enable = mkEnableOption "Linux Arctis Manager the opensource UI for Stealseries HeadSets";
-+    package = mkPackageOption pkgs "linux-arctis-manager" { };
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "linux-arctis-manager";
++  version = "2.4.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "elegos";
++    repo = "Linux-Arctis-Manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wrhuHB2/Hz6jAMLT5VzTqNHa5djtDjljMmkcmlNrMGU=";
 +  };
 +
-+  config = mkIf cfg.enable {
-+    services.udev.packages = [ cfg.package ];
++  pyproject = true;
 +
-+    environment.systemPackages = [ cfg.package ];
++  nativeBuildInputs = [
++    udevCheckHook
++  ];
 +
-+    systemd.user.services.arctis-manager = {
-+      description = "Arctis Manager";
-+      unitConfig = {
-+        StartLimitInterval = "1min";
-+        StartLimitBurst = 5;
-+      };
-+      wantedBy = [ "graphical-session.target" ];
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${lib.getExe' cfg.package "lam-daemon"}";
-+        Restart = "on-failure";
-+        RestartSec = "5";
-+      };
-+    };
++  propagatedBuildInputs = with python3Packages; [
++    dbus-next
++    pulsectl
++    pyside6
++    pyudev
++    pyusb
++    ruamel-yaml
++  ];
 +
-+    meta = {
-+      maintainers = [ maintainers.Svenum ];
-+    };
++  build-system = [
++    uv-build
++  ];
++
++  postInstall = ''
++    $out/bin/lam-cli udev write-rules --force --rules-path ./91-steelseries-arctis.rules
++    install -Dm444 -t $out/etc/udev/rules.d ./91-steelseries-arctis.rules
++
++    mkdir -p $out/share/{applications,icons}
++    cp $src/src/linux_arctis_manager/desktop/* $out/share/applications/.
++    cp $src/src/linux_arctis_manager/gui/images/steelseries_logo.svg $out/share/icons/.
++
++    # Remove as this is only required for setup (desktop files, udev rules)
++    rm -rf $out/bin/lam-cli
++  '';
++
++  meta = {
++    description = "An open-source replacement for SteelSeries GG, to manage your Arctis headset on Linux!";
++    homepage = "https://github.com/elegos/Linux-Arctis-Manager";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "lam-gui";
++    maintainers = with lib.maintainers; [
++      Svenum
++    ];
++    platforms = lib.platforms.linux;
 +  };
-+}
++
++})
