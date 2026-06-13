@@ -1,50 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyxbe: 1.0.3 -> 1.0.4
-Date: Sat, 13 Jun 2026 13:17:15 +0000
-Message-ID: <531365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyxbe: 1.0.3 -> 1.0.4
+Date: Sat, 13 Jun 2026 13:17:16 +0000
+Message-ID: <531365.patch.22a42983e56c@nixpkgs.nixlore.dev>
+In-Reply-To: <531365@nixpkgs.nixlore.dev>
+References: <531365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531365/commits/22a42983e56c9e6c134abcd01cb9eb638faee309
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/mborgerson/pyxbe/compare/v1.0.3...v1.0.4
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531365
-base-commit: eb33bdcf1dadbded95b93c737dd92d1d8915fe2e
+ .../python-modules/pyxbe/default.nix          | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyxbe/default.nix b/pkgs/development/python-modules/pyxbe/default.nix
+index 26fdf180df3d..147746ac4f77 100644
+--- a/pkgs/development/python-modules/pyxbe/default.nix
++++ b/pkgs/development/python-modules/pyxbe/default.nix
+@@ -2,35 +2,36 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pytest-cov-stub,
+   pytestCheckHook,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyxbe";
+-  version = "1.0.3";
+-  format = "setuptools";
++  version = "1.0.4";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mborgerson";
+     repo = "pyxbe";
+     tag = "v${version}";
+-    hash = "sha256-iLzGGgizUbaEG1xrNq4WDaWrGtcaLwAYgn4NGYiSDBo=";
++    hash = "sha256-MtkY4vwPvlYoS4ws8MzIFR8D6ORVqFXA0JvOEspzmtQ=";
+   };
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
+ 
+-  # Update location for run with pytest
+-  preCheck = ''
+-    substituteInPlace tests/test_load.py \
+-      --replace '"xbefiles"' '"tests/xbefiles"'
+-  '';
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "xbe" ];
+ 
+   meta = {
+     description = "Library to work with XBE files";
+     homepage = "https://github.com/mborgerson/pyxbe";
+-    license = with lib.licenses; [ mit ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
