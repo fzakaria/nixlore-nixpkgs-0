@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-1 -> 0.12.0-1.3.1-2
-Date: Thu, 11 Jun 2026 21:45:52 +0000
-Message-ID: <530020.c4685386525@nixpkgs.nixlore.dev>
-In-Reply-To: <530020@nixpkgs.nixlore.dev>
-References: <530020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchio: 1.2.0 -> 1.2.1
+Date: Sat, 13 Jun 2026 22:10:34 +0000
+Message-ID: <530050.r4492096903@nixpkgs.nixlore.dev>
+In-Reply-To: <530050@nixpkgs.nixlore.dev>
+References: <530050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530020#issuecomment-4685386525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530050#pullrequestreview-4492096903
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #530870
+Approved.
+
+[diff](https://github.com/TorchIO-project/torchio/compare/v1.2.0...v1.2.1)
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
