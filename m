@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytrydan: 1.0.1 -> 1.0.2
-Date: Sat, 13 Jun 2026 13:19:49 +0000
-Message-ID: <531368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytrydan: 1.0.1 -> 1.0.2
+Date: Sat, 13 Jun 2026 13:19:50 +0000
+Message-ID: <531368.patch.47868112099a@nixpkgs.nixlore.dev>
+In-Reply-To: <531368@nixpkgs.nixlore.dev>
+References: <531368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531368/commits/47868112099af99f34249a162aaf9ce611196bef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/dgomes/pytrydan/compare/v1.0.1...v1.0.2
 
 Changelog: https://github.com/dgomes/pytrydan/blob/v1.0.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531368
-base-commit: eb33bdcf1dadbded95b93c737dd92d1d8915fe2e
+ pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
+index e442616559e7..39e1f17ed42a 100644
+--- a/pkgs/development/python-modules/pytrydan/default.nix
++++ b/pkgs/development/python-modules/pytrydan/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytrydan";
+-  version = "1.0.1";
++  version = "1.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dgomes";
+     repo = "pytrydan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oXnTDwCY2Z/K7YwWNTwbbB0W47bZD+W6uFxZQRF3KgQ=";
++    hash = "sha256-vxIY+BCo3o4FBI1otiMx3swWTxtmEgYfVCWQAq2OuUM=";
+   };
+ 
+   pythonRelaxDeps = [ "tenacity" ];
