@@ -1,15 +1,24 @@
-From: "SirBerg" <SirBerg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] volanta: 1.17.5 -> 1.18.0
-Date: Sat, 13 Jun 2026 10:03:58 +0000
-Message-ID: <531194.c4698202323@nixpkgs.nixlore.dev>
-In-Reply-To: <531194@nixpkgs.nixlore.dev>
-References: <531194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] filebrowser: use nodejs-slim for frontend, refactor
+Date: Sat, 13 Jun 2026 10:04:45 +0000
+Message-ID: <531316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531194#issuecomment-4698202323
-X-GitHub-Login: SirBerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-25.11`, triggered by a label in #528537.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531316
+base-commit: 592fcb3312dc54c6f22d669a952d36e80838a961
