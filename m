@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.vscode-dotnet-runtime: 3.0.0 -> 3.1.0
-Date: Fri, 12 Jun 2026 15:44:39 +0000
-Message-ID: <521053.c4692801470@nixpkgs.nixlore.dev>
-In-Reply-To: <521053@nixpkgs.nixlore.dev>
-References: <521053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jasp-desktop: 0.96.0 -> 0.97.1, add module fetcher script
+Date: Sat, 13 Jun 2026 01:31:33 +0000
+Message-ID: <520562.merged.1781314293@nixpkgs.nixlore.dev>
+In-Reply-To: <520562@nixpkgs.nixlore.dev>
+References: <520562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521053#issuecomment-4692801470
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520562
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnouvean wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: magnouvean is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 090d417c506323d02e9c31e30018f144b655b406.
