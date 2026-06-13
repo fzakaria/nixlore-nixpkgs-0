@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.free-proxy: 1.1.3 -> 1.2.1
-Date: Sat, 13 Jun 2026 18:00:29 +0000
-Message-ID: <531426.patch.f874f44bd1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <531426@nixpkgs.nixlore.dev>
-References: <531426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix kconfig choice determinism
+Date: Sat, 13 Jun 2026 18:02:33 +0000
+Message-ID: <531422.r4491812862@nixpkgs.nixlore.dev>
+In-Reply-To: <531422@nixpkgs.nixlore.dev>
+References: <531422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531426/commits/f874f44bd1f273eac349a66e74b6f8b96a29a295
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531422#pullrequestreview-4491812862
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/free-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/free-proxy/default.nix b/pkgs/development/python-modules/free-proxy/default.nix
-index c315076b09c5..349d006b710c 100644
---- a/pkgs/development/python-modules/free-proxy/default.nix
-+++ b/pkgs/development/python-modules/free-proxy/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "free-proxy";
--  version = "1.1.3";
-+  version = "1.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jundymek";
-     repo = "free-proxy";
-     tag = "v${version}";
--    hash = "sha256-8SxKGGifQTU0CUrtUQUtrmeq+Do4GIqNUWAdCt++eUA=";
-+    hash = "sha256-Q8102tnssVnIYEP9fBOBFSSsZqTGGulalyAkvnlp3UY=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, but this PR causes 1917 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
