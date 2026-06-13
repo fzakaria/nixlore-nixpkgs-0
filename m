@@ -1,26 +1,24 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostfolio: 3.3.0 -> 3.8.0
-Date: Sat, 13 Jun 2026 17:56:08 +0000
-Message-ID: <531221.r4491792494@nixpkgs.nixlore.dev>
-In-Reply-To: <531221@nixpkgs.nixlore.dev>
-References: <531221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] davmail: 6.7.0 -> 6.8.0
+Date: Sat, 13 Jun 2026 17:56:18 +0000
+Message-ID: <531425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531221#pullrequestreview-4491792494
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531425
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #531226.
 
-Ah, ghostfolio is failed to build on Darwin on hydra.
-- https://hydra.nixos.org/build/331531210
-- https://hydra.nixos.org/build/331531209
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Error message appears to be unchanged.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Failing to build the package updating by this PR is sad though...
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531425
+base-commit: 3fe87dad53979ef3891d27e34f8e925335bef583
