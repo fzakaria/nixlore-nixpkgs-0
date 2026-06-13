@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: split `doc` & `man` outputs
-Date: Sat, 13 Jun 2026 18:09:25 +0000
-Message-ID: <531172.r4491823663@nixpkgs.nixlore.dev>
-In-Reply-To: <531172@nixpkgs.nixlore.dev>
-References: <531172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] davmail: 6.7.0 -> 6.8.0
+Date: Sat, 13 Jun 2026 18:09:38 +0000
+Message-ID: <531425.merged.1781374178@nixpkgs.nixlore.dev>
+In-Reply-To: <531425@nixpkgs.nixlore.dev>
+References: <531425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531172#pullrequestreview-4491823663
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531425
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into release-26.05 as bd5fbac0513837a8ee03fa0b4d7df2c64caef59c.
