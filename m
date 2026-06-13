@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dprint-plugins.dprint-plugin-biome: 0.12.12 -> 0.13.0
-Date: Sat, 13 Jun 2026 20:04:05 +0000
-Message-ID: <531459.patch.a9e616f996d0@nixpkgs.nixlore.dev>
-In-Reply-To: <531459@nixpkgs.nixlore.dev>
-References: <531459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmt32emu: 2.8.2 -> 2.8.3
+Date: Sat, 13 Jun 2026 20:04:55 +0000
+Message-ID: <531222.r4491972642@nixpkgs.nixlore.dev>
+In-Reply-To: <531222@nixpkgs.nixlore.dev>
+References: <531222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531459/commits/a9e616f996d0a9a45b36acfb1b5ffac250e243c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531222#pullrequestreview-4491972642
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-index 50b3d16f8e1e..667d62e97ce6 100644
---- a/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-+++ b/pkgs/by-name/dp/dprint/plugins/dprint-plugin-biome.nix
-@@ -1,7 +1,7 @@
- { mkDprintPlugin }:
- mkDprintPlugin {
-   description = "Biome (JS/TS/JSON) wrapper plugin";
--  hash = "sha256-0zbtVqdL86r69ahRS61qJ2r7qUtRzfY1qO1FL+SWt+g=";
-+  hash = "sha256-HX4IOjLOGiqacEPdoaGy6QWq7Va1SEOk0J7+U5Rz2QM=";
-   initConfig = {
-     configExcludes = [ "**/node_modules" ];
-     configKey = "biome";
-@@ -17,6 +17,6 @@ mkDprintPlugin {
-   };
-   pname = "dprint-plugin-biome";
-   updateUrl = "https://plugins.dprint.dev/dprint/biome/latest.json";
--  url = "https://plugins.dprint.dev/biome-0.12.12.wasm";
--  version = "0.12.12";
-+  url = "https://plugins.dprint.dev/biome-0.13.0.wasm";
-+  version = "0.13.0";
- }
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531222`
+Commit: `256e4dfb521ce8310a3833c1f8c8d304e24b4db9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- dosbox-staging
+- libmt32emu
+- mt32emu-qt
+- mt32emu-smf2wav
+
+---
+
+LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
