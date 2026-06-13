@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-httpbin: 2.23.0 -> 2.23.1
+Subject: Re: [PATCH 0/1] upsies: 2026.05.24 -> 2026.06.12
 Date: Sat, 13 Jun 2026 13:06:37 +0000
-Message-ID: <531327.merged.1781355997@nixpkgs.nixlore.dev>
-In-Reply-To: <531327@nixpkgs.nixlore.dev>
-References: <531327@nixpkgs.nixlore.dev>
+Message-ID: <531330.merged.1781355997@nixpkgs.nixlore.dev>
+In-Reply-To: <531330@nixpkgs.nixlore.dev>
+References: <531330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531327
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531330
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07d0e097bdfc5e75382b43781aa3c9bb90166dd.
+Merged into master as eb33bdcf1dadbded95b93c737dd92d1d8915fe2e.
