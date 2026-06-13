@@ -1,22 +1,23 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupdate: drop
-Date: Sat, 13 Jun 2026 15:41:36 +0000
-Message-ID: <530716.rc3408185912@nixpkgs.nixlore.dev>
-In-Reply-To: <530716@nixpkgs.nixlore.dev>
-References: <530716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.lime: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Sat, 13 Jun 2026 15:44:59 +0000
+Message-ID: <530733.rc3408191360@nixpkgs.nixlore.dev>
+In-Reply-To: <530733.patch.4888b12c8ee3@nixpkgs.nixlore.dev>
+References: <530733@nixpkgs.nixlore.dev> <530733.patch.4888b12c8ee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3408185912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530733#discussion_r3408191360
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -15,6 +15,8 @@
->  - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
->  - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
->  
-> +- `python3Packages.pyupdate` has been removed because it was unused and unmaintained upstream
+> diff --git a/pkgs/development/python-modules/lime/default.nix b/pkgs/development/python-modules/lime/default.nix
+> @@ -55,8 +63,8 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Local Interpretable Model-Agnostic Explanations for machine learning classifiers";
+>      homepage = "https://github.com/marcotcr/lime";
+> -    changelog = "https://github.com/marcotcr/lime/releases/tag/${version}";
+> +    changelog = "https://github.com/marcotcr/lime/releases/tag/${finalAttrs.version}";
 
-IMO I don't think this is significant enough to be added to the release note.
+This return 404s, but it is because upstream github did not tag the release, nothing is wrong here.
