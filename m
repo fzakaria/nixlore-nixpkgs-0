@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [25.11] electron_{40,41,42}: updates
-Date: Sat, 13 Jun 2026 11:55:11 +0000
-Message-ID: <530963.merged.1781351711@nixpkgs.nixlore.dev>
-In-Reply-To: <530963@nixpkgs.nixlore.dev>
-References: <530963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shikane: 1.1.0 -> 1.1.1
+Date: Sat, 13 Jun 2026 12:02:34 +0000
+Message-ID: <530637.c4698459959@nixpkgs.nixlore.dev>
+In-Reply-To: <530637@nixpkgs.nixlore.dev>
+References: <530637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530963
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530637#issuecomment-4698459959
+X-GitHub-Login: MichaelPachec0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 0952aec71f13d8caea0da0ce26d103dd4def6b0e.
+@NixOS/nixpkgs-merge-bot merge
