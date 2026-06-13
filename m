@@ -1,67 +1,92 @@
-From: "lucasfcnunes" <lucasfcnunes@users.noreply.github.com>
+From: "Lucas Fernando Cardoso Nunes" <lucasfc.nunes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: fix incomplete aggregator configuration
-Date: Sat, 13 Jun 2026 20:23:00 +0000
-Message-ID: <531462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: fix incomplete aggregator configuration
+Date: Sat, 13 Jun 2026 20:23:01 +0000
+Message-ID: <531462.patch.77f0174b28cb@nixpkgs.nixlore.dev>
+In-Reply-To: <531462@nixpkgs.nixlore.dev>
+References: <531462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531462/commits/77f0174b28cb085c06a54c527abfe6b850f97167
 X-GitHub-Login: lucasfcnunes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Added 5 missing flags in the api-server.
-People will have issues trying to setup metrics-server or prometheus-adapter if those are missing.
-
-PS: I noticed that only one CA is being generated and this is not ideal as frontend-proxy cert should have its own separate CA. *Didn't touch anything related to that, but I want to start the conversation on next steps.
-
-- https://kubernetes.io/docs/setup/best-practices/certificates/#configure-certificates-manually
-- https://kubernetes.io/docs/tasks/extend-kubernetes/configure-aggregation-layer/#ca-reusage-and-conflicts
-```
-# source: https://kubernetes.io/docs/tasks/extend-kubernetes/configure-aggregation-layer/#enable-kubernetes-apiserver-flags
-# added missing flags
---requestheader-client-ca-file=<path to aggregator CA cert>
---requestheader-allowed-names=front-proxy-client
---requestheader-extra-headers-prefix=X-Remote-Extra-
---requestheader-group-headers=X-Remote-Group
---requestheader-username-headers=X-Remote-User
-# *below flags were already present
---proxy-client-cert-file=<path to aggregator proxy cert>
---proxy-client-key-file=<path to aggregator proxy key>
-```
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531462
-base-commit: 0a9fa7cb3a833880f7fad6fc219a9350bf76ba21
+ .../services/cluster/kubernetes/apiserver.nix | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+
+diff --git a/nixos/modules/services/cluster/kubernetes/apiserver.nix b/nixos/modules/services/cluster/kubernetes/apiserver.nix
+index fc98a4867494..e12e342d7b26 100644
+--- a/nixos/modules/services/cluster/kubernetes/apiserver.nix
++++ b/nixos/modules/services/cluster/kubernetes/apiserver.nix
+@@ -246,6 +246,37 @@ in
+         default = null;
+       };
+ 
++      requestHeaderClientCaFile = lib.mkOption {
++        description = "Kubernetes aggregator CA file.";
++        default = top.caFile;
++        defaultText = lib.literalExpression "config.${otop.caFile}";
++        type = nullOr path;
++      };
++
++      requestHeaderAllowedNames = lib.mkOption {
++        description = "Defines which client cert CNs are trusted to act as proxies.";
++        default = [ "front-proxy-client" ];
++        type = listOf str;
++      };
++
++      requestHeaderExtraHeadersPrefix = lib.mkOption {
++        description = "Kubernetes aggregator extra headers prefix.";
++        default = "X-Remote-Extra-";
++        type = nullOr str;
++      };
++
++      requestHeaderGroupHeaders = lib.mkOption {
++        description = "Kubernetes aggregator group headers.";
++        default = "X-Remote-Group";
++        type = nullOr str;
++      };
++
++      requestHeaderUsernameHeaders = lib.mkOption {
++        description = "Kubernetes aggregator username headers.";
++        default = "X-Remote-User";
++        type = nullOr str;
++      };
++
+       proxyClientCertFile = lib.mkOption {
+         description = "Client certificate to use for connections to proxy.";
+         default = null;
+@@ -425,6 +456,31 @@ in
+                 cfg.preferredAddressTypes != null
+               ) "--kubelet-preferred-address-types=${cfg.preferredAddressTypes}"
+             } \
++            ${
++              lib.optionalString (
++                cfg.requestHeaderClientCaFile != null
++              ) "--requestheader-client-ca-file=${cfg.requestHeaderClientCaFile}"
++            } \
++            ${
++              lib.optionalString (
++                cfg.requestHeaderAllowedNames != [ ]
++              ) "--requestheader-allowed-names=${lib.concatStringsSep "," cfg.requestHeaderAllowedNames}"
++            } \
++            ${
++              lib.optionalString (
++                cfg.requestHeaderExtraHeadersPrefix != null
++              ) "--requestheader-extra-headers-prefix=${cfg.requestHeaderExtraHeadersPrefix}"
++            } \
++            ${
++              lib.optionalString (
++                cfg.requestHeaderGroupHeaders != null
++              ) "--requestheader-group-headers=${cfg.requestHeaderGroupHeaders}"
++            } \
++            ${
++              lib.optionalString (
++                cfg.requestHeaderUsernameHeaders != null
++              ) "--requestheader-username-headers=${cfg.requestHeaderUsernameHeaders}"
++            } \
+             ${
+               lib.optionalString (
+                 cfg.proxyClientCertFile != null
