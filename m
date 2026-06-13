@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "maxcabrajac" <maxcabrajac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.syslog-rfc5424-formatter: migrate to pyproject, enable __structuredAttrs, use finalAttrs, add changelog
-Date: Sat, 13 Jun 2026 22:36:56 +0000
-Message-ID: <530747.merged.1781390216@nixpkgs.nixlore.dev>
-In-Reply-To: <530747@nixpkgs.nixlore.dev>
-References: <530747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: fix hardware-accelerated and DMABUF screen sharing
+Date: Sat, 13 Jun 2026 23:21:53 +0000
+Message-ID: <530836.c4700089760@nixpkgs.nixlore.dev>
+In-Reply-To: <530836@nixpkgs.nixlore.dev>
+References: <530836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530747
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530836#issuecomment-4700089760
+X-GitHub-Login: maxcabrajac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe4e16f84c6e2f2d4bcf85578f730fbc0b94419d.
+Works wonderfully (niri nvidia)
