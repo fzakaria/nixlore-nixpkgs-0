@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melos: 7.8.1 -> 7.8.2
-Date: Sat, 13 Jun 2026 07:29:29 +0000
-Message-ID: <530993.c4697869616@nixpkgs.nixlore.dev>
-In-Reply-To: <530993@nixpkgs.nixlore.dev>
-References: <530993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: 3.5.4 -> 3.5.5
+Date: Sat, 13 Jun 2026 07:48:27 +0000
+Message-ID: <531010.merged.1781336907@nixpkgs.nixlore.dev>
+In-Reply-To: <531010@nixpkgs.nixlore.dev>
+References: <531010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530993#issuecomment-4697869616
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531010
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531266
+Merged into master as 74aa4dac7e434337ee5b258bee32160d7ebe08bb.
