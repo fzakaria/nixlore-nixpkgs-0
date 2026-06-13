@@ -1,37 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpg123: 1.33.5 -> 1.33.6
-Date: Sat, 13 Jun 2026 15:35:32 +0000
-Message-ID: <531399.patch.0fc90c3e0625@nixpkgs.nixlore.dev>
-In-Reply-To: <531399@nixpkgs.nixlore.dev>
-References: <531399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{rvar,QuickCheck-safe}: fix build
+Date: Sat, 13 Jun 2026 15:37:39 +0000
+Message-ID: <531374.rc3408180945@nixpkgs.nixlore.dev>
+In-Reply-To: <531374.patch.248b70dc3bd5@nixpkgs.nixlore.dev>
+References: <531374@nixpkgs.nixlore.dev> <531374.patch.248b70dc3bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531399/commits/0fc90c3e06254ff22e07ab2c25fe2091e75fd05d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531374#discussion_r3408180945
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.mpg123.de/#2026-06-06
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -376,6 +376,14 @@ with haskellLib;
+> [...]
+>  
+> +  # https://github.com/haskell-numerics/random-fu/issues/100
+> +  rvar = super.rvar.override {
+> +    random = self.random_1_2_1_3;
+> +  };
+> +
+> +  # Allow QuickCheck >= 2.16
+> +  QuickCheck-safe = doJailbreak super.QuickCheck-safe;
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index e46a14127710..c3e4a6fd2ffc 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -21,11 +21,11 @@ assert withConplay -> !libOnly;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.33.5";
-+  version = "1.33.6";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-DX68jaCv88o4PIxrWmrb5ALuW7JWaFuMVJnzpzn51t0=";
-+    hash = "sha256-kpp8GLpmK4knrtTeIprZroqytIBt0PMLkBE+sbTiGVo=";
-   };
- 
-   outputs = [
+Can you link an upstream issue here as well?
