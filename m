@@ -1,19 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] various: migrate to by-name
-Date: Sat, 13 Jun 2026 12:11:05 +0000
-Message-ID: <529333.r4491398453@nixpkgs.nixlore.dev>
-In-Reply-To: <529333@nixpkgs.nixlore.dev>
-References: <529333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lomiri-qt6.lomiri-thumbnailer: Ignore Qt6.11 test failures for now
+Date: Sat, 13 Jun 2026 12:13:39 +0000
+Message-ID: <529332.merged.1781352819@nixpkgs.nixlore.dev>
+In-Reply-To: <529332@nixpkgs.nixlore.dev>
+References: <529332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529333#pullrequestreview-4491398453
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529332
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't think any if this could be considered blocking. Hence just approving since it's zero-rebuild. Thanks for the nice review-by-commit experience!
-
-Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
+Merged into master as 6a87a91cd504f6cd434ca866bd1a7e85e7beb0fa.
