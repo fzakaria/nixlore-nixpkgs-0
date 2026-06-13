@@ -1,15 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.plv8: drop
-Date: Sat, 13 Jun 2026 14:10:55 +0000
-Message-ID: <531314.merged.1781359855@nixpkgs.nixlore.dev>
-In-Reply-To: <531314@nixpkgs.nixlore.dev>
-References: <531314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyworxcloud: 6.4.0 -> 6.4.1
+Date: Sat, 13 Jun 2026 14:11:36 +0000
+Message-ID: <531369.c4698757826@nixpkgs.nixlore.dev>
+In-Reply-To: <531369@nixpkgs.nixlore.dev>
+References: <531369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531314
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531369#issuecomment-4698757826
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f11f828c213641c2369a9f1fa31fe31557e3156.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531369`
+Commit: `33a471d3977f32f7d5a76d89d9ecb62eaec1a92f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyworxcloud
+- python314Packages.pyworxcloud
