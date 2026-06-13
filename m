@@ -1,32 +1,48 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allmytoes: init at 0.5.1
-Date: Sat, 13 Jun 2026 06:06:38 +0000
-Message-ID: <531241.rc3407522818@nixpkgs.nixlore.dev>
-In-Reply-To: <531241.patch.0aa54ed1134b@nixpkgs.nixlore.dev>
-References: <531241@nixpkgs.nixlore.dev> <531241.patch.0aa54ed1134b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] charles: 5.2.1 -> 5.2.2, support darwin
+Date: Sat, 13 Jun 2026 06:07:33 +0000
+Message-ID: <531249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531241#discussion_r3407522818
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531249
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/allmytoes/package.nix b/pkgs/by-name/al/allmytoes/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  __structuredAttrs = true;
-> +
-> +  meta = {
-> +    description = "Provides thumbnails by using the freedesktop-specified thumbnail database (aka XDG standard).";
-> +    homepage = "https://gitlab.com/allmytoes/allmytoes";
+## Things done
 
-Please add a `mainProgram`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```suggestion
-    homepage = "https://gitlab.com/allmytoes/allmytoes";
-    mainProgram = "allmytoes";
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531249
+base-commit: c60642e2b40eeeaa00cf6493c6b14d9df586445f
