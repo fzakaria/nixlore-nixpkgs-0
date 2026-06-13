@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-classic: init at 8.3.0
-Date: Sat, 13 Jun 2026 10:11:29 +0000
-Message-ID: <530282.c4698219092@nixpkgs.nixlore.dev>
-In-Reply-To: <530282@nixpkgs.nixlore.dev>
-References: <530282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ReGreet: add missing GStreamer dependencies
+Date: Sat, 13 Jun 2026 11:22:53 +0000
+Message-ID: <530302.c4698375975@nixpkgs.nixlore.dev>
+In-Reply-To: <530302@nixpkgs.nixlore.dev>
+References: <530302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530282#issuecomment-4698219092
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530302#issuecomment-4698375975
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7065
+This is a `0.4.0` thing. We should probably do this when we bump regreet up to that revision. You could do that in this PR if you want.
