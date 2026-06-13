@@ -1,56 +1,38 @@
-From: "Yuxuan Shui" <yshuiv7@gmail.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rr: only enable 32-bit support on x86_64
-Date: Sat, 13 Jun 2026 10:32:41 +0000
-Message-ID: <531320.patch.3009f1882839@nixpkgs.nixlore.dev>
-In-Reply-To: <531320@nixpkgs.nixlore.dev>
-References: <531320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11] filebrowser: 2.63.5 -> 2.63.14 [CVE]
+Date: Sat, 13 Jun 2026 10:32:51 +0000
+Message-ID: <531321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531320/commits/3009f1882839a5c967e5c18b8b84c3c5407b29a9
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531321
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i686 libraries cannot be built on ARM systems, but are required to
-enable 32-bit support.
+Backport of #530744 to `release-25.11`.
 
-Supersedes #531138
+Minimal version + source-hash bump (2.63.5 -> 2.63.14) that keeps the existing `buildNpmPackage` frontend. The master refactor (#528537) is intentionally **not** backported: it depends on `pnpmBuildHook` (`pkgs/by-name/pn/pnpmBuildHook`, added to master 2026-06-02), which does not exist on this release branch.
+
+### Security fixes
+`release-25.11` ships 2.63.5. This bump pulls in the upstream security fixes released between 2.63.5 and 2.63.14:
+
+| Advisory | Severity | Fixed in | Issue |
+| --- | --- | --- | --- |
+| [GHSA-j9jx-hp4c-ghhh](https://github.com/advisories/GHSA-j9jx-hp4c-ghhh) | High | 2.63.6 | Incorrect access control for public directory shares via rule path rebasing |
+| [GHSA-w5fm-68j4-fpc4](https://github.com/advisories/GHSA-w5fm-68j4-fpc4) | High | 2.63.6 | Denial of service via the public login API |
+| [GHSA-5ww9-jg6q-38r7](https://github.com/advisories/GHSA-5ww9-jg6q-38r7) | High | 2.63.6 | Cross-user unauthorized share-link deletion (`DeleteWithPathPrefix`) |
+| [GHSA-3q2p-72cj-682c](https://github.com/advisories/GHSA-3q2p-72cj-682c) | High | 2.63.7 | Improper access control via pre-created public share for a non-existent path |
+| [GHSA-gxjx-7m74-hcq8](https://github.com/advisories/GHSA-gxjx-7m74-hcq8) | Medium | 2.63.6 | Path traversal in download-as-zip/tar via Windows-style backslash separators |
+| [GHSA-239w-m3h6-ch8v](https://github.com/advisories/GHSA-239w-m3h6-ch8v) | Medium | 2.63.14 | Symlink following lets scoped users read/overwrite/share files outside their scope |
+
+### Changelog
+- Compare: https://github.com/filebrowser/filebrowser/compare/v2.63.5...v2.63.14
+- Release notes: https://github.com/filebrowser/filebrowser/releases
+
+### Tested
+- `nix-build -A filebrowser` on `release-25.11`: builds successfully; frontend (pnpm) + Go build + Go tests all pass.
+
 ---
- pkgs/development/tools/analysis/rr/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
-index 2aabf266e193..4a86304b1986 100644
---- a/pkgs/development/tools/analysis/rr/default.nix
-+++ b/pkgs/development/tools/analysis/rr/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   gccMultiStdenv,
-+  stdenv,
-   fetchFromGitHub,
-   fetchpatch,
-   bash,
-@@ -17,8 +18,10 @@
-   zlib,
-   zstd,
- }:
--
--gccMultiStdenv.mkDerivation (finalAttrs: {
-+let
-+  stdenv' = if stdenv.hostPlatform.isx86_64 then gccMultiStdenv else stdenv;
-+in
-+stdenv'.mkDerivation (finalAttrs: {
-   version = "5.9.0";
-   pname = "rr";
- 
-@@ -77,7 +80,7 @@ gccMultiStdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "disable32bit" false)
-+    (lib.cmakeBool "disable32bit" (!stdenv.hostPlatform.isx86_64))
-     (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/531321
+base-commit: 592fcb3312dc54c6f22d669a952d36e80838a961
