@@ -1,30 +1,27 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/murmur: Gracefully reload the ACME certificates
-Date: Sat, 13 Jun 2026 11:15:36 +0000
-Message-ID: <529919.rc3407877669@nixpkgs.nixlore.dev>
-In-Reply-To: <529919.rc3384660682@nixpkgs.nixlore.dev>
-References: <529919@nixpkgs.nixlore.dev> <529919.rc3384660682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunsama: 3.1.1 -> 3.4.6
+Date: Sat, 13 Jun 2026 11:59:59 +0000
+Message-ID: <529744.c4698454241@nixpkgs.nixlore.dev>
+In-Reply-To: <529744@nixpkgs.nixlore.dev>
+References: <529744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529919#discussion_r3407877669
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529744#issuecomment-4698454241
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-> @@ -344,7 +344,11 @@ in
->      };
->  
->      security.acme.certs = lib.mkIf (cfg.tls.useACMEHost != null) {
-> -      "${cfg.tls.useACMEHost}".reloadServices = [ "murmur.service" ];
-> +      # Gracefully reload the TLS settings specified in murmur.ini
-> +      # without interrupting service.
-> +      "${cfg.tls.useACMEHost}".postRun = ''
-> +        systemctl kill murmur.service --signal SIGUSR1
+## `nixpkgs-review` result
 
-Thanks for sharing. What I feared most was the expectation that the server would restart when activating a config that changed its config, and whether that would happen or not if an implementation of reload was available
-I ended up remembering about `systemd.services.<name>.{reload,restart}Triggers`, so I think we can have both reload doing certs and activations handling changes as expected
-I'll update my PR
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-E: Oh, nevermind, the default behavior is set with `stopIfChanged` and `restartIfChanged`, so that's opt-in rather than automagic
+Command: `nixpkgs-review pr 529744`
+Commit: `a4d0b6d4eb2a66467a9bc5270f3e3de196ee7674`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sunsama
