@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x2010: 0-unstable-2026-05-16 -> 0-unstable-2026-06-10
-Date: Sat, 13 Jun 2026 16:42:28 +0000
-Message-ID: <531412.patch.ba3ec0970cce@nixpkgs.nixlore.dev>
-In-Reply-To: <531412@nixpkgs.nixlore.dev>
-References: <531412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] go-httpbin: 2.23.0 -> 2.23.1
+Date: Sat, 13 Jun 2026 16:43:28 +0000
+Message-ID: <531360.c4699143374@nixpkgs.nixlore.dev>
+In-Reply-To: <531360@nixpkgs.nixlore.dev>
+References: <531360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531412/commits/ba3ec0970ccef074d8225aca8436343cf0dd28df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531360#issuecomment-4699143374
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x2010.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-index 677f2268981f..09ff8759c46b 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "snes9x2010";
--  version = "0-unstable-2026-05-16";
-+  version = "0-unstable-2026-06-10";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "snes9x2010";
--    rev = "bc82e8281ddbbd487875866f5db27cdb9838d319";
--    hash = "sha256-laAXE4U5ROKe2QnYbUrvJ4xRPv1hzllDZ8ei01IwqKA=";
-+    rev = "780e4259f096797931a3030d08ffaeec62f2a593";
-+    hash = "sha256-l7+WCiY7Pf0/5GzsmHT/C67uNF8JEzblDlr7oKiYcgA=";
-   };
- 
-   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b56d2e4`](https://github.com/Defelo/nixpkgs-review-gha/commit/b56d2e4994b4e6071d54e53f0dff4fc51d3794a9))
+
+Command: `nixpkgs-review pr 531360`
+Commit: [`e565b3c855a6d000c3e3eeafd61688cc1eba17d3`](https://github.com/NixOS/nixpkgs/commit/e565b3c855a6d000c3e3eeafd61688cc1eba17d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e565b3c855a6d000c3e3eeafd61688cc1eba17d3..pull/531360/head))
+Merge: [`b33abe8fcb45f363e8f804bcbbd2c168ae127eb3`](https://github.com/NixOS/nixpkgs/commit/b33abe8fcb45f363e8f804bcbbd2c168ae127eb3)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27472739592/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/x3ibwsjx1vsb071zzq2sy5ai0sanl6f4-go-httpbin-2.23.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/rdrannwwzzx1v2dx186fmyn0yfv221vi-go-httpbin-2.23.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- go-httpbin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- go-httpbin
