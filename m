@@ -1,46 +1,29 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-extras: `strictDeps` & `__structuredAttrs`
-Date: Sat, 13 Jun 2026 15:11:56 +0000
-Message-ID: <531394.patch.ac71bc835b27@nixpkgs.nixlore.dev>
-In-Reply-To: <531394@nixpkgs.nixlore.dev>
-References: <531394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmi: 1.0.9 -> 1.1.0
+Date: Sat, 13 Jun 2026 15:16:26 +0000
+Message-ID: <531242.c4698919273@nixpkgs.nixlore.dev>
+In-Reply-To: <531242@nixpkgs.nixlore.dev>
+References: <531242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531394/commits/ac71bc835b272af5d0a5f176d9e337febfe213b9
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531242#issuecomment-4698919273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix store make-content-addressed` gives the same output
-before and after this change
----
- pkgs/by-name/gi/git-extras/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@iamanaws wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/git-extras/package.nix b/pkgs/by-name/gi/git-extras/package.nix
-index b5f249e263ec..afa1adf78426 100644
---- a/pkgs/by-name/gi/git-extras/package.nix
-+++ b/pkgs/by-name/gi/git-extras/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  bashNonInteractive,
-   unixtools,
-   which,
- }:
-@@ -25,8 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
-     unixtools.column
-     which
-   ];
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
- 
-   dontBuild = true;
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   outputs = [
-     "out"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
