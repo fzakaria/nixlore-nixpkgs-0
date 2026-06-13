@@ -1,15 +1,29 @@
-From: "MichaelPachec0" <MichaelPachec0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shikane: 1.1.0 -> 1.1.1
-Date: Sat, 13 Jun 2026 12:02:34 +0000
-Message-ID: <530637.c4698459959@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 12:11:00 +0000
+Message-ID: <530637.c4698478968@nixpkgs.nixlore.dev>
 In-Reply-To: <530637@nixpkgs.nixlore.dev>
 References: <530637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530637#issuecomment-4698459959
-X-GitHub-Login: MichaelPachec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530637#issuecomment-4698478968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@MichaelPachec0 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MichaelPachec0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MichaelPachec0 is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
