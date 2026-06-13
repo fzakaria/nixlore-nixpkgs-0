@@ -1,87 +1,55 @@
-From: "Bobbe" <maxschlecht@web.de>
+From: "merrkry" <merrkry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipeasio: init at 1.0.0
-Date: Sat, 13 Jun 2026 13:44:50 +0000
-Message-ID: <531377.patch.caf3d70f8cca@nixpkgs.nixlore.dev>
-In-Reply-To: <531377@nixpkgs.nixlore.dev>
-References: <531377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsukimi: 26.6.1 -> 26.7.1
+Date: Sat, 13 Jun 2026 13:48:13 +0000
+Message-ID: <531378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531377/commits/caf3d70f8cca2c0114bc5fe649023d7b762d6262
-X-GitHub-Login: 30350n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531378
+X-GitHub-Login: merrkry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipeasio/default.nix | 62 ++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/pi/pipeasio/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/pi/pipeasio/default.nix b/pkgs/by-name/pi/pipeasio/default.nix
-new file mode 100644
-index 000000000000..362d64b54fa9
---- /dev/null
-+++ b/pkgs/by-name/pi/pipeasio/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  pipewire,
-+  wine64Packages,
-+  qt6,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pipeasio";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "30350n";
-+    repo = "pipeasio";
-+    tag = "support-nixos";
-+    hash = "sha256-uGyAGTxRIC0MTlOT9WnJ81mVssEm8T8ETaQsu00Qh7U=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    wine64Packages.stable
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    pipewire
-+    qt6.qtbase
-+  ];
-+
-+  cmakeFlags =
-+    let
-+      WINE_INCLUDE_DIRS = [
-+        "${wine64Packages.stable}/include/wine"
-+        "${wine64Packages.stable}/include/wine/windows"
-+      ];
-+    in
-+    [ "-DWINE_INCLUDE_DIRS=${builtins.concatStringsSep ";" WINE_INCLUDE_DIRS}" ];
-+
-+  dontWrapQtApps = true;
-+
-+  postFixup = ''
-+    wrapQtApp $out/bin/pipeasio-settings
-+    wrapProgram $out/bin/pipeasio-register \
-+        --set PIPEASIO_PREFIX "$out" \
-+        --prefix PATH : "${wine64Packages.stable}/bin"
-+  '';
-+
-+  meta = {
-+    homepage = "https://m0n7y5.github.io/pipeasio/";
-+    changelog = "https://github.com/M0n7y5/pipeasio/releases/tag/${finalAttrs.src.tag}";
-+    description = "ASIO to Pipewire driver for WINE";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [
-+      _30350n
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+Replaces #531373, #537141
+
+- Version bump
+- Adaption to packaging changes:
+  - Enforce release profile for Rust in addition to version bump
+  - Add `xmllint` and `appstreamcli`
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531378
+base-commit: 9880c970812068782d524cc46623325ba43d818c
