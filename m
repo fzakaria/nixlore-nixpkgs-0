@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amiberry: 8.1.6 -> 8.3.0
-Date: Sat, 13 Jun 2026 11:44:55 +0000
-Message-ID: <531337.patch.7e89fdefe0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <531337@nixpkgs.nixlore.dev>
-References: <531337@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gcc: update to 14.4 and 15.3, cleanup patches on darwin
+Date: Sat, 13 Jun 2026 11:50:16 +0000
+Message-ID: <531338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531337/commits/7e89fdefe0f4173363957df16dd25d9923e15c77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amiberry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Standard gcc version bump, in all the places that I can find 15.2.0. Also updated the various `minimal-bootstrap` mpc versions to 1.4.1 where it works.
 
-diff --git a/pkgs/by-name/am/amiberry/package.nix b/pkgs/by-name/am/amiberry/package.nix
-index 62d9485d2fdf..7051a3b72c19 100644
---- a/pkgs/by-name/am/amiberry/package.nix
-+++ b/pkgs/by-name/am/amiberry/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "amiberry";
--  version = "8.1.6";
-+  version = "8.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "BlitterStudio";
-     repo = "amiberry";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XUq7L2udZDH78UHeZBjbiERRwEwv8+JfxpPnThOGV6k=";
-+    hash = "sha256-8kkI+xINpV58riZxwJOycy0sJ0lmcMc5OFLOUkSrKiE=";
-   };
- 
-   nativeBuildInputs = [
+https://gcc.gnu.org/bugzilla/buglist.cgi?bug_status=RESOLVED&resolution=FIXED&target_milestone=15.3
+
+Built on `x86_64-linux`: gcc, stdenv, gccNGPackages_15.gcc, minimal-bootstrap.gcc-latest, stdenv.minimal-bootstrap.test
+Built on `aarch64-linux`: gcc, stdenv, gccNGPackages_15.gcc
+Built on `aarch64-darwin`: gcc
+
+Edit: some of the mirrors haven't synced the new files yet. I personally had to force the use of the `ftp://ftp.fu-berlin.de` to get the source.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531338
+base-commit: 7cab32fd7a265fd47ee9dd5577218faf9c40a921
