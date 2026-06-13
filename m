@@ -1,39 +1,46 @@
-From: =?utf-8?q?Moritz_B=C3=B6hme?= <git-207b3e3a@moritz.place>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konsave: 2.2.0 -> 2.3.0
-Date: Sat, 13 Jun 2026 09:26:24 +0000
-Message-ID: <531300.patch.e24cd3d2a17b@nixpkgs.nixlore.dev>
-In-Reply-To: <531300@nixpkgs.nixlore.dev>
-References: <531300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresql_19: init at 19beta1
+Date: Sat, 13 Jun 2026 09:28:09 +0000
+Message-ID: <531301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531300/commits/e24cd3d2a17b950e4a686d0cbca4ea2c2151bf48
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531301
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/konsave/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release Notes:
+https://www.postgresql.org/about/news/postgresql-19-beta-1-released-3313/
 
-diff --git a/pkgs/by-name/ko/konsave/package.nix b/pkgs/by-name/ko/konsave/package.nix
-index bca1a13f07c6..feb4e7f9b7ba 100644
---- a/pkgs/by-name/ko/konsave/package.nix
-+++ b/pkgs/by-name/ko/konsave/package.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "konsave";
--  version = "2.2.0";
-+  version = "2.3.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
--    pname = "Konsave";
--    hash = "sha256-tWarqT2jFgCuSsa2NwMHRaR3/wj0khiRHidvRNMwM8M=";
-+    pname = "konsave";
-+    hash = "sha256-Qe+RZIsgbqvFqWhUkfACbYvHtXQcp6yK+XrvqgXnlTc=";
-   };
- 
-   build-system = with python3Packages; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+    - [x] pkgsMusl
+    - [x] pkgsCross.x86_64-freebsd
+  - [x] aarch64-linux
+    - [x] pkgsCross.gnu64
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531301
+base-commit: 87c14e67d05ccb8ea8a34a912c19d059a0c2d4df
