@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.mypy-boto3-acm: 1.43.0 -> 1.43.29
-Date: Sat, 13 Jun 2026 06:28:19 +0000
-Message-ID: <531255.patch.a5233e4bc018@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python3Packages.mypy-boto3-eks: 1.43.28 -> 1.43.29
+Date: Sat, 13 Jun 2026 06:28:20 +0000
+Message-ID: <531255.patch.668e1ffaf47a@nixpkgs.nixlore.dev>
 In-Reply-To: <531255@nixpkgs.nixlore.dev>
 References: <531255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531255/commits/a5233e4bc0180b9b5fc81b8280c49637cdf45f1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531255/commits/668e1ffaf47a3f9cba7d5bba09fce8403b72c0c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index d36521ec9555..6a2fbad6dbda 100644
+index 6a2fbad6dbda..abbfda265c33 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -51,8 +51,8 @@ in
-       "sha256-KNFTnweHO/8xVFHLcjBP0USqBQfc5BQjj+JBEGlM7kI=";
+@@ -467,8 +467,8 @@ in
+       "sha256-11KpPRxGId76g/I4jXwMQ55kwGEQVsasgvMUXsiLbM4=";
  
-   mypy-boto3-acm =
--    buildMypyBoto3Package "acm" "1.43.0"
--      "sha256-GGKJP2yX4n6n0+K/LmSSNbpeb9e7b194L9pg7yO3WAk=";
-+    buildMypyBoto3Package "acm" "1.43.29"
-+      "sha256-vZdnq48mhv+8MGFL+X3Q5x7TUT8JH1rKNjvK1tlo0g8=";
+   mypy-boto3-eks =
+-    buildMypyBoto3Package "eks" "1.43.28"
+-      "sha256-+mB3Dz5wx0uP8LPGZdJOGkjebCAYNPfEHhHybT1Pk98=";
++    buildMypyBoto3Package "eks" "1.43.29"
++      "sha256-gQdBnUEwhso0BNY2UW2sU45cz75K1bS9gSX5vrIET2A=";
  
-   mypy-boto3-acm-pca =
-     buildMypyBoto3Package "acm-pca" "1.43.0"
+   mypy-boto3-elastic-inference =
+     buildMypyBoto3Package "elastic-inference" "1.36.0"
