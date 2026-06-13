@@ -1,34 +1,65 @@
 From: "kayskayskays" <kays6061@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kayskayskays
-Date: Sat, 13 Jun 2026 15:01:36 +0000
-Message-ID: <531392.patch.2d806f708643@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cocoa-archive: init at 0.1.0
+Date: Sat, 13 Jun 2026 15:01:37 +0000
+Message-ID: <531392.patch.ca256ddcb8ff@nixpkgs.nixlore.dev>
 In-Reply-To: <531392@nixpkgs.nixlore.dev>
 References: <531392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531392/commits/2d806f7086430a65b3b3d923a9ea38d47da953f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531392/commits/ca256ddcb8ffb28de89b6f947cd6c1789f64d7eb
 X-GitHub-Login: kayskayskays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/co/cocoa-archive/package.nix | 40 +++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/co/cocoa-archive/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 98a3cbacd816..eec705c7d0f5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14110,6 +14110,11 @@
-     githubId = 48174247;
-     name = "Aleksandar Nesovic";
-   };
-+  kayskayskays = {
-+    github = "kayskayskays";
-+    githubId = 115312476;
-+    name = "Kays";
+diff --git a/pkgs/by-name/co/cocoa-archive/package.nix b/pkgs/by-name/co/cocoa-archive/package.nix
+new file mode 100644
+index 000000000000..f0b111ba3776
+--- /dev/null
++++ b/pkgs/by-name/co/cocoa-archive/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++  runCommand,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cocoa-archive";
++  version = "0.1.0";
++
++  __structuredAttrs = true;
++
++  src = fetchCrate {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-4QoGeW3Pk1NNZtD1o00xzp2RZBFiaX+iLW2PhPa6SL4=";
 +  };
-   kazcw = {
-     email = "kaz@lambdaverse.org";
-     github = "kazcw";
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
++  cargoHash = "sha256-gDEMQQJn/bgHpviI38BjYqu/r0SRwh9K1m4cC0pQusM=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Generate property list archives for supported macOS Cocoa objects";
++    homepage = "https://github.com/kayskayskays/cocoa-archive";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kayskayskays ];
++    mainProgram = "cocoa-archive";
++  };
++})
