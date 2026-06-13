@@ -1,81 +1,68 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.odc-geo: 0.5.1 -> 0.5.2
-Date: Sat, 13 Jun 2026 22:24:06 +0000
-Message-ID: <531490.patch.753a02b33ae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.scippneutron: 26.6.0 -> 26.7.0
+Date: Sat, 13 Jun 2026 22:24:07 +0000
+Message-ID: <531490.patch.4e85e4add9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <531490@nixpkgs.nixlore.dev>
 References: <531490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531490/commits/753a02b33ae2ddb733d84bea4a270ce8064b281b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531490/commits/4e85e4add9e9643417f0cd2d27b985a35a12aeb1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opendatacube/odc-geo/compare/v0.5.1...v0.5.2
+Diff: https://github.com/scipp/scippneutron/compare/26.6.0...26.7.0
 
-Changelog: https://github.com/opendatacube/odc-geo/releases/tag/v0.5.2
+Changelog: https://github.com/scipp/scippneutron/releases/tag/26.7.0
 ---
- .../python-modules/odc-geo/default.nix         | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/scippneutron/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/odc-geo/default.nix b/pkgs/development/python-modules/odc-geo/default.nix
-index 9b8db05e749a..3f4f03848bd2 100644
---- a/pkgs/development/python-modules/odc-geo/default.nix
-+++ b/pkgs/development/python-modules/odc-geo/default.nix
-@@ -24,20 +24,22 @@
+diff --git a/pkgs/development/python-modules/scippneutron/default.nix b/pkgs/development/python-modules/scippneutron/default.nix
+index 67379dc882ad..a225cf80ef11 100644
+--- a/pkgs/development/python-modules/scippneutron/default.nix
++++ b/pkgs/development/python-modules/scippneutron/default.nix
+@@ -22,6 +22,7 @@
  
    # tests
-   geopandas,
-+  imagecodecs,
-   matplotlib,
    pytestCheckHook,
- }:
++  anywidget,
+   pooch,
+   hypothesis,
+   ipykernel,
+@@ -37,7 +38,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "odc-geo";
--  version = "0.5.1";
-+  version = "0.5.2";
+   pname = "scippneutron";
+-  version = "26.6.0";
++  version = "26.7.0";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "opendatacube";
-     repo = "odc-geo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rFhCY5rkZgVXM8aqsV0PoT8iPPpgNEQRI9MVqk6OQFQ=";
-+    hash = "sha256-iubxn3ysx7aIMSrlrPPnfKYI8K7wSugM0/Zp2YIXeIg=";
+@@ -45,7 +46,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "scipp";
+     repo = "scippneutron";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZhQVOUX2LcoLtAvAos7CWfVHKfqIWtIsXeYAPbUZTV0=";
++    hash = "sha256-a/d2TLqrCgUknZ6wIPQRvL/X6v96ZBuL1HjChASeci8=";
    };
  
    build-system = [
-@@ -77,6 +79,7 @@ buildPythonPackage (finalAttrs: {
+@@ -69,6 +70,7 @@ buildPythonPackage (finalAttrs: {
  
    nativeCheckInputs = [
-     geopandas
-+    imagecodecs
-     matplotlib
      pytestCheckHook
-   ]
-@@ -85,19 +88,14 @@ buildPythonPackage (finalAttrs: {
-   disabledTestMarks = [ "network" ];
- 
-   disabledTests = [
--    # AttributeError (fixes: https://github.com/opendatacube/odc-geo/pull/202)
--    "test_azure_multipart_upload"
--    # network access
--    "test_empty_cog"
--    # urllib url open error
-+    # Require internet access
-     "test_country_geom"
-     "test_from_geopandas"
-     "test_geoboxtiles_intersect"
-     "test_warp_nan"
--    # requires imagecodecs package (currently not available on nixpkgs)
-+
-+    # imagecodecs.ImcdError: imcd_byteshuffle returned IMCD_VALUE_ERROR
-     "test_cog_with_dask_smoke_test"
--    # xarray compat issue
--    "test_xr_reproject"
++    anywidget
+     hypothesis
+     ipykernel
+     ipympl
+@@ -80,7 +82,7 @@ buildPythonPackage (finalAttrs: {
    ];
  
-   pythonImportsCheck = [
+   env = {
+-    # See: https://github.com/scipp/scippneutron/blob/26.6.0/src/scippneutron/data/__init__.py
++    # See: https://github.com/scipp/scippneutron/blob/26.7.0/src/scippneutron/data/__init__.py
+     SCIPPNEUTRON_DATA_DIR =
+       let
+         # NOTE this might be changed by upstream in the future.
