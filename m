@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: 6.7.0 -> 6.8.0
-Date: Sat, 13 Jun 2026 17:51:04 +0000
-Message-ID: <531226.c4699313253@nixpkgs.nixlore.dev>
-In-Reply-To: <531226@nixpkgs.nixlore.dev>
-References: <531226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix kconfig choice determinism
+Date: Sat, 13 Jun 2026 17:51:05 +0000
+Message-ID: <531422.closed.1781373065@nixpkgs.nixlore.dev>
+In-Reply-To: <531422@nixpkgs.nixlore.dev>
+References: <531422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531226#issuecomment-4699313253
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds and executes normally on `x86_64-linux`.
-> 
-> Approved for `x86_64-linux`, testing on other platforms would be appreciated before merge+backport.
-
-We don't have a choice :). No Darwin users need this package and are willing to actively maintain it so it seems.
+Closed without merging.
