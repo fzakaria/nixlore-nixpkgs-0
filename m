@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Sat, 13 Jun 2026 23:00:47 +0000
-Message-ID: <523179.rc3408728047@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 23:01:11 +0000
+Message-ID: <523179.rc3408728420@nixpkgs.nixlore.dev>
 In-Reply-To: <523179.rc3408653449@nixpkgs.nixlore.dev>
 References: <523179@nixpkgs.nixlore.dev> <523179.rc3408653449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408728047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408728420
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            if matched_key:
 > +                requirement = PACKAGE_MAP[matched_key]
 
-https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3291520886
+We should probably parse the strings instead with packaging or so, but that works for now and it is just the update script.
