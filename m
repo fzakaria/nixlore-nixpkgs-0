@@ -1,50 +1,47 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: 0.47.2->0.47.4
-Date: Sat, 13 Jun 2026 09:51:35 +0000
-Message-ID: <531311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: 0.47.2->0.47.4
+Date: Sat, 13 Jun 2026 09:51:36 +0000
+Message-ID: <531311.patch.363fc23dd363@nixpkgs.nixlore.dev>
+In-Reply-To: <531311@nixpkgs.nixlore.dev>
+References: <531311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531311/commits/363fc23dd36305ce266339bbcf44b50da17e5002
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #531280
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531311
-base-commit: 0ac6f87c1921676ff384009800429350cf0ef91b
+ pkgs/by-name/ki/kitty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index cd4083b3194d..b9483acf8a76 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -50,21 +50,21 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.47.2";
++  version = "0.47.4";
+   pyproject = false;
+ 
+   src = fetchFromGitHub {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     tag = "v${version}";
+-    hash = "sha256-hRQ/1EMBt04Er1OfLg1W9fIma3NZBHZklW1N4DmFBpM=";
++    hash = "sha256-UDuWbWg7HiyJ4q/fVLLD+ZFmK74H2A2HRRwPoyGyGtU=";
+   };
+ 
+   goModules =
+     (buildGo126Module {
+       pname = "kitty-go-modules";
+       inherit src version;
+-      vendorHash = "sha256-zZZDrWzl2q/o4f52diE0YDV/MdYfsdKWWjQ0ej2bBTM=";
++      vendorHash = "sha256-o9S5KFT+9DRQ+OcZ5Wh8ZwtWE/19DYR810zCk+yUIr4=";
+     }).goModules;
+ 
+   buildInputs = [
