@@ -1,19 +1,22 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] profanity: 0.17.0 -> 0.18.2
-Date: Sat, 13 Jun 2026 14:49:04 +0000
-Message-ID: <530564.r4491571678@nixpkgs.nixlore.dev>
-In-Reply-To: <530564@nixpkgs.nixlore.dev>
-References: <530564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupdate: drop
+Date: Sat, 13 Jun 2026 15:41:36 +0000
+Message-ID: <530716.rc3408185912@nixpkgs.nixlore.dev>
+In-Reply-To: <530716@nixpkgs.nixlore.dev>
+References: <530716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530564#pullrequestreview-4491571678
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3408185912
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -15,6 +15,8 @@
+>  - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
+>  - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
+>  
+> +- `python3Packages.pyupdate` has been removed because it was unused and unmaintained upstream
 
-This looks good. Nice work getting all the option features to be optional.
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+IMO I don't think this is significant enough to be added to the release note.
