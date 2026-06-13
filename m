@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Chloe A" <chloe@sapphic.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.goharbor_harbor: 3.11.6 -> 3.12.0
+Subject: [PATCH 1/1] chiri: 0.9.1 -> 0.9.2
 Date: Sat, 13 Jun 2026 16:32:44 +0000
-Message-ID: <531407.patch.733af5ff9dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <531407@nixpkgs.nixlore.dev>
-References: <531407@nixpkgs.nixlore.dev>
+Message-ID: <531408.patch.46a5133dec24@nixpkgs.nixlore.dev>
+In-Reply-To: <531408@nixpkgs.nixlore.dev>
+References: <531408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531407/commits/733af5ff9dbeb75ddeed4974c98ccb80f6fd8d18
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531408/commits/46a5133dec2422c5b5392e40a32fa6bad2252c12
+X-GitHub-Login: SapphoSys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ pkgs/by-name/ch/chiri/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bfddf2080ff8..b6d2524cf24f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -472,13 +472,13 @@
-     "vendorHash": "sha256-/8h2bmesnFz3tav3+iDelZSjp1Z9lreexwcw0WdYekA="
-   },
-   "goharbor_harbor": {
--    "hash": "sha256-2mi1QlWPAPGVr/Q0xOQjI8R8baeyJotjjoKZyQYNJg0=",
-+    "hash": "sha256-rmMyUekQ5gH9vVjTo3jhvBLqAXVLcrj+n+rMDxirH8o=",
-     "homepage": "https://registry.terraform.io/providers/goharbor/harbor",
-     "owner": "goharbor",
-     "repo": "terraform-provider-harbor",
--    "rev": "v3.11.6",
-+    "rev": "v3.12.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-874QpqIFFhzIGJZ8nKGcUe9qEpR9jQkx4nl75Cpqpww="
-+    "vendorHash": "sha256-v1r/hTVHJeaTsxHU/oDhRQeaWtfND7NplMAj+wFPe6A="
-   },
-   "grafana_grafana": {
-     "hash": "sha256-STYK0M5eq5hECKJUrk2Q4qhOrPt+eiyIGi0boukSHBM=",
+diff --git a/pkgs/by-name/ch/chiri/package.nix b/pkgs/by-name/ch/chiri/package.nix
+index b0ad9f5a174b..86cc50a708bb 100644
+--- a/pkgs/by-name/ch/chiri/package.nix
++++ b/pkgs/by-name/ch/chiri/package.nix
+@@ -41,16 +41,16 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "chiri";
+-    version = "0.9.1";
++    version = "0.9.2";
+ 
+     src = fetchFromGitHub {
+       owner = "chiriapp";
+       repo = "chiri";
+       tag = "app-v${finalAttrs.version}";
+-      hash = "sha256-rkkyp36EIfvD0DXq0Tn+uLS/cBtgGk4x4sVkppTDaLg=";
++      hash = "sha256-zBv/egEvmsZXklhKtN5fd2DOKH+UWcaGUUkFxz0G+JI=";
+     };
+ 
+-    cargoHash = "sha256-nSK4oyaW+chFHKrCI80d9785UsqBlX8YAdU26b/aa0s=";
++    cargoHash = "sha256-69r9ILhSov7A9zdWcPphGMXur/8lYyZYo7qSGPW9IzM=";
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
