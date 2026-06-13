@@ -1,27 +1,15 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wf-touch, hyprlandPlugins.hyprgrass: fix build failures
-Date: Sat, 13 Jun 2026 09:53:16 +0000
-Message-ID: <526498.rc3407791690@nixpkgs.nixlore.dev>
-In-Reply-To: <526498.rc3407560365@nixpkgs.nixlore.dev>
-References: <526498@nixpkgs.nixlore.dev> <526498.rc3407560365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmi: add gi-docgen to buildInputs for host pkg-config lookup
+Date: Sat, 13 Jun 2026 11:15:36 +0000
+Message-ID: <526181.c4698360492@nixpkgs.nixlore.dev>
+In-Reply-To: <526181@nixpkgs.nixlore.dev>
+References: <526181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526498#discussion_r3407791690
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526181#issuecomment-4698360492
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wf/wf-touch/package.nix b/pkgs/by-name/wf/wf-touch/package.nix
-> @@ -16,26 +16,37 @@ stdenv.mkDerivation {
-> [...]
->      ninja
->    ];
->  
-> -  buildInputs = [ doctest ];
-> -
->    propagatedBuildInputs = [ glm ];
->  
-> +  # enableParallelBuilding = true;
-
-thanks :)
+Setting to draft until it's clear what this actually fixes.
