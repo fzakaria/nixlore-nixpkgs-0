@@ -1,37 +1,24 @@
-From: "DPDmancul" <davide.peressoni@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gcr-ssh-agent: fix env SSH_AUTH_SOCK
+Subject: [PATCH 0/1] [Backport release-26.05] identity: add glycin-loaders
 Date: Sat, 13 Jun 2026 21:08:13 +0000
-Message-ID: <531473.patch.c7398fe94d02@nixpkgs.nixlore.dev>
-In-Reply-To: <531473@nixpkgs.nixlore.dev>
-References: <531473@nixpkgs.nixlore.dev>
+Message-ID: <531474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531473/commits/c7398fe94d028bc9dd350d598ffe2843f2e5e1a6
-X-GitHub-Login: DPDmancul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SSH_AUTH_SOCK environment variable was not set, and so the ssh agent
-was not invoked when needed.
-This fix is inspired by nixos/modules/programs/ssh.nix (line 400).
----
- nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #524495.
 
-diff --git a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-index eb1bad3b15c4..2ef89cbbbfa4 100644
---- a/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-+++ b/nixos/modules/services/desktops/gnome/gcr-ssh-agent.nix
-@@ -45,5 +45,11 @@ in
-       user.services.gcr-ssh-agent.wantedBy = [ "default.target" ];
-       user.sockets.gcr-ssh-agent.wantedBy = [ "sockets.target" ];
-     };
-+
-+    environment.extraInit = ''
-+      if [ -z "$SSH_AUTH_SOCK" -a -n "$XDG_RUNTIME_DIR" ]; then
-+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
-+      fi
-+    '';
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531474
+base-commit: 482b7fcee2f7f85008befed5fd2a1f2660764ac4
