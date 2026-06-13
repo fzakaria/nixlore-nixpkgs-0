@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] openssl_3_6: 3.6.2 -> 3.6.3
-Date: Sat, 13 Jun 2026 14:36:08 +0000
-Message-ID: <531386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_3_6: 3.6.2 -> 3.6.3
+Date: Sat, 13 Jun 2026 14:36:09 +0000
+Message-ID: <531386.patch.6751733b9af0@nixpkgs.nixlore.dev>
+In-Reply-To: <531386@nixpkgs.nixlore.dev>
+References: <531386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531386/commits/6751733b9af02f2a1be45bdb3119b4d1b4681d13
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #530964.
+Update to fix multiple CVEs.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+See: https://github.com/openssl/openssl/releases/tag/openssl-3.6.3
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
+(cherry picked from commit ed6faeb409235bf6b3b85082fbd00fe658593ca1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531386
-base-commit: 56cbb7ec512568f97747139863dea454d1f739aa
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 4fec5bbc1085..2a021c3c34f9 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -455,8 +455,8 @@ in
+   };
+ 
+   openssl_3_6 = common {
+-    version = "3.6.2";
+-    hash = "sha256-qvUaH+BkOE+BHa6utOxNznNA7IvYkwJ+7mdq8x6DoE8=";
++    version = "3.6.3";
++    hash = "sha256-JDqGZJz28j7rai/yRW4J5dd92QGKVNPZawxr3Wumx/E=";
+ 
+     patches = [
+       # Support for NIX_SSL_CERT_FILE, motivation:
