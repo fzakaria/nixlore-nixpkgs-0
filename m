@@ -1,12 +1,12 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-vandelay: init at 1.0.2
-Date: Sat, 13 Jun 2026 01:00:57 +0000
-Message-ID: <530899.c4696859408@nixpkgs.nixlore.dev>
-In-Reply-To: <530899@nixpkgs.nixlore.dev>
-References: <530899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-proxy: init at 1.0.0
+Date: Sat, 13 Jun 2026 01:01:47 +0000
+Message-ID: <530918.c4696862457@nixpkgs.nixlore.dev>
+In-Reply-To: <530918@nixpkgs.nixlore.dev>
+References: <530918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530899#issuecomment-4696859408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530918#issuecomment-4696862457
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
