@@ -1,50 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] nixos/netbox: add services to redis group conditionally
-Date: Sat, 13 Jun 2026 19:52:20 +0000
-Message-ID: <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] nixos/doc/rl2611: netbox module changes
+Date: Sat, 13 Jun 2026 19:52:21 +0000
+Message-ID: <531455.patch.809048936dd5@nixpkgs.nixlore.dev>
 In-Reply-To: <531455@nixpkgs.nixlore.dev>
 References: <531455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455/commits/7f7d069ad7fdcee7762b512a167ff58aa90c9d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455/commits/809048936dd5e99cf1c825f129d37e9aa8af38bb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only makes sense when there is a local redis group, and then we
-can scope the group membership to the service instead of the whole user.
 ---
- nixos/modules/services/web-apps/netbox.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2611.section.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-index 0065fd382ab8..d74c9c926b80 100644
---- a/nixos/modules/services/web-apps/netbox.nix
-+++ b/nixos/modules/services/web-apps/netbox.nix
-@@ -81,6 +81,7 @@ let
-             lib.cli.toCommandLineShellGNU { } {
-               preserve-environment = true;
-               user = "netbox";
-+              supp-group = if cfg.redis.createLocally then config.services.redis.servers.netbox.group else null;
-             }
-           } -- ${finalPackage}/bin/netbox "$@";;
-         "netbox")
-@@ -608,6 +609,9 @@ in
-               RestartSec = 30;
-               Slice = "system-netbox.slice";
-               EnvironmentFile = cfg.environmentFiles;
-+              SupplementaryGroups = lib.optionals cfg.redis.createLocally [
-+                config.services.redis.servers.netbox.group
-+              ];
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 01507338ec5f..d669ff6cfc53 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -77,6 +77,16 @@
  
-               AmbientCapabilities = [ "" ];
-               CapabilityBoundingSet = [ "" ];
-@@ -775,7 +779,6 @@ in
-           group = "netbox";
-         };
-         users.groups.netbox = { };
--        users.groups."${config.services.redis.servers.netbox.user}".members = [ "netbox" ];
-       }
+ - The `shell_interact()` function on interactive runs of NixOS VM tests has been deprecated. Use the SSH backdoor instead.
  
-       (lib.mkIf cfg.nginx.enable {
++- [services.netbox](#opt-services.netbox.enable) has received a number of updates:
++  - Default settings can now be introspected at [](#opt-services.netbox.settings).
++  - Environment files can now be passed at [](#opt-services.netbox.environmentFiles).
++  - When Django [secret key](#opt-services.netbox.secretKeyFile) or [API token peppers](#opt-services.netbox.apiTokenPepperFiles)
++    remain unset, random values will automatically be generated and stored below `/var/lib/netbox`.
++  - Multiple peppers can now be maintained, which allows for pepper rotation.
++  - All options to bind the gunicorn socket have been unified in [](#opt-services.netbox.bind)
++    and the default changed to a UNIX domain socket.
++  - A cookie-cutter nginx vhost can be enabled at [](#opt-services.netbox.nginx.enable).
++
+ - `security.run0.enableSudoAlias` now uses the `run0-sudo-shim` instead of a shell-script to improve compatibility.
+ 
+ - With `system.etc.overlay.mutable = false`, NixOS now ships an empty `/etc/machine-id` in the image. Previously the file was absent and systemd logged `System cannot boot: Missing /etc/machine-id and /etc/ is read-only` while `ConditionFirstBoot` fired on every boot. With this change, systemd now overlays a transient ID from `/run/machine-id` for the session, and `systemd-machine-id-commit.service` has `ConditionFirstBoot` so it writes the machine-id through to a persistent backing file when one is bind-mounted over `/etc/machine-id`. To persist the machine-id across reboots, bind-mount a writable file containing `uninitialized` over `/etc/machine-id` from the initrd, or set `systemd.machine_id=` on the kernel command line (use `systemd.machine_id=firmware` to derive a stable ID on hardware that supports it).
