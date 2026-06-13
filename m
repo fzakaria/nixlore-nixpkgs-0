@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ern775" <ern775@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-wakatime-ls: init at 0.1.10
-Date: Sat, 13 Jun 2026 00:12:01 +0000
-Message-ID: <512098.c4696691940@nixpkgs.nixlore.dev>
-In-Reply-To: <512098@nixpkgs.nixlore.dev>
-References: <512098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: build from source
+Date: Sat, 13 Jun 2026 11:37:41 +0000
+Message-ID: <512142.c4698407316@nixpkgs.nixlore.dev>
+In-Reply-To: <512142@nixpkgs.nixlore.dev>
+References: <512142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512098#issuecomment-4696691940
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512142#issuecomment-4698407316
+X-GitHub-Login: ern775
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7060
+Updated package to 3.0.6.
