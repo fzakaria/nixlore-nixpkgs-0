@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: 0-unstable-2026-06-03 -> 0-unstable-2026-06-13
-Date: Sat, 13 Jun 2026 00:15:02 +0000
-Message-ID: <531197.patch.0c6c78dfff39@nixpkgs.nixlore.dev>
-In-Reply-To: <531197@nixpkgs.nixlore.dev>
-References: <531197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.token-bucket: 0.3.0 -> 0.4.0
+Date: Sat, 13 Jun 2026 00:18:14 +0000
+Message-ID: <531191.c4696712167@nixpkgs.nixlore.dev>
+In-Reply-To: <531191@nixpkgs.nixlore.dev>
+References: <531191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531197/commits/0c6c78dfff39b7ca8632df04cf460912a5c7f38b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531191#issuecomment-4696712167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/ppsspp.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/ppsspp.nix b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-index 6fdbaf6acbd7..37abf02a03fb 100644
---- a/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-+++ b/pkgs/applications/emulators/libretro/cores/ppsspp.nix
-@@ -13,13 +13,13 @@
- }:
- mkLibretroCore {
-   core = "ppsspp";
--  version = "0-unstable-2026-06-03";
-+  version = "0-unstable-2026-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "hrydgard";
-     repo = "ppsspp";
--    rev = "c9bededa26315b0a7564f72821ce61a5420c79b4";
--    hash = "sha256-bm83QjqhyployW+LzC3/AvR6qgEF9DpQrDqRAtI+4dU=";
-+    rev = "238a88e92b092215dd0cbdc33da6f5e4385ccfb2";
-+    hash = "sha256-dROUYWxpefM+2SuK/vcnPDnwdh9LH6oGoadGrz+gGJk=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531191`
+Commit: `d3cf8e3f33f37a47eb6bc075e9ffd22367ac8436`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- pinnwand
+- pinnwand.dist
+- python313Packages.limiter
+- python313Packages.limiter.dist
+- python313Packages.spyse-python
+- python313Packages.spyse-python.dist
+- python313Packages.token-bucket
+- python313Packages.token-bucket.dist
+- python314Packages.limiter
+- python314Packages.limiter.dist
+- python314Packages.spyse-python
+- python314Packages.spyse-python.dist
+- python314Packages.token-bucket
+- python314Packages.token-bucket.dist
