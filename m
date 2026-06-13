@@ -1,60 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sonos-websocket: migrate to finalAttrs
-Date: Sat, 13 Jun 2026 13:09:11 +0000
-Message-ID: <531362.patch.fcadc5e1ce96@nixpkgs.nixlore.dev>
-In-Reply-To: <531362@nixpkgs.nixlore.dev>
-References: <531362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazelisk: 1.28.1 -> 1.29.0, adopt
+Date: Sat, 13 Jun 2026 13:10:04 +0000
+Message-ID: <531358.c4698614667@nixpkgs.nixlore.dev>
+In-Reply-To: <531358@nixpkgs.nixlore.dev>
+References: <531358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531362/commits/fcadc5e1ce96516a8d169068e5a2b2f48c31c9fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531358#issuecomment-4698614667
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sonos-websocket/default.nix       | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result for [#531358](https://github.com/NixOS/nixpkgs/pull/531358)
 
-diff --git a/pkgs/development/python-modules/sonos-websocket/default.nix b/pkgs/development/python-modules/sonos-websocket/default.nix
-index 3f01af05eacc..7e42fc7b4428 100644
---- a/pkgs/development/python-modules/sonos-websocket/default.nix
-+++ b/pkgs/development/python-modules/sonos-websocket/default.nix
-@@ -6,7 +6,7 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sonos-websocket";
-   version = "0.2.0";
-   pyproject = true;
-@@ -14,15 +14,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jjlawren";
-     repo = "sonos-websocket";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Yf6osDW7+PYalj3bK7+wF2RotCVlcLJD1ulqLcxrdMU=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [
--    aiohttp
--  ];
-+  dependencies = [ aiohttp ];
- 
-   # Module has no tests
-   doCheck = false;
-@@ -32,8 +30,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library to communicate with Sonos devices over websockets";
-     homepage = "https://github.com/jjlawren/sonos-websocket";
--    changelog = "https://github.com/jjlawren/sonos-websocket/releases/tag/${version}";
-+    changelog = "https://github.com/jjlawren/sonos-websocket/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531358`
+Commit: [`03d7fffd85d77a842b17b35010e797e974f6e069`](https://github.com/NixOS/nixpkgs/commit/03d7fffd85d77a842b17b35010e797e974f6e069) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03d7fffd85d77a842b17b35010e797e974f6e069..pull/531358/head))
+Merge: [`191e33259f897a52c468fb40c15e0f2533f3c47c`](https://github.com/NixOS/nixpkgs/commit/191e33259f897a52c468fb40c15e0f2533f3c47c)
+
+Logs: https://github.com/Hythera/nixpkgs-review-gha/actions/runs/27467509840/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- bazelisk
