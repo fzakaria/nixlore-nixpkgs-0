@@ -1,97 +1,111 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sphinx-click-rst-to-ansi-formatter: init at 0-unstable-2024-09-28
-Date: Sat, 13 Jun 2026 21:20:13 +0000
-Message-ID: <531479.patch.25d494aaa8f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] scim2-cli: init at 0.2.3
+Date: Sat, 13 Jun 2026 21:20:14 +0000
+Message-ID: <531479.patch.4eb73ea70033@nixpkgs.nixlore.dev>
 In-Reply-To: <531479@nixpkgs.nixlore.dev>
 References: <531479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531479/commits/25d494aaa8f5477e2a71084ae929e4024fa72bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531479/commits/4eb73ea70033e71c21ea20d29c2c2e24db2f8c22
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-click-rst-to-ansi-formatter/default.nix
+ pkgs/by-name/sc/scim2-cli/package.nix | 86 +++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scim2-cli/package.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-click-rst-to-ansi-formatter/default.nix b/pkgs/development/python-modules/sphinx-click-rst-to-ansi-formatter/default.nix
+diff --git a/pkgs/by-name/sc/scim2-cli/package.nix b/pkgs/by-name/sc/scim2-cli/package.nix
 new file mode 100644
-index 000000000000..8564ec4ee029
+index 000000000000..c64fa79d55ef
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-click-rst-to-ansi-formatter/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/by-name/sc/scim2-cli/package.nix
+@@ -0,0 +1,86 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
-+  click,
-+  colorama,
-+  docutils,
 +  nix-update-script,
 +}:
 +
-+buildPythonPackage {
-+  pname = "sphinx-click-rst-to-ansi-formatter";
-+  version = "0-unstable-2024-09-28";
++let
++  pp = python3Packages;
++in
++pp.buildPythonApplication (finalAttrs: {
++  pname = "scim2-cli";
++  version = "0.2.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "hakonhagland";
-+    repo = "sphinx-click-rst-to-ansi-formatter";
-+    rev = "9297db8e6f1575c64ead1bd2551dad09d79f79b5";
-+    hash = "sha256-3B46V0VM5kHNULsIe3aaNP8dbBA48P4ll0BQ/aKZGJM=";
++    owner = "python-scim";
++    repo = "scim2-cli";
++    tag = finalAttrs.version;
++    hash = "sha256-24CqpyEZv5cGG9yp03ATc/m0IVvnIoPlYqODaxXMPRc=";
 +  };
 +
-+  build-system = [
-+    poetry-core
++  build-system = with pp; [
++    hatchling
 +  ];
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with pp; [
 +    pytestCheckHook
++    pytest-httpserver
 +  ];
 +
-+  dependencies = [
-+    click
-+    colorama
-+    docutils
-+  ];
++  dependencies =
++    with pp;
++    [
++      click
++      pydanclick
++      scim2-client
++      scim2-tester
++      sphinx-click-rst-to-ansi-formatter
++    ]
++    ++ scim2-tester.optional-dependencies.httpx;
 +
-+  pythonRelaxDeps = [
-+    "docutils"
++  pythonRemoveDeps = [
++    # docs only deps
++    "pygments"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sphinx_click.rst_to_ansi_formatter"
++    "scim2_cli"
++  ];
++
++  disabledTests = [
++    # click >= 8.2: CliRunner no longer mixes stderr into stdout,
++    # tests assert error messages in result.stdout
++    "test_stdin_bad_json"
++    "test_invalid_command"
++    "test_no_command_scimclient_error"
++    "test_no_command_validation_error"
++    "test_command_validation_error"
++    "test_command_scimclient_error"
++    "test_scimclient_error"
++    "test_bad_resource_type"
++    "test_unknown_resource_type"
++    "test_validation_error"
++    "test_no_command_payload_without_an_id"
++    "test_command_payload_without_an_id"
++  ];
++
++  pytestFlags = [
++    # newer scim2-tester changed the CheckConfig constructor signature
++    "--deselect=tests/test_test.py::test_nominal"
++    "--deselect=tests/test_test.py::test_verbose"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "";
-+    homepage = "https://github.com/hakonhagland/sphinx-click-rst-to-ansi-formatter";
-+    license = lib.licenses.mit;
++    description = "SCIM application development CLI";
++    homepage = "https://github.com/python-scim/scim2-cli";
++    changelog = "https://github.com/python-scim/scim2-cli/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ marcel ];
++    mainProgram = "scim2-cli";
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f866a105128..ee675368882c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18553,6 +18553,10 @@ self: super: with self; {
- 
-   sphinx-click = callPackage ../development/python-modules/sphinx-click { };
- 
-+  sphinx-click-rst-to-ansi-formatter =
-+    callPackage ../development/python-modules/sphinx-click-rst-to-ansi-formatter
-+      { };
-+
-   sphinx-codeautolink = callPackage ../development/python-modules/sphinx-codeautolink { };
- 
-   sphinx-comments = callPackage ../development/python-modules/sphinx-comments { };
++})
