@@ -1,42 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: fix kconfig choice determinism
-Date: Sat, 13 Jun 2026 17:47:58 +0000
-Message-ID: <531422.patch.333dc19eada2@nixpkgs.nixlore.dev>
-In-Reply-To: <531422@nixpkgs.nixlore.dev>
-References: <531422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 3.3.0 -> 3.8.0
+Date: Sat, 13 Jun 2026 17:48:30 +0000
+Message-ID: <531221.c4699307222@nixpkgs.nixlore.dev>
+In-Reply-To: <531221@nixpkgs.nixlore.dev>
+References: <531221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531422/commits/333dc19eada2c087d18c9cb31d6f5368ec5123aa
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531221#issuecomment-4699307222
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looping over choices in a non-deterministic order and picking the first
-matching choice is prone to nondeterminisim across builds.
+## `nixpkgs-review` result
 
-This can e.g. cause kmod and kernel package to be built with different
-PREEMPT options, which breaks vermagic and kmod loading.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Discovered together with these kind people:
+Command: `nixpkgs-review pr 531221`
+Commit: [`08d9a6e288e3c345f2afb692cb257be340641a7e`](https://github.com/NixOS/nixpkgs/commit/08d9a6e288e3c345f2afb692cb257be340641a7e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08d9a6e288e3c345f2afb692cb257be340641a7e..pull/531221/head))
+Merge: [`decb8e12203ce0f85e9512455d81a3eb5f404d4e`](https://github.com/NixOS/nixpkgs/commit/decb8e12203ce0f85e9512455d81a3eb5f404d4e)
 
-Co-Authored-By: Will Fancher <elvishjerricco@gmail.com>
-Co-Authored-By: K900 <me@0upti.me>
-Co-Authored-By: Samuel Dionne-Riel <samuel@dionne-riel.com>
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27474109295/attempts/1
+
 ---
- pkgs/os-specific/linux/kernel/generate-config.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-darwin` (sandbox = false)
+:x: 1 package failed to build:
 
-diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-index 57d3ab739cb6..990313d73613 100644
---- a/pkgs/os-specific/linux/kernel/generate-config.pl
-+++ b/pkgs/os-specific/linux/kernel/generate-config.pl
-@@ -99,7 +99,7 @@ sub runConfig {
-             # Is this a choice? ("choice[1-N]: ")
-             elsif ($line =~ /choice\[(.*)\]: ###$/) {
-                 my $answer = "";
--                foreach my $name (keys %choices) {
-+                foreach my $name (sort (keys %choices)) {
-                     $answer = $choices{$name} if ($answers{$name} || "") eq "y";
-                 }
-                 print STDERR "CHOICE: $1, ANSWER: $answer\n" if $debug;
+- ghostfolio
+
+---
+### `aarch64-darwin` (sandbox = false)
+:x: 1 package failed to build:
+
+- ghostfolio
