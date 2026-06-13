@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "d-brasher" <175485311+d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.scalib: make portable and add nix-update-script
-Date: Sat, 13 Jun 2026 19:08:27 +0000
-Message-ID: <531446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.scalib: make portable
+Date: Sat, 13 Jun 2026 19:08:28 +0000
+Message-ID: <531446.patch.1922cb2ba06a@nixpkgs.nixlore.dev>
+In-Reply-To: <531446@nixpkgs.nixlore.dev>
+References: <531446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531446/commits/1922cb2ba06a4ac16ecb9294eb8df4d11c151239
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529070.
+Do not build with `target-cpu=native`
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 729cecc23f71f720e9b657266df2becafcf0e778)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531446
-base-commit: bd5fbac0513837a8ee03fa0b4d7df2c64caef59c
+ pkgs/development/python-modules/scalib/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scalib/default.nix b/pkgs/development/python-modules/scalib/default.nix
+index 924d1a4e8d18..b192e90198ae 100644
+--- a/pkgs/development/python-modules/scalib/default.nix
++++ b/pkgs/development/python-modules/scalib/default.nix
+@@ -29,6 +29,10 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-DVXb93W0TmOcyGyMN5GmIJNAdbLeeFnNm+3QfTw2j5s=";
+   };
+ 
++  env = {
++    SCALIB_PORTABLE = "1";
++  };
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail '"setuptools-scm-git-archive",' ""
