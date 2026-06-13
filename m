@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
-Date: Sat, 13 Jun 2026 21:32:47 +0000
-Message-ID: <523179.rc3408636874@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 21:46:32 +0000
+Message-ID: <523179.rc3408653449@nixpkgs.nixlore.dev>
 In-Reply-To: <523179.r4432123946@nixpkgs.nixlore.dev>
 References: <523179@nixpkgs.nixlore.dev> <523179.r4432123946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408636874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#discussion_r3408653449
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -175,31 +183,57 @@ pythonPackages.buildPythonApplication rec {
+> diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
+> @@ -207,11 +222,14 @@ async def resolve_providers(manifests) -> tuple[Set, List]:
 > [...]
->      "tests/providers/airplay/test_player.py::test_start_pairing__pin_decision"
-> +    # types are wrong, revisit when our fastmcp version is closer to what upstream expects
-> +    "tests/providers/fastmcp_server/test_debug_events.py::test_e2e_event_buffer_stats"
-> +    "tests/providers/fastmcp_server/test_debug_inspect.py"
-> +    "tests/providers/fastmcp_server/test_debug_providers.py::test_list_package_versions_includes_fastmcp"
-> +    "tests/providers/fastmcp_server/test_elicitation.py::test_clear_queue_runs_when_user_accepts"
-> +    "tests/providers/fastmcp_server/test_elicitation.py::test_remove_from_library_confirms"
-> +    "tests/providers/fastmcp_server/test_resources.py"
+>              # allow substituting requirement specifications that packaging cannot parse
+> -            if requirement in PACKAGE_MAP:
+> -                requirement = PACKAGE_MAP[requirement]
+> +            matched_key = next(
+> +                (k for k in PACKAGE_MAP if requirement.startswith(k)), None
+> +            )
+> +            if matched_key:
+> +                requirement = PACKAGE_MAP[matched_key]
 
-If types are mismatched, how do we know this provider works? Does an override make sense?
+Why is this now a prefix match and not an attribute lookup?
