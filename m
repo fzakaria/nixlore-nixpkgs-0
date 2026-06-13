@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] identity: add glycin-loaders
-Date: Sat, 13 Jun 2026 21:08:13 +0000
-Message-ID: <531474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] identity: add glycin-loaders
+Date: Sat, 13 Jun 2026 21:08:14 +0000
+Message-ID: <531474.patch.813311dd2cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <531474@nixpkgs.nixlore.dev>
+References: <531474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531474/commits/813311dd2cc91bac71ca7103e0e288d9316e3ec7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524495.
+Required for jxl support
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 47bf2e232a04f7c9aaccfdf9263d2f099d7457d9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531474
-base-commit: 482b7fcee2f7f85008befed5fd2a1f2660764ac4
+ pkgs/by-name/id/identity/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
+index 3e636485fb7c..b4b95c6ebedb 100644
+--- a/pkgs/by-name/id/identity/package.nix
++++ b/pkgs/by-name/id/identity/package.nix
+@@ -8,6 +8,7 @@
+   desktop-file-utils,
+   fetchFromGitLab,
+   glib,
++  glycin-loaders,
+   gst_all_1,
+   gtk4,
+   lcms,
+@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     dav1d
++    glycin-loaders
+     gst_all_1.gst-libav
+     gst_all_1.gst-plugins-bad
+     gst_all_1.gst-plugins-base
