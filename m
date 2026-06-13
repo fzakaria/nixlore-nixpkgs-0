@@ -1,36 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "TutchMe" <TutchMe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhsts: bump hsts list
-Date: Sat, 13 Jun 2026 21:34:50 +0000
-Message-ID: <531482.patch.c5da2447c9b2@nixpkgs.nixlore.dev>
-In-Reply-To: <531482@nixpkgs.nixlore.dev>
-References: <531482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangowc: 0.12.8 -> 0.14.2
+Date: Sat, 13 Jun 2026 21:38:47 +0000
+Message-ID: <531471.c4699870226@nixpkgs.nixlore.dev>
+In-Reply-To: <531471@nixpkgs.nixlore.dev>
+References: <531471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531482/commits/c5da2447c9b25ef968e69f3305993c3b2c7c37ab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531471#issuecomment-4699870226
+X-GitHub-Login: TutchMe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libhsts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libhsts/package.nix b/pkgs/by-name/li/libhsts/package.nix
-index 9546b652d021..b5d9fae0bb2a 100644
---- a/pkgs/by-name/li/libhsts/package.nix
-+++ b/pkgs/by-name/li/libhsts/package.nix
-@@ -9,11 +9,11 @@
-   python3,
- }:
- let
--  chromium_version = "140.0.7324.1";
-+  chromium_version = "151.0.7891.2";
- 
-   hsts_list = fetchurl {
-     url = "https://raw.github.com/chromium/chromium/${chromium_version}/net/http/transport_security_state_static.json";
--    hash = "sha256-XV3yZA3Ai4It7S/y4V0h+UtKm8SXm6x1hlITD7jGY9I=";
-+    hash = "sha256-YuiotSk0Lf3IHz/UjgCmU/brdB1lszob6DN4DXyjiWU=";
-   };
- 
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531471`
+Commit: `4950a762da8f9b2ac86c546f749d9d110d2b06f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mangowc
