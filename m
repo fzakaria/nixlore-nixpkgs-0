@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove maintainers with deleted GitHub accounts
-Date: Sat, 13 Jun 2026 15:35:58 +0000
-Message-ID: <529195.merged.1781364958@nixpkgs.nixlore.dev>
-In-Reply-To: <529195@nixpkgs.nixlore.dev>
-References: <529195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.detachhead.basedpyright: 1.39.6 -> 1.39.7
+Date: Sat, 13 Jun 2026 16:50:49 +0000
+Message-ID: <529225.merged.1781369449@nixpkgs.nixlore.dev>
+In-Reply-To: <529225@nixpkgs.nixlore.dev>
+References: <529225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529195
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529225
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6698cd042bbcfd91fe218f0b709a68917e384d86.
+Merged into master as 8fac8b782afedd7085d13a44b81f7baf3ebb4a3b.
