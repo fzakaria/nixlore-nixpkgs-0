@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-httpbin: 2.23.0 -> 2.23.1
-Date: Sat, 13 Jun 2026 11:07:47 +0000
-Message-ID: <531327.patch.65bd983a1054@nixpkgs.nixlore.dev>
-In-Reply-To: <531327@nixpkgs.nixlore.dev>
-References: <531327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.psycopg: move postgresql tests to passthru
+Date: Sat, 13 Jun 2026 11:10:48 +0000
+Message-ID: <531328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531327/commits/65bd983a10545f421a43ccd25f91e1712f59c3e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531328
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-httpbin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reduces the number of rebuilds for PostgreSQL.
 
-diff --git a/pkgs/by-name/go/go-httpbin/package.nix b/pkgs/by-name/go/go-httpbin/package.nix
-index 0cc59ad32857..9cf6540a13ce 100644
---- a/pkgs/by-name/go/go-httpbin/package.nix
-+++ b/pkgs/by-name/go/go-httpbin/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-httpbin";
--  version = "2.23.0";
-+  version = "2.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "mccutchen";
-     repo = "go-httpbin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BQf6G02BRtVGcPVEfHPWwBfEh8CCbHRkaLV2FX6SeJc=";
-+    hash = "sha256-IB+uqCt5kb08z2O8ex/npMjXIpUX8BQoME57Dd1b/9w=";
-   };
- 
-   vendorHash = null;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531328
+base-commit: 8062d5607ba874a286451a706e218f4e7aaa790c
