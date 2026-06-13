@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim-classic: init at 8.3.0
-Date: Sat, 13 Jun 2026 21:28:31 +0000
-Message-ID: <530282.rc3408632341@nixpkgs.nixlore.dev>
-In-Reply-To: <530282@nixpkgs.nixlore.dev>
-References: <530282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.g2pkk: migrate to pyproject, enable __structuredAttrs
+Date: Sat, 13 Jun 2026 21:59:06 +0000
+Message-ID: <530384.r4492086695@nixpkgs.nixlore.dev>
+In-Reply-To: <530384@nixpkgs.nixlore.dev>
+References: <530384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530282#discussion_r3408632341
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530384#pullrequestreview-4492086695
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/classic.nix b/pkgs/applications/editors/vim/classic.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "vim-classic";
-> +  version = "v8.3.0";
-> +
-> +  src = fetchFromSourcehut {
-> +    owner = "~sircmpwn";
-> +    repo = "vim-classic";
-> +    tag = finalAttrs.version;
+Approved.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
