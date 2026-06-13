@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.jellycon: 0.9.1 -> 1.0.0
-Date: Sat, 13 Jun 2026 20:06:45 +0000
-Message-ID: <531460.patch.e8a7dc5c4fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <531460@nixpkgs.nixlore.dev>
-References: <531460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.free-proxy: 1.1.3 -> 1.2.1
+Date: Sat, 13 Jun 2026 20:06:55 +0000
+Message-ID: <531426.c4699645988@nixpkgs.nixlore.dev>
+In-Reply-To: <531426@nixpkgs.nixlore.dev>
+References: <531426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531460/commits/e8a7dc5c4fb4b98cc87237da536bb9d06001e4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531426#issuecomment-4699645988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/jellycon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/kodi/addons/jellycon/default.nix b/pkgs/applications/video/kodi/addons/jellycon/default.nix
-index fee86e9c401b..8c0996f7764f 100644
---- a/pkgs/applications/video/kodi/addons/jellycon/default.nix
-+++ b/pkgs/applications/video/kodi/addons/jellycon/default.nix
-@@ -17,13 +17,13 @@ in
- buildKodiAddon rec {
-   pname = "jellycon";
-   namespace = "plugin.video.jellycon";
--  version = "0.9.1";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellycon";
-     rev = "v${version}";
--    sha256 = "sha256-bSAzd0nKD0S3hNEM0azmCNPw9wHQK5XH6lbfcz3sW9o=";
-+    sha256 = "sha256-1o9mkMjlLDIcokpTqDKmFlCOF1XjrVOxlFfy0bpZolc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531426`
+Commit: `3e0589fc6e5b56aad7bcb85a177ab9830ad96fc4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- calibre-web
+- python313Packages.free-proxy
+- python313Packages.scholarly
+- python314Packages.free-proxy
+- python314Packages.scholarly
