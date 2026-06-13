@@ -1,39 +1,17 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.low-index: 1.2.1 -> 1.3
-Date: Sat, 13 Jun 2026 13:24:31 +0000
-Message-ID: <531372.patch.5d6d986a6466@nixpkgs.nixlore.dev>
-In-Reply-To: <531372@nixpkgs.nixlore.dev>
-References: <531372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rf-protocols: 4.0.1 -> 4.2.0
+Date: Sat, 13 Jun 2026 13:24:36 +0000
+Message-ID: <531370.r4491472729@nixpkgs.nixlore.dev>
+In-Reply-To: <531370@nixpkgs.nixlore.dev>
+References: <531370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531372/commits/5d6d986a6466f2f0485de3ca04da3d0c8c945ee6
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531370#pullrequestreview-4491472729
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/low-index/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/low-index/default.nix b/pkgs/development/python-modules/low-index/default.nix
-index 0f0a48415c0e..6bd1711c40ee 100644
---- a/pkgs/development/python-modules/low-index/default.nix
-+++ b/pkgs/development/python-modules/low-index/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "low-index";
--  version = "1.2.1";
-+  version = "1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "3-manifolds";
-     repo = "low_index";
-     tag = "v${version}_as_released";
--    hash = "sha256-T8hzC9ulikQ1pUdbXgjuKAX5oMJEycPvXWv74rCkQGY=";
-+    hash = "sha256-m3p05bqu70pMOsb9drW1B6+N893eBSZBFTNNS23OY6w=";
-   };
- 
-   build-system = [ setuptools ];
+The PR's base branch is set to `master`, but this PR causes 1149 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
