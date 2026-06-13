@@ -1,32 +1,22 @@
-From: "0xSA7" <salehdiaaahmed@gmail.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update 0xSA7 githubId
-Date: Sat, 13 Jun 2026 17:19:00 +0000
-Message-ID: <531416.patch.bbed2f295bdf@nixpkgs.nixlore.dev>
-In-Reply-To: <531416@nixpkgs.nixlore.dev>
-References: <531416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606121 -> 0.1.202606131
+Date: Sat, 13 Jun 2026 17:19:55 +0000
+Message-ID: <531254.r4491752345@nixpkgs.nixlore.dev>
+In-Reply-To: <531254@nixpkgs.nixlore.dev>
+References: <531254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531416/commits/bbed2f295bdf66472309bc2735a961d384fadff0
-X-GitHub-Login: 0xSA7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531254#pullrequestreview-4491752345
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c65dcc3e0882..f6bc30d21a65 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -160,7 +160,8 @@
-   _0xSA7 = {
-     name = "Saleh Diaa Ahmed";
-     github = "0xSA7";
--    githubId = 153073356;
-+    githubId = 109046494;
-+    email = "salehdiaaahmed@gmail.com";
-   };
-   _1000101 = {
-     email = "b1000101@pm.me";
+prowler is failed due to python3.13-slack-sdk failing to build that package is unrelated to this PR.
+
+prowler is recently queued to build on hydra but the most recent finished evaluation is failure.
+https://hydra.nixos.org/build/331537087
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
