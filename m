@@ -1,51 +1,27 @@
-From: "mikaeladev" <mikaeladev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stellar-core: 26.1.0 -> 27.0.0, disable flaky PostgreSQL test
-Date: Sat, 13 Jun 2026 07:05:37 +0000
-Message-ID: <527392.c4697818838@nixpkgs.nixlore.dev>
-In-Reply-To: <527392@nixpkgs.nixlore.dev>
-References: <527392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Sat, 13 Jun 2026 20:37:53 +0000
+Message-ID: <527401.rc3408575125@nixpkgs.nixlore.dev>
+In-Reply-To: <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev> <527401.patch.98ada3a54202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527392#issuecomment-4697818838
-X-GitHub-Login: mikaeladev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3408575125
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +    inherit version src;
+> +
+> +    sourceRoot = "${finalAttrs.src.name}/daemon";
+> +
+> +    patches = [
+> +      ./0002-fix-awww-require-WAYLAND_DISPLAY.patch
+> +      ./0003-fix-core-persist-active-backend-config-when-already.patch
+> +    ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 527392`
-Commit: [`cb960045a04485141c5bf386c7c213d1d558ae1f`](https://github.com/NixOS/nixpkgs/commit/cb960045a04485141c5bf386c7c213d1d558ae1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cb960045a04485141c5bf386c7c213d1d558ae1f..pull/527392/head))
-Merge: [`b6fb7025488842dcbbc89d4b1cb96f5ceeef83bd`](https://github.com/NixOS/nixpkgs/commit/b6fb7025488842dcbbc89d4b1cb96f5ceeef83bd)
-
-Logs: https://github.com/mikaeladev/nixpkgs-review-gha/actions/runs/27456975104/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stellar-core
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stellar-core
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- stellar-core
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- stellar-core
+Are there already PRs open for those? Would be good to link them.
