@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake-edit: 0.3.5 -> 0.3.6
-Date: Sat, 13 Jun 2026 18:50:01 +0000
-Message-ID: <531420.c4699457366@nixpkgs.nixlore.dev>
-In-Reply-To: <531420@nixpkgs.nixlore.dev>
-References: <531420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-rules-dat: init at 202606122311
+Date: Sat, 13 Jun 2026 18:50:22 +0000
+Message-ID: <531413.c4699458171@nixpkgs.nixlore.dev>
+In-Reply-To: <531413@nixpkgs.nixlore.dev>
+References: <531413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531420#issuecomment-4699457366
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531413#issuecomment-4699458171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@a-kenji wants to merge this PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: a-kenji is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: a-kenji is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3095
