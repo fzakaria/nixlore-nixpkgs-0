@@ -1,52 +1,1568 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter344: init at 3.44.2
-Date: Sat, 13 Jun 2026 06:19:08 +0000
-Message-ID: <531252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter344: init at 3.44.2
+Date: Sat, 13 Jun 2026 06:19:09 +0000
+Message-ID: <531252.patch.4fd0f759fbe8@nixpkgs.nixlore.dev>
+In-Reply-To: <531252@nixpkgs.nixlore.dev>
+References: <531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531252/commits/4fd0f759fbe88b1a57902871cf4ba4a2e4f63355
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #526082.
-
-I retrieved the contents of #522824 from patch-diff.githubusercontent.com and ran the update script.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531252
-base-commit: 040f6200d596fd52d7b06964e453081b64ce8af4
+ .../development/compilers/flutter/flutter.nix |    4 +-
+ .../compilers/flutter/sdk-symlink.nix         |    3 +
+ .../compilers/flutter/versions/3_44/data.json | 1102 +++++++++++++++++
+ ...deregister-pub-dependencies-artifact.patch |   21 +
+ .../3_44/patches/disable-auto-update.patch    |   29 +
+ .../fix-ios-build-xcode-backend-sh.patch      |   39 +
+ .../fix-macos-build-macos-assemble-sh.patch   |   48 +
+ .../gradle-flutter-tools-wrapper.patch        |  220 ++++
+ pkgs/top-level/all-packages.nix               |    1 +
+ 9 files changed, 1466 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/data.json
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/patches/deregister-pub-dependencies-artifact.patch
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/patches/disable-auto-update.patch
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/patches/fix-ios-build-xcode-backend-sh.patch
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/patches/fix-macos-build-macos-assemble-sh.patch
+ create mode 100644 pkgs/development/compilers/flutter/versions/3_44/patches/gradle-flutter-tools-wrapper.patch
+
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index e14f5948fc0b..804808ec6e37 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -201,7 +201,9 @@ let
+     };
+ 
+     meta = {
+-      broken = (lib.versionOlder version "3.32") && useNixpkgsEngine;
++      # TODO: investigate why nixpkgs engine fails for versions >= 3.34
++      broken =
++        ((lib.versionOlder version "3.32") || lib.versionAtLeast version "3.34") && useNixpkgsEngine;
+       description = "Makes it easy and fast to build beautiful apps for mobile and beyond";
+       longDescription = ''
+         Flutter is Google's SDK for crafting beautiful,
+diff --git a/pkgs/development/compilers/flutter/sdk-symlink.nix b/pkgs/development/compilers/flutter/sdk-symlink.nix
+index d8ddd9bd0c2e..ff00479918b4 100644
+--- a/pkgs/development/compilers/flutter/sdk-symlink.nix
++++ b/pkgs/development/compilers/flutter/sdk-symlink.nix
+@@ -14,6 +14,9 @@ let
+       flutter.sdk
+     ];
+ 
++    strictDeps = true;
++    __structuredAttrs = true;
++
+     nativeBuildInputs = [ makeWrapper ];
+     postBuild = ''
+       wrapProgram "$out/bin/flutter" \
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/data.json b/pkgs/development/compilers/flutter/versions/3_44/data.json
+new file mode 100644
+index 000000000000..52f3b7f99d34
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/data.json
+@@ -0,0 +1,1102 @@
++{
++  "version": "3.44.2",
++  "engineVersion": "77e2e94772b6eb43759e34ed1ad7da4674e19cab",
++  "engineSwiftShaderHash": "sha256-qbtCl2nTpmtp9dnaoXc7rF3RqLnAZEmzw1BzPoCRWrc=",
++  "engineSwiftShaderRev": "794b0cfce1d828d187637e6d932bae484fbe0976",
++  "channel": "stable",
++  "engineHashes": {
++    "aarch64-linux": {
++      "aarch64-linux": "sha256-osNg01cPNOUNUojB7te4IkkRem5Qlobk+Fg9JuVYv6g=",
++      "x86_64-linux": "sha256-osNg01cPNOUNUojB7te4IkkRem5Qlobk+Fg9JuVYv6g="
++    },
++    "x86_64-linux": {
++      "aarch64-linux": "sha256-DIYumjA31vdtDGolP7z+s9zwpGsGDoqmfXiLmrps88I=",
++      "x86_64-linux": "sha256-DIYumjA31vdtDGolP7z+s9zwpGsGDoqmfXiLmrps88I="
++    }
++  },
++  "dartVersion": "3.12.2",
++  "dartHash": {
++    "x86_64-linux": "sha256-KOR7RM8HXzZ3EEbAaLsNF0IBz5x2CHRK7RzCMgQpnC0=",
++    "aarch64-linux": "sha256-+CyD7OfRaAR1UN/UpmTkBxrHxIi923LcQxAsItfgtRg=",
++    "x86_64-darwin": "sha256-OBmfVv4i8iNednmRkdW5UW42A2nGG2ukQROY1dWSC6s=",
++    "aarch64-darwin": "sha256-zYdTko53trZlvXDc4OZLTsbS4v3hQdZAm7cWyKwfHAo="
++  },
++  "flutterHash": "sha256-of68A9AQ4F7pLKWHpVcmpuO+/V2TK8lJlmsAKrTXGx8=",
++  "artifactHashes": {
++    "android": {
++      "aarch64-darwin": "sha256-q/m4dBXDxBGR4n49NKTMe2D0f7uAHVW/sHLRjpkLCOA=",
++      "aarch64-linux": "sha256-SRUxW2I6pssqxVqHUzx53zEmKgkzXnxgVpejwpvcKpQ=",
++      "x86_64-darwin": "sha256-q/m4dBXDxBGR4n49NKTMe2D0f7uAHVW/sHLRjpkLCOA=",
++      "x86_64-linux": "sha256-SRUxW2I6pssqxVqHUzx53zEmKgkzXnxgVpejwpvcKpQ="
++    },
++    "fuchsia": {
++      "aarch64-darwin": "sha256-r6gOO+7mApZrTV3fc+F1n36PgTtoz3SWYoaKFh0/WtU=",
++      "aarch64-linux": "sha256-r6gOO+7mApZrTV3fc+F1n36PgTtoz3SWYoaKFh0/WtU=",
++      "x86_64-darwin": "sha256-r6gOO+7mApZrTV3fc+F1n36PgTtoz3SWYoaKFh0/WtU=",
++      "x86_64-linux": "sha256-r6gOO+7mApZrTV3fc+F1n36PgTtoz3SWYoaKFh0/WtU="
++    },
++    "ios": {
++      "aarch64-darwin": "sha256-f7oMmYJFAhw/FCiQ00RhfakKFfLCGoAok0ZpsbPPhIA=",
++      "aarch64-linux": "sha256-f7oMmYJFAhw/FCiQ00RhfakKFfLCGoAok0ZpsbPPhIA=",
++      "x86_64-darwin": "sha256-f7oMmYJFAhw/FCiQ00RhfakKFfLCGoAok0ZpsbPPhIA=",
++      "x86_64-linux": "sha256-f7oMmYJFAhw/FCiQ00RhfakKFfLCGoAok0ZpsbPPhIA="
++    },
++    "linux": {
++      "aarch64-darwin": "sha256-V0pc0WpJWzCl1ig83FUaB3P+NRg8xdsm5LPVcVT900k=",
++      "aarch64-linux": "sha256-V0pc0WpJWzCl1ig83FUaB3P+NRg8xdsm5LPVcVT900k=",
++      "x86_64-darwin": "sha256-Xs/HWx8+Tnsxk51WelEgduyjEX6XGor/5GvXCuZXjTk=",
++      "x86_64-linux": "sha256-Xs/HWx8+Tnsxk51WelEgduyjEX6XGor/5GvXCuZXjTk="
++    },
++    "macos": {
++      "aarch64-darwin": "sha256-sfj4+K2n0ZVVzH/u4paYwtmMkflY48v7U+Hebsr9Xio=",
++      "aarch64-linux": "sha256-sfj4+K2n0ZVVzH/u4paYwtmMkflY48v7U+Hebsr9Xio=",
++      "x86_64-darwin": "sha256-sfj4+K2n0ZVVzH/u4paYwtmMkflY48v7U+Hebsr9Xio=",
++      "x86_64-linux": "sha256-sfj4+K2n0ZVVzH/u4paYwtmMkflY48v7U+Hebsr9Xio="
++    },
++    "universal": {
++      "aarch64-darwin": "sha256-opm03AvKM93ytlp5g3dhcg4VEVy+mP64b3cMjZjrhNo=",
++      "aarch64-linux": "sha256-LWQehG2c6y7dduDNj1AuBk5opEEM1mmpUxA3vzU5bOY=",
++      "x86_64-darwin": "sha256-86J99IEGTXPGpCAs8h8xHUbJV8LlUTVx/V3/wwISde8=",
++      "x86_64-linux": "sha256-B7ULNNmsJQtLHIO1q3TaEgZeOh6RVXsp+uCwS4lH/1k="
++    },
++    "web": {
++      "aarch64-darwin": "sha256-FDWzL3vkCiLzNWpYgCagKemjoCjR60tbQ3w7s6ftZd0=",
++      "aarch64-linux": "sha256-FDWzL3vkCiLzNWpYgCagKemjoCjR60tbQ3w7s6ftZd0=",
++      "x86_64-darwin": "sha256-FDWzL3vkCiLzNWpYgCagKemjoCjR60tbQ3w7s6ftZd0=",
++      "x86_64-linux": "sha256-FDWzL3vkCiLzNWpYgCagKemjoCjR60tbQ3w7s6ftZd0="
++    },
++    "windows": {
++      "aarch64-darwin": "sha256-IC/wLP6UU0biw3xvpaP1iDwxO5JNJd79jLiPTMTCadY=",
++      "aarch64-linux": "sha256-IC/wLP6UU0biw3xvpaP1iDwxO5JNJd79jLiPTMTCadY=",
++      "x86_64-darwin": "sha256-ENmFCPikrkPREuEdlI14yfbwzBilgYIZEzhnpm67T/E=",
++      "x86_64-linux": "sha256-ENmFCPikrkPREuEdlI14yfbwzBilgYIZEzhnpm67T/E="
++    }
++  },
++  "pubspecLock": {
++    "packages": {
++      "_fe_analyzer_shared": {
++        "dependency": "direct main",
++        "description": {
++          "name": "_fe_analyzer_shared",
++          "sha256": "0e4db51a88671b676adc09e923ffebd765a1f0c2b04dc19b08b35a335de2972c",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "95.0.0"
++      },
++      "analyzer": {
++        "dependency": "direct main",
++        "description": {
++          "name": "analyzer",
++          "sha256": "3d577a36cde804a46bd1d89e673c3d87c3538c49a39c35d4d336f7760b48c319",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "10.1.0"
++      },
++      "archive": {
++        "dependency": "direct main",
++        "description": {
++          "name": "archive",
++          "sha256": "cb6a278ef2dbb298455e1a713bda08524a175630ec643a242c399c932a0a1f7d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.6.1"
++      },
++      "args": {
++        "dependency": "direct main",
++        "description": {
++          "name": "args",
++          "sha256": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.7.0"
++      },
++      "async": {
++        "dependency": "direct main",
++        "description": {
++          "name": "async",
++          "sha256": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.13.1"
++      },
++      "boolean_selector": {
++        "dependency": "direct main",
++        "description": {
++          "name": "boolean_selector",
++          "sha256": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.2"
++      },
++      "browser_launcher": {
++        "dependency": "direct main",
++        "description": {
++          "name": "browser_launcher",
++          "sha256": "ca2557663d3033845f2ef2b60f94fc249528324fd1affddccb7c63ac0ccd6c67",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.3"
++      },
++      "built_collection": {
++        "dependency": "direct main",
++        "description": {
++          "name": "built_collection",
++          "sha256": "376e3dd27b51ea877c28d525560790aee2e6fbb5f20e2f85d5081027d94e2100",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "5.1.1"
++      },
++      "built_value": {
++        "dependency": "direct main",
++        "description": {
++          "name": "built_value",
++          "sha256": "0730c18c770d05636a8f945c32a4d7d81cb6e0f0148c8db4ad12e7748f7e49af",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "8.12.5"
++      },
++      "checked_yaml": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "checked_yaml",
++          "sha256": "959525d3162f249993882720d52b7e0c833978df229be20702b33d48d91de70f",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.0.4"
++      },
++      "cli_config": {
++        "dependency": "direct main",
++        "description": {
++          "name": "cli_config",
++          "sha256": "ac20a183a07002b700f0c25e61b7ee46b23c309d76ab7b7640a028f18e4d99ec",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.2.0"
++      },
++      "clock": {
++        "dependency": "direct main",
++        "description": {
++          "name": "clock",
++          "sha256": "fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.2"
++      },
++      "code_assets": {
++        "dependency": "direct main",
++        "description": {
++          "name": "code_assets",
++          "sha256": "83ccdaa064c980b5596c35dd64a8d3ecc68620174ab9b90b6343b753aa721687",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.0"
++      },
++      "code_builder": {
++        "dependency": "direct main",
++        "description": {
++          "name": "code_builder",
++          "sha256": "6a6cab2ba4680d6423f34a9b972a4c9a94ebe1b62ecec4e1a1f2cba91fd1319d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.11.1"
++      },
++      "collection": {
++        "dependency": "direct main",
++        "description": {
++          "name": "collection",
++          "sha256": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.19.1"
++      },
++      "completion": {
++        "dependency": "direct main",
++        "description": {
++          "name": "completion",
++          "sha256": "82fa09800c0b71a2e8396bf3ca6b36b43cd35fe7ba2aeab53b6349ac671d0f5b",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.2"
++      },
++      "convert": {
++        "dependency": "direct main",
++        "description": {
++          "name": "convert",
++          "sha256": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.1.2"
++      },
++      "coverage": {
++        "dependency": "direct main",
++        "description": {
++          "name": "coverage",
++          "sha256": "5da775aa218eaf2151c721b16c01c7676fbfdd99cebba2bf64e8b807a28ff94d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.15.0"
++      },
++      "crypto": {
++        "dependency": "direct main",
++        "description": {
++          "name": "crypto",
++          "sha256": "c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.0.7"
++      },
++      "csslib": {
++        "dependency": "direct main",
++        "description": {
++          "name": "csslib",
++          "sha256": "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.2"
++      },
++      "dap": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dap",
++          "sha256": "42b0b083a09c59a118741769e218fc3738980ab591114f09d1026241d2b9c290",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.4.0"
++      },
++      "dart_service_protocol_shared": {
++        "dependency": "transitive",
++        "description": {
++          "name": "dart_service_protocol_shared",
++          "sha256": "1737875c176d7e3d87bb3a359182828b542fe20a0b34198b8d31a81af5c7a76d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.0.3"
++      },
++      "dart_style": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dart_style",
++          "sha256": "29f7ecc274a86d32920b1d9cfc7502fa87220da41ec60b55f329559d5732e2b2",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.1.7"
++      },
++      "data_assets": {
++        "dependency": "direct main",
++        "description": {
++          "name": "data_assets",
++          "sha256": "d8b93648a338f471e576e0ba05f6b5d63a4e0fa447ca839a500267421d9245ba",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.19.6"
++      },
++      "dds": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dds",
++          "sha256": "6673c5b29e502fd44dbf5836685e7c7c16b11c0fa7f91ef241e0cbf0638c8794",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "5.3.0"
++      },
++      "dds_service_extensions": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dds_service_extensions",
++          "sha256": "afe0fce921953ac0c5bb276bccd7e36fa5035d7769567d122523fdd09beb4d03",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.0"
++      },
++      "devtools_shared": {
++        "dependency": "direct main",
++        "description": {
++          "name": "devtools_shared",
++          "sha256": "2daf7a9fba6a470668b26ecbd04200f7bf992aad81a2c31d12457c7791419dea",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "12.1.0"
++      },
++      "dtd": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dtd",
++          "sha256": "09ddb228b3d1478a093556357692a4c203ff4f9d5f8cda05dfdca0ff3fb7c5d3",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.0.0"
++      },
++      "dwds": {
++        "dependency": "direct main",
++        "description": {
++          "name": "dwds",
++          "sha256": "37829d11cc9ef3fe4cd8c6263873b4e8b640a8862d4d741b8fa58dd1eeadfb48",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "26.2.5"
++      },
++      "extension_discovery": {
++        "dependency": "direct main",
++        "description": {
++          "name": "extension_discovery",
++          "sha256": "de1fce715ab013cdfb00befc3bdf0914bea5e409c3a567b7f8f144bc061611a7",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.0"
++      },
++      "fake_async": {
++        "dependency": "direct main",
++        "description": {
++          "name": "fake_async",
++          "sha256": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.3.3"
++      },
++      "ffi": {
++        "dependency": "direct main",
++        "description": {
++          "name": "ffi",
++          "sha256": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.2.0"
++      },
++      "file": {
++        "dependency": "direct main",
++        "description": {
++          "name": "file",
++          "sha256": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "7.0.1"
++      },
++      "file_testing": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "file_testing",
++          "sha256": "eb0c85fd118ddc0d41c295c09f64e0924c256b071087cdc9828d5372c80d554d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.0.2"
++      },
++      "fixnum": {
++        "dependency": "direct main",
++        "description": {
++          "name": "fixnum",
++          "sha256": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.1"
++      },
++      "flutter_template_images": {
++        "dependency": "direct main",
++        "description": {
++          "name": "flutter_template_images",
++          "sha256": "0120589a786dbae4e86af1f61748baccd8530abd56a60e7a13479647a75222fe",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "5.0.0"
++      },
++      "frontend_server_client": {
++        "dependency": "direct main",
++        "description": {
++          "name": "frontend_server_client",
++          "sha256": "f64a0333a82f30b0cca061bc3d143813a486dc086b574bfb233b7c1372427694",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.0.0"
++      },
++      "glob": {
++        "dependency": "direct main",
++        "description": {
++          "name": "glob",
++          "sha256": "c3f1ee72c96f8f78935e18aa8cecced9ab132419e8625dc187e1c2408efc20de",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.3"
++      },
++      "graphs": {
++        "dependency": "direct main",
++        "description": {
++          "name": "graphs",
++          "sha256": "741bbf84165310a68ff28fe9e727332eef1407342fca52759cb21ad8177bb8d0",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.3.2"
++      },
++      "hooks": {
++        "dependency": "direct main",
++        "description": {
++          "name": "hooks",
++          "sha256": "e79ed1e8e1929bc6ecb6ec85f0cb519c887aa5b423705ded0d0f2d9226def388",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.2"
++      },
++      "hooks_runner": {
++        "dependency": "direct main",
++        "description": {
++          "name": "hooks_runner",
++          "sha256": "1da87338673b2c0618cd65ad07cebb6244f69e70e9ee0aad3288605eba1e18dc",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.1"
++      },
++      "html": {
++        "dependency": "direct main",
++        "description": {
++          "name": "html",
++          "sha256": "6d1264f2dffa1b1101c25a91dff0dc2daee4c18e87cd8538729773c073dbf602",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.15.6"
++      },
++      "http": {
++        "dependency": "direct main",
++        "description": {
++          "name": "http",
++          "sha256": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.6.0"
++      },
++      "http_multi_server": {
++        "dependency": "direct main",
++        "description": {
++          "name": "http_multi_server",
++          "sha256": "aa6199f908078bb1c5efb8d8638d4ae191aac11b311132c3ef48ce352fb52ef8",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.2.2"
++      },
++      "http_parser": {
++        "dependency": "direct main",
++        "description": {
++          "name": "http_parser",
++          "sha256": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.1.2"
++      },
++      "intl": {
++        "dependency": "direct main",
++        "description": {
++          "name": "intl",
++          "sha256": "3df61194eb431efc39c4ceba583b95633a403f46c9fd341e550ce0bfa50e9aa5",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.20.2"
++      },
++      "io": {
++        "dependency": "direct main",
++        "description": {
++          "name": "io",
++          "sha256": "dfd5a80599cf0165756e3181807ed3e77daf6dd4137caaad72d0b7931597650b",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.5"
++      },
++      "js": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "js",
++          "sha256": "53385261521cc4a0c4658fd0ad07a7d14591cf8fc33abbceae306ddb974888dc",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.7.2"
++      },
++      "json_annotation": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "json_annotation",
++          "sha256": "cb09e7dac6210041fad964ed7fbee004f14258b4eca4040f72d1234062ace4c8",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.11.0"
++      },
++      "json_rpc_2": {
++        "dependency": "direct main",
++        "description": {
++          "name": "json_rpc_2",
++          "sha256": "82dfd37d3b2e5030ae4729e1d7f5538cbc45eb1c73d618b9272931facac3bec1",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.1.0"
++      },
++      "logging": {
++        "dependency": "direct main",
++        "description": {
++          "name": "logging",
++          "sha256": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.3.0"
++      },
++      "matcher": {
++        "dependency": "direct main",
++        "description": {
++          "name": "matcher",
++          "sha256": "dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.12.19"
++      },
++      "meta": {
++        "dependency": "direct main",
++        "description": {
++          "name": "meta",
++          "sha256": "1741988757a65eb6b36abe716829688cf01910bbf91c34354ff7ec1c3de2b349",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.18.0"
++      },
++      "mime": {
++        "dependency": "direct main",
++        "description": {
++          "name": "mime",
++          "sha256": "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.0.0"
++      },
++      "multicast_dns": {
++        "dependency": "direct main",
++        "description": {
++          "name": "multicast_dns",
++          "sha256": "de72ada5c3db6fdd6ad4ae99452fe05fb403c4bb37c67ceb255ddd37d2b5b1eb",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.3.3"
++      },
++      "mustache_template": {
++        "dependency": "direct main",
++        "description": {
++          "name": "mustache_template",
++          "sha256": "544ff0b837836f5ad6b351e7a676ff7c2cad4fa412c465908aeb9358caddb6fc",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.0.4"
++      },
++      "native_stack_traces": {
++        "dependency": "direct main",
++        "description": {
++          "name": "native_stack_traces",
++          "sha256": "d34cf916db87b14d39465b3e3b4b4a8ee1f304bde6ed7605571e34802e3d6a11",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.6.1"
++      },
++      "node_preamble": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "node_preamble",
++          "sha256": "6e7eac89047ab8a8d26cf16127b5ed26de65209847630400f9aefd7cd5c730db",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.0.2"
++      },
++      "package_config": {
++        "dependency": "direct main",
++        "description": {
++          "name": "package_config",
++          "sha256": "f096c55ebb7deb7e384101542bfba8c52696c1b56fca2eb62827989ef2353bbc",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.2.0"
++      },
++      "path": {
++        "dependency": "direct main",
++        "description": {
++          "name": "path",
++          "sha256": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.9.1"
++      },
++      "petitparser": {
++        "dependency": "direct main",
++        "description": {
++          "name": "petitparser",
++          "sha256": "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "7.0.2"
++      },
++      "platform": {
++        "dependency": "direct main",
++        "description": {
++          "name": "platform",
++          "sha256": "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.1.6"
++      },
++      "pool": {
++        "dependency": "direct main",
++        "description": {
++          "name": "pool",
++          "sha256": "978783255c543aa3586a1b3c21f6e9d720eb315376a915872c61ef8b5c20177d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.5.2"
++      },
++      "process": {
++        "dependency": "direct main",
++        "description": {
++          "name": "process",
++          "sha256": "c6248e4526673988586e8c00bb22a49210c258dc91df5227d5da9748ecf79744",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "5.0.5"
++      },
++      "pub_semver": {
++        "dependency": "direct main",
++        "description": {
++          "name": "pub_semver",
++          "sha256": "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.2.0"
++      },
++      "pubspec_parse": {
++        "dependency": "direct main",
++        "description": {
++          "name": "pubspec_parse",
++          "sha256": "0560ba233314abbed0a48a2956f7f022cce7c3e1e73df540277da7544cad4082",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.5.0"
++      },
++      "record_use": {
++        "dependency": "transitive",
++        "description": {
++          "name": "record_use",
++          "sha256": "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.6.0"
++      },
++      "shelf": {
++        "dependency": "direct main",
++        "description": {
++          "name": "shelf",
++          "sha256": "e7dd780a7ffb623c57850b33f43309312fc863fb6aa3d276a754bb299839ef12",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.4.2"
++      },
++      "shelf_packages_handler": {
++        "dependency": "direct main",
++        "description": {
++          "name": "shelf_packages_handler",
++          "sha256": "89f967eca29607c933ba9571d838be31d67f53f6e4ee15147d5dc2934fee1b1e",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.0.2"
++      },
++      "shelf_proxy": {
++        "dependency": "direct main",
++        "description": {
++          "name": "shelf_proxy",
++          "sha256": "a71d2307f4393211930c590c3d2c00630f6c5a7a77edc1ef6436dfd85a6a7ee3",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.4"
++      },
++      "shelf_static": {
++        "dependency": "direct main",
++        "description": {
++          "name": "shelf_static",
++          "sha256": "c87c3875f91262785dade62d135760c2c69cb217ac759485334c5857ad89f6e3",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.3"
++      },
++      "shelf_web_socket": {
++        "dependency": "direct main",
++        "description": {
++          "name": "shelf_web_socket",
++          "sha256": "3632775c8e90d6c9712f883e633716432a27758216dfb61bd86a8321c0580925",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.0.0"
++      },
++      "source_map_stack_trace": {
++        "dependency": "direct main",
++        "description": {
++          "name": "source_map_stack_trace",
++          "sha256": "c0713a43e323c3302c2abe2a1cc89aa057a387101ebd280371d6a6c9fa68516b",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.2"
++      },
++      "source_maps": {
++        "dependency": "direct main",
++        "description": {
++          "name": "source_maps",
++          "sha256": "190222579a448b03896e0ca6eca5998fa810fda630c1d65e2f78b3f638f54812",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.10.13"
++      },
++      "source_span": {
++        "dependency": "direct main",
++        "description": {
++          "name": "source_span",
++          "sha256": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.10.2"
++      },
++      "sprintf": {
++        "dependency": "direct main",
++        "description": {
++          "name": "sprintf",
++          "sha256": "1fc9ffe69d4df602376b52949af107d8f5703b77cda567c4d7d86a0693120f23",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "7.0.0"
++      },
++      "sse": {
++        "dependency": "direct main",
++        "description": {
++          "name": "sse",
++          "sha256": "fcc97470240bb37377f298e2bd816f09fd7216c07928641c0560719f50603643",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.1.8"
++      },
++      "stack_trace": {
++        "dependency": "direct main",
++        "description": {
++          "name": "stack_trace",
++          "sha256": "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.12.1"
++      },
++      "standard_message_codec": {
++        "dependency": "direct main",
++        "description": {
++          "name": "standard_message_codec",
++          "sha256": "fc7dd712d191b7e33196a0ecf354c4573492bb95995e7166cb6f73b047f9cae0",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.0.1+4"
++      },
++      "stream_channel": {
++        "dependency": "direct main",
++        "description": {
++          "name": "stream_channel",
++          "sha256": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.1.4"
++      },
++      "string_scanner": {
++        "dependency": "direct main",
++        "description": {
++          "name": "string_scanner",
++          "sha256": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.4.1"
++      },
++      "sync_http": {
++        "dependency": "direct main",
++        "description": {
++          "name": "sync_http",
++          "sha256": "7f0cd72eca000d2e026bcd6f990b81d0ca06022ef4e32fb257b30d3d1014a961",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.3.1"
++      },
++      "term_glyph": {
++        "dependency": "direct main",
++        "description": {
++          "name": "term_glyph",
++          "sha256": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.2.2"
++      },
++      "test": {
++        "dependency": "direct dev",
++        "description": {
++          "name": "test",
++          "sha256": "8d9ceddbab833f180fbefed08afa76d7c03513dfdba87ffcec2718b02bbcbf20",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.31.0"
++      },
++      "test_api": {
++        "dependency": "direct main",
++        "description": {
++          "name": "test_api",
++          "sha256": "949a932224383300f01be9221c39180316445ecb8e7547f70a41a35bf421fb9e",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.7.11"
++      },
++      "test_core": {
++        "dependency": "direct main",
++        "description": {
++          "name": "test_core",
++          "sha256": "1991d4cfe85d5043241acac92962c3977c8d2f2add1ee73130c7b286417d1d34",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.6.17"
++      },
++      "typed_data": {
++        "dependency": "direct main",
++        "description": {
++          "name": "typed_data",
++          "sha256": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.4.0"
++      },
++      "unified_analytics": {
++        "dependency": "direct main",
++        "description": {
++          "name": "unified_analytics",
++          "sha256": "406724e9231f8e30119673133c1087f9b24e2a75ba7111ea071253d57bb8f3b9",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "8.0.14"
++      },
++      "usage": {
++        "dependency": "direct main",
++        "description": {
++          "name": "usage",
++          "sha256": "0bdbde65a6e710343d02a56552eeaefd20b735e04bfb6b3ee025b6b22e8d0e15",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.1.1"
++      },
++      "uuid": {
++        "dependency": "direct main",
++        "description": {
++          "name": "uuid",
++          "sha256": "1fef9e8e11e2991bb773070d4656b7bd5d850967a2456cfc83cf47925ba79489",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "4.5.3"
++      },
++      "vm_service": {
++        "dependency": "direct main",
++        "description": {
++          "name": "vm_service",
++          "sha256": "45caa6c5917fa127b5dbcfbd1fa60b14e583afdc08bfc96dda38886ca252eb60",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "15.0.2"
++      },
++      "vm_service_interface": {
++        "dependency": "direct main",
++        "description": {
++          "name": "vm_service_interface",
++          "sha256": "503c92c26cf9f77d688bf8fca27fa9ec40450adbf02ec1ec5f12828ded508ac0",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.0.1"
++      },
++      "vm_snapshot_analysis": {
++        "dependency": "direct main",
++        "description": {
++          "name": "vm_snapshot_analysis",
++          "sha256": "5a79b9fbb6be2555090f55b03b23907e75d44c3fd7bdd88da09848aa5a1914c8",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "0.7.6"
++      },
++      "watcher": {
++        "dependency": "direct main",
++        "description": {
++          "name": "watcher",
++          "sha256": "1398c9f081a753f9226febe8900fce8f7d0a67163334e1c94a2438339d79d635",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.2.1"
++      },
++      "web": {
++        "dependency": "direct main",
++        "description": {
++          "name": "web",
++          "sha256": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.1.1"
++      },
++      "web_socket": {
++        "dependency": "direct main",
++        "description": {
++          "name": "web_socket",
++          "sha256": "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.0.1"
++      },
++      "web_socket_channel": {
++        "dependency": "direct main",
++        "description": {
++          "name": "web_socket_channel",
++          "sha256": "d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.0.3"
++      },
++      "webdriver": {
++        "dependency": "direct main",
++        "description": {
++          "name": "webdriver",
++          "sha256": "2f3a14ca026957870cfd9c635b83507e0e51d8091568e90129fbf805aba7cade",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.1.0"
++      },
++      "webkit_inspection_protocol": {
++        "dependency": "direct main",
++        "description": {
++          "name": "webkit_inspection_protocol",
++          "sha256": "87d3f2333bb240704cd3f1c6b5b7acd8a10e7f0bc28c28dcf14e782014f4a572",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "1.2.1"
++      },
++      "xml": {
++        "dependency": "direct main",
++        "description": {
++          "name": "xml",
++          "sha256": "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "6.6.1"
++      },
++      "yaml": {
++        "dependency": "direct main",
++        "description": {
++          "name": "yaml",
++          "sha256": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "3.1.3"
++      },
++      "yaml_edit": {
++        "dependency": "direct main",
++        "description": {
++          "name": "yaml_edit",
++          "sha256": "07c9e63ba42519745182b88ca12264a7ba2484d8239958778dfe4d44fe760488",
++          "url": "https://pub.dev"
++        },
++        "source": "hosted",
++        "version": "2.2.4"
++      }
++    },
++    "sdks": {
++      "dart": ">=3.10.0 <4.0.0"
++    }
++  }
++}
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/patches/deregister-pub-dependencies-artifact.patch b/pkgs/development/compilers/flutter/versions/3_44/patches/deregister-pub-dependencies-artifact.patch
+new file mode 100644
+index 000000000000..c99d771299fe
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/patches/deregister-pub-dependencies-artifact.patch
+@@ -0,0 +1,21 @@
++diff --git a/packages/flutter_tools/lib/src/flutter_cache.dart b/packages/flutter_tools/lib/src/flutter_cache.dart
++index df67547..eacc7c4 100644
++--- a/packages/flutter_tools/lib/src/flutter_cache.dart
+++++ b/packages/flutter_tools/lib/src/flutter_cache.dart
++@@ -51,16 +51,6 @@ class FlutterCache extends Cache {
++       registerArtifact(IosUsbArtifacts(artifactName, this, platform: platform));
++     }
++     registerArtifact(FontSubsetArtifacts(this, platform: platform));
++-    registerArtifact(
++-      PubDependencies(
++-        logger: logger,
++-        // flutter root and pub must be lazily initialized to avoid accessing
++-        // before the version is determined.
++-        flutterRoot: () => Cache.flutterRoot!,
++-        pub: () => pub,
++-        projectFactory: projectFactory,
++-      ),
++-    );
++   }
++ }
++ 
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/patches/disable-auto-update.patch b/pkgs/development/compilers/flutter/versions/3_44/patches/disable-auto-update.patch
+new file mode 100644
+index 000000000000..58be974b10db
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/patches/disable-auto-update.patch
+@@ -0,0 +1,29 @@
++diff --git a/packages/flutter_tools/lib/src/runner/flutter_command.dart b/packages/flutter_tools/lib/src/runner/flutter_command.dart
++index e4e474ab6e..5548599802 100644
++--- a/packages/flutter_tools/lib/src/runner/flutter_command.dart
+++++ b/packages/flutter_tools/lib/src/runner/flutter_command.dart
++@@ -1693,7 +1693,7 @@ Run 'flutter -h' (or 'flutter <command> -h') for available flutter commands and
++ 
++     // Populate the cache. We call this before pub get below so that the
++     // sky_engine package is available in the flutter cache for pub to find.
++-    if (shouldUpdateCache) {
+++    if (false) {
++       // First always update universal artifacts, as some of these (e.g.
++       // ios-deploy on macOS) are required to determine `requiredArtifacts`.
++       final bool offline;
++diff --git a/packages/flutter_tools/lib/src/runner/flutter_command_runner.dart b/packages/flutter_tools/lib/src/runner/flutter_command_runner.dart
++index a1104da..1749d65 100644
++--- a/packages/flutter_tools/lib/src/runner/flutter_command_runner.dart
+++++ b/packages/flutter_tools/lib/src/runner/flutter_command_runner.dart
++@@ -437,11 +437,6 @@
++         // Required to support `flutter --version` before artifacts are cached.
++         await globals.cache.updateAll(<DevelopmentArtifact>{DevelopmentArtifact.informative});
++ 
++-        globals.flutterVersion.ensureVersionFile();
++-        if (await _shouldCheckForUpdates(topLevelResults)) {
++-          await globals.flutterVersion.checkFlutterVersionFreshness();
++-        }
++-
++         // See if the user specified a specific device.
++         final specifiedDeviceId = topLevelResults[FlutterGlobalOptions.kDeviceIdOption] as String?;
++         if (specifiedDeviceId != null) {
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/patches/fix-ios-build-xcode-backend-sh.patch b/pkgs/development/compilers/flutter/versions/3_44/patches/fix-ios-build-xcode-backend-sh.patch
+new file mode 100644
+index 000000000000..f668561e5baf
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/patches/fix-ios-build-xcode-backend-sh.patch
+@@ -0,0 +1,39 @@
++Fix iOS build issue with NixOS/nixpkgs flutter
++
++This patch cleans up xcode_backend.sh to use the FLUTTER_ROOT
++environment variable directly, avoiding symlink traversal issues.
++
++--- a/packages/flutter_tools/bin/xcode_backend.sh
+++++ b/packages/flutter_tools/bin/xcode_backend.sh
++@@ -10,27 +10,8 @@
++ #
++ # -------------------------------------------------------------------------- #
++ 
++-# exit on error, or usage of unset var
++-set -euo pipefail
+++# Run `dart ./xcode_backend.dart` with the dart from $FLUTTER_ROOT.
+++dart="${FLUTTER_ROOT}/bin/dart"
+++xcode_backend_dart="${BASH_SOURCE[0]%.sh}.dart"
+++exec "${dart}" "${xcode_backend_dart}" "$@" "ios"
++ 
++-# Needed because if it is set, cd may print the path it changed to.
++-unset CDPATH
++-
++-function follow_links() (
++-  cd -P -- "$(dirname -- "$1")"
++-  file="$PWD/$(basename -- "$1")"
++-  while [[ -h "$file" ]]; do
++-    cd -P -- "$(dirname -- "$file")"
++-    file="$(readlink -- "$file")"
++-    cd -P -- "$(dirname -- "$file")"
++-    file="$PWD/$(basename -- "$file")"
++-  done
++-  echo "$file"
++-)
++-
++-PROG_NAME="$(follow_links "${BASH_SOURCE[0]}")"
++-BIN_DIR="$(cd "${PROG_NAME%/*}" ; pwd -P)"
++-FLUTTER_ROOT="$BIN_DIR/../../.."
++-DART="$FLUTTER_ROOT/bin/dart"
++-
++-"$DART" "$BIN_DIR/xcode_backend.dart" "$@" "ios"
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/patches/fix-macos-build-macos-assemble-sh.patch b/pkgs/development/compilers/flutter/versions/3_44/patches/fix-macos-build-macos-assemble-sh.patch
+new file mode 100644
+index 000000000000..7dcdea01e6df
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/patches/fix-macos-build-macos-assemble-sh.patch
+@@ -0,0 +1,48 @@
++Fix for macOS build issue in Flutter >= 3.35
++
++Since version 3.35, the behavior of macos_assemble.sh and xcode_backend.sh
++is almost identical. This caused the same error for macOS that previously
++occurred for iOS.
++
++Derived from the iOS patch: ./fix-ios-build-xcode-backend-sh.patch
++
++--- a/packages/flutter_tools/bin/macos_assemble.sh
+++++ b/packages/flutter_tools/bin/macos_assemble.sh
++@@ -10,32 +10,13 @@
++ #
++ # -------------------------------------------------------------------------- #
++ 
++-# exit on error, or usage of unset var
++-set -euo pipefail
++-
++-# Needed because if it is set, cd may print the path it changed to.
++-unset CDPATH
++-
++-function follow_links() (
++-  cd -P -- "$(dirname -- "$1")"
++-  file="$PWD/$(basename -- "$1")"
++-  while [[ -h "$file" ]]; do
++-    cd -P -- "$(dirname -- "$file")"
++-    file="$(readlink -- "$file")"
++-    cd -P -- "$(dirname -- "$file")"
++-    file="$PWD/$(basename -- "$file")"
++-  done
++-  echo "$file"
++-)
++-
++-PROG_NAME="$(follow_links "${BASH_SOURCE[0]}")"
++-BIN_DIR="$(cd "${PROG_NAME%/*}" ; pwd -P)"
++-FLUTTER_ROOT="$BIN_DIR/../../.."
++-DART="$FLUTTER_ROOT/bin/dart"
+++# Run `dart ./xcode_backend.dart` with the dart from $FLUTTER_ROOT.
+++dart="${FLUTTER_ROOT}/bin/dart"
+++xcode_backend_dart="$(dirname "${BASH_SOURCE[0]}")/xcode_backend.dart"
++ 
++ # Main entry point.
++ if [[ $# == 0 ]]; then
++-  "$DART" "$BIN_DIR/xcode_backend.dart" "build" "macos"
+++  exec "${dart}" "${xcode_backend_dart}" "build" "macos"
++ else
++-  "$DART" "$BIN_DIR/xcode_backend.dart" "$@" "macos"
+++  exec "${dart}" "${xcode_backend_dart}" "$@" "macos"
++ fi
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/patches/gradle-flutter-tools-wrapper.patch b/pkgs/development/compilers/flutter/versions/3_44/patches/gradle-flutter-tools-wrapper.patch
+new file mode 100644
+index 000000000000..4c5b258be373
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_44/patches/gradle-flutter-tools-wrapper.patch
+@@ -0,0 +1,220 @@
++This patch introduces an intermediate Gradle build step to alter the behavior
++of flutter_tools' Gradle project, specifically moving the creation of `build`
++and `.gradle` directories from within the Nix Store to somewhere in `$HOME/.cache/flutter/nix-flutter-tools-gradle/$engineShortRev`.
++
++Without this patch, flutter_tools' Gradle project tries to generate `build` and `.gradle`
++directories within the Nix Store. Resulting in read-only errors when trying to build a
++Flutter Android app at runtime.
++
++This patch takes advantage of the fact settings.gradle takes priority over settings.gradle.kts to build the intermediate Gradle project
++when a Flutter app runs `includeBuild("${settings.ext.flutterSdkPath}/packages/flutter_tools/gradle")`
++
++`rootProject.buildFileName = "/dev/null"` so that the intermediate project doesn't use `build.gradle.kts` that's in the same directory.
++
++The intermediate project makes a `settings.gradle` file in `$HOME/.cache/flutter/nix-flutter-tools-gradle/<short engine rev>/` and `includeBuild`s it.
++This Gradle project will build the actual `packages/flutter_tools/gradle` project by setting
++`rootProject.projectDir = new File("$settingsDir")` and `apply from: new File("$settingsDir/settings.gradle.kts")`.
++
++To move `build` to `$HOME/.cache/flutter/nix-flutter-tools-gradle/<short engine rev>/`, we need to set `buildDirectory`.
++To move `.gradle` as well, the `--project-cache-dir` argument must be passed to the Gradle wrapper.
++Changing the `GradleUtils.getExecutable` function signature is a delibarate choice, to ensure that no new unpatched usages slip in.
++--- /dev/null
+++++ b/packages/flutter_tools/gradle/settings.gradle
++@@ -0,0 +1,19 @@
+++rootProject.buildFileName = "/dev/null"
+++
+++def engineShortRev = (new File("$settingsDir/../../../bin/internal/engine.version")).text.take(10)
+++def dir = new File("$System.env.HOME/.cache/flutter/nix-flutter-tools-gradle/$engineShortRev")
+++dir.mkdirs()
+++def file = new File(dir, "settings.gradle")
+++
+++file.text = """
+++rootProject.projectDir = new File("$settingsDir")
+++apply from: new File("$settingsDir/settings.gradle.kts")
+++
+++gradle.allprojects { project ->
+++  project.beforeEvaluate {
+++    project.layout.buildDirectory = new File("$dir/build")
+++  }
+++}
+++"""
+++
+++includeBuild(dir)
++--- a/packages/flutter_tools/gradle/build.gradle.kts
+++++ b/packages/flutter_tools/gradle/build.gradle.kts
++@@ -4,6 +4,11 @@
++ 
++ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
++ 
+++// While flutter_tools runs Gradle with a --project-cache-dir, this startParameter
+++// is not passed correctly to the Kotlin Gradle plugin for some reason, and so
+++// must be set here as well.
+++gradle.startParameter.projectCacheDir = layout.buildDirectory.dir("cache").get().asFile
+++
++ plugins {
++     `java-gradle-plugin`
++     groovy
++--- a/packages/flutter_tools/lib/src/android/gradle.dart
+++++ b/packages/flutter_tools/lib/src/android/gradle.dart
++@@ -474,9 +474,9 @@ class AndroidGradleBuilder implements AndroidBuilder {
++     // from the local.properties file.
++     updateLocalProperties(project: project, buildInfo: androidBuildInfo.buildInfo);
++ 
++-    final options = <String>[];
++-
++-    final String gradleExecutablePath = _gradleUtils.getExecutable(project);
+++    final [String gradleExecutablePath, ...List<String> options] = _gradleUtils.getExecutable(
+++      project,
+++    );
++ 
++     // All automatically created files should exist.
++     if (configOnly) {
++@@ -797,7 +797,7 @@ class AndroidGradleBuilder implements AndroidBuilder {
++       'aar_init_script.gradle',
++     );
++     final command = <String>[
++-      _gradleUtils.getExecutable(project),
+++      ..._gradleUtils.getExecutable(project),
++       '-I=$initScript',
++       '-Pflutter-root=$flutterRoot',
++       '-Poutput-dir=${outputDirectory.path}',
++@@ -912,6 +912,10 @@ class AndroidGradleBuilder implements AndroidBuilder {
++     final results = <String>[];
++ 
++     try {
+++      final [String gradleExecutablePath, ...List<String> options] = _gradleUtils.getExecutable(
+++        project,
+++      );
+++
++       exitCode = await _runGradleTask(
++         _kBuildVariantTaskName,
++         preRunTask: () {
++@@ -927,10 +931,10 @@ class AndroidGradleBuilder implements AndroidBuilder {
++             ),
++           );
++         },
++-        options: const <String>['-q'],
+++        options: <String>[...options, '-q'],
++         project: project,
++         localGradleErrors: gradleErrors,
++-        gradleExecutablePath: _gradleUtils.getExecutable(project),
+++        gradleExecutablePath: gradleExecutablePath,
++         outputParser: (String line) {
++           if (_kBuildVariantRegex.firstMatch(line) case final RegExpMatch match) {
++             results.add(match.namedGroup(_kBuildVariantRegexGroupName)!);
++@@ -964,6 +968,10 @@ class AndroidGradleBuilder implements AndroidBuilder {
++     late Stopwatch sw;
++     var exitCode = 1;
++     try {
+++      final [String gradleExecutablePath, ...List<String> options] = _gradleUtils.getExecutable(
+++        project,
+++      );
+++
++       exitCode = await _runGradleTask(
++         taskName,
++         preRunTask: () {
++@@ -979,10 +987,10 @@ class AndroidGradleBuilder implements AndroidBuilder {
++             ),
++           );
++         },
++-        options: <String>['-q', '-PoutputPath=$outputPath'],
+++        options: <String>[...options, '-q', '-PoutputPath=$outputPath'],
++         project: project,
++         localGradleErrors: gradleErrors,
++-        gradleExecutablePath: _gradleUtils.getExecutable(project),
+++        gradleExecutablePath: gradleExecutablePath,
++       );
++     } on Error catch (error) {
++       _logger.printError(error.toString());
++--- a/packages/flutter_tools/lib/src/android/gradle_errors.dart
+++++ b/packages/flutter_tools/lib/src/android/gradle_errors.dart
++@@ -228,7 +228,12 @@ final flavorUndefinedHandler = GradleHandledError(
++   },
++   handler: ({required String line, required FlutterProject project, required bool usesAndroidX}) async {
++     final RunResult tasksRunResult = await globals.processUtils.run(
++-      <String>[globals.gradleUtils!.getExecutable(project), 'app:tasks', '--all', '--console=auto'],
+++      <String>[
+++        ...globals.gradleUtils!.getExecutable(project),
+++        'app:tasks',
+++        '--all',
+++        '--console=auto',
+++      ],
++       throwOnError: true,
++       workingDirectory: project.android.hostAppGradleRoot.path,
++       environment: globals.java?.environment,
++--- a/packages/flutter_tools/lib/src/android/gradle_utils.dart
+++++ b/packages/flutter_tools/lib/src/android/gradle_utils.dart
++@@ -3,6 +3,7 @@
++ // found in the LICENSE file.
++ 
++ import 'package:meta/meta.dart';
+++import 'package:path/path.dart';
++ import 'package:process/process.dart';
++ import 'package:unified_analytics/unified_analytics.dart';
++ 
++@@ -197,9 +198,29 @@ class GradleUtils {
++   final Logger _logger;
++   final OperatingSystemUtils _operatingSystemUtils;
++ 
+++  List<String> get _requiredArguments {
+++    final String cacheDir = join(
+++      switch (globals.platform.environment['XDG_CACHE_HOME']) {
+++        final String cacheHome => cacheHome,
+++        _ => join(
+++          globals.fsUtils.homeDirPath ?? throwToolExit('No cache directory has been specified.'),
+++          '.cache',
+++        ),
+++      },
+++      'flutter',
+++      'nix-flutter-tools-gradle',
+++      globals.flutterVersion.engineRevision.substring(0, 10),
+++    );
+++
+++    return <String>[
+++      '--project-cache-dir=${join(cacheDir, 'cache')}',
+++      '-Pkotlin.project.persistent.dir=${join(cacheDir, 'kotlin')}',
+++    ];
+++  }
+++
++   /// Gets the Gradle executable path and prepares the Gradle project.
++   /// This is the `gradlew` or `gradlew.bat` script in the `android/` directory.
++-  String getExecutable(FlutterProject project) {
+++  List<String> getExecutable(FlutterProject project) {
++     final Directory androidDir = project.android.hostAppGradleRoot;
++     injectGradleWrapperIfNeeded(androidDir);
++ 
++@@ -210,7 +231,7 @@ class GradleUtils {
++       // If the Gradle executable doesn't have execute permission,
++       // then attempt to set it.
++       _operatingSystemUtils.makeExecutable(gradle);
++-      return gradle.absolute.path;
+++      return <String>[gradle.absolute.path, ..._requiredArguments];
++     }
++     throwToolExit(
++       'Unable to locate gradlew script. Please check that ${gradle.path} '
++--- a/packages/flutter_tools/test/general.shard/android/android_gradle_builder_test.dart
+++++ b/packages/flutter_tools/test/general.shard/android/android_gradle_builder_test.dart
++@@ -2606,8 +2606,8 @@ Gradle Crashed
++ 
++ class FakeGradleUtils extends Fake implements GradleUtils {
++   @override
++-  String getExecutable(FlutterProject project) {
++-    return 'gradlew';
+++  List<String> getExecutable(FlutterProject project) {
+++    return const <String>['gradlew'];
++   }
++ }
++ 
++--- a/packages/flutter_tools/test/general.shard/android/gradle_errors_test.dart
+++++ b/packages/flutter_tools/test/general.shard/android/gradle_errors_test.dart
++@@ -1633,8 +1633,8 @@ Platform fakePlatform(String name) {
++ 
++ class FakeGradleUtils extends Fake implements GradleUtils {
++   @override
++-  String getExecutable(FlutterProject project) {
++-    return 'gradlew';
+++  List<String> getExecutable(FlutterProject project) {
+++    return const <String>['gradlew'];
++   }
++ }
++ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ba3eba8821e..c97ec3ae2dd7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3442,6 +3442,7 @@ with pkgs;
+   );
+   flutterPackages = flutterPackages-bin;
+   flutter = flutterPackages.stable;
++  flutter344 = flutterPackages.v3_44;
+   flutter341 = flutterPackages.v3_41;
+   flutter338 = flutterPackages.v3_38;
+   flutter335 = flutterPackages.v3_35;
