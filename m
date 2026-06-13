@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zarf: 0.80.0 -> 0.83.0
-Date: Sat, 13 Jun 2026 15:50:22 +0000
-Message-ID: <531401.patch.08eee8d2c413@nixpkgs.nixlore.dev>
-In-Reply-To: <531401@nixpkgs.nixlore.dev>
-References: <531401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergohaven-entropy: init at 0.3.1
+Date: Sat, 13 Jun 2026 15:52:58 +0000
+Message-ID: <531390.rc3408202801@nixpkgs.nixlore.dev>
+In-Reply-To: <531390.patch.023cd6adce56@nixpkgs.nixlore.dev>
+References: <531390@nixpkgs.nixlore.dev> <531390.patch.023cd6adce56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531401/commits/08eee8d2c4139e9781d1ebf69d29e04a565e741c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531390#discussion_r3408202801
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zarf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/er/ergohaven-entropy/package.nix b/pkgs/by-name/er/ergohaven-entropy/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "ergohaven-entropy";
+> +  version = "1.13.151";
+> +  __structuredAttrs = true;
+> +
+> +  # TODO: switch back to ergohaven/entropy once upstream provides Cargo.lock and tags
+> +  src = fetchFromGitHub {
+> +    owner = "geekiot-hub";
 
-diff --git a/pkgs/by-name/za/zarf/package.nix b/pkgs/by-name/za/zarf/package.nix
-index 7f40f9ecbeec..821b96057d2d 100644
---- a/pkgs/by-name/za/zarf/package.nix
-+++ b/pkgs/by-name/za/zarf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "zarf";
--  version = "0.80.0";
-+  version = "0.83.0";
- 
-   src = fetchFromGitHub {
-     owner = "zarf-dev";
-     repo = "zarf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GvjjAlNmEmvZ7mknec9bpoVzCsf+xHmMm0uHi/P0/5g=";
-+    hash = "sha256-is6JboqHUsKGi3SiXsTf6jG3ycD25CQy2euVZACS7Gk=";
-   };
- 
--  vendorHash = "sha256-DLwN9cEVEnlb3S4wfJs90EfcsxgjIH/3rEiwqjcftGY=";
-+  vendorHash = null;
-   proxyVendor = true;
- 
-   nativeBuildInputs = [
+Instead of using a fork, we generally prefer to pin against a revision and incorporate the lockfile within Nixpkgs itself. I see you've put in a lockfile PR upstream -- have you also asked about version tagging?
