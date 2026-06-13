@@ -1,29 +1,48 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: set version in go code
-Date: Sat, 13 Jun 2026 23:55:38 +0000
-Message-ID: <531428.rc3408776837@nixpkgs.nixlore.dev>
-In-Reply-To: <531428.rc3408436855@nixpkgs.nixlore.dev>
-References: <531428@nixpkgs.nixlore.dev> <531428.rc3408436855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.35.0 -> 5.36.0
+Date: Sat, 13 Jun 2026 23:56:18 +0000
+Message-ID: <531496.c4700154638@nixpkgs.nixlore.dev>
+In-Reply-To: <531496@nixpkgs.nixlore.dev>
+References: <531496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531428#discussion_r3408776837
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531496#issuecomment-4700154638
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/memos/package.nix b/pkgs/by-name/me/memos/package.nix
-> @@ -52,6 +52,10 @@ buildGoModule (finalAttrs: {
->  
->    vendorHash = "sha256-6oJgxhGS7aD3I0umTQuVMLzcOhzf53g4TZcCtkKrrc8=";
->  
-> +  postPatch = ''
-> +    sed -i 's/"dev"/"${finalAttrs.version}"/' internal/version/version.go
-> +  '';
-> +
+## :white_check_mark: `nixpkgs-review` result
 
-> I'm 99% sure this is possible. I'm not at a computer right now but I've done this before
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-It shouldn't be possible since we do not know the commit sha at evaluation time. There are effectively 3 ways to solve this. 1. IFDs, which are not allowed in nixpkgs. 2. Include from .git at build time. 3. Just include the commit hash in the definition (I have seen this before in nixpkgs). 
+Command: `nixpkgs-review pr 531496`
+Commit: [`0524c4ec4bfa7e1e0873d5b6afacf6693857661d`](https://github.com/NixOS/nixpkgs/commit/0524c4ec4bfa7e1e0873d5b6afacf6693857661d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0524c4ec4bfa7e1e0873d5b6afacf6693857661d..pull/531496/head))
+Merge: [`8347752ccb247f8f495794f6335a7f932fef972e`](https://github.com/NixOS/nixpkgs/commit/8347752ccb247f8f495794f6335a7f932fef972e)
 
-In my opinion, while a nice to have, it wouldn't really significant benefits to speak of that would be worth the maintenence/hack.
+Triggered by @undefined-moe (29992205)
+Logs: https://github.com/undefined-moe/nixpkgs-review-gha/actions/runs/27482675542/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gatus
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gatus
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gatus
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gatus
