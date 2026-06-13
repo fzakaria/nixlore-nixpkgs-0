@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] installShellFiles: correct comment for installShellCompletion signature
-Date: Sat, 13 Jun 2026 14:34:44 +0000
-Message-ID: <531382.closed.1781361284@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 14:34:45 +0000
+Message-ID: <531382.reopened.1781361285@nixpkgs.nixlore.dev>
 In-Reply-To: <531382@nixpkgs.nixlore.dev>
 References: <531382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
