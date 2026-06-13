@@ -1,17 +1,29 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
-Date: Sat, 13 Jun 2026 12:40:12 +0000
-Message-ID: <530853.r4491428223@nixpkgs.nixlore.dev>
-In-Reply-To: <530853@nixpkgs.nixlore.dev>
-References: <530853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-patina: init at 1.7.0
+Date: Sat, 13 Jun 2026 13:00:42 +0000
+Message-ID: <530825.rc3407986841@nixpkgs.nixlore.dev>
+In-Reply-To: <530825.patch.df57414e817c@nixpkgs.nixlore.dev>
+References: <530825@nixpkgs.nixlore.dev> <530825.patch.df57414e817c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530853#pullrequestreview-4491428223
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530825#discussion_r3407986841
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/zs/zsh-patina/package.nix b/pkgs/by-name/zs/zsh-patina/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  cargoHash = "sha256-j2MwEwQhSCUCwANAxr0aZjJ9iS0cGzRRttfK8LONEpg=";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A blazingly fast Zsh syntax highlighter";
+> +    homepage = "https://github.com/michel-kraemer/zsh-patina";
+> +    changelog = "https://github.com/michel-kraemer/zsh-patina/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-Weird, it works for me from what nixpkgs-review gives me, but I agree, `libsignal-jni` should be updated to at least `0.94.4` given that's what `libsignal-version` has on the repository on that version. https://github.com/AsamK/signal-cli/blob/v0.14.5/libsignal-version
+```suggestion
+    changelog = "https://github.com/michel-kraemer/zsh-patina/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+```
