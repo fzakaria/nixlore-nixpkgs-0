@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Wed, 10 Jun 2026 21:10:44 +0000
-Message-ID: <453557.rc3391534384@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 11:00:26 +0000
+Message-ID: <453557.rc3407862223@nixpkgs.nixlore.dev>
 In-Reply-To: <453557.rc3391373281@nixpkgs.nixlore.dev>
 References: <453557@nixpkgs.nixlore.dev> <453557.rc3391373281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3391534384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3407862223
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    security.pam.services.pwupd-passwd = { };
 
-Thanks, certainly a good catch! I don't run mutable users on any of my machines. I'll take a look and maybe add something to the VM test
+I have pushed pam services for `chsh` and `chfn`. `chsh` has a test now, `chfn` will follow in a bit
