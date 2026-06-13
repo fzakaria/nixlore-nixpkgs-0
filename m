@@ -1,95 +1,34 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.primp: remove Cargo.lock
-Date: Sat, 13 Jun 2026 00:43:49 +0000
-Message-ID: <530013.c4696795152@nixpkgs.nixlore.dev>
-In-Reply-To: <530013@nixpkgs.nixlore.dev>
-References: <530013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/murmur: Gracefully reload the ACME certificates
+Date: Sat, 13 Jun 2026 03:36:33 +0000
+Message-ID: <529919.rc3407332056@nixpkgs.nixlore.dev>
+In-Reply-To: <529919.rc3384660682@nixpkgs.nixlore.dev>
+References: <529919@nixpkgs.nixlore.dev> <529919.rc3384660682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530013#issuecomment-4696795152
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529919#discussion_r3407332056
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+> @@ -344,7 +344,11 @@ in
+>      };
+>  
+>      security.acme.certs = lib.mkIf (cfg.tls.useACMEHost != null) {
+> -      "${cfg.tls.useACMEHost}".reloadServices = [ "murmur.service" ];
+> +      # Gracefully reload the TLS settings specified in murmur.ini
+> +      # without interrupting service.
+> +      "${cfg.tls.useACMEHost}".postRun = ''
+> +        systemctl kill murmur.service --signal SIGUSR1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+It seems to be common-"enough" knowledge that for some services, `reload` only updates certain "reloadable" options (as defined elsewhere by that service's documentation):
 
-Command: `nixpkgs-review pr 530013`
-Commit: [`17094c7888874da144daf511abbbe5a49066df3c`](https://github.com/NixOS/nixpkgs/commit/17094c7888874da144daf511abbbe5a49066df3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17094c7888874da144daf511abbbe5a49066df3c..pull/530013/head))
-Merge: [`c23757d18c2a943e16e776c5f175ced28ed1a17b`](https://github.com/NixOS/nixpkgs/commit/c23757d18c2a943e16e776c5f175ced28ed1a17b)
+[StackOverflow#7374181](https://stackoverflow.com/a/7374203/9073728) from 2011
+> However, depending on what server we're talking about, some options may not be changeable using `reload`; [...]
 
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/27223733792
+[AskUbuntu#105200](https://askubuntu.com/a/105202/966278) from 2012
+> [...] however there may be certain services that "don't follow the rule" or that won't reload config files. Due to this you're probably safer with `restart`.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- open-webui
-- open-webui.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-- python314Packages.txtai
-- python314Packages.txtai.dist
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python314Packages.txtai
-- python314Packages.txtai.dist
-
-  :white_check_mark: 16 packages built:
-
-- open-webui
-- open-webui.dist
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.txtai
-- python313Packages.txtai.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python314Packages.smolagents
-- python314Packages.smolagents.dist
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.ddgs
-- python313Packages.ddgs.dist
-- python313Packages.primp
-- python313Packages.primp.dist
-- python314Packages.ddgs
-- python314Packages.ddgs.dist
-- python314Packages.primp
-- python314Packages.primp.dist
+As long as its behavior is documented next to the definition of the service (and/or possibly as a comment in the generated config?), my opinion is that it falls within the expectations of a systemd service.
