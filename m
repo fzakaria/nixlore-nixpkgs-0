@@ -1,72 +1,189 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] gcc14: 14.3.0 -> 14.4.0
-Date: Sat, 13 Jun 2026 11:50:21 +0000
-Message-ID: <531338.patch.572ca369d1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] gcc: 15.2.0 -> 15.3.0
+Date: Sat, 13 Jun 2026 11:50:22 +0000
+Message-ID: <531338.patch.4dcb3edca2e1@nixpkgs.nixlore.dev>
 In-Reply-To: <531338@nixpkgs.nixlore.dev>
 References: <531338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338/commits/572ca369d1f34d887c59c69e43f1d9682420b723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338/commits/4dcb3edca2e141e55346ae5aff956aa8101e8ad8
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/bugzilla/buglist.cgi?bug_status=RESOLVED&resolution=FIXED&target_milestone=14.4
+https://gcc.gnu.org/bugzilla/buglist.cgi?bug_status=RESOLVED&resolution=FIXED&target_milestone=15.3
 ---
- pkgs/development/compilers/gcc/patches/default.nix | 10 +++-------
- pkgs/development/compilers/gcc/versions.nix        |  4 ++--
- 2 files changed, 5 insertions(+), 9 deletions(-)
+ .../gcc/patches/15/aarch64-sve-rtx.patch      | 87 -------------------
+ .../patches/15/libgcc-darwin-detection.patch  | 11 +++
+ .../compilers/gcc/patches/default.nix         | 11 +--
+ pkgs/development/compilers/gcc/versions.nix   |  4 +-
+ 4 files changed, 17 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
 
+diff --git a/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch b/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
+deleted file mode 100644
+index 257c76d735da..000000000000
+--- a/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
++++ /dev/null
+@@ -1,87 +0,0 @@
+-Without the change `libhwy-1.3.0` ICEs when built for aarch64-linux as:
+-https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-3764400891
+-
+-Upstream report: http://gcc.gnu.org/PR120718
+-Upstream fix: https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00
+-Fetched as:
+-$ curl -L 'https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00' > aarch64-sve-rtx.patch
+-
+-From: Richard Sandiford <richard.sandiford@arm.com>
+-Date: Thu, 14 Aug 2025 16:56:50 +0000 (+0100)
+-Subject: Remove MODE_COMPOSITE_P test from simplify_gen_subreg [PR120718]
+-X-Git-Url: https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00
+-
+-Remove MODE_COMPOSITE_P test from simplify_gen_subreg [PR120718]
+-
+-simplify_gen_subreg rejected subregs of literal constants if
+-MODE_COMPOSITE_P.  This was added by the fix for PR96648 in
+-g:c0f772894b6b3cd8ed5c5dd09d0c7917f51cf70f.  Jakub said:
+-
+-  As for the simplify_gen_subreg change, I think it would be desirable
+-  to just avoid creating SUBREGs of constants on all targets and for all
+-  constants, if simplify_immed_subreg simplified, fine, otherwise punt,
+-  but as we are late in GCC11 development, the patch instead guards this
+-  behavior on MODE_COMPOSITE_P (outermode) - i.e. only conversions to
+-  powerpc{,64,64le} double double long double - and only for the cases where
+-  simplify_immed_subreg was called.
+-
+-I'm not sure about relaxing the codes further, since subregs might
+-be wanted for CONST, SYMBOL_REF and LABEL_REF.  But removing the
+-MODE_COMPOSITE_P is needed to fix PR120718, where we get an ICE
+-from generating a subreg of a V2SI const_vector.
+-
+-Unlike the trunk version, this backport does not remove the
+-VOIDmode test; see PR121501.
+-
+-gcc/
+-	PR rtl-optimization/120718
+-	* simplify-rtx.cc (simplify_context::simplify_gen_subreg):
+-	Remove MODE_COMPOSITE_P condition.
+-
+-gcc/testsuite/
+-	PR rtl-optimization/120718
+-	* gcc.target/aarch64/sve/acle/general/pr120718.c: New test.
+----
+-
+-diff --git a/gcc/simplify-rtx.cc b/gcc/simplify-rtx.cc
+-index 88d31a71c05a..8d4cbf1371a3 100644
+---- a/gcc/simplify-rtx.cc
+-+++ b/gcc/simplify-rtx.cc
+-@@ -8317,14 +8317,11 @@ simplify_context::simplify_gen_subreg (machine_mode outermode, rtx op,
+- 
+-   if (GET_CODE (op) == SUBREG
+-       || GET_CODE (op) == CONCAT
+--      || GET_MODE (op) == VOIDmode)
+--    return NULL_RTX;
+--
+--  if (MODE_COMPOSITE_P (outermode)
+--      && (CONST_SCALAR_INT_P (op)
+--	  || CONST_DOUBLE_AS_FLOAT_P (op)
+--	  || CONST_FIXED_P (op)
+--	  || GET_CODE (op) == CONST_VECTOR))
+-+      || GET_MODE (op) == VOIDmode
+-+      || CONST_SCALAR_INT_P (op)
+-+      || CONST_DOUBLE_AS_FLOAT_P (op)
+-+      || CONST_FIXED_P (op)
+-+      || GET_CODE (op) == CONST_VECTOR)
+-     return NULL_RTX;
+- 
+-   if (validate_subreg (outermode, innermode, op, byte))
+-diff --git a/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c b/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c
+-new file mode 100644
+-index 000000000000..9ca0938e36bf
+---- /dev/null
+-+++ b/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c
+-@@ -0,0 +1,12 @@
+-+/* { dg-options "-O2" } */
+-+
+-+#include <arm_sve.h>
+-+typedef int __attribute__((vector_size(8))) v2si;
+-+typedef struct { int x; int y; } A;
+-+void bar(A a);
+-+void foo()
+-+{
+-+    A a;
+-+    *(v2si *)&a = (v2si){0, (int)svcntd_pat(SV_ALL)};
+-+    bar(a);
+-+}
+diff --git a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+new file mode 100644
+index 000000000000..ba8d44101687
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+@@ -0,0 +1,11 @@
++--- a/libgcc/config.host
+++++ b/libgcc/config.host
++@@ -236,7 +236,7 @@
++   esac
++   tmake_file="$tmake_file t-slibgcc-darwin"
++   case ${host} in
++-    *-*-darwin2*)
+++    *-*-darwin2* | *-*-darwin)
++       tmake_file="t-darwin-min-11 $tmake_file"
++       ;;
++     *-*-darwin1[89]*)
 diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index cd96831499ff..bdc563d5f748 100644
+index bdc563d5f748..5dbb716713c2 100644
 --- a/pkgs/development/compilers/gcc/patches/default.nix
 +++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -76,7 +76,6 @@ optionals noSysDirs (
-       "14" = [
-         ./13/no-sys-dirs-riscv.patch
-         ./13/mangle-NIX_STORE-in-__FILE__.patch
--        ./13/libsanitizer-fix-with-glibc-2.42.patch
-       ];
-       "13" = [
-         ./13/no-sys-dirs-riscv.patch
-@@ -144,14 +143,11 @@ optionals noSysDirs (
-       ./14/libgcc-darwin-detection.patch
+@@ -105,9 +105,6 @@ optionals noSysDirs (
+ # c++tools: Don't check --enable-default-pie.
+ # --enable-default-pie breaks bootstrap gcc otherwise, because libiberty.a is not found
+ ++ optional (is14 || is15) ./c++tools-dont-check-enable-default-pie.patch
+-# http://gcc.gnu.org/PR120718 backport (will be inclkuded in 15.3.0) to
+-# fix `highway-1.3.0` ICE on aarch64-linux.
+-++ optional is15 ./15/aarch64-sve-rtx.patch
+ 
+ ## 2. Patches relevant on specific platforms ####################################
+ 
+@@ -133,14 +130,14 @@ optionals noSysDirs (
+     "15" = [
+       # Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
+       ./15/libgcc-darwin-fix-reexport.patch
+-      # Patches from https://github.com/iains/gcc-15-branch/compare/releases/gcc-15..gcc-15.1-darwin-rc1
++      # Patches from https://github.com/iains/gcc-15-branch
+       (fetchpatch {
+         name = "gcc-15-darwin-aarch64-support.patch";
+-        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a25079204c1cb3d78ba9dd7dd22b8aecce7ce264/gcc/gcc-15.1.0.diff";
+-        sha256 = "sha256-MJxSGv6LEP1sIM8cDqbmfUV7byV0bYgADeIBY/Teyu8=";
++        url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/70e2a9e1d072fa3bc34cf41d97f4b65bede2b01e/Patches/gcc/gcc-15.3.0.diff";
++        hash = "sha256-PeAloBdUu+zRJlv86Z4x/FI8I7LiR5CJ3JlAJKs1iKU=";
+       })
+       # Fixes detection of Darwin deployment target.
+-      ./14/libgcc-darwin-detection.patch
++      ./15/libgcc-darwin-detection.patch
      ];
      "14" = [
--      # Patches from https://github.com/iains/gcc-14-branch/compare/04696df09633baf97cdbbdd6e9929b9d472161d3..gcc-14.2-darwin-r2
-+      # Patches from https://github.com/iains/gcc-14-branch
-       (fetchpatch {
--        # There are no upstream release tags nor a static branch for 14.3.0 in https://github.com/iains/gcc-14-branch.
--        # aa4cd614456de65ee3417acb83c6cff0640144e9 is the merge base of https://github.com/iains/gcc-14-branch/tree/gcc-14-3-darwin-pre-0 and https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-14.3.0
--        # 3e1d48d240f4aa5223c701b5c231c66f66ab1126 is the newest commit of https://github.com/iains/gcc-14-branch/tree/gcc-14-3-darwin-pre-0
-         name = "gcc-14-darwin-aarch64-support.patch";
--        url = "https://github.com/iains/gcc-14-branch/compare/aa4cd614456de65ee3417acb83c6cff0640144e9..3e1d48d240f4aa5223c701b5c231c66f66ab1126.diff";
--        hash = "sha256-BSTSYnkBJBEm++mGerVVyaCUC4dUyXq0N1tqbk25bO4=";
-+        url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/d23df58f83aeb2c3f43bdcc277a9fac0bbe3e896/Patches/gcc/gcc-14.4.0.diff";
-+        hash = "sha256-NU95q0xkP4wEi6XLJRWEhcMcL49gDuIHgZubC05QzRE=";
-       })
-       ./14/libgcc-darwin-detection.patch
-     ];
+       # Patches from https://github.com/iains/gcc-14-branch
 diff --git a/pkgs/development/compilers/gcc/versions.nix b/pkgs/development/compilers/gcc/versions.nix
-index ca6b2c91033d..a1350b30bffe 100644
+index a1350b30bffe..2c91269d5d48 100644
 --- a/pkgs/development/compilers/gcc/versions.nix
 +++ b/pkgs/development/compilers/gcc/versions.nix
-@@ -2,7 +2,7 @@ let
+@@ -1,7 +1,7 @@
+ let
    majorMinorToVersionMap = {
      "16" = "16.1.0";
-     "15" = "15.2.0";
--    "14" = "14.3.0";
-+    "14" = "14.4.0";
+-    "15" = "15.2.0";
++    "15" = "15.3.0";
+     "14" = "14.4.0";
      "13" = "13.4.0";
    };
- 
-@@ -16,7 +16,7 @@ let
+@@ -15,7 +15,7 @@ let
+       # 3 digits: releases (14.2.0)
        # 4 digits: snapshots (14.2.1.20250322)
        "16.1.0" = "sha256-UO+02Uwzl6/zsNYaWr10i03THZ0/Kre+BbFx02pRD3k=";
-       "15.2.0" = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
--      "14.3.0" = "sha256-4Nx3KXYlYxrI5Q+pL//v6Jmk63AlktpcMu8E4ik6yjo=";
-+      "14.4.0" = "sha256-dStvVnvqyDFZx3p2gLExa914Rzi/+anQcBEsCdqQ9tk=";
+-      "15.2.0" = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
++      "15.3.0" = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
+       "14.4.0" = "sha256-dStvVnvqyDFZx3p2gLExa914Rzi/+anQcBEsCdqQ9tk=";
        "13.4.0" = "sha256-nEzm27BAVo/cVFWIrAPFy8lajb8MeqSQFwhDr7WcqPU=";
      }
-     ."${version}";
