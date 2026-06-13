@@ -1,36 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] go-httpbin: 2.23.0 -> 2.23.1
-Date: Sat, 13 Jun 2026 18:05:10 +0000
-Message-ID: <531360.c4699347681@nixpkgs.nixlore.dev>
-In-Reply-To: <531360@nixpkgs.nixlore.dev>
-References: <531360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] memos: set version in go code
+Date: Sat, 13 Jun 2026 18:06:06 +0000
+Message-ID: <531428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531360#issuecomment-4699347681
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531428
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+This fixes apps like Moe Memos which rely on the server properly advertising its version (via the /api/v1/instance/profile endpoint)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+## Things done
 
-Command: `nixpkgs-review pr 531360`
-Commit: [`e565b3c855a6d000c3e3eeafd61688cc1eba17d3`](https://github.com/NixOS/nixpkgs/commit/e565b3c855a6d000c3e3eeafd61688cc1eba17d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e565b3c855a6d000c3e3eeafd61688cc1eba17d3..pull/531360/head))
-Merge: [`b33abe8fcb45f363e8f804bcbbd2c168ae127eb3`](https://github.com/NixOS/nixpkgs/commit/b33abe8fcb45f363e8f804bcbbd2c168ae127eb3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @Defelo (41747605)
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27474707559/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- go-httpbin
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- go-httpbin
+GitHub: https://github.com/NixOS/nixpkgs/pull/531428
+base-commit: 2d88c278630eda415353378a9330b84a1e022048
