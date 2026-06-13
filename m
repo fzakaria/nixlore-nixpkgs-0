@@ -1,8 +1,8 @@
 From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] numactl: 2.0.18 -> 2.0.19, adopt
-Date: Sat, 13 Jun 2026 00:11:08 +0000
-Message-ID: <531190.reopened.1781309468@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jun 2026 00:11:31 +0000
+Message-ID: <531190.closed.1781309491@nixpkgs.nixlore.dev>
 In-Reply-To: <531190@nixpkgs.nixlore.dev>
 References: <531190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
