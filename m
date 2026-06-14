@@ -1,30 +1,51 @@
-From: "pancaek" <20342389+pancaek@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samim-fonts: add pancaek to maintainers
-Date: Sun, 14 Jun 2026 21:48:53 +0000
-Message-ID: <531796.patch.41093672a0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <531796@nixpkgs.nixlore.dev>
-References: <531796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.langsmith: 0.7.37 -> 0.8.15
+Date: Sun, 14 Jun 2026 21:49:58 +0000
+Message-ID: <531797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531796/commits/41093672a0d9082b341beb792bb59c95ecf657f4
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531797
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/samim-fonts/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+1. Version bump
+2. Disabled test that uses an unsupported package in nixpkgs
 
-diff --git a/pkgs/by-name/sa/samim-fonts/package.nix b/pkgs/by-name/sa/samim-fonts/package.nix
-index 10f2cc2e5d1f..9a3f007c1aca 100644
---- a/pkgs/by-name/sa/samim-fonts/package.nix
-+++ b/pkgs/by-name/sa/samim-fonts/package.nix
-@@ -28,6 +28,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Persian (Farsi) Font - فونت (قلم) فارسی صمیم";
-     license = lib.licenses.ofl;
-     platforms = lib.platforms.all;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ pancaek ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531797
+base-commit: 18c75ea2a306271ac3ad4811f817822e918c0af7
