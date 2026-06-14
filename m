@@ -1,27 +1,17 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sink-rotate: update src and accept upstream versioning
-Date: Sun, 14 Jun 2026 15:06:15 +0000
-Message-ID: <520113.rc3409737827@nixpkgs.nixlore.dev>
-In-Reply-To: <520113.rc3406217450@nixpkgs.nixlore.dev>
-References: <520113@nixpkgs.nixlore.dev> <520113.rc3406217450@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 15:09:32 +0000
+Message-ID: <520113.r4493105577@nixpkgs.nixlore.dev>
+In-Reply-To: <520113@nixpkgs.nixlore.dev>
+References: <520113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520113#discussion_r3409737827
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520113#pullrequestreview-4493105577
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
-> @@ -5,22 +5,20 @@
-> [...]
->  }:
-> -let
-> -  version = "2.3.0";
-> -in
->  rustPlatform.buildRustPackage {
->    pname = "sink-rotate";
-> -  inherit version;
-> +  version = "0-unstable-2026-05-14";
+Approved.
 
-Yeah, okay. Thanks!
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
