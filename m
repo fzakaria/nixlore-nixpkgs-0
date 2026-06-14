@@ -1,20 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
-Date: Sun, 14 Jun 2026 12:54:28 +0000
-Message-ID: <530369.rc3409563326@nixpkgs.nixlore.dev>
-In-Reply-To: <530369.rc3390051311@nixpkgs.nixlore.dev>
-References: <530369@nixpkgs.nixlore.dev> <530369.rc3390051311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobby: init at 50.0.2
+Date: Sun, 14 Jun 2026 15:27:41 +0000
+Message-ID: <530420.rc3409772283@nixpkgs.nixlore.dev>
+In-Reply-To: <530420.rc3409413275@nixpkgs.nixlore.dev>
+References: <530420@nixpkgs.nixlore.dev> <530420.rc3409413275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3409563326
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530420#discussion_r3409772283
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixbang/package.nix b/pkgs/by-name/ni/nixbang/package.nix
-> @@ -24,4 +26,4 @@ python3Packages.buildPythonApplication rec {
->      maintainers = [ lib.maintainers.madjar ];
->      platforms = lib.platforms.all;
+> diff --git a/pkgs/by-name/bo/bobby/package.nix b/pkgs/by-name/bo/bobby/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  fetchFromGitHub,
+> +  glib,
+> +  gtk4,
+> +  lib,
+> +  libadwaita,
+> +  meson,
+> +  ninja,
+> +  nixosTests,
 
-@madjar which BSD variant are you referring to on your project? Can you also add a LICENSE file for clarity? thx
+resolved 6bc9fb6fe59acb74f554a4cfcb410b55d55dbc85
