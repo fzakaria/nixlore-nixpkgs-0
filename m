@@ -1,17 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awesome-slugify: drop
-Date: Sun, 14 Jun 2026 22:46:13 +0000
-Message-ID: <527630.r4493728799@nixpkgs.nixlore.dev>
-In-Reply-To: <527630@nixpkgs.nixlore.dev>
-References: <527630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pgdog: init module
+Date: Sun, 14 Jun 2026 22:57:55 +0000
+Message-ID: <528005.rc3410394731@nixpkgs.nixlore.dev>
+In-Reply-To: <528005.patch.92ee22ef8b96@nixpkgs.nixlore.dev>
+References: <528005@nixpkgs.nixlore.dev> <528005.patch.92ee22ef8b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527630#pullrequestreview-4493728799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528005#discussion_r3410394731
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/pgdog.nix b/nixos/modules/services/databases/pgdog.nix
+> @@ -0,0 +1,225 @@
+> [...]
+> +    mkOption
+> +    types
+> +    maintainers
+> +    ;
+> +in
+> +
+> +{
+> +  ###### interface
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+```
