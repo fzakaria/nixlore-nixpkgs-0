@@ -1,39 +1,27 @@
-From: "lelgenio" <lelgenio@lelgenio.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deluge: add missing libappindicator-gtk3 dependency
-Date: Sun, 14 Jun 2026 22:41:39 +0000
-Message-ID: <531807.patch.5b7d4fe80e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <531807@nixpkgs.nixlore.dev>
-References: <531807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchao: disable failing test on darwin
+Date: Sun, 14 Jun 2026 22:42:01 +0000
+Message-ID: <531783.rc3410376827@nixpkgs.nixlore.dev>
+In-Reply-To: <531783.patch.48e6d9662e37@nixpkgs.nixlore.dev>
+References: <531783@nixpkgs.nixlore.dev> <531783.patch.48e6d9662e37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531807/commits/5b7d4fe80e5f33c10c9e778ecab13c7c553819e8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531783#discussion_r3410376827
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0ae506a1cafcc037618160c5a0ee76deeb629fb)
----
- pkgs/applications/networking/p2p/deluge/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
+> @@ -325,13 +325,15 @@ buildPythonPackage (finalAttrs: {
+> [...]
+>  
+>      # AssertionError: Torch not compiled with CUDA enabled
+>      "test/integration/test_integration.py"
+>  
+>      # Wants network access
+>      "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_False"
+>      "test/test_low_bit_optim.py::TestQuantize::test_bf16_stochastic_round_dtensor_device_mps_compile_True"
+> +
 
-diff --git a/pkgs/applications/networking/p2p/deluge/default.nix b/pkgs/applications/networking/p2p/deluge/default.nix
-index ef4bd7b5faef..e08d463c6300 100644
---- a/pkgs/applications/networking/p2p/deluge/default.nix
-+++ b/pkgs/applications/networking/p2p/deluge/default.nix
-@@ -5,6 +5,7 @@
-   libtorrent-rasterbar,
-   python3Packages,
-   gtk3,
-+  libappindicator-gtk3,
-   glib,
-   gobject-introspection,
-   librsvg,
-@@ -54,6 +55,7 @@ let
-           gtk3
-           gobject-introspection
-           pygobject3
-+          libappindicator-gtk3
-         ];
- 
-       nativeBuildInputs = [
+?
