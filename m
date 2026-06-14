@@ -1,27 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.mace-torch: init at 0.3.16
-Date: Sun, 14 Jun 2026 23:45:53 +0000
-Message-ID: <530757.rc3410451789@nixpkgs.nixlore.dev>
-In-Reply-To: <530757.patch.89cf57284e70@nixpkgs.nixlore.dev>
-References: <530757@nixpkgs.nixlore.dev> <530757.patch.89cf57284e70@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] golazo: derivation improvements
+Date: Sun, 14 Jun 2026 23:46:46 +0000
+Message-ID: <530925.rc3410452813@nixpkgs.nixlore.dev>
+In-Reply-To: <530925.rc3410360866@nixpkgs.nixlore.dev>
+References: <530925@nixpkgs.nixlore.dev> <530925.rc3410360866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530757#discussion_r3410451789
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530925#discussion_r3410452813
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opt-einsum-fx/default.nix b/pkgs/development/python-modules/opt-einsum-fx/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/by-name/go/golazo/0001-disable-update-flag.patch b/pkgs/by-name/go/golazo/0001-disable-update-flag.patch
+> @@ -0,0 +1,11 @@
 > [...]
-> +  pythonImportsCheck = [ "opt_einsum_fx" ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  meta = {
-> +    description = "Einsum optimization using opt_einsum and PyTorch FX graph rewriting";
+> +index 7b42feb..4611792 100644
+> +--- i/cmd/root.go
+> ++++ w/cmd/root.go
+> +@@ -226,6 +226,5 @@ func Execute() {
+> + func init() {
+> + 	rootCmd.Flags().BoolVar(&mockFlag, "mock", false, "Use mock data for all views instead of real API data")
+> + 	rootCmd.Flags().BoolVar(&debugFlag, "debug", false, "Enable debug logging to "+data.DebugLogPath())
+> +-	rootCmd.Flags().BoolVarP(&updateFlag, "update", "u", false, "Update golazo to the latest version")
 
-had graph rewriting been possible in 2021 then my phd would have taken a totally different trajectory :eyes:
+It is a possible change, but I wanted to patch the least possible code as to reduce the risk of conflict with further changes upstream. But I'll take a look into it.
