@@ -1,27 +1,58 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "DiogoAlbq" <DiogoAlbq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scx-loader: fix failure to run when `/etc` is immutable
-Date: Sun, 14 Jun 2026 17:47:50 +0000
-Message-ID: <531710.c4702549350@nixpkgs.nixlore.dev>
-In-Reply-To: <531710@nixpkgs.nixlore.dev>
-References: <531710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services/parsec-host: add remote control compatibility via Sunshine backend
+Date: Sun, 14 Jun 2026 17:48:13 +0000
+Message-ID: <531732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531710#issuecomment-4702549350
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531732
+X-GitHub-Login: DiogoAlbq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## Description
+
+Add `services.parsec-host` module to enable Parsec-like remote control functionality on NixOS.
+
+Since Parsec does not officially support hosting on Linux, this module integrates **Sunshine** as the hosting backend, providing:
+
+- High-performance remote desktop streaming (low latency)
+- Input injection (keyboard/mouse control) via `uinput`
+- Firewall configuration for required ports
+- Dedicated service user for isolation
+
+## Motivation
+
+Users running NixOS who want to control their machine remotely (as a host) cannot do so with the official Parsec client, as hosting is Windows/macOS only.
+
+## Changes
+
+- Added `nixos/modules/services/parsec-host.nix`
+- Module provides `services.parsec-host` option with `enable` and `backend` settings
+- Installs `parsec` (client) and `sunshine` (hosting backend)
+- Configures `uinput` udev rules for input control
+- Opens firewall ports (TCP 47984, 47989; UDP 47998-48000)
+- Sets up systemd service for Sunshine
+
+## Testing
+
+Users can enable with:
+
+```nix
+services.parsec-host = {
+  enable = true;
+  backend = "sunshine";
+};
 ```
-❯ scxctl get
-Error: MethodError(OwnedErrorName("org.freedesktop.DBus.Error.NameHasNoOwner"), Some("Could not activate remote peer 'org.scx.Loader': startup job failed"), Msg { type: Error, serial: 4294967295, sender: UniqueName("org.freedesktop.DBus"), reply-serial: 5, body: Str, fds: [] })
-```
-```
-Jun 14 17:29:48 systemd[1]: Starting DBUS on-demand loader of sched-ext schedulers...
-Jun 14 17:29:48 NONE[1328]: scx_loader.service: Failed at step NAMESPACE spawning /nix/store/r6kzfydm6g7m3y752v8222cwvnxpkg2c-scx-loader-1.1.1/bin/scx_loader: No such file or directory
-Jun 14 17:29:48 systemd[1]: scx_loader.service: Main process exited, code=exited, status=226/NAMESPACE
-Jun 14 17:29:48 systemd[1]: scx_loader.service: Failed with result 'exit-code'.
-Jun 14 17:29:48 systemd[1]: Failed to start DBUS on-demand loader of sched-ext schedulers.
-```
-It worked fine before I made `/etc` immutable, as it would create an empty scx_loader.toml file inside the `/etc` directory.
-I decided to stick with the path `/etc/scx_loader.toml`, which is why this PR includes the corresponding changes.
+
+Then connect from any Parsec/Moonlight client.
+
+## Checklist
+
+- [ ] Tests added/updated
+- [ ] Module follows NixOS conventions
+- [ ] Documentation updated (if applicable)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531732
+base-commit: 109937ebafa7ee48bc6b95b74288634f8579988b
