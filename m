@@ -1,79 +1,111 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] fetchFromGitProvider: unify fetcherArg's derivationArgs
-Date: Sun, 14 Jun 2026 16:08:36 +0000
-Message-ID: <531707.patch.a6feb778982c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] fetchFromGitProvider: take fixed-point arguments
+Date: Sun, 14 Jun 2026 16:08:37 +0000
+Message-ID: <531707.patch.6b8393f605b6@nixpkgs.nixlore.dev>
 In-Reply-To: <531707@nixpkgs.nixlore.dev>
 References: <531707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707/commits/a6feb778982c6f1c29c1d2d8c40284b46b2127b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707/commits/6b8393f605b6ab048dac954d6d58f6c0667c6246
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fetchgitprovider/default.nix              | 36 +++++++++----------
- 1 file changed, 16 insertions(+), 20 deletions(-)
+ .../fetchgitprovider/default.nix              | 59 +++++++++++--------
+ 1 file changed, 33 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/build-support/fetchgitprovider/default.nix b/pkgs/build-support/fetchgitprovider/default.nix
-index 48edb5c5b0df..a3c549b7ee84 100644
+index a3c549b7ee84..1c9c9b87d80e 100644
 --- a/pkgs/build-support/fetchgitprovider/default.nix
 +++ b/pkgs/build-support/fetchgitprovider/default.nix
-@@ -164,13 +164,6 @@ mirrorArgs (
-             inherit tag rev;
-             url = gitRepoUrl;
-             inherit passthru;
--            derivationArgs = derivationArgs // {
--              inherit
--                domain
--                owner
--                repo
--                ;
--            };
-           }
-         else
-           let
-@@ -194,19 +187,6 @@ mirrorArgs (
-               else
-                 "${baseUrl}/archive/${revWithTag}.tar.gz";
-             extension = "tar.gz";
--            derivationArgs = derivationArgs // {
--              inherit
--                domain
--                owner
--                repo
--                tag
--                ;
--              rev = fetchgit.getRevWithTag {
--                inherit (finalAttrs) tag;
--                rev = finalAttrs.revCustom;
--              };
--              revCustom = rev;
--            };
-             passthru = {
-               inherit gitRepoUrl;
-             }
-@@ -215,6 +195,22 @@ mirrorArgs (
-       )
-       // privateAttrs
-       // {
-+        derivationArgs = derivationArgs // {
-+          inherit
-+            domain
-+            owner
-+            repo
-+            tag
-+            ;
+@@ -34,13 +34,40 @@ let
+ 
+   faUseFetchGit = lib.mapAttrs (_: _: true) useFetchGitArgsDefault;
+ 
+-  mirrorArgs = f: lib.setFunctionArgs f (faUseFetchGit // lib.functionArgs f);
+-
+   # fetchzip may not be overridable when using external tools, for example nix-prefetch
+   fetchzip =
+     if args.fetchzip ? override then args.fetchzip.override { withUnzip = false; } else args.fetchzip;
+ in
+-mirrorArgs (
++lib.extendMkDerivation rec {
++  constructDrv = {
++    __functor =
++      self: fpArgsExtended:
++      let
++        blankArgs = lib.mapAttrs (n: v: null) (lib.filterAttrs (n: v: !v) (lib.functionArgs extendDrvArgs));
++        inherit (fpArgsExtended blankArgs) useFetchGit;
++        # We prefer fetchzip in cases we don't need submodules as the hash
++        # is more stable in that case.
++        fetcher = if useFetchGit then fetchgit else fetchzip;
++      in
++      fetcher (finalAttrs: lib.removeAttrs (fpArgsExtended finalAttrs) [ "useFetchGit" ]);
++    __functionArgs = lib.functionArgs fetchzip // lib.functionArgs fetchgit // faUseFetchGit;
++  };
 +
-+        # This rev is revWithTag
-+          rev = fetchgit.getRevWithTag {
-+            inherit (finalAttrs) tag;
-+            rev = finalAttrs.revCustom;
-+          };
-+          revCustom = rev;
-+        };
++  excludeDrvArgNames = [
++    "owner"
++    "repo"
++    "tag"
++    "rev"
++    "functionName"
++    "private"
++    "domain"
++    "varPrefix"
++    "derivationArgs"
++  ]
++  ++ (lib.attrNames faUseFetchGit);
 +
-         # TODO(@ShamrockLee): Change back to `inherit name;` after reconstruction with lib.extendMkDerivation
-         name =
-           args.name
++  extendDrvArgs =
++  finalAttrs:
+   {
+     owner,
+     repo,
+@@ -109,24 +136,7 @@ mirrorArgs (
+         # to indicate where derivation originates, similar to make-derivation.nix's mkDerivation
+         position = "${position.file}:${toString position.line}";
+       };
+-    passthruAttrs = removeAttrs args (
+-      [
+-        "owner"
+-        "repo"
+-        "tag"
+-        "rev"
+-        "functionName"
+-        "private"
+-        "domain"
+-        "varPrefix"
+-        "derivationArgs"
+-      ]
+-      ++ (if useFetchGit then excludeUseFetchGitArgNames else lib.attrNames faUseFetchGit)
+-    );
+     varBase = "NIX${lib.optionalString (varPrefix != null) "_${varPrefix}"}_GITHUB_PRIVATE_";
+-    # We prefer fetchzip in cases we don't need submodules as the hash
+-    # is more stable in that case.
+-    fetcher = if useFetchGit then fetchgit else fetchzip;
+     privateAttrs = lib.optionalAttrs private {
+       netrcPhase =
+         # When using private repos:
+@@ -155,9 +165,7 @@ mirrorArgs (
+     gitRepoUrl = "${baseUrl}.git";
+ 
+     fetcherArgs =
+-      finalAttrs:
+-      passthruAttrs
+-      // (
++      (
+         if useFetchGit then
+           useFetchGitArgsWDPassing
+           // {
+@@ -218,6 +226,5 @@ mirrorArgs (
+         meta = newMeta;
+       };
+   in
+-
+-  fetcher fetcherArgs
+-)
++  fetcherArgs // { inherit useFetchGit; };
++}
