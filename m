@@ -1,50 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.a2a-sdk: disable tests that fail on Darwin
-Date: Sun, 14 Jun 2026 20:50:31 +0000
-Message-ID: <531785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.a2a-sdk: disable tests that fail on Darwin
+Date: Sun, 14 Jun 2026 20:50:32 +0000
+Message-ID: <531785.patch.0e9f1ddd1bd8@nixpkgs.nixlore.dev>
+In-Reply-To: <531785@nixpkgs.nixlore.dev>
+References: <531785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531785/commits/0e9f1ddd1bd80990ffff4cb37c7d35d1db0e14c1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabled three broken tests.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531785
-base-commit: eeb6a8c59b97e1f80c74f472c2b3a532163ab1c0
+ .../python-modules/a2a-sdk/default.nix          | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/a2a-sdk/default.nix b/pkgs/development/python-modules/a2a-sdk/default.nix
+index 347dbb2c2317..7a66bc4e917c 100644
+--- a/pkgs/development/python-modules/a2a-sdk/default.nix
++++ b/pkgs/development/python-modules/a2a-sdk/default.nix
+@@ -27,6 +27,7 @@
+   sqlalchemy,
+   sse-starlette,
+   starlette,
++  stdenv,
+   uv-dynamic-versioning,
+   uvicorn,
+ }:
+@@ -104,10 +105,18 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "a2a" ];
+ 
+-  disabledTests = lib.optionals (pythonAtLeast "3.14") [
+-    # _pickle.PicklingError: Can't pickle local object <function...
+-    "test_notification_triggering"
+-  ];
++  disabledTests =
++    [ ]
++    ++ lib.optionals (pythonAtLeast "3.14") [
++      # _pickle.PicklingError: Can't pickle local object <function...
++      "test_notification_triggering"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # AttributeError: Can't get local object 'FastAPI.setup.<locals>.openap…
++      "test_notification_triggering_with_in_message_config_e2e"
++      "test_notification_triggering_after_config_change_e2e"
++      "test_trace_function_sync_attribute_extractor_error_logged"
++    ];
+ 
+   meta = {
+     description = "Python SDK for the Agent2Agent (A2A) Protocol";
