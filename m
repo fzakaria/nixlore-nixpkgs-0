@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plausible: 3.0.1 -> 3.2.1
-Date: Sun, 14 Jun 2026 21:14:40 +0000
-Message-ID: <531121.c4703083479@nixpkgs.nixlore.dev>
-In-Reply-To: <531121@nixpkgs.nixlore.dev>
-References: <531121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd-rs: 1.8.0 -> 1.9.0
+Date: Sun, 14 Jun 2026 21:22:56 +0000
+Message-ID: <531059.c4703122206@nixpkgs.nixlore.dev>
+In-Reply-To: <531059@nixpkgs.nixlore.dev>
+References: <531059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531121#issuecomment-4703083479
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531059#issuecomment-4703122206
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531788
+Perhaps it would be nice to ask the maintainer whether supporting Darwin make sense? And base on that feedback, update meta.platforms accordingly?
