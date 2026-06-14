@@ -1,46 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayscriber: 0.9.19 -> 0.9.20
-Date: Sun, 14 Jun 2026 23:20:16 +0000
-Message-ID: <531812.patch.42c99731b5a0@nixpkgs.nixlore.dev>
-In-Reply-To: <531812@nixpkgs.nixlore.dev>
-References: <531812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdm: 2.26.6 -> 2.27.0, unbreak
+Date: Sun, 14 Jun 2026 23:21:06 +0000
+Message-ID: <531813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531812/commits/42c99731b5a09e58f479291980d05964a2bae81a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531813
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wayscriber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- **python3Packages.unearth: unbreak with patch from upstream**
+- **pdm: 2.26.6 -> 2.27.0**
 
-diff --git a/pkgs/by-name/wa/wayscriber/package.nix b/pkgs/by-name/wa/wayscriber/package.nix
-index e879d843d13c..497089435293 100644
---- a/pkgs/by-name/wa/wayscriber/package.nix
-+++ b/pkgs/by-name/wa/wayscriber/package.nix
-@@ -10,20 +10,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wayscriber";
--  version = "0.9.19";
-+  version = "0.9.20";
- 
-   src = fetchFromGitHub {
-     owner = "devmobasa";
-     repo = "wayscriber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QvIE4A6i5tz1Emsd1p3vHkQAsm+msSEUsTIM5hEKUi4=";
-+    hash = "sha256-nVV/0czewESSbl/OobATBjO+e1iUeJCYSqvEaiNaSfI=";
-   };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-     pango
-     libxkbcommon
-   ];
--  cargoHash = "sha256-ysInAJhjO9nC4O/Q2mffby33faOO0ooJXdrjWmka2kg=";
-+  cargoHash = "sha256-ugzxGYaH8olBZ4Pq1+Tlm16AbGt8GFF2/KLB+NdnFUA=";
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+The downgraded resolvelib is not compatible with the newest `packaging`, I checked upstream and they have explicitly enabled a newer version of resolvelib.
+
+* fixes https://hydra.nixos.org/build/329669767
+* fixes https://hydra.nixos.org/build/330615863
+* fixes https://github.com/NixOS/nixpkgs/issues/512985
+* fixes https://github.com/NixOS/nixpkgs/issues/529384
+* closes https://github.com/NixOS/nixpkgs/pull/513116
+* closes https://github.com/NixOS/nixpkgs/pull/505960
+* closes https://github.com/NixOS/nixpkgs/pull/531757
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531813
+base-commit: 944882ea94f15ed0776e2045f94b93aa77d2de85
