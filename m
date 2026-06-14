@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 18.11.3 -> 19.0.0
-Date: Sun, 14 Jun 2026 01:18:00 +0000
-Message-ID: <524411.c4700320489@nixpkgs.nixlore.dev>
-In-Reply-To: <524411@nixpkgs.nixlore.dev>
-References: <524411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Sun, 14 Jun 2026 02:39:26 +0000
+Message-ID: <524420.rc3408915731@nixpkgs.nixlore.dev>
+In-Reply-To: <524420.rc3358457351@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev> <524420.rc3358457351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524411#issuecomment-4700320489
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r3408915731
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531517
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -0,0 +1,319 @@
+> [...]
+> +    openFirewall = mkEnableOption "firewall rules for Pelican";
+> +
+> +    domain = mkOption {
+> +      type = types.str;
+> +      description = "the domain where the users access the panel. must be reachable from the wings nodes.";
+> +    };
+> +
+> +    configuration = mkOption {
+
+Looking at search.nixos.org, I see more `environment` than `env`. But either works better than `configuration` IMO.
