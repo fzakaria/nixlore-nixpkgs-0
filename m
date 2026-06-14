@@ -1,32 +1,42 @@
-From: "0xSA7" <salehdiaaahmed@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] maintainers: update 0xSA7 githubId
-Date: Sun, 14 Jun 2026 00:13:00 +0000
-Message-ID: <531500.patch.bbed2f295bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] flake-edit: 0.3.5 -> 0.3.6
+Date: Sun, 14 Jun 2026 00:13:01 +0000
+Message-ID: <531500.patch.b5f67e030150@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/bbed2f295bdf66472309bc2735a961d384fadff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/b5f67e0301507c90ae7458047b85d7653d702bf0
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/fl/flake-edit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c65dcc3e0882..f6bc30d21a65 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -160,7 +160,8 @@
-   _0xSA7 = {
-     name = "Saleh Diaa Ahmed";
-     github = "0xSA7";
--    githubId = 153073356;
-+    githubId = 109046494;
-+    email = "salehdiaaahmed@gmail.com";
+diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
+index 9961bfa6934c..45dcfb304755 100644
+--- a/pkgs/by-name/fl/flake-edit/package.nix
++++ b/pkgs/by-name/fl/flake-edit/package.nix
+@@ -10,16 +10,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "flake-edit";
+-  version = "0.3.5";
++  version = "0.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "a-kenji";
+     repo = "flake-edit";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4wy+J+xIOSmavPgxYO+Wji9gyRomOwk0ibwQOQqJBSM=";
++    hash = "sha256-xEQ+zBU31KBmv2j19KB7pX2P4a1MLPT8BDbDGXBSySk=";
    };
-   _1000101 = {
-     email = "b1000101@pm.me";
+ 
+-  cargoHash = "sha256-5CBSvE1darONbZMg4PsEqyhaVBUS84xcG+BafJzeaS0=";
++  cargoHash = "sha256-QAVu/fiuV818zTrSqy2k+2GMz18oYcrf6xLY/7bii2c=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
