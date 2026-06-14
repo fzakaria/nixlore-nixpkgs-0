@@ -1,52 +1,31 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] fetchFromGitProvider: init from fetchFromGitHub's implementation
-Date: Sun, 14 Jun 2026 16:08:32 +0000
-Message-ID: <531707@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] fetchFromGitHub: meta.identifiers.purlParts: use gitRepoUrl as vcs_url
+Date: Sun, 14 Jun 2026 16:08:33 +0000
+Message-ID: <531707.patch.0593263f918e@nixpkgs.nixlore.dev>
+In-Reply-To: <531707@nixpkgs.nixlore.dev>
+References: <531707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707/commits/0593263f918e8c8cea132814ac2b87faa252f2aa
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces `fetchFromGitProvider` as a common ground for all Git-repository-hosting-service fetchers, based on existing `fetchFromGitHub` implementation.
-
-Please review this PR commit-by-commit, as the first commit involves file moving from `fetchgithub/default.nix` to `fetchgitprovider.nix`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531707
-base-commit: 0d2bd853eeca0499fb935fa496808e4026a8337d
+ pkgs/build-support/fetchgithub/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+index 27a19b53b18d..ed08d0ef7615 100644
+--- a/pkgs/build-support/fetchgithub/default.nix
++++ b/pkgs/build-support/fetchgithub/default.nix
+@@ -101,7 +101,7 @@ decorate (
+               {
+                 type = "generic";
+                 # https://github.com/package-url/purl-spec/blob/18fd3e395dda53c00bc8b11fe481666dc7b3807a/types-doc/generic-definition.md
+-                spec = "${repo}?vcs_url=https://${githubBase}/${owner}/${repo}@${(lib.revOrTag rev tag)}";
++                spec = "${repo}?vcs_url=${gitRepoUrl}@${(lib.revOrTag rev tag)}";
+               };
+         }
+         // meta.identifiers or { };
