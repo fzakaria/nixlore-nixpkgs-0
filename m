@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: mark with knownVulnerabilities
-Date: Sun, 14 Jun 2026 17:20:02 +0000
-Message-ID: <531706.c4702483786@nixpkgs.nixlore.dev>
-In-Reply-To: <531706@nixpkgs.nixlore.dev>
-References: <531706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf: mark with knownVulnerabilities
+Date: Sun, 14 Jun 2026 17:20:29 +0000
+Message-ID: <531726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531706#issuecomment-4702483786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531726
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #531725
+Bot-based backport to `release-26.05`, triggered by a label in #531706.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531726
+base-commit: a8663184f82fe25fbe763617b6ccd0e64252b825
