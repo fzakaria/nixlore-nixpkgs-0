@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfig: 1.8 -> 1.8.2
-Date: Sun, 14 Jun 2026 00:48:28 +0000
-Message-ID: <526980.merged.1781398108@nixpkgs.nixlore.dev>
-In-Reply-To: <526980@nixpkgs.nixlore.dev>
-References: <526980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gdbgui: modernize and migrate to pyproject
+Date: Sun, 14 Jun 2026 00:51:04 +0000
+Message-ID: <526789.c4700266547@nixpkgs.nixlore.dev>
+In-Reply-To: <526789@nixpkgs.nixlore.dev>
+References: <526789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526980
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526789#issuecomment-4700266547
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 84e44eb3e03fec43492c8e266c92e9d51b98adc5.
+Merge conflict, please rebase.
