@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bch: migrate to pyproject
-Date: Sun, 14 Jun 2026 22:48:31 +0000
-Message-ID: <528716.merged.1781477311@nixpkgs.nixlore.dev>
-In-Reply-To: <528716@nixpkgs.nixlore.dev>
-References: <528716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.banal: 1.0.6 -> 1.1.2; migrate to pyproject + modernize
+Date: Sun, 14 Jun 2026 22:50:41 +0000
+Message-ID: <528645.r4493733483@nixpkgs.nixlore.dev>
+In-Reply-To: <528645@nixpkgs.nixlore.dev>
+References: <528645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528645#pullrequestreview-4493733483
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbc7e07969a9f3eeb2ae50aeb9f615c4caf8a143.
+The 2nd and 3rd commits could be squashed and due to the update we could also squash everything into one commit.
