@@ -1,19 +1,28 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.14 -> 0.9.19
-Date: Sun, 14 Jun 2026 17:02:06 +0000
-Message-ID: <531717.r4493272533@nixpkgs.nixlore.dev>
-In-Reply-To: <531717@nixpkgs.nixlore.dev>
-References: <531717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backintime-common: modernize
+Date: Sun, 14 Jun 2026 17:02:59 +0000
+Message-ID: <531716.c4702443141@nixpkgs.nixlore.dev>
+In-Reply-To: <531716@nixpkgs.nixlore.dev>
+References: <531716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531717#pullrequestreview-4493272533
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531716#issuecomment-4702443141
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NixOS/nixpkgs-merge-bot merge
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: herbetom <herbetom@users.noreply.github.com>
+Command: `nixpkgs-review pr 531716`
+Commit: `590691b5cd5c57d8c03912ce7b99106e804c69b1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- backintime (backintime-qt)
+- backintime-common
