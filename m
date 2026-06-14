@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine-ng: 4.2.0 -> 4.3.2
-Date: Sun, 14 Jun 2026 15:27:49 +0000
-Message-ID: <523441.c4702194401@nixpkgs.nixlore.dev>
-In-Reply-To: <523441@nixpkgs.nixlore.dev>
-References: <523441@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ariang
+Date: Sun, 14 Jun 2026 16:24:36 +0000
+Message-ID: <523144.c4702348092@nixpkgs.nixlore.dev>
+In-Reply-To: <523144@nixpkgs.nixlore.dev>
+References: <523144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523441#issuecomment-4702194401
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523144#issuecomment-4702348092
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7068
+I would much rather merge the patch to the lockfile TBH, upstream doesn't want to update the lockfile and we will run into issues regarding that sooner or later. Or maybe build the package from a fork that has a modern lockfile.
