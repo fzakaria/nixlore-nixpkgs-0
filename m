@@ -1,21 +1,51 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: backintime*: Missing NixOS maintainer contact
-Date: Sun, 14 Jun 2026 19:24:48 +0000
-Message-ID: <531574.c4702800129@nixpkgs.nixlore.dev>
-In-Reply-To: <531574@nixpkgs.nixlore.dev>
-References: <531574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.13.3 -> 6.14.4
+Date: Sun, 14 Jun 2026 19:25:08 +0000
+Message-ID: <531755.c4702800982@nixpkgs.nixlore.dev>
+In-Reply-To: <531755@nixpkgs.nixlore.dev>
+References: <531755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531574#issuecomment-4702800129
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531755#issuecomment-4702800982
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe a comment in the package files could point to that. Or the system could be changed and the contact info could stay in the package file.
->
-> It is IMHO not a user and upstream maintainer friendly solution currently.
+## `nixpkgs-review` result
 
-We don't really want to duplicate the contact info or a generic "look at this file for maintainer info" comment across all files. Instead, I'd suggest using https://search.nixos.org to find packages, and if you open up the information dropdown under a package, it will show the nixpkgs maintainers for that package.(see bottom of the screenshot)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-https://github.com/user-attachments/assets/a31df7a8-b5ab-47fc-ad50-5fcead7f4a06
+Command: `nixpkgs-review pr 531755`
+Commit: [`62ee4e3dbae6cf45b72e077383371c8e8ae9d5ff`](https://github.com/NixOS/nixpkgs/commit/62ee4e3dbae6cf45b72e077383371c8e8ae9d5ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62ee4e3dbae6cf45b72e077383371c8e8ae9d5ff..pull/531755/head))
+Merge: [`1a4b6cb2b58b43fd09bf6043bdc995cd88a06893`](https://github.com/NixOS/nixpkgs/commit/1a4b6cb2b58b43fd09bf6043bdc995cd88a06893)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/27509222398/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traccar
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- traccar
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- traccar
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- traccar
