@@ -1,17 +1,15 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.schwifty: fix version mismatch
-Date: Sun, 14 Jun 2026 15:28:53 +0000
-Message-ID: <529426.c4702197921@nixpkgs.nixlore.dev>
-In-Reply-To: <529426@nixpkgs.nixlore.dev>
-References: <529426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsigcxx30: 3.6.0 -> 3.8.1
+Date: Sun, 14 Jun 2026 16:08:15 +0000
+Message-ID: <529284.merged.1781453295@nixpkgs.nixlore.dev>
+In-Reply-To: <529284@nixpkgs.nixlore.dev>
+References: <529284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529426#issuecomment-4702197921
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529284
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You just closed the tracking issue :p Please make sure there is no Github's fixes or similar keyword in the pr description.
-
-argh… I'm so sorry for the mess you had to fix. That was very much not intended :see_no_evil:
+Merged into master as 953a12e296f7a8f60fa6fb72472e98d592d4f5cf.
