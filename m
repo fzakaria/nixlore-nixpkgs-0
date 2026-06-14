@@ -1,30 +1,55 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/78] font-v: add changelog
-Date: Sun, 14 Jun 2026 05:42:42 +0000
-Message-ID: <531560.patch.9f9d870b0788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/78]_gpaste:_45.3_=E2=86=92_45.5?=
+Date: Sun, 14 Jun 2026 05:42:43 +0000
+Message-ID: <531560.patch.b88091931b9a@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/9f9d870b0788fad33e7a1c8e27adc92b7c8db2a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/b88091931b9a6c2993cd8aa98051909b790421df
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds GNOME 50 support.
 ---
- pkgs/development/python-modules/font-v/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gp/gpaste/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/font-v/default.nix b/pkgs/development/python-modules/font-v/default.nix
-index d1fea97765b4..d678a528b055 100644
---- a/pkgs/development/python-modules/font-v/default.nix
-+++ b/pkgs/development/python-modules/font-v/default.nix
-@@ -51,6 +51,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
+index f71819236b18..3935301cd1b7 100644
+--- a/pkgs/by-name/gp/gpaste/package.nix
++++ b/pkgs/by-name/gp/gpaste/package.nix
+@@ -20,11 +20,11 @@
  
-   meta = {
-     description = "Python utility for manipulating font version headers";
-+    changelog = "https://github.com/source-foundry/font-v/blob/v${finalAttrs.version}/CHANGELOG.md";
-     mainProgram = "font-v";
-     homepage = "https://github.com/source-foundry/font-v";
-     license = lib.licenses.mit;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpaste";
+-  version = "45.3";
++  version = "45.5";
+ 
+   src = fetchurl {
+     url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
++    hash = "sha256-seoPqmec9F4/zwmLjpAOUBBIVvLbFRMVPZ3jcloRrZE=";
+   };
+ 
+   patches = [
+@@ -36,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src/libgpaste/gpaste/gpaste-settings.c \
+       --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
+-
+-    substituteInPlace src/gnome-shell/metadata.json.in --replace-fail \
+-      '"shell-version": [ "45", "46", "47", "48" ],' \
+-      '"shell-version": [ "45", "46", "47", "48", "49" ],'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -90,5 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.linux;
+     teams = [ lib.teams.gnome ];
++    maintainers = with lib.maintainers; [ fabiob ];
+   };
+ })
