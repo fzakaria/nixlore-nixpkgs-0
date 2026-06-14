@@ -1,27 +1,17 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bmfdec: init at 0-unstable-2023-04-16
-Date: Sun, 14 Jun 2026 11:57:06 +0000
-Message-ID: <526453.rc3409491804@nixpkgs.nixlore.dev>
-In-Reply-To: <526453.rc3409491413@nixpkgs.nixlore.dev>
-References: <526453@nixpkgs.nixlore.dev> <526453.rc3409491413@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-rerunfailures:_16.1_?= =?utf-8?q?=E2=86=92_16.3?=
+Date: Sun, 14 Jun 2026 12:01:09 +0000
+Message-ID: <526455.r4492875992@nixpkgs.nixlore.dev>
+In-Reply-To: <526455@nixpkgs.nixlore.dev>
+References: <526455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526453#discussion_r3409491804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526455#pullrequestreview-4492875992
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bm/bmfdec/package.nix b/pkgs/by-name/bm/bmfdec/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = "bmfdec";
-> +    rev = "c7b72f6ece126a8f686d66402009a14cb032a769";
-> +    hash = "sha256-6qQS6SpLiRzCt02RyGYZUDjt/CNp8DoCH/RG89GX/dE=";
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 -t $out/bin bmfdec bmfparse bmf2mof
+Approved.
 
-I believe 755 is the default mode.
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
