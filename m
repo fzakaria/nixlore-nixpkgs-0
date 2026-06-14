@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] brave: 1.91.168 -> 1.91.171
-Date: Sun, 14 Jun 2026 00:13:25 +0000
-Message-ID: <531503@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.primp: remove Cargo.lock (#530013)
+Date: Sun, 14 Jun 2026 00:13:26 +0000
+Message-ID: <531500.patch.832dff5a2cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <531500@nixpkgs.nixlore.dev>
+References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/832dff5a2cc5e2bfbeb0ff1b30561594c3b66b62
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530094.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/531503
-base-commit: 482b7fcee2f7f85008befed5fd2a1f2660764ac4
+[nixlore: commit 832dff5a2cc5e2bfbeb0ff1b30561594c3b66b62 is a merge and has no patch of its own.]
