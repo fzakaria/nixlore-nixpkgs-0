@@ -1,29 +1,31 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/{review,reviewed}: hand off review metadata via artifact
-Date: Sun, 14 Jun 2026 00:00:51 +0000
-Message-ID: <520522.rc3408781417@nixpkgs.nixlore.dev>
-In-Reply-To: <520522.rc3408513238@nixpkgs.nixlore.dev>
-References: <520522@nixpkgs.nixlore.dev> <520522.rc3408513238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: update src and accept upstream versioning
+Date: Sun, 14 Jun 2026 06:01:12 +0000
+Message-ID: <520113.rc3409092413@nixpkgs.nixlore.dev>
+In-Reply-To: <520113.rc3406217450@nixpkgs.nixlore.dev>
+References: <520113@nixpkgs.nixlore.dev> <520113.rc3406217450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520522#discussion_r3408781417
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520113#discussion_r3409092413
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/review.yml b/.github/workflows/review.yml
-> @@ -19,74 +21,84 @@ jobs:
+> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
+> @@ -5,22 +5,20 @@
 > [...]
-> -            )
-> +              }
-> +            }
-> +
-> +            // The `bot` workflow reacts to comments with @NixOS/nixpkgs-merge-bot references, but might only
-> +            // pick up a comment after up to 10 minutes. To give the user instant feedback, this job adds
-> +            // a reaction to these comments.
-> +            if (review.state !== 'DISMISSED' && review.commit_id === context.payload.workflow_run.head_sha) {
+>  }:
+> -let
+> -  version = "2.3.0";
+> -in
+>  rustPlatform.buildRustPackage {
+>    pname = "sink-rotate";
+> -  inherit version;
+> +  version = "0-unstable-2026-05-14";
 
-> It'd still be a better UX to get 👀 and then later 👎 on such reviews, though.
+Thanks
 
-I agree.
+> If a project has no suitable preceding releases - e.g., no versions at all, or an incompatible versioning or tagging scheme - then the latest upstream version in the above schema should be 0
+
+I think this project falls into this category. It's somewhat of an undefined case, yes. Somewhate subject to interpretation. The project had releases but now does not any more. What do you think?
