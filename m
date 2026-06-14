@@ -1,55 +1,40 @@
-From: "Fabio Batista" <fabio@atelie.dev.br>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/78]_gpaste:_45.3_=E2=86=92_45.5?=
-Date: Sun, 14 Jun 2026 05:42:43 +0000
-Message-ID: <531560.patch.b88091931b9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/78] python3Packages.netbox-contract: 2.4.5 -> 2.4.6
+Date: Sun, 14 Jun 2026 05:42:44 +0000
+Message-ID: <531560.patch.96ba26bdc473@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/b88091931b9a6c2993cd8aa98051909b790421df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/96ba26bdc47374b8916297592f7cda3447d040bf
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds GNOME 50 support.
 ---
- pkgs/by-name/gp/gpaste/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
-index f71819236b18..3935301cd1b7 100644
---- a/pkgs/by-name/gp/gpaste/package.nix
-+++ b/pkgs/by-name/gp/gpaste/package.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
+index 701489f505d3..d7c2427f9529 100644
+--- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
++++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "netbox-contract";
+-  version = "2.4.5";
++  version = "2.4.6";
+   pyproject = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpaste";
--  version = "45.3";
-+  version = "45.5";
- 
-   src = fetchurl {
-     url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
--    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
-+    hash = "sha256-seoPqmec9F4/zwmLjpAOUBBIVvLbFRMVPZ3jcloRrZE=";
+   disabled = python.pythonVersion != netbox.python.pythonVersion;
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "mlebreuil";
+     repo = "netbox-contract";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+6dw8vPDNItZRfExL0C5ul2XghoToMHotEAH90B3CmE=";
++    hash = "sha256-e8DYjU2UtlWu044e4b5eJWOA/fXDRKLl5AVtaepG0sg=";
    };
  
-   patches = [
-@@ -36,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace src/libgpaste/gpaste/gpaste-settings.c \
-       --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
--
--    substituteInPlace src/gnome-shell/metadata.json.in --replace-fail \
--      '"shell-version": [ "45", "46", "47", "48" ],' \
--      '"shell-version": [ "45", "46", "47", "48", "49" ],'
-   '';
- 
-   nativeBuildInputs = [
-@@ -90,5 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.linux;
-     teams = [ lib.teams.gnome ];
-+    maintainers = with lib.maintainers; [ fabiob ];
-   };
- })
+   build-system = [ setuptools ];
