@@ -1,31 +1,38 @@
-From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/78] darwin.PowerManagement: update xcodeHash
-Date: Sun, 14 Jun 2026 05:43:03 +0000
-Message-ID: <531560.patch.7370ab8979b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/78] python3Packages.google-cloud-secret-manager: 2.28.0 -> 2.29.0
+Date: Sun, 14 Jun 2026 05:43:04 +0000
+Message-ID: <531560.patch.2e2ebf63acc7@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/7370ab8979b6cbfd61cd52b827176c940be46a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/2e2ebf63acc70889b72ba2065a33f89208b11788
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix b/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
-index 16e9c572e629..5c64820839a0 100644
---- a/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/po/PowerManagement/package.nix
-@@ -20,7 +20,7 @@ in
- mkAppleDerivation {
-   releaseName = "PowerManagement";
+diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+index 40653a94c682..0d5ab5be94f9 100644
+--- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
++++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+@@ -13,13 +13,13 @@
  
--  xcodeHash = "sha256-cjTF4dR6S55mLwp4GkQhkkNk9sMMKDc/5JTm46Z7/KE=";
-+  xcodeHash = "sha256-06rCxqBUrYqBY7BDZ6s/vSoviUAmIbsQP1pfrvR2Gpk=";
+ buildPythonPackage rec {
+   pname = "google-cloud-secret-manager";
+-  version = "2.28.0";
++  version = "2.29.0";
+   pyproject = true;
  
-   env.NIX_CFLAGS_COMPILE = "-I${privateHeaders}/include";
+   src = fetchPypi {
+     pname = "google_cloud_secret_manager";
+     inherit version;
+-    hash = "sha256-V2P0KkScJ1l/tC1A+pPixWsC2866DEHaIC+5foEMsng=";
++    hash = "sha256-7mQTOvj9s3gK/7ZexszxCrFaARPY7eujiGZfS+h84b4=";
+   };
  
+   build-system = [ setuptools ];
