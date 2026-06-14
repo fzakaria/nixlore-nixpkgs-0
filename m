@@ -1,19 +1,15 @@
-From: "an1nf" <an1nf@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deluge: add missing libappindicator-gtk3 dependency
-Date: Sun, 14 Jun 2026 14:09:15 +0000
-Message-ID: <531532.r4493029366@nixpkgs.nixlore.dev>
-In-Reply-To: <531532@nixpkgs.nixlore.dev>
-References: <531532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.{rvar,QuickCheck-safe}: fix build
+Date: Sun, 14 Jun 2026 14:15:28 +0000
+Message-ID: <531374.c4702008635@nixpkgs.nixlore.dev>
+In-Reply-To: <531374@nixpkgs.nixlore.dev>
+References: <531374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531532#pullrequestreview-4493029366
-X-GitHub-Login: an1nf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531374#issuecomment-4702008635
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Straightforward fix
-
-Reviewed-by: an1nf <an1nf@users.noreply.github.com>
+I've applied the patch. I've also made a revision to mueval, so lambdabot should start building again after Hackage is updated and cabal-install is fixed.
