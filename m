@@ -1,63 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.xxhash: enable tests nad migrate to finalAttrs
-Date: Sun, 14 Jun 2026 08:18:15 +0000
-Message-ID: <531587.patch.228a7cce0664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xxhash: 3.6.0 -> 3.7.0
+Date: Sun, 14 Jun 2026 08:27:51 +0000
+Message-ID: <531587.r4492640366@nixpkgs.nixlore.dev>
 In-Reply-To: <531587@nixpkgs.nixlore.dev>
 References: <531587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531587/commits/228a7cce0664cc94807592139e1ebab9bb2f1b35
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531587#pullrequestreview-4492640366
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/xxhash/default.nix           | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
-index 8add610c7849..58b56ef3434f 100644
---- a/pkgs/development/python-modules/xxhash/default.nix
-+++ b/pkgs/development/python-modules/xxhash/default.nix
-@@ -2,28 +2,35 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pytestCheckHook,
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "xxhash";
-   version = "3.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-bMTu+7VCpdb/1tcOqcUClXySXoAPmYxWMOzICdZwK64=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  preCheck = ''
-+    rm -rf xxhash
-+  '';
- 
-   pythonImportsCheck = [ "xxhash" ];
- 
-   meta = {
-     description = "Python Binding for xxHash";
-     homepage = "https://github.com/ifduyue/python-xxhash";
--    changelog = "https://github.com/ifduyue/python-xxhash/blob/v${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/ifduyue/python-xxhash/blob/v${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.bsd2;
-     maintainers = with lib.maintainers; [ teh ];
-   };
--}
-+})
+The PR's base branch is set to `master`, but this PR causes 4182 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
