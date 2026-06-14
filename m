@@ -1,36 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/generate-config: disallow conflicting answers to choice questions
-Date: Sun, 14 Jun 2026 10:32:28 +0000
-Message-ID: <531605.rc3409391984@nixpkgs.nixlore.dev>
-In-Reply-To: <531605.rc3409371548@nixpkgs.nixlore.dev>
-References: <531605@nixpkgs.nixlore.dev> <531605.rc3409371548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tests/prometheus-exporters: migrate to nspawn
+Date: Sun, 14 Jun 2026 10:37:33 +0000
+Message-ID: <531599.rc3409397735@nixpkgs.nixlore.dev>
+In-Reply-To: <531599.r4492785406@nixpkgs.nixlore.dev>
+References: <531599@nixpkgs.nixlore.dev> <531599.r4492785406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531605#discussion_r3409391984
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531599#discussion_r3409397735
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-> @@ -100,7 +100,13 @@ sub runConfig {
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix b/nixos/modules/services/monitoring/prometheus/exporters/sabnzbd.nix
+> @@ -48,23 +49,18 @@ in
 > [...]
->                  my $answer = "";
->                  foreach my $name (keys %choices) {
-> -                    $answer = $choices{$name} if ($answers{$name} || "") eq "y";
-> +                    if (($answers{$name} || "") eq "y") {
-> +                        if ($answer eq "") {
-> +                            $answer = $choices{$name};
-> +                        } else {
-> +                            die "conflicting answers!"
+>  
+>        environment = {
+>          METRICS_PORT = toString cfg.port;
+>          METRICS_ADDR = cfg.listenAddress;
+>          SABNZBD_BASEURLS = lib.concatStringsSep "," servers.baseUrl;
+> +        SABNZBD_APIKEYS = lib.concatMapStringsSep "," (
+> +          key: "/run/credentials/prometheus-sabnzbd-exporter.service/${key.name}"
+> +        ) credentials;
 
-It prints right after the question so
+This contains the paths to the keys and not the raw keys then, correct?
 
-```
-GOT: Preemption Model
-GOT:   1. No Forced Preemption (Server) (PREEMPT_NONE)
-GOT:   2. Voluntary Kernel Preemption (Desktop) (PREEMPT_VOLUNTARY)
-GOT: > 3. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
-GOT:   4. Scheduler controlled preemption model (PREEMPT_LAZY)
-conflicting answers! at /nix/store/myhch6k5vg5qqb1lmdmh0dkkhi39qkv2-generate-config.pl line 107.
-```
+If I'm https://github.com/msroest/sabnzbd_exporter/blob/ffd707a13b11f32e798d21e178fb922c7452c144/sabnzbd_exporter.py#L39 correctly, this is not what the software expects.
