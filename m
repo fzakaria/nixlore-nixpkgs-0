@@ -1,17 +1,19 @@
 From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gscreenshot: migrate to pyproject; use hash; doCheck
-Date: Sun, 14 Jun 2026 08:15:52 +0000
-Message-ID: <530658.rc3409237369@nixpkgs.nixlore.dev>
-In-Reply-To: <530658.rc3408695801@nixpkgs.nixlore.dev>
-References: <530658@nixpkgs.nixlore.dev> <530658.rc3408695801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hifiscan: migrate to pyproject; use finalAttrs
+Date: Sun, 14 Jun 2026 08:20:20 +0000
+Message-ID: <530673.c4701166910@nixpkgs.nixlore.dev>
+In-Reply-To: <530673@nixpkgs.nixlore.dev>
+References: <530673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530658#discussion_r3409237369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530673#issuecomment-4701166910
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gs/gscreenshot/package.nix b/pkgs/by-name/gs/gscreenshot/package.nix
+> _This repository was archived by the owner on Mar 6, 2024. It is now read-only._
+> 
+> Is anyone using this even?
 
-Removed it as it didn't affect the build
+I don't know. Do you think it should be dropped?
