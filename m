@@ -1,71 +1,72 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] ocamlPackages.charon: init at 2026.06.12
-Date: Sun, 14 Jun 2026 00:13:08 +0000
-Message-ID: <531500.patch.be1266bb43fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] ocamlPackages.aeneas: init at 2026.06.12
+Date: Sun, 14 Jun 2026 00:13:09 +0000
+Message-ID: <531500.patch.ce4a299968e0@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/be1266bb43fc41c6faef49607d9a95b959df78bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/ce4a299968e0e3586ddcd36fac626b8464e3a2bd
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/charon/default.nix          | 54 +++++++++++++++++++
- .../name_matcher_parser/default.nix           | 42 +++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 ++
- 3 files changed, 100 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/charon/default.nix
- create mode 100644 pkgs/development/ocaml-modules/name_matcher_parser/default.nix
+ .../ocaml-modules/aeneas/default.nix          | 58 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/aeneas/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/charon/default.nix b/pkgs/development/ocaml-modules/charon/default.nix
+diff --git a/pkgs/development/ocaml-modules/aeneas/default.nix b/pkgs/development/ocaml-modules/aeneas/default.nix
 new file mode 100644
-index 000000000000..a1f4604666b1
+index 000000000000..ea17be64e274
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/charon/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/ocaml-modules/aeneas/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromGitHub,
 +
 +  # propagatedBuildInputs,
-+  easy_logging,
-+  name_matcher_parser,
-+  ppx_deriving,
-+  unionFind,
++  charon,
++  core_unix,
++  domainslib,
++  ocamlgraph,
++  progress,
 +  visitors,
-+  yojson,
 +
 +  nix-update-script,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "charon";
++  pname = "aeneas";
 +  version = "2026.06.12";
 +  __structuredAttrs = true;
 +
++  minimalOCamlVersion = "5.1";
++
 +  src = fetchFromGitHub {
 +    owner = "AeneasVerif";
-+    repo = "charon";
++    repo = "aeneas";
 +    tag = "nightly-${finalAttrs.version}";
-+    hash = "sha256-XCNDFJ8HakRBQ68rWB29R5RF7zhmqmNMna098SvXDE0=";
++    hash = "sha256-loTnCy4lNJki+dSShZ35jKyOWIh1XcPwN7oY7CyFa04=";
 +  };
 +
++  sourceRoot = "${finalAttrs.src.name}/src";
++
 +  propagatedBuildInputs = [
-+    easy_logging
-+    name_matcher_parser
-+    ppx_deriving
-+    unionFind
++    charon
++    core_unix
++    domainslib
++    ocamlgraph
++    progress
 +    visitors
-+    yojson
 +  ];
 +
-+  # The charon-ml test suite requires pre-generated `.llbc` fixtures produced by
-+  # running the (Rust) charon binary, which are not part of the OCaml source
-+  # distribution, so the tests cannot run here.
++  # The test suite consists of heavy integration tests that require the full
++  # toolchain (Rust, charon and the F*/Coq/Lean backends), so it is not run here.
 +  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script {
@@ -73,80 +74,24 @@ index 000000000000..a1f4604666b1
 +  };
 +
 +  meta = {
-+    description = "Analyze Rust crates without touching compiler internals";
-+    homepage = "https://github.com/AeneasVerif/charon";
++    description = "Verification toolchain for Rust programs";
++    homepage = "https://github.com/AeneasVerif/aeneas";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    platforms = lib.platforms.all;
-+  };
-+})
-diff --git a/pkgs/development/ocaml-modules/name_matcher_parser/default.nix b/pkgs/development/ocaml-modules/name_matcher_parser/default.nix
-new file mode 100644
-index 000000000000..e9763adadd8a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/name_matcher_parser/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  charon,
-+
-+  # nativeBuildInputs,
-+  menhir,
-+
-+  # propagatedBuildInputs,
-+  menhirLib,
-+  ppx_deriving,
-+  visitors,
-+  zarith,
-+}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "name_matcher_parser";
-+  inherit (charon) version;
-+  __structuredAttrs = true;
-+
-+  inherit (charon) src;
-+
-+  nativeBuildInputs = [ menhir ];
-+
-+  propagatedBuildInputs = [
-+    menhirLib
-+    ppx_deriving
-+    visitors
-+    zarith
-+  ];
-+
-+  # No test suite is defined for this package.
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Parser to define name matchers";
-+    homepage = "https://github.com/AeneasVerif/charon";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
++    mainProgram = "aeneas";
 +    platforms = lib.platforms.all;
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index fe300b2eeac4..5d4f8316a419 100644
+index 5d4f8316a419..8913bb36c421 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -247,6 +247,8 @@ let
+@@ -22,6 +22,8 @@ let
  
-         checkseum = callPackage ../development/ocaml-modules/checkseum { };
+         afl-persistent = callPackage ../development/ocaml-modules/afl-persistent { };
  
-+        charon = callPackage ../development/ocaml-modules/charon { };
++        aeneas = callPackage ../development/ocaml-modules/aeneas { };
 +
-         chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
+         alcotest = callPackage ../development/ocaml-modules/alcotest { };
  
-         cil = callPackage ../development/ocaml-modules/cil { };
-@@ -1423,6 +1425,8 @@ let
- 
-         ### N ###
- 
-+        name_matcher_parser = callPackage ../development/ocaml-modules/name_matcher_parser { };
-+
-         nbd = pkgs.libnbd.override {
-           ocamlPackages = self;
-           buildOcamlBindings = true;
+         alcotest-lwt = callPackage ../development/ocaml-modules/alcotest/lwt.nix { };
