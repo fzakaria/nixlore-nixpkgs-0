@@ -1,22 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupdate: drop
-Date: Sun, 14 Jun 2026 21:55:59 +0000
-Message-ID: <530716.rc3410322182@nixpkgs.nixlore.dev>
-In-Reply-To: <530716.rc3408185912@nixpkgs.nixlore.dev>
-References: <530716@nixpkgs.nixlore.dev> <530716.rc3408185912@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_transmission=5F4-gtk:_bump_build_dep_GTK3?= =?utf-8?q?=E2=86=92GTK4?=
+Date: Sun, 14 Jun 2026 22:26:02 +0000
+Message-ID: <530986.rc3410356227@nixpkgs.nixlore.dev>
+In-Reply-To: <530986@nixpkgs.nixlore.dev>
+References: <530986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3410322182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530986#discussion_r3410356227
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -15,6 +15,8 @@
->  - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
->  - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
->  
-> +- `python3Packages.pyupdate` has been removed because it was unused and unmaintained upstream
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2189,6 +2189,7 @@ mapAliases {
+>    transmission_3-gtk = throw "transmission_3-gtk has been removed in favour of transmission_4-gtk. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
+>    transmission_3-qt = throw "transmission_3-qt has been removed in favour of transmission_4-qt. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
+>    transmission_3_noSystemd = throw "transmission_3_noSystemd has been removed in favour of transmission_4. Note that upgrade caused data loss for some users so backup is recommended (see NixOS 24.11 release notes for details)"; # Added 2025-10-26
+> +  transmission_4-gtk = transmission_4-gtk3; # Added 2026-06-12
 
-People using it will see the alias with throw.
+```suggestion
+```
+The alias never existed before.
