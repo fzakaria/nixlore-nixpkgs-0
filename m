@@ -1,15 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.stravaweblib: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Sat, 13 Jun 2026 22:29:09 +0000
-Message-ID: <530403.merged.1781389749@nixpkgs.nixlore.dev>
-In-Reply-To: <530403@nixpkgs.nixlore.dev>
-References: <530403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-auto-snapshot: 2.0.4 -> 2.1.1
+Date: Sun, 14 Jun 2026 00:04:40 +0000
+Message-ID: <530095.c4700171208@nixpkgs.nixlore.dev>
+In-Reply-To: <530095@nixpkgs.nixlore.dev>
+References: <530095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530403
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530095#issuecomment-4700171208
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e540cd10c2fc572cd5e7e423950ac3d32469356.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530095`
+Commit: `36d6ddd4dc712b47c3c92a951203ce593b6cea79`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- btrfs-auto-snapshot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- btrfs-auto-snapshot
