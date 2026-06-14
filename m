@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/78] qgis-ltr: 3.44.10 -> 3.44.11
-Date: Sun, 14 Jun 2026 05:43:06 +0000
-Message-ID: <531560.patch.ea30bc140800@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/78] galaxy-buds-client: 5.2.0 -> 5.2.1
+Date: Sun, 14 Jun 2026 05:43:07 +0000
+Message-ID: <531560.patch.eb5b956e1a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/ea30bc1408005565ac22f344882e7a22e0410e41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/eb5b956e1a1e65d67da7d1d44bdeb39f6a2f95ee
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ThePBone/GalaxyBudsClient/compare/5.2.0...5.2.1
 ---
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ga/galaxy-buds-client/deps.json   | 5 +++++
+ pkgs/by-name/ga/galaxy-buds-client/package.nix | 4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index ee4d1b5a6364..5096d3568716 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -85,7 +85,7 @@ let
-   ];
- in
- mkDerivation rec {
--  version = "3.44.10";
-+  version = "3.44.11";
-   pname = "qgis-ltr-unwrapped";
-   outputs = [ "out" ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) "man";
+diff --git a/pkgs/by-name/ga/galaxy-buds-client/deps.json b/pkgs/by-name/ga/galaxy-buds-client/deps.json
+index 98430195aa5b..98458540dc25 100644
+--- a/pkgs/by-name/ga/galaxy-buds-client/deps.json
++++ b/pkgs/by-name/ga/galaxy-buds-client/deps.json
+@@ -959,6 +959,11 @@
+     "version": "0.21.2",
+     "hash": "sha256-gaK/5aAummyin6ptnhaJbnA0ih4+2xADrtrLfFbHwYI="
+   },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.21.3",
++    "hash": "sha256-HVEIHSeSe29ergHxsNvWYu3o7Ai8VZKo09yFn+miTnI="
++  },
+   {
+     "pname": "Xaml.Behaviors.Avalonia",
+     "version": "11.3.9",
+diff --git a/pkgs/by-name/ga/galaxy-buds-client/package.nix b/pkgs/by-name/ga/galaxy-buds-client/package.nix
+index b95111ba1fa9..666d47379a26 100644
+--- a/pkgs/by-name/ga/galaxy-buds-client/package.nix
++++ b/pkgs/by-name/ga/galaxy-buds-client/package.nix
+@@ -19,13 +19,13 @@
  
-@@ -93,7 +93,7 @@ mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-wWLbnZpLIchm0NXuU7jEXCBctrI6G1z8iqf9R2YhS8Y=";
-+    hash = "sha256-gWSl9OrRSxreQdKxKKDCOUWBE5uE2w3/ebW266LCWLI=";
+ buildDotnetModule rec {
+   pname = "galaxy-buds-client";
+-  version = "5.2.0";
++  version = "5.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ThePBone";
+     repo = "GalaxyBudsClient";
+     tag = version;
+-    hash = "sha256-rFaI5coTGuWoxM3QZyCBJdvwvR6LeB2jjvcJ3xXw5X8=";
++    hash = "sha256-jPVrSkf6Bybwc5glkxId5VeWkwLBoTjOzM3CCgO6h9I=";
    };
  
-   passthru = {
+   projectFile = [ "GalaxyBudsClient/GalaxyBudsClient.csproj" ];
