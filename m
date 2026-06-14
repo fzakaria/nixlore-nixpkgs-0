@@ -1,77 +1,101 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] topydo: switch to PEP517 format
-Date: Sun, 14 Jun 2026 00:11:54 +0000
-Message-ID: <531500.patch.1e309fc66db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] credslayer: drop
+Date: Sun, 14 Jun 2026 00:11:55 +0000
+Message-ID: <531500.patch.636a771192d0@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/1e309fc66db0ab78b2bdf5e330079fc5103f98d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/636a771192d0882c6906530bdde28caded9e2802
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/to/topydo/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/by-name/cr/credslayer/package.nix | 63 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ 2 files changed, 1 insertion(+), 63 deletions(-)
+ delete mode 100644 pkgs/by-name/cr/credslayer/package.nix
 
-diff --git a/pkgs/by-name/to/topydo/package.nix b/pkgs/by-name/to/topydo/package.nix
-index cd5844f1757e..c53db3d0d7c9 100644
---- a/pkgs/by-name/to/topydo/package.nix
-+++ b/pkgs/by-name/to/topydo/package.nix
-@@ -1,14 +1,14 @@
- {
-   lib,
+diff --git a/pkgs/by-name/cr/credslayer/package.nix b/pkgs/by-name/cr/credslayer/package.nix
+deleted file mode 100644
+index e08e2309020a..000000000000
+--- a/pkgs/by-name/cr/credslayer/package.nix
++++ /dev/null
+@@ -1,63 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
 -  python3,
-+  python3Packages,
-   fetchFromGitHub,
-   glibcLocales,
- }:
- 
--python3.pkgs.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "topydo";
-   version = "0.16";
+-  wireshark-cli,
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "credslayer";
+-  version = "0.1.3";
 -  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "topydo";
-@@ -17,7 +17,17 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     hash = "sha256-f31tp4VBMv1usViYN50IaGeyQpo3oRSf/WDz99UEpss=";
-   };
- 
+-
+-  src = fetchFromGitHub {
+-    owner = "ShellCode33";
+-    repo = "CredSLayer";
+-    tag = "v${version}";
+-    hash = "sha256-gryV9MHULY6ZHy6YDFQDIkZsfIX8La0tHT0vrrQJNDQ=";
+-  };
+-
 -  propagatedBuildInputs = with python3.pkgs; [
-+  postPatch = ''
-+    # Strip deprecated pytest-runner from pyproject.toml build requirements
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'requires = ["setuptools", "wheel", "pytest-runner"]' 'requires = ["setuptools", "wheel"]'
-+  '';
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3Packages; [
-     arrow
-     glibcLocales
-     icalendar
-@@ -26,7 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     watchdog
-   ];
- 
+-    pyshark
+-  ];
+-
 -  nativeCheckInputs = with python3.pkgs; [
-+  nativeCheckInputs = with python3Packages; [
-     freezegun
-     unittestCheckHook
-   ];
-@@ -43,7 +53,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     description = "Cli todo application compatible with the todo.txt format";
-     mainProgram = "topydo";
-     homepage = "https://github.com/topydo/topydo";
--    changelog = "https://github.com/topydo/topydo/blob/${finalAttrs.src.rev}/CHANGES.md";
-+    changelog = "https://github.com/topydo/topydo/blob/${finalAttrs.src.tag}/CHANGES.md";
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ ];
-   };
+-    py
+-    pytestCheckHook
+-    wireshark-cli
+-  ];
+-
+-  enabledTestPaths = [
+-    "tests/tests.py"
+-  ];
+-
+-  disabledTests = [
+-    # Requires a telnet setup
+-    "test_telnet"
+-    # stdout has all the correct data, but the underlying test code fails
+-    # functionally everything seems to be intact
+-    "http_get_auth"
+-    "test_http_post_auth"
+-    "test_ntlmssp"
+-  ];
+-
+-  pythonImportsCheck = [
+-    "credslayer"
+-  ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/credslayer \
+-       --prefix PATH : "${lib.makeBinPath [ wireshark-cli ]}"
+-  '';
+-
+-  meta = {
+-    description = "Extract credentials and other useful info from network captures";
+-    mainProgram = "credslayer";
+-    homepage = "https://github.com/ShellCode33/CredSLayer";
+-    license = with lib.licenses; [ gpl3Only ];
+-    maintainers = with lib.maintainers; [ fab ];
+-    # broken due to wireshark 4.4 bump
+-    # see: https://github.com/NixOS/nixpkgs/pull/344914
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index aeaff1d48527..43de7028ad3b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -558,6 +558,7 @@ mapAliases {
+   crabfit-api = throw "'crabfit-api' has been removed because it is unmaintained upstream and insecure."; # Added 2025-11-29
+   crabfit-frontend = throw "'crabfit-frontend' has been removed because it is unmaintained upstream and it is to be used with 'crabfit-api', which is insecure."; # Added 2025-11-29
+   create-cycle-app = throw "'create-cycle-app' has been removed because it is unmaintained and has issues installing with recent nodejs versions."; # Added 2025-11-01
++  credslayer = throw "'credslayer' has been removed as it was broken for 2 years"; # Added 2026-05-20
+   cringify = throw "'cringify' has been removed as it is unmaintained"; # Added 2025-12-16
+   crispyDoom = throw "'crispyDoom' has been renamed to/replaced by 'crispy-doom'"; # Converted to throw 2025-10-27
+   critcl = throw "'critcl' has been renamed to/replaced by 'tclPackages.critcl'"; # Converted to throw 2025-10-27
