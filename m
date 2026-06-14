@@ -1,29 +1,44 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
-Date: Sun, 14 Jun 2026 22:12:53 +0000
-Message-ID: <530369.rc3410341218@nixpkgs.nixlore.dev>
-In-Reply-To: <530369.rc3410335788@nixpkgs.nixlore.dev>
-References: <530369@nixpkgs.nixlore.dev> <530369.rc3410335788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] serve: 14.2.4 -> 14.2.6, bump to pnpm 10
+Date: Sun, 14 Jun 2026 22:45:22 +0000
+Message-ID: <530316.c4703317261@nixpkgs.nixlore.dev>
+In-Reply-To: <530316@nixpkgs.nixlore.dev>
+References: <530316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3410341218
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530316#issuecomment-4703317261
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixbang/package.nix b/pkgs/by-name/ni/nixbang/package.nix
-> @@ -4,17 +4,19 @@
-> [...]
->  
-> -python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "nixbang";
->    version = "0.1.2";
-> -  format = "setuptools";
-> +  pyproject = true;
->    namePrefix = "";
+## `nixpkgs-review` result
 
-I don't really see what's unusual. We are migrating the whole python ecosystem to this syntax. See  #515974
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Edit : I just realised you might be talking about namePrefix. I wasn't the one who put it. I'll look into it
+Command: `nixpkgs-review pr 530316`
+Commit: `98db5ab60e5845078d4c6061e790f36bb7c3cad3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dokieli
+- serve
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- dokieli
+- serve
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dokieli
+- serve
