@@ -1,17 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-redis-exporter: 1.85.0 -> 1.86.0
-Date: Sun, 14 Jun 2026 10:53:40 +0000
-Message-ID: <531492.r4492804245@nixpkgs.nixlore.dev>
-In-Reply-To: <531492@nixpkgs.nixlore.dev>
-References: <531492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
+Date: Sun, 14 Jun 2026 10:55:53 +0000
+Message-ID: <531487.rc3409420259@nixpkgs.nixlore.dev>
+In-Reply-To: <531487.rc3408850487@nixpkgs.nixlore.dev>
+References: <531487@nixpkgs.nixlore.dev> <531487.rc3408850487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531492#pullrequestreview-4492804245
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#discussion_r3409420259
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
+> @@ -43,6 +43,28 @@ let
+> [...]
+> +            # We need to run this in postInstall for package directory to become available
+> +            postInstall =
+> +              (old.postInstall or "")
+> +              + "\n"
+> +              + ''
+> +                cp -R ${picomemo}/** $out/share/emacs/site-lisp/elpa/jabber-**/src/picomemo
+> +                cd $out/share/emacs/site-lisp/elpa/jabber-**/src
+> +                make
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+It does exactly that:
+https://codeberg.org/emacs-jabber/emacs-jabber/src/branch/master/src/Makefile#L21
