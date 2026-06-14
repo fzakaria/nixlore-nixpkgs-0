@@ -1,12 +1,12 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screenly-cli: 1.1.1 -> 1.2.0
-Date: Sun, 14 Jun 2026 13:56:07 +0000
-Message-ID: <531650.r4493014631@nixpkgs.nixlore.dev>
-In-Reply-To: <531650@nixpkgs.nixlore.dev>
-References: <531650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidcsv: 8.97 -> 8.99
+Date: Sun, 14 Jun 2026 13:56:26 +0000
+Message-ID: <531654.r4493014991@nixpkgs.nixlore.dev>
+In-Reply-To: <531654@nixpkgs.nixlore.dev>
+References: <531654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531650#pullrequestreview-4493014631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531654#pullrequestreview-4493014991
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
