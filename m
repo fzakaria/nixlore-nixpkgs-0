@@ -1,90 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.107.0 -> 2.108.0
-Date: Sun, 14 Jun 2026 11:11:47 +0000
-Message-ID: <531606.c4701562530@nixpkgs.nixlore.dev>
-In-Reply-To: <531606@nixpkgs.nixlore.dev>
-References: <531606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bsky-cli: 0.0.79 -> 0.0.81
+Date: Sun, 14 Jun 2026 11:12:08 +0000
+Message-ID: <531619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531606#issuecomment-4701562530
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531619
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #531608.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 531606`
-Commit: [`086bc16bbf8da4e935d005b5fc1e47aeb8fe2079`](https://github.com/NixOS/nixpkgs/commit/086bc16bbf8da4e935d005b5fc1e47aeb8fe2079) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/086bc16bbf8da4e935d005b5fc1e47aeb8fe2079..pull/531606/head))
-Merge: [`4206dbc219510001602b3a0e8716700fdb205f31`](https://github.com/NixOS/nixpkgs/commit/4206dbc219510001602b3a0e8716700fdb205f31)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27496642369/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/47arxjgs3vc6pmy66bfha7knzmj31hvx-jfrog-cli-2.108.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/y7pgj5np24lnj7l9xwavrfq9pjd9305g-jfrog-cli-2.108.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/fqb13vswbvq2n2bs48fx023bzkwsgp3z-jfrog-cli-2.108.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/mz2y0qp1k1nhr3d5746z3zhqrzfs4cvj-jfrog-cli-2.108.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- jfrog-cli
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- jfrog-cli
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- jfrog-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- jfrog-cli
+GitHub: https://github.com/NixOS/nixpkgs/pull/531619
+base-commit: 71e0c11e0bd1229cf6128d4a3a3f48934c848c91
