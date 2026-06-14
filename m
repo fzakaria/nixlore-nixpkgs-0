@@ -1,50 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ydiff: migrate to pyproject
-Date: Sun, 14 Jun 2026 12:42:21 +0000
-Message-ID: <531648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ydiff: migrate to pyproject
+Date: Sun, 14 Jun 2026 12:42:22 +0000
+Message-ID: <531648.patch.a35be32796c6@nixpkgs.nixlore.dev>
+In-Reply-To: <531648@nixpkgs.nixlore.dev>
+References: <531648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531648/commits/a35be32796c6953f7e62d38695e3cdcd1debea80
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531648
-base-commit: 86ab56c5680e27f7536d666f11620122f81b87a6
+ pkgs/development/python-modules/ydiff/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ydiff/default.nix b/pkgs/development/python-modules/ydiff/default.nix
+index 3e5fc98c2614..d63ec24f910f 100644
+--- a/pkgs/development/python-modules/ydiff/default.nix
++++ b/pkgs/development/python-modules/ydiff/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   pygments,
+   gitMinimal,
+   mercurial,
+@@ -13,7 +14,7 @@
+ buildPythonPackage rec {
+   pname = "ydiff";
+   version = "1.5";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ymattw";
+@@ -36,6 +37,8 @@ buildPythonPackage rec {
+     patchShebangs tests/*.sh
+   '';
+ 
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pygments ];
+ 
+   checkPhase = ''
