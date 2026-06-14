@@ -1,23 +1,16 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "woile" <woile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niquests: fix build on darwin
-Date: Sun, 14 Jun 2026 07:45:19 +0000
-Message-ID: <531566.rc3409204391@nixpkgs.nixlore.dev>
-In-Reply-To: <531566.rc3409140000@nixpkgs.nixlore.dev>
-References: <531566@nixpkgs.nixlore.dev> <531566.rc3409140000@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `yubioath-flutter`
+Date: Sun, 14 Jun 2026 07:49:36 +0000
+Message-ID: <531570.c4701095337@nixpkgs.nixlore.dev>
+In-Reply-To: <531570@nixpkgs.nixlore.dev>
+References: <531570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531566#discussion_r3409204391
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531570#issuecomment-4701095337
+X-GitHub-Login: woile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/niquests/default.nix b/pkgs/development/python-modules/niquests/default.nix
-> @@ -3,6 +3,7 @@
->    buildPythonPackage,
->    charset-normalizer,
->    cryptography,
-> +  certifi,
-
-thanks for catching that. it was an artifact of trying different approaches to solve the issue.
-resolved
+This is an error on my side related to `stage0-posix` not on these packages. Apologies.
+I think hydra hasn't finished caching these package which fails on my machine
