@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "farahfinn" <farahfinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wasm-bindgen-cli_0_2_120: init at 0.2.120
-Date: Sun, 14 Jun 2026 16:56:25 +0000
-Message-ID: <531530.r4493265983@nixpkgs.nixlore.dev>
-In-Reply-To: <531530@nixpkgs.nixlore.dev>
-References: <531530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes: init at 2.3.0
+Date: Sun, 14 Jun 2026 17:10:05 +0000
+Message-ID: <531516.rc3409918132@nixpkgs.nixlore.dev>
+In-Reply-To: <531516.rc3409165670@nixpkgs.nixlore.dev>
+References: <531516@nixpkgs.nixlore.dev> <531516.rc3409165670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531530#pullrequestreview-4493265983
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531516#discussion_r3409918132
+X-GitHub-Login: farahfinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ze/zennotes/package.nix b/pkgs/by-name/ze/zennotes/package.nix
 
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+Yeah, but since the work is being done on the main repo for the app I feel it is much more robust than just wrapping it an app image as I did here. Good learning opportunity for me.  I'll close this for now use what I have on my machines and wait for the official upstream version to land in nixpkgs. Cheers!
