@@ -1,46 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python3Packages.pyxbe: migrate to finalAttrs
-Date: Sun, 14 Jun 2026 00:12:53 +0000
-Message-ID: <531500.patch.b7ffb83264c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python3Packages.pyworxcloud: 6.4.0 -> 6.4.1
+Date: Sun, 14 Jun 2026 00:12:54 +0000
+Message-ID: <531500.patch.33a471d3977f@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/b7ffb83264c43f0b6c549afe2b4bc4a6de0530e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/33a471d3977f32f7d5a76d89d9ecb62eaec1a92f
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyxbe/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/MTrab/pyworxcloud/compare/v6.4.0...v6.4.1
 
-diff --git a/pkgs/development/python-modules/pyxbe/default.nix b/pkgs/development/python-modules/pyxbe/default.nix
-index 147746ac4f77..950a4386fe52 100644
---- a/pkgs/development/python-modules/pyxbe/default.nix
-+++ b/pkgs/development/python-modules/pyxbe/default.nix
-@@ -7,7 +7,7 @@
-   setuptools,
- }:
+Changelog: https://github.com/MTrab/pyworxcloud/releases/tag/v6.4.1
+---
+ pkgs/development/python-modules/pyworxcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyworxcloud/default.nix b/pkgs/development/python-modules/pyworxcloud/default.nix
+index a4d1fc80da8f..c4926d11a812 100644
+--- a/pkgs/development/python-modules/pyworxcloud/default.nix
++++ b/pkgs/development/python-modules/pyworxcloud/default.nix
+@@ -13,14 +13,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyxbe";
-   version = "1.0.4";
+ buildPythonPackage (finalAttrs: {
+   pname = "pyworxcloud";
+-  version = "6.4.0";
++  version = "6.4.1";
    pyproject = true;
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "mborgerson";
-     repo = "pyxbe";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-MtkY4vwPvlYoS4ws8MzIFR8D6ORVqFXA0JvOEspzmtQ=";
+     owner = "MTrab";
+     repo = "pyworxcloud";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-r3v9cGr3ko/ALkM56mKsPUoUv+r5hmX5hflNdyKol58=";
++    hash = "sha256-ouyR0BNUqu8ywSfzfjd3oIXPxVHcyXumFYthsPk+4i4=";
    };
  
-@@ -34,4 +34,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   pythonRelaxDeps = [ "awsiotsdk" ];
