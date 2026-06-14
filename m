@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-06-02 -> 0-unstable-2026-06-14
-Date: Sun, 14 Jun 2026 18:07:55 +0000
-Message-ID: <531734.merged.1781460475@nixpkgs.nixlore.dev>
-In-Reply-To: <531734@nixpkgs.nixlore.dev>
-References: <531734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] run0-sudo-shim: init at 1.3.1
+Date: Sun, 14 Jun 2026 18:08:50 +0000
+Message-ID: <531733.r4493346161@nixpkgs.nixlore.dev>
+In-Reply-To: <531733@nixpkgs.nixlore.dev>
+References: <531733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531734
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531733#pullrequestreview-4493346161
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83f27cec2b2aa2fd1d0ea4fca627449099a7701c.
+Approved.
+
+Prerequisite was https://github.com/NixOS/nixpkgs/pull/526235, with similar motivation
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
