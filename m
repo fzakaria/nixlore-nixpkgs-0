@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/78] feishu-cli: 1.29.0 -> 1.32.0
-Date: Sun, 14 Jun 2026 05:43:12 +0000
-Message-ID: <531560.patch.9d985c5ae84e@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/78] home-assistant-custom-components.polaris-mqtt: 1.1.4 -> 1.1.5
+Date: Sun, 14 Jun 2026 05:43:13 +0000
+Message-ID: <531560.patch.90d45d9cfa7f@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/9d985c5ae84e3363bccd33ca7e52819a3927aa26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/90d45d9cfa7f5724bf1e956a1ffaf2c5ade620c7
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/feishu-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../home-assistant/custom-components/polaris-mqtt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fe/feishu-cli/package.nix b/pkgs/by-name/fe/feishu-cli/package.nix
-index 939523e02ce0..d6aa77693f32 100644
---- a/pkgs/by-name/fe/feishu-cli/package.nix
-+++ b/pkgs/by-name/fe/feishu-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "feishu-cli";
--  version = "1.29.0";
-+  version = "1.32.0";
+diff --git a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+index d0866b0336df..c374f4f1e039 100644
+--- a/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/polaris-mqtt/package.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "samoswall";
+   domain = "polaris";
+-  version = "1.1.4";
++  version = "1.1.5";
  
    src = fetchFromGitHub {
-     owner = "riba2534";
-     repo = "feishu-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oaq0/+tUK2eWX+8BEGk/oAN4eIxZ9/qW6pildPxZPRw=";
-+    hash = "sha256-kPA+t5PiIfIuskgL608J0JzmBELytO7GP13gSnkxoo8=";
+     owner = "samoswall";
+     repo = "polaris-mqtt";
+     tag = "v${version}";
+-    hash = "sha256-G0DWgDLS62yKXE6gktb8z2xKFeH7Cu2zssQhEiuhwD0=";
++    hash = "sha256-NViyBWTN18DQV3WywD6AXdoOw6W+PgMIV5tuKyRgN2w=";
    };
  
--  vendorHash = "sha256-HzyP2IZL+lNgf9n7A1681lfWcH6eAb6IrqPWvAsq25Q=";
-+  vendorHash = "sha256-vRefU38o9Q4Q96aXoUXUggcRsfQePjlUrSsNERJH3YU=";
- 
-   subPackages = [ "." ];
- 
+   meta = {
