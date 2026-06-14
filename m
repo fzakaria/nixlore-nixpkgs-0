@@ -1,62 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyotp: 2.9.0 -> 2.10.0
-Date: Sun, 14 Jun 2026 16:54:12 +0000
-Message-ID: <531718.patch.9013a3ba7186@nixpkgs.nixlore.dev>
-In-Reply-To: <531718@nixpkgs.nixlore.dev>
-References: <531718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gforth: 0.7.9_20260513 -> 0.7.9_20260610
+Date: Sun, 14 Jun 2026 16:54:52 +0000
+Message-ID: <531715.c4702421530@nixpkgs.nixlore.dev>
+In-Reply-To: <531715@nixpkgs.nixlore.dev>
+References: <531715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531718/commits/9013a3ba718688d69e2d1f2019ed86740a0e2689
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531715#issuecomment-4702421530
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyauth/pyotp/compare/v2.9.0...v2.10.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/pyauth/pyotp/blob/v2.10.0/Changes.rst
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531715`
+Commit: `acb86ed84ca324ce3d6c1ffdfa2e56107675ca68`
+
 ---
- .../python-modules/pyotp/default.nix          | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
-index b4fd5bc65e60..be2a66a992cd 100644
---- a/pkgs/development/python-modules/pyotp/default.nix
-+++ b/pkgs/development/python-modules/pyotp/default.nix
-@@ -1,21 +1,29 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-   unittestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyotp";
--  version = "2.9.0";
-+  version = "2.10.0";
-+  pyproject = true;
- 
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-NGtmQuDb3eO0/1qTC2ZMqCq/oRY1btSMxCx9ZZDTb2M=";
-+  src = fetchFromGitHub {
-+    owner = "pyauth";
-+    repo = "pyotp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Ol7I3bj2bffKnO0r4VBOy/NvvK4pKbIul4FFlmF+wQU=";
-   };
- 
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   pythonImportsCheck = [ "pyotp" ];
+  :white_check_mark: 2 packages built:
+
+- gbforth
+- gforth
