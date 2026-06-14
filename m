@@ -1,66 +1,124 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc912.glib: patch incompatibility with rts
-Date: Sun, 14 Jun 2026 13:18:57 +0000
-Message-ID: <531655.patch.5ad26e362d2e@nixpkgs.nixlore.dev>
-In-Reply-To: <531655@nixpkgs.nixlore.dev>
-References: <531655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.drms: 0.9.0 -> 0.9.1
+Date: Sun, 14 Jun 2026 13:19:58 +0000
+Message-ID: <531649.c4701873540@nixpkgs.nixlore.dev>
+In-Reply-To: <531649@nixpkgs.nixlore.dev>
+References: <531649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531655/commits/5ad26e362d2e1ccbe7cbc512b422a74e6a325293
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531649#issuecomment-4701873540
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/525467.
----
- .../haskell-modules/configuration-common.nix  |  4 ++++
- ...support-rts-at-least-9.12.3-and-9.14.patch | 24 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/glib-support-rts-at-least-9.12.3-and-9.14.patch
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a00cc0cdb399..794aebf34ed9 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1547,6 +1547,10 @@ with haskellLib;
-     revision = null;
-   }) super.svgcairo;
- 
-+  # Support GHC >= 9.12.3 || >= 9.14.1
-+  # Patch from https://github.com/gtk2hs/gtk2hs/pull/349
-+  glib = appendPatches [ ./patches/glib-support-rts-at-least-9.12.3-and-9.14.patch ] super.glib;
-+
-   # Too strict upper bound on tasty-hedgehog (<1.5)
-   # https://github.com/typeclasses/ascii-predicates/pull/1
-   ascii-predicates = doJailbreak super.ascii-predicates;
-diff --git a/pkgs/development/haskell-modules/patches/glib-support-rts-at-least-9.12.3-and-9.14.patch b/pkgs/development/haskell-modules/patches/glib-support-rts-at-least-9.12.3-and-9.14.patch
-new file mode 100644
-index 000000000000..deeacb0404e5
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/glib-support-rts-at-least-9.12.3-and-9.14.patch
-@@ -0,0 +1,24 @@
-+From 2e1ddf6f4a28819f42db45859a83f3dd7ed14c0e Mon Sep 17 00:00:00 2001
-+From: Tuong Nguyen Manh <tuongnm88@gmail.com>
-+Date: Sat, 14 Feb 2026 11:58:29 +0100
-+Subject: [PATCH] Fix glib for RTS API change in GHC 9.12.3/9.14.1
-+
-+---
-+ glib/System/Glib/hsgclosure.c | 4 +++-
-+ 1 file changed, 3 insertions(+), 1 deletion(-)
-+
-+diff --git a/glib/System/Glib/hsgclosure.c b/glib/System/Glib/hsgclosure.c
-+index 1610702b..6049827f 100644
-+--- a/System/Glib/hsgclosure.c
-++++ b/System/Glib/hsgclosure.c
-+@@ -107,7 +107,9 @@ gtk2hs_closure_marshal(GClosure *closure,
-+     WHEN_DEBUG(g_debug("gtk2hs_closure_marshal(%p): about to rts_evalIO", hc->callback));
-+     
-+     /* perform the call */
-+-    #if __GLASGOW_HASKELL__>=704
-++    #if (__GLASGOW_HASKELL__>=912 && __GLASGOW_HASKELL_PATCHLEVEL1__>=3) || __GLASGOW_HASKELL__>=914
-++    rts_evalIO(&cap, rts_apply(CAP (HaskellObj)ghc_hs_iface->runIO_closure, call),&ret);
-++    #elif __GLASGOW_HASKELL__>=704
-+     rts_evalIO(&cap, rts_apply(CAP (HaskellObj)runIO_closure, call),&ret);
-+     #else
-+     cap=rts_evalIO(CAP rts_apply(CAP (HaskellObj)runIO_closure, call),&ret);
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531649`
+Commit: [`baf30af407d7260273affce46424918a41f52a17`](https://github.com/NixOS/nixpkgs/commit/baf30af407d7260273affce46424918a41f52a17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/baf30af407d7260273affce46424918a41f52a17..pull/531649/head))
+Merge: [`219c8e634b01565d872910f424559735908377b9`](https://github.com/NixOS/nixpkgs/commit/219c8e634b01565d872910f424559735908377b9)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27499929205/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/g5hnyd9zzc8cvri8hnnkqpd0jys388v8-python3.14-sunpy-7.1.0 \
+  /nix/store/y32a8nnyanbdl05lf7yi1g13h5a5zyzq-python3.14-drms-0.9.1-dist \
+  /nix/store/8sa9z6wqzr7x937pydgfy192xd4hr83j-python3.13-drms-0.9.1-dist \
+  /nix/store/qm6yrhgs4ayicz2549ynj4m93qarryan-python3.14-sunpy-7.1.0-dist \
+  /nix/store/bfqwvy0nbv1vyw2gj0b5w3c7i3ggmkvh-python3.14-drms-0.9.1 \
+  /nix/store/gc2bhvmzc4q0yj8rr95sv6zrpa7spddf-python3.13-drms-0.9.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/xaypy05lkvp32w21nwwvr0gh2gdqywaq-python3.13-drms-0.9.1 \
+  /nix/store/gkllxxp1dxbxcgdqag1qh2acmygp5zmm-python3.14-sunpy-7.1.0-dist \
+  /nix/store/10g1zxg9hx1dkq8a0zpa57zi0if1lkf0-python3.14-drms-0.9.1 \
+  /nix/store/dlzmhysfch80v53wa4ja6gzdqxblx551-python3.14-drms-0.9.1-dist \
+  /nix/store/yshkvvnrb30hy0mv8njjqz41claj8b08-python3.14-sunpy-7.1.0 \
+  /nix/store/18qkbfb9adxmsxq5savckmy9kzmkj1l5-python3.13-drms-0.9.1-dist
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/hwkpjnhm3ingm0iyf3p1009ianpaaw0q-python3.14-drms-0.9.1-dist \
+  /nix/store/w7zgrzxb10ipf3g3jnfdl7yaj586h0pk-python3.13-drms-0.9.1 \
+  /nix/store/g7wj2cbnhxc1wiix5if5dyh92k53lhw6-python3.14-drms-0.9.1 \
+  /nix/store/qmc8pvi9inq2hxs2b4lva9fbl4fc4ddf-python3.13-drms-0.9.1-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/hqqnspmsxpa3icqx6lk1z0jlag0vl50j-python3.14-drms-0.9.1 \
+  /nix/store/50nm73w3cfnl5mjss5whmmv7nm872vl6-python3.13-drms-0.9.1-dist \
+  /nix/store/jm7chikrsmzrvyscbkfzi2ly7ldqvc5k-python3.14-sunpy-7.1.0 \
+  /nix/store/kcfvpqjws1w34f14vzq7av9gjr9ygrny-python3.14-drms-0.9.1-dist \
+  /nix/store/3ackvy7fnysp41kjcsqjz72hp8r94amb-python3.13-drms-0.9.1 \
+  /nix/store/3jaxkf2j86b4p4rabf49qa51dbw00v1d-python3.14-sunpy-7.1.0-dist
+```
+---
+### `x86_64-linux`
+:x: 1 package still failing to build (also failed on master):
+
+- python313Packages.sunpy
+:white_check_mark: 3 packages built:
+
+- python313Packages.drms
+- python314Packages.drms
+- python314Packages.sunpy
+
+---
+### `aarch64-linux`
+:x: 1 package still failing to build (also failed on master):
+
+- python313Packages.sunpy
+:white_check_mark: 3 packages built:
+
+- python313Packages.drms
+- python314Packages.drms
+- python314Packages.sunpy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.drms
+- python314Packages.drms
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package still failing to build (also failed on master):
+
+- python313Packages.sunpy
+:white_check_mark: 3 packages built:
+
+- python313Packages.drms
+- python314Packages.drms
+- python314Packages.sunpy
