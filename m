@@ -1,69 +1,51 @@
-From: "teto" <886074+teto@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memento: 1.7.0 -> 2.0.0
-Date: Sun, 14 Jun 2026 18:49:42 +0000
-Message-ID: <531748.patch.567aa1a2c419@nixpkgs.nixlore.dev>
-In-Reply-To: <531748@nixpkgs.nixlore.dev>
-References: <531748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.3.2 -> 1.3.3
+Date: Sun, 14 Jun 2026 18:51:47 +0000
+Message-ID: <531746.c4702710893@nixpkgs.nixlore.dev>
+In-Reply-To: <531746@nixpkgs.nixlore.dev>
+References: <531746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531748/commits/567aa1a2c41962f0d1117740b426e33687d95f85
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531746#issuecomment-4702710893
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-       > -- Could NOT find Qt6LinguistTools (missing: Qt6LinguistTools_DIR)
-       > CMake Error at CMakeLists.txt:169 (find_package):
-       >   Found package configuration file:
----
- pkgs/by-name/me/memento/package.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#531746](https://github.com/NixOS/nixpkgs/pull/531746)
 
-diff --git a/pkgs/by-name/me/memento/package.nix b/pkgs/by-name/me/memento/package.nix
-index d36c21ac3bca..04f409ab7555 100644
---- a/pkgs/by-name/me/memento/package.nix
-+++ b/pkgs/by-name/me/memento/package.nix
-@@ -42,31 +42,38 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memento";
--  version = "1.7.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ripose-jp";
-     repo = "Memento";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6ipzorykt9GoGTHTTLCyDf7vXx9mT5AITKA9pyQ3GwI=";
-+    hash = "sha256-Mg6Gxy8FwqNjE9m4uOQnEY95PZJSQllDBU2KnS8UOHE=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail $'\tQml\n' $'\tQml\n\tQmlPrivate\n'
-+  '';
-+
-   cmakeFlags = [
--    (lib.cmakeBool "SYSTEM_QCORO" true)
--    (lib.cmakeBool "SYSTEM_MOCR" true)
-+    (lib.cmakeBool "MEMENTO_SYSTEM_QCORO" true)
-+    (lib.cmakeBool "MEMENTO_SYSTEM_MOCR" true)
-   ]
-   ++ lib.optionals withOcr [
--    (lib.cmakeBool "OCR_SUPPORT" true)
-+    (lib.cmakeBool "MEMENTO_OCR_SUPPORT" true)
-   ];
- 
-   nativeBuildInputs = [
-     cmake
-     makeWrapper
-+    qt6Packages.qttools
-     qt6Packages.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-     qt6Packages.qtbase
-+    qt6Packages.qtdeclarative
-     qt6Packages.qtsvg
-     qt6Packages.qtwayland
-     sqlite
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+
+Command: `nixpkgs-review pr 531746`
+Commit: [`926eb0377cebef785b399409bc8e401f4d1bfe5c`](https://github.com/NixOS/nixpkgs/commit/926eb0377cebef785b399409bc8e401f4d1bfe5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/926eb0377cebef785b399409bc8e401f4d1bfe5c..pull/531746/head))
+Merge: [`8caa858bdae83a2d58941e32cbf7c7965325cf14`](https://github.com/NixOS/nixpkgs/commit/8caa858bdae83a2d58941e32cbf7c7965325cf14)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/27508445570/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
