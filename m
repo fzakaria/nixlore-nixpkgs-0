@@ -1,74 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 2.8.2 -> 2.8.3
-Date: Sun, 14 Jun 2026 17:04:03 +0000
-Message-ID: <531721.patch.a8ed87e8da9d@nixpkgs.nixlore.dev>
-In-Reply-To: <531721@nixpkgs.nixlore.dev>
-References: <531721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rns-proxy: init at 0.1.0
+Date: Sun, 14 Jun 2026 17:06:39 +0000
+Message-ID: <531719.c4702452123@nixpkgs.nixlore.dev>
+In-Reply-To: <531719@nixpkgs.nixlore.dev>
+References: <531719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531721/commits/a8ed87e8da9d17967322f9e73115d89ac3c78e72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531719#issuecomment-4702452123
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deno/package.nix          | 6 +++---
- pkgs/by-name/de/deno/rusty-v8/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 601e8a81e2e8..a9f21ad9ddc2 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -33,17 +33,17 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "deno";
--  version = "2.8.2";
-+  version = "2.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true; # required for tests
--    hash = "sha256-WtACDLrC1c7KxkoQgYrNavykkm8+tZmF46UU1YrLwVs=";
-+    hash = "sha256-jOcIrZj+830XMZJcgTm0C4yDvk96dbW7RYGgyhLHS4Y=";
-   };
- 
--  cargoHash = "sha256-Og+owcfHfdFJ08Xtiye2IEvKWd2Q/7f7QzQ/898IOcQ=";
-+  cargoHash = "sha256-QtCkmNXOrtl4T4NSESV7J3qiyKMwMOoa4oWfTZIJRMc=";
- 
-   patches = [
-     ./patches/0002-tests-replace-hardcoded-paths.patch
-diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
-index b9865c673fa4..49aa0314a3f6 100644
---- a/pkgs/by-name/de/deno/rusty-v8/default.nix
-+++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
-@@ -70,14 +70,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rusty-v8";
--  version = "149.2.0";
-+  version = "149.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "rusty_v8";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-OAwfrSU1bu80+qcseUHtScVLZCTe9mY3NEfq0+hmVMg=";
-+    hash = "sha256-hQfSDpdQBeQrOerXi+fI6mGCXkFH2ro90eWZX7xcwjA=";
-   };
- 
-   patches = [
-@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./librusty_v8-darwin-fix-__rust_no_alloc_shim_is_unstable_v2.patch
-   ];
- 
--  cargoHash = "sha256-dkuvWJaDPmsU25f3UGifWl2GvYku6+7Htk9tm5JVpLU=";
-+  cargoHash = "sha256-ROz8f+o/OVNKSm4Hp1z4eCI2pmlNTUpBZ5447uvVXUk=";
- 
-   nativeBuildInputs = [
-     llvmPackages.clang
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531719`
+Commit: [`f96f620edb7740587f029a6c9e545fb185d3198d`](https://github.com/NixOS/nixpkgs/commit/f96f620edb7740587f029a6c9e545fb185d3198d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f96f620edb7740587f029a6c9e545fb185d3198d..pull/531719/head))
+Merge: [`48104d2f5529c9e7b556e9fef2bce986794fbc27`](https://github.com/NixOS/nixpkgs/commit/48104d2f5529c9e7b556e9fef2bce986794fbc27)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27505732813/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rns-proxy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rns-proxy
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rns-proxy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rns-proxy
