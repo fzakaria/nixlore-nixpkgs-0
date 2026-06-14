@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nocturne: add Darwin support
-Date: Sun, 14 Jun 2026 00:34:53 +0000
-Message-ID: <531486.c4700233660@nixpkgs.nixlore.dev>
-In-Reply-To: <531486@nixpkgs.nixlore.dev>
-References: <531486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] prowlarr: 2.3.5.5327 -> 2.4.0.5397
+Date: Sun, 14 Jun 2026 00:35:00 +0000
+Message-ID: <531505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531486#issuecomment-4700233660
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if neither you nor me are able to test this on darwin (my remote builder is headless), then it does not make sense to enable it
+Bot-based backport to `release-25.11`, triggered by a label in #530124.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531505
+base-commit: d4ba5ffae45b012282c60d89c49e892943fef88b
