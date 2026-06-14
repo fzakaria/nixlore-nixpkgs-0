@@ -1,35 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/58] nixos/polkit: stop if changed
-Date: Sun, 14 Jun 2026 22:58:08 +0000
-Message-ID: <531808.patch.517a082accdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/58] Merge master into staging-nixos
+Date: Sun, 14 Jun 2026 22:58:09 +0000
+Message-ID: <531808.patch.dd9b024c64cb@nixpkgs.nixlore.dev>
 In-Reply-To: <531808@nixpkgs.nixlore.dev>
 References: <531808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808/commits/517a082accdd727933b69cf16809867b450ebb09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808/commits/dd9b024c64cb1c73ae639ca0843772d9491f7fee
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We concluded this is fine, because we don't require elevation while
-switching generations.
-
-Co-Authored-By: r-vdp <ramses@well-founded.dev>
-Co-Authored-By: Grimmauld <Grimmauld@grimmauld.de>
----
- nixos/modules/security/polkit.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-index 3e8b0a3924a7..6ea840d4ccf3 100644
---- a/nixos/modules/security/polkit.nix
-+++ b/nixos/modules/security/polkit.nix
-@@ -99,7 +99,6 @@ in
-       reloadTriggers = [
-         config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
-       ];
--      stopIfChanged = false;
-       serviceConfig.ExecStart = [
-         # nuke default ExecStart
-         ""
+[nixlore: commit dd9b024c64cb1c73ae639ca0843772d9491f7fee is a merge and has no patch of its own.]
