@@ -1,15 +1,41 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] jetbrains.*-oss: 2025.3 -> 2026.1
-Date: Sun, 14 Jun 2026 12:17:59 +0000
-Message-ID: <506152.c4701719219@nixpkgs.nixlore.dev>
-In-Reply-To: <506152@nixpkgs.nixlore.dev>
-References: <506152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroterm: 1.0.10 -> 1.2.0
+Date: Sun, 14 Jun 2026 20:53:49 +0000
+Message-ID: <506510.c4703020318@nixpkgs.nixlore.dev>
+In-Reply-To: <506510@nixpkgs.nixlore.dev>
+References: <506510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506152#issuecomment-4701719219
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506510#issuecomment-4703020318
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up: https://github.com/NixOS/nixpkgs/pull/531637
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 506510`
+Commit: `953dd06ec644f340669c72d5ec2c556302d1fcb0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- astroterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- astroterm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- astroterm
