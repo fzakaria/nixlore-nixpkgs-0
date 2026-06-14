@@ -1,17 +1,29 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s,rke2: clean up manifests via linkFarm on config changes
-Date: Sun, 14 Jun 2026 08:23:54 +0000
-Message-ID: <520433.r4492623463@nixpkgs.nixlore.dev>
-In-Reply-To: <520433@nixpkgs.nixlore.dev>
-References: <520433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sink-rotate: update src and accept upstream versioning
+Date: Sun, 14 Jun 2026 08:25:39 +0000
+Message-ID: <520113.rc3409249250@nixpkgs.nixlore.dev>
+In-Reply-To: <520113.rc3406217450@nixpkgs.nixlore.dev>
+References: <520113@nixpkgs.nixlore.dev> <520113.rc3406217450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520433#pullrequestreview-4492623463
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520113#discussion_r3409249250
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/si/sink-rotate/package.nix b/pkgs/by-name/si/sink-rotate/package.nix
+> @@ -5,22 +5,20 @@
+> [...]
+>  }:
+> -let
+> -  version = "2.3.0";
+> -in
+>  rustPlatform.buildRustPackage {
+>    pname = "sink-rotate";
+> -  inherit version;
+> +  version = "0-unstable-2026-05-14";
 
-Just for transparency's sake, was this PR LLM-assisted? See the [policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), non-trivial LLM usage should be disclosed.
+It's a bit easier to keep using the latest release version, some system will consider this a downgrade otherwise (e.g., repology), but it's up to you.
+
+If you want to stick with the `0` version then you need to add `--version-regex=(0-unstable-.*)` argument to `nix-update-script` so that the update bot doesn't try to restore the latest version.
