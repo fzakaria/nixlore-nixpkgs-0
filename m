@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.91.168 -> 1.91.171
-Date: Sun, 14 Jun 2026 00:12:54 +0000
-Message-ID: <531502@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.pytrydan: 1.0.1 -> 1.0.2
+Date: Sun, 14 Jun 2026 00:12:55 +0000
+Message-ID: <531500.patch.47868112099a@nixpkgs.nixlore.dev>
+In-Reply-To: <531500@nixpkgs.nixlore.dev>
+References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/47868112099af99f34249a162aaf9ce611196bef
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #530094.
+Diff: https://github.com/dgomes/pytrydan/compare/v1.0.1...v1.0.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/dgomes/pytrydan/blob/v1.0.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531502
-base-commit: d4ba5ffae45b012282c60d89c49e892943fef88b
+ pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
+index e442616559e7..39e1f17ed42a 100644
+--- a/pkgs/development/python-modules/pytrydan/default.nix
++++ b/pkgs/development/python-modules/pytrydan/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytrydan";
+-  version = "1.0.1";
++  version = "1.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dgomes";
+     repo = "pytrydan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oXnTDwCY2Z/K7YwWNTwbbB0W47bZD+W6uFxZQRF3KgQ=";
++    hash = "sha256-vxIY+BCo3o4FBI1otiMx3swWTxtmEgYfVCWQAq2OuUM=";
+   };
+ 
+   pythonRelaxDeps = [ "tenacity" ];
