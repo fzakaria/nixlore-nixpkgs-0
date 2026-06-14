@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "olebedev" <olebedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deluge: add missing libappindicator-gtk3 dependency
-Date: Sun, 14 Jun 2026 22:41:40 +0000
-Message-ID: <531532.c4703309074@nixpkgs.nixlore.dev>
-In-Reply-To: <531532@nixpkgs.nixlore.dev>
-References: <531532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove olebedev
+Date: Sun, 14 Jun 2026 22:43:56 +0000
+Message-ID: <531347.c4703314079@nixpkgs.nixlore.dev>
+In-Reply-To: <531347@nixpkgs.nixlore.dev>
+References: <531347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531532#issuecomment-4703309074
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531347#issuecomment-4703314079
+X-GitHub-Login: olebedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531807
+Thank you! Feel free to remove the `bkyml` package as well.
