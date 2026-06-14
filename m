@@ -1,17 +1,32 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] gnome: 50.1 -> 50.2
-Date: Sun, 14 Jun 2026 20:28:59 +0000
-Message-ID: <530103.c4702959664@nixpkgs.nixlore.dev>
-In-Reply-To: <530103@nixpkgs.nixlore.dev>
-References: <530103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobby: init at 50.0.2
+Date: Sun, 14 Jun 2026 21:42:06 +0000
+Message-ID: <530420.rc3410305583@nixpkgs.nixlore.dev>
+In-Reply-To: <530420.rc3410180874@nixpkgs.nixlore.dev>
+References: <530420@nixpkgs.nixlore.dev> <530420.rc3410180874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530103#issuecomment-4702959664
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530420#discussion_r3410305583
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calls fails in `checkPhase` in GHA with `2026-06-14T19:44:20.0530563Z calls> bwrap: setting up uid map: Permission denied`, but locally builds fine for me. That should be fine.
+> diff --git a/pkgs/by-name/bo/bobby/package.nix b/pkgs/by-name/bo/bobby/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+> +
+> +  meta = {
+> +    changelog = "https://github.com/hbons/Bobby/blob/${finalAttrs.src.tag}/data/studio.planetpeanut.Bobby.metainfo.xml";
 
-Reply(@bobby285271): This is likely a [ubuntu-specific](https://ubuntu.com/blog/ubuntu-23-10-restricted-unprivileged-user-namespaces) failure and not a regression.
+I asked @hbons about it, he said the contents are only rendered
+
+> [...] on the Flathub page, but that’s just the latest release. not planning on having another copy...
+
+So I'd say it's the best we've got to this point.
+But we could omit it, if you think it's not helping?
