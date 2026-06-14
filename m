@@ -1,34 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kylemanna" <kylemanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samim-fonts: use installFonts
-Date: Sun, 14 Jun 2026 23:21:19 +0000
-Message-ID: <531796.c4703400439@nixpkgs.nixlore.dev>
-In-Reply-To: <531796@nixpkgs.nixlore.dev>
-References: <531796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meshcore: 2.3.0 -> 2.3.14
+Date: Sun, 14 Jun 2026 23:22:44 +0000
+Message-ID: <531691.c4703403779@nixpkgs.nixlore.dev>
+In-Reply-To: <531691@nixpkgs.nixlore.dev>
+References: <531691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531796#issuecomment-4703400439
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531691#issuecomment-4703403779
+X-GitHub-Login: kylemanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
---- result-local
-+++ result-remote
-├── stat {}
-│ @@ -1,7 +1,7 @@
-│  
-│    Size: 61        	Blocks: 8          IO Block: 4096   symbolic link
-│  Device: 259,3	Access: (0777/lrwxrwxrwx)  Uid: ( 1000/sigmanificient)   Gid: (  100/   users)
-│  
-│ -Modify: 2026-06-14 23:04:54.989348676 +0000
-│ +Modify: 2026-06-14 23:05:12.419986033 +0000
-│   --- result-local/share
-├── +++ result-remote/share
-│ │   --- result-local/share/fonts
-│ ├── +++ result-remote/share/fonts
-│ │ ├── file list
-│ │ │ @@ -1 +1 @@
-│ │ │ -samim-fonts
-│ │ │ +truetype
-```
+> > Updated `python3Packages.meshcore` from 2.3.0 to 2.3.7 and switched the source to PyPI, since newer upstream releases are published there and not as GitHub tags/releases.
+> 
+> Please write upstream that they should do git tags again to make distro packaging easier and more relieable and secure.
+
+[I've reach out here](https://github.com/meshcore-dev/meshcore_py/issues/89)
