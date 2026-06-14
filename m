@@ -1,28 +1,19 @@
-From: "knightfemale" <knightfemale@users.noreply.github.com>
+From: "an1nf" <an1nf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lark-oapi: init at 1.6.8
-Date: Sun, 14 Jun 2026 14:01:56 +0000
-Message-ID: <531542.c4701974754@nixpkgs.nixlore.dev>
-In-Reply-To: <531542@nixpkgs.nixlore.dev>
-References: <531542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: add missing libappindicator-gtk3 dependency
+Date: Sun, 14 Jun 2026 14:09:15 +0000
+Message-ID: <531532.r4493029366@nixpkgs.nixlore.dev>
+In-Reply-To: <531532@nixpkgs.nixlore.dev>
+References: <531532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531542#issuecomment-4701974754
-X-GitHub-Login: knightfemale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531532#pullrequestreview-4493029366
+X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM. Straightforward fix
 
-Command: `nixpkgs-review pr 531542`
-Commit: `88f822c912632fdf71a951992888281895d27733`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.lark-oapi
-- python314Packages.lark-oapi
+Reviewed-by: an1nf <an1nf@users.noreply.github.com>
