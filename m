@@ -1,34 +1,45 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/78] python3Packages.pysdl3: add alfarel as maintainer
-Date: Sun, 14 Jun 2026 05:42:36 +0000
-Message-ID: <531560.patch.6e189364b442@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/78] gitlab-runner: 18.11.3 -> 19.0.0
+Date: Sun, 14 Jun 2026 05:42:37 +0000
+Message-ID: <531560.patch.8e0a307eaaab@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/6e189364b4429ff27a18ee842005227fb66c5efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/8e0a307eaaabd5513987b4e424f24f299ad87220
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysdl3/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Diff: https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v18.11.3...v19.0.0
 
-diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
-index dbe183eb4368..25e3c848e5b0 100644
---- a/pkgs/development/python-modules/pysdl3/default.nix
-+++ b/pkgs/development/python-modules/pysdl3/default.nix
-@@ -96,7 +96,10 @@ buildPythonPackage rec {
-     description = "Pure Python wrapper for SDL3";
-     homepage = "https://github.com/Aermoss/PySDL3";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jansol ];
-+    maintainers = with lib.maintainers; [
-+      jansol
-+      alfarel
-+    ];
-     platforms = [
-       "aarch64-linux"
-       "x86_64-linux"
+Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v19.0.0/CHANGELOG.md
+---
+ pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 3fd603a4ce6e..9dba84a426c7 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-  version = "18.11.3";
++  version = "19.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/QMmBDZz6nWmc9hODS3yVe9iyNERbebGysZ1Z4B5Gw8=";
++    hash = "sha256-uScTzj4pSRtSFCMxoOR5KqipCbPknwnydPYG6xU5dOo=";
+   };
+ 
+-  vendorHash = "sha256-xEvvYAVIwHwQDd38P2i6GcgFqf8FPnflWh5IEqmWQdE=";
++  vendorHash = "sha256-QqqTkIgR9ca1dYQ32SG7C+SpEIA07Hlf8x3lVhZ5vRQ=";
+ 
+   # For patchShebangs
+   buildInputs = [ bash ];
