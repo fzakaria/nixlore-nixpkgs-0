@@ -1,15 +1,16 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kmonad: disable service restart
-Date: Sat, 13 Jun 2026 12:49:53 +0000
-Message-ID: <497182.c4698566151@nixpkgs.nixlore.dev>
-In-Reply-To: <497182@nixpkgs.nixlore.dev>
-References: <497182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tclPackages.mkTclDerivation: enable stubs by default
+Date: Sun, 14 Jun 2026 20:22:25 +0000
+Message-ID: <497492.c4702944205@nixpkgs.nixlore.dev>
+In-Reply-To: <497492@nixpkgs.nixlore.dev>
+References: <497492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497182#issuecomment-4698566151
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497492#issuecomment-4702944205
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jian-lin @r-vdp
+Proposed `scid` fix as:
+- https://github.com/NixOS/nixpkgs/pull/531779
