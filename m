@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.twitch-chat: 0-unstable-2025-05-15 -> 0-unstable-2026-06-13
-Date: Sun, 14 Jun 2026 12:59:48 +0000
-Message-ID: <531652.patch.6a5251ade3c4@nixpkgs.nixlore.dev>
-In-Reply-To: <531652@nixpkgs.nixlore.dev>
-References: <531652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yafc-ce: add update script passthru attribute
+Date: Sun, 14 Jun 2026 12:59:49 +0000
+Message-ID: <531653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531652/commits/6a5251ade3c4d0f39ac327d09c2605fadb8c1d42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531653
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpv/scripts/twitch-chat.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The default update script used by r-ryantm does not fetch the updated .NET dependencies, which means most updates won't get an r-ryantm PR. The `nix-update-script` *does* fetch these deps, solving the issue.
 
-diff --git a/pkgs/by-name/mp/mpv/scripts/twitch-chat.nix b/pkgs/by-name/mp/mpv/scripts/twitch-chat.nix
-index 42358a60e6e4..33fb7d229737 100644
---- a/pkgs/by-name/mp/mpv/scripts/twitch-chat.nix
-+++ b/pkgs/by-name/mp/mpv/scripts/twitch-chat.nix
-@@ -7,13 +7,13 @@
- }:
- buildLua {
-   pname = "twitch-chat";
--  version = "0-unstable-2025-05-15";
-+  version = "0-unstable-2026-06-13";
- 
-   src = fetchFromGitHub {
-     owner = "CrendKing";
-     repo = "mpv-twitch-chat";
--    rev = "4d88ac12c843da0e916b0ed1df4d087a3418501b";
--    hash = "sha256-owU0F976K4CX0kKYoRbdtz/sqCvd8kw2LqItEgY25gE=";
-+    rev = "1e9d2dfcd8ab9c343cc6a3c55363994dbafe5b58";
-+    hash = "sha256-vtv5YZO7qROhUL3TKCKaNfvv1uCjQv9kvfo7sno24BE=";
- 
-     postFetch = "rm $out/screenshot.webp";
-   };
+This is seen by a [recent log](https://r.ryantm.com/log/yafc-ce/2026-06-01.log) from r-ryantm showing that only the package version and hash were updated, causing a build failure because of NuGet package mismatches.
+
+## Things done
+
+- Built on platform:
+  - Not relevant
+- Tested, as applicable:
+  - Not relevant
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - Not relevant
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - Not relevant
+- Nixpkgs Release Notes
+  - Not relevant
+- NixOS Release Notes
+  - Not relevant
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531653
+base-commit: 4247ed90630da5ed0cb7e8fce54fc2a35a7058c1
