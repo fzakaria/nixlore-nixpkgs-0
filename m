@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jetbrains-toolbox: add fabiob as maintainer
-Date: Sun, 14 Jun 2026 03:27:27 +0000
-Message-ID: <523794.c4700575625@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 03:27:35 +0000
+Message-ID: <523794.c4700575892@nixpkgs.nixlore.dev>
 In-Reply-To: <523794@nixpkgs.nixlore.dev>
 References: <523794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794#issuecomment-4700575625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523794#issuecomment-4700575892
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
