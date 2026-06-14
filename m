@@ -1,27 +1,50 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leviculum: init at 0.6.0
-Date: Sun, 14 Jun 2026 21:04:19 +0000
-Message-ID: <531781.rc3410241211@nixpkgs.nixlore.dev>
-In-Reply-To: <531781.rc3410227198@nixpkgs.nixlore.dev>
-References: <531781@nixpkgs.nixlore.dev> <531781.rc3410227198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Sun, 14 Jun 2026 21:07:28 +0000
+Message-ID: <531657.c4703055585@nixpkgs.nixlore.dev>
+In-Reply-To: <531657@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531781#discussion_r3410241211
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#issuecomment-4703055585
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/leviculum/package.nix b/pkgs/by-name/le/leviculum/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  ];
-> +
-> +  # Most of the tests are failing, I couldn't figure out how to fix them, so I disable them for now.
-> +  doCheck = false;
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckHookProgram = "${placeholder "out"}/bin/lnsd";
+## `nixpkgs-review` result
 
-I'll fix it tomorrow
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531657`
+Commit: `850aed2ac45c5d8d8d80d20d6d61c12426bf16bd`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 8 packages built:
+
+- nixpkgs-manual
+- pnpm-fetch-cache
+- pnpmCacheConfigHook
+- tests.pnpm.cache-simple
+- vencord
+- vencord-web-extension
+- vesktop
+- webcord-vencord
+
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- nixpkgs-manual
+- pnpm-fetch-cache
+- pnpmCacheConfigHook
+- tests.pnpm.cache-simple
+- vencord
+- vencord-web-extension
+- vesktop
