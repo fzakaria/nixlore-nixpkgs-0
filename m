@@ -1,48 +1,54 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "Colorman" <foss@colorman.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yafc-ce: add update script passthru attribute
-Date: Sun, 14 Jun 2026 12:59:49 +0000
-Message-ID: <531653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yafc-ce: add update script passthru attribute
+Date: Sun, 14 Jun 2026 12:59:50 +0000
+Message-ID: <531653.patch.f77ba8a01a98@nixpkgs.nixlore.dev>
+In-Reply-To: <531653@nixpkgs.nixlore.dev>
+References: <531653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531653/commits/f77ba8a01a98dba28853a87530ef88d368b94341
 X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default update script used by r-ryantm does not fetch the updated .NET dependencies, which means most updates won't get an r-ryantm PR. The `nix-update-script` *does* fetch these deps, solving the issue.
-
-This is seen by a [recent log](https://r.ryantm.com/log/yafc-ce/2026-06-01.log) from r-ryantm showing that only the package version and hash were updated, causing a build failure because of NuGet package mismatches.
-
-## Things done
-
-- Built on platform:
-  - Not relevant
-- Tested, as applicable:
-  - Not relevant
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - Not relevant
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - Not relevant
-- Nixpkgs Release Notes
-  - Not relevant
-- NixOS Release Notes
-  - Not relevant
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The default update script used by r-ryantm does not fetch the updated .NET
+dependencies, which means most updates won't get an r-ryantm PR. The
+`nix-update-script` *does* fetch these deps, solving the issue.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531653
-base-commit: 4247ed90630da5ed0cb7e8fce54fc2a35a7058c1
+ pkgs/by-name/ya/yafc-ce/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ya/yafc-ce/package.nix b/pkgs/by-name/ya/yafc-ce/package.nix
+index 27363b0a98cb..693a70b2c767 100644
+--- a/pkgs/by-name/ya/yafc-ce/package.nix
++++ b/pkgs/by-name/ya/yafc-ce/package.nix
+@@ -1,11 +1,18 @@
+ {
+-  buildDotnetModule,
+   lib,
++
++  # Build
++  buildDotnetModule,
+   fetchFromGitHub,
+   dotnetCorePackages,
++
++  # Runtime
+   SDL2,
+   SDL2_image,
+   SDL2_ttf,
++
++  # Updates
++  nix-update-script,
+ }:
+ let
+   dotnet = dotnetCorePackages.dotnet_8;
+@@ -39,6 +46,8 @@ buildDotnetModule (finalAttrs: {
+     SDL2_image
+   ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Powerful Factorio calculator/analyser that works with mods, Community Edition";
+     longDescription = ''
