@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.vscode-dotnet-runtime: 3.0.0 -> 3.1.0
-Date: Sat, 13 Jun 2026 17:01:22 +0000
-Message-ID: <521053.merged.1781370082@nixpkgs.nixlore.dev>
-In-Reply-To: <521053@nixpkgs.nixlore.dev>
-References: <521053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp-sdl-wayland: 1.20.3 -> 1.20.4
+Date: Sun, 14 Jun 2026 09:42:20 +0000
+Message-ID: <520919.closed.1781430140@nixpkgs.nixlore.dev>
+In-Reply-To: <520919@nixpkgs.nixlore.dev>
+References: <520919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521053
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520919
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a667ca86f11d273e6384e8e7e59d8ca5b1f65bc.
+Closed without merging.
