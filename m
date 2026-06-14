@@ -1,61 +1,90 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_pijul_1.0.0-beta.11_=E2=86=92_1.0.0-beta.14?=
-Date: Sun, 14 Jun 2026 04:21:31 +0000
-Message-ID: <531551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.auto-entities: 2.4.0 -> 2.4.1
+Date: Sun, 14 Jun 2026 04:24:24 +0000
+Message-ID: <531526.c4700681208@nixpkgs.nixlore.dev>
+In-Reply-To: <531526@nixpkgs.nixlore.dev>
+References: <531526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531551
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531526#issuecomment-4700681208
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-### Package name
+Command: `nixpkgs-review pr 531526`
+Commit: [`e5ccf8ec3a0376aadb45ba975982c49551b2db07`](https://github.com/NixOS/nixpkgs/commit/e5ccf8ec3a0376aadb45ba975982c49551b2db07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e5ccf8ec3a0376aadb45ba975982c49551b2db07..pull/531526/head))
+Merge: [`7dd4a95459843077436e4263d3bc42803c2960d5`](https://github.com/NixOS/nixpkgs/commit/7dd4a95459843077436e4263d3bc42803c2960d5)
 
-pijul
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27488105745/attempts/1
 
-### Upstream version
+Download packages from cache:
 
-1.0.0-beta.14
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/kiz34lncy4pn695qy1hgq47mbb2xkqgb-auto-entities-2.4.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/70khisv95yp8454y2kb8fs9b3yp1y1p6-auto-entities-2.4.1
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/j6cy127xxy5s5p22vjmmmmqsh4kq91y3-auto-entities-2.4.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/61q161vkhxv9047x55n0allxn4295i7b-auto-entities-2.4.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-### Nixpkgs version
-
-1.0.0-beta.11
-
-### Changelog
-
-https://nest.pijul.com/pijul/pijul/changes
-
-### Additional context
-
-The Pijul repository only has 1.0.0-beta.13. Not sure what the 1.0.0-beta.14 on crates.io has on top of that.
-
-### Notify maintainers
-
-@FlorentBecker @dywedir @fabianhjr
+- home-assistant-custom-lovelace-modules.auto-entities
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- home-assistant-custom-lovelace-modules.auto-entities
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/531551
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.auto-entities
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.auto-entities
