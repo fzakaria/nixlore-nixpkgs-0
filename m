@@ -1,49 +1,64 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] samim-fonts: use installFonts
-Date: Sun, 14 Jun 2026 21:48:51 +0000
-Message-ID: <531796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] samim-fonts: use installFonts
+Date: Sun, 14 Jun 2026 21:48:52 +0000
+Message-ID: <531796.patch.da1c954bd509@nixpkgs.nixlore.dev>
+In-Reply-To: <531796@nixpkgs.nixlore.dev>
+References: <531796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531796/commits/da1c954bd509f920b07d4737892392efe78afd9b
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531796
-base-commit: 18c75ea2a306271ac3ad4811f817822e918c0af7
+ pkgs/by-name/sa/samim-fonts/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/sa/samim-fonts/package.nix b/pkgs/by-name/sa/samim-fonts/package.nix
+index d495c7331785..10f2cc2e5d1f 100644
+--- a/pkgs/by-name/sa/samim-fonts/package.nix
++++ b/pkgs/by-name/sa/samim-fonts/package.nix
+@@ -2,26 +2,26 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "samim-fonts";
+   version = "4.0.5";
+ 
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "rastikerdar";
+     repo = "samim-font";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-DVBMsNOVAVwzlZ3cDus/3CSsC05bLZalQ2KeueEvwXs=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/samim-fonts {} \;
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     homepage = "https://github.com/rastikerdar/samim-font";
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = [ ];
+   };
+-}
++})
