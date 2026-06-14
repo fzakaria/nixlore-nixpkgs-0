@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyupdate: drop
-Date: Sun, 14 Jun 2026 21:55:47 +0000
-Message-ID: <530716.rc3410321943@nixpkgs.nixlore.dev>
-In-Reply-To: <530716@nixpkgs.nixlore.dev>
-References: <530716@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 21:55:59 +0000
+Message-ID: <530716.rc3410322182@nixpkgs.nixlore.dev>
+In-Reply-To: <530716.rc3408185912@nixpkgs.nixlore.dev>
+References: <530716@nixpkgs.nixlore.dev> <530716.rc3408185912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3410321943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3410322182
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,5 @@ Content-Transfer-Encoding: 8bit
 >  - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
 >  
 > +- `python3Packages.pyupdate` has been removed because it was unused and unmaintained upstream
-> +
 
-```suggestion
-```
+People using it will see the alias with throw.
