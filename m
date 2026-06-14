@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.libknot: 3.5.4 -> 3.5.5
-Date: Sun, 14 Jun 2026 08:49:03 +0000
-Message-ID: <531591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.libknot: 3.5.4 -> 3.5.5
+Date: Sun, 14 Jun 2026 08:49:04 +0000
+Message-ID: <531591.patch.072540b8c4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <531591@nixpkgs.nixlore.dev>
+References: <531591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531591/commits/072540b8c4ec08e7ae8157952c130d01cd0f0c47
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531583.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 01cc62705498dbc479a6e5daf20ca70b6bbd3033)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531591
-base-commit: 2d3d1452a662e6b439f66565c598dbd63886d185
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index f03fb728feae..61011013734f 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "libknot";
+-  version = "3.5.4";
++  version = "3.5.5";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pwXOlz5oxtDOkUXWcqTSwPc9BeYaikG4E7qJ4rbVsAk=";
++    hash = "sha256-zv8N2Nmk+9BK2U6kfqV+tVoJDQXXZ9vgV+jEYDAYN3g=";
+   };
+ 
+   postPatch = ''
