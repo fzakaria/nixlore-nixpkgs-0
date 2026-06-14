@@ -1,15 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Siren" <avosirenfal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/58] Merge master into staging-nixos
-Date: Sun, 14 Jun 2026 22:58:25 +0000
-Message-ID: <531808.patch.00ce59f96f2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/58] nixos/fontconfig: concatStringsSep -> concatMapStrings
+Date: Sun, 14 Jun 2026 22:58:26 +0000
+Message-ID: <531808.patch.134e32b7c711@nixpkgs.nixlore.dev>
 In-Reply-To: <531808@nixpkgs.nixlore.dev>
 References: <531808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808/commits/00ce59f96f2a49d441d0316a36c700bc32b4caa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808/commits/134e32b7c7111ad9210db13c794beaf010723d82
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 00ce59f96f2a49d441d0316a36c700bc32b4caa7 is a merge and has no patch of its own.]
+Co-authored-by: gabby <GenuineGabriella@gmail.com>
+---
+ nixos/modules/config/fonts/fontconfig.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index 74a931e8b0c5..861b17cc96a2 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -135,7 +135,7 @@ let
+         key: fonts:
+         lib.optionalString ((builtins.length fonts) > 0) ''
+           <${key}>
+-          ${lib.concatStringsSep "" (map (font: "<family>${font}</family>") fonts)}
++          ${lib.concatMapStrings (font: "<family>${font}</family>") fonts}
+           </${key}>
+         '';
+ 
