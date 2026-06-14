@@ -1,15 +1,15 @@
-From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghostty: Failed to create EGL display
-Date: Sun, 14 Jun 2026 15:38:52 +0000
-Message-ID: <528962.c4702229251@nixpkgs.nixlore.dev>
-In-Reply-To: <528962@nixpkgs.nixlore.dev>
-References: <528962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.brotli-asgi: migrate to pyproject
+Date: Sun, 14 Jun 2026 17:02:08 +0000
+Message-ID: <528838.merged.1781456528@nixpkgs.nixlore.dev>
+In-Reply-To: <528838@nixpkgs.nixlore.dev>
+References: <528838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528962#issuecomment-4702229251
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528838
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other thing i did was delete all kernels in my /boot if that had anything to do with it.
+Merged into master as ff014cd01c443c32946ed8f3c7684c490402e297.
