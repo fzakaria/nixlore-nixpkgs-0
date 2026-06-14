@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: 6.13 -> 6.15
+Subject: Re: [PATCH 0/1] caffeine-ng: 4.2.0 -> 4.3.2
 Date: Sun, 14 Jun 2026 15:27:49 +0000
-Message-ID: <523438.c4702194436@nixpkgs.nixlore.dev>
-In-Reply-To: <523438@nixpkgs.nixlore.dev>
-References: <523438@nixpkgs.nixlore.dev>
+Message-ID: <523441.c4702194401@nixpkgs.nixlore.dev>
+In-Reply-To: <523441@nixpkgs.nixlore.dev>
+References: <523441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523438#issuecomment-4702194436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523441#issuecomment-4702194401
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
