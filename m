@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-26.05] treewide: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
-Date: Sun, 14 Jun 2026 21:36:38 +0000
-Message-ID: <531794@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] bitwarden-desktop: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
+Date: Sun, 14 Jun 2026 21:36:39 +0000
+Message-ID: <531794.patch.7b596a54ccc5@nixpkgs.nixlore.dev>
+In-Reply-To: <531794@nixpkgs.nixlore.dev>
+References: <531794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531794/commits/7b596a54ccc5e4eb612cbbf0db0ee3a783a0715f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523621.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9e2a7c6780974c1084e6cb9faee81cb68a7ca682)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531794
-base-commit: 8c14fa3ccacddaec887134e523083b63c8ea57ac
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index dec25773ddc9..1d8189ec5892 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -101,9 +101,6 @@ buildNpmPackage' rec {
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+-  # make electron-builder not attempt to codesign the app on darwin
+-  env.CSC_IDENTITY_AUTO_DISCOVERY = "false";
+-
+   nativeBuildInputs = [
+     cargo
+     dart-sass
