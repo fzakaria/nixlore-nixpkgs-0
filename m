@@ -1,88 +1,152 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] ocamlPackages.easy_logging: init at 0.8.2
-Date: Sun, 14 Jun 2026 00:13:07 +0000
-Message-ID: <531500.patch.22f4a7a1806d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] ocamlPackages.charon: init at 2026.06.12
+Date: Sun, 14 Jun 2026 00:13:08 +0000
+Message-ID: <531500.patch.be1266bb43fc@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/22f4a7a1806d624e5a2cfd072c711fba981632a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/be1266bb43fc41c6faef49607d9a95b959df78bb
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/easy_logging/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/easy_logging/default.nix
+ .../ocaml-modules/charon/default.nix          | 54 +++++++++++++++++++
+ .../name_matcher_parser/default.nix           | 42 +++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++
+ 3 files changed, 100 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/charon/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/name_matcher_parser/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/easy_logging/default.nix b/pkgs/development/ocaml-modules/easy_logging/default.nix
+diff --git a/pkgs/development/ocaml-modules/charon/default.nix b/pkgs/development/ocaml-modules/charon/default.nix
 new file mode 100644
-index 000000000000..463c3f654a0f
+index 000000000000..a1f4604666b1
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/easy_logging/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/ocaml-modules/charon/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromGitHub,
 +
 +  # propagatedBuildInputs,
-+  calendar,
++  easy_logging,
++  name_matcher_parser,
++  ppx_deriving,
++  unionFind,
++  visitors,
++  yojson,
 +
 +  nix-update-script,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "easy_logging";
-+  version = "0.8.2";
++  pname = "charon";
++  version = "2026.06.12";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sapristi";
-+    repo = "easy_logging";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Xy6Rfef7r2K8DTok7AYa/9m3ZEV07LlUeMQSRayLBco=";
++    owner = "AeneasVerif";
++    repo = "charon";
++    tag = "nightly-${finalAttrs.version}";
++    hash = "sha256-XCNDFJ8HakRBQ68rWB29R5RF7zhmqmNMna098SvXDE0=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    calendar
++    easy_logging
++    name_matcher_parser
++    ppx_deriving
++    unionFind
++    visitors
++    yojson
 +  ];
 +
-+  doCheck = true;
-+  # Only run the tests for the `easy_logging` package itself.
-+  # The other directories belong to the separate `easy_logging_yojson` package, which is not built
-+  # here and pulls in additional dependencies.
-+  checkPhase = ''
-+    runHook preCheck
++  # The charon-ml test suite requires pre-generated `.llbc` fixtures produced by
++  # running the (Rust) charon binary, which are not part of the OCaml source
++  # distribution, so the tests cannot run here.
++  doCheck = false;
 +
-+    dune runtest easy_logging ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
-+
-+    runHook postCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=unstable" ];
++  };
 +
 +  meta = {
-+    description = "Logging module for OCaml";
-+    homepage = "https://github.com/sapristi/easy_logging";
-+    license = lib.licenses.mpl20;
++    description = "Analyze Rust crates without touching compiler internals";
++    homepage = "https://github.com/AeneasVerif/charon";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    platforms = lib.platforms.all;
++  };
++})
+diff --git a/pkgs/development/ocaml-modules/name_matcher_parser/default.nix b/pkgs/development/ocaml-modules/name_matcher_parser/default.nix
+new file mode 100644
+index 000000000000..e9763adadd8a
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/name_matcher_parser/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildDunePackage,
++  charon,
++
++  # nativeBuildInputs,
++  menhir,
++
++  # propagatedBuildInputs,
++  menhirLib,
++  ppx_deriving,
++  visitors,
++  zarith,
++}:
++
++buildDunePackage (finalAttrs: {
++  pname = "name_matcher_parser";
++  inherit (charon) version;
++  __structuredAttrs = true;
++
++  inherit (charon) src;
++
++  nativeBuildInputs = [ menhir ];
++
++  propagatedBuildInputs = [
++    menhirLib
++    ppx_deriving
++    visitors
++    zarith
++  ];
++
++  # No test suite is defined for this package.
++  doCheck = false;
++
++  meta = {
++    description = "Parser to define name matchers";
++    homepage = "https://github.com/AeneasVerif/charon";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +    platforms = lib.platforms.all;
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6802e6228f46..fe300b2eeac4 100644
+index fe300b2eeac4..5d4f8316a419 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -541,6 +541,8 @@ let
+@@ -247,6 +247,8 @@ let
  
-         easy-format = callPackage ../development/ocaml-modules/easy-format { };
+         checkseum = callPackage ../development/ocaml-modules/checkseum { };
  
-+        easy_logging = callPackage ../development/ocaml-modules/easy_logging { };
++        charon = callPackage ../development/ocaml-modules/charon { };
 +
-         eigen = callPackage ../development/ocaml-modules/eigen {
-           stdenv = pkgs.gcc14Stdenv;
-         };
+         chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
+ 
+         cil = callPackage ../development/ocaml-modules/cil { };
+@@ -1423,6 +1425,8 @@ let
+ 
+         ### N ###
+ 
++        name_matcher_parser = callPackage ../development/ocaml-modules/name_matcher_parser { };
++
+         nbd = pkgs.libnbd.override {
+           ocamlPackages = self;
+           buildOcamlBindings = true;
