@@ -1,61 +1,100 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.githubkit: 0.14.4 -> 0.16.0, unbreak
-Date: Sun, 14 Jun 2026 23:37:36 +0000
-Message-ID: <531815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hishel: 1.1.10 -> 1.3.0
+Date: Sun, 14 Jun 2026 23:37:37 +0000
+Message-ID: <531815.patch.f89318fc1033@nixpkgs.nixlore.dev>
+In-Reply-To: <531815@nixpkgs.nixlore.dev>
+References: <531815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531815/commits/f89318fc103346e7b116dd44b6f11f513e0481ae
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **python3Packages.hishel: 1.1.10 -> 1.3.0**
-- **python3Packages.githubkit: 0.14.4 -> 0.16.0**
-
+Changelog: https://github.com/karpetrosyan/hishel/blob/1.3.0/CHANGELOG.md
 ---
+ .../python-modules/hishel/default.nix         | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-* githubkit got marked broken during zhf, now https://github.com/yanyongyu/githubkit/issues/263 closed
-* closes https://github.com/NixOS/nixpkgs/pull/470393
-* fixes https://hydra.nixos.org/build/329656717
-
-packaging the subpackages was a bit annoying, i opted not to add them to the `python3Packages` scope for simplicity.
-
-i tested building pdm with https://github.com/NixOS/nixpkgs/pull/531813 cherrypicked into this branch, it builds :+1:
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/531815
-base-commit: a47c0c25d1dc420a7484920b1e3fa1e17b5af1ce
+diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
+index 1e0e0b08768f..32acc70f5075 100644
+--- a/pkgs/development/python-modules/hishel/default.nix
++++ b/pkgs/development/python-modules/hishel/default.nix
+@@ -1,35 +1,35 @@
+ {
+   lib,
++  anyio,
+   anysqlite,
+-  boto3,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fastapi,
+   hatch-fancy-pypi-readme,
+   hatchling,
+   httpx,
+   inline-snapshot,
+-  moto,
+   msgpack,
+   pytest-asyncio,
+   pytestCheckHook,
+-  pyyaml,
+   redis,
+   redisTestHook,
++  requests,
++  fakeredis,
+   time-machine,
+-  trio,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "hishel";
+-  version = "1.1.10";
++  version = "1.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "karpetrosyan";
+     repo = "hishel";
+     tag = version;
+-    hash = "sha256-+DAB1zVolAyzKXnOjxrvhqGLMBECY7Hmwt7IWLoOV/g=";
++    hash = "sha256-aD6sHMM7dzy6n1EJN/+K+7H5nu5ohGfru224pSAf1Nc=";
+   };
+ 
+   postPatch = ''
+@@ -42,26 +42,28 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    httpx
+     msgpack
+     typing-extensions
+   ];
+ 
+   optional-dependencies = {
++    async = [
++      anyio
++      anysqlite
++    ];
++    requests = [ requests ];
++    httpx = [ httpx ];
++    fastapi = [ fastapi ];
+     redis = [ redis ];
+-    s3 = [ boto3 ];
+-    sqlite = [ anysqlite ];
+-    yaml = [ pyyaml ];
+   };
+ 
+   nativeCheckInputs = [
+     inline-snapshot
+-    moto
+     pytest-asyncio
+     pytestCheckHook
+     redisTestHook
++    fakeredis
+     time-machine
+-    trio
+   ]
+   ++ lib.concatAttrValues optional-dependencies;
+ 
