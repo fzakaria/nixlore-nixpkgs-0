@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mshr-h.veriloghdl: 1.25.0 -> 1.27.1
-Date: Sun, 14 Jun 2026 01:10:18 +0000
-Message-ID: <531515.patch.94275d853b97@nixpkgs.nixlore.dev>
-In-Reply-To: <531515@nixpkgs.nixlore.dev>
-References: <531515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
+Date: Sun, 14 Jun 2026 01:11:41 +0000
+Message-ID: <531487.rc3408844268@nixpkgs.nixlore.dev>
+In-Reply-To: <531487.rc3408815566@nixpkgs.nixlore.dev>
+References: <531487@nixpkgs.nixlore.dev> <531487.rc3408815566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531515/commits/94275d853b97d231137124e90da04fb72f4c4c35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#discussion_r3408844268
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
+> @@ -43,6 +43,28 @@ let
+> [...]
+>        overrides = self: super: {
+>          # keep-sorted start block=yes newline_separated=yes
+> +        jabber = super.jabber.overrideAttrs (old:
+> +          let picomemo = pkgs.fetchFromGitHub {
+> +                owner = "mierenhoop";
+> +                repo = "picomemo";
+> +                # taken from https://codeberg.org/emacs-jabber/emacs-jabber/src/commit/95ef56dbed40c1ccc51facfb25f84108b3208cb6/Makefile#L80
+> +                rev = "7ac189ad2461d99b765abcc28e8439e81a047bc8";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2dfbaa519e4b..cfaa2e4c93e9 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3513,8 +3513,8 @@ let
-         mktplcRef = {
-           name = "veriloghdl";
-           publisher = "mshr-h";
--          version = "1.25.0";
--          hash = "sha256-7DN0lYxwLL+Z0mIKApRHGHT7HiJZ0nfDMdojQm7XGAM=";
-+          version = "1.27.1";
-+          hash = "sha256-rCUIqxhR4AYteLKUGcpPuCV/NqV+tzjYU/TrPOcECdg=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/mshr-h.VerilogHDL/changelog";
+`jabber` [vendors][1] `picomemo` in the latest commit.  However, as a distribution, we prefer packaging `picomemo` as a separated package.  If we package `picomemo` separately, we may also need to make sure the packaged `picomemo` is used instead of the vendored one.
+
+[1]: https://codeberg.org/emacs-jabber/emacs-jabber/commit/fde7e2239388fc63e0a178e12af7fd76652e08fd#diff-d5487e0eb8020d1891f877ed770320a9fa4d81d0
