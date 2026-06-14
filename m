@@ -1,23 +1,15 @@
-From: "nixosclaw" <nixosclaw@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: 0.7.5 -> 0.8.0
-Date: Sun, 14 Jun 2026 20:19:41 +0000
-Message-ID: <531563.c4702937861@nixpkgs.nixlore.dev>
-In-Reply-To: <531563@nixpkgs.nixlore.dev>
-References: <531563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mozc: 2.30.5544.102 -> 3.35.6354
+Date: Sun, 14 Jun 2026 20:20:42 +0000
+Message-ID: <531687.c4702940273@nixpkgs.nixlore.dev>
+In-Reply-To: <531687@nixpkgs.nixlore.dev>
+References: <531687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531563#issuecomment-4702937861
-X-GitHub-Login: nixosclaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531687#issuecomment-4702940273
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> ### `x86_64-darwin` (sandbox = relaxed)
-> ❌ 1 package failed to build:
-> 
-> 
-> ### `aarch64-darwin` (sandbox = relaxed)
-> ❌ 1 package failed to build:
-
-Darwin fix: Added 3 new checkFlags to skip commands::update::tests::* tests that fail due to sandbox restrictions (wiremock).
+I will temporarily convert this PR to a draft since #521057 was merged and the FOD hash needs to be updated.
