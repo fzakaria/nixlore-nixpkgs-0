@@ -1,91 +1,75 @@
-From: "buhtz" <buhtz@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: backintime*: Missing NixOS maintainer contact
-Date: Sun, 14 Jun 2026 06:39:09 +0000
-Message-ID: <531574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
+Date: Sun, 14 Jun 2026 06:41:00 +0000
+Message-ID: <531569.c4700947677@nixpkgs.nixlore.dev>
+In-Reply-To: <531569@nixpkgs.nixlore.dev>
+References: <531569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531574
-X-GitHub-Login: buhtz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569#issuecomment-4700947677
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
 
-### Describe the bug
+Command: `nixpkgs-review pr 531569`
+Commit: [`9b2509550199761dde68007365e2a35539f82c29`](https://github.com/NixOS/nixpkgs/commit/9b2509550199761dde68007365e2a35539f82c29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b2509550199761dde68007365e2a35539f82c29..pull/531569/head))
+Merge: [`5901598da240763924bb054113c32828e718bf19`](https://github.com/NixOS/nixpkgs/commit/5901598da240763924bb054113c32828e718bf19)
 
-Hi,
-upstream maintainer of backintime here.
-
-Your install script of backintime-qt and backintime-common lack of contact information. It would ease several things if I had a contact person on your side.
-
-I do have a user experiencing some problems related to NixOS-packaging. He also offers some workarounds. Please have a look.
-
-https://github.com/bit-team/backintime/issues/2516
-
-Maybe you can improve your packaging.
-But I am also open for suggestions to implement assisting solutions at upstream.
-
-Best,
-Christian Buhtz
-
-### Steps to reproduce
-
-Read
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ba/backintime-common/package.nix
-or
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ba/backintime-qt/package.nix
-
-And see there is no contact info.
-
-### Expected behaviour
-
-Comments in the nix file offering a name and contact (email, mailinglist, ...).
-
-I am aware of the https://search.nixos.org/packages but don't understand where it get its meta data from.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-I don't use NixOS
-
-### Notify maintainers
-
-@stephen-huan
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/27490566069
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 7 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- cabal2nix
+- luarocks-packages-updater
+- nix-prefetch-pijul
+- nix-prefetch-scripts
+- nix-update-source
+- nixtamal
+- pijul
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/531574
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- cabal2nix
+- luarocks-packages-updater
+- nix-prefetch-pijul
+- nix-prefetch-scripts
+- nix-update-source
+- nixtamal
+- pijul
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- cabal2nix
+- luarocks-packages-updater
+- nix-prefetch-pijul
+- nix-prefetch-scripts
+- nix-update-source
+- nixtamal
+- pijul
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- cabal2nix
+- luarocks-packages-updater
+- nix-prefetch-pijul
+- nix-prefetch-scripts
+- nix-update-source
+- nixtamal
+- pijul
