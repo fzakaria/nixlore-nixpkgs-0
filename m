@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.omni-trash: init at 0-unstable-2026-06-10
-Date: Sun, 14 Jun 2026 08:50:20 +0000
-Message-ID: <531380.c4701239312@nixpkgs.nixlore.dev>
-In-Reply-To: <531380@nixpkgs.nixlore.dev>
-References: <531380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-mit: 6.0.11 -> 6.1.0
+Date: Sun, 14 Jun 2026 08:50:22 +0000
+Message-ID: <531463.c4701239392@nixpkgs.nixlore.dev>
+In-Reply-To: <531463@nixpkgs.nixlore.dev>
+References: <531463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531380#issuecomment-4701239312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531463#issuecomment-4701239392
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 - :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
