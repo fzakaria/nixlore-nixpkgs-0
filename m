@@ -1,15 +1,23 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 149.0.4022.52 -> 149.0.4022.69
-Date: Sun, 14 Jun 2026 20:47:56 +0000
-Message-ID: <531765.c4703006437@nixpkgs.nixlore.dev>
-In-Reply-To: <531765@nixpkgs.nixlore.dev>
-References: <531765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: 0.7.5 -> 0.8.0
+Date: Sun, 14 Jun 2026 20:48:36 +0000
+Message-ID: <531563.rc3410220714@nixpkgs.nixlore.dev>
+In-Reply-To: <531563.patch.23aa189e95bb@nixpkgs.nixlore.dev>
+References: <531563@nixpkgs.nixlore.dev> <531563.patch.23aa189e95bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531765#issuecomment-4703006437
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531563#discussion_r3410220714
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
+> @@ -66,15 +68,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        ln -s ${zeroclaw-web} $out/bin/web/dist
+>      '';
+>  
+> -  doInstallCheck = true;
+> -  nativeInstallCheckInputs = [ versionCheckHook ];
+
+Why removing this?
