@@ -1,67 +1,60 @@
 From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asyncprawcore: 3.0.2 -> 4.0.0
-Date: Sun, 14 Jun 2026 11:00:59 +0000
-Message-ID: <531613.patch.79c40ccc5906@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.asyncpraw: 7.8.1-unstable-2025-10-08 -> 8.0.1 https://github.com/praw-dev/asyncpraw/releases/tag/v8.0.0 https://github.com/praw-dev/asyncpraw/releases/tag/v8.0.1
+Date: Sun, 14 Jun 2026 11:01:00 +0000
+Message-ID: <531613.patch.5ad07b37b891@nixpkgs.nixlore.dev>
 In-Reply-To: <531613@nixpkgs.nixlore.dev>
 References: <531613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531613/commits/79c40ccc5906e9e43323999436ac55095958a00c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531613/commits/5ad07b37b891b55a4b8cc1569f0ab6a067a98fd8
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncprawcore/default.nix     | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/asyncpraw/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncprawcore/default.nix b/pkgs/development/python-modules/asyncprawcore/default.nix
-index b6a34a6a2b9a..3e172364d65b 100644
---- a/pkgs/development/python-modules/asyncprawcore/default.nix
-+++ b/pkgs/development/python-modules/asyncprawcore/default.nix
-@@ -3,7 +3,7 @@
-   aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  flit-core,
-+  hatchling,
-   pytestCheckHook,
-   pytest-asyncio,
-   pytest-vcr,
-@@ -11,19 +11,19 @@
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/asyncpraw/default.nix b/pkgs/development/python-modules/asyncpraw/default.nix
+index c707deb59829..8d7910730f9f 100644
+--- a/pkgs/development/python-modules/asyncpraw/default.nix
++++ b/pkgs/development/python-modules/asyncpraw/default.nix
+@@ -17,19 +17,19 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "asyncprawcore";
--  version = "3.0.2";
-+  version = "4.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "asyncpraw";
+-  version = "7.8.1-unstable-2025-10-08";
++  version = "8.0.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "praw-dev";
-     repo = "asyncprawcore";
--    tag = "v${version}";
--    hash = "sha256-0FOMY/0LXGcHwDe4t+NMAovMhX83/mMv8sWvIf5gxok=";
+     repo = "asyncpraw";
+-    rev = "9221cbef5d94fce9ecc92376cbab084f0082502d";
+-    hash = "sha256-/7x7XYw1JDVaoc2+wKWW3iUkyfI6MVtBNP9G1AEUp4Y=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kpqd6H8uiqp4rM+8B+qJxfslrY5uvRTEARwh/0runIg=";
++    hash = "sha256-lVRIZP9XsUEM1Czl4YC10EdSC8RmO5ugPgo3THyqi9A=";
    };
  
--  build-system = [ flit-core ];
-+  build-system = [ hatchling ];
+   pythonRelaxDeps = [
+-    "coverage"
+     "defusedxml"
++    "update-checker"
+   ];
  
-   dependencies = [
+   build-system = [ hatchling ];
+@@ -38,12 +38,12 @@ buildPythonPackage (finalAttrs: {
+     aiofiles
      aiohttp
-@@ -53,8 +53,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Low-level asynchronous communication layer for Async PRAW";
-     homepage = "https://asyncpraw.readthedocs.io/";
--    changelog = "https://github.com/praw-dev/asyncprawcore/blob/v${version}/CHANGES.rst";
-+    changelog = "https://github.com/praw-dev/asyncprawcore/blob/v${finalAttrs.version}/CHANGES.rst";
-     license = lib.licenses.bsd2;
-     maintainers = [ lib.maintainers.amadejkastelic ];
-   };
--}
-+})
+     asyncprawcore
+-    coverage
+     defusedxml
+     update-checker
+   ];
+ 
+   nativeCheckInputs = [
++    coverage
+     pytestCheckHook
+     pytest-asyncio
+     pytest-vcr
