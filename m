@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] Homebank: 5.10.0 -> 5.10.1
-Date: Sun, 14 Jun 2026 10:07:39 +0000
-Message-ID: <531529.c4701417378@nixpkgs.nixlore.dev>
-In-Reply-To: <531529@nixpkgs.nixlore.dev>
-References: <531529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lark-oapi: init at 1.6.8
+Date: Sun, 14 Jun 2026 10:08:38 +0000
+Message-ID: <531542.rc3409366075@nixpkgs.nixlore.dev>
+In-Reply-To: <531542.patch.154a3f4b142d@nixpkgs.nixlore.dev>
+References: <531542@nixpkgs.nixlore.dev> <531542.patch.154a3f4b142d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531529#issuecomment-4701417378
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531542#discussion_r3409366075
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frlan wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  requests,
+> +  requests-toolbelt,
+> +  pycryptodome,
+> +  websockets,
+> +  httpx,
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: frlan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: frlan is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+python builder supports fixed-point definitions, let's use those
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
