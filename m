@@ -1,81 +1,59 @@
-From: "phibkro" <71797726+phibkro@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/78] cpufetch: fix x86_64-darwin build (add sysctl.c on Darwin too)
-Date: Sun, 14 Jun 2026 05:42:53 +0000
-Message-ID: <531560.patch.2a1cae7c678d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/78] aws-lc: 1.69.0 -> 5.0.0
+Date: Sun, 14 Jun 2026 05:42:54 +0000
+Message-ID: <531560.patch.6629220f5a47@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/2a1cae7c678def180f6e5a54a7c0150e43d415b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/6629220f5a47c043ef8dc1faa2e60fe20922eca8
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Hydra failure on x86_64-darwin (build 330211579) bails at link
-time with:
+https://github.com/aws/aws-lc/releases/tag/v5.0.0
+https://github.com/aws/aws-lc/releases/tag/v1.73.0
+https://github.com/aws/aws-lc/releases/tag/v1.72.1
+https://github.com/aws/aws-lc/releases/tag/v1.72.0
+https://github.com/aws/aws-lc/releases/tag/v1.71.0
+https://github.com/aws/aws-lc/releases/tag/v1.70.0
 
-    Undefined symbols for architecture x86_64:
-      "_get_sys_info_by_name", referenced from:
-          _get_frequency_info in cpuid-XXX.o
-
-`get_sys_info_by_name` is defined in `src/common/sysctl.c` and called
-from `src/x86/cpuid.c:979` (for CPU-frequency detection via sysctl).
-Upstream's Makefile adds `sysctl.c` to SOURCE only inside the
-`ifeq ($(os), FreeBSD)` block of the x86 branch — Darwin x86_64
-falls through without the source, so the link breaks.
-
-Widen the conditional to `$(filter $(os),FreeBSD Darwin)`. Patched
-via a small .patch file (cleaner than escaping `$$` through nix +
-bash + make). Build now compiles `src/common/sysctl.c` and links
-cleanly; `cpufetch` runs on macOS 15.6.1 Sequoia and prints the
-Intel banner.
-
-x86_64-linux unaffected — `patches` only applies on darwin.
-
-Fixes https://hydra.nixos.org/build/330211579
-
-Assisted-by: Claude Opus 4.7 <noreply@anthropic.com>
+with recent releases, aws-lc has completely redone its versioning. see
+https://github.com/aws/aws-lc/blob/main/VERSIONING.md.
 ---
- pkgs/by-name/cp/cpufetch/darwin-x86-sysctl.patch | 11 +++++++++++
- pkgs/by-name/cp/cpufetch/package.nix             |  9 +++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/cp/cpufetch/darwin-x86-sysctl.patch
+ pkgs/by-name/aw/aws-lc/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cp/cpufetch/darwin-x86-sysctl.patch b/pkgs/by-name/cp/cpufetch/darwin-x86-sysctl.patch
-new file mode 100644
-index 000000000000..a5644516fd5c
---- /dev/null
-+++ b/pkgs/by-name/cp/cpufetch/darwin-x86-sysctl.patch
-@@ -0,0 +1,11 @@
-+--- a/Makefile
-++++ b/Makefile
-+@@ -30,7 +30,7 @@
-+ 			HEADERS += $(SRC_DIR)freq/freq.h
-+ 			CFLAGS += -pthread
-+ 		endif
-+-		ifeq ($(os), FreeBSD)
-++		ifneq (,$(filter $(os),FreeBSD Darwin))
-+ 			SOURCE += $(SRC_COMMON)sysctl.c
-+ 			HEADERS += $(SRC_COMMON)sysctl.h
-+ 		endif
-diff --git a/pkgs/by-name/cp/cpufetch/package.nix b/pkgs/by-name/cp/cpufetch/package.nix
-index 9ccd5a422957..cd046f27b87a 100644
---- a/pkgs/by-name/cp/cpufetch/package.nix
-+++ b/pkgs/by-name/cp/cpufetch/package.nix
-@@ -20,6 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
-     installShellFiles
-   ];
+diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+index 82c9506c9ca5..1a41182017bd 100644
+--- a/pkgs/by-name/aw/aws-lc/package.nix
++++ b/pkgs/by-name/aw/aws-lc/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-lc";
+-  version = "1.69.0";
++  version = "5.0.0";
  
-+  # Upstream Makefile bug: for x86 builds, sysctl.c is only added to
-+  # SOURCE on FreeBSD even though cpuid.c calls get_sys_info_by_name
-+  # (defined there) on darwin too. Without this the x86_64-darwin
-+  # build fails to link with "Undefined symbols: _get_sys_info_by_name".
-+  # Widen the conditional to cover Darwin alongside FreeBSD.
-+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-+    ./darwin-x86-sysctl.patch
-+  ];
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-lc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ykpPbMONAJK6rEANOn0O7JfIkXPSoPXs1Zr4Bv+eXqQ=";
++    hash = "sha256-Dvy6mzEfKgimxCGp7q2fPk9urBMJMU6gZmaZXwdZfWw=";
+   };
+ 
+   outputs = [
+@@ -47,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
++  postInstall = ''
++    moveToOutput lib/crypto/cmake "$dev"
++    moveToOutput lib/ssl/cmake "$dev"
++  '';
 +
-   installPhase = ''
-     runHook preInstall
- 
+   env.NIX_CFLAGS_COMPILE = toString (
+     lib.optionals stdenv.cc.isGNU [
+       # Needed with GCC 12 but breaks on darwin (with clang)
