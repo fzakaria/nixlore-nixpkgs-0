@@ -1,52 +1,34 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/78] gnupatch: enable strictDeps
-Date: Sun, 14 Jun 2026 05:42:35 +0000
-Message-ID: <531560@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/78] python3Packages.pysdl3: add alfarel as maintainer
+Date: Sun, 14 Jun 2026 05:42:36 +0000
+Message-ID: <531560.patch.6e189364b442@nixpkgs.nixlore.dev>
+In-Reply-To: <531560@nixpkgs.nixlore.dev>
+References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/6e189364b4429ff27a18ee842005227fb66c5efd
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of <https://github.com/NixOS/nixpkgs/issues/178468>.
-
-the output is bit-for-bit identical before and after this change (tested both x86_64-linux `pkgs.gnupatch` and `pkgsMusl.gnupatch`).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531560
-base-commit: 2fe43d6e3f24a97ba3802babe4e0278190e2685f
+ pkgs/development/python-modules/pysdl3/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
+index dbe183eb4368..25e3c848e5b0 100644
+--- a/pkgs/development/python-modules/pysdl3/default.nix
++++ b/pkgs/development/python-modules/pysdl3/default.nix
+@@ -96,7 +96,10 @@ buildPythonPackage rec {
+     description = "Pure Python wrapper for SDL3";
+     homepage = "https://github.com/Aermoss/PySDL3";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ jansol ];
++    maintainers = with lib.maintainers; [
++      jansol
++      alfarel
++    ];
+     platforms = [
+       "aarch64-linux"
+       "x86_64-linux"
