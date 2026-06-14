@@ -1,19 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.19.1 -> 15.22.0
-Date: Sun, 14 Jun 2026 18:52:17 +0000
-Message-ID: <531335.r4493402835@nixpkgs.nixlore.dev>
-In-Reply-To: <531335@nixpkgs.nixlore.dev>
-References: <531335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl: modernize
+Date: Sun, 14 Jun 2026 18:54:17 +0000
+Message-ID: <531185.r4493404977@nixpkgs.nixlore.dev>
+In-Reply-To: <531185@nixpkgs.nixlore.dev>
+References: <531185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531335#pullrequestreview-4493402835
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531185#pullrequestreview-4493404977
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reviewed-by: andir <andir@users.noreply.github.com>
