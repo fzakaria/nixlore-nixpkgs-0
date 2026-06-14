@@ -1,55 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "d1BG" <d1BG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rs-reticulum: 1.0.0 -> 1.0.1
-Date: Sun, 14 Jun 2026 12:00:36 +0000
-Message-ID: <531594.c4701676233@nixpkgs.nixlore.dev>
-In-Reply-To: <531594@nixpkgs.nixlore.dev>
-References: <531594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frzscr: init at 1.1.0
+Date: Sun, 14 Jun 2026 12:03:57 +0000
+Message-ID: <531610.c4701684227@nixpkgs.nixlore.dev>
+In-Reply-To: <531610@nixpkgs.nixlore.dev>
+References: <531610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531594#issuecomment-4701676233
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531610#issuecomment-4701684227
+X-GitHub-Login: d1BG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hi, im quite concerned that this software is just a little too small for `nixpkgs` packaging, per [our guide](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package)
+> 
+> > How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 531594`
-Commit: [`081d077cc53722a444f005cc595e7f8472059bd7`](https://github.com/NixOS/nixpkgs/commit/081d077cc53722a444f005cc595e7f8472059bd7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/081d077cc53722a444f005cc595e7f8472059bd7..pull/531594/head))
-Merge: [`774f51dd8e17d031f0f60d78ee9f69d834b3f079`](https://github.com/NixOS/nixpkgs/commit/774f51dd8e17d031f0f60d78ee9f69d834b3f079)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27497479731/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rs-lxmf
-- rs-reticulum
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rs-lxmf
-- rs-reticulum
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- rs-lxmf
-- rs-reticulum
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- rs-lxmf
-- rs-reticulum
+That's fair, I think a package like that would be helpful for window manager users who prefer making their own scripts, tho I do have to admit that the software I'm packaging is not popular. The final decision for adding it in `nixpkgs` sits with yall.
