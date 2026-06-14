@@ -1,126 +1,73 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "myuron" <myuron.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] sublime: drop
-Date: Sun, 14 Jun 2026 00:12:41 +0000
-Message-ID: <531500.patch.5cf4258201a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] vimPlugins.pantran-nvim: init at 0-unstable-2025-04-07
+Date: Sun, 14 Jun 2026 00:12:42 +0000
+Message-ID: <531500.patch.47119c56edb3@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/5cf4258201a6f4d2dbae94b2274daa10897c4ca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/47119c56edb3ccf3a4f2014cd5acfd81d41961fa
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/potamides/pantran.nvim
 ---
- pkgs/by-name/su/sublime/package.nix | 88 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 88 deletions(-)
- delete mode 100644 pkgs/by-name/su/sublime/package.nix
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../applications/editors/vim/plugins/overrides.nix |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 3 files changed, 19 insertions(+)
 
-diff --git a/pkgs/by-name/su/sublime/package.nix b/pkgs/by-name/su/sublime/package.nix
-deleted file mode 100644
-index 071b89b45353..000000000000
---- a/pkgs/by-name/su/sublime/package.nix
-+++ /dev/null
-@@ -1,88 +0,0 @@
--{
--  fetchurl,
--  lib,
--  stdenv,
--  glib,
--  libx11,
--  cairo,
--  gtk2,
--  makeDesktopItem,
--}:
--let
--  libPath = lib.makeLibraryPath [
--    glib
--    libx11
--    gtk2
--    cairo
--  ];
--in
--
--stdenv.mkDerivation rec {
--  pname = "sublimetext";
--  version = "2.0.2";
--
--  src =
--    if stdenv.hostPlatform.system == "i686-linux" then
--      fetchurl {
--        name = "sublimetext-${version}.tar.bz2";
--        urls = [
--          "http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%20${version}.tar.bz2"
--          "https://download.sublimetext.com/Sublime%20Text%20${version}.tar.bz2"
--        ];
--        sha256 = "026g5mppk28lzzzn9ibykcqkrd5msfmg0sc0z8w8jd7v3h28wcq7";
--      }
--    else
--      fetchurl {
--        name = "sublimetext-${version}.tar.bz2";
--        urls = [
--          "http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%20${version}.tar.bz2"
--          "https://download.sublimetext.com/Sublime%20Text%20${version}%20x64.tar.bz2"
--        ];
--        sha256 = "115b71nbv9mv8cz6bkjwpbdf2ywnjc1zy2d3080f6ck4sqqfvfh1";
--      };
--  buildCommand = ''
--    tar xvf ${src}
--    mkdir -p $out/bin
--    mv Sublime* $out/sublime
--    ln -s $out/sublime/sublime_text $out/bin/sublime
--    ln -s $out/sublime/sublime_text $out/bin/sublime2
--
--    echo ${libPath}
--    patchelf \
--      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      --set-rpath ${libPath}:${lib.getLib stdenv.cc.cc}/lib${lib.optionalString stdenv.hostPlatform.is64bit "64"} \
--      $out/sublime/sublime_text
--
--    mkdir -p $out/share/icons
--
--    for x in $(ls $out/sublime/Icon); do
--      mkdir -p $out/share/icons/hicolor/$x/apps
--      cp -v $out/sublime/Icon/$x/* $out/share/icons/hicolor/$x/apps
--    done
--
--    ln -sv "${desktopItem}/share/applications" $out/share
--  '';
--
--  desktopItem = makeDesktopItem {
--    name = "sublime2";
--    exec = "sublime2 %F";
--    comment = meta.description;
--    desktopName = "Sublime Text";
--    genericName = "Text Editor";
--    categories = [
--      "TextEditor"
--      "Development"
--    ];
--    icon = "sublime_text";
--  };
--
--  meta = {
--    description = "Sophisticated text editor for code, markup and prose";
--    license = lib.licenses.unfree;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = [
--      "x86_64-linux"
--      "i686-linux"
--    ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 244fbb2fdfa1..f12e6e5906fb 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2072,6 +2072,7 @@ mapAliases {
-   stremio = throw "'stremio' has been removed as it depended on the vulnerable and outdated qt5 webengine. On Linux, consider using 'stremio-linux-shell' instead."; # Added 2026-02-11
-   stringsWithDeps = warnAlias "'stringsWithDeps' has been removed from pkgs, use `lib.stringsWithDeps` instead" lib.stringsWithDeps; # Added 2025-10-30
-   subberthehut = throw "'subberthehut' has been removed as it was unmaintained upstream"; # Added 2025-05-17
-+  sublime = throw "'sublime' (version 2) has been removed as it was unmaintained and broken. Consider using 'sublime3' or 'sublime4' instead."; # Added 2026-06-13
-   sublime-music = throw "`sublime-music` has been removed because upstream has announced it is no longer maintained. Upstream suggests using `supersonic` instead."; # Added 2025-09-20
-   substituteAll = throw "`substituteAll` has been removed. Use `replaceVars` instead."; # Added 2025-05-23
-   substituteAllFiles = throw "`substituteAllFiles` has been removed. Use `replaceVars` for each file instead."; # Added 2025-05-23
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 65faa0676f7c..bfde5100281c 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -14643,6 +14643,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  pantran-nvim = buildVimPlugin {
++    pname = "pantran.nvim";
++    version = "0-unstable-2025-04-07";
++    src = fetchFromGitHub {
++      owner = "potamides";
++      repo = "pantran.nvim";
++      rev = "b87c3ae48cba4659587fb75abd847e5b7a7c9ca0";
++      hash = "sha256-b4odpXwh+BmFsK5v3HmSWG43FA+ygOAPU+qFNy6vWDU=";
++    };
++    meta.homepage = "https://github.com/potamides/pantran.nvim/";
++    meta.license = getLicenseFromSpdxId "MIT";
++    meta.hydraPlatforms = [ ];
++  };
++
+   papercolor-theme = buildVimPlugin {
+     pname = "papercolor-theme";
+     version = "1.0-unstable-2024-03-12";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index d94ebe53b78b..28890b26907e 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3737,6 +3737,10 @@ assertNoAdditions {
+     dependencies = [ self.nui-nvim ];
+   };
+ 
++  pantran-nvim = super.pantran-nvim.overrideAttrs {
++    runtimeDeps = [ curl ];
++  };
++
+   parpar-nvim = super.parpar-nvim.overrideAttrs {
+     dependencies = with self; [
+       nvim-parinfer
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index d813e9230d58..aa0ff553697b 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1044,6 +1044,7 @@ https://github.com/wbthomason/packer.nvim/,,
+ https://github.com/drewtempelmeyer/palenight.vim/,,
+ https://github.com/JoosepAlviste/palenightfall.nvim/,,
+ https://github.com/roobert/palette.nvim/,,
++https://github.com/potamides/pantran.nvim/,,
+ https://github.com/NLKNguyen/papercolor-theme/,,
+ https://github.com/pappasam/papercolor-theme-slim/,,
+ https://github.com/dundalek/parpar.nvim/,,
