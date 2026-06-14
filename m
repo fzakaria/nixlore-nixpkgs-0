@@ -1,50 +1,75 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Dan Xin" <davinci42.cn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
-Date: Sun, 14 Jun 2026 06:18:52 +0000
-Message-ID: <531569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
+Date: Sun, 14 Jun 2026 06:18:53 +0000
+Message-ID: <531569.patch.b4cf3a59449a@nixpkgs.nixlore.dev>
+In-Reply-To: <531569@nixpkgs.nixlore.dev>
+References: <531569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569/commits/b4cf3a59449aa3f0fde388c73fe57fac2af21b6b
 X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/531551
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531569
-base-commit: 109937ebafa7ee48bc6b95b74288634f8579988b
+ .../fix-rand-0.9-sanakirja-imports.patch      | 19 -------------------
+ pkgs/by-name/pi/pijul/package.nix             | 11 ++++++-----
+ 2 files changed, 6 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
+
+diff --git a/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch b/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
+deleted file mode 100644
+index 17f34d5d3f43..000000000000
+--- a/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/src/commands/git.rs
+-+++ b/src/commands/git.rs
+-@@ -1,6 +1,7 @@
+- use anyhow::bail;
+- use clap::{Parser, ValueHint};
+- use libpijul::pristine::*;
+-+use ::sanakirja::RootPageMut as _;
+- use libpijul::*;
+- use log::{debug, error, info, trace};
+- use std::collections::{BTreeMap, BTreeSet, HashSet};
+-@@ -564,7 +565,7 @@
+-                                     tmp_path.pop();
+-                                     use rand::Rng;
+-                                     let s: String = rand::thread_rng()
+--                                        .sample_iter(&rand::distributions::Alphanumeric)
+-+                                        .sample_iter(&rand::distr::Alphanumeric)
+-                                         .take(30)
+-                                         .map(|x| x as char)
+-                                         .collect();
+diff --git a/pkgs/by-name/pi/pijul/package.nix b/pkgs/by-name/pi/pijul/package.nix
+index 7252cb7eec97..6cec25019d44 100644
+--- a/pkgs/by-name/pi/pijul/package.nix
++++ b/pkgs/by-name/pi/pijul/package.nix
+@@ -14,18 +14,19 @@
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++
+   pname = "pijul";
+-  version = "1.0.0-beta.11";
++  version = "1.0.0-beta.14";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) version pname;
+-    hash = "sha256-+rMMqo2LBYlCFQJv8WFCSEJgDUbMi8DnVDKXIWm3tIk=";
++    hash = "sha256-Ex8fCIcif2lmZ3ytLARwgGzEeq6GB2NDvwd96niDKbQ=";
+   };
+ 
+-  cargoHash = "sha256-IhArTiReUdj49bA+XseQpOiszK801xX5LdLj8vXD8rs=";
+-
+-  patches = [ ./fix-rand-0.9-sanakirja-imports.patch ];
++  cargoHash = "sha256-yPzDzfD+QdhAXdyvzDV1z9HDe1mwF9cRCsliejr8H88=";
+ 
++  # Tests require a TTY, which the Nix sandbox does not provide.
+   doCheck = false;
+   nativeBuildInputs = [
+     installShellFiles
