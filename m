@@ -1,63 +1,40 @@
 From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python3Packages.langchain-mistralai: 1.1.4 -> 1.1.5
-Date: Sun, 14 Jun 2026 22:27:48 +0000
-Message-ID: <531801.patch.d0f9f2f1074d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python3Packages.langchain-openai: 1.2.1 -> 1.3.2
+Date: Sun, 14 Jun 2026 22:27:49 +0000
+Message-ID: <531801.patch.c89b0632fc0f@nixpkgs.nixlore.dev>
 In-Reply-To: <531801@nixpkgs.nixlore.dev>
 References: <531801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801/commits/d0f9f2f1074d9d361dcc62a4964881fb3f033ddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801/commits/c89b0632fc0ffd1dc2bae917861ca93bf64ca1c6
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../langchain-mistralai/default.nix               | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/langchain-openai/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-mistralai/default.nix b/pkgs/development/python-modules/langchain-mistralai/default.nix
-index 33a6e24975b0..4251d4ef13e6 100644
---- a/pkgs/development/python-modules/langchain-mistralai/default.nix
-+++ b/pkgs/development/python-modules/langchain-mistralai/default.nix
-@@ -22,19 +22,20 @@
-   gitUpdater,
- }:
+diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
+index 26605b6b4ec3..80514602546c 100644
+--- a/pkgs/development/python-modules/langchain-openai/default.nix
++++ b/pkgs/development/python-modules/langchain-openai/default.nix
+@@ -33,14 +33,15 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "langchain-mistralai";
--  version = "1.1.4";
-+  version = "1.1.5";
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain-openai";
+-  version = "1.2.1";
++  version = "1.3.2";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
--    tag = "langchain-mistralai==${version}";
--    hash = "sha256-52qgkr9oem4jFGNWvoC3wb0WR2z9yhglqA8sJHIhtbs=";
-+    tag = "langchain-mistralai==${finalAttrs.version}";
-+    hash = "sha256-lWhFFPEGNKUVmYC48MtyNZjgujfQRwUKR4bzZEvr5DQ=";
+     tag = "langchain-openai==${finalAttrs.version}";
+-    hash = "sha256-0EmL+Ptuvu8CWaqeV9DJnRwstCkxo+XJxzgmPdU/VmA=";
++    hash = "sha256-VmGbfciQlKBYgyUhFLUVzZaYSpEcK2pRokvsWrFpxaM=";
    };
  
--  sourceRoot = "${src.name}/libs/partners/mistralai";
-+  sourceRoot = "${finalAttrs.src.name}/libs/partners/mistralai";
- 
-   build-system = [ hatchling ];
- 
-@@ -75,7 +76,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${src.tag}";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
-     description = "Build LangChain applications with mistralai";
-     homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/mistralai";
-     license = lib.licenses.mit;
-@@ -83,4 +84,4 @@ buildPythonPackage rec {
-       lib.maintainers.sarahec
-     ];
-   };
--}
-+})
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
