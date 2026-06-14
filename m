@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daniel Snider" <daniel.snider@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/78] python3Packages.torchio: 1.2.0 -> 1.2.1
-Date: Sun, 14 Jun 2026 05:43:10 +0000
-Message-ID: <531560.patch.de0b8778777c@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/78] blackfire: 2.29.7 -> 2026.6.0
+Date: Sun, 14 Jun 2026 05:43:11 +0000
+Message-ID: <531560.patch.f1ddb60c45be@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/de0b8778777c94355f690a5e1764b8c73290ad07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/f1ddb60c45beb91a8b9e28eaa6cc21d766bf05a9
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torchio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bl/blackfire/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
-index dae3f9f232a2..8f81347ae7d0 100644
---- a/pkgs/development/python-modules/torchio/default.nix
-+++ b/pkgs/development/python-modules/torchio/default.nix
-@@ -37,14 +37,14 @@
+diff --git a/pkgs/by-name/bl/blackfire/package.nix b/pkgs/by-name/bl/blackfire/package.nix
+index 923a0e46d950..0652939fdc29 100644
+--- a/pkgs/by-name/bl/blackfire/package.nix
++++ b/pkgs/by-name/bl/blackfire/package.nix
+@@ -11,7 +11,7 @@
  
- buildPythonPackage rec {
-   pname = "torchio";
--  version = "1.2.0";
-+  version = "1.2.1";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "blackfire";
+-  version = "2.29.7";
++  version = "2026.6.0";
  
-   src = fetchFromGitHub {
-     owner = "TorchIO-project";
-     repo = "torchio";
-     tag = "v${version}";
--    hash = "sha256-GFHTVBt77zcJ3YSldHCpHCPG1MINpvAZWVibRfJRoWk=";
-+    hash = "sha256-v9mAtwyglY5PsszrIzGSZJ+eEK3ED3v0slai7Vz9WjA=";
-   };
+   src =
+     passthru.sources.${stdenv.hostPlatform.system}
+@@ -60,23 +60,23 @@ stdenv.mkDerivation rec {
+     sources = {
+       "x86_64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_amd64.deb";
+-        sha256 = "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
++        hash = "sha256-JPhh7LNiLZXLN5iycNobZ/uJQjOhKqqYSw9P78+/BKk=";
+       };
+       "i686-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_i386.deb";
+-        sha256 = "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
++        hash = "sha256-uoqUDJ/bexqaRlf5Y692OGm91W1ErlS8Q8/l9MlsHwU=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire/blackfire_${version}_arm64.deb";
+-        sha256 = "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=";
++        hash = "sha256-kL9s17Bnt8UYj3IiX2b7e3OWSsRLq5TSzdK6OdByD40=";
+       };
+       "aarch64-darwin" = fetchurl {
+         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_arm64.pkg.tar.gz";
+-        sha256 = "TvxIm4plE7nnTIkJNfCzxzr2r0B2Aqlxdveb1M+sqL4=";
++        hash = "sha256-p9D87uaDVu25SG4cclmzaq9oKaFDlIy8/XLx3rHuIQ4=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://packages.blackfire.io/blackfire/${version}/blackfire-darwin_amd64.pkg.tar.gz";
+-        sha256 = "oNDNIPBqvaARz9W967bxuvo2bpPORiHci3sryGqznsU=";
++        hash = "sha256-ppCSvk259NNlujl9olyRlmwRdNbLu/uRs+gq71S79B8=";
+       };
+     };
  
-   build-system = [
