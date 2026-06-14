@@ -1,24 +1,71 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] run0-sudo-shim: init at 1.3.1
-Date: Sun, 14 Jun 2026 17:55:25 +0000
-Message-ID: <531733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] run0-sudo-shim: init at 1.3.1
+Date: Sun, 14 Jun 2026 17:55:26 +0000
+Message-ID: <531733.patch.e8804fa6d305@nixpkgs.nixlore.dev>
+In-Reply-To: <531733@nixpkgs.nixlore.dev>
+References: <531733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531733/commits/e8804fa6d305bcc13cdaa195716da4198bacd30d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531037.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Grimmauld <Grimmauld@grimmauld.de>
+(cherry picked from commit f80687b86b737fc18f7260c238626985ba746faa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531733
-base-commit: 7380c6a1fdda8029f2a8f9465b2609ea17fee336
+ pkgs/by-name/ru/run0-sudo-shim/package.nix | 44 ++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/ru/run0-sudo-shim/package.nix
+
+diff --git a/pkgs/by-name/ru/run0-sudo-shim/package.nix b/pkgs/by-name/ru/run0-sudo-shim/package.nix
+new file mode 100644
+index 000000000000..fe131cb291b2
+--- /dev/null
++++ b/pkgs/by-name/ru/run0-sudo-shim/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  coreutils,
++  polkit-stdin-agent,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "run0-sudo-shim";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "LordGrimmauld";
++    repo = "run0-sudo-shim";
++    tag = finalAttrs.version;
++    hash = "sha256-QkDoEBgcWh/eKX8jxctMNEy08Sf8kpxXFhWbsygTWz8=";
++  };
++
++  cargoHash = "sha256-ly2e2x1Z1XEXblGqWi+/r5q2FmvpekVfzGVGm+S1xio=";
++
++  __structuredAttrs = true;
++
++  env = {
++    POLKIT_STDIN_AGENT = lib.getExe polkit-stdin-agent;
++    TRUE = lib.getExe' coreutils "true";
++  };
++
++  postInstall = ''
++    ln -s $out/bin/run0-sudo-shim $out/bin/sudo
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Shim for the sudo command that utilizes run0";
++    changelog = "https://github.com/LordGrimmauld/run0-sudo-shim/releases/tag/${finalAttrs.version}";
++    mainProgram = "sudo";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      zimward
++    ];
++  };
++})
