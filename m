@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_gpaste:_45.3_=E2=86=92_45.?= =?utf-8?q?5?=
-Date: Sun, 14 Jun 2026 00:50:09 +0000
-Message-ID: <531510@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gpaste:_45.3_=E2=86=92_45.5?=
+Date: Sun, 14 Jun 2026 00:50:10 +0000
+Message-ID: <531510.patch.4e795915a9c0@nixpkgs.nixlore.dev>
+In-Reply-To: <531510@nixpkgs.nixlore.dev>
+References: <531510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531510/commits/4e795915a9c0802eab75669283d7e306973971b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #526489.
+Adds GNOME 50 support.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b88091931b9a6c2993cd8aa98051909b790421df)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531510
-base-commit: d09f2e5c1bddd4b391cfc56d10f9c5328169d6a2
+ pkgs/by-name/gp/gpaste/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpaste/package.nix b/pkgs/by-name/gp/gpaste/package.nix
+index f71819236b18..3935301cd1b7 100644
+--- a/pkgs/by-name/gp/gpaste/package.nix
++++ b/pkgs/by-name/gp/gpaste/package.nix
+@@ -20,11 +20,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpaste";
+-  version = "45.3";
++  version = "45.5";
+ 
+   src = fetchurl {
+     url = "https://www.imagination-land.org/files/gpaste/GPaste-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UU8pw7bqEwg2Vh7S6GTx8swI/2IhlwjQgkGNZCzoMwc=";
++    hash = "sha256-seoPqmec9F4/zwmLjpAOUBBIVvLbFRMVPZ3jcloRrZE=";
+   };
+ 
+   patches = [
+@@ -36,10 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace src/libgpaste/gpaste/gpaste-settings.c \
+       --subst-var-by gschemasCompiled ${glib.makeSchemaPath (placeholder "out") "${finalAttrs.pname}-${finalAttrs.version}"}
+-
+-    substituteInPlace src/gnome-shell/metadata.json.in --replace-fail \
+-      '"shell-version": [ "45", "46", "47", "48" ],' \
+-      '"shell-version": [ "45", "46", "47", "48", "49" ],'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -90,5 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.linux;
+     teams = [ lib.teams.gnome ];
++    maintainers = with lib.maintainers; [ fabiob ];
+   };
+ })
