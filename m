@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.9.14 -> 0.9.19
-Date: Sun, 14 Jun 2026 16:49:34 +0000
-Message-ID: <531717.patch.82f3df028af5@nixpkgs.nixlore.dev>
-In-Reply-To: <531717@nixpkgs.nixlore.dev>
-References: <531717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.victron-mqtt: 2026.6.1 -> 2026.6.4
+Date: Sun, 14 Jun 2026 16:50:14 +0000
+Message-ID: <531697.merged.1781455814@nixpkgs.nixlore.dev>
+In-Reply-To: <531697@nixpkgs.nixlore.dev>
+References: <531697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531717/commits/82f3df028af5e4e97e7338fd477b5728b0d27cdc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531697
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66c6ebbf0025be7673d46b0b4306a044e39ba68a)
----
- pkgs/by-name/xf/xfr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index 05a371c6fcd8..f97c448f967c 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.9.14";
-+  version = "0.9.19";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6+kjpa6zgCXjXK1s3VrOksXFyLAbnqkNOhD50r5zyMA=";
-+    hash = "sha256-O6jfK3oHzimmOsUPX7eeZmm1dPNIl98RxLrg+yiEJlo=";
-   };
- 
--  cargoHash = "sha256-U/XOlUo/zHsZCPW6lG87BKaM7xSQgineO2rH+JBx6x4=";
-+  cargoHash = "sha256-c6TYOGJN7HAzi+vibK30foBtDQN3EnBFt4YrvAnApoY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Merged into master as 543a37d1a1d8e8aa89de1e7ea40c51e9f1bb8274.
