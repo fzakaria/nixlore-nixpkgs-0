@@ -1,30 +1,51 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torchao: disable failing test on darwin (unknown FP type)
-Date: Sun, 14 Jun 2026 20:43:13 +0000
-Message-ID: <531783.patch.48e6d9662e37@nixpkgs.nixlore.dev>
-In-Reply-To: <531783@nixpkgs.nixlore.dev>
-References: <531783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.13.3 -> 6.14.4
+Date: Sun, 14 Jun 2026 20:43:57 +0000
+Message-ID: <531755.c4702996138@nixpkgs.nixlore.dev>
+In-Reply-To: <531755@nixpkgs.nixlore.dev>
+References: <531755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531783/commits/48e6d9662e373c29ea961b8978306cb1d55a1e5c
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531755#issuecomment-4702996138
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torchao/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/torchao/default.nix b/pkgs/development/python-modules/torchao/default.nix
-index 3edd4c19fe7e..ae20677483af 100644
---- a/pkgs/development/python-modules/torchao/default.nix
-+++ b/pkgs/development/python-modules/torchao/default.nix
-@@ -325,6 +325,7 @@ buildPythonPackage (finalAttrs: {
- 
-     # TypeError: Trying to convert Float8_e4m3fn to the MPS backend but it does not have support for that dtype.
-     "test/quantization/quantize_/workflows/float8/test_float8_tensor.py"
-+    "test/test_low_bit_optim.py::TestOptim::test_subclass_appearance_dtype_subclass2_device_mps"
- 
-     # AssertionError: Torch not compiled with CUDA enabled
-     "test/integration/test_integration.py"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531755`
+Commit: [`35e79ff0c92e267c85c2850ee9744098660b3fe7`](https://github.com/NixOS/nixpkgs/commit/35e79ff0c92e267c85c2850ee9744098660b3fe7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35e79ff0c92e267c85c2850ee9744098660b3fe7..pull/531755/head))
+Merge: [`2ae3b68390e4c3159f57700d17fefda2aa4f66d8`](https://github.com/NixOS/nixpkgs/commit/2ae3b68390e4c3159f57700d17fefda2aa4f66d8)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/27511064807/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traccar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- traccar
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- traccar
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- traccar
