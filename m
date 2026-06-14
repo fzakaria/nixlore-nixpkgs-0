@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unityhub: 3.18.0 -> 3.18.2
-Date: Sun, 14 Jun 2026 01:05:54 +0000
-Message-ID: <531514.patch.37bca776d610@nixpkgs.nixlore.dev>
-In-Reply-To: <531514@nixpkgs.nixlore.dev>
-References: <531514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jewfetch: init at 0-unstable-2026-06-13
+Date: Sun, 14 Jun 2026 01:05:57 +0000
+Message-ID: <531475.c4700296004@nixpkgs.nixlore.dev>
+In-Reply-To: <531475@nixpkgs.nixlore.dev>
+References: <531475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531514/commits/37bca776d61047071f3c895bd085548b271dfedf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531475#issuecomment-4700296004
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unityhub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/salandarman/jewfetch/blob/main/README.md
 
-diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
-index 6f4b55e58262..d183faafb7a6 100644
---- a/pkgs/by-name/un/unityhub/package.nix
-+++ b/pkgs/by-name/un/unityhub/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "unityhub";
--  version = "3.18.0";
-+  version = "3.18.2";
- 
-   src = fetchurl {
-     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${version}-amd64.deb";
--    hash = "sha256-JDkmF8ANvW0j5L+92prUcVFqDbUGXkxxUZPjtOqwDlk=";
-+    hash = "sha256-4sluuD2g70X98N6Pk9lpC//IFpePpHZf/mowDbh0S8g=";
-   };
- 
-   nativeBuildInputs = [
+Not acceptable.
