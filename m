@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ginfuru.better-solarized: init at 0.10.9
-Date: Sat, 13 Jun 2026 17:21:27 +0000
-Message-ID: <483384.merged.1781371287@nixpkgs.nixlore.dev>
-In-Reply-To: <483384@nixpkgs.nixlore.dev>
-References: <483384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scx-loader: init scx-loader at 1.1.1
+Date: Sun, 14 Jun 2026 01:55:29 +0000
+Message-ID: <483360.c4700393104@nixpkgs.nixlore.dev>
+In-Reply-To: <483360@nixpkgs.nixlore.dev>
+References: <483360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483384
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483360#issuecomment-4700393104
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09b60edbc4094a166afc488de13caf0168cd1f3e.
+Hello, it looks like this have been done in https://github.com/NixOS/nixpkgs/pull/523462, so I'm going to close this.
+
+Thank you for the work and time you put into this.
