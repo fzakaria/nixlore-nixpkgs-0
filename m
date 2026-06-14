@@ -1,38 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux/generate-config: disallow conflicting answers on choice questions
-Date: Sun, 14 Jun 2026 10:09:31 +0000
-Message-ID: <531605.patch.09476e6bdd0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux/common-config: adjust preempt settings to avoid conflicts
+Date: Sun, 14 Jun 2026 10:09:32 +0000
+Message-ID: <531605.patch.143dd2e587f0@nixpkgs.nixlore.dev>
 In-Reply-To: <531605@nixpkgs.nixlore.dev>
 References: <531605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531605/commits/09476e6bdd0d7327d7b41e683a3ee7520ce05346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531605/commits/143dd2e587f0ff3ec29c467f9f5f9891d1067062
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are order dependent and also wrong and bad and no.
+The only difference on all vanilla kernels across {aarch64,x86_64}-linux
+is that aarch64-linux 6.18 gets PREEMPT_LAZY consistently.
 ---
- pkgs/os-specific/linux/kernel/generate-config.pl | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-index 57d3ab739cb6..18d1f2150562 100644
---- a/pkgs/os-specific/linux/kernel/generate-config.pl
-+++ b/pkgs/os-specific/linux/kernel/generate-config.pl
-@@ -100,7 +100,13 @@ sub runConfig {
-             elsif ($line =~ /choice\[(.*)\]: ###$/) {
-                 my $answer = "";
-                 foreach my $name (keys %choices) {
--                    $answer = $choices{$name} if ($answers{$name} || "") eq "y";
-+                    if (($answers{$name} || "") eq "y") {
-+                        if ($answer eq "") {
-+                            $answer = $choices{$name};
-+                        } else {
-+                            die "conflicting answers!"
-+                        }
-+                    }
-                 }
-                 print STDERR "CHOICE: $1, ANSWER: $answer\n" if $debug;
-                 print OUT "$answer\n" if $1 =~ /-/;
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index f89fa487bfe2..91bea44bf1a7 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1420,13 +1420,10 @@ let
+         DRM_AMDGPU_USERPTR = yes;
+ 
+         # We want to prefer PREEMPT_LAZY when available, and fall back on PREEMPT_VOLUNTARY.
+-        # It just so happens that kconfig asks for PREEMPT_LAZY first, so doing it like this
+-        # does what we want.
+-        # FIXME: This is stupid and bad.
+-        # See: https://github.com/torvalds/linux/commit/7dadeaa6e851e7d67733f3e24fc53ee107781d0f
++        # The version cutoff is arbitrary, the real cutoff is somewhere around 6.13 depending on target.
+         PREEMPT = no;
+-        PREEMPT_LAZY = option yes;
+-        PREEMPT_VOLUNTARY = option yes;
++        PREEMPT_LAZY = whenAtLeast "6.18" yes;
++        PREEMPT_VOLUNTARY = whenOlder "6.18" yes;
+ 
+         X86_AMD_PLATFORM_DEVICE = lib.mkIf stdenv.hostPlatform.isx86 yes;
+         X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
