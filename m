@@ -1,15 +1,27 @@
-From: "Lubsch" <Lubsch@users.noreply.github.com>
+From: "d18g" <d18g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-patina: init at 1.7.0
-Date: Sun, 14 Jun 2026 06:22:37 +0000
-Message-ID: <530825.c4700911411@nixpkgs.nixlore.dev>
-In-Reply-To: <530825@nixpkgs.nixlore.dev>
-References: <530825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Module system types.attrTag implement declaration info in options
+Date: Sun, 14 Jun 2026 06:38:53 +0000
+Message-ID: <531031.rc3409127839@nixpkgs.nixlore.dev>
+In-Reply-To: <531031.rc3408528081@nixpkgs.nixlore.dev>
+References: <531031@nixpkgs.nixlore.dev> <531031.rc3408528081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530825#issuecomment-4700911411
-X-GitHub-Login: Lubsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531031#discussion_r3409127839
+X-GitHub-Login: d18g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the feedback! Just pushed the suggested changes.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -1140,6 +1140,28 @@ rec {
+> [...]
+> +        if tagsWithSubModules == { } then null else [ tagsWithSubModules ];
+> +      substSubModules =
+> +        allWrappedModules:
+> +        let
+> +          tagsWithNewTypes = zipAttrsWith (tag: mods: tags.${tag}.type.substSubModules (lib.flatten mods)) (
+> +            concatMap (
+> +              { _file, imports }:
+> +              map (mapAttrs (tag: mods: (map (lib.setDefaultModuleLocation _file) mods))) imports
+
+I applied you suggestions
