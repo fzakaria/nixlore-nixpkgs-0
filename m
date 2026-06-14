@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.karousel: 0.15 -> 0.17
-Date: Sun, 14 Jun 2026 08:41:43 +0000
-Message-ID: <531588.merged.1781426503@nixpkgs.nixlore.dev>
-In-Reply-To: <531588@nixpkgs.nixlore.dev>
-References: <531588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.libknot: 3.5.4 -> 3.5.5
+Date: Sun, 14 Jun 2026 08:42:20 +0000
+Message-ID: <531583.r4492654366@nixpkgs.nixlore.dev>
+In-Reply-To: <531583@nixpkgs.nixlore.dev>
+References: <531583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531588
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531583#pullrequestreview-4492654366
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78feeaaa2776840a59c2fe3a4c60eac1b76af0c9.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
