@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nu-lint: 1.1.2 -> 1.2.1
-Date: Sun, 14 Jun 2026 03:38:01 +0000
-Message-ID: <529367.merged.1781408281@nixpkgs.nixlore.dev>
-In-Reply-To: <529367@nixpkgs.nixlore.dev>
-References: <529367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/syncthing: fix defaults config and use PATCH for settings
+Date: Sun, 14 Jun 2026 05:45:38 +0000
+Message-ID: <529449.c4700838291@nixpkgs.nixlore.dev>
+In-Reply-To: <529449@nixpkgs.nixlore.dev>
+References: <529449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529367
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529449#issuecomment-4700838291
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc7e5db33e36df6d1eb779cd00375528b572c2d.
+I don't think so. As I said, with immutable settings, it'd be easy to reach a broken state of the settings, as described in the linked iasues. I am open though to ideas that will change the complete design of this module such that mutable or immutable settings could be used, without allowing either of them to break the config.
