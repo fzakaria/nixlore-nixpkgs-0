@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bencode-py: migrate to pyproject
-Date: Sun, 14 Jun 2026 13:30:57 +0000
-Message-ID: <528730.merged.1781443857@nixpkgs.nixlore.dev>
-In-Reply-To: <528730@nixpkgs.nixlore.dev>
-References: <528730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jan: 0.7.9 -> 0.8.2
+Date: Sun, 14 Jun 2026 13:34:19 +0000
+Message-ID: <528605.r4492984082@nixpkgs.nixlore.dev>
+In-Reply-To: <528605@nixpkgs.nixlore.dev>
+References: <528605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528730
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528605#pullrequestreview-4492984082
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64651e60cd640628eb008d4cbb2c4e1128c91762.
+Approved.
+
+Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
