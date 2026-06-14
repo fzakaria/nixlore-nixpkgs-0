@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.zmod-simply-love: 5.8.1-april -> 5.8.1-march
-Date: Sun, 14 Jun 2026 11:10:48 +0000
-Message-ID: <531617.patch.65cca6fe19b9@nixpkgs.nixlore.dev>
-In-Reply-To: <531617@nixpkgs.nixlore.dev>
-References: <531617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsky-cli: 0.0.79 -> 0.0.81
+Date: Sun, 14 Jun 2026 11:11:18 +0000
+Message-ID: <531608.merged.1781435478@nixpkgs.nixlore.dev>
+In-Reply-To: <531608@nixpkgs.nixlore.dev>
+References: <531608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531617/commits/65cca6fe19b91d296a4bf3f595f4d80dc43abe3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531608
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix b/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-index 3d57f82120fa..609351057803 100644
---- a/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-+++ b/pkgs/by-name/it/itgmania/themes/zmod-simply-love.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zmod-simply-love";
--  version = "5.8.1-april";
-+  version = "5.8.1-march";
- 
-   src = fetchFromGitHub {
-     owner = "zarzob";
-     repo = "Simply-Love-SM5";
-     tag = finalAttrs.version;
--    hash = "sha256-4EkCR9M8xip2b8ddWyUIom2HM72Ba8KdVodIyc5h4p8=";
-+    hash = "sha256-v5UP6qQMCdkc+mZkLyZDd+VUMtNmQg5CokzTm0vsBpM=";
-   };
- 
-   postInstall = ''
+Merged into master as 8d995e70a63e14afac3fdff91f6d84e725910dbe.
