@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux/generate-config: disallow conflicting answers to choice questions
-Date: Sun, 14 Jun 2026 17:58:18 +0000
-Message-ID: <531605.merged.1781459898@nixpkgs.nixlore.dev>
-In-Reply-To: <531605@nixpkgs.nixlore.dev>
-References: <531605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emhash: 1.0.1 -> 1.1.0
+Date: Sun, 14 Jun 2026 17:58:56 +0000
+Message-ID: <531662.merged.1781459936@nixpkgs.nixlore.dev>
+In-Reply-To: <531662@nixpkgs.nixlore.dev>
+References: <531662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531605
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531662
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 5972e93d5b552307f30d3f9d5a493d8e0b2edf64.
+Merged into master as c46193bcc05bf68bb76f0dfa18479564b37f0e67.
