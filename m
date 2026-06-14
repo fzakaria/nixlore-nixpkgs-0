@@ -1,48 +1,151 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "avosirenfal" <avosirenfal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/58] staging-nixos merge for 2026-06-14
-Date: Sun, 14 Jun 2026 22:57:40 +0000
-Message-ID: <531808@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/58] nixos/fontconfig: add alias support
+Date: Sun, 14 Jun 2026 22:57:41 +0000
+Message-ID: <531808.patch.fa695d885eb6@nixpkgs.nixlore.dev>
+In-Reply-To: <531808@nixpkgs.nixlore.dev>
+References: <531808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531808/commits/fa695d885eb613113e9f95c3799948d3cbfb0c44
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531808
-base-commit: dad55b3b344a879d8210a6c1fa030af8767ff91c
+ nixos/modules/config/fonts/fontconfig.nix | 101 ++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+
+diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
+index 62214cacc101..74a931e8b0c5 100644
+--- a/nixos/modules/config/fonts/fontconfig.nix
++++ b/nixos/modules/config/fonts/fontconfig.nix
+@@ -127,6 +127,38 @@ let
+       </fontconfig>
+     '';
+ 
++  # user defined font aliases
++  # priority 53
++  aliases =
++    let
++      mkFontBlock =
++        key: fonts:
++        lib.optionalString ((builtins.length fonts) > 0) ''
++          <${key}>
++          ${lib.concatStringsSep "" (map (font: "<family>${font}</family>") fonts)}
++          </${key}>
++        '';
++
++      mkAliasBlock = family: opts: ''
++        <alias binding="${opts.binding}">
++          <family>${family}</family>
++          ${mkFontBlock "prefer" opts.prefer}
++          ${mkFontBlock "accept" opts.accept}
++          ${mkFontBlock "default" opts.default}
++        </alias>
++      '';
++    in
++    pkgs.writeText "fc-53-user-aliases.conf" ''
++      <?xml version='1.0'?>
++      <!DOCTYPE fontconfig SYSTEM 'urn:fontconfig:fonts.dtd'>
++      <fontconfig>
++
++        <!-- User defined aliases -->
++        ${lib.concatStringsSep "" (lib.mapAttrsToList mkAliasBlock cfg.aliases)}
++
++      </fontconfig>
++    '';
++
+   # bitmap font options
+   # priority 53
+   rejectBitmaps = pkgs.writeText "fc-53-no-bitmaps.conf" ''
+@@ -245,6 +277,9 @@ let
+         # 53-no-bitmaps.conf
+         ln -s ${rejectBitmaps} $dst/53-no-bitmaps.conf
+ 
++        # 53-user-aliases.conf
++        ln -s ${aliases} $dst/53-user-aliases.conf
++
+         ${lib.optionalString (!cfg.allowType1) ''
+           # 53-nixos-reject-type1.conf
+           ln -s ${rejectType1} $dst/53-nixos-reject-type1.conf
+@@ -522,6 +557,69 @@ in
+           description = "Use embedded bitmaps in fonts like Calibri.";
+         };
+ 
++        aliases = lib.mkOption {
++          type = lib.types.attrsOf (
++            lib.types.submodule {
++              options = {
++                binding = lib.mkOption {
++                  type = lib.types.enum [
++                    "same"
++                    "weak"
++                    "strong"
++                  ];
++                  default = "same";
++                  description = ''
++                    Binding precedence for this font family. See
++                    fontconfig "Font Matching" section for details.
++                  '';
++                };
++
++                prefer = lib.mkOption {
++                  type = lib.types.listOf lib.types.str;
++                  default = [ ];
++                  description = ''
++                    Fonts whose glyphs are chosen preferentially prior
++                    to fonts which match the alias family.
++                  '';
++                };
++
++                accept = lib.mkOption {
++                  type = lib.types.listOf lib.types.str;
++                  default = [ ];
++                  description = ''
++                    Fonts that are chosen if none of the preferred
++                    fonts, nor the alias family could provide the
++                    desired glyph.
++                  '';
++                };
++
++                default = lib.mkOption {
++                  type = lib.types.listOf lib.types.str;
++                  default = [ ];
++                  description = ''
++                    Last chance fallback fonts which are chosen by
++                    default if none of the other options could
++                    provide the desired glyph.
++                  '';
++                };
++              };
++            }
++          );
++          default = { };
++          example = lib.literalExpression ''
++            {
++                # use FreeSans for Greek symbols missing in Helvetica
++                "Helvetica" = {
++                    default = [ "FreeSans" ];
++                };
++            };
++          '';
++          description = ''
++            Font aliases that can substitute preferential fonts,
++            or specify custom fallback fonts.
++          '';
++        };
++
+       };
+ 
+     };
+@@ -557,6 +655,9 @@ in
+         # 52-nixos-default-fonts.conf
+         r ${defaultFontsConf},
+ 
++        # 53-user-aliases.conf
++        r ${aliases},
++
+         # 53-no-bitmaps.conf
+         r ${rejectBitmaps},
+ 
