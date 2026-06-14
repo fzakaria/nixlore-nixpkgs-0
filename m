@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.types-urllib3: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Sun, 14 Jun 2026 07:48:48 +0000
-Message-ID: <530727.merged.1781423328@nixpkgs.nixlore.dev>
-In-Reply-To: <530727@nixpkgs.nixlore.dev>
-References: <530727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gscreenshot: migrate to pyproject; use hash; doCheck
+Date: Sun, 14 Jun 2026 08:15:52 +0000
+Message-ID: <530658.rc3409237369@nixpkgs.nixlore.dev>
+In-Reply-To: <530658.rc3408695801@nixpkgs.nixlore.dev>
+References: <530658@nixpkgs.nixlore.dev> <530658.rc3408695801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530727
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530658#discussion_r3409237369
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dde707bc3b19a511ad31aaf5467773b305b380f9.
+> diff --git a/pkgs/by-name/gs/gscreenshot/package.nix b/pkgs/by-name/gs/gscreenshot/package.nix
+
+Removed it as it didn't affect the build
