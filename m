@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
-Date: Sun, 14 Jun 2026 20:16:56 +0000
-Message-ID: <531487.merged.1781468216@nixpkgs.nixlore.dev>
-In-Reply-To: <531487@nixpkgs.nixlore.dev>
-References: <531487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchrl: fix hash
+Date: Sun, 14 Jun 2026 20:18:23 +0000
+Message-ID: <531491.r4493517901@nixpkgs.nixlore.dev>
+In-Reply-To: <531491@nixpkgs.nixlore.dev>
+References: <531491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531491#pullrequestreview-4493517901
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00788b7a88347d88f81d2160820f0518017eb5ff.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
