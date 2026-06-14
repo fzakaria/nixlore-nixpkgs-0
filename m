@@ -1,27 +1,27 @@
-From: "trespaul" <trespaul@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayagriva: 0.10.0 -> 0.10.1
-Date: Sun, 14 Jun 2026 15:48:19 +0000
-Message-ID: <531698.c4702252914@nixpkgs.nixlore.dev>
-In-Reply-To: <531698@nixpkgs.nixlore.dev>
-References: <531698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cabal-install: patch for compatibility with semaphore-compat-2.0.0
+Date: Sun, 14 Jun 2026 15:50:51 +0000
+Message-ID: <531658.rc3409813480@nixpkgs.nixlore.dev>
+In-Reply-To: <531658.patch.f394a62a653f@nixpkgs.nixlore.dev>
+References: <531658@nixpkgs.nixlore.dev> <531658.patch.f394a62a653f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531698#issuecomment-4702252914
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531658#discussion_r3409813480
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -88,11 +88,28 @@ with haskellLib;
+> [...]
+>      (
+>        let
+> +        haveSemaphoreCompat200 =
+> +          # ATTN: we assume that semaphore-compat isn't changed in cabalInstallOverlay!
+> +          lib.versionAtLeast (self.semaphore-compat.version or "0") "2.0.0"
+> +          || (
+> +            lib.versionAtLeast self.ghc.version "9.12.4.20260606" # 9.12.5-rc1
+> +            && lib.versionOlder self.ghc.version "9.14"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531698`
-Commit: `8b1996291dc3c26d39d91c9b01417b97f0e062fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hayagriva
+we'll also need this for 9.10.4 and 9.14.2, but maybe those will come after cabal-install 3.18.
