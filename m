@@ -1,48 +1,48 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] doc/rl-2611.section.md: add entry for fetchFromGitea's netrcImpureEnvVars default changes
-Date: Sun, 14 Jun 2026 16:08:54 +0000
-Message-ID: <531707.patch.7078c2d5a0a9@nixpkgs.nixlore.dev>
-In-Reply-To: <531707@nixpkgs.nixlore.dev>
-References: <531707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wewa: init at 0.3.5
+Date: Sun, 14 Jun 2026 16:10:40 +0000
+Message-ID: <531701.c4702314565@nixpkgs.nixlore.dev>
+In-Reply-To: <531701@nixpkgs.nixlore.dev>
+References: <531701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707/commits/7078c2d5a0a93ec98079060fa6ee798b226ff7c1
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531701#issuecomment-4702314565
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 33cdf427dd32..9181e059467d 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -22,6 +22,25 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- `fetchFromGitea`, `fetchFromForgejo`, and `fetchFromCodeberg`'s `netrcImpureEnvVars` for private repository fetching has changed its default from
-+  ```nix
-+  [
-+    "NIX_GITHUB_PRIVATE_USERNAME"
-+    "NIX_GITHUB_PRIVATE_PASSWORD"
-+  ]
-+  ```
-+  to
-+  ```nix
-+  [
-+    "NIX_GITEA_PRIVATE_USERNAME"
-+    "NIX_GITEA_PRIVATE_PASSWORD"
-+  ]
-+  ```
-+  due to the introduction of the unified fetcher `fetchFromGitProvider` and its argument `providerName`.
-+
-+  Arguments controlling such default includes `providerName`, `varPrefix`, and `varBase`.
-+  See `fetchFromGitProvider` for how they interact with `netrcImpureEnvVars`.
-+
- - `moon` has been updated to `2.x` and needs manual migration. See the [migration guide](https://moonrepo.dev/docs/migrate/2.0) for instructions.
- 
- - []{#x86_64-darwin-26.11}
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+
+Command: `nixpkgs-review pr 531701`
+Commit: [`866b3a3f28d8b4686299013c5a27665745c80a39`](https://github.com/NixOS/nixpkgs/commit/866b3a3f28d8b4686299013c5a27665745c80a39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/866b3a3f28d8b4686299013c5a27665745c80a39..pull/531701/head))
+Merge: [`01b3586836fc034b4531a1313a43bab51c7253a5`](https://github.com/NixOS/nixpkgs/commit/01b3586836fc034b4531a1313a43bab51c7253a5)
+
+Triggered by @chocoblocko9 (91826251)
+Logs: https://github.com/chocoblocko9/nixpkgs-review-gha/actions/runs/27504301677/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wewa
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wewa
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- wewa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- wewa
