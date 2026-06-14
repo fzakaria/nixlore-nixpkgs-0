@@ -1,17 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cocoa-archive: init at 0.1.0
-Date: Sun, 14 Jun 2026 03:17:07 +0000
-Message-ID: <531392.c4700555830@nixpkgs.nixlore.dev>
-In-Reply-To: <531392@nixpkgs.nixlore.dev>
-References: <531392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.lark-oapi: init at 1.6.8
+Date: Sun, 14 Jun 2026 03:19:52 +0000
+Message-ID: <531542.c4700561146@nixpkgs.nixlore.dev>
+In-Reply-To: <531542@nixpkgs.nixlore.dev>
+References: <531542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531392#issuecomment-4700555830
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531542#issuecomment-4700561146
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! And thank you for your contribution to Nixpkgs. I agree that it looks like a neat package that is probably at feature parity, but even still we would like to see a bit more users :) 
+## `nixpkgs-review` result
 
-I look forward to seeing your PR soon when you have tons of users!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531542`
+Commit: `0d17f9824f3426055e959f1306453932528aba76`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.lark-oapi
+- python314Packages.lark-oapi
