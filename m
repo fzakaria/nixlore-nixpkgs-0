@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jicofo: 1.0-1153 -> 1.0-1189
-Date: Tue, 26 May 2026 19:44:01 +0000
-Message-ID: <448775.c4548038036@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 07:20:02 +0000
+Message-ID: <448775.c4701029949@nixpkgs.nixlore.dev>
 In-Reply-To: <448775@nixpkgs.nixlore.dev>
 References: <448775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448775#issuecomment-4548038036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448775#issuecomment-4701029949
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,7 +33,7 @@ meta.homepage for jicofo is: https://github.com/jitsi/jicofo
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 1.0-1180 in filename of file in /nix/store/v4cajhmgrkvqwflda061xqq0hxxq957s-jicofo-1.0-1180
+- found 1.0-1183 in filename of file in /nix/store/7qz9w30rq1zvrlbzgzdv1ys8ry20cgvn-jicofo-1.0-1183
 
 ---
 
@@ -52,7 +52,7 @@ jicofo
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/v4cajhmgrkvqwflda061xqq0hxxq957s-jicofo-1.0-1180 \
+nix-store -r /nix/store/7qz9w30rq1zvrlbzgzdv1ys8ry20cgvn-jicofo-1.0-1183 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A jicofo https://github.com/r-ryantm/nixpkgs/archive/6d68a0ce80fbec14386b5d9f8f04cbed16434a25.tar.gz
+nix-build -A jicofo https://github.com/r-ryantm/nixpkgs/archive/b6005ffcea4d3e80bc0240bd70a43871df1ec7d9.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/6d68a0ce80fbec14386b5d9f8f04cbed16434a25#jicofo
+nix build github:r-ryantm/nixpkgs/b6005ffcea4d3e80bc0240bd70a43871df1ec7d9#jicofo
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/v4cajhmgrkvqwflda061xqq0hxxq957s-jicofo-1.0-1180
-ls -la /nix/store/v4cajhmgrkvqwflda061xqq0hxxq957s-jicofo-1.0-1180/bin
+ls -la /nix/store/7qz9w30rq1zvrlbzgzdv1ys8ry20cgvn-jicofo-1.0-1183
+ls -la /nix/store/7qz9w30rq1zvrlbzgzdv1ys8ry20cgvn-jicofo-1.0-1183/bin
 ```
 ---
 
@@ -91,7 +91,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `6d68a0ce80fbec14386b5d9f8f04cbed16434a25`
+Commit: `b6005ffcea4d3e80bc0240bd70a43871df1ec7d9`
 
 ---
 ### `x86_64-linux`
