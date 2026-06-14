@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
-Date: Sun, 14 Jun 2026 00:36:08 +0000
-Message-ID: <531487.rc3408815566@nixpkgs.nixlore.dev>
-In-Reply-To: <531487@nixpkgs.nixlore.dev>
-References: <531487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wallos: init at 4.9.5
+Date: Sun, 14 Jun 2026 00:37:48 +0000
+Message-ID: <531454.rc3408816993@nixpkgs.nixlore.dev>
+In-Reply-To: <531454.r4492217036@nixpkgs.nixlore.dev>
+References: <531454@nixpkgs.nixlore.dev> <531454.r4492217036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#discussion_r3408815566
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531454#discussion_r3408816993
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-> @@ -43,6 +43,28 @@ let
-> [...]
->        overrides = self: super: {
->          # keep-sorted start block=yes newline_separated=yes
-> +        jabber = super.jabber.overrideAttrs (old:
-> +          let picomemo = pkgs.fetchFromGitHub {
-> +                owner = "mierenhoop";
-> +                repo = "picomemo";
-> +                # taken from https://codeberg.org/emacs-jabber/emacs-jabber/src/commit/95ef56dbed40c1ccc51facfb25f84108b3208cb6/Makefile#L80
-> +                rev = "7ac189ad2461d99b765abcc28e8439e81a047bc8";
+> diff --git a/pkgs/by-name/wa/wallos/sources.json b/pkgs/by-name/wa/wallos/sources.json
 
-Does it work with a stable version? 1.2.0 was release a couple weeks ago:
-
-https://github.com/mierenhoop/picomemo/releases/tag/1.2.0
+Hmm... I fail to see the usefulness of a separate sources file here. Generally they're used in cases where a different binary needs to be pulled per architecture, for example. Would it be possible to fold this into the main derivation and update with nix-update-script instead?
