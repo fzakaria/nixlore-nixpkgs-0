@@ -1,55 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.py-tes: 1.1.2 -> 1.1.4
-Date: Sun, 14 Jun 2026 00:12:43 +0000
-Message-ID: <531500.patch.612e2b10c4fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python3Packages.py-tes: migrate to finalAttrs
+Date: Sun, 14 Jun 2026 00:12:44 +0000
+Message-ID: <531500.patch.32cb541cb12a@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/612e2b10c4fbe91253f28e9ac2276835886bfc78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/32cb541cb12aefc7df80599079d7b51d38f0bea3
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ohsu-comp-bio/py-tes/releases/tag/1.1.4
 ---
- pkgs/development/python-modules/py-tes/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/py-tes/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py-tes/default.nix b/pkgs/development/python-modules/py-tes/default.nix
-index 1e3a65834f29..c895df771e24 100644
+index c895df771e24..78fdd19276ea 100644
 --- a/pkgs/development/python-modules/py-tes/default.nix
 +++ b/pkgs/development/python-modules/py-tes/default.nix
-@@ -3,7 +3,6 @@
-   attrs,
-   buildPythonPackage,
-   fetchFromGitHub,
--  future,
-   python-dateutil,
-   pytestCheckHook,
-   requests,
-@@ -14,21 +13,20 @@
+@@ -11,7 +11,7 @@
+   sphinx-rtd-theme,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "py-tes";
--  version = "1.1.2";
-+  version = "1.1.4";
+   version = "1.1.4";
    pyproject = true;
- 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ohsu-comp-bio";
      repo = "py-tes";
-     tag = version;
--    hash = "sha256-hZF4koc/nZ8rBYKfhIQCLtn4DKiljJrSBgkKX8bMoQ0=";
-+    hash = "sha256-/xgycSDFp17rPzC6ICf4e+vrIKWYPftDngx/u1/KHWk=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-/xgycSDFp17rPzC6ICf4e+vrIKWYPftDngx/u1/KHWk=";
    };
  
-   build-system = [ setuptools ];
- 
-   dependencies = [
-     attrs
--    future
-     python-dateutil
-     requests
-     sphinx-rtd-theme
+@@ -47,8 +47,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python SDK for the GA4GH Task Execution API";
+     homepage = "https://github.com/ohsu-comp-bio/py-tes";
+-    changelog = "https://github.com/ohsu-comp-bio/py-tes/releases/tag/${version}";
++    changelog = "https://github.com/ohsu-comp-bio/py-tes/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
