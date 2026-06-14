@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpufetch: fix x86_64-darwin build (add sysctl.c on darwin too)
-Date: Sun, 14 Jun 2026 01:18:34 +0000
-Message-ID: <528322.merged.1781399914@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 01:19:22 +0000
+Message-ID: <528322.c4700323170@nixpkgs.nixlore.dev>
 In-Reply-To: <528322@nixpkgs.nixlore.dev>
 References: <528322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528322
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528322#issuecomment-4700323170
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 551180e730d25b65379533ac5b01ed737ad9ccbc.
+Successfully created backport PR for `release-26.05`:
+- #531519
