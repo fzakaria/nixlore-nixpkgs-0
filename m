@@ -1,21 +1,21 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/plausible: re-add declarative admin user creation (secure initial deployment)
-Date: Sun, 14 Jun 2026 21:50:56 +0000
-Message-ID: <531040.c4703187793@nixpkgs.nixlore.dev>
-In-Reply-To: <531040@nixpkgs.nixlore.dev>
-References: <531040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph.tests: Add Bluestore multi-node + CephFS tests, mark filestore deprecated
+Date: Sun, 14 Jun 2026 21:53:45 +0000
+Message-ID: <531023.c4703194032@nixpkgs.nixlore.dev>
+In-Reply-To: <531023@nixpkgs.nixlore.dev>
+References: <531023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531040#issuecomment-4703187793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531023#issuecomment-4703194032
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio and @e1mo removed themselves as maintainers in #531324.
+Since this is only changing tests beyond the
 
-I'm adding myself here; there are not currently other maintainers in the list.
+```nix
+        "/var/log/ceph".d = defaultConfig;
+```
 
-* @stepbrobd from #531121: Would you be up for joining as maintainer?
-* @onny from #504000:  Would you be up for joining as maintainer?
-* @korrat from #485602 Would you be up for joining as maintainer?
+I'm planning to merge this reasonably soon.
