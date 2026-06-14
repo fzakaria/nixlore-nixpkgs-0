@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ouch-rar: 0.7.1 -> 0.8.0
-Date: Sun, 14 Jun 2026 02:14:45 +0000
-Message-ID: <530016.merged.1781403285@nixpkgs.nixlore.dev>
-In-Reply-To: <530016@nixpkgs.nixlore.dev>
-References: <530016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunibreak: 6.1 -> 7.0
+Date: Sun, 14 Jun 2026 06:40:30 +0000
+Message-ID: <529566.merged.1781419230@nixpkgs.nixlore.dev>
+In-Reply-To: <529566@nixpkgs.nixlore.dev>
+References: <529566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530016
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529566
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e360676844625693f7d5bbc823900bc4eebb48d6.
+Merged into master as 03599837aee3a3114e77d17811cc9431958a9a54.
