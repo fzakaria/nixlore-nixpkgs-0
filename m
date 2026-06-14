@@ -1,59 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-findutils: 0.8.0 -> 0.9.0
-Date: Sun, 14 Jun 2026 00:46:11 +0000
-Message-ID: <531509.patch.df0aacb29ea6@nixpkgs.nixlore.dev>
-In-Reply-To: <531509@nixpkgs.nixlore.dev>
-References: <531509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.33.0 -> 0.34.1
+Date: Sun, 14 Jun 2026 00:49:21 +0000
+Message-ID: <531348.merged.1781398161@nixpkgs.nixlore.dev>
+In-Reply-To: <531348@nixpkgs.nixlore.dev>
+References: <531348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531509/commits/df0aacb29ea6cfb554a72a2e7c0a07c5dad981d6
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/uutils/findutils/releases/tag/0.9.0
-Diff: https://github.com/uutils/findutils/compare/0.8.0...0.9.0
----
- pkgs/by-name/uu/uutils-findutils/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/by-name/uu/uutils-findutils/package.nix b/pkgs/by-name/uu/uutils-findutils/package.nix
-index 1292ced9cc60..7c00a3ed9748 100644
---- a/pkgs/by-name/uu/uutils-findutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-findutils/package.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch2,
-   rustPlatform,
-   nix-update-script,
-   versionCheckHook,
-@@ -9,23 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-findutils";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "findutils";
-     tag = finalAttrs.version;
--    hash = "sha256-i+ryTF2hlZFbyFft/769c800FkzL26E4snUsxU79sKY=";
-+    hash = "sha256-ILMInyjOMYlgPxrOjvLoBfkcaZ4aj6GeA/jiGPpNjiI=";
-   };
- 
--  cargoPatches = [
--    (fetchpatch2 {
--      url = "https://github.com/uutils/findutils/commit/90845d95ceb12289a1b5ee50704ed66f2f7349c3.patch";
--      hash = "sha256-sCqOzfa3R45tXTK3N4344qb8YRmiW0o/lZwqHoBvgl8=";
--    })
--  ];
--
--  cargoHash = "sha256-TQRt1eecT500JaJB2P10T1yV+z2/T8cgTNtF9r5zQpg=";
-+  cargoHash = "sha256-/rQTcyRXtluPKPuuZKn/qD/3U0PQLIqyq777/ww3q/0=";
- 
-   postInstall = ''
-     rm $out/bin/testing-commandline
+Merged into master as bf7b524d1e5e839756f6a5db593762f126c869ca.
