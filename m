@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 1.12.3 -> 1.13.1
-Date: Sun, 14 Jun 2026 03:52:13 +0000
-Message-ID: <519305.merged.1781409133@nixpkgs.nixlore.dev>
-In-Reply-To: <519305@nixpkgs.nixlore.dev>
-References: <519305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zotero: Use release channel
+Date: Sun, 14 Jun 2026 07:17:01 +0000
+Message-ID: <519431.merged.1781421421@nixpkgs.nixlore.dev>
+In-Reply-To: <519431@nixpkgs.nixlore.dev>
+References: <519431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519305
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519431
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1da598155d27977d91c47e51a9c84ce91f2717fd.
+Merged into master as 7fe8f446d9475534dc54591ccb5c87c1ce6eaf8b.
