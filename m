@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-cloud: 2.8.0 -> 2.9.0
-Date: Sun, 14 Jun 2026 00:42:59 +0000
-Message-ID: <531508.patch.931a713984fa@nixpkgs.nixlore.dev>
-In-Reply-To: <531508@nixpkgs.nixlore.dev>
-References: <531508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.types-awscrt: 0.33.0 -> 0.34.1
+Date: Sun, 14 Jun 2026 00:44:01 +0000
+Message-ID: <531348.r4492229100@nixpkgs.nixlore.dev>
+In-Reply-To: <531348@nixpkgs.nixlore.dev>
+References: <531348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531508/commits/931a713984fa6c8c3f9688cd8efd24450f150943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531348#pullrequestreview-4492229100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-index d909e9f6a398..db6c820a0cd8 100644
---- a/pkgs/development/python-modules/llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud/default.nix
-@@ -25,13 +25,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-cloud";
--  version = "2.8.0";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_cloud";
-     inherit (finalAttrs) version;
--    hash = "sha256-7hPs2yySQ2PrECOkNhnb0HLhgsWW7VwpK4pclbAaDOU=";
-+    hash = "sha256-yNRVw2Vdelkpn3N7lmhyEpRGi76LPyL3pAsbF16oUcU=";
-   };
- 
-   postPatch = ''
+Change looks good to me.
