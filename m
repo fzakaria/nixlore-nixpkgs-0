@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_7_1: init at 7.1
-Date: Sun, 14 Jun 2026 19:18:51 +0000
-Message-ID: <531752.merged.1781464731@nixpkgs.nixlore.dev>
-In-Reply-To: <531752@nixpkgs.nixlore.dev>
-References: <531752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] linux_7_1: init at 7.1
+Date: Sun, 14 Jun 2026 19:19:50 +0000
+Message-ID: <531759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531752
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 6783eb98a621ece8620d54467a508a22ca96024a.
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #531752.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531759
+base-commit: 94479afbd81de8b5e59373791b9019e87b5a5b89
