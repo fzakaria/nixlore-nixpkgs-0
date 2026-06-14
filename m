@@ -1,17 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/run0: switch to run0-sudo-shim
-Date: Sun, 14 Jun 2026 15:34:51 +0000
-Message-ID: <531696.r4493150758@nixpkgs.nixlore.dev>
-In-Reply-To: <531696@nixpkgs.nixlore.dev>
-References: <531696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.92rel2 -> 2.93
+Date: Sun, 14 Jun 2026 15:35:36 +0000
+Message-ID: <531589.c4702220669@nixpkgs.nixlore.dev>
+In-Reply-To: <531589@nixpkgs.nixlore.dev>
+References: <531589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531696#pullrequestreview-4493150758
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531589#issuecomment-4702220669
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>  12 packages failed to build:
 
-It *may* make sense to target this against `staging-nixos` to avoid merge conflicts against https://github.com/NixOS/nixpkgs/pull/530106
+AFAICT, those are not regressions.
