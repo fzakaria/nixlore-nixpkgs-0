@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
-Date: Sun, 14 Jun 2026 22:07:50 +0000
-Message-ID: <530369.rc3410335788@nixpkgs.nixlore.dev>
-In-Reply-To: <530369.patch.0278e352c244@nixpkgs.nixlore.dev>
-References: <530369@nixpkgs.nixlore.dev> <530369.patch.0278e352c244@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 22:12:53 +0000
+Message-ID: <530369.rc3410341218@nixpkgs.nixlore.dev>
+In-Reply-To: <530369.rc3410335788@nixpkgs.nixlore.dev>
+References: <530369@nixpkgs.nixlore.dev> <530369.rc3410335788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3410335788
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3410341218
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  pyproject = true;
 >    namePrefix = "";
 
-Would be good to have a comment why we need this as it is really unusually.
+I don't really see what's unusual. We are migrating the whole python ecosystem to this syntax. See  #515974
+
+Edit : I just realised you might be talking about namePrefix. I wasn't the one who put it. I'll look into it
