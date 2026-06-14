@@ -1,43 +1,66 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux/common-config: adjust preempt settings to avoid conflicts
-Date: Sun, 14 Jun 2026 17:59:31 +0000
-Message-ID: <531736.patch.4f9991a17162@nixpkgs.nixlore.dev>
-In-Reply-To: <531736@nixpkgs.nixlore.dev>
-References: <531736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: disable enlightment by default
+Date: Sun, 14 Jun 2026 17:59:42 +0000
+Message-ID: <531730.c4702577157@nixpkgs.nixlore.dev>
+In-Reply-To: <531730@nixpkgs.nixlore.dev>
+References: <531730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531736/commits/4f9991a171621f52150c57afc5381a4f21ae0614
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531730#issuecomment-4702577157
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only difference on all vanilla kernels across {aarch64,x86_64}-linux
-is that aarch64-linux 6.18 gets PREEMPT_LAZY consistently.
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit 143dd2e587f0ff3ec29c467f9f5f9891d1067062)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d64c98f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d64c98fcb5b46dd3366ead0add629f5c07432e2f))
+
+Command: `nixpkgs-review pr 531730 -a fastfetch.minimal`
+Commit: [`730d82700790b92a1f1401ae6b79c5dbc5b57084`](https://github.com/NixOS/nixpkgs/commit/730d82700790b92a1f1401ae6b79c5dbc5b57084) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/730d82700790b92a1f1401ae6b79c5dbc5b57084..pull/531730/head))
+Merge: [`8e444e64b9bf7272b084a6453e6aebcb1d470084`](https://github.com/NixOS/nixpkgs/commit/8e444e64b9bf7272b084a6453e6aebcb1d470084)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/27507275596/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/6hbrv6pcdl3jkscgqdd5dpnj6rz9q3bn-fastfetch-2.64.2-man \
+  /nix/store/dkihi4f619xba5pfgn1iwgv7bkv8zn4b-fastfetch-2.64.2 \
+  /nix/store/w7lvk6dn2p3z358mqhhc2386nvmj6qhq-fastfetch-2.64.2-man \
+  /nix/store/jm41a9x73208s7hfxjlbxzfr67cbg8gz-fastfetch-2.64.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/jvcdjsmf9jdrwfs2ficv2agxwbp7z41r-fastfetch-2.64.2 \
+  /nix/store/bsswqj7dlbf1y2nk75bk7hnmk683hs7s-fastfetch-2.64.2 \
+  /nix/store/pdmg6llk8wmw5k6v3aici460acnbbvzb-fastfetch-2.64.2-man \
+  /nix/store/a09h8qr39iryn9w1a0yx6ik6j78mjnmp-fastfetch-2.64.2-man
+```
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 559f02840729..0cd3cc6a99f5 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1354,13 +1354,10 @@ let
-         DRM_AMDGPU_USERPTR = yes;
- 
-         # We want to prefer PREEMPT_LAZY when available, and fall back on PREEMPT_VOLUNTARY.
--        # It just so happens that kconfig asks for PREEMPT_LAZY first, so doing it like this
--        # does what we want.
--        # FIXME: This is stupid and bad.
--        # See: https://github.com/torvalds/linux/commit/7dadeaa6e851e7d67733f3e24fc53ee107781d0f
-+        # The version cutoff is arbitrary, the real cutoff is somewhere around 6.13 depending on target.
-         PREEMPT = no;
--        PREEMPT_LAZY = option yes;
--        PREEMPT_VOLUNTARY = option yes;
-+        PREEMPT_LAZY = whenAtLeast "6.18" yes;
-+        PREEMPT_VOLUNTARY = whenOlder "6.18" yes;
- 
-         X86_AMD_PLATFORM_DEVICE = lib.mkIf stdenv.hostPlatform.isx86 yes;
-         X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
+- fastfetch
+- fastfetch.minimal
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.minimal
