@@ -1,15 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-gerbil: 1.4.1 -> 1.4.2
-Date: Sun, 14 Jun 2026 08:22:50 +0000
-Message-ID: <531495.c4701176391@nixpkgs.nixlore.dev>
-In-Reply-To: <531495@nixpkgs.nixlore.dev>
-References: <531495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flawz: 0.3.0 -> 0.4.1
+Date: Sun, 14 Jun 2026 08:29:07 +0000
+Message-ID: <531520.r4492641488@nixpkgs.nixlore.dev>
+In-Reply-To: <531520@nixpkgs.nixlore.dev>
+References: <531520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531495#issuecomment-4701176391
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531520#pullrequestreview-4492641488
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
