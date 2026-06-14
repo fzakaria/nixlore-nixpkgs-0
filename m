@@ -1,15 +1,20 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] run0-sudo-shim: init at 1.3.1
-Date: Sun, 14 Jun 2026 17:56:13 +0000
-Message-ID: <531733.c4702568751@nixpkgs.nixlore.dev>
-In-Reply-To: <531733@nixpkgs.nixlore.dev>
-References: <531733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
+Date: Sun, 14 Jun 2026 17:56:17 +0000
+Message-ID: <531569.rc3409978211@nixpkgs.nixlore.dev>
+In-Reply-To: <531569.rc3409842226@nixpkgs.nixlore.dev>
+References: <531569@nixpkgs.nixlore.dev> <531569.rc3409842226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531733#issuecomment-4702568751
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569#discussion_r3409978211
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest backporting this package as it would be rather simple for current stable users to use it without the module change. Also nixpkgs rules allow for new packages to be backported.
+> diff --git a/pkgs/by-name/pi/pijul/package.nix b/pkgs/by-name/pi/pijul/package.nix
+> @@ -15,16 +15,14 @@
+>  
+>  rustPlatform.buildRustPackage (finalAttrs: {
+
+updated
