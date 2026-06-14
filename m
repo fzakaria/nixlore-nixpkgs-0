@@ -1,50 +1,90 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python314Packages.chalice: allow on 3.14
-Date: Sun, 14 Jun 2026 02:22:16 +0000
-Message-ID: <531537.patch.35a18f09fc83@nixpkgs.nixlore.dev>
-In-Reply-To: <531537@nixpkgs.nixlore.dev>
-References: <531537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-mcp-server: 1.1.2 -> 1.3.0
+Date: Sun, 14 Jun 2026 02:22:23 +0000
+Message-ID: <531499.c4700451213@nixpkgs.nixlore.dev>
+In-Reply-To: <531499@nixpkgs.nixlore.dev>
+References: <531499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531537/commits/35a18f09fc839cd67b424c41bbdac78b3ec8920e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531499#issuecomment-4700451213
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already possible since the 1.33.0 update.
-https://redirect.github.com/aws/chalice/commit/bf4dce655ad97784ea09fb19484465fcf08c847d
----
- pkgs/development/python-modules/chalice/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index dab8b5c075fb..53412d181f28 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonAtLeast,
- 
-   # build-system
-   setuptools,
-@@ -28,8 +27,6 @@ buildPythonPackage (finalAttrs: {
-   version = "1.33.0";
-   pyproject = true;
- 
--  disabled = pythonAtLeast "3.14";
--
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "chalice";
-@@ -78,7 +75,7 @@ buildPythonPackage (finalAttrs: {
-     "test_can_import_env_vars"
-     "test_stack_trace_printed_on_error"
-     # Don't build
--    "test_can_generate_pipeline_for_all"
-+    # "test_can_generate_pipeline_for_all"
-     "test_build_wheel"
-     # Tests require dist
-     "test_setup_tar_gz_hyphens_in_name"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531499`
+Commit: [`a698ab77137a765340f98baa7ae4fedc6bbffaef`](https://github.com/NixOS/nixpkgs/commit/a698ab77137a765340f98baa7ae4fedc6bbffaef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a698ab77137a765340f98baa7ae4fedc6bbffaef..pull/531499/head))
+Merge: [`032b2825bcedd8d04eb62727c3f0e1be287700c7`](https://github.com/NixOS/nixpkgs/commit/032b2825bcedd8d04eb62727c3f0e1be287700c7)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27485621719/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/j1jzfk2am1fw20qf9548kr8vyys246z5-github-mcp-server-1.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/g901rdvh99gs17rdzy1f8bgcrkvngh8k-github-mcp-server-1.3.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/r7ccg77jpjaqvg9j2g5f5ick63krgsk1-github-mcp-server-1.3.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/7xyl984sa8wxcrh8by2nx6m77nd1xf4a-github-mcp-server-1.3.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- github-mcp-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- github-mcp-server
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- github-mcp-server
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- github-mcp-server
