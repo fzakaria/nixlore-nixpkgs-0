@@ -1,15 +1,15 @@
-From: "Quipyowert2" <Quipyowert2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.18.3 -> 2.21.0
-Date: Sun, 14 Jun 2026 22:37:17 +0000
-Message-ID: <531250.closed.1781476637@nixpkgs.nixlore.dev>
-In-Reply-To: <531250@nixpkgs.nixlore.dev>
-References: <531250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deluge: add missing libappindicator-gtk3 dependency
+Date: Sun, 14 Jun 2026 22:40:53 +0000
+Message-ID: <531532.merged.1781476853@nixpkgs.nixlore.dev>
+In-Reply-To: <531532@nixpkgs.nixlore.dev>
+References: <531532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531250
-X-GitHub-Login: Quipyowert2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531532
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 109b81ec0ae5313402cb6f47aaf95f9318b9695c.
