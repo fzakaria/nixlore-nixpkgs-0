@@ -1,59 +1,46 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/78] aws-lc: 1.69.0 -> 5.0.0
-Date: Sun, 14 Jun 2026 05:42:54 +0000
-Message-ID: <531560.patch.6629220f5a47@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/78] python3Packages.biplist: migrate to pyproject
+Date: Sun, 14 Jun 2026 05:42:55 +0000
+Message-ID: <531560.patch.4a511e15d052@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/6629220f5a47c043ef8dc1faa2e60fe20922eca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/4a511e15d052281bbb3c8cbb957209c364cfd956
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws/aws-lc/releases/tag/v5.0.0
-https://github.com/aws/aws-lc/releases/tag/v1.73.0
-https://github.com/aws/aws-lc/releases/tag/v1.72.1
-https://github.com/aws/aws-lc/releases/tag/v1.72.0
-https://github.com/aws/aws-lc/releases/tag/v1.71.0
-https://github.com/aws/aws-lc/releases/tag/v1.70.0
-
-with recent releases, aws-lc has completely redone its versioning. see
-https://github.com/aws/aws-lc/blob/main/VERSIONING.md.
 ---
- pkgs/by-name/aw/aws-lc/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/biplist/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
-index 82c9506c9ca5..1a41182017bd 100644
---- a/pkgs/by-name/aw/aws-lc/package.nix
-+++ b/pkgs/by-name/aw/aws-lc/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/biplist/default.nix b/pkgs/development/python-modules/biplist/default.nix
+index 6128b19d823a..62e7a28b4429 100644
+--- a/pkgs/development/python-modules/biplist/default.nix
++++ b/pkgs/development/python-modules/biplist/default.nix
+@@ -2,19 +2,22 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pytestCheckHook,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-lc";
--  version = "1.69.0";
-+  version = "5.0.0";
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-lc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ykpPbMONAJK6rEANOn0O7JfIkXPSoPXs1Zr4Bv+eXqQ=";
-+    hash = "sha256-Dvy6mzEfKgimxCGp7q2fPk9urBMJMU6gZmaZXwdZfWw=";
+ buildPythonPackage rec {
+   pname = "biplist";
+   version = "1.0.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "1im45a9z7ryrfyp1v6i39qia5qagw6i1mhif0hl0praz9iv4j1ac";
    };
  
-   outputs = [
-@@ -47,6 +47,11 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postCheck
-   '';
- 
-+  postInstall = ''
-+    moveToOutput lib/crypto/cmake "$dev"
-+    moveToOutput lib/ssl/cmake "$dev"
-+  '';
++  build-system = [ setuptools ];
 +
-   env.NIX_CFLAGS_COMPILE = toString (
-     lib.optionals stdenv.cc.isGNU [
-       # Needed with GCC 12 but breaks on darwin (with clang)
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   disabledTests = [
