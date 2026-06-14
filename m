@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: Rebuild fails if using postgresql
-Date: Sun, 14 Jun 2026 10:56:35 +0000
-Message-ID: <531313.closed.1781434595@nixpkgs.nixlore.dev>
-In-Reply-To: <531313@nixpkgs.nixlore.dev>
-References: <531313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.10.0 -> 0.10.1
+Date: Sun, 14 Jun 2026 10:56:55 +0000
+Message-ID: <531512.c4701528487@nixpkgs.nixlore.dev>
+In-Reply-To: <531512@nixpkgs.nixlore.dev>
+References: <531512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531313
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531512#issuecomment-4701528487
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
