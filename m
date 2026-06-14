@@ -1,15 +1,23 @@
-From: "RoGreat" <RoGreat@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.20.4 -> 1.22.4
-Date: Sun, 14 Jun 2026 18:26:40 +0000
-Message-ID: <531507.c4702649145@nixpkgs.nixlore.dev>
-In-Reply-To: <531507@nixpkgs.nixlore.dev>
-References: <531507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 318 -> 319
+Date: Sun, 14 Jun 2026 18:29:18 +0000
+Message-ID: <531163.rc3410020842@nixpkgs.nixlore.dev>
+In-Reply-To: <531163.patch.ac7b44060886@nixpkgs.nixlore.dev>
+References: <531163@nixpkgs.nixlore.dev> <531163.patch.ac7b44060886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531507#issuecomment-4702649145
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163#discussion_r3410020842
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's only a few differences I noticed. The derivation is somewhat different with `umu-run` as well as `PROTON_USE_WOW64=1`. I would check which one of these is throwing off `winetricks` to narrow down the issue first.
+> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+
+```suggestion
+      --replace-fail "from androguard.core.bytecodes import apk" "from androguard.core import apk" \
+      --replace-fail "-k" "--keep-broken-res" \
+      --replace-fail "-m" "--match-original"
+```
+
+Fix for apktool v3.
