@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {vscode-extensions.sourcery.sourcery,sourcery}: 1.37.0 -> 1.43.0
-Date: Sat, 13 Jun 2026 17:21:27 +0000
-Message-ID: <484714.merged.1781371287@nixpkgs.nixlore.dev>
-In-Reply-To: <484714@nixpkgs.nixlore.dev>
-References: <484714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.29.7 -> 2.30.1
+Date: Sun, 14 Jun 2026 02:02:38 +0000
+Message-ID: <484669.closed.1781402558@nixpkgs.nixlore.dev>
+In-Reply-To: <484669@nixpkgs.nixlore.dev>
+References: <484669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484714
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/484669
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b41f17989a9bf7c5edfc936820196e1ddb5286c.
+Closed without merging.
