@@ -1,42 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-julia" <nix-julia2@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] flake-edit: 0.3.5 -> 0.3.6
-Date: Sun, 14 Jun 2026 00:13:01 +0000
-Message-ID: <531500.patch.b5f67e030150@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] v2ray-rules-dat: init at 202606122311
+Date: Sun, 14 Jun 2026 00:13:02 +0000
+Message-ID: <531500.patch.235e50ae509c@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/b5f67e0301507c90ae7458047b85d7653d702bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/235e50ae509c409bb9b0e72f2ed8538ab3be555c
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flake-edit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/v2/v2ray-rules-dat/package.nix | 37 +++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/v2/v2ray-rules-dat/package.nix
 
-diff --git a/pkgs/by-name/fl/flake-edit/package.nix b/pkgs/by-name/fl/flake-edit/package.nix
-index 9961bfa6934c..45dcfb304755 100644
---- a/pkgs/by-name/fl/flake-edit/package.nix
-+++ b/pkgs/by-name/fl/flake-edit/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flake-edit";
--  version = "0.3.5";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "a-kenji";
-     repo = "flake-edit";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4wy+J+xIOSmavPgxYO+Wji9gyRomOwk0ibwQOQqJBSM=";
-+    hash = "sha256-xEQ+zBU31KBmv2j19KB7pX2P4a1MLPT8BDbDGXBSySk=";
-   };
- 
--  cargoHash = "sha256-5CBSvE1darONbZMg4PsEqyhaVBUS84xcG+BafJzeaS0=";
-+  cargoHash = "sha256-QAVu/fiuV818zTrSqy2k+2GMz18oYcrf6xLY/7bii2c=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
+new file mode 100644
+index 000000000000..d4acb4684de6
+--- /dev/null
++++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
+@@ -0,0 +1,37 @@
++{
++  stdenvNoCC,
++  fetchurl,
++  lib,
++}:
++let
++  version = "202606122311";
++
++  geoipDat = fetchurl {
++    url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${version}/geoip.dat";
++    hash = "sha256-iGGpeUaWtIH7AEPueCssQOgL/Ia7nkLFvWnAj1SDsbU=";
++  };
++
++  geositeDat = fetchurl {
++    url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${version}/geosite.dat";
++    hash = "sha256-/c/3OjfALveNnHS9NxonTeOiZyud6U/X4WHrGZSOs7Q=";
++  };
++in
++stdenvNoCC.mkDerivation {
++  pname = "v2ray-rules-dat";
++  inherit version;
++  __structuredAttrs = true;
++  strictDeps = true;
++  dontUnpack = true;
++
++  installPhase = ''
++    install -Dm444 ${geoipDat} $out/share/v2ray/geoip.dat
++    install -Dm444 ${geositeDat} $out/share/v2ray/geosite.dat
++  '';
++
++  meta = {
++    description = "Enhanced edition of V2Ray rules dat files";
++    homepage = "https://github.com/Loyalsoldier/v2ray-rules-dat";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ nix-julia ];
++  };
++}
