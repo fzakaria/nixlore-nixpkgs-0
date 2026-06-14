@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] prowlarr: 2.3.5.5327 -> 2.4.0.5397
-Date: Sun, 14 Jun 2026 01:39:14 +0000
-Message-ID: <531506.merged.1781401154@nixpkgs.nixlore.dev>
-In-Reply-To: <531506@nixpkgs.nixlore.dev>
-References: <531506@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.5.4_=E2=86=92_1.6.0?=
+Date: Sun, 14 Jun 2026 01:41:18 +0000
+Message-ID: <531243.r4492280418@nixpkgs.nixlore.dev>
+In-Reply-To: <531243@nixpkgs.nixlore.dev>
+References: <531243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531506
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531243#pullrequestreview-4492280418
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8fae8b32a772ec731ec381448d1b11c484eac388.
+Approved.
+
+works
+
+Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
