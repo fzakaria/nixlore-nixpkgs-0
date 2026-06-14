@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motrix-next: 3.9.3 -> 3.9.4
-Date: Sun, 14 Jun 2026 04:21:10 +0000
-Message-ID: <531550.patch.83dafd17f01c@nixpkgs.nixlore.dev>
-In-Reply-To: <531550@nixpkgs.nixlore.dev>
-References: <531550@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pijul_1.0.0-beta.11_=E2=86=92_1.0.0-beta.14?=
+Date: Sun, 14 Jun 2026 04:21:31 +0000
+Message-ID: <531551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531550/commits/83dafd17f01c8ae20261acd895ad416fe6172914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531551
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/motrix-next/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mo/motrix-next/package.nix b/pkgs/by-name/mo/motrix-next/package.nix
-index 0f9b3e7fc9fc..0aa6bcbb8067 100644
---- a/pkgs/by-name/mo/motrix-next/package.nix
-+++ b/pkgs/by-name/mo/motrix-next/package.nix
-@@ -25,16 +25,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "motrix-next";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "AnInsomniacy";
-     repo = "motrix-next";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TK3M9fL+g1F9vFibZL4TXYCBeID1uz6+gRPtOxAAmLs=";
-+    hash = "sha256-iubiVegDnOOczeYqMIU65RX43te91TbSdw2UdN/p6qQ=";
-   };
- 
--  cargoHash = "sha256-IUAoV6PAW4ae0BMBYfdfdezJXyOzaqKtPlqkSVCaqJk=";
-+  cargoHash = "sha256-cZJ6KE28QC3WT9h8KMOmgvTMjwJLNCZ4ml+q2q7cH2c=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
+- Unstable (26.11)
+
+### Package name
+
+pijul
+
+### Upstream version
+
+1.0.0-beta.14
+
+### Nixpkgs version
+
+1.0.0-beta.11
+
+### Changelog
+
+https://nest.pijul.com/pijul/pijul/changes
+
+### Additional context
+
+The Pijul repository only has 1.0.0-beta.13. Not sure what the 1.0.0-beta.14 on crates.io has on top of that.
+
+### Notify maintainers
+
+@FlorentBecker @dywedir @fabianhjr
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/531551
