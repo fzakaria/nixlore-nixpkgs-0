@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.18.0 -> 3.18.2
-Date: Sun, 14 Jun 2026 05:46:47 +0000
-Message-ID: <531514.c4700840516@nixpkgs.nixlore.dev>
-In-Reply-To: <531514@nixpkgs.nixlore.dev>
-References: <531514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 4.2.2 -> 4.3.3
+Date: Sun, 14 Jun 2026 05:46:48 +0000
+Message-ID: <531329.c4700840544@nixpkgs.nixlore.dev>
+In-Reply-To: <531329@nixpkgs.nixlore.dev>
+References: <531329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531514#issuecomment-4700840516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531329#issuecomment-4700840544
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad wants to merge this PR.
+@TheRealGramdalf wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: huantianad is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: huantianad is a maintainer of all touched packages on the master branch.
+- :white_check_mark: TheRealGramdalf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TheRealGramdalf is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
