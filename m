@@ -1,27 +1,51 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
-Date: Sun, 14 Jun 2026 04:21:05 +0000
-Message-ID: <528117.rc3409006599@nixpkgs.nixlore.dev>
-In-Reply-To: <528117.patch.c75173aedc75@nixpkgs.nixlore.dev>
-References: <528117@nixpkgs.nixlore.dev> <528117.patch.c75173aedc75@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zensical:_0.0.43_=E2=86=92_0.0.45?=
+Date: Sun, 14 Jun 2026 07:15:05 +0000
+Message-ID: <528108.c4701019960@nixpkgs.nixlore.dev>
+In-Reply-To: <528108@nixpkgs.nixlore.dev>
+References: <528108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#discussion_r3409006599
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528108#issuecomment-4701019960
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/gulp-cli/package.nix b/pkgs/by-name/gu/gulp-cli/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  npmDepsHash = "sha256-GQmVIkKYlsRXZLS4WLk47hmn87tmIu+AwShkzkK0Ih8=";
-> +
-> +  dontNpmBuild = true;
-> +
-> +  dontNpmPrune = true;
-> +
-> +  passthru.tests = {
-> +    version = testers.testVersion {
+## `nixpkgs-review` result
 
-One other optional thing: I believe [`versionCheckHook`](https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook) is the preferred modern test for this :)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 528108`
+Commit: [`de907029bd003c08125c17299400c58aa5610ce7`](https://github.com/NixOS/nixpkgs/commit/de907029bd003c08125c17299400c58aa5610ce7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de907029bd003c08125c17299400c58aa5610ce7..pull/528108/head))
+Merge: [`14022626e105d2addae99f0f7eda2818b4351103`](https://github.com/NixOS/nixpkgs/commit/14022626e105d2addae99f0f7eda2818b4351103)
+
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/27193013515
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zensical
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zensical
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zensical
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zensical
