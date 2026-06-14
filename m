@@ -1,106 +1,74 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 9.8.2 -> 9.8.4
-Date: Sun, 14 Jun 2026 09:25:39 +0000
-Message-ID: <531573.c4701325173@nixpkgs.nixlore.dev>
-In-Reply-To: <531573@nixpkgs.nixlore.dev>
-References: <531573@nixpkgs.nixlore.dev>
+Subject: qutebrowser: embedded PDF does not render
+Date: Sun, 14 Jun 2026 09:26:36 +0000
+Message-ID: <531596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531573#issuecomment-4701325173
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531596
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 531573`
-Commit: [`668a960aeb7b04fd9efaf01e1286e85cf74fe7b2`](https://github.com/NixOS/nixpkgs/commit/668a960aeb7b04fd9efaf01e1286e85cf74fe7b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/668a960aeb7b04fd9efaf01e1286e85cf74fe7b2..pull/531573/head))
-Merge: [`cdd4002213ed428ff65b48026189de136f29526a`](https://github.com/NixOS/nixpkgs/commit/cdd4002213ed428ff65b48026189de136f29526a)
+### Describe the bug
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27494240084/attempts/1
+Embedded PDFs don't render.
 
-Download packages from cache:
+### Steps to reproduce
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/7yg2p0rd9b5dfgqkbk7vi060xd7w04kg-bitbake-language-server-0.0.16 \
-  /nix/store/dqlh3dynm259rsi4r4f6438r2fz11zsm-oelint-adv-9.8.4-dist \
-  /nix/store/q4awi297fip90kqhl1hg46khxkkx1spk-bitbake-language-server-0.0.16-dist \
-  /nix/store/vfs59v6l3m13v7vkmdn3mz92l8vlkfgv-oelint-adv-9.8.4
+Here's a test page:
+https://eamena.org/embedded-pdf-test
+
+### Expected behaviour
+
+Embedded PDF documents render and I don't have to download them as files.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/3d8aae19-3aea-4788-b0f8-e9d96f922df3
+
+### Relevant log output
+```console
+
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/ndbpga9xya52h1f9p49sj3ihpbvld2aa-bitbake-language-server-0.0.16-dist \
-  /nix/store/15r1g5zhb77mhly7pcbkkvjbwdayij23-oelint-adv-9.8.4 \
-  /nix/store/3aqckxa1dxypwpxxnj427yyfw8vp1qws-oelint-adv-9.8.4-dist \
-  /nix/store/6f6m4kx05rbc44jwffayjki3srws6dvr-bitbake-language-server-0.0.16
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/fzxm1rkhyz5wll33a0cv4l4hwa68wcf6-oelint-adv-9.8.4 \
-  /nix/store/ap91hb5skrs3ybf01zi27xlzv81w1pr9-bitbake-language-server-0.0.16 \
-  /nix/store/rmvz6sp46cm41kz7lz2wbj6kv6brcm8p-bitbake-language-server-0.0.16-dist \
-  /nix/store/bnp5cw16rjdqwgzbx2adgpwhshg0rlyk-oelint-adv-9.8.4-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/cx0j8pp6ainm7sfx2xyd52jclxnyim62-oelint-adv-9.8.4-dist \
-  /nix/store/kn16kf4gv065hc7yxzrbqhzhmbwda6fl-oelint-adv-9.8.4 \
-  /nix/store/7xbyp345h01g356pm983rva24072dvk2-bitbake-language-server-0.0.16 \
-  /nix/store/1h7z047xb2a8mc8naz49rs76lfr74k0i-bitbake-language-server-0.0.16-dist
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+### Additional context
 
-- bitbake-language-server
-- oelint-adv
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.35, NixOS, 26.11 (Zokor), 26.11.20260613.5a722a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/j7iw2z89wd00s2g9520jflqsyazarx2d-source`
+
+### Notify maintainers
+
+@rnhmjoj @dotlambda
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- bitbake-language-server
-- oelint-adv
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- bitbake-language-server
-- oelint-adv
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- bitbake-language-server
-- oelint-adv
+GitHub: https://github.com/NixOS/nixpkgs/issues/531596
