@@ -1,46 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] trivy: clean-up
-Date: Sun, 14 Jun 2026 00:12:51 +0000
-Message-ID: <531500.patch.9fa50108ae12@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.pyxbe: 1.0.3 -> 1.0.4
+Date: Sun, 14 Jun 2026 00:12:52 +0000
+Message-ID: <531500.patch.22a42983e56c@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/9fa50108ae12c18c5075eaf61396a13a62643c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/22a42983e56c9e6c134abcd01cb9eb638faee309
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/mborgerson/pyxbe/compare/v1.0.3...v1.0.4
 ---
- pkgs/by-name/tr/trivy/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ .../python-modules/pyxbe/default.nix          | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trivy/package.nix b/pkgs/by-name/tr/trivy/package.nix
-index 7ce81a621dac..a615f90d21a2 100644
---- a/pkgs/by-name/tr/trivy/package.nix
-+++ b/pkgs/by-name/tr/trivy/package.nix
-@@ -10,14 +10,7 @@
+diff --git a/pkgs/development/python-modules/pyxbe/default.nix b/pkgs/development/python-modules/pyxbe/default.nix
+index 26fdf180df3d..147746ac4f77 100644
+--- a/pkgs/development/python-modules/pyxbe/default.nix
++++ b/pkgs/development/python-modules/pyxbe/default.nix
+@@ -2,35 +2,36 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pytest-cov-stub,
+   pytestCheckHook,
++  setuptools,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "trivy";
--  # As of March 2026, trivy has made compromised releases twice.
--  # At a minimum, before updating, check the diff of this package, and of all
--  # dependencies/GitHub Actions changes, carefully.
--  # Also read about how the previous compromises occurred, and ensure
--  # that the signs present then are not present now.
--  # Finally, weigh the risk of a compromised release against the expected
--  # benefit of the update, and consider the possibility of not updating.
--  version = "0.71.1"; # Did you read the comment?
-+  version = "0.71.1";
+ buildPythonPackage rec {
+   pname = "pyxbe";
+-  version = "1.0.3";
+-  format = "setuptools";
++  version = "1.0.4";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "aquasecurity";
-@@ -35,7 +28,6 @@ buildGoModule (finalAttrs: {
+     owner = "mborgerson";
+     repo = "pyxbe";
+     tag = "v${version}";
+-    hash = "sha256-iLzGGgizUbaEG1xrNq4WDaWrGtcaLwAYgn4NGYiSDBo=";
++    hash = "sha256-MtkY4vwPvlYoS4ws8MzIFR8D6ORVqFXA0JvOEspzmtQ=";
+   };
  
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=github.com/aquasecurity/trivy/pkg/version/app.ver=${finalAttrs.version}"
-   ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
  
+-  # Update location for run with pytest
+-  preCheck = ''
+-    substituteInPlace tests/test_load.py \
+-      --replace '"xbefiles"' '"tests/xbefiles"'
+-  '';
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "xbe" ];
+ 
+   meta = {
+     description = "Library to work with XBE files";
+     homepage = "https://github.com/mborgerson/pyxbe";
+-    license = with lib.licenses; [ mit ];
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+ }
