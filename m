@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidcsv: 8.97 -> 8.99
-Date: Sun, 14 Jun 2026 14:33:58 +0000
-Message-ID: <531654.c4702053543@nixpkgs.nixlore.dev>
-In-Reply-To: <531654@nixpkgs.nixlore.dev>
-References: <531654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd-unstable: init at 0.12.0-unstable-2026-06-11
+Date: Sun, 14 Jun 2026 14:36:17 +0000
+Message-ID: <531668.c4702059079@nixpkgs.nixlore.dev>
+In-Reply-To: <531668@nixpkgs.nixlore.dev>
+References: <531668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531654#issuecomment-4702053543
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531668#issuecomment-4702059079
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SZanko wants to merge this PR.
+> @bjornfor @prusnak, do you mind if we add an unstable version of openocd in addition to the stable 0.12.0? We need support for STM32N6 target in mlkem-native (see [this PR](https://github.com/pq-code-package/mlkem-native/pull/1547/)) and I would prefer not having to build it from source every time.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: SZanko is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: SZanko is a maintainer of all touched packages on the master branch.
+My preference is to not do that. I won't object to it, but I prefer to spend my time on other things.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Why not nudge/help upstream to make a release rather than maintain a package that require more frequent updates, and also has a higher risk of getting stale?
