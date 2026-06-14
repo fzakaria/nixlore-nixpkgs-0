@@ -1,61 +1,48 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter: enable strict deps and structured attrs
-Date: Sun, 14 Jun 2026 02:18:16 +0000
-Message-ID: <531536.patch.32c2e0c69e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <531536@nixpkgs.nixlore.dev>
-References: <531536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jellyfin-mpv-shim: do not use pname anti-pattern
+Date: Sun, 14 Jun 2026 02:22:13 +0000
+Message-ID: <531537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531536/commits/32c2e0c69e9d94aea52801fbde839175a1749215
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531537
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/engine/default.nix | 3 +++
- pkgs/development/compilers/flutter/flutter.nix        | 2 ++
- pkgs/development/compilers/flutter/wrapper.nix        | 3 +++
- 3 files changed, 8 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/compilers/flutter/engine/default.nix b/pkgs/development/compilers/flutter/engine/default.nix
-index 0821bce822a5..ca6684d00e9e 100644
---- a/pkgs/development/compilers/flutter/engine/default.nix
-+++ b/pkgs/development/compilers/flutter/engine/default.nix
-@@ -41,6 +41,9 @@ stdenv.mkDerivation (
-     inherit url runtimeModes altRuntimeMode;
-     inherit (runtimeModesBuilds.${mainRuntimeMode}) version src meta;
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     dontUnpack = true;
-     dontBuild = true;
- 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index e14f5948fc0b..887c963b7de3 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -74,6 +74,8 @@ let
-       installShellFiles
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
-+
-+    __structuredAttrs = true;
-     strictDeps = true;
- 
-     preConfigure = ''
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index f9009186364f..250c79afb0c4 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -147,6 +147,9 @@ in
-     pname = "flutter-wrapped";
-     inherit (flutter) version;
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     nativeBuildInputs = [
-       makeWrapper
-     ]
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531537
+base-commit: be130c69a6ba10a9f8e05b8ab140f0f3bdc0a24e
