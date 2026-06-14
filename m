@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/78] python3Packages.pipcl: 4 -> 7
-Date: Sun, 14 Jun 2026 05:42:58 +0000
-Message-ID: <531560.patch.02aa57fadd9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/78] python3Packages.scalar-fastapi: 1.6.1 -> 1.8.2
+Date: Sun, 14 Jun 2026 05:42:59 +0000
+Message-ID: <531560.patch.c0c72e9823b8@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/02aa57fadd9f9c6259159feb40915b8c2e54b663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/c0c72e9823b894589608aa0cd6beb9ba8b171444
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fetch from github repo since test are not included in tar.gz
 ---
- pkgs/development/python-modules/pipcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/scalar-fastapi/default.nix      | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pipcl/default.nix b/pkgs/development/python-modules/pipcl/default.nix
-index 227a4eb5f5da..44a11dfafd3f 100644
---- a/pkgs/development/python-modules/pipcl/default.nix
-+++ b/pkgs/development/python-modules/pipcl/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/scalar-fastapi/default.nix b/pkgs/development/python-modules/scalar-fastapi/default.nix
+index 78a68b2cc8e6..58349c71b6d4 100644
+--- a/pkgs/development/python-modules/scalar-fastapi/default.nix
++++ b/pkgs/development/python-modules/scalar-fastapi/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
  
- buildPythonPackage (finalAttrs: {
-   pname = "pipcl";
--  version = "4";
-+  version = "7";
+   # build-system
+   setuptools,
+@@ -23,14 +23,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "scalar-fastapi";
+-  version = "1.6.1";
++  version = "1.8.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "ArtifexSoftware";
-     repo = "pipcl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1dTjxMuOFWeK4L+m4dbllNVwV36MmhsICTplfEKIOxk=";
-+    hash = "sha256-z7tDWRxEsA0CREP2bjeNYkoS9pgpHL0Cr3wcCyMPIeg=";
+-  src = fetchPypi {
++  src = fetchFromGitHub {
++    owner = "scalar";
++    repo = "scalar";
+     pname = "scalar_fastapi";
+-    inherit version;
+-    hash = "sha256-XTzJbw84TTiLWKuldqkDuQfjyY2sqxM5ByIQ6UbE8DM=";
++    # The commit changed integrations/fastapi/package.json which defines version number
++    rev = "0f4bd9da2706be09a8afba017465f55a62dc0975";
++    hash = "sha256-FvbRsLEfdG2fqg14xXG0K1nn8+qX/Co9Sy2EOM0DTlg=";
    };
++  sourceRoot = "${src.name}/integrations/fastapi";
  
    build-system = [
+     setuptools
