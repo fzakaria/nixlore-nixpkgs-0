@@ -1,50 +1,51 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "MrQubo" <jakub.jakub.nowak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix elixir otp version
-Date: Sun, 14 Jun 2026 09:27:27 +0000
-Message-ID: <531598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir,elixir-ls,ex_doc,lfe: use same otp version (27 -> 28) as erlang
+Date: Sun, 14 Jun 2026 09:27:28 +0000
+Message-ID: <531598.patch.2146cd6c9d79@nixpkgs.nixlore.dev>
+In-Reply-To: <531598@nixpkgs.nixlore.dev>
+References: <531598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531598/commits/2146cd6c9d79b637b9d2794630a91a0e1873289c
 X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #526423
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- ~~NixOS Release Notes~~
-  - ~~[ ] Module addition: when adding a new NixOS module.~~
-  - ~~[ ] Module update: when the change is significant.~~
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+OTP version of `elixir` should be kept the same as that of `erlang`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531598
-base-commit: ee99e8e425b3c605860c1799bd29394f78d77956
+ pkgs/top-level/all-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ba3eba8821e..be7526c2bd79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4628,21 +4628,21 @@ with pkgs;
+     ;
+ 
+   inherit (beam.packages.erlang_27.beamPackages)
+-    elixir
+     elixir_1_18
+     elixir_1_17
+-    elixir-ls
+-    ex_doc
+-    lfe
+     ;
+ 
+   inherit (beam.packages.erlang)
+-    erlfmt
++    elixir
++    elixir-ls
+     elvis-erlang
++    erlfmt
++    ex_doc
++    fetchHex
++    lfe
+     rebar
+     rebar3
+     rebar3WithPlugins
+-    fetchHex
+     ;
+ 
+   beamPackages = dontRecurseIntoAttrs beam.packages.erlang.beamPackages;
