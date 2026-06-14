@@ -1,66 +1,69 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansel: 0-unstable-2026-06-04 -> 0-unstable-2026-06-13
-Date: Sun, 14 Jun 2026 11:49:12 +0000
-Message-ID: <531543.c4701651311@nixpkgs.nixlore.dev>
-In-Reply-To: <531543@nixpkgs.nixlore.dev>
-References: <531543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 1.20.4 -> 1.22.4
+Date: Sun, 14 Jun 2026 11:54:40 +0000
+Message-ID: <531507.c4701663049@nixpkgs.nixlore.dev>
+In-Reply-To: <531507@nixpkgs.nixlore.dev>
+References: <531507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531543#issuecomment-4701651311
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531507#issuecomment-4701663049
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> Try running the launcher with the terminal `faugus-launcher`. There should be additional logging (as stdout) there when you launch a game. It will give you the environment variables and command to run.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 531543`
-Commit: [`ad5b67a20eaa6120e574d5f621319a3865a789ef`](https://github.com/NixOS/nixpkgs/commit/ad5b67a20eaa6120e574d5f621319a3865a789ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad5b67a20eaa6120e574d5f621319a3865a789ef..pull/531543/head))
-Merge: [`e9a68eabdc129f0f66d0cf5a9927829cf855db5b`](https://github.com/NixOS/nixpkgs/commit/e9a68eabdc129f0f66d0cf5a9927829cf855db5b)
-
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27497648647/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/57wrg3xdb9acv9pr80jywsxcqzkvdghr-ansel-0-unstable-2026-06-13
+Running 'winecfg':
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/px099iw5hfjdhkv67w94nanzmblkvq2k-ansel-0-unstable-2026-06-13
+=== GLOBAL ENVIRONMENT VARIABLES ===
+PROTON_FSR4_RDNA3_UPGRADE=1
+
+=== ENVIRONMENT VARIABLES ===
+DRI_PRIME=1
+LOG_DIR=ubisoft-connect
+PROTONFIXES_DISABLE=1
+PROTONPATH=Proton-CachyOS Latest
+PROTON_BATTLEYE_RUNTIME=/home/keenan/.config/faugus-launcher/components/be
+PROTON_EAC_RUNTIME=/home/keenan/.config/faugus-launcher/components/eac
+PROTON_USE_WOW64=1
+WINEPREFIX=/home/keenan/Games/faugus/ubisoft-connect
+
+=== UMU-LAUNCHER COMMAND ===
+/nix/store/ya6s37acdh037yzqy20zf69l8myvnwj8-umu-launcher-1.4.0/bin/umu-run winecfg
 ```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+Running 'winetricks':
+```
+=== GLOBAL ENVIRONMENT VARIABLES ===
+PROTON_FSR4_RDNA3_UPGRADE=1
 
-- ansel
+=== ENVIRONMENT VARIABLES ===
+DRI_PRIME=1
+GAMEID=winetricks-gui
+LOG_DIR=ubisoft-connect
+PROTONPATH=Proton-CachyOS Latest
+PROTON_BATTLEYE_RUNTIME=/home/keenan/.config/faugus-launcher/components/be
+PROTON_EAC_RUNTIME=/home/keenan/.config/faugus-launcher/components/eac
+PROTON_USE_WOW64=1
+STORE=none
+WINEPREFIX=/home/keenan/Games/faugus/ubisoft-connect
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+=== UMU-LAUNCHER COMMAND ===
+/nix/store/ya6s37acdh037yzqy20zf69l8myvnwj8-umu-launcher-1.4.0/bin/umu-run ''
+```
+Compared to Flatpak, which does work:
+```
+=== ENVIRONMENT VARIABLES ===
+GAMEID=winetricks-gui
+PROTONPATH=Proton-CachyOS Latest
+PROTON_BATTLEYE_RUNTIME=/home/keenan/.var/app/io.github.Faugus.faugus-launcher/config/faugus-launcher/components/be
+PROTON_EAC_RUNTIME=/home/keenan/.var/app/io.github.Faugus.faugus-launcher/config/faugus-launcher/components/eac
+STORE=none
+WINEPREFIX=/home/keenan/Faugus/default
 
-- ansel
+=== UMU-LAUNCHER COMMAND ===
+/home/keenan/.var/app/io.github.Faugus.faugus-launcher/data/faugus-launcher/umu-run ''
+```
+https://github.com/user-attachments/assets/613b5bd8-ed4f-47d0-ae46-fef10da12092
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+@ikcii Are you experiencing the Winetricks issue in this version?
