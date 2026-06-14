@@ -1,75 +1,15 @@
-From: "Dan Xin" <davinci42.cn@gmail.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
-Date: Sun, 14 Jun 2026 06:18:53 +0000
-Message-ID: <531569.patch.b4cf3a59449a@nixpkgs.nixlore.dev>
-In-Reply-To: <531569@nixpkgs.nixlore.dev>
-References: <531569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.27.0 -> 1.27.1
+Date: Sun, 14 Jun 2026 06:23:37 +0000
+Message-ID: <531568.c4700913282@nixpkgs.nixlore.dev>
+In-Reply-To: <531568@nixpkgs.nixlore.dev>
+References: <531568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569/commits/b4cf3a59449aa3f0fde388c73fe57fac2af21b6b
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531568#issuecomment-4700913282
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Dan Xin <davinci42.cn@gmail.com>
----
- .../fix-rand-0.9-sanakirja-imports.patch      | 19 -------------------
- pkgs/by-name/pi/pijul/package.nix             | 11 ++++++-----
- 2 files changed, 6 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
-
-diff --git a/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch b/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
-deleted file mode 100644
-index 17f34d5d3f43..000000000000
---- a/pkgs/by-name/pi/pijul/fix-rand-0.9-sanakirja-imports.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
----- a/src/commands/git.rs
--+++ b/src/commands/git.rs
--@@ -1,6 +1,7 @@
-- use anyhow::bail;
-- use clap::{Parser, ValueHint};
-- use libpijul::pristine::*;
--+use ::sanakirja::RootPageMut as _;
-- use libpijul::*;
-- use log::{debug, error, info, trace};
-- use std::collections::{BTreeMap, BTreeSet, HashSet};
--@@ -564,7 +565,7 @@
--                                     tmp_path.pop();
--                                     use rand::Rng;
--                                     let s: String = rand::thread_rng()
---                                        .sample_iter(&rand::distributions::Alphanumeric)
--+                                        .sample_iter(&rand::distr::Alphanumeric)
--                                         .take(30)
--                                         .map(|x| x as char)
--                                         .collect();
-diff --git a/pkgs/by-name/pi/pijul/package.nix b/pkgs/by-name/pi/pijul/package.nix
-index 7252cb7eec97..6cec25019d44 100644
---- a/pkgs/by-name/pi/pijul/package.nix
-+++ b/pkgs/by-name/pi/pijul/package.nix
-@@ -14,18 +14,19 @@
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+
-   pname = "pijul";
--  version = "1.0.0-beta.11";
-+  version = "1.0.0-beta.14";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) version pname;
--    hash = "sha256-+rMMqo2LBYlCFQJv8WFCSEJgDUbMi8DnVDKXIWm3tIk=";
-+    hash = "sha256-Ex8fCIcif2lmZ3ytLARwgGzEeq6GB2NDvwd96niDKbQ=";
-   };
- 
--  cargoHash = "sha256-IhArTiReUdj49bA+XseQpOiszK801xX5LdLj8vXD8rs=";
--
--  patches = [ ./fix-rand-0.9-sanakirja-imports.patch ];
-+  cargoHash = "sha256-yPzDzfD+QdhAXdyvzDV1z9HDe1mwF9cRCsliejr8H88=";
- 
-+  # Tests require a TTY, which the Nix sandbox does not provide.
-   doCheck = false;
-   nativeBuildInputs = [
-     installShellFiles
+@NixOS/nixpkgs-merge-bot merge
