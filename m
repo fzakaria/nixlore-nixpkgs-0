@@ -1,39 +1,23 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aws-c-io: 0.22.0 -> 0.27.2
-Date: Sun, 14 Jun 2026 00:31:07 +0000
-Message-ID: <531504.patch.6db252617590@nixpkgs.nixlore.dev>
-In-Reply-To: <531504@nixpkgs.nixlore.dev>
-References: <531504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wallos: init at 4.9.5
+Date: Sun, 14 Jun 2026 00:32:29 +0000
+Message-ID: <531454.rc3408810708@nixpkgs.nixlore.dev>
+In-Reply-To: <531454.patch.1a277cf38039@nixpkgs.nixlore.dev>
+References: <531454@nixpkgs.nixlore.dev> <531454.patch.1a277cf38039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531504/commits/6db252617590ff61fd852e956ca4829081f7d93c
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531454#discussion_r3408810708
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-io/compare/v0.22.0...v0.27.2
----
- pkgs/by-name/aw/aws-c-io/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11747,6 +11752,12 @@
+>      github = "IogaMaster";
+>      githubId = 67164465;
+>    };
+> +  iokernel = {
+> +    email = "canyoujust@pm.me";
 
-diff --git a/pkgs/by-name/aw/aws-c-io/package.nix b/pkgs/by-name/aw/aws-c-io/package.nix
-index 590195761664..960d79c9a43d 100644
---- a/pkgs/by-name/aw/aws-c-io/package.nix
-+++ b/pkgs/by-name/aw/aws-c-io/package.nix
-@@ -12,13 +12,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-io";
-   # nixpkgs-update: no auto update
--  version = "0.22.0";
-+  version = "0.27.2";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-io";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-NOEjXk4s/FV4CdmyXOr4Oh2y+pFNrUMP/Sy+X+fVQc4=";
-+    hash = "sha256-0vzuSvJ/4you0YYnizjctKP5AcLm5sJieDOSCHwm1HM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I presume this isn't a real email, in which case I will note that this field is optional and can be omitted :)
