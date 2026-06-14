@@ -1,31 +1,46 @@
-From: "msuad" <1445617868@qq.com>
+From: "Sandesh" <sandeshraj0410@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/78] vscode: append commandLineArgs after user args
-Date: Sun, 14 Jun 2026 05:42:45 +0000
-Message-ID: <531560.patch.b575d12f87a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/78] rhodium-libre: use installFonts hook
+Date: Sun, 14 Jun 2026 05:42:46 +0000
+Message-ID: <531560.patch.92dc181ae124@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/b575d12f87a0483a8a477711185c9810d071d3b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/92dc181ae124197f6d7a6c1e54ba02269d8b4e88
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/rh/rhodium-libre/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 7f1b627c5ef0..666a42c456fe 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -373,7 +373,7 @@ stdenv.mkDerivation (
-           )
-         }
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
--        --add-flags ${lib.escapeShellArg commandLineArgs}
-+        --append-flags ${lib.escapeShellArg commandLineArgs}
-       )
-     '';
+diff --git a/pkgs/by-name/rh/rhodium-libre/package.nix b/pkgs/by-name/rh/rhodium-libre/package.nix
+index 20e27c0945bc..f47214b2b7a0 100644
+--- a/pkgs/by-name/rh/rhodium-libre/package.nix
++++ b/pkgs/by-name/rh/rhodium-libre/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
++  installFonts,
+ }:
  
+ stdenvNoCC.mkDerivation rec {
+@@ -15,14 +16,7 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-YCQvUdjEAj4G71WCRCM0+NwiqRqwt1Ggeg9jb/oWEsY=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm444 -t $out/share/fonts/opentype/ RhodiumLibre-Regular.otf
+-    install -Dm444 -t $out/share/fonts/truetype/ RhodiumLibre-Regular.ttf
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "F/OSS/Libre font for Latin and Devanagari";
