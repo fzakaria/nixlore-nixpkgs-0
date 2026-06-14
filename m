@@ -1,45 +1,60 @@
-From: "yaya" <github@uwu.is>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/78] gitlab-runner: 18.11.3 -> 19.0.0
-Date: Sun, 14 Jun 2026 05:42:37 +0000
-Message-ID: <531560.patch.8e0a307eaaab@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/78] material-design-icons: use installFonts
+Date: Sun, 14 Jun 2026 05:42:38 +0000
+Message-ID: <531560.patch.bf6d12cbd843@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/8e0a307eaaabd5513987b4e424f24f299ad87220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/bf6d12cbd8435e95bd1616c82a2f924a7da62bcc
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/gitlab-org/gitlab-runner/-/compare/v18.11.3...v19.0.0
-
-Changelog: https://gitlab.com/gitlab-org/gitlab-runner/blob/v19.0.0/CHANGELOG.md
 ---
- pkgs/by-name/gi/gitlab-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ma/material-design-icons/package.nix       | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index 3fd603a4ce6e..9dba84a426c7 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/by-name/ma/material-design-icons/package.nix b/pkgs/by-name/ma/material-design-icons/package.nix
+index 88c7e5768793..8a4d7b734137 100644
+--- a/pkgs/by-name/ma/material-design-icons/package.nix
++++ b/pkgs/by-name/ma/material-design-icons/package.nix
+@@ -3,12 +3,18 @@
+   fetchFromGitHub,
+   stdenvNoCC,
+   nix-update-script,
++  installFonts,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "18.11.3";
-+  version = "19.0.0";
+ stdenvNoCC.mkDerivation rec {
+   pname = "material-design-icons";
+   version = "7.4.47";
  
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/QMmBDZz6nWmc9hODS3yVe9iyNERbebGysZ1Z4B5Gw8=";
-+    hash = "sha256-uScTzj4pSRtSFCMxoOR5KqipCbPknwnydPYG6xU5dOo=";
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "Templarian";
+     repo = "MaterialDesign-Webfont";
+@@ -17,17 +23,7 @@ stdenvNoCC.mkDerivation rec {
+     sparseCheckout = [ "fonts" ];
    };
  
--  vendorHash = "sha256-xEvvYAVIwHwQDd38P2i6GcgFqf8FPnflWh5IEqmWQdE=";
-+  vendorHash = "sha256-QqqTkIgR9ca1dYQ32SG7C+SpEIA07Hlf8x3lVhZ5vRQ=";
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/share/fonts/"{eot,truetype,woff,woff2}
+-    cp fonts/*.eot "$out/share/fonts/eot/"
+-    cp fonts/*.ttf "$out/share/fonts/truetype/"
+-    cp fonts/*.woff "$out/share/fonts/woff/"
+-    cp fonts/*.woff2 "$out/share/fonts/woff2/"
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
  
-   # For patchShebangs
-   buildInputs = [ bash ];
+   passthru.updateScript = nix-update-script { };
+ 
