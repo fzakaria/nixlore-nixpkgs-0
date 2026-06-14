@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kiran Rubin" <xor@vavakado.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] hinoirisetr: init at 1.6.3
-Date: Sun, 14 Jun 2026 21:36:31 +0000
-Message-ID: <531793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add vavakado
+Date: Sun, 14 Jun 2026 21:36:32 +0000
+Message-ID: <531793.patch.14850de9f29b@nixpkgs.nixlore.dev>
+In-Reply-To: <531793@nixpkgs.nixlore.dev>
+References: <531793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531793/commits/14850de9f29b528ed59ccdfd8e0a7458d54c529a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #521988.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a587521131a9f30f8a382720851bbf028ba91fb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531793
-base-commit: 8c14fa3ccacddaec887134e523083b63c8ea57ac
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aa0f553c6a0b..d19ed9110811 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28880,6 +28880,14 @@
+     githubId = 110242808;
+     name = "Vasilii Pustovoit";
+   };
++  vavakado = {
++    email = "xor@vavakado.xyz";
++    github = "vavakado";
++    githubId = 80159210;
++    name = "Vladimir Rubin";
++    matrix = "@vavakado:imagisphe.re";
++    keys = [ { fingerprint = "A054 0374 CD37 2C71 FE6D  E0CF CAB7 4472 7F36 B524"; } ];
++  };
+   vbgl = {
+     email = "Vincent.Laporte@gmail.com";
+     github = "vbgl";
