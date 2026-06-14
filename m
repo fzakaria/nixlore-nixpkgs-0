@@ -1,52 +1,43 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.g2pkk: migrate to pyproject
-Date: Sun, 14 Jun 2026 00:12:10 +0000
-Message-ID: <531500.patch.fe808bb787de@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] wikicurses: migrate to pyproject
+Date: Sun, 14 Jun 2026 00:12:11 +0000
+Message-ID: <531500.patch.6e9b489ec5ac@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/fe808bb787deab1610cdbcd02ef3774119602b3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/6e9b489ec5ac4c2b55f8dbfc8d3dc7b8c68c0382
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/g2pkk/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/wi/wikicurses/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/g2pkk/default.nix b/pkgs/development/python-modules/g2pkk/default.nix
-index 062da14720dd..a8799b75e2ec 100644
---- a/pkgs/development/python-modules/g2pkk/default.nix
-+++ b/pkgs/development/python-modules/g2pkk/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   jamo,
-   nltk,
- }:
-@@ -9,7 +10,7 @@
- buildPythonPackage (finalAttrs: {
-   pname = "g2pkk";
-   version = "0.1.2";
+diff --git a/pkgs/by-name/wi/wikicurses/package.nix b/pkgs/by-name/wi/wikicurses/package.nix
+index c68450266dd7..48ac7762a14f 100644
+--- a/pkgs/by-name/wi/wikicurses/package.nix
++++ b/pkgs/by-name/wi/wikicurses/package.nix
+@@ -7,8 +7,10 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   version = "1.4";
 -  format = "setuptools";
+   pname = "wikicurses";
 +  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -18,7 +19,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-YarV1Btn1x3Sm4Vw/JDSyJy3ZJMXAQHZJJJklSG0R+Q=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
 +
-+  dependencies = [
-     jamo
-     nltk
++  build-system = with python3Packages; [ setuptools ];
+ 
+   src = fetchFromGitHub {
+     owner = "ids1024";
+@@ -26,7 +28,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     installShellFiles
    ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     urwid
+     beautifulsoup4
+     lxml
