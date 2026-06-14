@@ -1,66 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy-server: fix darwin
-Date: Sun, 14 Jun 2026 03:20:55 +0000
-Message-ID: <531541.c4700563160@nixpkgs.nixlore.dev>
-In-Reply-To: <531541@nixpkgs.nixlore.dev>
-References: <531541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint-plugins.dprint-plugin-biome: 0.12.12 -> 0.13.0
+Date: Sun, 14 Jun 2026 03:24:45 +0000
+Message-ID: <531546.c4700570465@nixpkgs.nixlore.dev>
+In-Reply-To: <531546@nixpkgs.nixlore.dev>
+References: <531546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531541#issuecomment-4700563160
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531546#issuecomment-4700570465
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 531541`
-Commit: [`e95a3a72d36e7cfa32963c638254ba1a747911e9`](https://github.com/NixOS/nixpkgs/commit/e95a3a72d36e7cfa32963c638254ba1a747911e9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e95a3a72d36e7cfa32963c638254ba1a747911e9..pull/531541/head))
-Merge: [`36f15b8fd747205ac7a997a009f797a028c074d0`](https://github.com/NixOS/nixpkgs/commit/36f15b8fd747205ac7a997a009f797a028c074d0)
+Command: `nixpkgs-review pr 531546`
+Commit: [`413ae19034d741469848ab324f52df6319ec53c6`](https://github.com/NixOS/nixpkgs/commit/413ae19034d741469848ab324f52df6319ec53c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/413ae19034d741469848ab324f52df6319ec53c6..pull/531546/head))
+Merge: [`80ae2aba0478181b8e3d9d61fcb01cd94cd04e7e`](https://github.com/NixOS/nixpkgs/commit/80ae2aba0478181b8e3d9d61fcb01cd94cd04e7e)
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27486296051/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27486884622/attempts/1
 
-Download packages from cache:
-
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/kkx6i4biarq4mlkgpl5nas3yj10i8lh0-lemmy-server-0.19.18
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/bld0lzz191nnfi812fzhc4xaj66lzm0v-lemmy-server-0.19.18
-```
 ---
 ### `x86_64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
 
 ---
 ### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `x86_64-darwin` (sandbox = true)
 
-- lemmy-server
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin` (sandbox = true)
 
-- lemmy-server
+  :white_check_mark: 1 package built:
+
+- dprint-plugins.dprint-plugin-biome
