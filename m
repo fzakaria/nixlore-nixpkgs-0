@@ -1,38 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] goaccess: 1.9.4 -> 1.10.2
-Date: Sun, 14 Jun 2026 00:11:53 +0000
-Message-ID: <531500.patch.335fb3d68e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] topydo: switch to PEP517 format
+Date: Sun, 14 Jun 2026 00:11:54 +0000
+Message-ID: <531500.patch.1e309fc66db0@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/335fb3d68e7a99e2d8ad35d27499e3db44a09051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/1e309fc66db0ab78b2bdf5e330079fc5103f98d6
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/goaccess/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/to/topydo/package.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/go/goaccess/package.nix b/pkgs/by-name/go/goaccess/package.nix
-index 7cafe38a3ee5..ad32acf68b3c 100644
---- a/pkgs/by-name/go/goaccess/package.nix
-+++ b/pkgs/by-name/go/goaccess/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/to/topydo/package.nix b/pkgs/by-name/to/topydo/package.nix
+index cd5844f1757e..c53db3d0d7c9 100644
+--- a/pkgs/by-name/to/topydo/package.nix
++++ b/pkgs/by-name/to/topydo/package.nix
+@@ -1,14 +1,14 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+   glibcLocales,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "goaccess";
--  version = "1.9.4";
-+  version = "1.10.2";
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "topydo";
+   version = "0.16";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "allinurl";
-     repo = "goaccess";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KevxuZuIrMybNlPZgVDLO0zQe4LfAKxfVBbHnyTUC/o=";
-+    hash = "sha256-n0+Z3kkjMCjPN0Cb0R1QGSzzXH3S9kjDchy9ay6109s=";
+     owner = "topydo";
+@@ -17,7 +17,17 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     hash = "sha256-f31tp4VBMv1usViYN50IaGeyQpo3oRSf/WDz99UEpss=";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+-  propagatedBuildInputs = with python3.pkgs; [
++  postPatch = ''
++    # Strip deprecated pytest-runner from pyproject.toml build requirements
++    substituteInPlace pyproject.toml \
++      --replace-fail 'requires = ["setuptools", "wheel", "pytest-runner"]' 'requires = ["setuptools", "wheel"]'
++  '';
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
+     arrow
+     glibcLocales
+     icalendar
+@@ -26,7 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     watchdog
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     freezegun
+     unittestCheckHook
+   ];
+@@ -43,7 +53,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     description = "Cli todo application compatible with the todo.txt format";
+     mainProgram = "topydo";
+     homepage = "https://github.com/topydo/topydo";
+-    changelog = "https://github.com/topydo/topydo/blob/${finalAttrs.src.rev}/CHANGES.md";
++    changelog = "https://github.com/topydo/topydo/blob/${finalAttrs.src.tag}/CHANGES.md";
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+   };
