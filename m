@@ -1,20 +1,15 @@
-From: "DaVinci42" <DaVinci42@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.11 -> 1.0.0-beta.14
-Date: Sun, 14 Jun 2026 17:56:17 +0000
-Message-ID: <531569.rc3409978211@nixpkgs.nixlore.dev>
-In-Reply-To: <531569.rc3409842226@nixpkgs.nixlore.dev>
-References: <531569@nixpkgs.nixlore.dev> <531569.rc3409842226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.symbolic: 13.1.1 -> 13.2.0
+Date: Sun, 14 Jun 2026 17:56:49 +0000
+Message-ID: <531731.merged.1781459809@nixpkgs.nixlore.dev>
+In-Reply-To: <531731@nixpkgs.nixlore.dev>
+References: <531731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531569#discussion_r3409978211
-X-GitHub-Login: DaVinci42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531731
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pijul/package.nix b/pkgs/by-name/pi/pijul/package.nix
-> @@ -15,16 +15,14 @@
->  
->  rustPlatform.buildRustPackage (finalAttrs: {
-
-updated
+Merged into master as ccbe0c1fb34b795fbf19fed1f161bbeefecfec33.
