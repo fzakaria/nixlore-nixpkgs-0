@@ -1,23 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeroclaw: 0.7.5 -> 0.8.0
-Date: Sun, 14 Jun 2026 20:48:36 +0000
-Message-ID: <531563.rc3410220714@nixpkgs.nixlore.dev>
-In-Reply-To: <531563.patch.23aa189e95bb@nixpkgs.nixlore.dev>
-References: <531563@nixpkgs.nixlore.dev> <531563.patch.23aa189e95bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 149.0.4022.52 -> 149.0.4022.69
+Date: Sun, 14 Jun 2026 20:48:49 +0000
+Message-ID: <531764.c4703008549@nixpkgs.nixlore.dev>
+In-Reply-To: <531764@nixpkgs.nixlore.dev>
+References: <531764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531563#discussion_r3410220714
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531764#issuecomment-4703008549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zeroclaw/package.nix b/pkgs/by-name/ze/zeroclaw/package.nix
-> @@ -66,15 +68,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
->        ln -s ${zeroclaw-web} $out/bin/web/dist
->      '';
->  
-> -  doInstallCheck = true;
-> -  nativeInstallCheckInputs = [ versionCheckHook ];
+@Daholli wants to merge this PR.
 
-Why removing this?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
