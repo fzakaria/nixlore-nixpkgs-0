@@ -1,27 +1,17 @@
-From: "filiptronicek" <filiptronicek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ona-cli: init at 20260522.11804.0
-Date: Sun, 14 Jun 2026 21:42:44 +0000
-Message-ID: <529948.rc3410306600@nixpkgs.nixlore.dev>
-In-Reply-To: <529948.rc3410299786@nixpkgs.nixlore.dev>
-References: <529948@nixpkgs.nixlore.dev> <529948.rc3410299786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.safetensors: 0.7.0 -> 0.8.0
+Date: Sun, 14 Jun 2026 21:50:49 +0000
+Message-ID: <529838.r4493671089@nixpkgs.nixlore.dev>
+In-Reply-To: <529838@nixpkgs.nixlore.dev>
+References: <529838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529948#discussion_r3410306600
-X-GitHub-Login: filiptronicek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529838#pullrequestreview-4493671089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/ona-cli/package.nix b/pkgs/by-name/on/ona-cli/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = [
-> +    "version"
-> +  ];
-> +
+Approved.
 
-Fixed in [`61384cb` (this PR)](https://github.com/NixOS/nixpkgs/pull/529948/commits/61384cbd5f1a4dfebeac520f38f0b2a7af7d8a46).
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
