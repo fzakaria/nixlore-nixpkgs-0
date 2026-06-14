@@ -1,17 +1,16 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neo4j: 2026.02.2 -> 2026.06.0
-Date: Wed, 10 Jun 2026 06:36:28 +0000
-Message-ID: <501810.r4465180524@nixpkgs.nixlore.dev>
-In-Reply-To: <501810@nixpkgs.nixlore.dev>
-References: <501810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mole-cleaner: init at 1.31.0
+Date: Sun, 14 Jun 2026 06:05:59 +0000
+Message-ID: <502042.c4700877463@nixpkgs.nixlore.dev>
+In-Reply-To: <502042@nixpkgs.nixlore.dev>
+References: <502042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501810#pullrequestreview-4465180524
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502042#issuecomment-4700877463
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+Old PR:
+- https://github.com/NixOS/nixpkgs/pull/480523
