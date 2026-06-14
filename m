@@ -1,21 +1,19 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dxmt: init at 0.80
-Date: Sat, 13 Jun 2026 23:33:19 +0000
-Message-ID: <519111.c4700111341@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 02:02:26 +0000
+Message-ID: <519111.c4700406565@nixpkgs.nixlore.dev>
 In-Reply-To: <519111@nixpkgs.nixlore.dev>
 References: <519111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519111#issuecomment-4700111341
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519111#issuecomment-4700406565
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From [About the Rosetta translation environment](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) (emphasis mine):
+There was an announcement recently from CodeWeavers about CrossOver 27. It will be ARM64 on macOS 27 and not using Rosetta 2 for Intel applications (see https://discourse.nixos.org/t/x86-64-darwin-removal-and-wine/77532/6 for a link to the announcement as well as some of the possible entitlements that may make this possible).
 
-> Rosetta was designed to make the transition to Apple silicon easier, and will be available through macOS 27 — as a general-purpose tool for Intel apps to help developers complete the migration of their apps. Beyond this timeframe, **we will keep a subset of Rosetta functionality** aimed at supporting older unmaintained gaming titles, that rely on Intel-based frameworks.
-> macOS 27 directly integrates support for Intel binary translation, without needing to install Rosetta. This enables support for Intel Linux binaries running in ARM virtual machines (VMs) as well as Intel Linux containers. For more on information on Intel machine code translation and Linux VMs, see [Running Intel Binaries in Linux VMs](https://developer.apple.com/documentation/Virtualization/running-intel-binaries-in-linux-vms).
+I reopened https://github.com/NixOS/nixpkgs/issues/524221 because we should be able to build Wine for aarch64-darwin. I’m currently building it to see if adding those entitlements is enough. Does DXMT support aarch64-darwin?
 
-Given that (a limited subset of) Rosetta support will stick around in newer versions of macOS, I still think DXMT is a good candidate for inclusion in nixpkgs.
-In the worst case we drop support for it and that's the end of it—seems to me the pros outweigh the cons.
+Otherwise, I expect x86_64-darwin support to be dropped in one of the coming staging-next cycles. I thought @emilazy was going to do it for this one, but I don’t think it happened.
