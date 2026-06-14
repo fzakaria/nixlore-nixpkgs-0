@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zensical:_0.0.43_=E2=86=92_0.0.45?=
-Date: Sun, 14 Jun 2026 18:28:32 +0000
-Message-ID: <528108.c4702653405@nixpkgs.nixlore.dev>
-In-Reply-To: <528108@nixpkgs.nixlore.dev>
-References: <528108@nixpkgs.nixlore.dev>
+Subject: Re: qemu: v11.0.0 breaks linux-builder under darwin
+Date: Sun, 14 Jun 2026 18:32:53 +0000
+Message-ID: <528299.c4702664198@nixpkgs.nixlore.dev>
+In-Reply-To: <528299@nixpkgs.nixlore.dev>
+References: <528299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528108#issuecomment-4702653405
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528299#issuecomment-4702664198
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> More or less reproduced with upstream so reported there for investigation: [qemu-project/qemu#3533](https://gitlab.com/qemu-project/qemu/-/work_items/3533)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7072
+I applied the patch mentioned there and it doesn't seem to fix this assert: https://github.com/NixOS/nixpkgs/issues/528299#issuecomment-4640966196.
