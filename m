@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amp-cli: 0.0.1780564400-g2007df -> 0.0.1781370323-g977781
-Date: Sun, 14 Jun 2026 19:09:27 +0000
-Message-ID: <531418.merged.1781464167@nixpkgs.nixlore.dev>
-In-Reply-To: <531418@nixpkgs.nixlore.dev>
-References: <531418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
+Date: Sun, 14 Jun 2026 19:10:17 +0000
+Message-ID: <531487.r4493416665@nixpkgs.nixlore.dev>
+In-Reply-To: <531487@nixpkgs.nixlore.dev>
+References: <531487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#pullrequestreview-4493416665
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cbc2e9e16ca6e0de33d43add7dee24bec408308.
+I bumped `jabber` to the latest version which vendors `picomemo` so that our override can be simplified a bit.  I also improved the override a bit.
+
+@SeTSeR Could you review the diff and test `jabber`?
