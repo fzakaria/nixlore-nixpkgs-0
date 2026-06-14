@@ -1,19 +1,19 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcan: init at v1.1.1
-Date: Sun, 14 Jun 2026 07:45:12 +0000
-Message-ID: <531350.c4701085528@nixpkgs.nixlore.dev>
-In-Reply-To: <531350@nixpkgs.nixlore.dev>
-References: <531350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cf-xarray: 0.11.1 -> 0.11.3
+Date: Sun, 14 Jun 2026 07:47:55 +0000
+Message-ID: <531552.r4492596241@nixpkgs.nixlore.dev>
+In-Reply-To: <531552@nixpkgs.nixlore.dev>
+References: <531552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531350#issuecomment-4701085528
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531552#pullrequestreview-4492596241
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The project seems kinda new and not sure if it would be accepted into nixpkgs. (See [pkgs/README.md](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package)), but it does seem cool. So I'll let someone else make the decision of if it should go into nixpkgs
+Approved.
 
-Thank you for your thorough review suggestions. I incorporated them all.
+Change looks good to me.
 
-The tool is new but also used and praised by more and more people. Right now it's annoying to distribute it to production systems and nixpkgs is just perfect for that. And i am going to maintain it eagerly.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
