@@ -1,56 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Zain Kergaye" <zain@zkergaye.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/78] galaxy-buds-client: 5.2.0 -> 5.2.1
-Date: Sun, 14 Jun 2026 05:43:07 +0000
-Message-ID: <531560.patch.eb5b956e1a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/78] homebank: 5.10 -> 5.10.1
+Date: Sun, 14 Jun 2026 05:43:08 +0000
+Message-ID: <531560.patch.e4ee25311f42@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/eb5b956e1a1e65d67da7d1d44bdeb39f6a2f95ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/e4ee25311f425f5704ef5a06f0dcd21ddcc38c9f
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ThePBone/GalaxyBudsClient/compare/5.2.0...5.2.1
 ---
- pkgs/by-name/ga/galaxy-buds-client/deps.json   | 5 +++++
- pkgs/by-name/ga/galaxy-buds-client/package.nix | 4 ++--
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ho/homebank/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ga/galaxy-buds-client/deps.json b/pkgs/by-name/ga/galaxy-buds-client/deps.json
-index 98430195aa5b..98458540dc25 100644
---- a/pkgs/by-name/ga/galaxy-buds-client/deps.json
-+++ b/pkgs/by-name/ga/galaxy-buds-client/deps.json
-@@ -959,6 +959,11 @@
-     "version": "0.21.2",
-     "hash": "sha256-gaK/5aAummyin6ptnhaJbnA0ih4+2xADrtrLfFbHwYI="
-   },
-+  {
-+    "pname": "Tmds.DBus.Protocol",
-+    "version": "0.21.3",
-+    "hash": "sha256-HVEIHSeSe29ergHxsNvWYu3o7Ai8VZKo09yFn+miTnI="
-+  },
-   {
-     "pname": "Xaml.Behaviors.Avalonia",
-     "version": "11.3.9",
-diff --git a/pkgs/by-name/ga/galaxy-buds-client/package.nix b/pkgs/by-name/ga/galaxy-buds-client/package.nix
-index b95111ba1fa9..666d47379a26 100644
---- a/pkgs/by-name/ga/galaxy-buds-client/package.nix
-+++ b/pkgs/by-name/ga/galaxy-buds-client/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
+index 83f62f87bbe9..de3635b82153 100644
+--- a/pkgs/by-name/ho/homebank/package.nix
++++ b/pkgs/by-name/ho/homebank/package.nix
+@@ -13,10 +13,10 @@
  
- buildDotnetModule rec {
-   pname = "galaxy-buds-client";
--  version = "5.2.0";
-+  version = "5.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ThePBone";
-     repo = "GalaxyBudsClient";
-     tag = version;
--    hash = "sha256-rFaI5coTGuWoxM3QZyCBJdvwvR6LeB2jjvcJ3xXw5X8=";
-+    hash = "sha256-jPVrSkf6Bybwc5glkxId5VeWkwLBoTjOzM3CCgO6h9I=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "homebank";
+-  version = "5.10";
++  version = "5.10.1";
+   src = fetchurl {
+     url = "https://www.gethomebank.org/public/sources/homebank-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-eD/Yuy67oJcT5dfBg9RU9KQ5PoKK9XY/dotIr6vFQ4Y=";
++    hash = "sha256-Z1EtMYjqRfkqb5Mm6CnBQq9a1QkwZwLzsEV6GrYR1Co=";
    };
  
-   projectFile = [ "GalaxyBudsClient/GalaxyBudsClient.csproj" ];
+   nativeBuildInputs = [
