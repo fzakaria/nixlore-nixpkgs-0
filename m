@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.9.3 -> 3.9.4
-Date: Sun, 14 Jun 2026 11:18:15 +0000
-Message-ID: <531550.merged.1781435895@nixpkgs.nixlore.dev>
-In-Reply-To: <531550@nixpkgs.nixlore.dev>
-References: <531550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix kconfig choice determinism
+Date: Sun, 14 Jun 2026 11:22:47 +0000
+Message-ID: <531422.c4701591030@nixpkgs.nixlore.dev>
+In-Reply-To: <531422@nixpkgs.nixlore.dev>
+References: <531422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531550
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531422#issuecomment-4701591030
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c57fbe672ba149c790b796f7085eff7ef39a9bb9.
+Less cursed solution: https://github.com/NixOS/nixpkgs/pull/531605
