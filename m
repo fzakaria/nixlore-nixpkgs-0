@@ -1,29 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
-Date: Sun, 14 Jun 2026 01:11:41 +0000
-Message-ID: <531487.rc3408844268@nixpkgs.nixlore.dev>
-In-Reply-To: <531487.rc3408815566@nixpkgs.nixlore.dev>
-References: <531487@nixpkgs.nixlore.dev> <531487.rc3408815566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.gdrcopy: 2.5.2 -> 2.6
+Date: Sun, 14 Jun 2026 01:13:02 +0000
+Message-ID: <531351.r4492258267@nixpkgs.nixlore.dev>
+In-Reply-To: <531351@nixpkgs.nixlore.dev>
+References: <531351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#discussion_r3408844268
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531351#pullrequestreview-4492258267
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-packages.nix
-> @@ -43,6 +43,28 @@ let
-> [...]
->        overrides = self: super: {
->          # keep-sorted start block=yes newline_separated=yes
-> +        jabber = super.jabber.overrideAttrs (old:
-> +          let picomemo = pkgs.fetchFromGitHub {
-> +                owner = "mierenhoop";
-> +                repo = "picomemo";
-> +                # taken from https://codeberg.org/emacs-jabber/emacs-jabber/src/commit/95ef56dbed40c1ccc51facfb25f84108b3208cb6/Makefile#L80
-> +                rev = "7ac189ad2461d99b765abcc28e8439e81a047bc8";
+Approved.
 
-`jabber` [vendors][1] `picomemo` in the latest commit.  However, as a distribution, we prefer packaging `picomemo` as a separated package.  If we package `picomemo` separately, we may also need to make sure the packaged `picomemo` is used instead of the vendored one.
-
-[1]: https://codeberg.org/emacs-jabber/emacs-jabber/commit/fde7e2239388fc63e0a178e12af7fd76652e08fd#diff-d5487e0eb8020d1891f877ed770320a9fa4d81d0
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
