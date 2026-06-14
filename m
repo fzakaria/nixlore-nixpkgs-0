@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.14 -> 0.9.19
-Date: Sun, 14 Jun 2026 17:21:29 +0000
-Message-ID: <531717.merged.1781457689@nixpkgs.nixlore.dev>
-In-Reply-To: <531717@nixpkgs.nixlore.dev>
-References: <531717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivalent: init at 149.0.7827.114-445306
+Date: Sun, 14 Jun 2026 17:23:03 +0000
+Message-ID: <531708.c4702490610@nixpkgs.nixlore.dev>
+In-Reply-To: <531708@nixpkgs.nixlore.dev>
+References: <531708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531717
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531708#issuecomment-4702490610
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d07ce12c5e9789d1973a9e45386a7fa93bf94dc1.
+also for anybody wondering why GN Flag changes in `trivalent.spec` need to be manually mirrored is because, as it stands, the file isn't easily parsable
