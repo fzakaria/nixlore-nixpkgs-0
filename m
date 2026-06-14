@@ -1,38 +1,50 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.20.4 -> 1.22.4
-Date: Sun, 14 Jun 2026 00:54:35 +0000
-Message-ID: <531507.r4492236857@nixpkgs.nixlore.dev>
-In-Reply-To: <531507@nixpkgs.nixlore.dev>
-References: <531507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krb5: patch CVE-2026-11850
+Date: Sun, 14 Jun 2026 00:55:59 +0000
+Message-ID: <531513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531507#pullrequestreview-4492236857
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531513
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@samueldr-at-cyberus I guess we overlooked this one in https://github.com/NixOS/nixpkgs/pull/526827.
 
-Working well from what I've tested.
+## Things done
 
-https://github.com/NixOS/nixpkgs/issues/514470 Still an issue for me with this version.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-## `nixpkgs-review` result for [#531507](https://github.com/NixOS/nixpkgs/pull/531507)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 531507`
-Commit: [`1fefc090e435b9ba44fb558af5c8a1dab76433f2`](https://github.com/NixOS/nixpkgs/commit/1fefc090e435b9ba44fb558af5c8a1dab76433f2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1fefc090e435b9ba44fb558af5c8a1dab76433f2..pull/531507/head))
-Merge: [`4edf9d19eb380d0e79718e45ab8f03e8e777de91`](https://github.com/NixOS/nixpkgs/commit/4edf9d19eb380d0e79718e45ab8f03e8e777de91)
-
-Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/27483854435/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- faugus-launcher
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/531513
+base-commit: 9302112c2bff48a698195ec81eb39ef9f914ce60
