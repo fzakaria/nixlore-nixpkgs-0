@@ -1,33 +1,41 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] cppzmq: add panicgh to maintainers
-Date: Sun, 14 Jun 2026 00:12:25 +0000
-Message-ID: <531500.patch.2bc09fbf7404@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] mutt: 2.3.2 -> 2.3.3
+Date: Sun, 14 Jun 2026 00:12:26 +0000
+Message-ID: <531500.patch.9e6ec866bf14@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/2bc09fbf7404c275da5a5287b565bace1fd52ccb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/9e6ec866bf147eb0a7e3bc3d6cbf4afd998b6421
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: http://www.mutt.org/
 ---
- pkgs/by-name/cp/cppzmq/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/mu/mutt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cp/cppzmq/package.nix b/pkgs/by-name/cp/cppzmq/package.nix
-index d8284a40bc62..850690aabbfb 100644
---- a/pkgs/by-name/cp/cppzmq/package.nix
-+++ b/pkgs/by-name/cp/cppzmq/package.nix
-@@ -30,7 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/zeromq/cppzmq";
-     license = lib.licenses.bsd2;
-     description = "C++ binding for 0MQ";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      panicgh
-+    ];
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/mu/mutt/package.nix b/pkgs/by-name/mu/mutt/package.nix
+index 29ef1c0cd5ad..861fb72d8c03 100644
+--- a/pkgs/by-name/mu/mutt/package.nix
++++ b/pkgs/by-name/mu/mutt/package.nix
+@@ -31,7 +31,7 @@ assert gpgmeSupport -> sslSupport;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.3.2";
++  version = "2.3.3";
+   outputs = [
+     "out"
+     "doc"
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    hash = "sha256-m096RC5BwFd3S6fDb6Qaui7dLnoSqGAx5uuxE7qyx54=";
++    hash = "sha256-vOdTOZsowO/PqKRGEV8NMNnCflUatRsOU3md0MNz3MQ=";
    };
- })
+ 
+   patches = [
