@@ -1,30 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lark-oapi: init at 1.6.8
-Date: Sun, 14 Jun 2026 10:13:38 +0000
-Message-ID: <531542.rc3409371570@nixpkgs.nixlore.dev>
-In-Reply-To: <531542.patch.154a3f4b142d@nixpkgs.nixlore.dev>
-References: <531542@nixpkgs.nixlore.dev> <531542.patch.154a3f4b142d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quad-morph-filter: init at 1.0.0
+Date: Sun, 14 Jun 2026 10:17:39 +0000
+Message-ID: <531424.merged.1781432259@nixpkgs.nixlore.dev>
+In-Reply-To: <531424@nixpkgs.nixlore.dev>
+References: <531424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531542#discussion_r3409371570
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531424
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    pname = "lark_oapi";
-> +    inherit version format;
-> +    dist = "py3";
-> +    python = "py3";
-> +    hash = "sha256-m0Q6XUen0gTdQtxAiWyLdQh8w1eI5FxIwUCAbX335eg=";
-> +  };
-> +
-> +  dependencies = [
-
-```suggestion
-  build-system = [ setuptools ];
-  dependencies = [
-```
+Merged into master as 14fb0be8d0b04d25aac3f1fde556e05bbffca29c.
