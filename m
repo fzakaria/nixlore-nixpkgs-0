@@ -1,38 +1,22 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
-Date: Sun, 14 Jun 2026 17:41:14 +0000
-Message-ID: <530731.r4493314413@nixpkgs.nixlore.dev>
-In-Reply-To: <530731@nixpkgs.nixlore.dev>
-References: <530731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyupdate: drop
+Date: Sun, 14 Jun 2026 18:28:21 +0000
+Message-ID: <530716.rc3410019605@nixpkgs.nixlore.dev>
+In-Reply-To: <530716.rc3408185912@nixpkgs.nixlore.dev>
+References: <530716@nixpkgs.nixlore.dev> <530716.rc3408185912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530731#pullrequestreview-4493314413
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530716#discussion_r3410019605
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -15,6 +15,8 @@
+>  - `hurl` has been updated to `8.x.x` which has some breaking changes. See [upstream changelog](https://github.com/Orange-OpenSource/hurl/releases/tag/8.0.0) for details.
+>  - `python3Packages.django-health-check` has been updated to major version 4. See its [migration guide](https://codingjoe.dev/django-health-check/migrate-to-v4/) and [changelog](https://github.com/codingjoe/django-health-check/releases/tag/4.0.0) for breaking changes.
+>  
+> +- `python3Packages.pyupdate` has been removed because it was unused and unmaintained upstream
 
-Nixpkgs policy around browsers is pretty strict as they are very security sensitive. 
-
-1. Does upstream keep up with its upstream?
-
-Does the zen-browser upstream keep up with Firefox? If Firefox has a breaking/major change, can the Zen browser developers have a patch ready quickly?
-
-2. Can Nixpkgs maintainer have patches merged in a timely manner?
-
-This means that there must be AT LEAST one committer as maintainer. The bot is not reliable for security patches. But even that is not enough, as time has shown several times. 
-
-
-Merging new browsers to Nixpkgs has a very high standard, and even well known forks (LibreWolf) have struggled to meet the demands. 
-
-As this stands, this PR cannot be merged. This is a new browser, and you are brand-new to Nixpkgs. I will not close this PR yet, but the burden of proof is on upstream and an active maintainer signing up as a package maintainer. 
-
-Edit;
-
-For context, this is not the first zen-browser attempt
-#347222
-#496647
-#363992
-One was reverted, another was closed. Zen historically has not tracked upstream Firefox very well (at one point it was around a month behind, which is very unacceptable).
+I agree that it is pretty insignificant, but it's still technically a breaking change.
