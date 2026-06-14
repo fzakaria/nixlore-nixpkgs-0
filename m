@@ -1,28 +1,15 @@
-From: "cbrxyz" <cbrxyz@users.noreply.github.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: 20260107.1 -> 20260526.0
-Date: Sun, 14 Jun 2026 15:25:38 +0000
-Message-ID: <528855.rc3409767916@nixpkgs.nixlore.dev>
-In-Reply-To: <528855.rc3368252351@nixpkgs.nixlore.dev>
-References: <528855@nixpkgs.nixlore.dev> <528855.rc3368252351@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser: terminated by signal SIGSEGV
+Date: Sun, 14 Jun 2026 15:33:33 +0000
+Message-ID: <528958.c4702215109@nixpkgs.nixlore.dev>
+In-Reply-To: <528958@nixpkgs.nixlore.dev>
+References: <528958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528855#discussion_r3409767916
-X-GitHub-Login: cbrxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528958#issuecomment-4702215109
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ab/abseil-cpp_202605/package.nix b/pkgs/by-name/ab/abseil-cpp_202605/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  gtest,
-> +  static ? stdenv.hostPlatform.isStatic,
-> +  cxxStandard ? null,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "abseil-cpp";
-> +  version = "20260526.0";
-
-
-fd91849
+must have had an issue with my nix store, updated and now i no longer get this error, i do have another rendering issue , will reference on a new issue if i don't find an existing one
