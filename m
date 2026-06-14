@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabio Batista" <fabio@atelie.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] jetbrains-toolbox: add fabiob as maintainer
-Date: Sun, 14 Jun 2026 03:27:59 +0000
-Message-ID: <531548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add fabiob
+Date: Sun, 14 Jun 2026 03:28:00 +0000
+Message-ID: <531548.patch.77e9d12cf3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <531548@nixpkgs.nixlore.dev>
+References: <531548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531548/commits/77e9d12cf3eaf965d8b349cd20397f3f88b9a0ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523794.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 314caac6bd378c84a1ff3d37161b616616f5369c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531548
-base-commit: e360676844625693f7d5bbc823900bc4eebb48d6
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3e997fda83f5..aa0f553c6a0b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8664,6 +8664,13 @@
+     githubId = 88741530;
+     name = "Fabian Rigoll";
+   };
++  fabiob = {
++    email = "fabio@atelie.dev.br";
++    github = "fabiob";
++    githubId = 140875;
++    name = "Fábio Batista";
++    keys = [ { fingerprint = "D2D8 69D8 5EEC 30AD D327  B4A5 6CD5 5257 DB01 8B72"; } ];
++  };
+   fallenbagel = {
+     name = "fallenbagel";
+     github = "fallenbagel";
