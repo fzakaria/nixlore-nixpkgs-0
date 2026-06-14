@@ -1,52 +1,57 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rs-reticulum: 0.9.4 -> 1.0.0
-Date: Sun, 14 Jun 2026 04:49:56 +0000
-Message-ID: <531555.patch.93fc65ec30d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rs-lxmf: 0.9.2 -> 1.0.0
+Date: Sun, 14 Jun 2026 04:49:57 +0000
+Message-ID: <531555.patch.28f07ae18f36@nixpkgs.nixlore.dev>
 In-Reply-To: <531555@nixpkgs.nixlore.dev>
 References: <531555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531555/commits/93fc65ec30d6973908295253a7c99de5d78eeada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531555/commits/28f07ae18f361b5c9451cc3bf0a2f1f435dab9ef
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ratspeak/rsReticulum/compare/v0.9.4...v1.0.0
+Diff: https://github.com/ratspeak/rsLXMF/compare/v0.9.2...v1.0.0
 ---
- pkgs/by-name/rs/rs-reticulum/package.nix | 7 ++++---
+ pkgs/by-name/rs/rs-lxmf/package.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rs-reticulum/package.nix b/pkgs/by-name/rs/rs-reticulum/package.nix
-index 5d4ec797437e..61e756b442c1 100644
---- a/pkgs/by-name/rs/rs-reticulum/package.nix
-+++ b/pkgs/by-name/rs/rs-reticulum/package.nix
-@@ -11,17 +11,17 @@
+diff --git a/pkgs/by-name/rs/rs-lxmf/package.nix b/pkgs/by-name/rs/rs-lxmf/package.nix
+index 5de637e44fb5..3c3732e2a4ac 100644
+--- a/pkgs/by-name/rs/rs-lxmf/package.nix
++++ b/pkgs/by-name/rs/rs-lxmf/package.nix
+@@ -9,14 +9,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rs-reticulum";
--  version = "0.9.4";
+   pname = "rs-lxmf";
+-  version = "0.9.2";
 +  version = "1.0.0";
    __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "ratspeak";
-     repo = "rsReticulum";
+     repo = "rsLXMF";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-9+Xn3fXcH+iTKh+SRh2CHLoK5N9Aqmk5cSXLQEmUYB0=";
-+    hash = "sha256-CoA+HOcMkwmo7WUhXCLIwx4hMqLHFQqu6d1NOz1N2PY=";
+-    hash = "sha256-jba/uiQQUO3MdmF2+6AOtdbUXYW43yqplRFUGujN0Oo=";
++    hash = "sha256-fqSd+XZayW8mYdUF3MY/KjclvhfHtO1I4y1ot3EbdnA=";
    };
  
--  cargoHash = "sha256-uBYYK8RQ2+D51xUM51TY9K7WbYiw5oNaNouKn610YH0=";
-+  cargoHash = "sha256-h8P2PuW3hiyQuvAHhat831dxBGSmV0rxDWB8lffZpac=";
+   postPatch = ''
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     done
+   '';
  
-   nativeBuildInputs = [
-     pkg-config
-@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+-  cargoHash = "sha256-ReWw16r9cYIEzilzSsFXYap9ZGhk1mrUVl/bKkQMcVA=";
++  cargoHash = "sha256-Lv+mxsAtpzjd9tbMioZEH+7rvYVRiPYfD3icgQc+BrU=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    passthru.updateScript = nix-update-script { };
  
    meta = {
-+    changelog = "https://github.com/ratspeak/rsReticulum/releases/tag/${finalAttrs.src.tag}";
-     description = "Rust implementation of the Reticulum networking stack";
-     homepage = "https://github.com/ratspeak/rsReticulum";
++    changelog = "https://github.com/ratspeak/rsLXMF/releases/tag/${finalAttrs.src.tag}";
+     description = "Rust implementation of LXMF for Reticulum";
+     homepage = "https://github.com/ratspeak/rsLXMF";
      license = lib.licenses.agpl3Only;
