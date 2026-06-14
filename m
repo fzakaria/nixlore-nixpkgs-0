@@ -1,55 +1,39 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/78] python3Packages.scalar-fastapi: 1.6.1 -> 1.8.2
-Date: Sun, 14 Jun 2026 05:42:59 +0000
-Message-ID: <531560.patch.c0c72e9823b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/78] zapzap: 6.5.0.0.1 -> 6.5.1
+Date: Sun, 14 Jun 2026 05:43:00 +0000
+Message-ID: <531560.patch.a28026df2708@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/c0c72e9823b894589608aa0cd6beb9ba8b171444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/a28026df2708570bbfc410e21b3ef14b11f7f862
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fetch from github repo since test are not included in tar.gz
 ---
- .../python-modules/scalar-fastapi/default.nix      | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/by-name/za/zapzap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scalar-fastapi/default.nix b/pkgs/development/python-modules/scalar-fastapi/default.nix
-index 78a68b2cc8e6..58349c71b6d4 100644
---- a/pkgs/development/python-modules/scalar-fastapi/default.nix
-+++ b/pkgs/development/python-modules/scalar-fastapi/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
+index e58289fcc58e..f151e271f559 100644
+--- a/pkgs/by-name/za/zapzap/package.nix
++++ b/pkgs/by-name/za/zapzap/package.nix
+@@ -7,14 +7,14 @@
  
-   # build-system
-   setuptools,
-@@ -23,14 +23,18 @@
- 
- buildPythonPackage rec {
-   pname = "scalar-fastapi";
--  version = "1.6.1";
-+  version = "1.8.2";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "zapzap";
+-  version = "6.5.0.0.1";
++  version = "6.5.1";
    pyproject = true;
  
--  src = fetchPypi {
-+  src = fetchFromGitHub {
-+    owner = "scalar";
-+    repo = "scalar";
-     pname = "scalar_fastapi";
--    inherit version;
--    hash = "sha256-XTzJbw84TTiLWKuldqkDuQfjyY2sqxM5ByIQ6UbE8DM=";
-+    # The commit changed integrations/fastapi/package.json which defines version number
-+    rev = "0f4bd9da2706be09a8afba017465f55a62dc0975";
-+    hash = "sha256-FvbRsLEfdG2fqg14xXG0K1nn8+qX/Co9Sy2EOM0DTlg=";
+   src = fetchFromGitHub {
+     owner = "rafatosta";
+     repo = "zapzap";
+     tag = finalAttrs.version;
+-    hash = "sha256-rUIM7Mn4ctBr3kfwHHnr1a7tuPc5aKEJCnwfHe92thA=";
++    hash = "sha256-elSMrH62oKZ2F6W9gkormdUi60u0r7Yy3AYOm47vGcE=";
    };
-+  sourceRoot = "${src.name}/integrations/fastapi";
  
-   build-system = [
-     setuptools
+   nativeBuildInputs = [
