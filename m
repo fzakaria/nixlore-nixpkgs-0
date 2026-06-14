@@ -1,15 +1,22 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "ndenissov" <ndenissov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sessions: init at 0.1.15
-Date: Mon, 08 Jun 2026 01:36:06 +0000
-Message-ID: <501662.c4644792497@nixpkgs.nixlore.dev>
-In-Reply-To: <501662@nixpkgs.nixlore.dev>
-References: <501662@nixpkgs.nixlore.dev>
+Subject: Re: proton-authenticator: fails to launch with wayland, fails to fully launch with x11
+Date: Sun, 14 Jun 2026 13:41:53 +0000
+Message-ID: <501569.c4701927170@nixpkgs.nixlore.dev>
+In-Reply-To: <501569@nixpkgs.nixlore.dev>
+References: <501569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501662#issuecomment-4644792497
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501569#issuecomment-4701927170
+X-GitHub-Login: ndenissov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm interested in this app as well. Could this PR be reviewed if it's ready?
+I encountered the exact same issue. The fix is to disable WebKit compositing. 
+
+Running the application with:
+> WEBKIT_DISABLE_COMPOSITING_MODE=1 proton-authenticator
+
+solves both problems and allows it to launch natively under Wayland (using `GDK_BACKEND=x11` alone just triggers the `Failed to create GBM buffer` error).
+
+I think I'll prepare a corresponding PR with a fix.
