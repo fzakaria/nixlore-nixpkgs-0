@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matter-ble-proxy: 0.8.0 -> 1.0.0
-Date: Sun, 14 Jun 2026 23:57:14 +0000
-Message-ID: <531791.merged.1781481434@nixpkgs.nixlore.dev>
-In-Reply-To: <531791@nixpkgs.nixlore.dev>
-References: <531791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.githubkit: 0.14.4 -> 0.16.0, unbreak
+Date: Sun, 14 Jun 2026 23:58:48 +0000
+Message-ID: <531815.c4703487385@nixpkgs.nixlore.dev>
+In-Reply-To: <531815@nixpkgs.nixlore.dev>
+References: <531815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531791
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531815#issuecomment-4703487385
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04aeaccdca57058af44a78b01e7075249039a618.
+* pdm is fixed in https://github.com/NixOS/nixpkgs/pull/531813
