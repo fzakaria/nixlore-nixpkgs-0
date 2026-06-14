@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_nixtamal:_1.5.4_=E2=86=92_?= =?utf-8?q?1.6.0?=
-Date: Sun, 14 Jun 2026 19:07:48 +0000
-Message-ID: <531753@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_nixtamal:_1.5.4_=E2=86=92_1.6.0?=
+Date: Sun, 14 Jun 2026 19:07:49 +0000
+Message-ID: <531753.patch.5ff18aec140c@nixpkgs.nixlore.dev>
+In-Reply-To: <531753@nixpkgs.nixlore.dev>
+References: <531753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531753/commits/5ff18aec140cd5bbc7ba3886c7ff4d96e93f1f8a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531243.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 08b04d3581dc13760f5861bb0e034c91b4e7fca3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531753
-base-commit: 4f3ca2f18509a25ad6ccba1d4b196f29cf911a97
+ pkgs/by-name/ni/nixtamal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
+index e9f4193375a0..cb79390c8a10 100644
+--- a/pkgs/by-name/ni/nixtamal/package.nix
++++ b/pkgs/by-name/ni/nixtamal/package.nix
+@@ -20,7 +20,7 @@
+ 
+ ocamlPackages.buildDunePackage (finalAttrs: {
+   pname = "nixtamal";
+-  version = "1.5.4";
++  version = "1.6.0";
+   release_year = 2026;
+ 
+   minimalOCamlVersion = "5.3";
+@@ -29,7 +29,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
+     url = "https://darcs.toastal.in.th/nixtamal/stable/";
+     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
+     rev = finalAttrs.version;
+-    hash = "sha256-ST90m0SF3dyGOV3Q43bJ9bGuznP0WIkQsIJXUNFNPOs=";
++    hash = "sha256-OOAulI6ZJGbbUMi68jnJQ+cJpZVQYL5F5HUfdOZ3wEs=";
+   };
+ 
+   nativeBuildInputs = [
