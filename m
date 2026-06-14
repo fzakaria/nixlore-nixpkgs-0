@@ -1,21 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] betterbird: init at 140.11.0esr-bb23
-Date: Sun, 14 Jun 2026 19:39:11 +0000
-Message-ID: <528210.c4702836314@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 20:11:13 +0000
+Message-ID: <528210.c4702915207@nixpkgs.nixlore.dev>
 In-Reply-To: <528210@nixpkgs.nixlore.dev>
 References: <528210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528210#issuecomment-4702836314
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528210#issuecomment-4702915207
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package was removed due to security concerns. They have not been addressed.
+> A web-browser is clearly security critical, duh.
 
-It would've been helpful to state that more clearly when closing, I probably would've taken a different tone in my comment; if I commented at all... My initial read was that this PR _was_ addressing the concerns by re-initing at an up-to-date version, with the intention of actively maintaining the package.
+Betterbird is not a web browser, but it sure does contain one. And even if it didn't, viewing emails is a large attack surface. And easily targeted!
 
-Having read through https://github.com/NixOS/nixpkgs/pull/351205 I do agree that we should not merge this package (via this PR or any other) until we have a clear plan to keep it actively maintained.
-
-I still feel like closing the PR was premature, without having had the discussion we're now almost-kinda having. That's not to say I'm against closing if someone authoritative makes a call (security team, nixpkgs-core, etc) or if the discussion runs its course and we decide it can't be safely maintained currently.
+Matt, I appreciate you re-opening the PR and going to bat, but while I may not like the result, I can't argue with the logic. The rule applies to Firefox, I think it only makes sense that it applies to Thunderbird and Betterbird as well. I haven't researched it, but I wouldn't be surprised if vulns in firefox have a better than even chance of applying to thunderbird (and thus betterbird).
