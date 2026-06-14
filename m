@@ -1,29 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zashboard: 3.7.1 -> 3.9.0
-Date: Sun, 14 Jun 2026 18:29:07 +0000
-Message-ID: <531692.c4702654856@nixpkgs.nixlore.dev>
-In-Reply-To: <531692@nixpkgs.nixlore.dev>
-References: <531692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trivalent: init at 149.0.7827.114-445306
+Date: Sun, 14 Jun 2026 18:34:11 +0000
+Message-ID: <531708.c4702667805@nixpkgs.nixlore.dev>
+In-Reply-To: <531708@nixpkgs.nixlore.dev>
+References: <531708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531692#issuecomment-4702654856
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531708#issuecomment-4702667805
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chillcicada wants to merge this PR.
+Hi, I will restate the discussion from the Nixpkgs Matrix channel.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+> Nixpkgs policy around browsers is pretty strict as they are very security sensitive.
+> 
+>     1. Does upstream keep up with its upstream?
+> 
+> 
+> Does the trivalent upstream keep up with chromium? If chromium has a breaking/major change, can the trivalent browser developers have a patch ready quickly?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yes. One of the primary Trivalent maintainers (RoyalOughtness) stated that Trivalent release tags have always followed the corresponding Chromium Stable release within 12 hours. This is verifiable from Trivalent's GitHub releases page. Example:
+- 147.0.7727.137: Chromium 2026-04-28, Trivalent 2026-04-28, same day
+- 148.0.7778.96: Chromium 2026-05-05, Trivalent 2026-05-06, same day
+- 148.0.7778.167: Chromium 2026-05-12, Trivalent 2026-05-12, same day
+- 148.0.7778.178: Chromium 2026-05-19, Trivalent 2026-05-23, same day
+- 149.0.7827.53: Chromium 2026-06-02, Trivalent 2026-06-02, same day
+- 149.0.7827.102: Chromium 2026-06-08, Trivalent 2026-06-08, same day
+- 149.0.7827.114: Chromium 2026-06-11, Trivalent 2026-06-11, same day
+so on...
+
+
+>     2. Can Nixpkgs maintainer have patches merged in a timely manner?
+> 
+> 
+> This means that there must be AT LEAST one committer as maintainer. The bot is not reliable for security patches. But even that is not enough, as time has shown several times.
+
+I agree that this is the main blocker. Until a committer wants to take up maintaining this package, I am fine with the PR remaining open.
