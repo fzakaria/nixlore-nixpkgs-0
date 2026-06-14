@@ -1,38 +1,47 @@
-From: "James Gallicchio" <JamesGallicchio@users.noreply.github.com>
+From: "James Gallicchio" <jamesgallicchio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] p2pool: 4.14 -> 4.16
-Date: Sun, 14 Jun 2026 19:41:37 +0000
-Message-ID: <531766.patch.37d78567a5e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add jamesgallicchio
+Date: Sun, 14 Jun 2026 19:41:38 +0000
+Message-ID: <531766.patch.0abeccc294d4@nixpkgs.nixlore.dev>
 In-Reply-To: <531766@nixpkgs.nixlore.dev>
 References: <531766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531766/commits/37d78567a5e3dfd95db0e905b19dca7f73eddac4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531766/commits/0abeccc294d4ad9f24c816cfc8d92c6a33fc2351
 X-GitHub-Login: JamesGallicchio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix    | 5 +++++
+ pkgs/by-name/p2/p2pool/package.nix | 1 +
+ 2 files changed, 6 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6cb738e8b39e..1c9c6e76ab92 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12197,6 +12197,11 @@
+     github = "james-atkins";
+     githubId = 9221409;
+   };
++  jamesgallicchio = {
++    name = "James Gallicchio";
++    github = "JamesGallicchio";
++    githubId = 13753903;
++  };
+   jamespeapen = {
+     name = "James Eapen";
+     email = "james.eapen@vai.org";
 diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index 04a838876267..75c5a157647b 100644
+index 75c5a157647b..c2fc5709a559 100644
 --- a/pkgs/by-name/p2/p2pool/package.nix
 +++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p2pool";
--  version = "4.14";
-+  version = "4.16";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-osVzCx5h52qbSG4iwd3r7lsxtkqakGDJp6W3Xfs0t4E=";
-+    hash = "sha256-PXJT+hFLD4LSy11/FvzDhi3RdsDYuzcxqr3nYn5XzDk=";
-     fetchSubmodules = true;
-   };
- 
+@@ -62,6 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ratsclub
+       JacoMalan1
+       jk
++      jamesgallicchio
+     ];
+     mainProgram = "p2pool";
+     platforms = lib.platforms.all;
