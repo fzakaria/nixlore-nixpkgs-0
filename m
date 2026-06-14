@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pyworxcloud: 6.4.0 -> 6.4.1
+Subject: [PATCH 0/1] [Backport release-25.11] brave: 1.91.168 -> 1.91.171
 Date: Sun, 14 Jun 2026 00:12:54 +0000
-Message-ID: <531500.patch.33a471d3977f@nixpkgs.nixlore.dev>
-In-Reply-To: <531500@nixpkgs.nixlore.dev>
-References: <531500@nixpkgs.nixlore.dev>
+Message-ID: <531502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/33a471d3977f32f7d5a76d89d9ecb62eaec1a92f
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MTrab/pyworxcloud/compare/v6.4.0...v6.4.1
+Bot-based backport to `release-25.11`, triggered by a label in #530094.
 
-Changelog: https://github.com/MTrab/pyworxcloud/releases/tag/v6.4.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/development/python-modules/pyworxcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyworxcloud/default.nix b/pkgs/development/python-modules/pyworxcloud/default.nix
-index a4d1fc80da8f..c4926d11a812 100644
---- a/pkgs/development/python-modules/pyworxcloud/default.nix
-+++ b/pkgs/development/python-modules/pyworxcloud/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyworxcloud";
--  version = "6.4.0";
-+  version = "6.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MTrab";
-     repo = "pyworxcloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r3v9cGr3ko/ALkM56mKsPUoUv+r5hmX5hflNdyKol58=";
-+    hash = "sha256-ouyR0BNUqu8ywSfzfjd3oIXPxVHcyXumFYthsPk+4i4=";
-   };
- 
-   pythonRelaxDeps = [ "awsiotsdk" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/531502
+base-commit: d4ba5ffae45b012282c60d89c49e892943fef88b
