@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] labymod-launcher: 3.0.1 -> 3.0.10
-Date: Sun, 14 Jun 2026 01:31:55 +0000
-Message-ID: <531521.patch.959aa09bdb45@nixpkgs.nixlore.dev>
-In-Reply-To: <531521@nixpkgs.nixlore.dev>
-References: <531521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] prowlarr: 2.3.5.5327 -> 2.4.0.5397
+Date: Sun, 14 Jun 2026 01:34:02 +0000
+Message-ID: <531506.c4700351061@nixpkgs.nixlore.dev>
+In-Reply-To: <531506@nixpkgs.nixlore.dev>
+References: <531506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531521/commits/959aa09bdb45c4006bad2c17e443b35faee34f8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531506#issuecomment-4700351061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/labymod-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nyanloutre wants to merge this PR.
 
-diff --git a/pkgs/by-name/la/labymod-launcher/package.nix b/pkgs/by-name/la/labymod-launcher/package.nix
-index 0bcad7ad57c3..2fd80eaac300 100644
---- a/pkgs/by-name/la/labymod-launcher/package.nix
-+++ b/pkgs/by-name/la/labymod-launcher/package.nix
-@@ -6,12 +6,12 @@
- 
- let
-   pname = "labymod-launcher";
--  version = "3.0.1";
-+  version = "3.0.10";
- 
-   src = fetchurl {
-     name = "labymod-launcher";
-     url = "https://releases.r2.labymod.net/launcher/linux/x64/LabyMod%20Launcher-${version}.AppImage";
--    hash = "sha256-E4yTsurnomuF72zye06Ycd0qXg4uTHj7Y+EW6lmanoA=";
-+    hash = "sha256-etrP2kfhaWVyTgRAsw8MeBy3ndScTkKi3ogXiaQZ2g0=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
