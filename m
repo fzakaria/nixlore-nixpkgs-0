@@ -1,46 +1,28 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lib.systems.architectures: Add Freescale / NXP CPUs
-Date: Sun, 14 Jun 2026 23:39:16 +0000
-Message-ID: <531816.patch.bf3123d373f4@nixpkgs.nixlore.dev>
-In-Reply-To: <531816@nixpkgs.nixlore.dev>
-References: <531816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anki-sync-server: add support for hashed passwords
+Date: Sun, 14 Jun 2026 23:39:35 +0000
+Message-ID: <531729.rc3410444031@nixpkgs.nixlore.dev>
+In-Reply-To: <531729.patch.fe8528d53376@nixpkgs.nixlore.dev>
+References: <531729@nixpkgs.nixlore.dev> <531729.patch.fe8528d53376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531816/commits/bf3123d373f45869a977da756d670ac4b56fe8f9
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531729#discussion_r3410444031
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-POWER7, but don't have AltiVec or VSX, so they may run into issues.
----
- lib/systems/architectures.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+> diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
+> @@ -69,6 +69,17 @@ in
+>        description = "Whether to open the firewall for the specified port.";
+>      };
+>  
+> +    hashedPasswords = mkOption {
 
-diff --git a/lib/systems/architectures.nix b/lib/systems/architectures.nix
-index c4cef1ffbf81..ce50f11252b3 100644
---- a/lib/systems/architectures.nix
-+++ b/lib/systems/architectures.nix
-@@ -399,6 +399,13 @@ rec {
-       "altivec"
-       "vsx"
-     ];
-+    e5500 = [
-+      # v2.06, but does not implement AltiVec or VSX
-+    ];
-+    e6500 = [
-+      "altivec"
-+      # v2.06, but does not implement VSX
-+    ];
-     # Power ISA v2.07
-     power8 = [
-       "altivec"
-@@ -599,6 +606,8 @@ rec {
-       "power5+" = withInferiors [ "power5" ];
-       power6 = withInferiors [ "power5+" ];
-       power7 = withInferiors [ "power6" ];
-+      e5500 = withInferiors [ "power4" ]; # does not have POWER7's usual extensions
-+      e6500 = withInferiors [ "power5+" ]; # does not have POWER7's usual extensions
-       power8 = withInferiors [ "power7" ];
-       power9 = withInferiors [ "power8" ];
-       power10 = withInferiors [ "power9" ];
+I think there is no point in making cleartext passwords a possibility. Hashed passwords should be the default for obvious reasons. So I suggest to enable it by default from 26.11, like I'm doing it in #519214, which will only affect people with 26.11 installations and thus there's no need for backwards compatibility.
+
+Edit: If people actually want cleartext passwords, they are free to override this environment variable, but I don't think it should be made configurable with a new option. I just don't see the point.
+
+```
+PASSWORDS_HASHED = lib.mkIf (lib.versionAtLeast config.system.stateVersion "26.11") "1";
+```
