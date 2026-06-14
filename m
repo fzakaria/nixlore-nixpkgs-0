@@ -1,31 +1,55 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.crytic-compile: enable __structuredAttrs
-Date: Sun, 14 Jun 2026 20:46:35 +0000
-Message-ID: <531784.patch.b4812f10fffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.crytic-compile: enable most tests
+Date: Sun, 14 Jun 2026 20:46:36 +0000
+Message-ID: <531784.patch.0295bfa20a75@nixpkgs.nixlore.dev>
 In-Reply-To: <531784@nixpkgs.nixlore.dev>
 References: <531784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531784/commits/b4812f10fffa97a1c7e1de4c2149d2f47fc8268b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531784/commits/0295bfa20a755c32fa501f4281c6881da87adac3
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/crytic-compile/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/crytic-compile/default.nix     | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-index 75e8ba18b130..57743194da64 100644
+index 57743194da64..eac0b15de483 100644
 --- a/pkgs/development/python-modules/crytic-compile/default.nix
 +++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage (finalAttrs: {
-   version = "0.4.2";
-   pyproject = true;
+@@ -4,9 +4,10 @@
+   cbor2,
+   fetchFromGitHub,
+   pycryptodome,
++  pytestCheckHook,
+   uv-build,
+   solc-select,
+-  toml,
++  solc,
+ }:
  
-+  __structuredAttrs = true;
+ buildPythonPackage (finalAttrs: {
+@@ -34,11 +35,17 @@ buildPythonPackage (finalAttrs: {
+     cbor2
+     pycryptodome
+     solc-select
+-    toml
+   ];
+ 
+-  # Test require network access
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++    solc
++  ];
 +
-   src = fetchFromGitHub {
-     owner = "crytic";
-     repo = "crytic-compile";
++  disabledTestPaths = [
++    # require network access
++    "tests/test_sourcify_proxy.py"
++  ];
+ 
+   # required for import check to work
+   # PermissionError: [Errno 13] Permission denied: '/homeless-shelter'
