@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] limesurvey: 6.15.14+250924 -> 7.5.1+261007
-Date: Sat, 06 Jun 2026 04:32:55 +0000
-Message-ID: <453817.c4637384761@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jun 2026 22:35:36 +0000
+Message-ID: <453817.c4703295580@nixpkgs.nixlore.dev>
 In-Reply-To: <453817@nixpkgs.nixlore.dev>
 References: <453817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453817#issuecomment-4637384761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453817#issuecomment-4703295580
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,10 +30,8 @@ meta.homepage for limesurvey is: https://www.limesurvey.org
 ---
 
 - built on NixOS
-
-> [!CAUTION]
-> A test defined in `passthru.tests` did not pass.
-- found 6.17.5+260527 in filename of file in /nix/store/3ryyxxj9sapmq3q5wp4pin6jyjsqww70-limesurvey-6.17.5+260527
+- The tests defined in `passthru.tests`, if any, passed
+- found 7.0.0+260526 in filename of file in /nix/store/5g5lxhbwwdpzric3msx6rr3jn2cw6xxc-limesurvey-7.0.0+260526
 
 ---
 
@@ -52,7 +50,7 @@ limesurvey
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/3ryyxxj9sapmq3q5wp4pin6jyjsqww70-limesurvey-6.17.5+260527 \
+nix-store -r /nix/store/5g5lxhbwwdpzric3msx6rr3jn2cw6xxc-limesurvey-7.0.0+260526 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +62,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A limesurvey https://github.com/r-ryantm/nixpkgs/archive/7f586dba08d1012dcab686aad2ae3ae767fe688b.tar.gz
+nix-build -A limesurvey https://github.com/r-ryantm/nixpkgs/archive/1fe7f1964caafb963e2edba8a4ea50ec3b3966ee.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/7f586dba08d1012dcab686aad2ae3ae767fe688b#limesurvey
+nix build github:r-ryantm/nixpkgs/1fe7f1964caafb963e2edba8a4ea50ec3b3966ee#limesurvey
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/3ryyxxj9sapmq3q5wp4pin6jyjsqww70-limesurvey-6.17.5+260527
-ls -la /nix/store/3ryyxxj9sapmq3q5wp4pin6jyjsqww70-limesurvey-6.17.5+260527/bin
+ls -la /nix/store/5g5lxhbwwdpzric3msx6rr3jn2cw6xxc-limesurvey-7.0.0+260526
+ls -la /nix/store/5g5lxhbwwdpzric3msx6rr3jn2cw6xxc-limesurvey-7.0.0+260526/bin
 ```
 ---
 
@@ -91,7 +89,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `7f586dba08d1012dcab686aad2ae3ae767fe688b`
+Commit: `1fe7f1964caafb963e2edba8a4ea50ec3b3966ee`
 
 ---
 ### `x86_64-linux`
