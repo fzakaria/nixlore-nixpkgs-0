@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msuad" <1445617868@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/78] python3Packages.netbox-contract: 2.4.5 -> 2.4.6
-Date: Sun, 14 Jun 2026 05:42:44 +0000
-Message-ID: <531560.patch.96ba26bdc473@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/78] vscode: append commandLineArgs after user args
+Date: Sun, 14 Jun 2026 05:42:45 +0000
+Message-ID: <531560.patch.b575d12f87a0@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/96ba26bdc47374b8916297592f7cda3447d040bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/b575d12f87a0483a8a477711185c9810d071d3b2
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-index 701489f505d3..d7c2427f9529 100644
---- a/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_5/plugins/netbox-contract/package.nix
-@@ -11,7 +11,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "netbox-contract";
--  version = "2.4.5";
-+  version = "2.4.6";
-   pyproject = true;
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 7f1b627c5ef0..666a42c456fe 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -373,7 +373,7 @@ stdenv.mkDerivation (
+           )
+         }
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
+-        --add-flags ${lib.escapeShellArg commandLineArgs}
++        --append-flags ${lib.escapeShellArg commandLineArgs}
+       )
+     '';
  
-   disabled = python.pythonVersion != netbox.python.pythonVersion;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "mlebreuil";
-     repo = "netbox-contract";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+6dw8vPDNItZRfExL0C5ul2XghoToMHotEAH90B3CmE=";
-+    hash = "sha256-e8DYjU2UtlWu044e4b5eJWOA/fXDRKLl5AVtaepG0sg=";
-   };
- 
-   build-system = [ setuptools ];
