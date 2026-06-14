@@ -1,54 +1,67 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "Amadej Kastelic" <amadejkastelic7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.asyncprawcore: 3.0.2 -> 4.0.0; python3Packages.asyncpraw: 7.8.1-unstable-2025-10-08 -> 8.0.1
-Date: Sun, 14 Jun 2026 11:00:58 +0000
-Message-ID: <531613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.asyncprawcore: 3.0.2 -> 4.0.0
+Date: Sun, 14 Jun 2026 11:00:59 +0000
+Message-ID: <531613.patch.79c40ccc5906@nixpkgs.nixlore.dev>
+In-Reply-To: <531613@nixpkgs.nixlore.dev>
+References: <531613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531613/commits/79c40ccc5906e9e43323999436ac55095958a00c
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asyncpraw:
-- https://github.com/praw-dev/asyncpraw/releases/tag/v8.0.0
-- https://github.com/praw-dev/asyncpraw/releases/tag/v8.0.1
-
-asyncprawcore: https://github.com/praw-dev/asyncprawcore/releases/tag/v4.0.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531613
-base-commit: e90fb465d2619751a74ac2d9cc189929dd6ae3db
+ .../python-modules/asyncprawcore/default.nix     | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncprawcore/default.nix b/pkgs/development/python-modules/asyncprawcore/default.nix
+index b6a34a6a2b9a..3e172364d65b 100644
+--- a/pkgs/development/python-modules/asyncprawcore/default.nix
++++ b/pkgs/development/python-modules/asyncprawcore/default.nix
+@@ -3,7 +3,7 @@
+   aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  flit-core,
++  hatchling,
+   pytestCheckHook,
+   pytest-asyncio,
+   pytest-vcr,
+@@ -11,19 +11,19 @@
+   yarl,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "asyncprawcore";
+-  version = "3.0.2";
++  version = "4.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "praw-dev";
+     repo = "asyncprawcore";
+-    tag = "v${version}";
+-    hash = "sha256-0FOMY/0LXGcHwDe4t+NMAovMhX83/mMv8sWvIf5gxok=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-kpqd6H8uiqp4rM+8B+qJxfslrY5uvRTEARwh/0runIg=";
+   };
+ 
+-  build-system = [ flit-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     aiohttp
+@@ -53,8 +53,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Low-level asynchronous communication layer for Async PRAW";
+     homepage = "https://asyncpraw.readthedocs.io/";
+-    changelog = "https://github.com/praw-dev/asyncprawcore/blob/v${version}/CHANGES.rst";
++    changelog = "https://github.com/praw-dev/asyncprawcore/blob/v${finalAttrs.version}/CHANGES.rst";
+     license = lib.licenses.bsd2;
+     maintainers = [ lib.maintainers.amadejkastelic ];
+   };
+-}
++})
