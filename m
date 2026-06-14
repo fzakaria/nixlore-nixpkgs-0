@@ -1,37 +1,39 @@
-From: "alfarel" <alfarelcynthesis@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/78] python3Packages.pysdl3: fix docfile hashes for 0.9.11b1
-Date: Sun, 14 Jun 2026 05:43:09 +0000
-Message-ID: <531560.patch.9e3898872c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/78] python3Packages.torchio: 1.2.0 -> 1.2.1
+Date: Sun, 14 Jun 2026 05:43:10 +0000
+Message-ID: <531560.patch.de0b8778777c@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/9e3898872c7cca39920ab56c89a715e333cbaa34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/de0b8778777c94355f690a5e1764b8c73290ad07
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysdl3/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/torchio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
-index 25e3c848e5b0..86d8d5d637a9 100644
---- a/pkgs/development/python-modules/pysdl3/default.nix
-+++ b/pkgs/development/python-modules/pysdl3/default.nix
-@@ -19,11 +19,11 @@
- let
-   dochash =
-     if stdenv.hostPlatform.isLinux then
--      "sha256-ldx6r0KKNl1mkohTkaEG4rawf4VjHeJvNUdPkmrAkYA="
-+      "sha256-7Uc1kfbfizpRmAr5h3rpTX565wvbZfbbbYcJh9s96DY="
-     else if stdenv.hostPlatform.isDarwin then
--      "sha256-ga0ebb9zIPI5+Qza8APs0kbCxUIxqCmXRO/R8uWASOg="
-+      "sha256-gumVIn/st/mgdPpQA/BLZD0sI5qLf1EJRQ90rKLXjvQ="
-     else if stdenv.hostPlatform.isWindows then
--      "sha256-bBwETA9/ph0zXVNad9zMkQvfq1MmFJ08tCV+mUPwlXQ="
-+      "sha256-55Ti6HUzlptSf9ozaz0kmYMz+6EAcOcnZ0R64rZYISY="
-     else
-       throw "PySDL3 does not support ${stdenv.hostPlatform.uname.system}";
-   lib_ext = stdenv.hostPlatform.extensions.sharedLibrary;
+diff --git a/pkgs/development/python-modules/torchio/default.nix b/pkgs/development/python-modules/torchio/default.nix
+index dae3f9f232a2..8f81347ae7d0 100644
+--- a/pkgs/development/python-modules/torchio/default.nix
++++ b/pkgs/development/python-modules/torchio/default.nix
+@@ -37,14 +37,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "torchio";
+-  version = "1.2.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TorchIO-project";
+     repo = "torchio";
+     tag = "v${version}";
+-    hash = "sha256-GFHTVBt77zcJ3YSldHCpHCPG1MINpvAZWVibRfJRoWk=";
++    hash = "sha256-v9mAtwyglY5PsszrIzGSZJ+eEK3ED3v0slai7Vz9WjA=";
+   };
+ 
+   build-system = [
