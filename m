@@ -1,17 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "lewismiddleton" <lewismiddleton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
-Date: Sun, 14 Jun 2026 10:31:49 +0000
-Message-ID: <530853.c4701472060@nixpkgs.nixlore.dev>
-In-Reply-To: <530853@nixpkgs.nixlore.dev>
-References: <530853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zen-browser: init at 1.19.5b
+Date: Sun, 14 Jun 2026 11:39:13 +0000
+Message-ID: <530731.c4701628430@nixpkgs.nixlore.dev>
+In-Reply-To: <530731@nixpkgs.nixlore.dev>
+References: <530731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530853#issuecomment-4701472060
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530731#issuecomment-4701628430
+X-GitHub-Login: lewismiddleton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works for me too without updated libsognal-jni, but yes it should be updated. Do I have to do something to accept requested changes or is that on maintainers?
-
-I'll re-review once there's changes.
+Thanks for reviving the efforts on this. I was previously using https://github.com/Hythera/nix-zen-browser which has now seemingly been deleted. Any chance we could add a `zen-browser-bin` option to this PR for those that want to avoid compiling firefox?
