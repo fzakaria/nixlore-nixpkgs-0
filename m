@@ -1,58 +1,48 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.zxcvbn: modernize
-Date: Sun, 14 Jun 2026 00:12:28 +0000
-Message-ID: <531500.patch.787d6a89b8a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] yt-dlp: split `man` & `doc` outputs
+Date: Sun, 14 Jun 2026 00:12:29 +0000
+Message-ID: <531500.patch.80dfb7cc82c9@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/787d6a89b8a8f262dc47531b2284cbc467dc9bbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/80dfb7cc82c903d460ca189cc3028faae886564a
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+output size changes:
+- out: 27724K -> 26768K
+- doc: 0K -> 908K
+- man: 0K -> 48K
 ---
- pkgs/development/python-modules/zxcvbn/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/yt/yt-dlp/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zxcvbn/default.nix b/pkgs/development/python-modules/zxcvbn/default.nix
-index be5abfe87852..f680dd2e100d 100644
---- a/pkgs/development/python-modules/zxcvbn/default.nix
-+++ b/pkgs/development/python-modules/zxcvbn/default.nix
-@@ -6,16 +6,18 @@
-   pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+index d02d3c968c27..c5022c94606e 100644
+--- a/pkgs/by-name/yt/yt-dlp/package.nix
++++ b/pkgs/by-name/yt/yt-dlp/package.nix
+@@ -54,6 +54,12 @@ python3Packages.buildPythonApplication rec {
+     ''}
+   '';
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "zxcvbn";
-   version = "4.5.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
++  outputs = [
++    "out"
++    "man"
++    "doc"
++  ];
 +
-   # no tests included in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "dwolfhub";
-     repo = "zxcvbn-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-0SVJkJMEMnZVMpamDVP02kMwWRSj5zGlrMYG9kn0aXQ=";
-   };
+   build-system = with python3Packages; [ hatchling ];
  
-@@ -23,6 +25,8 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+@@ -137,7 +143,7 @@ python3Packages.buildPythonApplication rec {
+       --fish completions/fish/yt-dlp.fish \
+       --zsh completions/zsh/_yt-dlp
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  pythonImportsCheck = [ "zxcvbn" ];
-+
-   meta = {
-     description = "Python implementation of Dropbox's realistic password strength estimator";
-     mainProgram = "zxcvbn";
-@@ -30,4 +34,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+-    install -Dm644 Changelog.md README.md -t "$out/share/doc/yt_dlp"
++    install -Dm644 Changelog.md README.md -t "$doc/share/doc/yt_dlp"
+   ''
+   + lib.optionalString withAlias ''
+     ln -s "$out/bin/yt-dlp" "$out/bin/youtube-dl"
