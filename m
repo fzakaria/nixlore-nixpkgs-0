@@ -1,35 +1,37 @@
-From: "Zain Kergaye" <zain@zkergaye.me>
+From: "alfarel" <alfarelcynthesis@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/78] homebank: 5.10 -> 5.10.1
-Date: Sun, 14 Jun 2026 05:43:08 +0000
-Message-ID: <531560.patch.e4ee25311f42@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/78] python3Packages.pysdl3: fix docfile hashes for 0.9.11b1
+Date: Sun, 14 Jun 2026 05:43:09 +0000
+Message-ID: <531560.patch.9e3898872c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/e4ee25311f425f5704ef5a06f0dcd21ddcc38c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/9e3898872c7cca39920ab56c89a715e333cbaa34
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/homebank/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pysdl3/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ho/homebank/package.nix b/pkgs/by-name/ho/homebank/package.nix
-index 83f62f87bbe9..de3635b82153 100644
---- a/pkgs/by-name/ho/homebank/package.nix
-+++ b/pkgs/by-name/ho/homebank/package.nix
-@@ -13,10 +13,10 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homebank";
--  version = "5.10";
-+  version = "5.10.1";
-   src = fetchurl {
-     url = "https://www.gethomebank.org/public/sources/homebank-${finalAttrs.version}.tar.gz";
--    hash = "sha256-eD/Yuy67oJcT5dfBg9RU9KQ5PoKK9XY/dotIr6vFQ4Y=";
-+    hash = "sha256-Z1EtMYjqRfkqb5Mm6CnBQq9a1QkwZwLzsEV6GrYR1Co=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pysdl3/default.nix b/pkgs/development/python-modules/pysdl3/default.nix
+index 25e3c848e5b0..86d8d5d637a9 100644
+--- a/pkgs/development/python-modules/pysdl3/default.nix
++++ b/pkgs/development/python-modules/pysdl3/default.nix
+@@ -19,11 +19,11 @@
+ let
+   dochash =
+     if stdenv.hostPlatform.isLinux then
+-      "sha256-ldx6r0KKNl1mkohTkaEG4rawf4VjHeJvNUdPkmrAkYA="
++      "sha256-7Uc1kfbfizpRmAr5h3rpTX565wvbZfbbbYcJh9s96DY="
+     else if stdenv.hostPlatform.isDarwin then
+-      "sha256-ga0ebb9zIPI5+Qza8APs0kbCxUIxqCmXRO/R8uWASOg="
++      "sha256-gumVIn/st/mgdPpQA/BLZD0sI5qLf1EJRQ90rKLXjvQ="
+     else if stdenv.hostPlatform.isWindows then
+-      "sha256-bBwETA9/ph0zXVNad9zMkQvfq1MmFJ08tCV+mUPwlXQ="
++      "sha256-55Ti6HUzlptSf9ozaz0kmYMz+6EAcOcnZ0R64rZYISY="
+     else
+       throw "PySDL3 does not support ${stdenv.hostPlatform.uname.system}";
+   lib_ext = stdenv.hostPlatform.extensions.sharedLibrary;
