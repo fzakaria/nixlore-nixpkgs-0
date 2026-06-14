@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.libknot: 3.5.4 -> 3.5.5
-Date: Sun, 14 Jun 2026 07:23:35 +0000
-Message-ID: <531583.patch.01cc62705498@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prometheus-knot-exporter: 3.5.4 -> 3.5.5
+Date: Sun, 14 Jun 2026 07:23:36 +0000
+Message-ID: <531583.patch.a79e88fcd77e@nixpkgs.nixlore.dev>
 In-Reply-To: <531583@nixpkgs.nixlore.dev>
 References: <531583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531583/commits/01cc62705498dbc479a6e5daf20ca70b6bbd3033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531583/commits/a79e88fcd77e2433511fe9de0f3a0f02182a0a29
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libknot/default.nix | 4 ++--
+ pkgs/by-name/pr/prometheus-knot-exporter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
-index f03fb728feae..61011013734f 100644
---- a/pkgs/development/python-modules/libknot/default.nix
-+++ b/pkgs/development/python-modules/libknot/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/by-name/pr/prometheus-knot-exporter/package.nix b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+index 8345fb8cda52..e988a2ffd33a 100644
+--- a/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+@@ -7,13 +7,13 @@
  
- buildPythonPackage rec {
-   pname = "libknot";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "knot-exporter";
 -  version = "3.5.4";
 +  version = "3.5.5";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pwXOlz5oxtDOkUXWcqTSwPc9BeYaikG4E7qJ4rbVsAk=";
-+    hash = "sha256-zv8N2Nmk+9BK2U6kfqV+tVoJDQXXZ9vgV+jEYDAYN3g=";
+     pname = "knot_exporter";
+     inherit version;
+-    hash = "sha256-3i1k3xCKdmDV/oNX8vhoJNzigx562OwdZ+oXbDjdbiI=";
++    hash = "sha256-4V7fIY5qgKFGSKoodRFgP8e0P0DDvsBPBmzP9TdG98A=";
    };
  
-   postPatch = ''
+   build-system = [
