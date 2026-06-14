@@ -1,150 +1,89 @@
-From: "mikaeladev" <mikaeladev@icloud.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] nvibrant: 1.2.0-unstable-595.58.03 -> 1.2.1-unstable-610.43.02
-Date: Sun, 14 Jun 2026 00:12:32 +0000
-Message-ID: <531500.patch.ce3af6b00b62@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] claude-code: 2.1.175 -> 2.1.177
+Date: Sun, 14 Jun 2026 00:12:33 +0000
+Message-ID: <531500.patch.12ebfbe912fd@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/ce3af6b00b62c506cb7b212b6404cf0246c42c46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/12ebfbe912fd3b90f68203146f15ef15b24a6dff
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nv/nvibrant/hatch_build.patch | 60 ++++++++++++----------
- pkgs/by-name/nv/nvibrant/package.nix       |  8 +--
- 2 files changed, 38 insertions(+), 30 deletions(-)
+ pkgs/by-name/cl/claude-code/manifest.json | 38 +++++++++++------------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/nv/nvibrant/hatch_build.patch b/pkgs/by-name/nv/nvibrant/hatch_build.patch
-index efd8f524aaad..ccbc86f72e58 100644
---- a/pkgs/by-name/nv/nvibrant/hatch_build.patch
-+++ b/pkgs/by-name/nv/nvibrant/hatch_build.patch
-@@ -1,16 +1,25 @@
- diff --git a/hatch_build.py b/hatch_build.py
--index 036079a..fa2275e 100644
-+index da19ad8..f33e582 100644
- --- a/hatch_build.py
- +++ b/hatch_build.py
--@@ -1,6 +1,5 @@
-+@@ -1,7 +1,6 @@
-+ import hashlib
-  import os
-  import subprocess
- -import sys
-  from pathlib import Path
-  from tempfile import TemporaryDirectory
-  
--@@ -58,28 +57,27 @@ class BuildHook(BuildHookInterface):
-+@@ -57,46 +56,33 @@ class BuildHook(BuildHookInterface):
-  
-+         build_data["pure_python"] = False
-+ 
-+-        # Ensure submodule on git main
-+-        subprocess.check_call(
-+-            ("git", "submodule", "update", "--init", "--remote"),
-+-            cwd=Dirs.repository,
-+-        )
-+-
-          # Configure the project
-          subprocess.check_call((
- -            sys.executable, "-m", "mesonbuild.mesonmain",
-@@ -20,11 +29,23 @@ index 036079a..fa2275e 100644
-              "--reconfigure", "--wipe",
-          ), cwd=Dirs.repository)
-  
-+-        # Intended operation
-+-        subprocess.check_call(
-+-            ("git", "config", "advice.detachedHead", "false"),
-+-            cwd=Dirs.opengpu,
-+-        )
-+-
-+         # Keep track of breaking changes
-+         hashes: dict[str, str] = dict()
-+ 
-          # Make binaries for all known driver version
--         for driver in subprocess.check_output(
---            ("git", "tag"), cwd=Dirs.opengpu
--+            ("cat", "./SOURCE_TAGS"), cwd=Dirs.opengpu
--         ).decode().strip().splitlines():
-+-        for driver in sorted(subprocess.check_output(
-+-            args=("git", "tag"),
-++        for driver in subprocess.check_output(
-++            args=("cat", "./SOURCE_TAGS"),
-+             cwd=Dirs.opengpu
-+-        ).decode().strip().splitlines()):
-++        ).decode().strip().splitlines():
-  
-              # Checkout driver version
- -            subprocess.check_call(
-@@ -48,29 +69,16 @@ index 036079a..fa2275e 100644
-  
-              # Find and vendor the binary for this version
-              binary = Dirs.build.joinpath("nvibrant")
--@@ -90,25 +88,3 @@ class BuildHook(BuildHookInterface):
-+@@ -109,12 +95,6 @@ class BuildHook(BuildHookInterface):
-+             build_data["force_include"][str(target)] = f"nvibrant/resources/{target.name}"
-+             hashes.setdefault(hashlib.md5(target.read_bytes()).hexdigest(), driver)
-  
--             # Include in the wheel
--             build["force_include"][str(target)] = f"nvibrant/resources/{target.name}"
---
- -        # Revert back main branch
- -        subprocess.check_call(
- -            ("git", "checkout", "-f", "main"),
- -            cwd=Dirs.opengpu
- -        )
- -
---# --------------------------------------------------------------------------- #
---
---if __name__ == '__main__':
---
---    # Intended operation
---    subprocess.check_call(
---        ("git", "config", "advice.detachedHead", "false"),
---        cwd=Dirs.opengpu,
---    )
---
---    environ = os.environ.copy()
---    subprocess.check_call(
---        args=("uv", "build", "--wheel", "-o", Dirs.dist),
---        cwd=Dirs.repository,
---    )
-+         print("\nBreaking changes across driver versions:")
-+ 
-+         for hashsum, driver in hashes.items():
-diff --git a/pkgs/by-name/nv/nvibrant/package.nix b/pkgs/by-name/nv/nvibrant/package.nix
-index dc0da3ee3f02..d2ebbb444698 100644
---- a/pkgs/by-name/nv/nvibrant/package.nix
-+++ b/pkgs/by-name/nv/nvibrant/package.nix
-@@ -14,10 +14,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pyproject = true;
- 
-   passthru = {
--    nvibrantVersion = "1.2.0";
-+    nvibrantVersion = "1.2.1";
- 
-     oldestDriverVersion = "515.43.04";
--    latestDriverVersion = "595.58.03";
-+    latestDriverVersion = "610.43.02";
- 
-     _version = lib.concatStringsSep "-" [
-       finalAttrs.passthru.nvibrantVersion
-@@ -31,14 +31,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-         repo = "nvibrant";
-         name = "nvibrant";
-         tag = "v${finalAttrs.passthru.nvibrantVersion}";
--        hash = "sha256-OQo+VGWz8LNpsCdXbJXWWCrnVE0+t4s220uJ+pTHVKs=";
-+        hash = "sha256-M83WSQiJwzFZl8ECkZjKigvLTlMkzRa6o2hqPOt1378=";
-       };
-       open-gpu = fetchFromGitHub {
-         owner = "nvidia";
-         repo = "open-gpu-kernel-modules";
-         name = "open-gpu";
-         tag = finalAttrs.passthru.oldestDriverVersion;
--        hash = "sha256-pSVK5oVob4QBo18ULHnQfO3UrTcC5lDDrTR9ec9pDp8=";
-+        hash = "sha256-MfLR5sYSjBrENWkCChcS9rk1zSlRFfTRpof/4lQ3qow=";
- 
-         # since .git isn't deterministic, we can't use it to checkout tags in
-         # the build phase, so instead we generate patches for each version
+diff --git a/pkgs/by-name/cl/claude-code/manifest.json b/pkgs/by-name/cl/claude-code/manifest.json
+index 5f2e80c7f9ce..2f0552a443c4 100644
+--- a/pkgs/by-name/cl/claude-code/manifest.json
++++ b/pkgs/by-name/cl/claude-code/manifest.json
+@@ -1,47 +1,47 @@
+ {
+-  "version": "2.1.175",
+-  "commit": "0b9163019454512fd2b2ed8e6bef5470f9259f35",
+-  "buildDate": "2026-06-12T01:33:39Z",
++  "version": "2.1.177",
++  "commit": "6fae7a072b111776fc95ca221caac31b7439eb25",
++  "buildDate": "2026-06-13T00:29:44Z",
+   "platforms": {
+     "darwin-arm64": {
+       "binary": "claude",
+-      "checksum": "6b75bf132c866ed409bf913c318ca32011e73ffb12d3cd67ecc37bc4ee9ec65d",
+-      "size": 224216352
++      "checksum": "eb0730351be2f02b482b1855870f5877489085aac86b0c4c1db4e458d9e40ed9",
++      "size": 225124512
+     },
+     "darwin-x64": {
+       "binary": "claude",
+-      "checksum": "3770f2cb42d3f776e62a59aa16230843dc7b8422b36be9b1532e02a6e92e7fa8",
+-      "size": 226734640
++      "checksum": "fcdc6c6679d4e1e3a0a3812f24e8b08ab73156732072c2ca5ee6248bee8313bd",
++      "size": 227642800
+     },
+     "linux-arm64": {
+       "binary": "claude",
+-      "checksum": "360f1f6f43ec26d9bb6e20e487bf44b753d9b8407e89e74bfeeb79707399f435",
+-      "size": 249476744
++      "checksum": "baf3926dc166215772f959e367da9784ff4c75157aaafe4524fdc79ebff984b1",
++      "size": 250394248
+     },
+     "linux-x64": {
+       "binary": "claude",
+-      "checksum": "4fc72fa6090c9a03f1850e1b1ccb3d6806bf802b67e3cb9dc5f2ced4b7ed5ca1",
+-      "size": 249566928
++      "checksum": "ff41753634b20c869ef6a32a20863521b33d4186ac0d6a49379ab48a48395ee7",
++      "size": 250480336
+     },
+     "linux-arm64-musl": {
+       "binary": "claude",
+-      "checksum": "27234d99851b2e343184466924d8f5c9318d1cfc4156fc4198c99e26c8a8ab86",
+-      "size": 242331480
++      "checksum": "bc756f27912d993d632a5f86be9a0364fc3c1373d146a367e46c8d01d3ca1620",
++      "size": 243248984
+     },
+     "linux-x64-musl": {
+       "binary": "claude",
+-      "checksum": "f40f977d2555f349e4d94f6efdc7deece3596c2cffa9d1a6a66b14ee30cfca54",
+-      "size": 243977264
++      "checksum": "4884b1512bf2863a85f1717eee58840b05d558568f817be71b1a116a430f4a96",
++      "size": 244890672
+     },
+     "win32-x64": {
+       "binary": "claude.exe",
+-      "checksum": "c1b5b0ae1b607c1f8623d222c9eb6005a35dd6873aa834910a6fb3e00450e096",
+-      "size": 244979872
++      "checksum": "408ddf27d45fc6b6516843c0513072bc0f474d7bface60ae8bbbc633bef9feb2",
++      "size": 245856928
+     },
+     "win32-arm64": {
+       "binary": "claude.exe",
+-      "checksum": "f01eea49c920e990a7c3d2c1071abbc7e79ab54a099380982c11a6f462ca7c4a",
+-      "size": 240943776
++      "checksum": "89652ac1f73ccc3fe039a1d388af81af82608af1cac7a32b5ebc2189b8ae2d62",
++      "size": 241821856
+     }
+   }
+ }
