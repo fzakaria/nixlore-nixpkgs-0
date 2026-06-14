@@ -1,17 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx: 0-unstable-2026-06-02 -> 0-unstable-2026-06-14
-Date: Sun, 14 Jun 2026 18:02:45 +0000
-Message-ID: <531734.r4493339645@nixpkgs.nixlore.dev>
-In-Reply-To: <531734@nixpkgs.nixlore.dev>
-References: <531734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scx-loader: fix failure to run when `/etc` is immutable
+Date: Sun, 14 Jun 2026 18:03:47 +0000
+Message-ID: <531710.r4493340708@nixpkgs.nixlore.dev>
+In-Reply-To: <531710@nixpkgs.nixlore.dev>
+References: <531710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531734#pullrequestreview-4493339645
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531710#pullrequestreview-4493340708
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
