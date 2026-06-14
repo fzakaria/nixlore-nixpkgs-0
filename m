@@ -1,38 +1,83 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_005/100]_neomutt:_20260105_=E2=86=92_20260504?=
-Date: Sun, 14 Jun 2026 00:11:57 +0000
-Message-ID: <531500.patch.a07adfaaaaa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.maubot: migrate to pyproject
+Date: Sun, 14 Jun 2026 00:11:58 +0000
+Message-ID: <531500.patch.b70f790be90e@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/a07adfaaaaa7df0ae236fbc4860a4a29aff4e99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/b70f790be90eb88990bc9548b1d955233be76e7f
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/neomutt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/maubot/default.nix         | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
-index 3c885bf3511c..dca6fcdd021a 100644
---- a/pkgs/by-name/ne/neomutt/package.nix
-+++ b/pkgs/by-name/ne/neomutt/package.nix
-@@ -43,13 +43,13 @@ assert lib.warnIf enableMixmaster
+diff --git a/pkgs/development/python-modules/maubot/default.nix b/pkgs/development/python-modules/maubot/default.nix
+index 2b8f15339a51..31a085ef676f 100644
+--- a/pkgs/development/python-modules/maubot/default.nix
++++ b/pkgs/development/python-modules/maubot/default.nix
+@@ -23,13 +23,17 @@ let
+       sqlalchemy = final.buildPythonPackage rec {
+         pname = "SQLAlchemy";
+         version = "1.3.24";
+-        format = "setuptools";
++        pyproject = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "neomutt";
--  version = "20260105";
-+  version = "20260504";
+         src = fetchPypi {
+           inherit pname version;
+           sha256 = "sha256-67t3fL+TEjWbiXv4G6ANrg9ctp+6KhgmXcwYpvXvdRk=";
+         };
  
-   src = fetchFromGitHub {
-     owner = "neomutt";
-     repo = "neomutt";
-     tag = finalAttrs.version;
--    hash = "sha256-rdnk1wESnnoaxctkR6WvWpq+DUg86PbH9f1EtpSL5uk=";
-+    hash = "sha256-PVcQjuUWK0QwcDIuKsHTMWFCpYLHBG/3Hr1IbLtlJbg=";
-   };
++        build-system = with final; [
++          setuptools
++        ];
++
+         postInstall = ''
+           sed -e 's:--max-worker-restart=5::g' -i setup.cfg
+         '';
+@@ -43,7 +47,7 @@ let
+   maubot = python.pkgs.buildPythonPackage rec {
+     pname = "maubot";
+     version = "0.6.0";
+-    format = "setuptools";
++    pyproject = true;
  
-   buildInputs = [
+     src = fetchPypi {
+       inherit pname version;
+@@ -58,7 +62,11 @@ let
+       })
+     ];
+ 
+-    propagatedBuildInputs =
++    build-system = with python.pkgs; [
++      setuptools
++    ];
++
++    dependencies =
+       with python.pkgs;
+       [
+         # requirements.txt
+@@ -76,7 +84,6 @@ let
+         colorama
+         questionary
+         jinja2
+-        setuptools
+       ]
+       # optional-requirements.txt
+       ++ lib.optionals encryptionSupport [
+@@ -98,6 +105,11 @@ let
+       rm $out/example-config.yaml
+     '';
+ 
++    pythonRelaxDeps = [
++      "bcrypt"
++      "ruamel.yaml"
++    ];
++
+     pythonImportsCheck = [
+       "maubot"
+     ];
