@@ -1,70 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrus: 668 -> 675
-Date: Sun, 14 Jun 2026 15:12:41 +0000
-Message-ID: <531674.c4702149351@nixpkgs.nixlore.dev>
-In-Reply-To: <531674@nixpkgs.nixlore.dev>
-References: <531674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] zotero: Use release channel
+Date: Sun, 14 Jun 2026 15:12:54 +0000
+Message-ID: <531582.c4702149918@nixpkgs.nixlore.dev>
+In-Reply-To: <531582@nixpkgs.nixlore.dev>
+References: <531582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531674#issuecomment-4702149351
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531582#issuecomment-4702149918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Mynacol wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Mynacol is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 531674`
-Commit: [`38661e396108d49fa6d5b5df5c0530ae1aef5a27`](https://github.com/NixOS/nixpkgs/commit/38661e396108d49fa6d5b5df5c0530ae1aef5a27) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38661e396108d49fa6d5b5df5c0530ae1aef5a27..pull/531674/head))
-Merge: [`b20069e1cef49442212902f6a451a662ce72b603`](https://github.com/NixOS/nixpkgs/commit/b20069e1cef49442212902f6a451a662ce72b603)
-
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27502437719/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/82axib80jmqpvj81vxm58j4mr1q610vm-hydrus-673 \
-  /nix/store/pra3593p91ljm9dmnr0lnphnwcjkq93x-hydrus-673-doc
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/fgcp07izzng6pqy9c369vlcc29pnfaxl-hydrus-673 \
-  /nix/store/5g3h5pxda090aljchlibvfabmmgkx9hv-hydrus-673-doc
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hydrus
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hydrus
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package still failing to build (also failed on master):
-
-- hydrus
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
