@@ -1,20 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy-server: fix darwin
-Date: Sun, 14 Jun 2026 07:11:31 +0000
-Message-ID: <531541.r4492563623@nixpkgs.nixlore.dev>
-In-Reply-To: <531541@nixpkgs.nixlore.dev>
-References: <531541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl-log-viewer: 0.36.2 -> 0.36.3
+Date: Sun, 14 Jun 2026 07:11:55 +0000
+Message-ID: <531469.r4492563937@nixpkgs.nixlore.dev>
+In-Reply-To: <531469@nixpkgs.nixlore.dev>
+References: <531469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531541#pullrequestreview-4492563623
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531469#pullrequestreview-4492563937
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-[![](https://hydra-banner.harinn.dev/build/329328688)](https://hydra.nixos.org/build/329328688)
-[![](https://hydra-banner.harinn.dev/build/329328686)](https://hydra.nixos.org/build/329328686)
+LGTM
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Reviewed-by: petrzjunior <petrzjunior@users.noreply.github.com>
