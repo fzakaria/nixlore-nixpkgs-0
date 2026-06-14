@@ -1,17 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Seudonym" <Seudonym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.93rel2 -> 2.93
-Date: Sun, 14 Jun 2026 01:46:42 +0000
-Message-ID: <528905.c4700375994@nixpkgs.nixlore.dev>
-In-Reply-To: <528905@nixpkgs.nixlore.dev>
-References: <528905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.silero-vad: init at 6.2.1
+Date: Sun, 14 Jun 2026 03:09:14 +0000
+Message-ID: <528868.c4700540088@nixpkgs.nixlore.dev>
+In-Reply-To: <528868@nixpkgs.nixlore.dev>
+References: <528868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528905#issuecomment-4700375994
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528868#issuecomment-4700540088
+X-GitHub-Login: Seudonym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally got some time to test this. I overlay'ed this on my system, with the addition of removing the patch (the patch no longer apply, which is why `@bjornfor` wasn't able to build this PR; see my previous comment). It looks good to me, and to my knowledge there isn't anything outstanding in this release.
+> Looks good overall. How much time would you give upstream respond to your `test.mp3` issue?
 
-I can also confirm that it fixes https://github.com/NixOS/nixpkgs/issues/525573.
+a week or so maybe
