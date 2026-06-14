@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: 2.93rel2 -> 2.93
-Date: Sun, 14 Jun 2026 06:47:32 +0000
-Message-ID: <528905.c4700961659@nixpkgs.nixlore.dev>
-In-Reply-To: <528905@nixpkgs.nixlore.dev>
-References: <528905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: add nix test that builds with checks
+Date: Sun, 14 Jun 2026 07:37:56 +0000
+Message-ID: <528772.merged.1781422676@nixpkgs.nixlore.dev>
+In-Reply-To: <528772@nixpkgs.nixlore.dev>
+References: <528772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528905#issuecomment-4700961659
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528772
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been 4 days with radio silence, and this issue affects the NixOS 26.05 release, right? I think we should make a new PR.
+Merged into master as 62b502389303fbfdebc6948667ca93410b981e64.
