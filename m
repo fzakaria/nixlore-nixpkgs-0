@@ -1,39 +1,51 @@
-From: "Chloe A" <chloe@sapphic.moe>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xandikos: 0.4.0 -> 0.4.2
-Date: Sun, 14 Jun 2026 15:53:01 +0000
-Message-ID: <531702.patch.243695ad141f@nixpkgs.nixlore.dev>
-In-Reply-To: <531702@nixpkgs.nixlore.dev>
-References: <531702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: copy compiled libraries instead of symlinking
+Date: Sun, 14 Jun 2026 15:54:17 +0000
+Message-ID: <531700.c4702272264@nixpkgs.nixlore.dev>
+In-Reply-To: <531700@nixpkgs.nixlore.dev>
+References: <531700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531702/commits/243695ad141f254b969a46c4ac823f4790ac5800
-X-GitHub-Login: SapphoSys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531700#issuecomment-4702272264
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xandikos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#531700](https://github.com/NixOS/nixpkgs/pull/531700)
 
-diff --git a/pkgs/by-name/xa/xandikos/package.nix b/pkgs/by-name/xa/xandikos/package.nix
-index d04f54d121cc..d323f80d70a7 100644
---- a/pkgs/by-name/xa/xandikos/package.nix
-+++ b/pkgs/by-name/xa/xandikos/package.nix
-@@ -7,14 +7,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "xandikos";
--  version = "0.4.0";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jelmer";
-     repo = "xandikos";
-     tag = "v${version}";
--    hash = "sha256-lVxbqgxBhHJHxG3QozX9xvCZAOPSa85ATSE88i3zayA=";
-+    hash = "sha256-nK+od6mJRj6I6qFhQmwwf6x+0kfC07VRVNKY6fkbNjc=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531700`
+Commit: [`32256defcca437e61ed355216e773b4802b39902`](https://github.com/NixOS/nixpkgs/commit/32256defcca437e61ed355216e773b4802b39902) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32256defcca437e61ed355216e773b4802b39902..pull/531700/head))
+Merge: [`8628a090ea53ce201b353fbb349d6d7ba18d901d`](https://github.com/NixOS/nixpkgs/commit/8628a090ea53ce201b353fbb349d6d7ba18d901d)
+
+Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/27503980558/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
