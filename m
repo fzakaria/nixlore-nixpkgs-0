@@ -1,71 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rns-proxy: init at 0.1.0
-Date: Sun, 14 Jun 2026 16:54:57 +0000
-Message-ID: <531719.patch.f96f620edb77@nixpkgs.nixlore.dev>
-In-Reply-To: <531719@nixpkgs.nixlore.dev>
-References: <531719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gforth: 0.7.9_20260513 -> 0.7.9_20260610
+Date: Sun, 14 Jun 2026 16:54:58 +0000
+Message-ID: <531715.r4493264541@nixpkgs.nixlore.dev>
+In-Reply-To: <531715@nixpkgs.nixlore.dev>
+References: <531715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531719/commits/f96f620edb7740587f029a6c9e545fb185d3198d
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531715#pullrequestreview-4493264541
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rn/rns-proxy/package.nix | 46 +++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/rn/rns-proxy/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/rn/rns-proxy/package.nix b/pkgs/by-name/rn/rns-proxy/package.nix
-new file mode 100644
-index 000000000000..2fd9c528f42b
---- /dev/null
-+++ b/pkgs/by-name/rn/rns-proxy/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  bzip2,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rns-proxy";
-+  version = "0.1.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mytecor";
-+    repo = "rns-proxy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+nn6BjzG/SJr8plAVj3R9c459XqvbKSGSqAnNa+QGkY=";
-+  };
-+
-+  cargoHash = "sha256-o+tMlsTuFR89lNwSl3+s+WOTVVReGCJc1xAAwK1zklg=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    bzip2
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/mytecor/rns-proxy/releases/tag/${finalAttrs.src.tag}";
-+    description = "SOCKS5 tunnels over the Reticulum Network Stack";
-+    homepage = "https://github.com/mytecor/rns-proxy";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "rns-proxy";
-+  };
-+})
+Reviewed-by: rafaelrc7 <rafaelrc7@users.noreply.github.com>
