@@ -1,35 +1,41 @@
-From: "Colin" <colin@uninsane.org>
+From: "nixosclaw" <nixosclaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupatch: enable strictDeps
-Date: Sun, 14 Jun 2026 05:49:23 +0000
-Message-ID: <531562.patch.c1b74a6831fe@nixpkgs.nixlore.dev>
-In-Reply-To: <531562@nixpkgs.nixlore.dev>
-References: <531562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeroclaw: 0.7.5 -> 0.8.0
+Date: Sun, 14 Jun 2026 05:52:10 +0000
+Message-ID: <531563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531562/commits/c1b74a6831fe46c9a52e3265e7c328c5f61e9d5f
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531563
+X-GitHub-Login: nixosclaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of <https://github.com/NixOS/nixpkgs/issues/178468>.
+zeroclaw 0.8.0 release: https://github.com/zeroclaw-labs/zeroclaw/releases/tag/v0.8.0
+Changes:
+- Update version, src hash, cargoHash, and npmDepsHash for 0.8.0
+- Drop add-api-generated-stub.patch: upstream v0.8.0 no longer imports api-generated.ts (now uses ../types/api), so the stub is obsolete
+- Fix `meta.changelog` to link to GitHub Releases instead of CHANGELOG.md (which doesn't exist at the release tag)
+- Darwin fix: Added 3 new checkFlags to skip commands::update::tests::* tests that fail due to sandbox restrictions (wiremock).
 
-the output is bit-for-bit identical before and after this change
-(tested both x86_64-linux `pkgs.gnupatch` and `pkgsMusl.gnupatch`).
+- Built on platform:
+  - [ x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ x] Follows the [automation/AI policy].
+
 ---
- pkgs/tools/text/gnupatch/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
-index 99a801c4cc8e..68ebbedfbc23 100644
---- a/pkgs/tools/text/gnupatch/default.nix
-+++ b/pkgs/tools/text/gnupatch/default.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-   doCheck = stdenv.hostPlatform.libc != "musl";
-   nativeCheckInputs = [ ed ];
- 
-+  strictDeps = true;
-+
-   meta = {
-     description = "GNU Patch, a program to apply differences to files";
-     mainProgram = "patch";
+GitHub: https://github.com/NixOS/nixpkgs/pull/531563
+base-commit: ced83bf436fa47e19e93fdbdbfa5b459f5ada7c0
