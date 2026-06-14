@@ -1,51 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.py-tes: migrate to finalAttrs
-Date: Sun, 14 Jun 2026 00:12:44 +0000
-Message-ID: <531500.patch.32cb541cb12a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.plotnine: 0.15.6 -> 0.15.7
+Date: Sun, 14 Jun 2026 00:12:45 +0000
+Message-ID: <531500.patch.2d2bf941c924@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/32cb541cb12aefc7df80599079d7b51d38f0bea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/2d2bf941c924048d7003a755c12ae27e313384ea
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-tes/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/has2k1/plotnine/compare/v0.15.6...v0.15.7
 
-diff --git a/pkgs/development/python-modules/py-tes/default.nix b/pkgs/development/python-modules/py-tes/default.nix
-index c895df771e24..78fdd19276ea 100644
---- a/pkgs/development/python-modules/py-tes/default.nix
-+++ b/pkgs/development/python-modules/py-tes/default.nix
-@@ -11,7 +11,7 @@
-   sphinx-rtd-theme,
- }:
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.15.7
+---
+ pkgs/development/python-modules/plotnine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index f66d6e3cef87..0ff799eade41 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -23,7 +23,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "py-tes";
-   version = "1.1.4";
+ buildPythonPackage (finalAttrs: {
+   pname = "plotnine";
+-  version = "0.15.6";
++  version = "0.15.7";
    pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ohsu-comp-bio";
-     repo = "py-tes";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-/xgycSDFp17rPzC6ICf4e+vrIKWYPftDngx/u1/KHWk=";
+   __structuredAttrs = true;
+ 
+@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "has2k1";
+     repo = "plotnine";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5/1LV5MvqXZZiXxp1HnUb665kaRPfaiLH750iovoH4g=";
++    hash = "sha256-7yM7NeUqaZvp/UUXbfpFb1V+9Z0Gz3MUBq1JydJeyDE=";
    };
  
-@@ -47,8 +47,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python SDK for the GA4GH Task Execution API";
-     homepage = "https://github.com/ohsu-comp-bio/py-tes";
--    changelog = "https://github.com/ohsu-comp-bio/py-tes/releases/tag/${version}";
-+    changelog = "https://github.com/ohsu-comp-bio/py-tes/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   build-system = [ setuptools-scm ];
