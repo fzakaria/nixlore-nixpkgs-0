@@ -1,39 +1,38 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] identity: add glycin-loaders
-Date: Sun, 14 Jun 2026 00:11:56 +0000
-Message-ID: <531500.patch.47bf2e232a04@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_005/100]_neomutt:_20260105_=E2=86=92_20260504?=
+Date: Sun, 14 Jun 2026 00:11:57 +0000
+Message-ID: <531500.patch.a07adfaaaaa7@nixpkgs.nixlore.dev>
 In-Reply-To: <531500@nixpkgs.nixlore.dev>
 References: <531500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/47bf2e232a04f7c9aaccfdf9263d2f099d7457d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500/commits/a07adfaaaaa7df0ae236fbc4860a4a29aff4e99d
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for jxl support
 ---
- pkgs/by-name/id/identity/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ne/neomutt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/id/identity/package.nix b/pkgs/by-name/id/identity/package.nix
-index 3e636485fb7c..b4b95c6ebedb 100644
---- a/pkgs/by-name/id/identity/package.nix
-+++ b/pkgs/by-name/id/identity/package.nix
-@@ -8,6 +8,7 @@
-   desktop-file-utils,
-   fetchFromGitLab,
-   glib,
-+  glycin-loaders,
-   gst_all_1,
-   gtk4,
-   lcms,
-@@ -68,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ne/neomutt/package.nix b/pkgs/by-name/ne/neomutt/package.nix
+index 3c885bf3511c..dca6fcdd021a 100644
+--- a/pkgs/by-name/ne/neomutt/package.nix
++++ b/pkgs/by-name/ne/neomutt/package.nix
+@@ -43,13 +43,13 @@ assert lib.warnIf enableMixmaster
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neomutt";
+-  version = "20260105";
++  version = "20260504";
+ 
+   src = fetchFromGitHub {
+     owner = "neomutt";
+     repo = "neomutt";
+     tag = finalAttrs.version;
+-    hash = "sha256-rdnk1wESnnoaxctkR6WvWpq+DUg86PbH9f1EtpSL5uk=";
++    hash = "sha256-PVcQjuUWK0QwcDIuKsHTMWFCpYLHBG/3Hr1IbLtlJbg=";
+   };
  
    buildInputs = [
-     dav1d
-+    glycin-loaders
-     gst_all_1.gst-libav
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-base
