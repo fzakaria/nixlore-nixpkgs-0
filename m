@@ -1,58 +1,24 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] backintime-common: `__structuredAttrs`, `strictDeps`, `enableParallelBuilding`
-Date: Sun, 14 Jun 2026 16:49:32 +0000
-Message-ID: <531716.patch.be6a0d69f7b7@nixpkgs.nixlore.dev>
-In-Reply-To: <531716@nixpkgs.nixlore.dev>
-References: <531716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.14 -> 0.9.19
+Date: Sun, 14 Jun 2026 16:49:33 +0000
+Message-ID: <531717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531716/commits/be6a0d69f7b7c946454942fd1a25cb6c645e0ab5
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix store make-content-addressed` gives the same output
-before and after this change.
----
- pkgs/by-name/ba/backintime-common/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #531695.
 
-diff --git a/pkgs/by-name/ba/backintime-common/package.nix b/pkgs/by-name/ba/backintime-common/package.nix
-index 61cb8657d877..cd66e8c91767 100644
---- a/pkgs/by-name/ba/backintime-common/package.nix
-+++ b/pkgs/by-name/ba/backintime-common/package.nix
-@@ -15,6 +15,7 @@
-   gnugrep,
-   man,
-   asciidoctor,
-+  bashNonInteractive,
- }:
- 
- let
-@@ -46,6 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-/33Lx62S/9RcqrfJumE6/o3KnAObBa3DcmuGkcOXIQE=";
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+  enableParallelBuilding = true;
-   outputs = [
-     "out"
-     "man"
-@@ -55,12 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeWrapper
-     gettext
-+    asciidoctor
-+    man
-   ];
- 
-   buildInputs = [
-     python'
--    man
--    asciidoctor
-+    bashNonInteractive
-   ];
- 
-   installFlags = [ "DEST=$(out)" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531717
+base-commit: a8663184f82fe25fbe763617b6ccd0e64252b825
