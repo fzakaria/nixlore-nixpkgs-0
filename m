@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyenvisalink: 4.9 -> 4.10
-Date: Sun, 14 Jun 2026 12:56:24 +0000
-Message-ID: <531651.patch.d3c0c359910d@nixpkgs.nixlore.dev>
-In-Reply-To: <531651@nixpkgs.nixlore.dev>
-References: <531651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.aeneas: 2026.06.12 -> 2026.06.14
+Date: Sun, 14 Jun 2026 12:57:02 +0000
+Message-ID: <531644.c4701814028@nixpkgs.nixlore.dev>
+In-Reply-To: <531644@nixpkgs.nixlore.dev>
+References: <531644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531651/commits/d3c0c359910d5ce910111f68292c98c4a41821f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531644#issuecomment-4701814028
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyenvisalink/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyenvisalink/default.nix b/pkgs/development/python-modules/pyenvisalink/default.nix
-index b2e4af32a754..50832ddd3707 100644
---- a/pkgs/development/python-modules/pyenvisalink/default.nix
-+++ b/pkgs/development/python-modules/pyenvisalink/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyenvisalink";
--  version = "4.9";
-+  version = "4.10";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-WtBopLUCArWM4JwA517bnYidfOwqU3v7ApZCbsMuY/o=";
-+    hash = "sha256-V/Sr49e78CO4tBRKkKMQ1Z8bA6/YeEVHdoPx2KY7+mI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531644`
+Commit: `4f241557fbd005e5bf86c9cb7f4a74d4ef39b4a4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ocamlPackages.aeneas (ocamlPackages_latest.aeneas)
