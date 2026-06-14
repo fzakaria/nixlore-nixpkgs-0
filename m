@@ -1,37 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pywatchman: 3.0.0 -> 4.0.0
-Date: Sun, 14 Jun 2026 11:45:02 +0000
-Message-ID: <531630.patch.fb821b94d6ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pywatchman: update build-system
+Date: Sun, 14 Jun 2026 11:45:03 +0000
+Message-ID: <531630.patch.fb54d4a1ada0@nixpkgs.nixlore.dev>
 In-Reply-To: <531630@nixpkgs.nixlore.dev>
 References: <531630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531630/commits/fb821b94d6ea9559ba4273579924c11648a8c900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531630/commits/fb54d4a1ada0ab2dfaa44fadb0f1b6028f92b2bd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywatchman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pywatchman/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pywatchman/default.nix b/pkgs/development/python-modules/pywatchman/default.nix
-index 173fbe4c82c3..942591cf6dfa 100644
+index 942591cf6dfa..5f17cf68e8c4 100644
 --- a/pkgs/development/python-modules/pywatchman/default.nix
 +++ b/pkgs/development/python-modules/pywatchman/default.nix
-@@ -7,12 +7,12 @@
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   watchman,
+ }:
  
  buildPythonPackage rec {
    pname = "pywatchman";
--  version = "3.0.0";
-+  version = "4.0.0";
-   format = "setuptools";
+   version = "4.0.0";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-79MqFzkaWHIRjFUEHacaIJYORrpLc0QMJO+sKH7qkR4=";
-+    hash = "sha256-LeoQcQFgxva80iDEmieJUjSJfP3sYsWxCY9qDuTt15o=";
-   };
+@@ -20,6 +21,8 @@ buildPythonPackage rec {
+       --replace "'watchman'" "'${watchman}/bin/watchman'"
+   '';
  
-   postPatch = ''
++  build-system = [ setuptools ];
++
+   # No tests in archive
+   doCheck = false;
+ 
