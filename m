@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "jsimonetti" <jsimonetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-04-06 -> 0-unstable-2026-06-07
-Date: Sun, 14 Jun 2026 15:21:38 +0000
-Message-ID: <531297.merged.1781450498@nixpkgs.nixlore.dev>
-In-Reply-To: <531297@nixpkgs.nixlore.dev>
-References: <531297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routedns: 0.1.191 -> 0.1.208
+Date: Sun, 14 Jun 2026 15:23:14 +0000
+Message-ID: <531123.c4702179224@nixpkgs.nixlore.dev>
+In-Reply-To: <531123@nixpkgs.nixlore.dev>
+References: <531123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531297
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531123#issuecomment-4702179224
+X-GitHub-Login: jsimonetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9348189295d4ac9eca217c9c1ff478090738b8d5.
+@NixOS/nixpkgs-merge-bot merge
