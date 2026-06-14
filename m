@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd-rs: 1.8.0 -> 1.9.0
-Date: Sun, 14 Jun 2026 21:12:18 +0000
-Message-ID: <531059.c4703073318@nixpkgs.nixlore.dev>
-In-Reply-To: <531059@nixpkgs.nixlore.dev>
-References: <531059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plausible: 3.0.1 -> 3.2.1
+Date: Sun, 14 Jun 2026 21:12:41 +0000
+Message-ID: <531121.merged.1781471561@nixpkgs.nixlore.dev>
+In-Reply-To: <531121@nixpkgs.nixlore.dev>
+References: <531121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531059#issuecomment-4703073318
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531121
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not really sure the value of Darwin support here to begin with.
+Merged into master as 6bff466f7231ffeb69d892421c59ddf0bdc8e008.
