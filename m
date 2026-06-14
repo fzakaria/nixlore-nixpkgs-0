@@ -1,46 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.symbolic: 13.1.1 -> 13.2.0
-Date: Sun, 14 Jun 2026 17:43:31 +0000
-Message-ID: <531731.patch.ce9d2fa07d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <531731@nixpkgs.nixlore.dev>
-References: <531731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/scx-loader: fix failure to run when `/etc` is immutable
+Date: Sun, 14 Jun 2026 17:47:50 +0000
+Message-ID: <531710.c4702549350@nixpkgs.nixlore.dev>
+In-Reply-To: <531710@nixpkgs.nixlore.dev>
+References: <531710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531731/commits/ce9d2fa07d5bb74b258e98d18255b6470c2f189f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531710#issuecomment-4702549350
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symbolic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/symbolic/default.nix b/pkgs/development/python-modules/symbolic/default.nix
-index 1dd6a24790c6..bcc2b224335a 100644
---- a/pkgs/development/python-modules/symbolic/default.nix
-+++ b/pkgs/development/python-modules/symbolic/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "symbolic";
--  version = "13.1.1";
-+  version = "13.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -23,12 +23,12 @@ buildPythonPackage (finalAttrs: {
-     tag = finalAttrs.version;
-     # the `py` directory is not included in the tarball, so we fetch the source via git instead
-     forceFetchGit = true;
--    hash = "sha256-nrEWnjMyp4KKBcdcqN0uWHIV59RHN+rJWzvJLznvh20=";
-+    hash = "sha256-Nks8CClNENRFBbEGgFP3yhi5sWR/iiaLOdTayPD7M9k=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-9yO+Y5Oxsfa/AM54TQTCEvnHr33L7/gh1q+hQq9iP3s=";
-+    hash = "sha256-r+9mrGyr78UenC9BFpW1a+VjEAXgcamLOoI8V1N10Cg=";
-   };
- 
-   nativeBuildInputs = [
+```
+❯ scxctl get
+Error: MethodError(OwnedErrorName("org.freedesktop.DBus.Error.NameHasNoOwner"), Some("Could not activate remote peer 'org.scx.Loader': startup job failed"), Msg { type: Error, serial: 4294967295, sender: UniqueName("org.freedesktop.DBus"), reply-serial: 5, body: Str, fds: [] })
+```
+```
+Jun 14 17:29:48 systemd[1]: Starting DBUS on-demand loader of sched-ext schedulers...
+Jun 14 17:29:48 NONE[1328]: scx_loader.service: Failed at step NAMESPACE spawning /nix/store/r6kzfydm6g7m3y752v8222cwvnxpkg2c-scx-loader-1.1.1/bin/scx_loader: No such file or directory
+Jun 14 17:29:48 systemd[1]: scx_loader.service: Main process exited, code=exited, status=226/NAMESPACE
+Jun 14 17:29:48 systemd[1]: scx_loader.service: Failed with result 'exit-code'.
+Jun 14 17:29:48 systemd[1]: Failed to start DBUS on-demand loader of sched-ext schedulers.
+```
+It worked fine before I made `/etc` immutable, as it would create an empty scx_loader.toml file inside the `/etc` directory.
+I decided to stick with the path `/etc/scx_loader.toml`, which is why this PR includes the corresponding changes.
