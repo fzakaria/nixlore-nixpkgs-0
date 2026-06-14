@@ -1,24 +1,31 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] aws-c-http: 0.10.4 -> 0.11.0, aws-c-io: 0.22.0 -> 0.27.2
-Date: Sun, 14 Jun 2026 00:26:50 +0000
-Message-ID: <531500.r4492208142@nixpkgs.nixlore.dev>
-In-Reply-To: <531500@nixpkgs.nixlore.dev>
-References: <531500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] albyhub: 1.22.2 -> 1.23.0
+Date: Sun, 14 Jun 2026 00:27:27 +0000
+Message-ID: <531083.rc3408803615@nixpkgs.nixlore.dev>
+In-Reply-To: <531083.patch.f77a26049320@nixpkgs.nixlore.dev>
+References: <531083@nixpkgs.nixlore.dev> <531083.patch.f77a26049320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531500#pullrequestreview-4492208142
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531083#discussion_r3408803615
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/al/albyhub/package.nix b/pkgs/by-name/al/albyhub/package.nix
+> @@ -21,18 +23,25 @@ in
+> [...]
+>      repo = "hub";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-xP/J9zdh4sZ1x+JUpOf12ft8f2II2Mn1Q7/gnMuFzy8=";
+> +    hash = "sha256-1mdpsctrQN012+HAWSgorzlN2UBA5D4+sZIIVYCq8k8=";
+>    };
+>  
+> -  vendorHash = "sha256-nzdHXY14o4D8NrcXu2JvDagvIfemfVAaGU3IDifhyW0=";
+> +  vendorHash = "sha256-bkMcHAG14jZgMB5U1O6R3jmwXHvEvKDrhpde5m6yi4g=";
 
-The PR's base branch is set to `staging`, but 139 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 3eb8b19b3babd3b3f33fbe148d670702f9a38630 d010928ab02ae9123365071097e4b8f6e9d529b1
-  git push --force-with-lease
-  ```
+Please re-verify the hash, but I get the below one:
+
+```suggestion
+  vendorHash = "sha256-xQkQIWBrbrXzU9/5BMD3/+KKR847gh4XQrwj/CDoml0=";
+```
