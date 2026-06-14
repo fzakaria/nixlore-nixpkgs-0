@@ -1,31 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs.pkgs.jabber: build with OMEMO support
-Date: Sun, 14 Jun 2026 19:26:12 +0000
-Message-ID: <531487.rc3410100105@nixpkgs.nixlore.dev>
-In-Reply-To: <531487.patch.8f6347076c7c@nixpkgs.nixlore.dev>
-References: <531487@nixpkgs.nixlore.dev> <531487.patch.8f6347076c7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hl-log-viewer: 0.36.2 -> 0.36.3
+Date: Sun, 14 Jun 2026 19:51:29 +0000
+Message-ID: <531469.merged.1781466689@nixpkgs.nixlore.dev>
+In-Reply-To: <531469@nixpkgs.nixlore.dev>
+References: <531469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531487#discussion_r3410100105
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531469
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-common-overrides.nix
-> @@ -20,5 +20,21 @@ in
-> [...]
-> +    nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
-> +
-> +    # We need to run this in postInstall for package directory to become available
-> +    postInstall =
-> +      (old.postInstall or "")
-> +      + "\n"
-> +      + ''
-> +        pushd $out/share/emacs/site-lisp/elpa/jabber-**/src
-
-```suggestion
-        pushd $out/share/emacs/site-lisp/elpa/jabber-*/src
-```
-
-Maybe it's better to avoid using two `*` to reduce confusion since `globstar` is not enabled.
+Merged into master as 8e04faa2cdc09c21221b747f0edf07e88c70d20a.
