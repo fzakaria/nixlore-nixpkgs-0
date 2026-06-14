@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd-rs: 1.8.0 -> 1.9.0
-Date: Sun, 14 Jun 2026 21:26:35 +0000
-Message-ID: <531059.c4703131129@nixpkgs.nixlore.dev>
-In-Reply-To: <531059@nixpkgs.nixlore.dev>
-References: <531059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jaxtyping: 0.3.10 -> 0.3.11
+Date: Sun, 14 Jun 2026 21:28:15 +0000
+Message-ID: <531437.r4493645108@nixpkgs.nixlore.dev>
+In-Reply-To: <531437@nixpkgs.nixlore.dev>
+References: <531437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531059#issuecomment-4703131129
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531437#pullrequestreview-4493645108
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are two maintainers already pinged on this PR.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
