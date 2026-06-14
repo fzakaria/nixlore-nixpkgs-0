@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rf-protocols: 4.0.1 -> 4.2.0
-Date: Sun, 14 Jun 2026 13:39:19 +0000
-Message-ID: <531370.merged.1781444359@nixpkgs.nixlore.dev>
-In-Reply-To: <531370@nixpkgs.nixlore.dev>
-References: <531370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsv: 1.4.2 -> 1.4.3
+Date: Sun, 14 Jun 2026 13:41:55 +0000
+Message-ID: <531440.merged.1781444515@nixpkgs.nixlore.dev>
+In-Reply-To: <531440@nixpkgs.nixlore.dev>
+References: <531440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531370
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531440
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1caf2e1ce9f2c4f5ef74a5bdd2ac14b625e2d95.
+Merged into master as 22facf34ad14a108fa5b1712a2f78391261ddfbe.
