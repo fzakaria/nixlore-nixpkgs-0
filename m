@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.61
-Date: Sun, 14 Jun 2026 23:53:45 +0000
-Message-ID: <531383.c4703475671@nixpkgs.nixlore.dev>
-In-Reply-To: <531383@nixpkgs.nixlore.dev>
-References: <531383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bazel-gazelle: 0.47.0 -> 0.51.3, adopt
+Date: Sun, 14 Jun 2026 23:55:21 +0000
+Message-ID: <531363.r4493804184@nixpkgs.nixlore.dev>
+In-Reply-To: <531363@nixpkgs.nixlore.dev>
+References: <531363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531383#issuecomment-4703475671
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531363#pullrequestreview-4493804184
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~`co-authored-by` is not sufficient with our ai policy~~
+Approved.
 
-edit: nevermind, i misread the commit message
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
