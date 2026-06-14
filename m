@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.co2signal: migrate to pyproject
-Date: Sun, 14 Jun 2026 13:07:33 +0000
-Message-ID: <529734.merged.1781442453@nixpkgs.nixlore.dev>
-In-Reply-To: <529734@nixpkgs.nixlore.dev>
-References: <529734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
+Date: Sun, 14 Jun 2026 15:34:48 +0000
+Message-ID: <529621.c4702218412@nixpkgs.nixlore.dev>
+In-Reply-To: <529621@nixpkgs.nixlore.dev>
+References: <529621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529734
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#issuecomment-4702218412
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71bc06116ac18dd27af1b6ae981d193ba294e5e6.
+just migrated to this PR, works as expected. configuration is nice that it follows the pattern like `services.redis.servers.*` and others.
