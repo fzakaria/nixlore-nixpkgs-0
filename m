@@ -1,44 +1,34 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] voicevox: remove usage of CSC_IDENTITY_AUTO_DISCOVERY
-Date: Sun, 14 Jun 2026 21:36:48 +0000
-Message-ID: <531794.patch.e322fe3f2409@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] bitwarden-desktop: don't sign builds on macOS
+Date: Sun, 14 Jun 2026 21:36:49 +0000
+Message-ID: <531794.patch.4315267b9d45@nixpkgs.nixlore.dev>
 In-Reply-To: <531794@nixpkgs.nixlore.dev>
 References: <531794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531794/commits/e322fe3f240939fddcd9ddd08bf6f8882fe18ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531794/commits/4315267b9d45e39b756c9b4596293e27145c65e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f701f68ba0db315505da52c243e007922328de05)
+Assisted-by: Claude Opus 4.8 via Claude Code
+(cherry picked from commit 35cc9d8c793ffce34dd9bd9e822d5ce8d0dc453b)
 ---
- pkgs/by-name/vo/voicevox/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/vo/voicevox/package.nix b/pkgs/by-name/vo/voicevox/package.nix
-index e40181d50996..49346e310642 100644
---- a/pkgs/by-name/vo/voicevox/package.nix
-+++ b/pkgs/by-name/vo/voicevox/package.nix
-@@ -86,9 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
--  # disable code signing on Darwin
--  env.CSC_IDENTITY_AUTO_DISCOVERY = "false";
--
-   buildPhase = ''
-     runHook preBuild
- 
-@@ -106,7 +103,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 1d8189ec5892..0fc2eb51bda4 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -150,7 +150,8 @@ buildNpmPackage' rec {
+     npm exec electron-builder -- \
        --dir \
-       --config ./build/electronBuilderConfigLoader.cjs \
        -c.electronDist=electron-dist \
 -      -c.electronVersion=${electron.version}
 +      -c.electronVersion=${electron.version} \
-+      -c.mac.identity=null
-+    # ^ disable codesigning on Darwin
++      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
  
-     runHook postBuild
+     popd
    '';
