@@ -1,50 +1,72 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krb5: patch CVE-2026-11850
-Date: Sun, 14 Jun 2026 00:55:59 +0000
-Message-ID: <531513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krb5: patch CVE-2026-11850
+Date: Sun, 14 Jun 2026 00:56:00 +0000
+Message-ID: <531513.patch.c0ec12aeaec4@nixpkgs.nixlore.dev>
+In-Reply-To: <531513@nixpkgs.nixlore.dev>
+References: <531513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531513/commits/c0ec12aeaec4ce63f60ff9606d286d006c821695
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr-at-cyberus I guess we overlooked this one in https://github.com/NixOS/nixpkgs/pull/526827.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531513
-base-commit: 9302112c2bff48a698195ec81eb39ef9f914ce60
+ pkgs/by-name/kr/krb5/CVE-2026-11850.patch | 33 +++++++++++++++++++++++
+ pkgs/by-name/kr/krb5/package.nix          |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/kr/krb5/CVE-2026-11850.patch
+
+diff --git a/pkgs/by-name/kr/krb5/CVE-2026-11850.patch b/pkgs/by-name/kr/krb5/CVE-2026-11850.patch
+new file mode 100644
+index 000000000000..3c7dde29df3f
+--- /dev/null
++++ b/pkgs/by-name/kr/krb5/CVE-2026-11850.patch
+@@ -0,0 +1,33 @@
++From 2a5fd83d4436583f2ddc0e193269a4d800ee45c4 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Sebasti=C3=A1n=20Alba?= <sebasjosue84@gmail.com>
++Date: Wed, 8 Apr 2026 18:32:25 -0400
++Subject: [PATCH] Prevent read overrun in libkdb_ldap
++
++In berval2tl_data(), reject inputs of length less than 2 to prevent an
++integer underflow and subsequent read overrun.  (The security impact
++is negligible as the attacker would have to control the KDB LDAP
++server.)
++
++[ghudson@mit.edu: wrote commit message]
++
++ticket: 9206 (new)
++tags: pullup
++target_version: 1.22-next
++---
++ plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/src/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c b/src/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
++index 418d253d17..9aa68bacd7 100644
++--- a/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
+++++ b/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
++@@ -80,6 +80,9 @@ getstringtime(krb5_timestamp);
++ krb5_error_code
++ berval2tl_data(struct berval *in, krb5_tl_data **out)
++ {
+++    if (in->bv_len < 2)
+++        return EINVAL;
+++
++     *out = (krb5_tl_data *) malloc (sizeof (krb5_tl_data));
++     if (*out == NULL)
++         return ENOMEM;
+diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
+index c4e35061d41a..4e97e9867190 100644
+--- a/pkgs/by-name/kr/krb5/package.nix
++++ b/pkgs/by-name/kr/krb5/package.nix
+@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # https://github.com/krb5/krb5/pull/1505
++    ./CVE-2026-11850.patch
+     # https://github.com/krb5/krb5/pull/1506
+     ./CVE-2026-40355-and-CVE-2026-40356.patch
+   ]
