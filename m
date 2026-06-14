@@ -1,27 +1,27 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pickleshare: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Sun, 14 Jun 2026 09:53:29 +0000
-Message-ID: <529269.rc3409349341@nixpkgs.nixlore.dev>
-In-Reply-To: <529269.rc3408300707@nixpkgs.nixlore.dev>
-References: <529269@nixpkgs.nixlore.dev> <529269.rc3408300707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wooting-bg-service: init at 0.4.8
+Date: Sun, 14 Jun 2026 10:50:48 +0000
+Message-ID: <529138.rc3409414112@nixpkgs.nixlore.dev>
+In-Reply-To: <529138.patch.72f663e926e1@nixpkgs.nixlore.dev>
+References: <529138@nixpkgs.nixlore.dev> <529138.patch.72f663e926e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529269#discussion_r3409349341
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529138#discussion_r3409414112
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pickleshare/default.nix b/pkgs/development/python-modules/pickleshare/default.nix
-> @@ -2,27 +2,32 @@
+> diff --git a/pkgs/by-name/wo/wooting-bg-service/package.nix b/pkgs/by-name/wo/wooting-bg-service/package.nix
+> @@ -0,0 +1,79 @@
 > [...]
-> +  pyproject = true;
 > +
-> +  __structuredAttrs = true;
->  
->    src = fetchPypi {
-> -    inherit pname version;
-> +    inherit (finalAttrs) pname version;
->      sha256 = "87683d47965c1da65cdacaf31c8441d12b8044cdec9aca500cd78fc2c683afca";
+> +  src = fetchurl {
+> +    url = "https://api.wooting.io/public/bg-service/download-installer?target=${builtins.elemAt platform 1}&arch=${builtins.elemAt platform 0}&version=v${version}";
+> +    hash = selectSystem {
+> +      x86_64-linux = "sha256-syezhx3ME5wFxLba3W6+UdrPF0DfbxCd1u+6yXCr6zI=";
+> +      # aarch64-linux = "";
+> +
+> +      x86_64-darwin = "";
 
-These hash format changes don't cause any rebuilds. I think it would be better to do them in a semi-automatic treewide, instead of bothering with them every time we migrate a package to pyproject.
+hash is missing
