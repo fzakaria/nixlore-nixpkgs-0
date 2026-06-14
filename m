@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python314: 3.14.5 -> 3.14.6; python313: 3.13.13 -> 3.13.14
-Date: Sun, 14 Jun 2026 15:58:06 +0000
-Message-ID: <530773.c4702281646@nixpkgs.nixlore.dev>
-In-Reply-To: <530773@nixpkgs.nixlore.dev>
-References: <530773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: add versionCheckHook
+Date: Sun, 14 Jun 2026 16:08:17 +0000
+Message-ID: <531026.r4493207814@nixpkgs.nixlore.dev>
+In-Reply-To: <531026@nixpkgs.nixlore.dev>
+References: <531026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530773#issuecomment-4702281646
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531026#pullrequestreview-4493207814
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport in https://github.com/NixOS/nixpkgs/pull/531684
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
