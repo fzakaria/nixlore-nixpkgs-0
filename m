@@ -1,73 +1,48 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zotero: Fix build on x86_64-darwin
-Date: Sun, 14 Jun 2026 07:17:50 +0000
-Message-ID: <531582.patch.eea21871966a@nixpkgs.nixlore.dev>
-In-Reply-To: <531582@nixpkgs.nixlore.dev>
-References: <531582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.libknot: 3.5.4 -> 3.5.5
+Date: Sun, 14 Jun 2026 07:23:34 +0000
+Message-ID: <531583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531582/commits/eea21871966ac765b640edf5bc812bab7fbb3ba5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When setting a non-`source` update channel, the build fails on
-x86_64-darwin.
+## Things done
 
-The build fails with:
-```
-source not found twice in ChannelPrefs
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-source
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-stringWithCString:encoding:
-```
-Which definitely means it is caused by the strings command here.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-When manually executing the strings command on the file, I can repeat
-getting only one `source` result on x86 mac, while getting two on arm64
-or linux. After digging around, I tried with the flag `-arch all`, and
-both `source` values are found on x86 mac. Full command: `strings -n 3
--arch all $binary`.
-
-Also reported to upstream in https://github.com/zotero/zotero/pull/5926
-
-(cherry picked from commit 96a484e28e9b210ec25b50c619344541aac69dee)
 ---
- pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch | 13 +++++++++++++
- pkgs/by-name/zo/zotero/package.nix             |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
-
-diff --git a/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch b/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
-new file mode 100644
-index 000000000000..e8ffe53513a7
---- /dev/null
-+++ b/pkgs/by-name/zo/zotero/fix-x86_64-darwin.patch
-@@ -0,0 +1,13 @@
-+diff --git a/app/mac/set-channel-prefs-channel b/app/mac/set-channel-prefs-channel
-+index 2431837584..ab85d7e5c0 100755
-+--- a/app/mac/set-channel-prefs-channel
-++++ b/app/mac/set-channel-prefs-channel
-+@@ -19,7 +19,7 @@ binary=$1
-+ from_channel=$2
-+ to_channel=$3
-+ # `strings` has a 4-character minimum by default, but we need 3 for 'dev'
-+-strings_cmd="strings -n 3"
-++strings_cmd="strings -n 3 -arch all"
-+
-+ if [ ${#to_channel} -gt 7 ]; then
-+        echo "Channel length cannot exceed 7 characters -- aborting" >&2
-diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index 2444f5903f77..438a9eee0f86 100644
---- a/pkgs/by-name/zo/zotero/package.nix
-+++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -193,6 +193,7 @@ buildNpmPackage (finalAttrs: {
-     ./js-build-fixes.patch
-     ./avoid-xulrunner-fetch.patch
-     ./build-fixes.patch
-+    ./fix-x86_64-darwin.patch
-   ];
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/531583
+base-commit: 7fe8f446d9475534dc54591ccb5c87c1ce6eaf8b
