@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jfrog-cli: 2.107.0 -> 2.108.0
-Date: Sun, 14 Jun 2026 10:13:39 +0000
-Message-ID: <531606.patch.086bc16bbf8d@nixpkgs.nixlore.dev>
-In-Reply-To: <531606@nixpkgs.nixlore.dev>
-References: <531606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux/generate-config: disallow conflicting answers to choice questions
+Date: Sun, 14 Jun 2026 10:14:18 +0000
+Message-ID: <531605.r4492762599@nixpkgs.nixlore.dev>
+In-Reply-To: <531605@nixpkgs.nixlore.dev>
+References: <531605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531606/commits/086bc16bbf8da4e935d005b5fc1e47aeb8fe2079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531605#pullrequestreview-4492762599
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jf/jfrog-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/jf/jfrog-cli/package.nix b/pkgs/by-name/jf/jfrog-cli/package.nix
-index 1e7a338e2a5c..726b8ff613f6 100644
---- a/pkgs/by-name/jf/jfrog-cli/package.nix
-+++ b/pkgs/by-name/jf/jfrog-cli/package.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "jfrog-cli";
--  version = "2.107.0";
-+  version = "2.108.0";
- 
-   src = fetchFromGitHub {
-     owner = "jfrog";
-     repo = "jfrog-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C8O11hSt51NXTGAAIuPzpl7b78DqE+xDTFddO9UiSaQ=";
-+    hash = "sha256-0n0CZZKj7C3KmNMVTAW4I8Ns9nrjrZQnQ58P+jbUw3U=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-f2kA1zRMdScMxxJJOX7paUksg9gYKjo1S2FwHeRIVKs=";
-+  vendorHash = "sha256-4Tia59lRE27rsJC5j/jykb9d88byOcPyDcnkSOwR6h8=";
- 
-   checkFlags = "-skip=^(TestReleaseBundle|TestVisibilitySendUsage_RtCurl_E2E)";
- 
+The PR's base branch is set to `master`, but this PR causes 1917 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
