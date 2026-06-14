@@ -1,51 +1,95 @@
-From: "bandithedoge" <bandithedoge@users.noreply.github.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: copy compiled libraries instead of symlinking
-Date: Sun, 14 Jun 2026 15:54:17 +0000
-Message-ID: <531700.c4702272264@nixpkgs.nixlore.dev>
-In-Reply-To: <531700@nixpkgs.nixlore.dev>
-References: <531700@nixpkgs.nixlore.dev>
+Subject: qutebrowser: rendering issues
+Date: Sun, 14 Jun 2026 16:00:31 +0000
+Message-ID: <531703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531700#issuecomment-4702272264
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531703
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#531700](https://github.com/NixOS/nixpkgs/pull/531700)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 531700`
-Commit: [`32256defcca437e61ed355216e773b4802b39902`](https://github.com/NixOS/nixpkgs/commit/32256defcca437e61ed355216e773b4802b39902) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32256defcca437e61ed355216e773b4802b39902..pull/531700/head))
-Merge: [`8628a090ea53ce201b353fbb349d6d7ba18d901d`](https://github.com/NixOS/nixpkgs/commit/8628a090ea53ce201b353fbb349d6d7ba18d901d)
+### Describe the bug
 
-Logs: https://github.com/bandithedoge/nixpkgs-review-gha/actions/runs/27503980558/attempts/1
+https://github.com/user-attachments/assets/3b77c47c-6f4c-4125-a848-57b96e39defe
+
+Rendering is "interlaced/shredded" with screen noise or static.
+
+### Steps to reproduce
+
+Open qutebrowser
+
+### Expected behaviour
+
+For qutebrowser to open correctly
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+~
+❯ qutebrowser -T
+18:52:39 WARNING: Disabling GBM support to avoid issues with AMD GPUs on Wayland with Qt 6.11.0
+18:52:41 WARNING: QTWEBENGINE_FORCE_USE_GBM environment variable is set and it is for debugging purposes only.
+18:52:41 WARNING: GBM support is force disabled.
+18:52:41 WARNING: GBM is not supported with the current configuration. Fallback to Vulkan rendering in Chromium.
+libva error: /run/opengl-driver/lib/dri/nouveau_drv_video.so init failed
+```
+### Additional context
+
+`QTWEBENGINE_FORCE_USE_GBM="1" qutebrowser` seems to be working
+
+Possibly related: https://github.com/qutebrowser/qutebrowser/issues/8535
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.35, NixOS, 26.11 (Zokor), 26.11.20260610.9ae611a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/gw7fxaw8z5szcqlzyzcnrshzi60zj664-source`
+```
+❯ lspci -k | grep -A3 -E "VGA|3D"
+01:00.0 VGA compatible controller: NVIDIA Corporation TU117M [GeForce GTX 1650 Mobile / Max-Q] (rev a1)
+        DeviceName: NVIDIA Graphics Device
+        Subsystem: Hewlett-Packard Company Device 88eb
+        Kernel driver in use: nouveau
+--
+06:00.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] Cezanne [Radeon Vega Series / Radeon Vega Mobile Series] (rev c6)
+        DeviceName:  Onboard IGD
+        Subsystem: Hewlett-Packard Company Device 88eb
+        Kernel driver in use: amdgpu
+```
+### Notify maintainers
+
+@rnhmjoj
+@dotlambda
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- vimPlugins.avante-nvim
+### I assert that this issue is relevant for Nixpkgs
 
----
-### `aarch64-linux`
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-  :white_check_mark: 1 package built:
+### Is this issue important to you?
 
-- vimPlugins.avante-nvim
+Add a :+1: [reaction] to [issues you find important].
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.avante-nvim
+GitHub: https://github.com/NixOS/nixpkgs/issues/531703
