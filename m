@@ -1,27 +1,17 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mousam: 1.4.2 -> 2.0.2
-Date: Sun, 14 Jun 2026 11:30:18 +0000
-Message-ID: <531624.c4701608248@nixpkgs.nixlore.dev>
-In-Reply-To: <531624@nixpkgs.nixlore.dev>
-References: <531624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] frzscr: init at 1.1.0
+Date: Sun, 14 Jun 2026 11:32:58 +0000
+Message-ID: <531610.r4492844547@nixpkgs.nixlore.dev>
+In-Reply-To: <531610@nixpkgs.nixlore.dev>
+References: <531610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531624#issuecomment-4701608248
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531610#pullrequestreview-4492844547
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi, im quite concerned that this software is just a little too small for `nixpkgs` packaging, per [our guide](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531624`
-Commit: `12f77b7a7427c5476b0319af91508d4139ad929d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mousam
+> How realistic is it that it will be used by other people? It's good that nixpkgs caters to various niches, but if it's a niche of 5 people it's probably too small.
