@@ -1,15 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fontconfig: add support for aliases
-Date: Sun, 14 Jun 2026 17:16:45 +0000
-Message-ID: <524628.merged.1781457405@nixpkgs.nixlore.dev>
-In-Reply-To: <524628@nixpkgs.nixlore.dev>
-References: <524628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] statix: 0-unstable-2026-05-14 -> 0.5.8-unstable-2026-06-13
+Date: Sun, 14 Jun 2026 19:23:02 +0000
+Message-ID: <524695.c4702794654@nixpkgs.nixlore.dev>
+In-Reply-To: <524695@nixpkgs.nixlore.dev>
+References: <524695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524628
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524695#issuecomment-4702794654
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 1d12166a6e9353fbdaad27c018cf6ec8c9c60dbc.
+@NixOS/nixpkgs-merge-bot merge
