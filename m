@@ -1,57 +1,19 @@
-From: "RoGreat" <roguegreat@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faugus-launcher: 1.20.4 -> 1.22.4
-Date: Sun, 14 Jun 2026 00:38:50 +0000
-Message-ID: <531507.patch.1fefc090e435@nixpkgs.nixlore.dev>
-In-Reply-To: <531507@nixpkgs.nixlore.dev>
-References: <531507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wallos: init at 4.9.5
+Date: Sun, 14 Jun 2026 00:40:35 +0000
+Message-ID: <531454.r4492217036@nixpkgs.nixlore.dev>
+In-Reply-To: <531454@nixpkgs.nixlore.dev>
+References: <531454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531507/commits/1fefc090e435b9ba44fb558af5c8a1dab76433f2
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531454#pullrequestreview-4492217036
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/faugus-launcher/package.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/fa/faugus-launcher/package.nix b/pkgs/by-name/fa/faugus-launcher/package.nix
-index d642b2daf4a6..282360f814c8 100644
---- a/pkgs/by-name/fa/faugus-launcher/package.nix
-+++ b/pkgs/by-name/fa/faugus-launcher/package.nix
-@@ -19,14 +19,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "faugus-launcher";
--  version = "1.20.4";
-+  version = "1.22.4";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "Faugus";
-     repo = "faugus-launcher";
-     tag = finalAttrs.version;
--    hash = "sha256-Kt6ZZ5yivbRzlgV+ovWiZVolxjmquAifJ/0lk1oL4fA=";
-+    hash = "sha256-Npfoqa6A1YSNSxV3zcIQL6prlht47dVaZYpq9+Dx9LY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,15 +53,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     substituteInPlace faugus-launcher \
-       --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
- 
--    substituteInPlace faugus/launcher.py \
--      --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
--      --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
--      --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
--
--    substituteInPlace faugus/runner.py \
-+    substituteInPlace faugus/path_manager.py \
-       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'"
- 
--    substituteInPlace faugus/shortcut.py \
-+    substituteInPlace faugus/launcher.py faugus/shortcut.py \
-       --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
-       --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
-   '';
+Welcome to Nixpkgs! Thanks for working on this. I've left you a few quick comments for now; I'll come back to do a fuller review later.
+
+Please also split your PR into four commits: the first adding you as maintainer (already good), the next adding the package, then the module, then the test.
