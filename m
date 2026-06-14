@@ -1,41 +1,24 @@
-From: "Paul Joubert" <paul@trespaul.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hayagriva: 0.10.0 -> 0.10.1
-Date: Sun, 14 Jun 2026 15:41:58 +0000
-Message-ID: <531698.patch.8b1996291dc3@nixpkgs.nixlore.dev>
-In-Reply-To: <531698@nixpkgs.nixlore.dev>
-References: <531698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dnsmasq: 2.92rel2 -> 2.93
+Date: Sun, 14 Jun 2026 15:42:03 +0000
+Message-ID: <531699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531698/commits/8b1996291dc3c26d39d91c9b01417b97f0e062fb
-X-GitHub-Login: trespaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hayagriva/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #531589.
 
-diff --git a/pkgs/by-name/ha/hayagriva/package.nix b/pkgs/by-name/ha/hayagriva/package.nix
-index d37bc01d8004..dda29b883ae4 100644
---- a/pkgs/by-name/ha/hayagriva/package.nix
-+++ b/pkgs/by-name/ha/hayagriva/package.nix
-@@ -8,15 +8,15 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hayagriva";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) version;
-     pname = "hayagriva";
--    hash = "sha256-bVyorGygr8T58qarpXiRtAwSFSf0nPttS5QNY2Y7tLs=";
-+    hash = "sha256-bWCBKWuTyDoCQwzbqaHOD/1AZ/aNrwet1+E5iL6JcbA=";
-   };
- 
--  cargoHash = "sha256-gqDxSj6paQOlH9ZoiWa5RRelsvr7QOZXWYJSNK2uHj0=";
-+  cargoHash = "sha256-Dz7XmnIW3F2KV54jE1ZqqZLvUDJ88MfHn3tWoASeTkM=";
- 
-   buildFeatures = [ "cli" ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531699
+base-commit: 389c343dc084ab352b83134cded9c3c0ae96d519
