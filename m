@@ -1,27 +1,15 @@
-From: "satstack" <satstack@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] albyhub: 1.22.2 -> 1.23.0
-Date: Sun, 14 Jun 2026 15:29:10 +0000
-Message-ID: <531083.rc3409774918@nixpkgs.nixlore.dev>
-In-Reply-To: <531083.rc3408803615@nixpkgs.nixlore.dev>
-References: <531083@nixpkgs.nixlore.dev> <531083.rc3408803615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter344: init at 3.44.2
+Date: Sun, 14 Jun 2026 15:29:38 +0000
+Message-ID: <531252.c4702200403@nixpkgs.nixlore.dev>
+In-Reply-To: <531252@nixpkgs.nixlore.dev>
+References: <531252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531083#discussion_r3409774918
-X-GitHub-Login: satstack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531252#issuecomment-4702200403
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/albyhub/package.nix b/pkgs/by-name/al/albyhub/package.nix
-> @@ -21,18 +23,25 @@ in
-> [...]
->      repo = "hub";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-xP/J9zdh4sZ1x+JUpOf12ft8f2II2Mn1Q7/gnMuFzy8=";
-> +    hash = "sha256-1mdpsctrQN012+HAWSgorzlN2UBA5D4+sZIIVYCq8k8=";
->    };
->  
-> -  vendorHash = "sha256-nzdHXY14o4D8NrcXu2JvDagvIfemfVAaGU3IDifhyW0=";
-> +  vendorHash = "sha256-bkMcHAG14jZgMB5U1O6R3jmwXHvEvKDrhpde5m6yi4g=";
-
-Whups, that's the stale commit from before adding the new bark-ffi submodule. Thanks for catching that
+Enabled `strictDeps` and `__structuredAttrs` in the wrapper to satisfy `nixpkgs-vet`.
