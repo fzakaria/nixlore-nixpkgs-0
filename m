@@ -1,15 +1,15 @@
-From: "undefined-moe" <undefined-moe@users.noreply.github.com>
+From: "haskelious" <haskelious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatus: 5.35.0 -> 5.36.0
-Date: Sat, 13 Jun 2026 23:57:22 +0000
-Message-ID: <522921.c4700156529@nixpkgs.nixlore.dev>
-In-Reply-To: <522921@nixpkgs.nixlore.dev>
-References: <522921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
+Date: Sun, 14 Jun 2026 06:39:58 +0000
+Message-ID: <522591.c4700945591@nixpkgs.nixlore.dev>
+In-Reply-To: <522591@nixpkgs.nixlore.dev>
+References: <522591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522921#issuecomment-4700156529
-X-GitHub-Login: undefined-moe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#issuecomment-4700945591
+X-GitHub-Login: haskelious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi go 1.16.3 works for me without any patch (check linked pr), are you experiencing any issue on it?
+musl dependency is fixed in #531383
