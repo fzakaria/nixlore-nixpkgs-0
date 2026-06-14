@@ -1,19 +1,24 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backintime-common: Add dependency on fuse3
-Date: Sun, 14 Jun 2026 16:48:17 +0000
-Message-ID: <531622.rc3409889844@nixpkgs.nixlore.dev>
-In-Reply-To: <531622.patch.9ff193b858b6@nixpkgs.nixlore.dev>
-References: <531622@nixpkgs.nixlore.dev> <531622.patch.9ff193b858b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gforth: 0.7.9_20260513 -> 0.7.9_20260610
+Date: Sun, 14 Jun 2026 16:48:35 +0000
+Message-ID: <531715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531622#discussion_r3409889844
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/backintime-common/package.nix b/pkgs/by-name/ba/backintime-common/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #531571.
 
-```suggestion
-      --replace-fail "'crontab'" "'${lib.getExe' cron "crontab"}'" \
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531715
+base-commit: 389c343dc084ab352b83134cded9c3c0ae96d519
