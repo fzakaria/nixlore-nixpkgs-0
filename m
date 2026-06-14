@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 3.3.10 -> 3.4.0
-Date: Sat, 13 Jun 2026 21:58:05 +0000
-Message-ID: <528762.merged.1781387885@nixpkgs.nixlore.dev>
-In-Reply-To: <528762@nixpkgs.nixlore.dev>
-References: <528762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.biplist: migrate to pyproject
+Date: Sun, 14 Jun 2026 01:20:14 +0000
+Message-ID: <528739.merged.1781400014@nixpkgs.nixlore.dev>
+In-Reply-To: <528739@nixpkgs.nixlore.dev>
+References: <528739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528762
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528739
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d96bc40d7f41be9145e8705b7d87f871e25af9d9.
+Merged into master as 8b549a03e5f2d3d7e8499b3b4628ee29994052a4.
