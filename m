@@ -1,19 +1,58 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yubico-client: migrate to pyproject
-Date: Sun, 14 Jun 2026 13:51:46 +0000
-Message-ID: <531645.r4493009881@nixpkgs.nixlore.dev>
-In-Reply-To: <531645@nixpkgs.nixlore.dev>
-References: <531645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenly-cli: 1.1.1 -> 1.2.0
+Date: Sun, 14 Jun 2026 13:53:17 +0000
+Message-ID: <531650.c4701954484@nixpkgs.nixlore.dev>
+In-Reply-To: <531650@nixpkgs.nixlore.dev>
+References: <531650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531645#pullrequestreview-4493009881
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531650#issuecomment-4701954484
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Command: `nixpkgs-review pr 531650`
+Commit: [`7d3544fdcd3e126d12c761ecf0099b7475ee2423`](https://github.com/NixOS/nixpkgs/commit/7d3544fdcd3e126d12c761ecf0099b7475ee2423) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d3544fdcd3e126d12c761ecf0099b7475ee2423..pull/531650/head))
+Merge: [`024e4cddbae757642377fe95d780c29a7ca0a553`](https://github.com/NixOS/nixpkgs/commit/024e4cddbae757642377fe95d780c29a7ca0a553)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27500411979/attempts/1
+
+Download packages from cache:
+
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/0414n29p2phxbkk9gicxi10a0p0k1b3x-screenly-cli-1.2.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/yiai2k5ik7r4rfgrvfql4sa1rc78xkps-screenly-cli-1.2.0
+```
+---
+### `x86_64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- screenly-cli
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- screenly-cli
