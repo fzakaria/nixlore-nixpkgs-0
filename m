@@ -1,153 +1,79 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] polymath: init at 1.4.5.8
-Date: Sun, 14 Jun 2026 11:45:59 +0000
-Message-ID: <531631.patch.b60e04723ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/flux-keyboard: init
+Date: Sun, 14 Jun 2026 11:46:00 +0000
+Message-ID: <531631.patch.11fb6c4d8e68@nixpkgs.nixlore.dev>
 In-Reply-To: <531631@nixpkgs.nixlore.dev>
 References: <531631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531631/commits/b60e04723ffae65a27c93528edf57c01f49cea9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531631/commits/11fb6c4d8e6832bbea57cb3f74867d3516331ae0
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Brandon Talbot <bjtal91@gmail.com>
-Co-authored-by: Michaili K <git@michaili.dev>
 ---
- pkgs/by-name/po/polymath/package.nix | 126 +++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/po/polymath/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ nixos/modules/hardware/flux-keyboard.nix      | 27 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 3 files changed, 30 insertions(+)
+ create mode 100644 nixos/modules/hardware/flux-keyboard.nix
 
-diff --git a/pkgs/by-name/po/polymath/package.nix b/pkgs/by-name/po/polymath/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 95067d3983a1..f5b535668517 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -134,6 +134,8 @@
+ 
+ - [Netbird Relay](https://netbird.io/), a module to relay traffic when a point-to-point connection is not possible.
+ 
++- [Flux Keyboard](https://fluxkeyboard.com/), support for Flux keyboard. Available as [hardware.flux-keyboard](#opt-hardware.flux-keyboard.enable).
++
+ ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/hardware/flux-keyboard.nix b/nixos/modules/hardware/flux-keyboard.nix
 new file mode 100644
-index 000000000000..672d38e90e2a
+index 000000000000..aa7c0a1ecafd
 --- /dev/null
-+++ b/pkgs/by-name/po/polymath/package.nix
-@@ -0,0 +1,126 @@
++++ b/nixos/modules/hardware/flux-keyboard.nix
+@@ -0,0 +1,27 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchurl,
-+
-+  dpkg,
-+  autoPatchelfHook,
-+  makeWrapper,
-+
-+  atk,
-+  coreutils,
-+  glib,
-+  gnugrep,
-+  xprop,
-+  libayatana-appindicator,
-+  libsecret,
-+  libusb1,
-+  libkrb5,
-+  runtimeShell,
-+  curl,
-+  dbus,
-+  librsvg,
-+  libbsd,
-+  libxv,
-+  libxml2_13,
-+  libva,
-+  gnutls,
-+  libvdpau,
-+  alsa-lib,
-+  pulseaudio,
-+  mesa,
-+  libxscrnsaver,
-+  libxpresent,
++  pkgs,
++  ...
 +}:
-+stdenv.mkDerivation (finalAttrs: {
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  pname = "polymath";
-+  version = "1.4.5.8";
-+
-+  src = fetchurl {
-+    url = "https://fluxkeyboard.com/updates/polymath/linux/deb/polymath_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-gp4wxzNUIl5pnY8LcJp2Tl3ZXoQk7PfVXk1Ctu3G2wg=";
++let
++  cfg = config.hardware.flux-keyboard;
++  inherit (lib) mkIf mkEnableOption mkPackageOption;
++in
++{
++  # Mounting during flashing relies on udisks2/udiskie's automounting functionality.
++  options.hardware.flux-keyboard = {
++    enable = mkEnableOption "support for Flux keyboard";
++    package = mkPackageOption pkgs "polymath" { };
 +  };
 +
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    autoPatchelfHook
-+  ];
-+  buildInputs = [
-+    atk
-+    glib
-+    libayatana-appindicator
-+    libsecret
-+    libusb1
-+    libkrb5
-+    librsvg
-+    libbsd
-+    libxv
-+    libxml2_13
-+    libva
-+    gnutls
-+    libvdpau
-+    alsa-lib
-+    pulseaudio
-+    mesa
-+    libxscrnsaver
-+    libxpresent
-+  ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    services.udev.packages = [ cfg.package ];
 +
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    mv usr/* $out/
-+    rmdir usr
-+    mv ./* $out/
-+
-+    for script in $out/opt/polymath/waylandMonitors/*/*.sh; do
-+      substituteInPlace "$script" \
-+        --replace-fail "#!/bin/bash" "#!${runtimeShell}"
-+    done
-+
-+    mkdir -p $out/share/icons/hicolor/512x512/apps
-+    mv $out/share/pixmaps/polymath.png $out/share/icons/hicolor/512x512/apps/
-+    rmdir $out/share/pixmaps
-+
-+    makeWrapper $out/opt/polymath/polymath $out/bin/polymath \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            coreutils
-+            gnugrep
-+            xprop
-+            curl
-+            dbus
-+            libsecret
-+          ]
-+        } \
-+        --prefix LD_LIBRARY_PATH : $out/opt/polymath/lib
-+
-+    substituteInPlace $out/share/applications/com.fluxkeyboard.polymath.desktop \
-+      --replace-fail "Exec=/opt/polymath/polymath" "Exec=polymath" \
-+      --replace-fail "Icon=/usr/share/pixmaps/polymath.png" "Icon=polymath"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Flux Keyboard Software";
-+    longDescription = "Software to configure and control the Flux Keyboard";
-+    homepage = "https://fluxkeyboard.com/";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    mainProgram = "polymath";
-+    maintainers = with lib.maintainers; [
-+      darkjaguar91
-+      michailik
-+      BatteredBunny
-+    ];
-+    platforms = [ "x86_64-linux" ];
++    environment.etc."polkit-1/rules.d/10-rpi-rp2-mount.rules".source =
++      "${cfg.package}/etc/polkit-1/rules.d/10-rpi-rp2-mount.rules";
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ BatteredBunny ];
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 50c362a9a6d5..d96b387dce0c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -71,6 +71,7 @@
+   ./hardware/facter
+   ./hardware/flipperzero.nix
+   ./hardware/flirc.nix
++  ./hardware/flux-keyboard.nix
+   ./hardware/fw-fanctrl.nix
+   ./hardware/glasgow.nix
+   ./hardware/gpgsmartcards.nix
