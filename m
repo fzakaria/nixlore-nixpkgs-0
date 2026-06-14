@@ -1,25 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chkcrontab: migrate to pyproject
-Date: Sun, 14 Jun 2026 14:33:00 +0000
-Message-ID: <519580.rc3409694097@nixpkgs.nixlore.dev>
-In-Reply-To: <519580.patch.b6595a154173@nixpkgs.nixlore.dev>
-References: <519580@nixpkgs.nixlore.dev> <519580.patch.b6595a154173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimal-bootstrap: only create one derivation for mes sources
+Date: Sun, 14 Jun 2026 17:24:13 +0000
+Message-ID: <519568.merged.1781457853@nixpkgs.nixlore.dev>
+In-Reply-To: <519568@nixpkgs.nixlore.dev>
+References: <519568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519580#discussion_r3409694097
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519568
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chkcrontab/package.nix b/pkgs/by-name/ch/chkcrontab/package.nix
-> @@ -4,18 +4,24 @@
->    fetchPypi,
->  }:
->  
-> -with python3.pkgs;
-> -
-> -buildPythonApplication (finalAttrs: {
-> +python3.pkgs.buildPythonApplication (finalAttrs: {
-
-Prefer pyhon3Packages instead cause it splices properly, see #525259
+Merged into staging as 450baffdb58517c32c57aff6c9259eba46af116e.
