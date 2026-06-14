@@ -1,58 +1,70 @@
-From: "DiogoAlbq" <DiogoAlbq@users.noreply.github.com>
+From: "NixOS Contributor" <contributor@nixos.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services/parsec-host: add remote control compatibility via Sunshine backend
-Date: Sun, 14 Jun 2026 17:48:13 +0000
-Message-ID: <531732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services: add parsec-host for remote control compatibility via Sunshine
+Date: Sun, 14 Jun 2026 17:48:14 +0000
+Message-ID: <531732.patch.6a3d0aa1b625@nixpkgs.nixlore.dev>
+In-Reply-To: <531732@nixpkgs.nixlore.dev>
+References: <531732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531732/commits/6a3d0aa1b625c2bd332a2f1256a13663ee47fd66
 X-GitHub-Login: DiogoAlbq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Add `services.parsec-host` module to enable Parsec-like remote control functionality on NixOS.
-
-Since Parsec does not officially support hosting on Linux, this module integrates **Sunshine** as the hosting backend, providing:
-
-- High-performance remote desktop streaming (low latency)
-- Input injection (keyboard/mouse control) via `uinput`
-- Firewall configuration for required ports
-- Dedicated service user for isolation
-
-## Motivation
-
-Users running NixOS who want to control their machine remotely (as a host) cannot do so with the official Parsec client, as hosting is Windows/macOS only.
-
-## Changes
-
-- Added `nixos/modules/services/parsec-host.nix`
-- Module provides `services.parsec-host` option with `enable` and `backend` settings
-- Installs `parsec` (client) and `sunshine` (hosting backend)
-- Configures `uinput` udev rules for input control
-- Opens firewall ports (TCP 47984, 47989; UDP 47998-48000)
-- Sets up systemd service for Sunshine
-
-## Testing
-
-Users can enable with:
-
-```nix
-services.parsec-host = {
-  enable = true;
-  backend = "sunshine";
-};
-```
-
-Then connect from any Parsec/Moonlight client.
-
-## Checklist
-
-- [ ] Tests added/updated
-- [ ] Module follows NixOS conventions
-- [ ] Documentation updated (if applicable)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531732
-base-commit: 109937ebafa7ee48bc6b95b74288634f8579988b
+ nixos/modules/services/parsec-host.nix | 45 ++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 nixos/modules/services/parsec-host.nix
+
+diff --git a/nixos/modules/services/parsec-host.nix b/nixos/modules/services/parsec-host.nix
+new file mode 100644
+index 000000000000..7ff185a4227e
+--- /dev/null
++++ b/nixos/modules/services/parsec-host.nix
+@@ -0,0 +1,45 @@
++{ config, pkgs, lib, ... }:
++
++{
++  options.services.parsec-host = {
++    enable = lib.mkEnableOption "Parsec Host compatibility layer (via Sunshine)";
++
++    backend = lib.mkOption {
++      type = lib.types.enum [ "sunshine" "none" ];
++      default = "sunshine";
++      description = "Backend used to provide hosting capabilities for Parsec on Linux.";
++    };
++  };
++
++  config = lib.mkIf config.services.parsec-host.enable {
++    environment.systemPackages = with pkgs; [
++      parsec
++      (if config.services.parsec-host.backend == "sunshine" then sunshine else null)
++    ];
++
++    services.udev.extraRules = [
++      "KERNEL==\"uinput\", MODE=\"0660\", GROUP=\"input\""
++    ];
++
++    users.users.parsec-host = {
++      isNormalUser = true;
++      extraGroups = [ "input" "video" "audio" ];
++    };
++
++    networking.firewall.allowedTCPPorts = [ 47984 47989 ];
++    networking.firewall.allowedUDPPorts = [ 47998 47999 48000 ];
++
++    systemd.services.parsec-host-sunshine = lib.mkIf (config.services.parsec-host.backend == "sunshine") {
++      description = "Parsec Host Compatibility Service (Sunshine)";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.sunshine}/bin/sunshine";
++        Restart = "on-failure";
++        User = "parsec-host";
++        Group = "parsec-host";
++        Environment = "DISPLAY=:0";
++      };
++    };
++  };
++}
