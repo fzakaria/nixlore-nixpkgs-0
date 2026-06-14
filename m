@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/78] python3Packages.llama-cloud: 2.8.0 -> 2.9.0
-Date: Sun, 14 Jun 2026 05:43:16 +0000
-Message-ID: <531560.patch.931a713984fa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_42/78]_gpaste:_45.3_=E2=86=92_45.5_(#526489)?=
+Date: Sun, 14 Jun 2026 05:43:17 +0000
+Message-ID: <531560.patch.84755839c4dd@nixpkgs.nixlore.dev>
 In-Reply-To: <531560@nixpkgs.nixlore.dev>
 References: <531560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/931a713984fa6c8c3f9688cd8efd24450f150943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531560/commits/84755839c4ddeb5130b2b55e19eed8490bec3636
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-index d909e9f6a398..db6c820a0cd8 100644
---- a/pkgs/development/python-modules/llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud/default.nix
-@@ -25,13 +25,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-cloud";
--  version = "2.8.0";
-+  version = "2.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_cloud";
-     inherit (finalAttrs) version;
--    hash = "sha256-7hPs2yySQ2PrECOkNhnb0HLhgsWW7VwpK4pclbAaDOU=";
-+    hash = "sha256-yNRVw2Vdelkpn3N7lmhyEpRGi76LPyL3pAsbF16oUcU=";
-   };
- 
-   postPatch = ''
+[nixlore: commit 84755839c4ddeb5130b2b55e19eed8490bec3636 is a merge and has no patch of its own.]
