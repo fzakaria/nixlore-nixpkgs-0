@@ -1,86 +1,22 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wewa: init at 0.3.5
-Date: Sun, 14 Jun 2026 15:47:53 +0000
-Message-ID: <531701.patch.866b3a3f28d8@nixpkgs.nixlore.dev>
-In-Reply-To: <531701@nixpkgs.nixlore.dev>
-References: <531701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/run0: switch to run0-sudo-shim
+Date: Sun, 14 Jun 2026 15:47:59 +0000
+Message-ID: <531696.r4493174746@nixpkgs.nixlore.dev>
+In-Reply-To: <531696@nixpkgs.nixlore.dev>
+References: <531696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531701/commits/866b3a3f28d8b4686299013c5a27665745c80a39
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531696#pullrequestreview-4493174746
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wewa/package.nix | 61 ++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/we/wewa/package.nix
-
-diff --git a/pkgs/by-name/we/wewa/package.nix b/pkgs/by-name/we/wewa/package.nix
-new file mode 100644
-index 000000000000..f5ad9f9a2c81
---- /dev/null
-+++ b/pkgs/by-name/we/wewa/package.nix
-@@ -0,0 +1,61 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  rustPlatform,
-+  atk,
-+  gtk-layer-shell,
-+  gtk3,
-+  glib,
-+  glib-networking,
-+  nix-update-script,
-+  webkitgtk_4_1,
-+  wrapGAppsHook3,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "wewa";
-+  version = "0.3.5";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ownself";
-+    repo = "wewa";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cVd3v02sT/RnpM2u5thS2esb/GLJ2++07tTK7UjPXnU=";
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    atk
-+    gtk3
-+    glib
-+    glib-networking
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    gtk-layer-shell
-+    webkitgtk_4_1
-+  ];
-+
-+  cargoHash = "sha256-Jvl9+LiFvMI1k7jCJh2WPz7FaPo0KSxSVLaCXbFAXKs=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cross-platform cli dynamic wallpaper tool to make website or shader as your wallpaper";
-+    homepage = "https://github.com/ownself/wewa";
-+    changelog = "https://github.com/ownself/wewa/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ choco98 ];
-+    mainProgram = "wewa";
-+  };
-+})
+The PR's base branch is set to `staging-next`, but 57 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-next` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-next HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 86ab56c5680e27f7536d666f11620122f81b87a6 4c0fb4e909a7b870449d11c65ce8a26952ecec27
+  git push --force-with-lease
+  ```
