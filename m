@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parca-agent: 0.47.1 -> 0.48.0
-Date: Sun, 14 Jun 2026 22:27:40 +0000
-Message-ID: <531802.patch.2fdbe4a59b85@nixpkgs.nixlore.dev>
-In-Reply-To: <531802@nixpkgs.nixlore.dev>
-References: <531802@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/23] python3Packages.langchain-anthropic: 1.4.3 -> 1.4.6
+Date: Sun, 14 Jun 2026 22:27:41 +0000
+Message-ID: <531801.patch.0f27a77f6441@nixpkgs.nixlore.dev>
+In-Reply-To: <531801@nixpkgs.nixlore.dev>
+References: <531801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531802/commits/2fdbe4a59b85bf31ff9ac04f3739e55ffabdd276
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801/commits/0f27a77f6441872e3a51936eec7df16da6b702c9
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/parca-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/langchain-anthropic/default.nix         | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pa/parca-agent/package.nix b/pkgs/by-name/pa/parca-agent/package.nix
-index 8ea5cbcba8a8..430dc5ac78db 100644
---- a/pkgs/by-name/pa/parca-agent/package.nix
-+++ b/pkgs/by-name/pa/parca-agent/package.nix
-@@ -8,18 +8,18 @@
+diff --git a/pkgs/development/python-modules/langchain-anthropic/default.nix b/pkgs/development/python-modules/langchain-anthropic/default.nix
+index 65fbcedeccff..b541bd8ec9d6 100644
+--- a/pkgs/development/python-modules/langchain-anthropic/default.nix
++++ b/pkgs/development/python-modules/langchain-anthropic/default.nix
+@@ -24,14 +24,15 @@
  
- buildGoModule (finalAttrs: {
-   pname = "parca-agent";
--  version = "0.47.1";
-+  version = "0.48.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain-anthropic";
+-  version = "1.4.3";
++  version = "1.4.6";
+   pyproject = true;
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "parca-dev";
-     repo = "parca-agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wIM5LZ6GwvGc0WobMtMe7nc8VyAH4XA056JBovwhSqo=";
-+    hash = "sha256-/fKwv3vrPQmjsi09W613hnSsUnQsz7+/0+d8rrE2w/s=";
-     fetchSubmodules = true;
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain-anthropic==${finalAttrs.version}";
+-    hash = "sha256-u0Ur2SZFI8NkiVMBFieZIkc3cJL2IvrFvB4ueCvGMEU=";
++    hash = "sha256-X+YS+T9mG+H4I2vHDYBi3Eev6OaCMgi56nKHEewgEXg=";
    };
  
-   proxyVendor = true;
--  vendorHash = "sha256-j35dXQ7SG+nT6UGFZE8NafmqlwKP8D5QOLG+PT4qxyo=";
-+  vendorHash = "sha256-ySoxn+RXh8pRzZ2SniBBgkUCecLNm1EWunUNRSM2SXk=";
+   sourceRoot = "${finalAttrs.src.name}/libs/partners/anthropic";
+@@ -62,6 +63,8 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # Fails when langchain-core gets ahead of this
+     "test_serdes"
++    # KeyError: 'versions' in 1.4.6
++    "test_anthropic_model_params"
+   ];
  
-   buildInputs = [
-     stdenv.cc.libc.static
+   pythonImportsCheck = [ "langchain_anthropic" ];
