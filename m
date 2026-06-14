@@ -1,15 +1,15 @@
-From: "Kisakay" <Kisakay@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.git: missing git-remote-http(s)
-Date: Wed, 10 Jun 2026 17:19:30 +0000
-Message-ID: <488281.c4672628272@nixpkgs.nixlore.dev>
-In-Reply-To: <488281@nixpkgs.nixlore.dev>
-References: <488281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iplotx: 1.6.0 -> 1.7.1
+Date: Sun, 14 Jun 2026 20:15:44 +0000
+Message-ID: <488174.merged.1781468144@nixpkgs.nixlore.dev>
+In-Reply-To: <488174@nixpkgs.nixlore.dev>
+References: <488174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488281#issuecomment-4672628272
-X-GitHub-Login: Kisakay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488174
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upvote
+Merged into master as 0abd15f2bf71fa673faa65dbbdc599cfd8006a20.
