@@ -1,39 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.hatari: 0-unstable-2026-04-20 -> 0-unstable-2026-06-10
-Date: Sun, 14 Jun 2026 03:28:42 +0000
-Message-ID: <531549.patch.b058f8c07d87@nixpkgs.nixlore.dev>
-In-Reply-To: <531549@nixpkgs.nixlore.dev>
-References: <531549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sqlit-tui: use pymysql instead of mysql-connector
+Date: Sun, 14 Jun 2026 03:29:22 +0000
+Message-ID: <531545.c4700578982@nixpkgs.nixlore.dev>
+In-Reply-To: <531545@nixpkgs.nixlore.dev>
+References: <531545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531549/commits/b058f8c07d87d53fc6d36779773d8b53fd5ddb26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531545#issuecomment-4700578982
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/hatari.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/hatari.nix b/pkgs/applications/emulators/libretro/cores/hatari.nix
-index 88480119bb42..1214fe8b1ece 100644
---- a/pkgs/applications/emulators/libretro/cores/hatari.nix
-+++ b/pkgs/applications/emulators/libretro/cores/hatari.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "hatari";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-06-10";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "hatari";
--    rev = "6aa7c7079b3186025ebc6bad4b4251aa359a3947";
--    hash = "sha256-17L2EpLGwkWA/9XTgtIq+PNABGvgdBQDsAfAZFRKLOE=";
-+    rev = "c605d3aa342f2ad8f915f94bf03bae018e1be7b7";
-+    hash = "sha256-UJyfIt5+anXaqqMmL9JNTBvXu5bmyMYloYc8fWxx2m0=";
-   };
- 
-   extraNativeBuildInputs = [ which ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 531545`
+Commit: [`bdb2e1aa01509a1109b9889fd583da29bded209c`](https://github.com/NixOS/nixpkgs/commit/bdb2e1aa01509a1109b9889fd583da29bded209c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bdb2e1aa01509a1109b9889fd583da29bded209c..pull/531545/head))
+Merge: [`efa2a9e500fc9d876375bf269c821a8f27c4b5c3`](https://github.com/NixOS/nixpkgs/commit/efa2a9e500fc9d876375bf269c821a8f27c4b5c3)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27487009136/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/ji4k2g47ckgl8rz2dkcxf4s8r8izb86g-sqlit-tui-1.4.0-dist \
+  /nix/store/lbjyzanpm9cz9mqak9f0ykb2y1gincvz-sqlit-tui-1.4.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/ksl5pyxsdf5ikd96amg2d3hq6xkiax6h-sqlit-tui-1.4.0 \
+  /nix/store/2ppasvxzwck69vwbdq61zk7idana7yjy-sqlit-tui-1.4.0-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/hnwi73z9n4w49v75b9yaaks6babkcy2v-sqlit-tui-1.4.0 \
+  /nix/store/3xw2xcy00lhwkx50l7sz30d0ys54w4nb-sqlit-tui-1.4.0-dist
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- sqlit-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- sqlit-tui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sqlit-tui
