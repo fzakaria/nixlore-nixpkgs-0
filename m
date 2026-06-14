@@ -1,19 +1,19 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-patina: init at 1.7.0
-Date: Sun, 14 Jun 2026 07:28:08 +0000
-Message-ID: <530825.r4492577982@nixpkgs.nixlore.dev>
-In-Reply-To: <530825@nixpkgs.nixlore.dev>
-References: <530825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.types-urllib3: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Sun, 14 Jun 2026 07:43:34 +0000
+Message-ID: <530727.r4492592156@nixpkgs.nixlore.dev>
+In-Reply-To: <530727@nixpkgs.nixlore.dev>
+References: <530727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530825#pullrequestreview-4492577982
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530727#pullrequestreview-4492592156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Change looks good to me.
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
