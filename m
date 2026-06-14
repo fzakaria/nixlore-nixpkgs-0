@@ -1,17 +1,15 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: fix default gateway with privateNetwork
-Date: Sun, 14 Jun 2026 11:58:22 +0000
-Message-ID: <523016.c4701671128@nixpkgs.nixlore.dev>
-In-Reply-To: <523016@nixpkgs.nixlore.dev>
-References: <523016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.26 -> 1.0.51
+Date: Sun, 14 Jun 2026 22:09:40 +0000
+Message-ID: <522591.c4703232128@nixpkgs.nixlore.dev>
+In-Reply-To: <522591@nixpkgs.nixlore.dev>
+References: <522591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523016#issuecomment-4701671128
-X-GitHub-Login: georgyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522591#issuecomment-4703232128
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try adding  `networking.useNetworkd = true;`?  
-
-But I think trying to support this "half-inbetween situation" is likely to be challenging. The solution is likely to have things like setting "localAddress" set automatically set more networking config to restore the old behavior.
+See linked PR
