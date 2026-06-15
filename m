@@ -1,15 +1,29 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rfc: 1.0.1 -> 2.0.0
-Date: Mon, 15 Jun 2026 10:40:43 +0000
-Message-ID: <531942.merged.1781520043@nixpkgs.nixlore.dev>
-In-Reply-To: <531942@nixpkgs.nixlore.dev>
-References: <531942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: 0.15.4 -> 0.15.5
+Date: Mon, 15 Jun 2026 10:40:46 +0000
+Message-ID: <531850.c4707059015@nixpkgs.nixlore.dev>
+In-Reply-To: <531850@nixpkgs.nixlore.dev>
+References: <531850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531942
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531850#issuecomment-4707059015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df08dbeb11e8d7b75ad4f98911b56b395ac1257.
+@pinpox wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: pinpox is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pinpox is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
