@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Elliot Berman" <eberman@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] dmidecode: add mainProgram attribute
-Date: Mon, 15 Jun 2026 22:31:43 +0000
-Message-ID: <532110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dmidecode: add mainProgram attribute
+Date: Mon, 15 Jun 2026 22:31:44 +0000
+Message-ID: <532110.patch.17673bdd52d3@nixpkgs.nixlore.dev>
+In-Reply-To: <532110@nixpkgs.nixlore.dev>
+References: <532110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532110/commits/17673bdd52d362483908d266038334e8640ef3be
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525017.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ba05b2e628bb964106f277c7c6c65229040aa4f4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532110
-base-commit: 301b35c72d154da04a71ad497677f792b185eda0
+ pkgs/by-name/dm/dmidecode/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/dm/dmidecode/package.nix b/pkgs/by-name/dm/dmidecode/package.nix
+index c91077f5fb71..81fae125c9df 100644
+--- a/pkgs/by-name/dm/dmidecode/package.nix
++++ b/pkgs/by-name/dm/dmidecode/package.nix
+@@ -29,5 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl2Plus;
+     platforms = lib.platforms.linux;
+     maintainers = [ ];
++    mainProgram = "dmidecode";
+   };
+ })
