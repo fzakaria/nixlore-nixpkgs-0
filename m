@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] easycrypt: 2026.05 -> 2026.06
-Date: Mon, 15 Jun 2026 05:08:46 +0000
-Message-ID: <531880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] easycrypt: 2026.05 -> 2026.06
+Date: Mon, 15 Jun 2026 05:08:47 +0000
+Message-ID: <531880.patch.34b3736f0f46@nixpkgs.nixlore.dev>
+In-Reply-To: <531880@nixpkgs.nixlore.dev>
+References: <531880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531880/commits/34b3736f0f46a4f6b967c05eaf0e2047c8ba8ac3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531160.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 537522bdd48f50d6a72ae348e11cbc67b3276259)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531880
-base-commit: 522723bc77d91015e0eea86ba2d2175b8ff42dfe
+ pkgs/applications/science/logic/easycrypt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
+index 878ebf6b8f8f..872960189af6 100644
+--- a/pkgs/applications/science/logic/easycrypt/default.nix
++++ b/pkgs/applications/science/logic/easycrypt/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "easycrypt";
+-  version = "2026.05";
++  version = "2026.06";
+ 
+   src = fetchFromGitHub {
+     owner = "easycrypt";
+     repo = "easycrypt";
+     tag = "r${finalAttrs.version}";
+-    hash = "sha256-+tVGJAfngTHpn7qFGwl36verbcxOqH21zwojgOxcuuY=";
++    hash = "sha256-+exP4UWfNGZauznLZTA/NkMOHJNstz4oaTqI0bSnkH8=";
+   };
+ 
+   nativeBuildInputs =
