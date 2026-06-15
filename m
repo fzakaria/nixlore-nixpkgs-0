@@ -1,19 +1,15 @@
-From: "langsjo" <langsjo@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg: 0.8.9 -> 0.9.0
-Date: Mon, 15 Jun 2026 16:30:52 +0000
-Message-ID: <532003.r4499250444@nixpkgs.nixlore.dev>
-In-Reply-To: <532003@nixpkgs.nixlore.dev>
-References: <532003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadbeefPlugins.vgmstream: 2026-05-24 -> 2026-06-22
+Date: Mon, 15 Jun 2026 16:39:24 +0000
+Message-ID: <531951.c4710143077@nixpkgs.nixlore.dev>
+In-Reply-To: <531951@nixpkgs.nixlore.dev>
+References: <531951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003#pullrequestreview-4499250444
-X-GitHub-Login: langsjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531951#issuecomment-4710143077
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: langsjo <langsjo@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
