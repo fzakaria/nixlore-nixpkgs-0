@@ -1,19 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigsum: 0.14.0 -> 0.14.1
-Date: Mon, 15 Jun 2026 05:31:02 +0000
-Message-ID: <531864.r4494665359@nixpkgs.nixlore.dev>
-In-Reply-To: <531864@nixpkgs.nixlore.dev>
-References: <531864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutar: `__structuredAttrs` & `enableParallelBuilding`
+Date: Mon, 15 Jun 2026 05:31:31 +0000
+Message-ID: <531818.c4704860826@nixpkgs.nixlore.dev>
+In-Reply-To: <531818@nixpkgs.nixlore.dev>
+References: <531818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531864#pullrequestreview-4494665359
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531818#issuecomment-4704860826
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 531818 --package gnutar`
+Commit: `7f54ad693754c31d75e3e93d5f181a6f76dc98a1`
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- gnutar
