@@ -1,105 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: update on 2026-06-15
-Date: Mon, 15 Jun 2026 21:47:41 +0000
-Message-ID: <532055.c4712728553@nixpkgs.nixlore.dev>
-In-Reply-To: <532055@nixpkgs.nixlore.dev>
-References: <532055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2025.10 -> 2026.03
+Date: Mon, 15 Jun 2026 21:49:44 +0000
+Message-ID: <532010.rc3416777425@nixpkgs.nixlore.dev>
+In-Reply-To: <532010.patch.2b5d08293b1f@nixpkgs.nixlore.dev>
+References: <532010@nixpkgs.nixlore.dev> <532010.patch.2b5d08293b1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532055#issuecomment-4712728553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532010#discussion_r3416777425
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
+> @@ -92,6 +92,7 @@ stdenv.mkDerivation {
+>    + ''
+>      ln -sf ${openssl.out}/lib/libcrypto.so.3 $out/lib/koreader/libs/libcrypto.so.1.1
+>      ln -sf ${openssl.out}/lib/libssl.so.3 $out/lib/koreader/libs/libssl.so.1.1
+> +    ln -sf ${sdl3}/lib/libSDL3.so.0 $out/lib/koreader/libs/libSDL3.so.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532055`
-Commit: `c707c34abeb0819f8f72edc70c1b091ed6389f3e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.grug-far-nvim
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.fzf-lua
-- lua53Packages.grug-far-nvim
-- lua54Packages.fzf-lua
-- lua54Packages.grug-far-nvim
-- lua55Packages.fzf-lua
-- lua55Packages.grug-far-nvim
-- luajitPackages.fzf-lua
-- luajitPackages.grug-far-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.grug-far-nvim
+```suggestion
+   ln -sf ${lib.getLib openssl}/lib/libcrypto.so.3 $out/lib/koreader/libs/libcrypto.so.1.1
+   ln -sf ${lib.getLib openssl}/lib/libssl.so.3 $out/lib/koreader/libs/libssl.so.1.1
+    ln -sf ${lib.getLib sdl3}/lib/libSDL3.so.0 $out/lib/koreader/libs/libSDL3.so.0
+```
+Can we try this?
