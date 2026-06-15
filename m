@@ -1,15 +1,15 @@
-From: "humor-qeo" <humor-qeo@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ugee-s640-tablet-driver: init at 4.3.4
-Date: Mon, 15 Jun 2026 16:25:33 +0000
-Message-ID: <529487.closed.1781540733@nixpkgs.nixlore.dev>
-In-Reply-To: <529487@nixpkgs.nixlore.dev>
-References: <529487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.55.2 -> 0.55.3
+Date: Mon, 15 Jun 2026 16:34:31 +0000
+Message-ID: <529343.c4710105141@nixpkgs.nixlore.dev>
+In-Reply-To: <529343@nixpkgs.nixlore.dev>
+References: <529343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529487
-X-GitHub-Login: humor-qeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529343#issuecomment-4710105141
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This update seems to fix https://github.com/hyprwm/Hyprland/discussions/14873, would it be possible to get a backport to 26.05?
