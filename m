@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] various: migrate to by-name
-Date: Mon, 15 Jun 2026 15:45:47 +0000
-Message-ID: <531983.c4709684948@nixpkgs.nixlore.dev>
-In-Reply-To: <531983@nixpkgs.nixlore.dev>
-References: <531983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.37.1 -> 0.38.0
+Date: Mon, 15 Jun 2026 15:46:02 +0000
+Message-ID: <531995.r4498927752@nixpkgs.nixlore.dev>
+In-Reply-To: <531995@nixpkgs.nixlore.dev>
+References: <531995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983#issuecomment-4709684948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531995#pullrequestreview-4498927752
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-531983-to-release-26.05 origin/release-26.05
-cd .worktree/backport-531983-to-release-26.05
-git switch --create backport-531983-to-release-26.05
-git cherry-pick -x e0efe0fa3b01d90ded22d58e05749a55917770bb a63cf1c6a418fc461f038df91a9e86b877e82e68 6427ceea1fadc52e6092f56b843cb9f2f169ade4 9ff118082422da0bd342e958c4e61ca21ad507ab 2c4fd9af61f9a2b00162dffb7227098af1a97a30 52757fb65fc8c06bc8ea94f77fd9d9b5a697d06f 23a2251a4fbb361a86f8571514f0d790b52b4096 86a650ba837f627ab0755605aeb64ffe3662b35e 9c30dc238a63ec23922e56feb0426045ede74fd3 fda2f1053772a5daa1904e58928c7a6425430c47 51277308b520ed1b144d77e550f839685d538c72 de1ca5536f9a53d0f22c0e9908baefb304435548 2de2a10ff59087dec2d70131bbbb7eb61e95a721 999b01b89e6755a5475de8f325b7e5dd3bc1d332 19c199ecf9f3bb1ac4948ef900be828ad389fb0a 877e629311ff58a4ecba08c996f010f9138bd58b 5b219f4aca472522ea2aa169c68c6c5f88ddfdfb edf28f2d92486610f56e52ec983c5bf7c660979f 0747e884ad75a7b42801eb4c8d486083d2bc2ab7 2374a452039f0289199468c680cd629037ba45b5 d94038dc7120b51bb088a7e65e727e646762d31a 161d0eecaaf35311cab442efb92a7e7979a4f23c 7437d3628c20987a96739f0c9c674d01b24c6c67 3c6927e59188e49a96a75d2f62d323dbfc263afc 9bcc9690e99410bd7ef9474082b8d76de458931a 9abcd7e905b40017ee89bfeca10bdc3d06a4104d b703eedd203eb83fe179728b12881dbec510ae0f f333cfa682f8d6666880aff6a52e1d501ccf990c 24f4fe666e4b33b1220a0e89491fae67482c1dca a172c8d65b98cc7abdf29c184f958ff8530bf956 4ec02b3b4cc1a01c84d4c2e897b8c23158a9ded0 9be717162a4793602642aae8a8dd42d344a83d86 8bba00bf25d4ae36487a01f40c9e9c0e6ca3b479 ced166d25f031097b42dc91fc381b6cbd3ba5c15 eee73dc65ba509d793591a04ee41861904aba7e3 90e651958e773155b329c0460be6dd12b8ffbe5b 429b3932ad9aac93210f6c7b0236f88ea43a7ddd 7b6e892ead29e5376e9e656e905eeaa7d226ad1c
-```
+No dep updates in this release so
+
+Reviewed-by: Coca162 <Coca162@users.noreply.github.com>
