@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easycrypt: 2026.05 -> 2026.06
-Date: Mon, 15 Jun 2026 05:08:48 +0000
-Message-ID: <531160.c4704750931@nixpkgs.nixlore.dev>
-In-Reply-To: <531160@nixpkgs.nixlore.dev>
-References: <531160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 318 -> 319
+Date: Mon, 15 Jun 2026 05:12:20 +0000
+Message-ID: <531163.rc3411160726@nixpkgs.nixlore.dev>
+In-Reply-To: <531163.rc3410020842@nixpkgs.nixlore.dev>
+References: <531163@nixpkgs.nixlore.dev> <531163.rc3410020842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531160#issuecomment-4704750931
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163#discussion_r3411160726
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #531880
+> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+
+https://github.com/NixOS/nixpkgs/pull/531881
