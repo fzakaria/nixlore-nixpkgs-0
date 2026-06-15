@@ -1,163 +1,301 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/38] sumorobot-manager: migrate to by-name
-Date: Mon, 15 Jun 2026 15:01:58 +0000
-Message-ID: <531983.patch.9c30dc238a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/38] jellyfin-mpv-shim: migrate to by-name
+Date: Mon, 15 Jun 2026 15:01:59 +0000
+Message-ID: <531983.patch.fda2f1053772@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/9c30dc238a63ec23922e56feb0426045ede74fd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/fda2f1053772a5daa1904e58928c7a6425430c47
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotics/sumorobot-manager/default.nix    | 58 -------------------
- pkgs/by-name/su/sumorobot-manager/package.nix | 58 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 58 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/applications/science/robotics/sumorobot-manager/default.nix
- create mode 100644 pkgs/by-name/su/sumorobot-manager/package.nix
+ .../video/jellyfin-mpv-shim/default.nix       | 127 ------------------
+ pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 127 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 127 insertions(+), 129 deletions(-)
+ delete mode 100644 pkgs/applications/video/jellyfin-mpv-shim/default.nix
+ create mode 100644 pkgs/by-name/je/jellyfin-mpv-shim/package.nix
 
-diff --git a/pkgs/applications/science/robotics/sumorobot-manager/default.nix b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
 deleted file mode 100644
-index fefee038a714..000000000000
---- a/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+index 0f1334afafdb..000000000000
+--- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
+@@ -1,127 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  python3Packages,
--  qt5,
--  fetchFromGitHub,
--  dos2unix,
+-  copyDesktopItems,
+-  fetchPypi,
+-  gobject-introspection,
+-  makeDesktopItem,
+-  wrapGAppsHook3,
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "sumorobot-manager";
--  version = "1.0.0";
+-python3Packages.buildPythonApplication rec {
+-  pname = "jellyfin-mpv-shim";
+-  version = "2.9.0";
+-  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "robokoding";
--    repo = "sumorobot-manager";
--    rev = "v${version}";
--    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-YrwMvP66LAWKgx/yWBkWIkZtJ4a0YnhCiL7xB6fGm0E=";
 -  };
--
--  buildInputs = [ python3Packages.python ];
--
--  pythonPath = with python3Packages; [
--    pyqt5.dev
--    pyserial
--  ];
 -
 -  nativeBuildInputs = [
--    python3Packages.wrapPython
--    qt5.wrapQtAppsHook
--    dos2unix
+-    copyDesktopItems
+-    wrapGAppsHook3
+-    gobject-introspection
 -  ];
 -
--  dontBuild = true;
+-  build-system = with python3Packages; [ setuptools ];
 -
--  installPhase = ''
--    mkdir -p $out/opt/sumorobot-manager
--    cp -r main.py lib res $out/opt/sumorobot-manager
--    chmod -R 644 $out/opt/sumorobot-manager/lib/*
--    mkdir $out/bin
--    dos2unix $out/opt/sumorobot-manager/main.py
--    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
--      --chdir "$out/opt/sumorobot-manager"
+-  dependencies = with python3Packages; [
+-    jellyfin-apiclient-python
+-    mpv
+-    pillow
+-    python-mpv-jsonipc
+-
+-    # gui dependencies
+-    pystray
+-    tkinter
+-
+-    # display_mirror dependencies
+-    jinja2
+-    pywebview
+-
+-    # discord rich presence dependency
+-    pypresence
+-  ];
+-
+-  # override $HOME directory:
+-  #   error: [Errno 13] Permission denied: '/homeless-shelter'
+-  #
+-  # remove jellyfin_mpv_shim/win_utils.py:
+-  #   ModuleNotFoundError: No module named 'win32gui'
+-  preCheck = ''
+-    export HOME=$TMPDIR
+-
+-    rm jellyfin_mpv_shim/win_utils.py
 -  '';
 -
+-  postPatch = ''
+-    substituteInPlace jellyfin_mpv_shim/conf.py \
+-      --replace-fail "check_updates: bool = True" "check_updates: bool = False" \
+-      --replace-fail "notify_updates: bool = True" "notify_updates: bool = False"
+-    # python-mpv renamed to mpv with 1.0.4
+-    substituteInPlace setup.py \
+-      --replace-fail "python-mpv" "mpv" \
+-      --replace-fail "mpv-jsonipc" "python_mpv_jsonipc"
+-  '';
+-
+-  # Install all the icons for the desktop item
+-  postInstall = ''
+-    for s in 16 32 48 64 128 256; do
+-      mkdir -p $out/share/icons/hicolor/''${s}x''${s}/apps
+-      ln -s $out/${python3Packages.python.sitePackages}/jellyfin_mpv_shim/integration/jellyfin-''${s}.png \
+-        $out/share/icons/hicolor/''${s}x''${s}/apps/${pname}.png
+-    done
+-  '';
+-
+-  # needed for pystray to access appindicator using GI
 -  preFixup = ''
--    patchShebangs $out/opt/sumorobot-manager/main.py
--    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
 -  '';
+-  dontWrapGApps = true;
+-
+-  pythonImportsCheck = [ "jellyfin_mpv_shim" ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = pname;
+-      icon = pname;
+-      desktopName = "Jellyfin MPV Shim";
+-      categories = [
+-        "Video"
+-        "AudioVideo"
+-        "TV"
+-        "Player"
+-      ];
+-    })
+-  ];
 -
 -  meta = {
--    description = "Desktop App for managing SumoRobots";
--    mainProgram = "sumorobot-manager";
--    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
--    license = lib.licenses.mit;
--    maintainers = [ ];
+-    homepage = "https://github.com/jellyfin/jellyfin-mpv-shim";
+-    description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
+-    longDescription = ''
+-      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
+-      MPV media player. The application runs in the background and opens MPV only
+-      when media is cast to the player. The player supports most file formats, allowing you
+-      to prevent needless transcoding of your media files on the server. The player also has
+-      advanced features, such as bulk subtitle updates and launching commands on events.
+-    '';
+-    changelog = "https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v${version}";
+-    license = with lib.licenses; [
+-      # jellyfin-mpv-shim
+-      gpl3Only
+-      mit
+-
+-      # shader-pack licenses (github:iwalton3/default-shader-pack)
+-      # KrigBilateral, SSimDownscaler, NNEDI3
+-      gpl3Plus
+-      # Anime4K, FSRCNNX
+-      mit
+-      # Static Grain
+-      unlicense
+-    ];
+-    maintainers = with lib.maintainers; [ jojosch ];
+-    mainProgram = "jellyfin-mpv-shim";
 -  };
 -}
-diff --git a/pkgs/by-name/su/sumorobot-manager/package.nix b/pkgs/by-name/su/sumorobot-manager/package.nix
+diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
 new file mode 100644
-index 000000000000..fefee038a714
+index 000000000000..0f1334afafdb
 --- /dev/null
-+++ b/pkgs/by-name/su/sumorobot-manager/package.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+@@ -0,0 +1,127 @@
 +{
 +  lib,
-+  stdenv,
 +  python3Packages,
-+  qt5,
-+  fetchFromGitHub,
-+  dos2unix,
++  copyDesktopItems,
++  fetchPypi,
++  gobject-introspection,
++  makeDesktopItem,
++  wrapGAppsHook3,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "sumorobot-manager";
-+  version = "1.0.0";
++python3Packages.buildPythonApplication rec {
++  pname = "jellyfin-mpv-shim";
++  version = "2.9.0";
++  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "robokoding";
-+    repo = "sumorobot-manager";
-+    rev = "v${version}";
-+    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-YrwMvP66LAWKgx/yWBkWIkZtJ4a0YnhCiL7xB6fGm0E=";
 +  };
 +
-+  buildInputs = [ python3Packages.python ];
-+
-+  pythonPath = with python3Packages; [
-+    pyqt5.dev
-+    pyserial
-+  ];
-+
 +  nativeBuildInputs = [
-+    python3Packages.wrapPython
-+    qt5.wrapQtAppsHook
-+    dos2unix
++    copyDesktopItems
++    wrapGAppsHook3
++    gobject-introspection
 +  ];
 +
-+  dontBuild = true;
++  build-system = with python3Packages; [ setuptools ];
 +
-+  installPhase = ''
-+    mkdir -p $out/opt/sumorobot-manager
-+    cp -r main.py lib res $out/opt/sumorobot-manager
-+    chmod -R 644 $out/opt/sumorobot-manager/lib/*
-+    mkdir $out/bin
-+    dos2unix $out/opt/sumorobot-manager/main.py
-+    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
-+      --chdir "$out/opt/sumorobot-manager"
++  dependencies = with python3Packages; [
++    jellyfin-apiclient-python
++    mpv
++    pillow
++    python-mpv-jsonipc
++
++    # gui dependencies
++    pystray
++    tkinter
++
++    # display_mirror dependencies
++    jinja2
++    pywebview
++
++    # discord rich presence dependency
++    pypresence
++  ];
++
++  # override $HOME directory:
++  #   error: [Errno 13] Permission denied: '/homeless-shelter'
++  #
++  # remove jellyfin_mpv_shim/win_utils.py:
++  #   ModuleNotFoundError: No module named 'win32gui'
++  preCheck = ''
++    export HOME=$TMPDIR
++
++    rm jellyfin_mpv_shim/win_utils.py
 +  '';
 +
++  postPatch = ''
++    substituteInPlace jellyfin_mpv_shim/conf.py \
++      --replace-fail "check_updates: bool = True" "check_updates: bool = False" \
++      --replace-fail "notify_updates: bool = True" "notify_updates: bool = False"
++    # python-mpv renamed to mpv with 1.0.4
++    substituteInPlace setup.py \
++      --replace-fail "python-mpv" "mpv" \
++      --replace-fail "mpv-jsonipc" "python_mpv_jsonipc"
++  '';
++
++  # Install all the icons for the desktop item
++  postInstall = ''
++    for s in 16 32 48 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/''${s}x''${s}/apps
++      ln -s $out/${python3Packages.python.sitePackages}/jellyfin_mpv_shim/integration/jellyfin-''${s}.png \
++        $out/share/icons/hicolor/''${s}x''${s}/apps/${pname}.png
++    done
++  '';
++
++  # needed for pystray to access appindicator using GI
 +  preFixup = ''
-+    patchShebangs $out/opt/sumorobot-manager/main.py
-+    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
 +  '';
++  dontWrapGApps = true;
++
++  pythonImportsCheck = [ "jellyfin_mpv_shim" ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      desktopName = "Jellyfin MPV Shim";
++      categories = [
++        "Video"
++        "AudioVideo"
++        "TV"
++        "Player"
++      ];
++    })
++  ];
 +
 +  meta = {
-+    description = "Desktop App for managing SumoRobots";
-+    mainProgram = "sumorobot-manager";
-+    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
++    homepage = "https://github.com/jellyfin/jellyfin-mpv-shim";
++    description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
++    longDescription = ''
++      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
++      MPV media player. The application runs in the background and opens MPV only
++      when media is cast to the player. The player supports most file formats, allowing you
++      to prevent needless transcoding of your media files on the server. The player also has
++      advanced features, such as bulk subtitle updates and launching commands on events.
++    '';
++    changelog = "https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v${version}";
++    license = with lib.licenses; [
++      # jellyfin-mpv-shim
++      gpl3Only
++      mit
++
++      # shader-pack licenses (github:iwalton3/default-shader-pack)
++      # KrigBilateral, SSimDownscaler, NNEDI3
++      gpl3Plus
++      # Anime4K, FSRCNNX
++      mit
++      # Static Grain
++      unlicense
++    ];
++    maintainers = with lib.maintainers; [ jojosch ];
++    mainProgram = "jellyfin-mpv-shim";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 089b5e867e78..4a33955ecc02 100644
+index 4a33955ecc02..2eec051937c2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3079,8 +3079,6 @@ with pkgs;
+@@ -1731,8 +1731,6 @@ with pkgs;
  
-   strip-nondeterminism = perlPackages.strip-nondeterminism;
+   intensity-normalization = with python3Packages; toPythonApplication intensity-normalization;
  
--  sumorobot-manager = callPackage ../applications/science/robotics/sumorobot-manager { };
+-  jellyfin-mpv-shim = callPackage ../applications/video/jellyfin-mpv-shim { };
 -
-   sslscan = callPackage ../tools/security/sslscan {
-     openssl = openssl.override { withZlib = true; };
-   };
+   klaus = with python3Packages; toPythonApplication klaus;
+ 
+   klipper = callPackage ../servers/klipper { };
