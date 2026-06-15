@@ -1,13 +1,13 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "langsjo" <langsjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
-Date: Mon, 15 Jun 2026 16:29:40 +0000
-Message-ID: <531957.c4710067768@nixpkgs.nixlore.dev>
-In-Reply-To: <531957@nixpkgs.nixlore.dev>
-References: <531957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: 0.8.9 -> 0.9.0
+Date: Mon, 15 Jun 2026 16:30:51 +0000
+Message-ID: <532003.c4710076762@nixpkgs.nixlore.dev>
+In-Reply-To: <532003@nixpkgs.nixlore.dev>
+References: <532003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#issuecomment-4710067768
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003#issuecomment-4710076762
+X-GitHub-Login: langsjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,40 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 531957`
-Commit: [`f40fc1dd1c9c1d7d25f281fcfeea26996a3ca073`](https://github.com/NixOS/nixpkgs/commit/f40fc1dd1c9c1d7d25f281fcfeea26996a3ca073) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f40fc1dd1c9c1d7d25f281fcfeea26996a3ca073..pull/531957/head))
-Merge: [`594bf1dd3fc3d8c1ba9dda1e982a4419e5b87b36`](https://github.com/NixOS/nixpkgs/commit/594bf1dd3fc3d8c1ba9dda1e982a4419e5b87b36)
+Command: `nixpkgs-review pr 532003`
+Commit: [`2e39fffc75b403f4016ed55564f128ebe3147808`](https://github.com/NixOS/nixpkgs/commit/2e39fffc75b403f4016ed55564f128ebe3147808) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e39fffc75b403f4016ed55564f128ebe3147808..pull/532003/head))
+Merge: [`df489e49b826173ec2ce3eac7a0fa7470939e410`](https://github.com/NixOS/nixpkgs/commit/df489e49b826173ec2ce3eac7a0fa7470939e410)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27560546958
+Logs: https://github.com/langsjo/nixpkgs-review-gha/actions/runs/27560198887
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- vazirmatn
-- vazirmatn.webfont
+- rmg
+- rmg-wayland
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- vazirmatn
-- vazirmatn.webfont
+- rmg
+- rmg-wayland
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- vazirmatn
-- vazirmatn.webfont
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- vazirmatn
-- vazirmatn.webfont
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
