@@ -1,42 +1,69 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 26.05.0.1 -> 26.05.1.1
+Subject: [PATCH 1/1] linux-pam: 1.7.1 -> 1.7.2
 Date: Mon, 15 Jun 2026 08:52:39 +0000
-Message-ID: <531928.patch.cdecc0b0ef5e@nixpkgs.nixlore.dev>
-In-Reply-To: <531928@nixpkgs.nixlore.dev>
-References: <531928@nixpkgs.nixlore.dev>
+Message-ID: <531929.patch.1ed75d980adb@nixpkgs.nixlore.dev>
+In-Reply-To: <531929@nixpkgs.nixlore.dev>
+References: <531929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531928/commits/cdecc0b0ef5eaa4c68de7f8c6deea7129e0b72af
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531929/commits/1ed75d980adb9547b81e0e2d651eb2b2f1736ef8
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/linux-pam/linux-pam/releases/tag/v1.7.2
+Diff: https://github.com/linux-pam/linux-pam/compare/v1.7.1...v1.7.2
 ---
- pkgs/by-name/sl/slurm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/linux-pam/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sl/slurm/package.nix b/pkgs/by-name/sl/slurm/package.nix
-index fc1a76af1245..05c21505ab71 100644
---- a/pkgs/by-name/sl/slurm/package.nix
-+++ b/pkgs/by-name/sl/slurm/package.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/by-name/li/linux-pam/package.nix b/pkgs/by-name/li/linux-pam/package.nix
+index 5e1fdfd4a7ce..0da213b857c0 100644
+--- a/pkgs/by-name/li/linux-pam/package.nix
++++ b/pkgs/by-name/li/linux-pam/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPackages,
+   fetchFromGitHub,
++  fetchpatch,
+   flex,
+   db4,
+   gettext,
+@@ -33,18 +34,25 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "slurm";
--  version = "26.05.0.1";
-+  version = "26.05.1.1";
+   pname = "linux-pam";
+-  version = "1.7.1";
++  version = "1.7.2";
  
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "SchedMD";
-     repo = "slurm";
-     # The release tags use - instead of .
--    rev = "slurm-${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
--    hash = "sha256-pEgSPaLGqPeNsw0DkxnZP4n6jx5fy+wTgAu0LZmxmW0=";
-+    tag = "slurm-${builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
-+    hash = "sha256-ZH80Ws/9+7pjDe7aZyyDHXFbNvmw8C7OJXiw5+/3jkA=";
+   src = fetchFromGitHub {
+     owner = "linux-pam";
+     repo = "linux-pam";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kANcwxifQz2tYPSrSBSFiYNTm51Gr10L/zroCqm8ZHQ=";
+-
++    hash = "sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=";
    };
  
-   outputs = [
+   __structuredAttrs = true;
+ 
++  patches = [
++    (fetchpatch {
++      name = "secure-opendir-fix-error-handling.patch";
++      url = "https://github.com/linux-pam/linux-pam/commit/dd62bac17221911106de165607c6925ea54b18d1.patch?full_index=1";
++      hash = "sha256-ddgDYdVfdXfTaMFV1hO3RJX9w1NHmE7yi3PxsHOdpvY=";
++    })
++  ];
++
+   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
+   postPatch = ''
+     substituteInPlace modules/module-meson.build \
+@@ -104,6 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.mesonEnable "nis" false)
+     (lib.mesonBool "xtests" false)
+     (lib.mesonBool "examples" false)
++    (lib.mesonOption "vendordir" "${placeholder "out"}/etc")
+   ]
+   # warning: slower execution due to debug makes VM tests fail!
+   ++ lib.optional debugMode (lib.mesonBool "pam-debug" true);
