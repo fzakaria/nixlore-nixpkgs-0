@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gdown: 5.2.1 -> 6.1.0
-Date: Mon, 15 Jun 2026 02:20:32 +0000
-Message-ID: <509252.merged.1781490032@nixpkgs.nixlore.dev>
-In-Reply-To: <509252@nixpkgs.nixlore.dev>
-References: <509252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.4-10522
+Date: Mon, 15 Jun 2026 06:24:36 +0000
+Message-ID: <509379.rc3411402154@nixpkgs.nixlore.dev>
+In-Reply-To: <509379.patch.55967f022c34@nixpkgs.nixlore.dev>
+References: <509379@nixpkgs.nixlore.dev> <509379.patch.55967f022c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509252
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#discussion_r3411402154
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3975c02d76087304a0bb4caf75c35c1ff2b0f58.
+> diff --git a/pkgs/by-name/lt/ltfs/package.nix b/pkgs/by-name/lt/ltfs/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    libxml2
+> +    net-snmp
+> +  ];
+> +
+> +  env.NIX_CFLAGS_COMPILE = "-Wno-declaration-after-statement";
+> +  preConfigure = ''
+> +    ./autogen.sh
+> +  '';
+
+iirc there is `autoreconfHook` which basically does what this `autogen.sh` does.
