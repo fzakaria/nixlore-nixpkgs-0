@@ -1,20 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.6.0_=E2=86=92_1.7.0?=
-Date: Mon, 15 Jun 2026 17:54:06 +0000
-Message-ID: <531970.rc3415480073@nixpkgs.nixlore.dev>
-In-Reply-To: <531970.rc3414643533@nixpkgs.nixlore.dev>
-References: <531970@nixpkgs.nixlore.dev> <531970.rc3414643533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch-unwrapped: migrate from fastfetch.minimal
+Date: Mon, 15 Jun 2026 17:55:56 +0000
+Message-ID: <531869.rc3415489768@nixpkgs.nixlore.dev>
+In-Reply-To: <531869.rc3415180229@nixpkgs.nixlore.dev>
+References: <531869@nixpkgs.nixlore.dev> <531869.rc3415180229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531970#discussion_r3415480073
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531869#discussion_r3415489768
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-> @@ -39,9 +43,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
->      python3Packages.docutils
->      python3Packages.pygments
+> diff --git a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +    sqlite
+> +    yyjson
+> +  ]
+> +  ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +    dbus
+> +    dconf
+> +    ddcutil
+> +    enlightenment.efl
 
-Why not have this behind the same `stdenv.buildPlatform.canExecute stdenv.hostPlatform flag`?
+Yeah, the idea is that we compile with support for everything, but closure stays small for the delivered binary. The consumer can wrap and provide the runtime dependencies that they want and won't require rebuilding the actual underlying package itself, just wrap it with whatever deps you need.
