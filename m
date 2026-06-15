@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "lebensterben" <lebensterben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pinecone-plugin-assistant: 3.0.2 -> 3.0.3
-Date: Sun, 14 Jun 2026 21:02:20 +0000
-Message-ID: <505236.merged.1781470940@nixpkgs.nixlore.dev>
-In-Reply-To: <505236@nixpkgs.nixlore.dev>
-References: <505236@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.kinfocenter: Network Interfaces page fails to load because aha is missing
+Date: Mon, 15 Jun 2026 06:32:09 +0000
+Message-ID: <505269.c4705181760@nixpkgs.nixlore.dev>
+In-Reply-To: <505269@nixpkgs.nixlore.dev>
+References: <505269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505236
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505269#issuecomment-4705181760
+X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1561b62ebb2974a01da7d798a857a4df9b0657.
+confirmed on `26.11.20260610.9ae611a (Zokor)`
