@@ -1,29 +1,57 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Mon, 15 Jun 2026 10:19:34 +0000
-Message-ID: <531887.rc3412702879@nixpkgs.nixlore.dev>
-In-Reply-To: <531887.patch.e84561a8ea9c@nixpkgs.nixlore.dev>
-References: <531887@nixpkgs.nixlore.dev> <531887.patch.e84561a8ea9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] john: add olefile deps to fix office2john.py
+Date: Mon, 15 Jun 2026 10:20:08 +0000
+Message-ID: <531939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3412702879
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531939
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7900,10 +7916,10 @@ with pkgs;
-> [...]
->  
-> -  stalwart-webadmin = stalwart.webadmin;
-> -  stalwart-spam-filter = stalwart.spam-filter;
-> +  stalwart-webadmin = stalwart-015x.webadmin;
-> +  stalwart-spam-filter = stalwart-015x.spam-filter;
->  
-> -  stalwart-enterprise = stalwart.override {
-> +  stalwart-enterprise = stalwart-015x.override {
+Fix :
+```
+$ office2john.py myfile.xlsm
 
-These should be renamed and unversioned names should refer to the `stalwart` package.
+office2john.py: olefile python module is missing, please install your distro's
+package, eg. 'sudo apt-get install python3-olefile' if available, otherwise
+'pip install --user olefile' (activate your venv if you already did that)
 
-I also wonder if we need the aliases at all, but I suppose discoverability is bad otherwise.
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531939
+base-commit: d7b3f135664c466f550358c4c86999a88c3adc2c
