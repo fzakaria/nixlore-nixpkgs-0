@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iniw" <iniw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anda: 0.7.0 -> 0.7.1
-Date: Mon, 15 Jun 2026 23:47:50 +0000
-Message-ID: <532129.patch.1dc640aa8ea8@nixpkgs.nixlore.dev>
-In-Reply-To: <532129@nixpkgs.nixlore.dev>
-References: <532129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mos: 4.2.0 -> 4.2.1
+Date: Mon, 15 Jun 2026 23:49:01 +0000
+Message-ID: <532124.c4713471299@nixpkgs.nixlore.dev>
+In-Reply-To: <532124@nixpkgs.nixlore.dev>
+References: <532124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532129/commits/1dc640aa8ea8282882b8678254fc9d2606028e54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532124#issuecomment-4713471299
+X-GitHub-Login: iniw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anda/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/anda/package.nix b/pkgs/by-name/an/anda/package.nix
-index 949f0b0ba872..b494810cee55 100644
---- a/pkgs/by-name/an/anda/package.nix
-+++ b/pkgs/by-name/an/anda/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "anda";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "FyraLabs";
-     repo = "anda";
-     tag = finalAttrs.version;
--    hash = "sha256-bnjTXLxFDc/blyu2Ns8EV5ZCh97RLJpQsGtavxP9W+4=";
-+    hash = "sha256-4KiqIBWQfI8IagSoa39+bh0bVdhbuwTmxPdNkRlNEdA=";
-   };
- 
--  cargoHash = "sha256-GWPl91Y2DDrFMvsUAZBYburNpPgl2O/ZLeYy0ivclOA=";
-+  cargoHash = "sha256-EWPahdExDi0TFVVMPljTb+j8iUtoqYOqU8LI621gj30=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532124`
+Commit: `742dca5b347bfb8438071746bfe016e2468e696b`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mos
