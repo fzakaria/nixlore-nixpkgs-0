@@ -1,8 +1,8 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cacert: 3.123 -> 3.125
-Date: Mon, 15 Jun 2026 20:47:31 +0000
-Message-ID: <532006.closed.1781556451@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 20:47:34 +0000
+Message-ID: <532006.reopened.1781556454@nixpkgs.nixlore.dev>
 In-Reply-To: <532006@nixpkgs.nixlore.dev>
 References: <532006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
