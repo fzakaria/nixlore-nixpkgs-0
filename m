@@ -1,106 +1,64 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/38] jellyfin-mpv-shim: migrate to by-name
-Date: Mon, 15 Jun 2026 15:01:59 +0000
-Message-ID: <531983.patch.fda2f1053772@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/38] plex-mpv-shim: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:00 +0000
+Message-ID: <531983.patch.51277308b520@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/fda2f1053772a5daa1904e58928c7a6425430c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/51277308b520ed1b144d77e550f839685d538c72
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/jellyfin-mpv-shim/default.nix       | 127 ------------------
- pkgs/by-name/je/jellyfin-mpv-shim/package.nix | 127 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 127 insertions(+), 129 deletions(-)
- delete mode 100644 pkgs/applications/video/jellyfin-mpv-shim/default.nix
- create mode 100644 pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+ .../video/plex-mpv-shim/default.nix           | 57 -------------------
+ pkgs/by-name/pl/plex-mpv-shim/package.nix     | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/applications/video/plex-mpv-shim/default.nix
+ create mode 100644 pkgs/by-name/pl/plex-mpv-shim/package.nix
 
-diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+diff --git a/pkgs/applications/video/plex-mpv-shim/default.nix b/pkgs/applications/video/plex-mpv-shim/default.nix
 deleted file mode 100644
-index 0f1334afafdb..000000000000
---- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+index 7861f5be7edc..000000000000
+--- a/pkgs/applications/video/plex-mpv-shim/default.nix
 +++ /dev/null
-@@ -1,127 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  copyDesktopItems,
--  fetchPypi,
--  gobject-introspection,
--  makeDesktopItem,
+-  fetchFromGitHub,
 -  wrapGAppsHook3,
+-  gobject-introspection,
+-  mpv-shim-default-shaders,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "jellyfin-mpv-shim";
--  version = "2.9.0";
--  pyproject = true;
+-python3Packages.buildPythonApplication {
+-  pname = "plex-mpv-shim";
+-  version = "1.11.0-unstable-2025-03-17";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-YrwMvP66LAWKgx/yWBkWIkZtJ4a0YnhCiL7xB6fGm0E=";
+-  src = fetchFromGitHub {
+-    owner = "iwalton3";
+-    repo = "plex-mpv-shim";
+-    rev = "fb1f1f3325285e33f9ce3425e9361f5f99277d9a"; # Fetch from this commit to include fixes for python library issues. Should be reverted to release 1.12.0
+-    hash = "sha256-tk+bIS93Y726sbrRXEyS7+4ku+g40Z7Aj0++wItjW2s=";
 -  };
 -
 -  nativeBuildInputs = [
--    copyDesktopItems
 -    wrapGAppsHook3
 -    gobject-introspection
 -  ];
 -
--  build-system = with python3Packages; [ setuptools ];
--
--  dependencies = with python3Packages; [
--    jellyfin-apiclient-python
+-  propagatedBuildInputs = with python3Packages; [
 -    mpv
--    pillow
+-    requests
 -    python-mpv-jsonipc
--
--    # gui dependencies
 -    pystray
 -    tkinter
--
--    # display_mirror dependencies
--    jinja2
--    pywebview
--
--    # discord rich presence dependency
--    pypresence
 -  ];
--
--  # override $HOME directory:
--  #   error: [Errno 13] Permission denied: '/homeless-shelter'
--  #
--  # remove jellyfin_mpv_shim/win_utils.py:
--  #   ModuleNotFoundError: No module named 'win32gui'
--  preCheck = ''
--    export HOME=$TMPDIR
--
--    rm jellyfin_mpv_shim/win_utils.py
--  '';
--
--  postPatch = ''
--    substituteInPlace jellyfin_mpv_shim/conf.py \
--      --replace-fail "check_updates: bool = True" "check_updates: bool = False" \
--      --replace-fail "notify_updates: bool = True" "notify_updates: bool = False"
--    # python-mpv renamed to mpv with 1.0.4
--    substituteInPlace setup.py \
--      --replace-fail "python-mpv" "mpv" \
--      --replace-fail "mpv-jsonipc" "python_mpv_jsonipc"
--  '';
--
--  # Install all the icons for the desktop item
--  postInstall = ''
--    for s in 16 32 48 64 128 256; do
--      mkdir -p $out/share/icons/hicolor/''${s}x''${s}/apps
--      ln -s $out/${python3Packages.python.sitePackages}/jellyfin_mpv_shim/integration/jellyfin-''${s}.png \
--        $out/share/icons/hicolor/''${s}x''${s}/apps/${pname}.png
--    done
--  '';
 -
 -  # needed for pystray to access appindicator using GI
 -  preFixup = ''
@@ -108,132 +66,62 @@ index 0f1334afafdb..000000000000
 -  '';
 -  dontWrapGApps = true;
 -
--  pythonImportsCheck = [ "jellyfin_mpv_shim" ];
+-  postInstall = ''
+-    # put link to shaders where upstream package expects them
+-    ln -s ${mpv-shim-default-shaders}/share/mpv-shim-default-shaders $out/${python3Packages.python.sitePackages}/plex_mpv_shim/default_shader_pack
+-  '';
 -
--  desktopItems = [
--    (makeDesktopItem {
--      name = pname;
--      exec = pname;
--      icon = pname;
--      desktopName = "Jellyfin MPV Shim";
--      categories = [
--        "Video"
--        "AudioVideo"
--        "TV"
--        "Player"
--      ];
--    })
--  ];
+-  # does not contain tests
+-  doCheck = false;
 -
 -  meta = {
--    homepage = "https://github.com/jellyfin/jellyfin-mpv-shim";
--    description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
--    longDescription = ''
--      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
--      MPV media player. The application runs in the background and opens MPV only
--      when media is cast to the player. The player supports most file formats, allowing you
--      to prevent needless transcoding of your media files on the server. The player also has
--      advanced features, such as bulk subtitle updates and launching commands on events.
--    '';
--    changelog = "https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v${version}";
--    license = with lib.licenses; [
--      # jellyfin-mpv-shim
--      gpl3Only
--      mit
--
--      # shader-pack licenses (github:iwalton3/default-shader-pack)
--      # KrigBilateral, SSimDownscaler, NNEDI3
--      gpl3Plus
--      # Anime4K, FSRCNNX
--      mit
--      # Static Grain
--      unlicense
--    ];
--    maintainers = with lib.maintainers; [ jojosch ];
--    mainProgram = "jellyfin-mpv-shim";
+-    homepage = "https://github.com/iwalton3/plex-mpv-shim";
+-    description = "Allows casting of videos to MPV via the Plex mobile and web app";
+-    maintainers = with lib.maintainers; [ devusb ];
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.linux;
+-    mainProgram = "plex-mpv-shim";
 -  };
 -}
-diff --git a/pkgs/by-name/je/jellyfin-mpv-shim/package.nix b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
+diff --git a/pkgs/by-name/pl/plex-mpv-shim/package.nix b/pkgs/by-name/pl/plex-mpv-shim/package.nix
 new file mode 100644
-index 000000000000..0f1334afafdb
+index 000000000000..7861f5be7edc
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-mpv-shim/package.nix
-@@ -0,0 +1,127 @@
++++ b/pkgs/by-name/pl/plex-mpv-shim/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  python3Packages,
-+  copyDesktopItems,
-+  fetchPypi,
-+  gobject-introspection,
-+  makeDesktopItem,
++  fetchFromGitHub,
 +  wrapGAppsHook3,
++  gobject-introspection,
++  mpv-shim-default-shaders,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "jellyfin-mpv-shim";
-+  version = "2.9.0";
-+  pyproject = true;
++python3Packages.buildPythonApplication {
++  pname = "plex-mpv-shim";
++  version = "1.11.0-unstable-2025-03-17";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-YrwMvP66LAWKgx/yWBkWIkZtJ4a0YnhCiL7xB6fGm0E=";
++  src = fetchFromGitHub {
++    owner = "iwalton3";
++    repo = "plex-mpv-shim";
++    rev = "fb1f1f3325285e33f9ce3425e9361f5f99277d9a"; # Fetch from this commit to include fixes for python library issues. Should be reverted to release 1.12.0
++    hash = "sha256-tk+bIS93Y726sbrRXEyS7+4ku+g40Z7Aj0++wItjW2s=";
 +  };
 +
 +  nativeBuildInputs = [
-+    copyDesktopItems
 +    wrapGAppsHook3
 +    gobject-introspection
 +  ];
 +
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    jellyfin-apiclient-python
++  propagatedBuildInputs = with python3Packages; [
 +    mpv
-+    pillow
++    requests
 +    python-mpv-jsonipc
-+
-+    # gui dependencies
 +    pystray
 +    tkinter
-+
-+    # display_mirror dependencies
-+    jinja2
-+    pywebview
-+
-+    # discord rich presence dependency
-+    pypresence
 +  ];
-+
-+  # override $HOME directory:
-+  #   error: [Errno 13] Permission denied: '/homeless-shelter'
-+  #
-+  # remove jellyfin_mpv_shim/win_utils.py:
-+  #   ModuleNotFoundError: No module named 'win32gui'
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+
-+    rm jellyfin_mpv_shim/win_utils.py
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace jellyfin_mpv_shim/conf.py \
-+      --replace-fail "check_updates: bool = True" "check_updates: bool = False" \
-+      --replace-fail "notify_updates: bool = True" "notify_updates: bool = False"
-+    # python-mpv renamed to mpv with 1.0.4
-+    substituteInPlace setup.py \
-+      --replace-fail "python-mpv" "mpv" \
-+      --replace-fail "mpv-jsonipc" "python_mpv_jsonipc"
-+  '';
-+
-+  # Install all the icons for the desktop item
-+  postInstall = ''
-+    for s in 16 32 48 64 128 256; do
-+      mkdir -p $out/share/icons/hicolor/''${s}x''${s}/apps
-+      ln -s $out/${python3Packages.python.sitePackages}/jellyfin_mpv_shim/integration/jellyfin-''${s}.png \
-+        $out/share/icons/hicolor/''${s}x''${s}/apps/${pname}.png
-+    done
-+  '';
 +
 +  # needed for pystray to access appindicator using GI
 +  preFixup = ''
@@ -241,61 +129,33 @@ index 000000000000..0f1334afafdb
 +  '';
 +  dontWrapGApps = true;
 +
-+  pythonImportsCheck = [ "jellyfin_mpv_shim" ];
++  postInstall = ''
++    # put link to shaders where upstream package expects them
++    ln -s ${mpv-shim-default-shaders}/share/mpv-shim-default-shaders $out/${python3Packages.python.sitePackages}/plex_mpv_shim/default_shader_pack
++  '';
 +
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = pname;
-+      exec = pname;
-+      icon = pname;
-+      desktopName = "Jellyfin MPV Shim";
-+      categories = [
-+        "Video"
-+        "AudioVideo"
-+        "TV"
-+        "Player"
-+      ];
-+    })
-+  ];
++  # does not contain tests
++  doCheck = false;
 +
 +  meta = {
-+    homepage = "https://github.com/jellyfin/jellyfin-mpv-shim";
-+    description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
-+    longDescription = ''
-+      Jellyfin MPV Shim is a client for the Jellyfin media server which plays media in the
-+      MPV media player. The application runs in the background and opens MPV only
-+      when media is cast to the player. The player supports most file formats, allowing you
-+      to prevent needless transcoding of your media files on the server. The player also has
-+      advanced features, such as bulk subtitle updates and launching commands on events.
-+    '';
-+    changelog = "https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v${version}";
-+    license = with lib.licenses; [
-+      # jellyfin-mpv-shim
-+      gpl3Only
-+      mit
-+
-+      # shader-pack licenses (github:iwalton3/default-shader-pack)
-+      # KrigBilateral, SSimDownscaler, NNEDI3
-+      gpl3Plus
-+      # Anime4K, FSRCNNX
-+      mit
-+      # Static Grain
-+      unlicense
-+    ];
-+    maintainers = with lib.maintainers; [ jojosch ];
-+    mainProgram = "jellyfin-mpv-shim";
++    homepage = "https://github.com/iwalton3/plex-mpv-shim";
++    description = "Allows casting of videos to MPV via the Plex mobile and web app";
++    maintainers = with lib.maintainers; [ devusb ];
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "plex-mpv-shim";
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4a33955ecc02..2eec051937c2 100644
+index 2eec051937c2..6777e8244728 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1731,8 +1731,6 @@ with pkgs;
+@@ -9499,8 +9499,6 @@ with pkgs;
  
-   intensity-normalization = with python3Packages; toPythonApplication intensity-normalization;
+   inherit (pidginPackages) pidgin;
  
--  jellyfin-mpv-shim = callPackage ../applications/video/jellyfin-mpv-shim { };
+-  plex-mpv-shim = callPackage ../applications/video/plex-mpv-shim { };
 -
-   klaus = with python3Packages; toPythonApplication klaus;
- 
-   klipper = callPackage ../servers/klipper { };
+   # perhaps there are better apps for this task? It's how I had configured my previous system.
+   # And I don't want to rewrite all rules
+   profanity = callPackage ../applications/networking/instant-messengers/profanity (
