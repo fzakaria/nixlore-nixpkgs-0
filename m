@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandbox-runtime: 0.0.54 -> 0.0.55
-Date: Mon, 15 Jun 2026 22:03:53 +0000
-Message-ID: <532100.patch.f1ca5a992b8d@nixpkgs.nixlore.dev>
-In-Reply-To: <532100@nixpkgs.nixlore.dev>
-References: <532100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: fix Darwin wrapper bypass
+Date: Mon, 15 Jun 2026 22:05:17 +0000
+Message-ID: <532084.rc3416847660@nixpkgs.nixlore.dev>
+In-Reply-To: <532084.patch.aad9424a8f05@nixpkgs.nixlore.dev>
+References: <532084@nixpkgs.nixlore.dev> <532084.patch.aad9424a8f05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532100/commits/f1ca5a992b8d18e8c36906319ca2ae1d270a8c58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532084#discussion_r3416847660
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
 
-diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-index 6188a68aa15e..065837e119bd 100644
---- a/pkgs/by-name/sa/sandbox-runtime/package.nix
-+++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
-@@ -17,7 +17,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sandbox-runtime";
--  version = "0.0.54";
-+  version = "0.0.55";
- 
-   __structuredAttrs = true;
- 
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "anthropic-experimental";
-     repo = "sandbox-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mk+dd/vMuQPklbFhse35n+m/0Y90WxrLPqjXCFBLE78=";
-+    hash = "sha256-ODcAtuflJGXziAmRTLvf+qTYrZpShn2D6k3TIOihngY=";
-   };
- 
-   postPatch =
-@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
- 
-   strictDeps = true;
- 
--  npmDepsHash = "sha256-H4azrpaCxKZNQZPEC/xaKxpPzwK19/ZhQlzYKsrDHWY=";
-+  npmDepsHash = "sha256-QI86b0aZXAys5LksnB9aH1I0CYptpnGNZKGx6uel9UI=";
- 
-   postFixup =
-     let
+please put your self as maintainer in another commit
