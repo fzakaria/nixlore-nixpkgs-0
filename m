@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] easycrypt: 2026.05 -> 2026.06
-Date: Mon, 15 Jun 2026 05:08:47 +0000
-Message-ID: <531880.patch.34b3736f0f46@nixpkgs.nixlore.dev>
-In-Reply-To: <531880@nixpkgs.nixlore.dev>
-References: <531880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panache: 2.51.0 -> 2.54.0
+Date: Mon, 15 Jun 2026 05:09:54 +0000
+Message-ID: <531870.c4704755851@nixpkgs.nixlore.dev>
+In-Reply-To: <531870@nixpkgs.nixlore.dev>
+References: <531870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531880/commits/34b3736f0f46a4f6b967c05eaf0e2047c8ba8ac3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531870#issuecomment-4704755851
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 537522bdd48f50d6a72ae348e11cbc67b3276259)
----
- pkgs/applications/science/logic/easycrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
-index 878ebf6b8f8f..872960189af6 100644
---- a/pkgs/applications/science/logic/easycrypt/default.nix
-+++ b/pkgs/applications/science/logic/easycrypt/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "easycrypt";
--  version = "2026.05";
-+  version = "2026.06";
- 
-   src = fetchFromGitHub {
-     owner = "easycrypt";
-     repo = "easycrypt";
-     tag = "r${finalAttrs.version}";
--    hash = "sha256-+tVGJAfngTHpn7qFGwl36verbcxOqH21zwojgOxcuuY=";
-+    hash = "sha256-+exP4UWfNGZauznLZTA/NkMOHJNstz4oaTqI0bSnkH8=";
-   };
- 
-   nativeBuildInputs =
+@NixOS/nixpkgs-merge-bot merge
