@@ -1,29 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.17.31 -> 2.17.36
-Date: Mon, 15 Jun 2026 08:27:40 +0000
-Message-ID: <531806.c4705994794@nixpkgs.nixlore.dev>
-In-Reply-To: <531806@nixpkgs.nixlore.dev>
-References: <531806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] foks: 0.1.7 -> 0.1.8; dedup
+Date: Mon, 15 Jun 2026 08:27:42 +0000
+Message-ID: <531912.c4705995053@nixpkgs.nixlore.dev>
+In-Reply-To: <531912@nixpkgs.nixlore.dev>
+References: <531912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531806#issuecomment-4705994794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531912#issuecomment-4705995053
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 531912`
+Commit: `1baf1ce6a73e61f345306052c913f2b30e2d0bdd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- foks
+- foks-server
