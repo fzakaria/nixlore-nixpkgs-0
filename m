@@ -1,19 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 1 - 2026-06-06
-Date: Mon, 15 Jun 2026 12:21:15 +0000
-Message-ID: <528906.c4707863514@nixpkgs.nixlore.dev>
-In-Reply-To: <528906@nixpkgs.nixlore.dev>
-References: <528906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: switch to RFC42-style settings
+Date: Mon, 15 Jun 2026 12:47:44 +0000
+Message-ID: <528626.rc3413545282@nixpkgs.nixlore.dev>
+In-Reply-To: <528626.patch.260d1c6c8158@nixpkgs.nixlore.dev>
+References: <528626@nixpkgs.nixlore.dev> <528626.patch.260d1c6c8158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906#issuecomment-4707863514
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528626#discussion_r3413545282
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty confident https://github.com/NixOS/nixpkgs/pull/525338 broke this.
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -2,188 +2,173 @@
+> [...]
+> +      [ "services" "llama-cpp" "settings" "models-dir" ]
+> +    )
+> +    (lib.mkRemovedOptionModule [ "services" "llama-cpp" "modelsPreset" ] ''
+> +      Using a Nix attribute set for configuring model presets is no longer
+> +      supported. However, it's possible to use
+> +      `services.llama-cpp.settings.models-preset` to provide a path to an INI
+> +      file with desired options.
+> +    '')
 
-> Not sure if it's preffered to backport this or not since the changes don't seem to be breaking.
+Why are we changing API without any release notes mention?
 
-That turned out to be not true. Will pick https://github.com/valkey-io/valkey-py/commit/df5c44903dc8e2dda733e5576324ba0ff8c4c6a0 shortly via staging.
+And this could have been made backwards compatible.
+
+CC @bachp who added the option back in February.
