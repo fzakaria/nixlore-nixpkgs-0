@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter344: init at 3.44.2
-Date: Mon, 15 Jun 2026 14:19:46 +0000
-Message-ID: <531252.c4708883867@nixpkgs.nixlore.dev>
-In-Reply-To: <531252@nixpkgs.nixlore.dev>
-References: <531252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gfan: 0.6.2->0.7, license update
+Date: Mon, 15 Jun 2026 14:21:54 +0000
+Message-ID: <531438.c4708903467@nixpkgs.nixlore.dev>
+In-Reply-To: <531438@nixpkgs.nixlore.dev>
+References: <531438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531252#issuecomment-4708883867
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531438#issuecomment-4708903467
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7075
+On `x86_64-linux`, Sage is running into an unrelated issue (per @collares).  For the other systems, something more interesting is happening.  It looks like the same Linbox test is failing for [`aarch64-linux`](https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/27505678762/job/81296358481#step:6:5183) and [`aarch64-darwin`](https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/27505678762/job/81296358493#step:6:9186).  It also looks like Linbox hasn't built on the unstable branch since well before the 26.05 split (see [here](https://hydra.nixos.org/build/329597096)), and also doesn't depend on Gfan, so I don't think this is concerning either.
