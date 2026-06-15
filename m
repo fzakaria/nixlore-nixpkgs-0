@@ -1,21 +1,27 @@
 From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chunk-cli: new package
-Date: Mon, 15 Jun 2026 05:52:08 +0000
-Message-ID: <496937.r4494733504@nixpkgs.nixlore.dev>
-In-Reply-To: <496937@nixpkgs.nixlore.dev>
-References: <496937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-grotesk: init at 2.0.0
+Date: Mon, 15 Jun 2026 06:08:44 +0000
+Message-ID: <496845.rc3411342999@nixpkgs.nixlore.dev>
+In-Reply-To: <496845.patch.64714414e410@nixpkgs.nixlore.dev>
+References: <496845@nixpkgs.nixlore.dev> <496845.patch.64714414e410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496937#pullrequestreview-4494733504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496845#discussion_r3411342999
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs! Thanks for working on this.
+> diff --git a/pkgs/by-name/sp/space-grotesk/package.nix b/pkgs/by-name/sp/space-grotesk/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-niwd5E3rJdGmoyIFdNcK5M9A9P2rCbpsyZCl7CDv7I8=";
+> +    stripRoot = false;
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/fonts/opentype
+> +    find . -type f \( -name "*.otf" -o -name "*.ttf" \) -exec cp -v {} $out/share/fonts/opentype/ \;
 
-The code looks good for the most part; I've left you just one small comment. However, I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
-
-Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being?
-
-Also, please squash your commits into just two: the first adding you as maintainer, and the second adding the package.
+Please use [`installFonts`](https://nixos.org/manual/nixpkgs/unstable/#installfonts) instead, it should handle this out of the box without any arguments.
