@@ -1,17 +1,17 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir/erlang: deprecated top-level attributes
-Date: Mon, 15 Jun 2026 19:50:26 +0000
-Message-ID: <531974.r4500631049@nixpkgs.nixlore.dev>
-In-Reply-To: <531974@nixpkgs.nixlore.dev>
-References: <531974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gram: 2.1.2 -> 2.2.0
+Date: Mon, 15 Jun 2026 19:54:13 +0000
+Message-ID: <531689.r4500657406@nixpkgs.nixlore.dev>
+In-Reply-To: <531689@nixpkgs.nixlore.dev>
+References: <531689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531974#pullrequestreview-4500631049
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531689#pullrequestreview-4500657406
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: samueltardieu <samueltardieu@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
