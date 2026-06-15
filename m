@@ -1,15 +1,19 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.mathcomp-analysis: update dependencies
-Date: Mon, 15 Jun 2026 08:54:34 +0000
-Message-ID: <530989.c4706192801@nixpkgs.nixlore.dev>
-In-Reply-To: <530989@nixpkgs.nixlore.dev>
-References: <530989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: recreate module symlinks on every launch
+Date: Mon, 15 Jun 2026 08:55:35 +0000
+Message-ID: <530640.r4495882057@nixpkgs.nixlore.dev>
+In-Reply-To: <530640@nixpkgs.nixlore.dev>
+References: <530640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530989#issuecomment-4706192801
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530640#pullrequestreview-4495882057
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Approved.
+
+my discord faced this issue twice this week alone. glad someone figured it out
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
