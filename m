@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 11.7.2 -> 11.7.3
-Date: Mon, 15 Jun 2026 07:01:00 +0000
-Message-ID: <531067.merged.1781506860@nixpkgs.nixlore.dev>
-In-Reply-To: <531067@nixpkgs.nixlore.dev>
-References: <531067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.18.3 -> 2.21.0
+Date: Mon, 15 Jun 2026 07:07:21 +0000
+Message-ID: <531250.c4705390425@nixpkgs.nixlore.dev>
+In-Reply-To: <531250@nixpkgs.nixlore.dev>
+References: <531250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531067
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531250#issuecomment-4705390425
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a54d34b17310c3179085516f447a5b349cd7309.
+And for reference on `--check` also for myself and other people -> https://nix.dev/manual/nix/2.21/command-ref/nix-store/realise#options
+
+> This option allows you to check whether a derivation is deterministic. It rebuilds the specified derivation and checks whether the result is bitwise-identical with the existing outputs, printing an error if that’s not the case. The outputs of the specified derivation must already exist. When used with -K, if an output path is not identical to the corresponding output from the previous build, the new output path is left in /nix/store/name.check.
+
+But i mostly used it as a easy way to rebuild
