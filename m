@@ -1,418 +1,132 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/38] input-remapper: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:54 +0000
-Message-ID: <532002.patch.a48f69729ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/38] online-judge-template-g-generator: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:55 +0000
+Message-ID: <532002.patch.90c939faae38@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/a48f69729ffda90bf205eb4f9462dc39a2d6b079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/90c939faae3822fe94d769550ff89adb3adf67a7
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit edf28f2d92486610f56e52ec983c5bf7c660979f)
+(cherry picked from commit 0747e884ad75a7b42801eb4c8d486083d2bc2ab7)
 ---
- pkgs/by-name/in/input-remapper/package.nix    | 185 ++++++++++++++++++
- .../inputmethods/input-remapper/default.nix   | 185 ------------------
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 185 insertions(+), 187 deletions(-)
- create mode 100644 pkgs/by-name/in/input-remapper/package.nix
- delete mode 100644 pkgs/tools/inputmethods/input-remapper/default.nix
+ .../package.nix                               | 42 +++++++++++++++++++
+ .../default.nix                               | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 42 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/on/online-judge-template-generator/package.nix
+ delete mode 100644 pkgs/tools/misc/online-judge-template-generator/default.nix
 
-diff --git a/pkgs/by-name/in/input-remapper/package.nix b/pkgs/by-name/in/input-remapper/package.nix
+diff --git a/pkgs/by-name/on/online-judge-template-generator/package.nix b/pkgs/by-name/on/online-judge-template-generator/package.nix
 new file mode 100644
-index 000000000000..3b7a60156f8e
+index 000000000000..1f4592222a88
 --- /dev/null
-+++ b/pkgs/by-name/in/input-remapper/package.nix
-@@ -0,0 +1,185 @@
++++ b/pkgs/by-name/on/online-judge-template-generator/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
-+  wrapGAppsHook3,
-+  gettext,
-+  gtk3,
-+  glib,
-+  dbus,
-+  gobject-introspection,
-+  xmodmap,
-+  procps,
-+  gtksourceview4,
-+  bash,
-+  udevCheckHook,
-+  versionCheckHook,
-+  nixosTests,
-+  # Change the default log level to debug for easier debugging of package issues
-+  withDebugLogLevel ? false,
-+  # Xmodmap is an optional dependency
-+  # If you use Xmodmap to set keyboard mappings (or your DE does)
-+  # it is required to correctly map keys
-+  withXmodmap ? true,
-+  # Some tests are flakey under high CPU load and could cause intermittent
-+  # failures when building. Override this to true to run tests anyway
-+  # See upstream issue: https://github.com/sezanzeb/input-remapper/issues/306
-+  withDoCheck ? false,
 +}:
 +
-+let
-+  maybeXmodmap = lib.optional withXmodmap xmodmap;
-+in
-+(python3Packages.buildPythonApplication rec {
-+  pname = "input-remapper";
-+  version = "2.2.0";
++python3Packages.buildPythonApplication rec {
++  pname = "online-judge-template-generator";
++  version = "4.8.1";
 +  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "sezanzeb";
-+    repo = "input-remapper";
-+    tag = version;
-+    hash = "sha256-MZO40Y8ym/lwHB8PETdtByAJb/UMMM6pRAAgAYao8UI=";
++    owner = "online-judge-tools";
++    repo = "template-generator";
++    rev = "v${version}";
++    sha256 = "sha256-cS1ED1a92fEFqy6ht8UFjxocWIm35IA/VuaPSLsdlqg=";
 +  };
 +
-+  postPatch = ''
-+    # fix FHS paths
-+    substituteInPlace inputremapper/configs/data.py \
-+      --replace-fail "/usr/share"  "$out/usr/share"
-+  ''
-+  + lib.optionalString withDebugLogLevel ''
-+    # if debugging
-+    substituteInPlace inputremapper/logger.py \
-+      --replace-fail "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
-+  '';
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    gettext # needed to build translations
-+    gtk3
-+    glib
-+    gobject-introspection
-+    python3Packages.pygobject3
-+  ]
-+  ++ maybeXmodmap;
-+
-+  dependencies = with python3Packages; [
-+    setuptools # needs pkg_resources
-+    pygobject3
-+    evdev
-+    pkgconfig
-+    pydantic
-+    pydbus
-+    gtksourceview4
-+    psutil
++  propagatedBuildInputs = with python3Packages; [
++    appdirs
++    beautifulsoup4
++    colorlog
++    mako
++    online-judge-api-client
++    online-judge-tools
++    ply
++    pyyaml
++    requests
++    setuptools
++    toml
 +  ];
 +
-+  # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
-+  nativeCheckInputs = [
-+    udevCheckHook
-+    versionCheckHook
-+  ]
-+  ++ lib.optionals withDoCheck [ python3Packages.psutil ];
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/input-remapper-control";
-+
-+  pythonImportsCheck = [
-+    "evdev"
-+    "inputremapper"
-+  ];
-+
-+  postInstall = ''
-+    substituteInPlace data/99-input-remapper.rules \
-+      --replace-fail 'RUN+="/bin/input-remapper-control' "RUN+=\"$out/bin/input-remapper-control"
-+    substituteInPlace data/input-remapper.service \
-+      --replace-fail "ExecStart=/usr/bin/input-remapper-service" "ExecStart=$out/bin/input-remapper-service"
-+    substituteInPlace data/input-remapper-autoload.desktop \
-+      --replace-fail "bash" "${lib.getExe bash}"
-+
-+    install -m644 -D -t $out/share/applications/ data/*.desktop
-+    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
-+    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
-+    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
-+    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
-+    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
-+    install -m644 -D data/input-remapper.svg $out/share/icons/hicolor/scalable/apps/input-remapper.svg
-+    install -m644 -D -t $out/usr/share/input-remapper/ data/*
-+
-+    # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
-+    install -m755 -D -t $out/bin/ bin/input-remapper*
-+  '';
-+
-+  # Custom test script, can't use plain pytest / pytestCheckHook
-+  # We only run tests in the unit folder, integration tests require UI
-+  # To allow tests which access the system and session DBUS to run, we start a dbus session
-+  # and bind it to both the system and session buses
-+  upstreamCheck = lib.optionalString withDoCheck ''
-+    echo "<busconfig>
-+      <type>session</type>
-+      <listen>unix:tmpdir=$TMPDIR</listen>
-+      <listen>unix:path=/build/system_bus_socket</listen>
-+      <standard_session_servicedirs/>
-+      <policy context=\"default\">
-+        <!-- Allow everything to be sent -->
-+        <allow send_destination=\"*\" eavesdrop=\"true\"/>
-+        <!-- Allow everything to be received -->
-+        <allow eavesdrop=\"true\"/>
-+        <!-- Allow anyone to own anything -->
-+        <allow own=\"*\"/>
-+      </policy>
-+    </busconfig>" > dbus.cfg
-+    PATH=${
-+      lib.makeBinPath (
-+        [
-+          dbus
-+          procps
-+        ]
-+        ++ maybeXmodmap
-+      )
-+    }:$PATH \
-+      USER="$(id -u -n)" \
-+      DBUS_SYSTEM_BUS_ADDRESS=unix:path=/build/system_bus_socket \
-+      ${dbus}/bin/dbus-run-session --config-file dbus.cfg \
-+      python tests/test.py --start-dir unit
-+  '';
-+
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    eval "$upstreamCheck"
-+    runHook postInstallCheck
-+  '';
-+
-+  # Nixpkgs 15.9.4.3. When using wrapGAppsHook3 with special derivers you can end up with double wrapped binaries.
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=(
-+      "''${gappsWrapperArgs[@]}"
-+      --prefix PATH : "${lib.makeBinPath maybeXmodmap}"
-+    )
-+  '';
-+
-+  passthru.tests = nixosTests.input-remapper;
++  # Needs internet to run tests
++  doCheck = false;
 +
 +  meta = {
-+    description = "Easy to use tool to change the mapping of your input device buttons";
-+    homepage = "https://github.com/sezanzeb/input-remapper";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ LunNova ];
-+    mainProgram = "input-remapper-gtk";
++    description = "Analyze problems of competitive programming and automatically generate boilerplate";
++    homepage = "https://github.com/online-judge-tools/template-generator";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sei40kr ];
 +  };
-+}).overrideAttrs
-+  (
-+    final: prev: {
-+      # Set in an override as buildPythonApplication doesn't yet support
-+      # the `final:` arg yet from #119942 'overlay style overridable recursive attributes'
-+      # this ensures the rev matches the input src's rev after overriding
-+      # See https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/7 for more
-+      # discussion
-+      postPatch = prev.postPatch or "" + ''
-+        # set revision for --version output
-+        echo "COMMIT_HASH = '${final.src.rev}'" > inputremapper/commit_hash.py
-+      '';
-+    }
-+  )
-diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
++}
+diff --git a/pkgs/tools/misc/online-judge-template-generator/default.nix b/pkgs/tools/misc/online-judge-template-generator/default.nix
 deleted file mode 100644
-index 3b7a60156f8e..000000000000
---- a/pkgs/tools/inputmethods/input-remapper/default.nix
+index 1f4592222a88..000000000000
+--- a/pkgs/tools/misc/online-judge-template-generator/default.nix
 +++ /dev/null
-@@ -1,185 +0,0 @@
+@@ -1,42 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchFromGitHub,
--  wrapGAppsHook3,
--  gettext,
--  gtk3,
--  glib,
--  dbus,
--  gobject-introspection,
--  xmodmap,
--  procps,
--  gtksourceview4,
--  bash,
--  udevCheckHook,
--  versionCheckHook,
--  nixosTests,
--  # Change the default log level to debug for easier debugging of package issues
--  withDebugLogLevel ? false,
--  # Xmodmap is an optional dependency
--  # If you use Xmodmap to set keyboard mappings (or your DE does)
--  # it is required to correctly map keys
--  withXmodmap ? true,
--  # Some tests are flakey under high CPU load and could cause intermittent
--  # failures when building. Override this to true to run tests anyway
--  # See upstream issue: https://github.com/sezanzeb/input-remapper/issues/306
--  withDoCheck ? false,
 -}:
 -
--let
--  maybeXmodmap = lib.optional withXmodmap xmodmap;
--in
--(python3Packages.buildPythonApplication rec {
--  pname = "input-remapper";
--  version = "2.2.0";
+-python3Packages.buildPythonApplication rec {
+-  pname = "online-judge-template-generator";
+-  version = "4.8.1";
 -  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "sezanzeb";
--    repo = "input-remapper";
--    tag = version;
--    hash = "sha256-MZO40Y8ym/lwHB8PETdtByAJb/UMMM6pRAAgAYao8UI=";
+-    owner = "online-judge-tools";
+-    repo = "template-generator";
+-    rev = "v${version}";
+-    sha256 = "sha256-cS1ED1a92fEFqy6ht8UFjxocWIm35IA/VuaPSLsdlqg=";
 -  };
 -
--  postPatch = ''
--    # fix FHS paths
--    substituteInPlace inputremapper/configs/data.py \
--      --replace-fail "/usr/share"  "$out/usr/share"
--  ''
--  + lib.optionalString withDebugLogLevel ''
--    # if debugging
--    substituteInPlace inputremapper/logger.py \
--      --replace-fail "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
--  '';
--
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    gettext # needed to build translations
--    gtk3
--    glib
--    gobject-introspection
--    python3Packages.pygobject3
--  ]
--  ++ maybeXmodmap;
--
--  dependencies = with python3Packages; [
--    setuptools # needs pkg_resources
--    pygobject3
--    evdev
--    pkgconfig
--    pydantic
--    pydbus
--    gtksourceview4
--    psutil
+-  propagatedBuildInputs = with python3Packages; [
+-    appdirs
+-    beautifulsoup4
+-    colorlog
+-    mako
+-    online-judge-api-client
+-    online-judge-tools
+-    ply
+-    pyyaml
+-    requests
+-    setuptools
+-    toml
 -  ];
 -
--  # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
--  nativeCheckInputs = [
--    udevCheckHook
--    versionCheckHook
--  ]
--  ++ lib.optionals withDoCheck [ python3Packages.psutil ];
--
--  versionCheckProgram = "${placeholder "out"}/bin/input-remapper-control";
--
--  pythonImportsCheck = [
--    "evdev"
--    "inputremapper"
--  ];
--
--  postInstall = ''
--    substituteInPlace data/99-input-remapper.rules \
--      --replace-fail 'RUN+="/bin/input-remapper-control' "RUN+=\"$out/bin/input-remapper-control"
--    substituteInPlace data/input-remapper.service \
--      --replace-fail "ExecStart=/usr/bin/input-remapper-service" "ExecStart=$out/bin/input-remapper-service"
--    substituteInPlace data/input-remapper-autoload.desktop \
--      --replace-fail "bash" "${lib.getExe bash}"
--
--    install -m644 -D -t $out/share/applications/ data/*.desktop
--    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
--    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
--    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
--    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
--    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
--    install -m644 -D data/input-remapper.svg $out/share/icons/hicolor/scalable/apps/input-remapper.svg
--    install -m644 -D -t $out/usr/share/input-remapper/ data/*
--
--    # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
--    install -m755 -D -t $out/bin/ bin/input-remapper*
--  '';
--
--  # Custom test script, can't use plain pytest / pytestCheckHook
--  # We only run tests in the unit folder, integration tests require UI
--  # To allow tests which access the system and session DBUS to run, we start a dbus session
--  # and bind it to both the system and session buses
--  upstreamCheck = lib.optionalString withDoCheck ''
--    echo "<busconfig>
--      <type>session</type>
--      <listen>unix:tmpdir=$TMPDIR</listen>
--      <listen>unix:path=/build/system_bus_socket</listen>
--      <standard_session_servicedirs/>
--      <policy context=\"default\">
--        <!-- Allow everything to be sent -->
--        <allow send_destination=\"*\" eavesdrop=\"true\"/>
--        <!-- Allow everything to be received -->
--        <allow eavesdrop=\"true\"/>
--        <!-- Allow anyone to own anything -->
--        <allow own=\"*\"/>
--      </policy>
--    </busconfig>" > dbus.cfg
--    PATH=${
--      lib.makeBinPath (
--        [
--          dbus
--          procps
--        ]
--        ++ maybeXmodmap
--      )
--    }:$PATH \
--      USER="$(id -u -n)" \
--      DBUS_SYSTEM_BUS_ADDRESS=unix:path=/build/system_bus_socket \
--      ${dbus}/bin/dbus-run-session --config-file dbus.cfg \
--      python tests/test.py --start-dir unit
--  '';
--
--  installCheckPhase = ''
--    runHook preInstallCheck
--    eval "$upstreamCheck"
--    runHook postInstallCheck
--  '';
--
--  # Nixpkgs 15.9.4.3. When using wrapGAppsHook3 with special derivers you can end up with double wrapped binaries.
--  dontWrapGApps = true;
--
--  preFixup = ''
--    makeWrapperArgs+=(
--      "''${gappsWrapperArgs[@]}"
--      --prefix PATH : "${lib.makeBinPath maybeXmodmap}"
--    )
--  '';
--
--  passthru.tests = nixosTests.input-remapper;
+-  # Needs internet to run tests
+-  doCheck = false;
 -
 -  meta = {
--    description = "Easy to use tool to change the mapping of your input device buttons";
--    homepage = "https://github.com/sezanzeb/input-remapper";
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ LunNova ];
--    mainProgram = "input-remapper-gtk";
+-    description = "Analyze problems of competitive programming and automatically generate boilerplate";
+-    homepage = "https://github.com/online-judge-tools/template-generator";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ sei40kr ];
 -  };
--}).overrideAttrs
--  (
--    final: prev: {
--      # Set in an override as buildPythonApplication doesn't yet support
--      # the `final:` arg yet from #119942 'overlay style overridable recursive attributes'
--      # this ensures the rev matches the input src's rev after overriding
--      # See https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/7 for more
--      # discussion
--      postPatch = prev.postPatch or "" + ''
--        # set revision for --version output
--        echo "COMMIT_HASH = '${final.src.rev}'" > inputremapper/commit_hash.py
--      '';
--    }
--  )
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24b244f42b49..59c3eba66dd1 100644
+index 59c3eba66dd1..187d051be023 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2428,8 +2428,6 @@ with pkgs;
+@@ -1812,8 +1812,6 @@ with pkgs;
  
-   infisical = callPackage ../development/tools/infisical { };
+   ocrmypdf = with python3.pkgs; toPythonApplication ocrmypdf;
  
--  input-remapper = callPackage ../tools/inputmethods/input-remapper { };
+-  online-judge-template-generator = callPackage ../tools/misc/online-judge-template-generator { };
 -
-   internetarchive = with python3Packages; toPythonApplication internetarchive;
+   online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
  
-   iocextract = with python3Packages; toPythonApplication iocextract;
+   inherit (ocamlPackages) patdiff;
