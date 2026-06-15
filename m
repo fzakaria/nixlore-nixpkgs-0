@@ -1,17 +1,20 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "daskladas" <daskladas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etterna: 0.74.4 -> 0.75.1
-Date: Thu, 10 Dec 2026 14:49:57 +0000
-Message-ID: <590410.r6282171180@nixpkgs.nixlore.dev>
-In-Reply-To: <590410@nixpkgs.nixlore.dev>
-References: <590410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.fff-nvim: 0.9.3 -> 0.9.4
+Date: Mon, 15 Jun 2026 18:57:03 +0000
+Message-ID: <532056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/590410#pullrequestreview-6282171180
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532056
+X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Resolves #531547
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+## Testing
+- [x] `nix-build -A vimPlugins.fff-nvim` ✅
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532056
+base-commit: c4dcf008bcf426fde9f736a4a23880fcc9a2761b
