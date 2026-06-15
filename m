@@ -1,18 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: 26.05.0.1 -> 26.05.1.1
+Subject: [PATCH 0/1] linux-pam: 1.7.1 -> 1.7.2
 Date: Mon, 15 Jun 2026 08:52:38 +0000
-Message-ID: <531928@nixpkgs.nixlore.dev>
+Message-ID: <531929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531928
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531929
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/SchedMD/slurm/releases/tag/slurm-26-05-1-1
-
-CC @lisanna-dettwyler the 26.05.0.1 update broke nix-build-hook (sorry, I overlooked that in the last update).
+https://github.com/linux-pam/linux-pam/releases/tag/v1.7.2
+Diff: https://github.com/linux-pam/linux-pam/compare/v1.7.1...v1.7.2
 
 ## Things done
 
@@ -22,8 +21,8 @@ CC @lisanna-dettwyler the 26.05.0.1 update broke nix-build-hook (sorry, I overlo
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
@@ -48,5 +47,5 @@ CC @lisanna-dettwyler the 26.05.0.1 update broke nix-build-hook (sorry, I overlo
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531928
-base-commit: f516c495445a3fb1692203f3f6f47d806741e2fd
+GitHub: https://github.com/NixOS/nixpkgs/pull/531929
+base-commit: 2eaa7a755f68b6a1c548deaf430cf66112ec4c91
