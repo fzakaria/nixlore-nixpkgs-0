@@ -1,53 +1,35 @@
-From: "crop2000" <crop2000@users.noreply.github.com>
+From: "crop" <crop_tech@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kr106: init to 2.5.13
-Date: Mon, 15 Jun 2026 22:25:03 +0000
-Message-ID: <532108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add crop
+Date: Mon, 15 Jun 2026 22:25:04 +0000
+Message-ID: <532108.patch.61bfac53212a@nixpkgs.nixlore.dev>
+In-Reply-To: <532108@nixpkgs.nixlore.dev>
+References: <532108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532108/commits/61bfac53212ae12c920cb00901c351dff549514a
 X-GitHub-Login: crop2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add kr106 
-
-which is a lv2/vst/clap plugin, a software synthesizer, 
-
-## Things done
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532108
-base-commit: bb025a9281cc1def9381b4fc40c34fdb71f721ba
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aac1da3c21f4..2381e027592b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5723,6 +5723,12 @@
+     githubId = 4162215;
+     keys = [ { fingerprint = "CE97 9DEE 904C 26AA 3716  78C2 96A4 38F9 EE72 572F"; } ];
+   };
++  crop = {
++    email = "crop_tech@proton.me";
++    name = "crop";
++    github = "crop2000";
++    githubId = 176233921;
++  };
+   crschnick = {
+     email = "crschnick@xpipe.io";
+     name = "Christopher Schnick";
