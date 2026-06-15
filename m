@@ -1,59 +1,55 @@
-From: "fjij" <30779570+fjij@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.ember-nvim: init at 0-unstable-2026-05-13
-Date: Mon, 15 Jun 2026 00:12:25 +0000
-Message-ID: <531820.patch.0c851244567f@nixpkgs.nixlore.dev>
-In-Reply-To: <531820@nixpkgs.nixlore.dev>
-References: <531820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pcre2: modernize a bit
+Date: Mon, 15 Jun 2026 00:13:30 +0000
+Message-ID: <531821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531820/commits/0c851244567fb214d51d6f83e97cf43c2effc4a2
-X-GitHub-Login: fjij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531821
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ember-theme/nvim
+Enabling `enableParallelBuilding` on my machine (12 core Ryzen 5 4600H) speeds the build up from `73s` to `22s`.
 
-Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+`nix store make-content-addressed` gives the same path before and after these changes. But ca-derivations are not a thing yet, so yay, let's rebuild the world.
+
+- cc https://github.com/NixOS/nixpkgs/issues/178468
+- cc https://github.com/NixOS/nixpkgs/issues/205690
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- .../editors/vim/plugins/vim-plugin-names           |  1 +
- 2 files changed, 15 insertions(+)
-
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index bfde5100281c..6f54e2e74dc3 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5628,6 +5628,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  ember-nvim = buildVimPlugin {
-+    pname = "ember-nvim";
-+    version = "0-unstable-2026-05-13";
-+    src = fetchFromGitHub {
-+      owner = "ember-theme";
-+      repo = "nvim";
-+      rev = "7365b8dede43a82ed1df741275b75333422e5402";
-+      hash = "sha256-JJct0gFQYYTVamgxjvIxk3IgqsTB8PdU1tGyQYeJWdQ=";
-+    };
-+    meta.homepage = "https://github.com/ember-theme/nvim/";
-+    meta.license = getLicenseFromSpdxId "MIT";
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   emmet-vim = buildVimPlugin {
-     pname = "emmet-vim";
-     version = "0-unstable-2026-03-24";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index aa0ff553697b..62b60bd3b187 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -400,6 +400,7 @@ https://github.com/elixir-tools/elixir-tools.nvim/,,
- https://github.com/elmcast/elm-vim/,,
- https://github.com/dmix/elvish.vim/,,
- https://github.com/embark-theme/vim/,,embark-vim
-+https://github.com/ember-theme/nvim/,,ember-nvim
- https://github.com/mattn/emmet-vim/,,
- https://github.com/vim-scripts/emodeline/,,
- https://github.com/ovk/endec.nvim/,,
+GitHub: https://github.com/NixOS/nixpkgs/pull/531821
+base-commit: da8e7ca876ddc4875bef5938a0b4484cd30d14dd
