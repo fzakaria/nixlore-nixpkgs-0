@@ -1,252 +1,418 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/38] cpupower-gui: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:53 +0000
-Message-ID: <532002.patch.059fdf48da58@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/38] input-remapper: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:54 +0000
+Message-ID: <532002.patch.a48f69729ffd@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/059fdf48da58801b190c208beb09ef0d97a9b983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/a48f69729ffda90bf205eb4f9462dc39a2d6b079
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5b219f4aca472522ea2aa169c68c6c5f88ddfdfb)
+(cherry picked from commit edf28f2d92486610f56e52ec983c5bf7c660979f)
 ---
- pkgs/by-name/cp/cpupower-gui/package.nix      | 102 ++++++++++++++++++
- .../linux/cpupower-gui/default.nix            | 102 ------------------
+ pkgs/by-name/in/input-remapper/package.nix    | 185 ++++++++++++++++++
+ .../inputmethods/input-remapper/default.nix   | 185 ------------------
  pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 102 insertions(+), 104 deletions(-)
- create mode 100644 pkgs/by-name/cp/cpupower-gui/package.nix
- delete mode 100644 pkgs/os-specific/linux/cpupower-gui/default.nix
+ 3 files changed, 185 insertions(+), 187 deletions(-)
+ create mode 100644 pkgs/by-name/in/input-remapper/package.nix
+ delete mode 100644 pkgs/tools/inputmethods/input-remapper/default.nix
 
-diff --git a/pkgs/by-name/cp/cpupower-gui/package.nix b/pkgs/by-name/cp/cpupower-gui/package.nix
+diff --git a/pkgs/by-name/in/input-remapper/package.nix b/pkgs/by-name/in/input-remapper/package.nix
 new file mode 100644
-index 000000000000..b823fdb21359
+index 000000000000..3b7a60156f8e
 --- /dev/null
-+++ b/pkgs/by-name/cp/cpupower-gui/package.nix
-@@ -0,0 +1,102 @@
++++ b/pkgs/by-name/in/input-remapper/package.nix
+@@ -0,0 +1,185 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  appstream-glib,
-+  desktop-file-utils,
-+  gettext,
-+  glib,
-+  gobject-introspection,
-+  gtk3,
-+  hicolor-icon-theme,
-+  libappindicator,
-+  libhandy,
-+  meson,
-+  pkg-config,
 +  wrapGAppsHook3,
++  gettext,
++  gtk3,
++  glib,
++  dbus,
++  gobject-introspection,
++  xmodmap,
++  procps,
++  gtksourceview4,
++  bash,
++  udevCheckHook,
++  versionCheckHook,
++  nixosTests,
++  # Change the default log level to debug for easier debugging of package issues
++  withDebugLogLevel ? false,
++  # Xmodmap is an optional dependency
++  # If you use Xmodmap to set keyboard mappings (or your DE does)
++  # it is required to correctly map keys
++  withXmodmap ? true,
++  # Some tests are flakey under high CPU load and could cause intermittent
++  # failures when building. Override this to true to run tests anyway
++  # See upstream issue: https://github.com/sezanzeb/input-remapper/issues/306
++  withDoCheck ? false,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "cpupower-gui";
-+  version = "1.0.0";
-+
-+  # This packages doesn't have a setup.py
-+  pyproject = false;
++let
++  maybeXmodmap = lib.optional withXmodmap xmodmap;
++in
++(python3Packages.buildPythonApplication rec {
++  pname = "input-remapper";
++  version = "2.2.0";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "vagnum08";
-+    repo = "cpupower-gui";
-+    tag = "v${version}";
-+    sha256 = "05lvpi3wgyi741sd8lgcslj8i7yi3wz7jwl7ca3y539y50hwrdas";
++    owner = "sezanzeb";
++    repo = "input-remapper";
++    tag = version;
++    hash = "sha256-MZO40Y8ym/lwHB8PETdtByAJb/UMMM6pRAAgAYao8UI=";
 +  };
 +
-+  patches = [
-+    # Fix build with 0.61, can be removed on next update
-+    # https://hydra.nixos.org/build/171052557/nixlog/1
-+    (fetchpatch {
-+      url = "https://github.com/vagnum08/cpupower-gui/commit/97f8ac02fe33e412b59d3f3968c16a217753e74b.patch";
-+      sha256 = "XYnpm03kq8JLMjAT73BMCJWlzz40IAuHESm715VV6G0=";
-+    })
-+    # Fixes https://github.com/vagnum08/cpupower-gui/issues/86
-+    (fetchpatch {
-+      url = "https://github.com/vagnum08/cpupower-gui/commit/22ea668aa4ecf848149ea4c150aa840a25dc6ff8.patch";
-+      sha256 = "sha256-Mri7Af1Y79lt2pvZl4DQSvrqSLIJLIjzyXwMPFEbGVI=";
-+    })
-+  ];
++  postPatch = ''
++    # fix FHS paths
++    substituteInPlace inputremapper/configs/data.py \
++      --replace-fail "/usr/share"  "$out/usr/share"
++  ''
++  + lib.optionalString withDebugLogLevel ''
++    # if debugging
++    substituteInPlace inputremapper/logger.py \
++      --replace-fail "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
++  '';
 +
 +  nativeBuildInputs = [
-+    appstream-glib
-+    desktop-file-utils # needed for update-desktop-database
-+    gettext
-+    glib # needed for glib-compile-schemas
-+    gobject-introspection # need for gtk namespace to be available
-+    hicolor-icon-theme # needed for postinstall script
-+    meson
-+    python3Packages.ninja # TODO: maybe swap out for the non-python package
-+    pkg-config
 +    wrapGAppsHook3
-+    python3Packages.dbus-python
-+    libappindicator
-+    python3Packages.pygobject3
-+    python3Packages.pyxdg
-+  ];
-+
-+  buildInputs = [
-+    glib
++    gettext # needed to build translations
 +    gtk3
-+    libhandy
-+  ];
-+
-+  propagatedBuildInputs = [
-+    python3Packages.dbus-python
-+    libappindicator
++    glib
++    gobject-introspection
 +    python3Packages.pygobject3
-+    python3Packages.pyxdg
++  ]
++  ++ maybeXmodmap;
++
++  dependencies = with python3Packages; [
++    setuptools # needs pkg_resources
++    pygobject3
++    evdev
++    pkgconfig
++    pydantic
++    pydbus
++    gtksourceview4
++    psutil
 +  ];
 +
-+  mesonFlags = [
-+    "-Dsystemddir=${placeholder "out"}/lib/systemd"
++  # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
++  nativeCheckInputs = [
++    udevCheckHook
++    versionCheckHook
++  ]
++  ++ lib.optionals withDoCheck [ python3Packages.psutil ];
++
++  versionCheckProgram = "${placeholder "out"}/bin/input-remapper-control";
++
++  pythonImportsCheck = [
++    "evdev"
++    "inputremapper"
 +  ];
 +
-+  preConfigure = ''
-+    patchShebangs build-aux/meson/postinstall.py
++  postInstall = ''
++    substituteInPlace data/99-input-remapper.rules \
++      --replace-fail 'RUN+="/bin/input-remapper-control' "RUN+=\"$out/bin/input-remapper-control"
++    substituteInPlace data/input-remapper.service \
++      --replace-fail "ExecStart=/usr/bin/input-remapper-service" "ExecStart=$out/bin/input-remapper-service"
++    substituteInPlace data/input-remapper-autoload.desktop \
++      --replace-fail "bash" "${lib.getExe bash}"
++
++    install -m644 -D -t $out/share/applications/ data/*.desktop
++    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
++    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
++    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
++    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
++    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
++    install -m644 -D data/input-remapper.svg $out/share/icons/hicolor/scalable/apps/input-remapper.svg
++    install -m644 -D -t $out/usr/share/input-remapper/ data/*
++
++    # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
++    install -m755 -D -t $out/bin/ bin/input-remapper*
 +  '';
 +
-+  strictDeps = false;
++  # Custom test script, can't use plain pytest / pytestCheckHook
++  # We only run tests in the unit folder, integration tests require UI
++  # To allow tests which access the system and session DBUS to run, we start a dbus session
++  # and bind it to both the system and session buses
++  upstreamCheck = lib.optionalString withDoCheck ''
++    echo "<busconfig>
++      <type>session</type>
++      <listen>unix:tmpdir=$TMPDIR</listen>
++      <listen>unix:path=/build/system_bus_socket</listen>
++      <standard_session_servicedirs/>
++      <policy context=\"default\">
++        <!-- Allow everything to be sent -->
++        <allow send_destination=\"*\" eavesdrop=\"true\"/>
++        <!-- Allow everything to be received -->
++        <allow eavesdrop=\"true\"/>
++        <!-- Allow anyone to own anything -->
++        <allow own=\"*\"/>
++      </policy>
++    </busconfig>" > dbus.cfg
++    PATH=${
++      lib.makeBinPath (
++        [
++          dbus
++          procps
++        ]
++        ++ maybeXmodmap
++      )
++    }:$PATH \
++      USER="$(id -u -n)" \
++      DBUS_SYSTEM_BUS_ADDRESS=unix:path=/build/system_bus_socket \
++      ${dbus}/bin/dbus-run-session --config-file dbus.cfg \
++      python tests/test.py --start-dir unit
++  '';
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++    eval "$upstreamCheck"
++    runHook postInstallCheck
++  '';
++
++  # Nixpkgs 15.9.4.3. When using wrapGAppsHook3 with special derivers you can end up with double wrapped binaries.
 +  dontWrapGApps = true;
 +
-+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
-+
-+  postFixup = ''
-+    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++      --prefix PATH : "${lib.makeBinPath maybeXmodmap}"
++    )
 +  '';
 +
++  passthru.tests = nixosTests.input-remapper;
++
 +  meta = {
-+    description = "Change the frequency limits of your cpu and its governor";
-+    mainProgram = "cpupower-gui";
-+    homepage = "https://github.com/vagnum08/cpupower-gui/";
++    description = "Easy to use tool to change the mapping of your input device buttons";
++    homepage = "https://github.com/sezanzeb/input-remapper";
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ unode ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ LunNova ];
++    mainProgram = "input-remapper-gtk";
 +  };
-+}
-diff --git a/pkgs/os-specific/linux/cpupower-gui/default.nix b/pkgs/os-specific/linux/cpupower-gui/default.nix
++}).overrideAttrs
++  (
++    final: prev: {
++      # Set in an override as buildPythonApplication doesn't yet support
++      # the `final:` arg yet from #119942 'overlay style overridable recursive attributes'
++      # this ensures the rev matches the input src's rev after overriding
++      # See https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/7 for more
++      # discussion
++      postPatch = prev.postPatch or "" + ''
++        # set revision for --version output
++        echo "COMMIT_HASH = '${final.src.rev}'" > inputremapper/commit_hash.py
++      '';
++    }
++  )
+diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
 deleted file mode 100644
-index b823fdb21359..000000000000
---- a/pkgs/os-specific/linux/cpupower-gui/default.nix
+index 3b7a60156f8e..000000000000
+--- a/pkgs/tools/inputmethods/input-remapper/default.nix
 +++ /dev/null
-@@ -1,102 +0,0 @@
+@@ -1,185 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchFromGitHub,
--  fetchpatch,
--  appstream-glib,
--  desktop-file-utils,
--  gettext,
--  glib,
--  gobject-introspection,
--  gtk3,
--  hicolor-icon-theme,
--  libappindicator,
--  libhandy,
--  meson,
--  pkg-config,
 -  wrapGAppsHook3,
+-  gettext,
+-  gtk3,
+-  glib,
+-  dbus,
+-  gobject-introspection,
+-  xmodmap,
+-  procps,
+-  gtksourceview4,
+-  bash,
+-  udevCheckHook,
+-  versionCheckHook,
+-  nixosTests,
+-  # Change the default log level to debug for easier debugging of package issues
+-  withDebugLogLevel ? false,
+-  # Xmodmap is an optional dependency
+-  # If you use Xmodmap to set keyboard mappings (or your DE does)
+-  # it is required to correctly map keys
+-  withXmodmap ? true,
+-  # Some tests are flakey under high CPU load and could cause intermittent
+-  # failures when building. Override this to true to run tests anyway
+-  # See upstream issue: https://github.com/sezanzeb/input-remapper/issues/306
+-  withDoCheck ? false,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "cpupower-gui";
--  version = "1.0.0";
--
--  # This packages doesn't have a setup.py
--  pyproject = false;
+-let
+-  maybeXmodmap = lib.optional withXmodmap xmodmap;
+-in
+-(python3Packages.buildPythonApplication rec {
+-  pname = "input-remapper";
+-  version = "2.2.0";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "vagnum08";
--    repo = "cpupower-gui";
--    tag = "v${version}";
--    sha256 = "05lvpi3wgyi741sd8lgcslj8i7yi3wz7jwl7ca3y539y50hwrdas";
+-    owner = "sezanzeb";
+-    repo = "input-remapper";
+-    tag = version;
+-    hash = "sha256-MZO40Y8ym/lwHB8PETdtByAJb/UMMM6pRAAgAYao8UI=";
 -  };
 -
--  patches = [
--    # Fix build with 0.61, can be removed on next update
--    # https://hydra.nixos.org/build/171052557/nixlog/1
--    (fetchpatch {
--      url = "https://github.com/vagnum08/cpupower-gui/commit/97f8ac02fe33e412b59d3f3968c16a217753e74b.patch";
--      sha256 = "XYnpm03kq8JLMjAT73BMCJWlzz40IAuHESm715VV6G0=";
--    })
--    # Fixes https://github.com/vagnum08/cpupower-gui/issues/86
--    (fetchpatch {
--      url = "https://github.com/vagnum08/cpupower-gui/commit/22ea668aa4ecf848149ea4c150aa840a25dc6ff8.patch";
--      sha256 = "sha256-Mri7Af1Y79lt2pvZl4DQSvrqSLIJLIjzyXwMPFEbGVI=";
--    })
--  ];
+-  postPatch = ''
+-    # fix FHS paths
+-    substituteInPlace inputremapper/configs/data.py \
+-      --replace-fail "/usr/share"  "$out/usr/share"
+-  ''
+-  + lib.optionalString withDebugLogLevel ''
+-    # if debugging
+-    substituteInPlace inputremapper/logger.py \
+-      --replace-fail "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
+-  '';
 -
 -  nativeBuildInputs = [
--    appstream-glib
--    desktop-file-utils # needed for update-desktop-database
--    gettext
--    glib # needed for glib-compile-schemas
--    gobject-introspection # need for gtk namespace to be available
--    hicolor-icon-theme # needed for postinstall script
--    meson
--    python3Packages.ninja # TODO: maybe swap out for the non-python package
--    pkg-config
 -    wrapGAppsHook3
--    python3Packages.dbus-python
--    libappindicator
--    python3Packages.pygobject3
--    python3Packages.pyxdg
--  ];
--
--  buildInputs = [
--    glib
+-    gettext # needed to build translations
 -    gtk3
--    libhandy
--  ];
--
--  propagatedBuildInputs = [
--    python3Packages.dbus-python
--    libappindicator
+-    glib
+-    gobject-introspection
 -    python3Packages.pygobject3
--    python3Packages.pyxdg
+-  ]
+-  ++ maybeXmodmap;
+-
+-  dependencies = with python3Packages; [
+-    setuptools # needs pkg_resources
+-    pygobject3
+-    evdev
+-    pkgconfig
+-    pydantic
+-    pydbus
+-    gtksourceview4
+-    psutil
 -  ];
 -
--  mesonFlags = [
--    "-Dsystemddir=${placeholder "out"}/lib/systemd"
+-  # buildPythonApplication maps nativeCheckInputs to nativeInstallCheckInputs.
+-  nativeCheckInputs = [
+-    udevCheckHook
+-    versionCheckHook
+-  ]
+-  ++ lib.optionals withDoCheck [ python3Packages.psutil ];
+-
+-  versionCheckProgram = "${placeholder "out"}/bin/input-remapper-control";
+-
+-  pythonImportsCheck = [
+-    "evdev"
+-    "inputremapper"
 -  ];
 -
--  preConfigure = ''
--    patchShebangs build-aux/meson/postinstall.py
+-  postInstall = ''
+-    substituteInPlace data/99-input-remapper.rules \
+-      --replace-fail 'RUN+="/bin/input-remapper-control' "RUN+=\"$out/bin/input-remapper-control"
+-    substituteInPlace data/input-remapper.service \
+-      --replace-fail "ExecStart=/usr/bin/input-remapper-service" "ExecStart=$out/bin/input-remapper-service"
+-    substituteInPlace data/input-remapper-autoload.desktop \
+-      --replace-fail "bash" "${lib.getExe bash}"
+-
+-    install -m644 -D -t $out/share/applications/ data/*.desktop
+-    install -m644 -D -t $out/share/polkit-1/actions/ data/input-remapper.policy
+-    install -m644 -D data/99-input-remapper.rules $out/etc/udev/rules.d/99-input-remapper.rules
+-    install -m644 -D data/input-remapper.service $out/lib/systemd/system/input-remapper.service
+-    install -m644 -D data/input-remapper.policy $out/share/polkit-1/actions/input-remapper.policy
+-    install -m644 -D data/inputremapper.Control.conf $out/etc/dbus-1/system.d/inputremapper.Control.conf
+-    install -m644 -D data/input-remapper.svg $out/share/icons/hicolor/scalable/apps/input-remapper.svg
+-    install -m644 -D -t $out/usr/share/input-remapper/ data/*
+-
+-    # Only install input-remapper prefixed binaries, we don't care about deprecated key-mapper ones
+-    install -m755 -D -t $out/bin/ bin/input-remapper*
 -  '';
 -
--  strictDeps = false;
+-  # Custom test script, can't use plain pytest / pytestCheckHook
+-  # We only run tests in the unit folder, integration tests require UI
+-  # To allow tests which access the system and session DBUS to run, we start a dbus session
+-  # and bind it to both the system and session buses
+-  upstreamCheck = lib.optionalString withDoCheck ''
+-    echo "<busconfig>
+-      <type>session</type>
+-      <listen>unix:tmpdir=$TMPDIR</listen>
+-      <listen>unix:path=/build/system_bus_socket</listen>
+-      <standard_session_servicedirs/>
+-      <policy context=\"default\">
+-        <!-- Allow everything to be sent -->
+-        <allow send_destination=\"*\" eavesdrop=\"true\"/>
+-        <!-- Allow everything to be received -->
+-        <allow eavesdrop=\"true\"/>
+-        <!-- Allow anyone to own anything -->
+-        <allow own=\"*\"/>
+-      </policy>
+-    </busconfig>" > dbus.cfg
+-    PATH=${
+-      lib.makeBinPath (
+-        [
+-          dbus
+-          procps
+-        ]
+-        ++ maybeXmodmap
+-      )
+-    }:$PATH \
+-      USER="$(id -u -n)" \
+-      DBUS_SYSTEM_BUS_ADDRESS=unix:path=/build/system_bus_socket \
+-      ${dbus}/bin/dbus-run-session --config-file dbus.cfg \
+-      python tests/test.py --start-dir unit
+-  '';
+-
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-    eval "$upstreamCheck"
+-    runHook postInstallCheck
+-  '';
+-
+-  # Nixpkgs 15.9.4.3. When using wrapGAppsHook3 with special derivers you can end up with double wrapped binaries.
 -  dontWrapGApps = true;
 -
--  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
--
--  postFixup = ''
--    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
+-  preFixup = ''
+-    makeWrapperArgs+=(
+-      "''${gappsWrapperArgs[@]}"
+-      --prefix PATH : "${lib.makeBinPath maybeXmodmap}"
+-    )
 -  '';
 -
+-  passthru.tests = nixosTests.input-remapper;
+-
 -  meta = {
--    description = "Change the frequency limits of your cpu and its governor";
--    mainProgram = "cpupower-gui";
--    homepage = "https://github.com/vagnum08/cpupower-gui/";
+-    description = "Easy to use tool to change the mapping of your input device buttons";
+-    homepage = "https://github.com/sezanzeb/input-remapper";
 -    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ unode ];
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ LunNova ];
+-    mainProgram = "input-remapper-gtk";
 -  };
--}
+-}).overrideAttrs
+-  (
+-    final: prev: {
+-      # Set in an override as buildPythonApplication doesn't yet support
+-      # the `final:` arg yet from #119942 'overlay style overridable recursive attributes'
+-      # this ensures the rev matches the input src's rev after overriding
+-      # See https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293/7 for more
+-      # discussion
+-      postPatch = prev.postPatch or "" + ''
+-        # set revision for --version output
+-        echo "COMMIT_HASH = '${final.src.rev}'" > inputremapper/commit_hash.py
+-      '';
+-    }
+-  )
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41b19343bcb7..24b244f42b49 100644
+index 24b244f42b49..59c3eba66dd1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8136,8 +8136,6 @@ with pkgs;
-     // config.conky or { }
-   );
+@@ -2428,8 +2428,6 @@ with pkgs;
  
--  cpupower-gui = callPackage ../os-specific/linux/cpupower-gui { };
+   infisical = callPackage ../development/tools/infisical { };
+ 
+-  input-remapper = callPackage ../tools/inputmethods/input-remapper { };
 -
-   # Darwin package set
-   #
-   # Even though this is a set of packages not single package, use `callPackage`
+   internetarchive = with python3Packages; toPythonApplication internetarchive;
+ 
+   iocextract = with python3Packages; toPythonApplication iocextract;
