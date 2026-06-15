@@ -1,44 +1,24 @@
-From: "daskladas" <xvzrsm@tutanota.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.fff-nvim: 0.9.3 -> 0.9.4
-Date: Mon, 15 Jun 2026 18:57:04 +0000
-Message-ID: <532056.patch.82cc3b4418a3@nixpkgs.nixlore.dev>
-In-Reply-To: <532056@nixpkgs.nixlore.dev>
-References: <532056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-25.11] dotnet: june 2026 releases
+Date: Mon, 15 Jun 2026 18:58:47 +0000
+Message-ID: <532057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532056/commits/82cc3b4418a3f31edd69c3b93d43fbc8f365827f
-X-GitHub-Login: daskladas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/fff-nvim/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #530349.
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-index fae96fde6b60..b53257ba9dba 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/fff-nvim/default.nix
-@@ -13,18 +13,18 @@
-   writableTmpDirAsHomeHook,
- }:
- let
--  version = "0.9.3";
-+  version = "0.9.4";
-   src = fetchFromGitHub {
-     owner = "dmtrKovalenko";
-     repo = "fff.nvim";
-     tag = "v${version}";
--    hash = "sha256-9k1XWnHzBjy7dABCzZ0yxCHqgX1bsWkkxksLVLDqdmc=";
-+    hash = "sha256-q/RfjfVZMM8RyfOP1o2NjUP6NrOh7D2ribgq5Dvwxkc=";
-   };
-   fff-nvim-lib = rustPlatform.buildRustPackage {
-     pname = "fff-nvim-lib";
-     inherit version src;
- 
--    cargoHash = "sha256-R/w3Km9LTqWQ2NFbwYbTCld72av26BdXtxC/K0sqdlQ=";
-+    cargoHash = "sha256-NmQDTsevfJq6UGfoxaHwEX4+eJZLXebndpFAsbUNvl8=";
- 
-     cargoBuildFlags = [
-       "-p"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532057
+base-commit: 93e179812642ca9d8d4ce40cf4b51a4fa2d2b35a
