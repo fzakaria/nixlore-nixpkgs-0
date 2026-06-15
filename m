@@ -1,53 +1,30 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Marc Bornand" <dev.mbornand@systemb.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: add mBornand as maintainer
-Date: Mon, 15 Jun 2026 22:07:47 +0000
-Message-ID: <532101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: add mBornand as maintainer
+Date: Mon, 15 Jun 2026 22:07:48 +0000
+Message-ID: <532101.patch.e1b6db53021e@nixpkgs.nixlore.dev>
+In-Reply-To: <532101@nixpkgs.nixlore.dev>
+References: <532101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532101/commits/e1b6db53021ef73bb16367242575deacec6ee00f
 X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Add mBornand as maintainer.
-
-I would like to help on librewolf, especially to help review updates.
-
-There is also #532067, so if you think it is to much please give him priority.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532101
-base-commit: 74c0a0f6fa9efa5c314fd99702afd80bff0c0a41
+ pkgs/by-name/li/librewolf-unwrapped/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+index 896157af360f..7acf0e75b074 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+@@ -32,6 +32,7 @@ in
+       dwrege
+       fpletz
+       hythera
++      mBornand
+       thbemme
+     ];
+     platforms = lib.platforms.unix;
