@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] blackfire: 2.29.7 -> 2026.6.0
-Date: Mon, 15 Jun 2026 21:23:28 +0000
-Message-ID: <531913.merged.1781558608@nixpkgs.nixlore.dev>
-In-Reply-To: <531913@nixpkgs.nixlore.dev>
-References: <531913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cartopy: 0.25.0 -> 0.25.0.post2
+Date: Mon, 15 Jun 2026 21:24:30 +0000
+Message-ID: <532016.merged.1781558670@nixpkgs.nixlore.dev>
+In-Reply-To: <532016@nixpkgs.nixlore.dev>
+References: <532016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531913
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532016
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7028ac4bb93b47ca27f1a82f902c45cff683c63a.
+Merged into master as 672a1284ff0ba48b11fdbc0fae76091c445dbde9.
