@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libxi: 1.8.2 -> 1.8.3
-Date: Mon, 15 Jun 2026 22:36:45 +0000
-Message-ID: <532113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxi: 1.8.2 -> 1.8.3
+Date: Mon, 15 Jun 2026 22:36:46 +0000
+Message-ID: <532113.patch.2c00f93635fe@nixpkgs.nixlore.dev>
+In-Reply-To: <532113@nixpkgs.nixlore.dev>
+References: <532113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532113/commits/2c00f93635fe90d2e81d797655e143ff2be6e9ac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #521707.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://lists.x.org/archives/xorg-announce/2026-May/003698.html
+(cherry picked from commit e07e1835f583ad3af59b8a0c5d93fc529bfec2ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532113
-base-commit: fac330f645eaae6a8459baa7b901cf56dced0fe8
+ pkgs/by-name/li/libxi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libxi/package.nix b/pkgs/by-name/li/libxi/package.nix
+index 3cbac22c36f3..0475ba395175 100644
+--- a/pkgs/by-name/li/libxi/package.nix
++++ b/pkgs/by-name/li/libxi/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxi";
+-  version = "1.8.2";
++  version = "1.8.3";
+ 
+   outputs = [
+     "out"
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/lib/libXi-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-0OBVXlPW4hFOq/pEImuhYtJwhQGiXhjZnPs1wJTGwQQ=";
++    hash = "sha256-etYAVvAa9PeGz+k7OncHRHcRYm/I2iY3vscakECbq+U=";
+   };
+ 
+   strictDeps = true;
