@@ -1,33 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "dcdq" <dcdq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit: 1.11.0 -> 1.13.1
-Date: Mon, 15 Jun 2026 17:49:51 +0000
-Message-ID: <529996.r4499758770@nixpkgs.nixlore.dev>
-In-Reply-To: <529996@nixpkgs.nixlore.dev>
-References: <529996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
+Date: Mon, 15 Jun 2026 18:07:07 +0000
+Message-ID: <529621.rc3415557041@nixpkgs.nixlore.dev>
+In-Reply-To: <529621.rc3414002735@nixpkgs.nixlore.dev>
+References: <529621@nixpkgs.nixlore.dev> <529621.rc3414002735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529996#pullrequestreview-4499758770
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#discussion_r3415557041
+X-GitHub-Login: dcdq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
+> @@ -0,0 +1,476 @@
+> [...]
+> +        ];
+> +        wantedBy = [
+> +          "multi-user.target"
+> +        ];
+> +        environment = {
+> +          HOME = "/var/lib/forgejo-runner/${name}";
+> +        }
+> +        // optionalAttrs (instance.isDockerRunner && hasPodman) {
 
-Please amend your commit message to include links to (both) release notes, as per our [pkgs/README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/7f16f486aeb85a3ffef5c514fb59178ddfcbf17a/pkgs/README.md#commit-conventions).
-
-You can copy the following message if you like:
-```
-livekit: 1.11.0 -> 1.13.1
-
-https://github.com/livekit/livekit/releases/tag/v1.12.0
-https://github.com/livekit/livekit/releases/tag/v1.13.1
-```
-
-The change itself looks good, but you left the following two checkboxes unticked:
-
-> - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-> - [ ] Follows the [automation/AI policy].
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+I wish I could remember exactly. The things contributing to the issue were the infix booleans potentially in combination with the docker/podman issue identified here. It was annoying, I was experimenting with the runner in kubernetes and trying nix-snapshotter and similar approaches, beats me its been a while but i had to patch or fork the gitea-actions-runner module to get past it. If it's possible without much trouble to let users set these flags manually, it can only help I think.
