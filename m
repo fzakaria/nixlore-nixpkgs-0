@@ -1,125 +1,141 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/38] remarkable-mouse: migrate to by-name
-Date: Mon, 15 Jun 2026 15:01:52 +0000
-Message-ID: <531983.patch.6427ceea1fad@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/38] termpdfpy: migrate to by-name
+Date: Mon, 15 Jun 2026 15:01:53 +0000
+Message-ID: <531983.patch.9ff118082422@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/6427ceea1fadc52e6092f56b843cb9f2f169ade4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/9ff118082422da0bd342e958c4e61ca21ad507ab
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../remarkable/remarkable-mouse/default.nix   | 39 -------------------
- pkgs/by-name/re/remarkable-mouse/package.nix  | 39 +++++++++++++++++++
+ pkgs/applications/misc/termpdf.py/default.nix | 47 -------------------
+ pkgs/by-name/te/termpdfpy/package.nix         | 47 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 39 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
- create mode 100644 pkgs/by-name/re/remarkable-mouse/package.nix
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/misc/termpdf.py/default.nix
+ create mode 100644 pkgs/by-name/te/termpdfpy/package.nix
 
-diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+diff --git a/pkgs/applications/misc/termpdf.py/default.nix b/pkgs/applications/misc/termpdf.py/default.nix
 deleted file mode 100644
-index f446cac8c610..000000000000
---- a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
+index e565a54542c9..000000000000
+--- a/pkgs/applications/misc/termpdf.py/default.nix
 +++ /dev/null
-@@ -1,39 +0,0 @@
+@@ -1,47 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchFromGitHub,
+-  bibtool,
 -}:
 -
 -python3Packages.buildPythonApplication {
--  pname = "remarkable-mouse";
--  version = "unstable-2024-02-23";
+-  pname = "termpdf.py";
+-  version = "2022-03-28";
+-  format = "setuptools";
 -
 -  src = fetchFromGitHub {
--    owner = "Evidlo";
--    repo = "remarkable_mouse";
--    rev = "05142ef37a8b3f9e350156a14c2dec6844ed0ea8";
--    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
+-    owner = "dsanson";
+-    repo = "termpdf.py";
+-    rev = "e7bd0824cb7d340b8dba7d862e696dba9cb5e5e2";
+-    sha256 = "HLQZBaDoZFVBs4JfJcwhrLx8pxdEI56/iTpUjT5pBhk=";
 -  };
 -
--  pyproject = true;
--  build-system = with python3Packages; [ setuptools ];
+-  propagatedBuildInputs = [
+-    bibtool
+-  ]
+-  ++ (with python3Packages; [
+-    pybtex
+-    pymupdf
+-    pyperclip
+-    roman
+-    pagelabels
+-    pdfrw
+-    pynvim
+-    setuptools
+-  ]);
 -
--  propagatedBuildInputs = with python3Packages; [
--    screeninfo
--    paramiko
--    pynput
--    libevdev
--    tkinter
--  ];
--
--  # no tests
+-  # upstream doesn't contain tests
 -  doCheck = false;
--  pythonImportsCheck = [ "remarkable_mouse" ];
 -
 -  meta = {
--    description = "Program to use a reMarkable as a graphics tablet";
--    homepage = "https://github.com/evidlo/remarkable_mouse";
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.nickhu ];
+-    description = ''
+-      A graphical pdf (and epub, cbz, ...) reader that works
+-      inside the kitty terminal.
+-    '';
+-    mainProgram = "termpdf.py";
+-    homepage = "https://github.com/dsanson/termpdf.py";
+-    maintainers = with lib.maintainers; [ teto ];
+-    license = lib.licenses.mit;
 -  };
 -}
-diff --git a/pkgs/by-name/re/remarkable-mouse/package.nix b/pkgs/by-name/re/remarkable-mouse/package.nix
+diff --git a/pkgs/by-name/te/termpdfpy/package.nix b/pkgs/by-name/te/termpdfpy/package.nix
 new file mode 100644
-index 000000000000..f446cac8c610
+index 000000000000..e565a54542c9
 --- /dev/null
-+++ b/pkgs/by-name/re/remarkable-mouse/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/te/termpdfpy/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
++  bibtool,
 +}:
 +
 +python3Packages.buildPythonApplication {
-+  pname = "remarkable-mouse";
-+  version = "unstable-2024-02-23";
++  pname = "termpdf.py";
++  version = "2022-03-28";
++  format = "setuptools";
 +
 +  src = fetchFromGitHub {
-+    owner = "Evidlo";
-+    repo = "remarkable_mouse";
-+    rev = "05142ef37a8b3f9e350156a14c2dec6844ed0ea8";
-+    hash = "sha256-0X/7SIfSnlEL98fxJBAYrHAkRmdtymqA7xBmVoa5VIw=";
++    owner = "dsanson";
++    repo = "termpdf.py";
++    rev = "e7bd0824cb7d340b8dba7d862e696dba9cb5e5e2";
++    sha256 = "HLQZBaDoZFVBs4JfJcwhrLx8pxdEI56/iTpUjT5pBhk=";
 +  };
 +
-+  pyproject = true;
-+  build-system = with python3Packages; [ setuptools ];
++  propagatedBuildInputs = [
++    bibtool
++  ]
++  ++ (with python3Packages; [
++    pybtex
++    pymupdf
++    pyperclip
++    roman
++    pagelabels
++    pdfrw
++    pynvim
++    setuptools
++  ]);
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    screeninfo
-+    paramiko
-+    pynput
-+    libevdev
-+    tkinter
-+  ];
-+
-+  # no tests
++  # upstream doesn't contain tests
 +  doCheck = false;
-+  pythonImportsCheck = [ "remarkable_mouse" ];
 +
 +  meta = {
-+    description = "Program to use a reMarkable as a graphics tablet";
-+    homepage = "https://github.com/evidlo/remarkable_mouse";
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.nickhu ];
++    description = ''
++      A graphical pdf (and epub, cbz, ...) reader that works
++      inside the kitty terminal.
++    '';
++    mainProgram = "termpdf.py";
++    homepage = "https://github.com/dsanson/termpdf.py";
++    maintainers = with lib.maintainers; [ teto ];
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6bac179f7a65..123be04ab04d 100644
+index 123be04ab04d..e63209d1f27d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1810,8 +1810,6 @@ with pkgs;
+@@ -11258,8 +11258,6 @@ with pkgs;
+     hasktags = haskellPackages.hasktags;
+   };
  
-   pixcat = with python3Packages; toPythonApplication pixcat;
- 
--  remarkable-mouse = callPackage ../applications/misc/remarkable/remarkable-mouse { };
+-  termpdfpy = callPackage ../applications/misc/termpdf.py { };
 -
-   ropgadget = with python3Packages; toPythonApplication ropgadget;
- 
-   scour = with python3Packages; toPythonApplication scour;
+   inherit (callPackage ../applications/networking/cluster/terraform { })
+     mkTerraform
+     terraform_1
