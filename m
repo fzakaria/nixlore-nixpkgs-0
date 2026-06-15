@@ -1,43 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.309.0 -> 0.309.1
-Date: Mon, 15 Jun 2026 22:35:51 +0000
-Message-ID: <532112.patch.07eabf2ff0ad@nixpkgs.nixlore.dev>
-In-Reply-To: <532112@nixpkgs.nixlore.dev>
-References: <532112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] installFonts: move to pkgs/by-name
+Date: Mon, 15 Jun 2026 22:36:27 +0000
+Message-ID: <532094.merged.1781562987@nixpkgs.nixlore.dev>
+In-Reply-To: <532094@nixpkgs.nixlore.dev>
+References: <532094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532112/commits/07eabf2ff0ade8abd4cda1e709de6217c6441108
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532094
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.309.1
----
- pkgs/by-name/ev/evcc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
-index 48da78ebcc5d..90dce900917b 100644
---- a/pkgs/by-name/ev/evcc/package.nix
-+++ b/pkgs/by-name/ev/evcc/package.nix
-@@ -17,16 +17,16 @@
- }:
- 
- let
--  version = "0.309.0";
-+  version = "0.309.1";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = "evcc";
-     tag = version;
--    hash = "sha256-Uyb83sBFNJLRU78Q60Mj3Q6j9Uvrv3unj0kkAdTXePc=";
-+    hash = "sha256-fMWLr8UrwejLlPiPdcs5lLd//81iqvuE5Ia9Ne0d3l4=";
-   };
- 
--  vendorHash = "sha256-95yI/ObkLByzO+BBbACylaNcCrple8MpxY8dKLGqFDE=";
-+  vendorHash = "sha256-lCXIgJuUg5NG8E/iYobGxtvxfTk77Y8ZzVi0GsjbbHw=";
- 
-   commonMeta = {
-     license = lib.licenses.mit;
+Merged into master as 5fa257c88425fe690e71c2ff2bc32e970b750d7e.
