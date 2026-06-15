@@ -1,31 +1,29 @@
-From: "Fernando Ayats" <fayats@bsc.es>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/containers: remove explicit defaults for graphroot and runroot
-Date: Mon, 15 Jun 2026 09:22:33 +0000
-Message-ID: <531937.patch.6c5925dc2c15@nixpkgs.nixlore.dev>
-In-Reply-To: <531937@nixpkgs.nixlore.dev>
-References: <531937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
+Date: Mon, 15 Jun 2026 09:23:20 +0000
+Message-ID: <531744.rc3412373567@nixpkgs.nixlore.dev>
+In-Reply-To: <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev> <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531937/commits/6c5925dc2c151ee3da8fc14d7c668ca31c97a152
-X-GitHub-Login: viperML
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3412373567
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/containers.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    "bin/mirth2"
+> +    "bin/mirth3"
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  # The raw binary @ $bin will need wrapping to get the stdlib @ $lib, but this
+> +  # allows more flexiblity to build one’s own wrapper with a different stdlib.
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 6386a57079f2..3e35887eba62 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -127,8 +127,6 @@ in
- 
-     virtualisation.containers.storage.settings.storage = {
-       driver = lib.mkDefault "overlay";
--      graphroot = lib.mkDefault "/var/lib/containers/storage";
--      runroot = lib.mkDefault "/run/containers/storage";
-     };
- 
-     environment.etc = {
+> allows more flexiblity to build one’s own wrapper with a different stdlib.
+
+suggestion: if this is the goal, then I would suggest to put the `makeWrapper` call in a `postFixup` phase so it can be overridden independently.
