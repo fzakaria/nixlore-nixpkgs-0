@@ -1,15 +1,15 @@
-From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Mon, 15 Jun 2026 11:45:13 +0000
-Message-ID: <524420.reopened.1781523913@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valkey: 9.0.4 -> 9.1.0
+Date: Mon, 15 Jun 2026 12:18:31 +0000
+Message-ID: <524123.c4707837626@nixpkgs.nixlore.dev>
+In-Reply-To: <524123@nixpkgs.nixlore.dev>
+References: <524123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420
-X-GitHub-Login: oskardotglobal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524123#issuecomment-4707837626
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+This broke python3.pkgs.valkey fwiw. Will fetch a patch to resolve.
