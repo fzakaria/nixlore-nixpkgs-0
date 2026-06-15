@@ -1,29 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adrs: 0.7.4 -> 0.7.6
-Date: Mon, 15 Jun 2026 22:01:59 +0000
-Message-ID: <532050.c4712823042@nixpkgs.nixlore.dev>
-In-Reply-To: <532050@nixpkgs.nixlore.dev>
-References: <532050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.formats.configobj: init
+Date: Mon, 15 Jun 2026 22:02:17 +0000
+Message-ID: <531952.rc3416831965@nixpkgs.nixlore.dev>
+In-Reply-To: <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
+References: <531952@nixpkgs.nixlore.dev> <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532050#issuecomment-4712823042
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952#discussion_r3416831965
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DanNixon wants to merge this PR.
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -322,6 +322,16 @@ have a predefined type and string generator already declared under
+>  
+>      The attribute `lib.type.atom` contains the used INI atom.
+>  
+> +  `pkgs.formats.configobj` { }
+> +
+> +  :   A function taking an attribute set with values
+> +
+> +    It returns a set with ConfigObj-specific attributes `type` and `generate`
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: DanNixon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DanNixon is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It looks like the indentation isn't aligned correctly? It should either align with the `:` if this is separate to the definition-list, or it should align with "A function" if it is part of the definition-value.
