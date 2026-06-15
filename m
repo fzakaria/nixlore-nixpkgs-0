@@ -1,132 +1,186 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/38] online-judge-template-g-generator: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:55 +0000
-Message-ID: <532002.patch.90c939faae38@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/38] pandoc-acro: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:56 +0000
+Message-ID: <532002.patch.6dea5dec3e61@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/90c939faae3822fe94d769550ff89adb3adf67a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/6dea5dec3e61d4de9e87fe875a45bc9881a03932
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0747e884ad75a7b42801eb4c8d486083d2bc2ab7)
+(cherry picked from commit 2374a452039f0289199468c680cd629037ba45b5)
 ---
- .../package.nix                               | 42 +++++++++++++++++++
- .../default.nix                               | 42 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 42 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/on/online-judge-template-generator/package.nix
- delete mode 100644 pkgs/tools/misc/online-judge-template-generator/default.nix
+ pkgs/by-name/pa/pandoc-acro/package.nix | 69 +++++++++++++++++++++++++
+ pkgs/tools/misc/pandoc-acro/default.nix | 69 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 69 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-acro/package.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-acro/default.nix
 
-diff --git a/pkgs/by-name/on/online-judge-template-generator/package.nix b/pkgs/by-name/on/online-judge-template-generator/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-acro/package.nix b/pkgs/by-name/pa/pandoc-acro/package.nix
 new file mode 100644
-index 000000000000..1f4592222a88
+index 000000000000..73b6c937ff55
 --- /dev/null
-+++ b/pkgs/by-name/on/online-judge-template-generator/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/pa/pandoc-acro/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchFromGitHub,
++  fetchPypi,
++  pandoc,
++  pandoc-acro,
++  texliveTeTeX,
++  runCommand,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "online-judge-template-generator";
-+  version = "4.8.1";
-+  format = "setuptools";
++let
++  pname = "pandoc-acro";
++  version = "0.10.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "online-judge-tools";
-+    repo = "template-generator";
-+    rev = "v${version}";
-+    sha256 = "sha256-cS1ED1a92fEFqy6ht8UFjxocWIm35IA/VuaPSLsdlqg=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-JMfSQXX+BCGdFQYPFB+r08WRnhT3aXfnBNINROxCUA0=";
 +  };
++in
++python3Packages.buildPythonApplication {
++  format = "setuptools";
++  inherit pname version src;
 +
 +  propagatedBuildInputs = with python3Packages; [
-+    appdirs
-+    beautifulsoup4
-+    colorlog
-+    mako
-+    online-judge-api-client
-+    online-judge-tools
-+    ply
-+    pyyaml
-+    requests
-+    setuptools
-+    toml
++    pandocfilters
++    panflute
 +  ];
 +
-+  # Needs internet to run tests
++  # Something in the tests does not typecheck, but the tool works well.
 +  doCheck = false;
 +
++  passthru.tests.example-doc =
++    let
++      env = {
++        nativeBuildInputs = [
++          pandoc
++          pandoc-acro
++          (texliveTeTeX.withPackages (
++            ps: with ps; [
++              acro
++              translations
++            ]
++          ))
++        ];
++      };
++    in
++    runCommand "pandoc-acro-example-docs" env ''
++      set -euo pipefail
++      exampleFile="${pname}-${version}/tests/example.md"
++      metadataFile="${pname}-${version}/tests/metadata.yaml"
++      tar --extract "--file=${src}" "$exampleFile" "$metadataFile"
++      mkdir $out
++
++      pandoc -F pandoc-acro "$exampleFile" "--metadata-file=$metadataFile" \
++        -T pdf -o $out/example.pdf
++      pandoc -F pandoc-acro  "$exampleFile" "--metadata-file=$metadataFile" \
++        -T txt -o $out/example.txt
++
++      ! grep -q "\+afaik" $out/example.txt
++    '';
++
 +  meta = {
-+    description = "Analyze problems of competitive programming and automatically generate boilerplate";
-+    homepage = "https://github.com/online-judge-tools/template-generator";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sei40kr ];
++    homepage = "https://pypi.org/project/pandoc-acro/";
++    description = "Pandoc filter which manages acronyms in Pandoc flavored Markdown sources";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ tfc ];
++    mainProgram = "pandoc-acro";
 +  };
 +}
-diff --git a/pkgs/tools/misc/online-judge-template-generator/default.nix b/pkgs/tools/misc/online-judge-template-generator/default.nix
+diff --git a/pkgs/tools/misc/pandoc-acro/default.nix b/pkgs/tools/misc/pandoc-acro/default.nix
 deleted file mode 100644
-index 1f4592222a88..000000000000
---- a/pkgs/tools/misc/online-judge-template-generator/default.nix
+index 73b6c937ff55..000000000000
+--- a/pkgs/tools/misc/pandoc-acro/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,69 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  fetchFromGitHub,
+-  fetchPypi,
+-  pandoc,
+-  pandoc-acro,
+-  texliveTeTeX,
+-  runCommand,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "online-judge-template-generator";
--  version = "4.8.1";
--  format = "setuptools";
+-let
+-  pname = "pandoc-acro";
+-  version = "0.10.1";
 -
--  src = fetchFromGitHub {
--    owner = "online-judge-tools";
--    repo = "template-generator";
--    rev = "v${version}";
--    sha256 = "sha256-cS1ED1a92fEFqy6ht8UFjxocWIm35IA/VuaPSLsdlqg=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-JMfSQXX+BCGdFQYPFB+r08WRnhT3aXfnBNINROxCUA0=";
 -  };
+-in
+-python3Packages.buildPythonApplication {
+-  format = "setuptools";
+-  inherit pname version src;
 -
 -  propagatedBuildInputs = with python3Packages; [
--    appdirs
--    beautifulsoup4
--    colorlog
--    mako
--    online-judge-api-client
--    online-judge-tools
--    ply
--    pyyaml
--    requests
--    setuptools
--    toml
+-    pandocfilters
+-    panflute
 -  ];
 -
--  # Needs internet to run tests
+-  # Something in the tests does not typecheck, but the tool works well.
 -  doCheck = false;
 -
+-  passthru.tests.example-doc =
+-    let
+-      env = {
+-        nativeBuildInputs = [
+-          pandoc
+-          pandoc-acro
+-          (texliveTeTeX.withPackages (
+-            ps: with ps; [
+-              acro
+-              translations
+-            ]
+-          ))
+-        ];
+-      };
+-    in
+-    runCommand "pandoc-acro-example-docs" env ''
+-      set -euo pipefail
+-      exampleFile="${pname}-${version}/tests/example.md"
+-      metadataFile="${pname}-${version}/tests/metadata.yaml"
+-      tar --extract "--file=${src}" "$exampleFile" "$metadataFile"
+-      mkdir $out
+-
+-      pandoc -F pandoc-acro "$exampleFile" "--metadata-file=$metadataFile" \
+-        -T pdf -o $out/example.pdf
+-      pandoc -F pandoc-acro  "$exampleFile" "--metadata-file=$metadataFile" \
+-        -T txt -o $out/example.txt
+-
+-      ! grep -q "\+afaik" $out/example.txt
+-    '';
+-
 -  meta = {
--    description = "Analyze problems of competitive programming and automatically generate boilerplate";
--    homepage = "https://github.com/online-judge-tools/template-generator";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ sei40kr ];
+-    homepage = "https://pypi.org/project/pandoc-acro/";
+-    description = "Pandoc filter which manages acronyms in Pandoc flavored Markdown sources";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ tfc ];
+-    mainProgram = "pandoc-acro";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 59c3eba66dd1..187d051be023 100644
+index 187d051be023..87fdc8919833 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1812,8 +1812,6 @@ with pkgs;
+@@ -2803,8 +2803,6 @@ with pkgs;
  
-   ocrmypdf = with python3.pkgs; toPythonApplication ocrmypdf;
+   optimism = callPackage ../applications/blockchains/optimism { };
  
--  online-judge-template-generator = callPackage ../tools/misc/online-judge-template-generator { };
+-  pandoc-acro = callPackage ../tools/misc/pandoc-acro { };
 -
-   online-judge-tools = with python3.pkgs; toPythonApplication online-judge-tools;
+   pandoc-imagine = callPackage ../tools/misc/pandoc-imagine { };
  
-   inherit (ocamlPackages) patdiff;
+   pandoc-include = callPackage ../tools/misc/pandoc-include { };
