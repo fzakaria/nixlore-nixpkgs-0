@@ -1,18 +1,15 @@
-From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ghidra: 12.0.4 -> 12.1.2
-Date: Mon, 15 Jun 2026 16:16:27 +0000
-Message-ID: <522475.c4709961531@nixpkgs.nixlore.dev>
-In-Reply-To: <522475@nixpkgs.nixlore.dev>
-References: <522475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
+Date: Mon, 15 Jun 2026 16:34:10 +0000
+Message-ID: <522410.c4710102423@nixpkgs.nixlore.dev>
+In-Reply-To: <522410@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522475#issuecomment-4709961531
-X-GitHub-Login: tbaldwin-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#issuecomment-4710102423
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You could also open a PR against the light keeper repo. They were relatively responsive in the past
-
-https://github.com/WorksButNotTested/lightkeeper/pull/6
-I opened a PR. Hopefully they will accept it quickly. Can I mark the `wasm` extension as broken since it will not build against 12.1.2?
+Could you please split the changes in the last commit and fixup them to the package and the module one respectively? There's [supposed](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) to be a single commit for each unit
