@@ -1,15 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.fff-nvim: 0.9.3 -> 0.9.4
-Date: Mon, 15 Jun 2026 21:19:43 +0000
-Message-ID: <532056.merged.1781558383@nixpkgs.nixlore.dev>
-In-Reply-To: <532056@nixpkgs.nixlore.dev>
-References: <532056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] python3Packages.plover: fix plover_build_utils for GUI plugins
+Date: Mon, 15 Jun 2026 21:20:32 +0000
+Message-ID: <532085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532056
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 591ef90d4c8cd1c40f937193cf3575371023543b.
+Bot-based backport to `release-26.05`, triggered by a label in #531389.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532085
+base-commit: f5207d83e9c5a1c64ef3c1d198ae9e98acaacd21
