@@ -1,27 +1,27 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ghostunnel: 1.8.4 -> 1.10.0
-Date: Mon, 15 Jun 2026 21:06:08 +0000
-Message-ID: <528177.rc3416564359@nixpkgs.nixlore.dev>
-In-Reply-To: <528177.patch.f394e3ecfd45@nixpkgs.nixlore.dev>
-References: <528177@nixpkgs.nixlore.dev> <528177.patch.f394e3ecfd45@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 21:07:15 +0000
+Message-ID: <528177.rc3416570363@nixpkgs.nixlore.dev>
+In-Reply-To: <528177.patch.bafa3d443e5d@nixpkgs.nixlore.dev>
+References: <528177@nixpkgs.nixlore.dev> <528177.patch.bafa3d443e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528177#discussion_r3416564359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528177#discussion_r3416570363
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ghostunnel.nix b/nixos/modules/services/networking/ghostunnel.nix
-> @@ -192,7 +196,12 @@ let
+> diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
+> @@ -9,16 +9,16 @@
 > [...]
->            };
->            script = concatStringsSep " " (
-> -            [ "${mainCfg.package}/bin/ghostunnel" ]
-> +            [
-> +              "${mainCfg.package}/bin/ghostunnel"
-> +              # ghostunnel's landlock rules don't like reading the CA certs from /etc
-> +              # because they are links to /nix/store, which isn't part of its rules
-> +              "--disable-landlock"
+>      repo = "ghostunnel";
+>      rev = "v${version}";
+> -    hash = "sha256-NnRm1HEdfK6WI5ntilLSwdR2B5czG5CIcMFzl2TzEds=";
+> +    hash = "sha256-BntQCauAgnaiNn31nrVEsHFvQv7zK6D0z/rInbCVTr0=";
+>    };
+>  
+> -  vendorHash = "sha256-vP8OtjpYNMm1KkNfD3pmNrHh3HRy1GkzUbfLKWKhHbo=";
+> +  vendorHash = null;
 
-can we patch the source so that /nix/store is added to landlock rules?
+does it mean that there are no dependencies?
