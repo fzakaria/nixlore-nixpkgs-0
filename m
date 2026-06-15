@@ -1,166 +1,27 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] cm-rgb: migrate to by-name
-Date: Mon, 15 Jun 2026 15:53:14 +0000
-Message-ID: <532002.patch.b4feed683fba@nixpkgs.nixlore.dev>
-In-Reply-To: <532002@nixpkgs.nixlore.dev>
-References: <532002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] fetchFromGitProvider: init from fetchFromGitHub's implementation
+Date: Mon, 15 Jun 2026 15:53:17 +0000
+Message-ID: <531707.rc3414798241@nixpkgs.nixlore.dev>
+In-Reply-To: <531707.rc3414687011@nixpkgs.nixlore.dev>
+References: <531707@nixpkgs.nixlore.dev> <531707.rc3414687011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/b4feed683fbada64a74ab0d282c8f984a29a1e73
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707#discussion_r3414798241
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b6e892ead29e5376e9e656e905eeaa7d226ad1c)
----
- pkgs/by-name/cm/cm-rgb/package.nix   | 59 ++++++++++++++++++++++++++++
- pkgs/tools/system/cm-rgb/default.nix | 59 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 -
- 3 files changed, 59 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/cm/cm-rgb/package.nix
- delete mode 100644 pkgs/tools/system/cm-rgb/default.nix
+> diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
+> @@ -1,81 +1,66 @@
+> [...]
+> -        throw "private token login is only supported for https"
+> -      else
+> -        {
+> -          netrcPhase = ''
+> +        netrcPhase = nullIfNot private (
+> +          lib.throwIfNot (protocol == "https") "private token login is only supported for https" ''
+>              if [ -z "''$${varBase}USERNAME" -o -z "''$${varBase}PASSWORD" ]; then
+>                echo "Error: Private fetchFromGitLab requires the nix building process (nix-daemon in multi user mode) to have the ${varBase}USERNAME and ${varBase}PASSWORD env vars set." >&2
 
-diff --git a/pkgs/by-name/cm/cm-rgb/package.nix b/pkgs/by-name/cm/cm-rgb/package.nix
-new file mode 100644
-index 000000000000..2333e32b0b8c
---- /dev/null
-+++ b/pkgs/by-name/cm/cm-rgb/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  atk,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  udevCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "cm-rgb";
-+  version = "0.3.6";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "gfduszynski";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
-+  };
-+
-+  nativeBuildInputs = [
-+    atk
-+
-+    # Populate GI_TYPELIB_PATH
-+    gobject-introspection
-+    wrapGAppsHook3
-+    udevCheckHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    click
-+    hidapi
-+    psutil
-+    pygobject3
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
-+      > $out/etc/udev/rules.d/60-cm-rgb.rules
-+  '';
-+
-+  meta = {
-+    description = "Control AMD Wraith Prism RGB LEDs";
-+    longDescription = ''
-+      cm-rgb controls AMD Wraith Prism RGB LEDS.
-+
-+      To permit non-root accounts to use this utility on
-+      NixOS, add this package to <literal>services.udev.packages</literal>
-+      in <filename>configuration.nix</filename>.
-+    '';
-+    homepage = "https://github.com/gfduszynski/cm-rgb";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
-deleted file mode 100644
-index 2333e32b0b8c..000000000000
---- a/pkgs/tools/system/cm-rgb/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--  atk,
--  gobject-introspection,
--  wrapGAppsHook3,
--  udevCheckHook,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "cm-rgb";
--  version = "0.3.6";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "gfduszynski";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
--  };
--
--  nativeBuildInputs = [
--    atk
--
--    # Populate GI_TYPELIB_PATH
--    gobject-introspection
--    wrapGAppsHook3
--    udevCheckHook
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    click
--    hidapi
--    psutil
--    pygobject3
--  ];
--
--  postInstall = ''
--    mkdir -p $out/etc/udev/rules.d
--    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
--      > $out/etc/udev/rules.d/60-cm-rgb.rules
--  '';
--
--  meta = {
--    description = "Control AMD Wraith Prism RGB LEDs";
--    longDescription = ''
--      cm-rgb controls AMD Wraith Prism RGB LEDS.
--
--      To permit non-root accounts to use this utility on
--      NixOS, add this package to <literal>services.udev.packages</literal>
--      in <filename>configuration.nix</filename>.
--    '';
--    homepage = "https://github.com/gfduszynski/cm-rgb";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.all;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 898b7e9e97ae..26305fc6c1a1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8093,8 +8093,6 @@ with pkgs;
-   };
-   busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
- 
--  cm-rgb = callPackage ../tools/system/cm-rgb { };
--
-   conky = callPackage ../os-specific/linux/conky (
-     {
-       lua = lua5_4;
+Ah! I overlooked this one. Sure.
