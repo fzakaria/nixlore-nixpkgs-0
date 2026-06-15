@@ -1,35 +1,30 @@
 From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yvnth
-Date: Mon, 15 Jun 2026 22:14:53 +0000
-Message-ID: <532104.patch.3efefab24fad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tombi: add yvnth as maintainer
+Date: Mon, 15 Jun 2026 22:14:54 +0000
+Message-ID: <532104.patch.9011f88fe4d8@nixpkgs.nixlore.dev>
 In-Reply-To: <532104@nixpkgs.nixlore.dev>
 References: <532104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532104/commits/3efefab24fad46feb3edcebfbb5cebae25ee39be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532104/commits/9011f88fe4d89ae0466c147e3f9c8f27245eb256
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/to/tombi/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 630ade480827..a7b732e4b09f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30725,6 +30725,12 @@
-     githubId = 65394961;
-     name = "Yves Straten";
+diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
+index 822be4dda1d9..b83b2178fbf9 100644
+--- a/pkgs/by-name/to/tombi/package.nix
++++ b/pkgs/by-name/to/tombi/package.nix
+@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       faukah
+       psibi
++      yvnth
+     ];
+     mainProgram = "tombi";
    };
-+  yvnth = {
-+    email = "yashupress@gmail.com";
-+    github = "yvnth";
-+    githubId = 201552597;
-+    name = "Yashwanth Prasannakumar";
-+  };
-   yzx9 = {
-     email = "yuan.zx@outlook.com";
-     github = "yzx9";
