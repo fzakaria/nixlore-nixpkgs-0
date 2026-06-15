@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Reynald Affeldt" <reynald.affeldt@aist.go.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] rocqPackages.mathcomp-analysis: update dependencies
-Date: Mon, 15 Jun 2026 08:47:58 +0000
-Message-ID: <531927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.mathcomp-analysis: update dependencies
+Date: Mon, 15 Jun 2026 08:47:59 +0000
+Message-ID: <531927.patch.d517856ea1d6@nixpkgs.nixlore.dev>
+In-Reply-To: <531927@nixpkgs.nixlore.dev>
+References: <531927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531927/commits/d517856ea1d6c71fd2f5e35e1e3ae6dcb0eb993f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530989.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8e376c4fbecc60bac12f89dbdfb8bca869bb6100)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531927
-base-commit: 8e56d8bdaf6aa0ba60a3b81a7e30a2cad19817ec
+ pkgs/development/coq-modules/mathcomp-analysis/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 0df390b8a9ee..3b366df94276 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -84,7 +84,10 @@ let
+     "classical" = [ ];
+     "reals" = [ "classical" ];
+     "experimental-reals" = [ "reals" ];
+-    "analysis" = [ "reals" ];
++    "analysis" = [
++      "reals"
++      "real-closed"
++    ];
+     "reals-stdlib" = [ "reals" ];
+     "analysis-stdlib" = [
+       "analysis"
