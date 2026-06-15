@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202606131 -> 0.1.202606151
-Date: Mon, 15 Jun 2026 15:04:47 +0000
-Message-ID: <531984.patch.8225acf6d09f@nixpkgs.nixlore.dev>
-In-Reply-To: <531984@nixpkgs.nixlore.dev>
-References: <531984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.valkey: fix tests with valkey 9.1.0
+Date: Mon, 15 Jun 2026 15:05:06 +0000
+Message-ID: <531982.c4709319254@nixpkgs.nixlore.dev>
+In-Reply-To: <531982@nixpkgs.nixlore.dev>
+References: <531982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531984/commits/8225acf6d09fa6af795edabf7d49f2126950661e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531982#issuecomment-4709319254
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202606131...v0.1.202606151
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202606151
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index d1dbede3737d..7c94104281fb 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202606131";
-+  version = "0.1.202606151";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QPaaJ+yeRC2CYsUNTwBrqZStJ/+BxfYG0xteo+iYV/Y=";
-+    hash = "sha256-mlh2kTJ/u6jdtR8+etx+zbaFC1P5kE7x+1JAiSPR4bk=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Eval failure is not related to this PR. Weblate update apparently broke it?
