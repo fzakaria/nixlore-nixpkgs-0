@@ -1,49 +1,78 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/27] cosmic-settings-daemon: 1.0.13 -> 1.0.16
+Subject: [PATCH 02/10] python3Packages.translate-toolkit: 3.19.5 -> 3.19.10
 Date: Mon, 15 Jun 2026 13:57:24 +0000
-Message-ID: <531964.patch.277b6ad34843@nixpkgs.nixlore.dev>
-In-Reply-To: <531964@nixpkgs.nixlore.dev>
-References: <531964@nixpkgs.nixlore.dev>
+Message-ID: <531965.patch.134d51630ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <531965@nixpkgs.nixlore.dev>
+References: <531965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531964/commits/277b6ad3484343362f48ab30eee2186a5d6bc703
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965/commits/134d51630ec8ef87f1ebcd713db218df203e3419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 914154f66d60400b7860e7c293c05482c97f33bd)
----
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/translate/translate/compare/3.19.5...3.19.10
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index ce5c26914cce..00c546752bc5 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -16,14 +16,14 @@
+Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.19.10.html
+(cherry picked from commit 478109bb6c1e956612d9a9f7c90010b1b075120d)
+---
+ .../python-modules/translate-toolkit/default.nix   | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
+index 28e64d4cb293..e5f603b78ba6 100644
+--- a/pkgs/development/python-modules/translate-toolkit/default.nix
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -29,18 +29,19 @@
+   addBinToPathHook,
+   pytest-xdist,
+   gettext,
++  syrupy,
+ }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
--  version = "1.0.13";
-+  version = "1.0.16";
+ buildPythonPackage (finalAttrs: {
+   pname = "translate-toolkit";
+-  version = "3.19.5";
++  version = "3.19.10";
+   pyproject = true;
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-settings-daemon";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-CKJcVYLuLJNqvmgDM+ugVojgzmG7WAVEAGmEkUyTs3c=";
-+    hash = "sha256-A+nOAadFWU+KRW54dP2WW6P6fabIs4z1AqC37LSZjUI=";
+     owner = "translate";
+     repo = "translate";
+     tag = finalAttrs.version;
+-    hash = "sha256-NJuhkJyXfGO2iwvcHUrfMZi55t1+89RN6jEIxHk8mcs=";
++    hash = "sha256-bDvj+zTD15bCr8xA+ovKWEMabC4xB9Jsdz66RYtdaBU=";
    };
  
-   postPatch = ''
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/share/themes/adw-gtk3' '${adw-gtk3}/share/themes/adw-gtk3'
-   '';
+   build-system = [ setuptools-scm ];
+@@ -50,6 +51,8 @@ buildPythonPackage (finalAttrs: {
+     unicode-segmentation-rs
+   ];
  
--  cargoHash = "sha256-pvoCqFvMVqNTfdU5WidGijfFNsC9i2XNuNV33F8aKZw=";
-+  cargoHash = "sha256-bz+JasI3WE30sKKgjofVO/42Ml4YY9Dw3JxnZmZVQk4=";
++  pythonRelaxDeps = [ "lxml" ];
++
+   optional-dependencies = {
+     chardet = [ charset-normalizer ];
+     fluent = [ fluent-syntax ];
+@@ -69,6 +72,7 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+     addBinToPathHook
+     pytest-xdist
++    syrupy
+     gettext
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+@@ -78,12 +82,6 @@ buildPythonPackage (finalAttrs: {
+     "test_timezones"
+   ];
  
-   separateDebugInfo = true;
-   __structuredAttrs = true;
+-  disabledTestPaths = [
+-    # Require pytest-snapshot but there are no snapshots checked in
+-    "tests/translate/tools/test_pocount.py"
+-    "tests/translate/tools/test_junitmsgfmt.py"
+-  ];
+-
+   pythonImportsCheck = [ "translate" ];
+ 
+   __darwinAllowLocalNetworking = true;
