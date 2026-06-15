@@ -1,29 +1,27 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: add mysql-config dependency
-Date: Thu, 11 Jun 2026 02:57:39 +0000
-Message-ID: <498421.rc3392978796@nixpkgs.nixlore.dev>
-In-Reply-To: <498421.rc3370258214@nixpkgs.nixlore.dev>
-References: <498421@nixpkgs.nixlore.dev> <498421.rc3370258214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zine-ssg: init at 0.11.2
+Date: Mon, 15 Jun 2026 06:31:26 +0000
+Message-ID: <498534.c4705177669@nixpkgs.nixlore.dev>
+In-Reply-To: <498534@nixpkgs.nixlore.dev>
+References: <498534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421#discussion_r3392978796
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498534#issuecomment-4705177669
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dovecot/generic.nix b/pkgs/by-name/do/dovecot/generic.nix
-> @@ -54,7 +55,20 @@
-> [...]
-> +      "$PKG_CONFIG" --cflags mysqlclient
-> +    elif [ "$1" == "--libs" ]; then
-> +      "$PKG_CONFIG" --libs mysqlclient
-> +    else
-> +      echo "fake_mysql_config: unsupported option: $1" >&2
-> +      exit 1
-> +    fi
-> +  '';
+## `nixpkgs-review` result
 
-> Is it possible to patch libmysqlclient for fixing this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I am not aware of a way to do this.
+Command: `nixpkgs-review pr 498534`
+Commit: `78c8399f165794248e01ef3d6fc8351bbbf12855`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zine-ssg
