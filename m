@@ -1,17 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ban.spellright: 3.0.148 -> 3.0.154
-Date: Mon, 15 Jun 2026 20:41:51 +0000
-Message-ID: <531865.r4500990000@nixpkgs.nixlore.dev>
-In-Reply-To: <531865@nixpkgs.nixlore.dev>
-References: <531865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.libnvshmem: default withNccl to nccl.meta.available
+Date: Mon, 15 Jun 2026 20:42:08 +0000
+Message-ID: <532039.c4712261797@nixpkgs.nixlore.dev>
+In-Reply-To: <532039@nixpkgs.nixlore.dev>
+References: <532039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531865#pullrequestreview-4500990000
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532039#issuecomment-4712261797
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532039 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `f666e54eb0991510127c4f74c575c4122e01f4d6`
+
+---
+### `x86_64-linux`
