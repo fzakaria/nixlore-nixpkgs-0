@@ -1,36 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 9.0.4 -> 9.0.5
-Date: Mon, 15 Jun 2026 15:32:18 +0000
-Message-ID: <531975.c4709564698@nixpkgs.nixlore.dev>
-In-Reply-To: <531975@nixpkgs.nixlore.dev>
-References: <531975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlinkhub: 0.7.5 -> 0.8.8
+Date: Mon, 15 Jun 2026 15:32:56 +0000
+Message-ID: <531956.rc3414676452@nixpkgs.nixlore.dev>
+In-Reply-To: <531956.patch.05e54eea8fd7@nixpkgs.nixlore.dev>
+References: <531956@nixpkgs.nixlore.dev> <531956.patch.05e54eea8fd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531975#issuecomment-4709564698
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531956#discussion_r3414676452
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
+> @@ -2,30 +2,43 @@
+> [...]
+> +  ];
+>  
+>    buildInputs = [
+>      udev
+> +    pipewire
+>    ];
+>  
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
-
-Command: `nixpkgs-review pr 531975`
-Commit: [`a3b43c83bc3dc259ee7f99f60168b0b6449277b0`](https://github.com/NixOS/nixpkgs/commit/a3b43c83bc3dc259ee7f99f60168b0b6449277b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3b43c83bc3dc259ee7f99f60168b0b6449277b0..pull/531975/head))
-Merge: [`6f3dd50af45bae6872c79c4db3830a60212b9be4`](https://github.com/NixOS/nixpkgs/commit/6f3dd50af45bae6872c79c4db3830a60212b9be4)
-
-Triggered by @Mynacol (26695166)
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/27555801725/attempts/1
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zotero
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- zotero
+```suggestion
+```
+the formatter demands this
