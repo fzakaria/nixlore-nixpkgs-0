@@ -1,43 +1,32 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.social-auth-app-django: 5.8.0 -> 5.9.0
-Date: Mon, 15 Jun 2026 13:57:26 +0000
-Message-ID: <531965.patch.b02188fa0e08@nixpkgs.nixlore.dev>
-In-Reply-To: <531965@nixpkgs.nixlore.dev>
-References: <531965@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/27] cosmic-wallpapers: 1.0.13 -> 1.0.16
+Date: Mon, 15 Jun 2026 13:57:27 +0000
+Message-ID: <531964.patch.2c290b56b0dd@nixpkgs.nixlore.dev>
+In-Reply-To: <531964@nixpkgs.nixlore.dev>
+References: <531964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965/commits/b02188fa0e086777b4919aeb10cf41b4a6ab871c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531964/commits/2c290b56b0dddd6692b5782473ca67530b57ea86
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-app-django/compare/5.8.0...5.9.0
-
-Changelog: https://github.com/python-social-auth/social-app-django/blob/5.9.0/CHANGELOG.md
-(cherry picked from commit 181a52a4999773451cfe8d3cf7bcf507580d3db3)
+(cherry picked from commit c0fd72cc5d019b7d18d78a27d046b95ee10fbd9a)
 ---
- .../python-modules/social-auth-app-django/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-wallpapers/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index 9a0a1c5b85a5..b825aa5fcd14 100644
---- a/pkgs/development/python-modules/social-auth-app-django/default.nix
-+++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+index b6e8c2daa482..e7763090dc3c 100644
+--- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
++++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+@@ -7,7 +7,7 @@
  
- buildPythonPackage rec {
-   pname = "social-auth-app-django";
--  version = "5.8.0";
-+  version = "5.9.0";
-   pyproject = true;
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-wallpapers";
+-  version = "1.0.13";
++  version = "1.0.16";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-app-django";
-     tag = version;
--    hash = "sha256-NAUCA+FMMgY4xMYspiRO5Kt/S2jbSKDRnBxwmATYxKo=";
-+    hash = "sha256-kyiN7HblqN66Slrub2IphCXBBy6UKxd7PbVHkjuHzkI=";
-   };
- 
-   build-system = [ setuptools ];
