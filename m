@@ -1,48 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.httpx2: 2.3.0 -> 2.4.0
-Date: Mon, 15 Jun 2026 15:14:41 +0000
-Message-ID: <531987.patch.15ad0c06216d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.valkey: fix valkey 9.1 compat
+Date: Mon, 15 Jun 2026 15:14:42 +0000
+Message-ID: <531987.patch.28e20e77fc51@nixpkgs.nixlore.dev>
 In-Reply-To: <531987@nixpkgs.nixlore.dev>
 References: <531987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531987/commits/15ad0c06216db71aa97ba1ec1732711c7cad3a89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531987/commits/28e20e77fc5109649ddd16d7ad5aa459dba93186
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydantic/httpx2/blob/v2.4.0/src/httpx2/CHANGELOG.md
 ---
- pkgs/development/python-modules/httpx2/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/valkey/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/httpx2/default.nix b/pkgs/development/python-modules/httpx2/default.nix
-index 9e73b584f276..f27315046788 100644
---- a/pkgs/development/python-modules/httpx2/default.nix
-+++ b/pkgs/development/python-modules/httpx2/default.nix
-@@ -29,7 +29,6 @@
-   # tests
-   chardet,
-   pytestCheckHook,
--  pytest-httpbin,
-   pytest-trio,
-   trustme,
-   uvicorn,
-@@ -40,14 +39,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "httpx2";
--  version = "2.3.0";
-+  version = "2.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "httpx2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cW6meHx6VBMz5r/lXCKKK7Sq4e2nk+n1A5YTNtR2kB4=";
-+    hash = "sha256-T5As4cdZRHkWszzaDZX8G8Z35TkaBsB/oy92FtOhuBY=";
+diff --git a/pkgs/development/python-modules/valkey/default.nix b/pkgs/development/python-modules/valkey/default.nix
+index 5674542e9016..dcccacb7d569 100644
+--- a/pkgs/development/python-modules/valkey/default.nix
++++ b/pkgs/development/python-modules/valkey/default.nix
+@@ -40,11 +40,20 @@ buildPythonPackage rec {
    };
  
-   postPatch = ''
+   patches = [
++    # valkey 9.0 compat
+     (fetchpatch {
+-      # valkey 9.0 compat
+       url = "https://github.com/valkey-io/valkey-py/commit/c01505e547f614f278b882a016557b6ed652bb9f.patch";
+       hash = "sha256-rvA65inIioqdc+QV4KaaUv1I/TMZUq0TWaFJcJiy8NU=";
+     })
++    # valkey 9.1 compat
++    (fetchpatch {
++      url = "https://github.com/valkey-io/valkey-py/commit/df5c44903dc8e2dda733e5576324ba0ff8c4c6a0.patch";
++      hash = "sha256-0wsWuaOYWBgf6BjlJuciZYRbugYfchTU2khQX7rtRJg=";
++    })
++    (fetchpatch {
++      url = "https://github.com/valkey-io/valkey-py/commit/046c7fb9e8260c2d69d05141b1519903c4e40efe.patch";
++      hash = "sha256-/yN1y0hbmBR6o6ab4h0qkn/qhU6jASOIeqWhxUi5w/I=";
++    })
+   ];
+ 
+   build-system = [ setuptools ];
