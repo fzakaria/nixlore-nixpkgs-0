@@ -1,43 +1,44 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.social-auth-core: 4.8.5 -> 4.9.1
-Date: Mon, 15 Jun 2026 13:57:25 +0000
-Message-ID: <531965.patch.eebbedf27293@nixpkgs.nixlore.dev>
-In-Reply-To: <531965@nixpkgs.nixlore.dev>
-References: <531965@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/27] cosmic-term: 1.0.13 -> 1.0.16
+Date: Mon, 15 Jun 2026 13:57:26 +0000
+Message-ID: <531964.patch.f34ce24466d7@nixpkgs.nixlore.dev>
+In-Reply-To: <531964@nixpkgs.nixlore.dev>
+References: <531964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965/commits/eebbedf27293edc23c83d7191470da4a466ffafb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531964/commits/f34ce24466d71a08d3dedcac5c08d983916c06d1
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-social-auth/social-core/compare/4.8.5...4.9.1
-
-Changelog: https://github.com/python-social-auth/social-core/blob/4.9.1/CHANGELOG.md
-(cherry picked from commit fb9c3e09b4627fdb373cb07088d74e2680a0f2c9)
+(cherry picked from commit 19dd18994fb6ca7723f14f77963e70da5a53cb2d)
 ---
- pkgs/development/python-modules/social-auth-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-term/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
-index edc2f91a3db4..a4b893b5e62c 100644
---- a/pkgs/development/python-modules/social-auth-core/default.nix
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+index 1ecda5b66cc5..168b9b41beeb 100644
+--- a/pkgs/by-name/co/cosmic-term/package.nix
++++ b/pkgs/by-name/co/cosmic-term/package.nix
+@@ -15,17 +15,17 @@
  
- buildPythonPackage rec {
-   pname = "social-auth-core";
--  version = "4.8.5";
-+  version = "4.9.1";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-term";
+-  version = "1.0.13";
++  version = "1.0.16";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-core";
-     tag = version;
--    hash = "sha256-hYqfahjeNRpfpnNdDRTF9VPaoUh5R+nMDM3frvRI5Nw=";
-+    hash = "sha256-HIRqueDoT5MiK5wYto1/MhZOJVBGUdsHma/klOyVHtM=";
+     owner = "pop-os";
+     repo = "cosmic-term";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-AG/yQg9LNmbB2K0SWAl2DEIcphdihEVhMBeIx3i76tk=";
++    hash = "sha256-nDTDGtaGRW0JM48/tbWO/NK1WhGkPwlsqfWrDGvFE9A=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  cargoHash = "sha256-AYByonKIZWfNdaRIWijAv/8KUcO114hbZRH7Dx/MId8=";
++  cargoHash = "sha256-0W1TU1NIcV9fx/vgKpPLqLO1fcdtbZX5Ds1uQWGJ2C8=";
+ 
+   separateDebugInfo = true;
+   __structuredAttrs = true;
