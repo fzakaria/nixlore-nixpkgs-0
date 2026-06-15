@@ -1,17 +1,27 @@
-From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zennotes-desktop: init at 2.3.0
-Date: Mon, 15 Jun 2026 09:23:48 +0000
-Message-ID: <531832.rc3412376086@nixpkgs.nixlore.dev>
-In-Reply-To: <531832.rc3411145576@nixpkgs.nixlore.dev>
-References: <531832@nixpkgs.nixlore.dev> <531832.rc3411145576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zk: 0.15.4 -> 0.15.5
+Date: Mon, 15 Jun 2026 09:34:49 +0000
+Message-ID: <531850.c4706520000@nixpkgs.nixlore.dev>
+In-Reply-To: <531850@nixpkgs.nixlore.dev>
+References: <531850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531832#discussion_r3412376086
-X-GitHub-Login: Zirconium419122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531850#issuecomment-4706520000
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zennotes-desktop/release-data.json b/pkgs/by-name/ze/zennotes-desktop/release-data.json
+## `nixpkgs-review` result
 
-That would be great. Everything else looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531850`
+Commit: `956c381f30ad0682faac8c834ca44ff8bae522e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zk
