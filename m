@@ -1,54 +1,56 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.valkey: fix tests with valkey 9.1.0
-Date: Mon, 15 Jun 2026 15:00:44 +0000
-Message-ID: <531982.patch.92c9e62f1b73@nixpkgs.nixlore.dev>
-In-Reply-To: <531982@nixpkgs.nixlore.dev>
-References: <531982@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/38] various: migrate to by-name
+Date: Mon, 15 Jun 2026 15:01:49 +0000
+Message-ID: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531982/commits/92c9e62f1b736c8964b0c00a044968d1938c2b77
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/valkey/default.nix          | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+Should be 0 rebuilds!
 
-diff --git a/pkgs/development/python-modules/valkey/default.nix b/pkgs/development/python-modules/valkey/default.nix
-index 5674542e9016..e1c56cddc788 100644
---- a/pkgs/development/python-modules/valkey/default.nix
-+++ b/pkgs/development/python-modules/valkey/default.nix
-@@ -45,6 +45,11 @@ buildPythonPackage rec {
-       url = "https://github.com/valkey-io/valkey-py/commit/c01505e547f614f278b882a016557b6ed652bb9f.patch";
-       hash = "sha256-rvA65inIioqdc+QV4KaaUv1I/TMZUq0TWaFJcJiy8NU=";
-     })
-+    (fetchpatch {
-+      # valkey 9.1.0 compat
-+      url = "https://github.com/valkey-io/valkey-py/commit/046c7fb9e8260c2d69d05141b1519903c4e40efe.patch";
-+      hash = "sha256-/yN1y0hbmBR6o6ab4h0qkn/qhU6jASOIeqWhxUi5w/I=";
-+    })
-   ];
- 
-   build-system = [ setuptools ];
-@@ -103,7 +108,18 @@ buildPythonPackage rec {
-     "test_valkey_from_pool"
-   ];
- 
--  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+  disabledTestPaths = [
-+    # The test hook runs Valkey without any modules loaded.
-+    "tests/test_asyncio/test_bloom.py"
-+    "tests/test_asyncio/test_json.py"
-+    "tests/test_asyncio/test_search.py"
-+    "tests/test_asyncio/test_timeseries.py"
-+    "tests/test_bloom.py"
-+    "tests/test_json.py"
-+    "tests/test_search.py"
-+    "tests/test_timeseries.py"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     # AttributeError: Can't get local object 'TestMultiprocessing.test_valkey_client.<locals>.target'
-     "tests/test_multiprocessing.py"
-   ];
+Followup to https://github.com/NixOS/nixpkgs/pull/428097, which did not move the files yet.
+
+`termpdfpy` was the only package where the dirname (`termpdf.py`) didn't match the package attr name.
+
+`rednotebook` and `mu-repo` have already been migrated by others.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531983
+base-commit: c30d3456ec51e510e957adc1e87a1ce645e01bd8
