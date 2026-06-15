@@ -1,50 +1,67 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giflib: suppress missing symbol error on Darwin
-Date: Mon, 15 Jun 2026 13:27:05 +0000
-Message-ID: <531959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giflib: suppress missing symbol error on Darwin
+Date: Mon, 15 Jun 2026 13:27:06 +0000
+Message-ID: <531959.patch.1363f8e04535@nixpkgs.nixlore.dev>
+In-Reply-To: <531959@nixpkgs.nixlore.dev>
+References: <531959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531959/commits/1363f8e04535d27233fc0e54a76366733fcbd733
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-giflib fails to build due to a missing symbol in libutil.dylib. The included patch is based on the discussion in the upstream bug. Unfortunately, the problem is being blamed on the toolchain, so I don’t know whether or when this will be fixed upstream. In the meantime, I’m vendoring a patch to fix the build in Nixpkgs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+giflib fails to build due to a missing symbol in libutil.dylib. The
+included patch is based on the discussion in the upstream bug.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531959
-base-commit: de5f8585f0e07a4fa649cedb89e00fe2aa445897
+ ...ess-undefined-symbol-error-on-Darwin.patch | 25 +++++++++++++++++++
+ pkgs/by-name/gi/giflib/package.nix            |  3 +++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/gi/giflib/0001-Suppress-undefined-symbol-error-on-Darwin.patch
+
+diff --git a/pkgs/by-name/gi/giflib/0001-Suppress-undefined-symbol-error-on-Darwin.patch b/pkgs/by-name/gi/giflib/0001-Suppress-undefined-symbol-error-on-Darwin.patch
+new file mode 100644
+index 000000000000..461f4d06512a
+--- /dev/null
++++ b/pkgs/by-name/gi/giflib/0001-Suppress-undefined-symbol-error-on-Darwin.patch
+@@ -0,0 +1,25 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Sun, 14 Jun 2026 10:49:22 -0400
++Subject: [PATCH] Suppress undefined symbol error on Darwin
++
++---
++ Makefile | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/Makefile b/Makefile
++index f347162..720bffa 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -133,7 +133,7 @@ libgif.a: $(OBJECTS) $(HEADERS)
++ 
++ $(LIBUTILSO): $(UOBJECTS) $(UHEADERS)
++ ifeq ($(UNAME), Darwin)
++-	$(CC) $(CFLAGS) -dynamiclib -current_version $(LIBVER) $(UOBJECTS) -o $(LIBUTILSO)
+++	$(CC) $(CFLAGS) -dynamiclib -current_version $(LIBVER) $(UOBJECTS) -Wl,-U,_GifErrorString -o $(LIBUTILSO)
++ else
++ 	$(CC) $(CFLAGS) $(CPPLAGS) -shared $(LDFLAGS) -Wl,-soname -Wl,$(LIBUTILSOMAJOR) -o $(LIBUTILSO) $(UOBJECTS)
++ endif
++-- 
++2.54.0
++
+diff --git a/pkgs/by-name/gi/giflib/package.nix b/pkgs/by-name/gi/giflib/package.nix
+index b2142aa2869f..1fa7deb61a00 100644
+--- a/pkgs/by-name/gi/giflib/package.nix
++++ b/pkgs/by-name/gi/giflib/package.nix
+@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   patches = [
++    # Fix missing symbol error on Darwin when linking libutil.dylib.
++    # Based on discussion in https://sourceforge.net/p/giflib/bugs/189/.
++    ./0001-Suppress-undefined-symbol-error-on-Darwin.patch
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isMinGW [
+     # Build dll libraries.
