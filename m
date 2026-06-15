@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] yarn-berry-fetcher: 1.2.3 -> 1.3.0
-Date: Mon, 15 Jun 2026 21:48:08 +0000
-Message-ID: <531275.merged.1781560088@nixpkgs.nixlore.dev>
-In-Reply-To: <531275@nixpkgs.nixlore.dev>
-References: <531275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.6.0 -> 2026.6.5
+Date: Mon, 15 Jun 2026 21:55:57 +0000
+Message-ID: <531296.merged.1781560557@nixpkgs.nixlore.dev>
+In-Reply-To: <531296@nixpkgs.nixlore.dev>
+References: <531296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531275
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531296
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 301b35c72d154da04a71ad497677f792b185eda0.
+Merged into master as b2caf84f3bdfe08c49c587e1fce7d28301f1def2.
