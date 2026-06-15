@@ -1,227 +1,209 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/38] cve-bin-tool: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:24 +0000
-Message-ID: <531983.patch.eee73dc65ba5@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/38] nitrokey-app2: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:25 +0000
+Message-ID: <531983.patch.90e651958e77@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/eee73dc65ba509d793591a04ee41861904aba7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/90e651958e773155b329c0460be6dd12b8ffbe5b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cv/cve-bin-tool/package.nix     | 90 ++++++++++++++++++++
- pkgs/tools/security/cve-bin-tool/default.nix | 90 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 90 insertions(+), 92 deletions(-)
- create mode 100644 pkgs/by-name/cv/cve-bin-tool/package.nix
- delete mode 100644 pkgs/tools/security/cve-bin-tool/default.nix
+ pkgs/by-name/ni/nitrokey-app2/package.nix     | 81 +++++++++++++++++++
+ pkgs/tools/security/nitrokey-app2/default.nix | 81 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 81 insertions(+), 83 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nitrokey-app2/package.nix
+ delete mode 100644 pkgs/tools/security/nitrokey-app2/default.nix
 
-diff --git a/pkgs/by-name/cv/cve-bin-tool/package.nix b/pkgs/by-name/cv/cve-bin-tool/package.nix
+diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
 new file mode 100644
-index 000000000000..acabb46b2584
+index 000000000000..6dc5284cfe4b
 --- /dev/null
-+++ b/pkgs/by-name/cv/cve-bin-tool/package.nix
-@@ -0,0 +1,90 @@
++++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
++  stdenv,
 +  python3Packages,
 +  fetchFromGitHub,
-+
-+  # runtime-dependencies
-+  google-cloud-sdk,
-+
-+  # tests
-+  versionCheckHook,
++  qt6,
 +}:
 +
++let
++  inherit (qt6)
++    wrapQtAppsHook
++    qtbase
++    qtwayland
++    qtsvg
++    ;
++in
++
 +python3Packages.buildPythonApplication rec {
-+  pname = "cve-bin-tool";
-+  version = "3.4";
++  pname = "nitrokey-app2";
++  version = "2.5.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ossf";
-+    repo = "cve-bin-tool";
++    owner = "Nitrokey";
++    repo = "nitrokey-app2";
 +    tag = "v${version}";
-+    hash = "sha256-pv8XjKjZBUw5FmmUn1dakGeS1uw2xzF3wSIZOYQ2/3c=";
++    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
 +  };
 +
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      aiohttp
-+      beautifulsoup4
-+      brotlipy
-+      cvss
-+      distro
-+      filetype
-+      jinja2
-+      jsonschema
-+      lib4sbom
-+      lib4vex
-+      packageurl-python
-+      packaging
-+      plotly
-+      python-gnupg
-+      pyyaml
-+      requests
-+      rich
-+      rpmfile
-+      setuptools
-+      xmlschema
-+      zipp
-+      zstandard
-+    ]
-+    ++ aiohttp.optional-dependencies.speedups;
-+
-+  optional-dependencies = with python3Packages; {
-+    pdf = [ reportlab ];
-+  };
-+
-+  pythonRemoveDeps = [
-+    # gsutil is only called as a binary at runtime instead of being used as a library
-+    "gsutil"
++  nativeBuildInputs = [
++    wrapQtAppsHook
 +  ];
 +
-+  # don't run pytestCheckHook because it wants to open a sqlite database, access the internet, etc
-+  nativeCheckInputs = [
-+    versionCheckHook
++  buildInputs = [
++    qtbase
 +  ]
-+  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    qtwayland
++    qtsvg
++  ];
++
++  build-system = with python3Packages; [
++    poetry-core
++  ];
++
++  dependencies = with python3Packages; [
++    fido2
++    nitrokey
++    pyside6
++    usb-monitor
++  ];
++
++  pythonRelaxDeps = [ "nitrokey" ];
 +
 +  pythonImportsCheck = [
-+    "cve_bin_tool"
-+    "cve_bin_tool.mismatch_loader"
++    "nitrokeyapp"
 +  ];
 +
-+  # provide gsutil
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ google-cloud-sdk ])
-+  ];
++  postInstall = ''
++    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
++    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
++  '';
++
++  # wrapQtApps only wrapps binary files and normally skips python programs.
++  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
 +
 +  meta = {
-+    description = "CVE Binary Checker Tool";
-+    homepage = "https://github.com/ossf/cve-bin-tool";
-+    changelog = "https://github.com/ossf/cve-bin-tool/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ ];
++    description = "This application allows to manage Nitrokey 3 devices";
++    homepage = "https://github.com/Nitrokey/nitrokey-app2";
++    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      _999eagle
++      panicgh
++    ];
++    mainProgram = "nitrokeyapp";
 +  };
 +}
-diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
+diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
 deleted file mode 100644
-index acabb46b2584..000000000000
---- a/pkgs/tools/security/cve-bin-tool/default.nix
+index 6dc5284cfe4b..000000000000
+--- a/pkgs/tools/security/nitrokey-app2/default.nix
 +++ /dev/null
-@@ -1,90 +0,0 @@
+@@ -1,81 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  python3Packages,
 -  fetchFromGitHub,
--
--  # runtime-dependencies
--  google-cloud-sdk,
--
--  # tests
--  versionCheckHook,
+-  qt6,
 -}:
 -
+-let
+-  inherit (qt6)
+-    wrapQtAppsHook
+-    qtbase
+-    qtwayland
+-    qtsvg
+-    ;
+-in
+-
 -python3Packages.buildPythonApplication rec {
--  pname = "cve-bin-tool";
--  version = "3.4";
+-  pname = "nitrokey-app2";
+-  version = "2.5.2";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    owner = "ossf";
--    repo = "cve-bin-tool";
+-    owner = "Nitrokey";
+-    repo = "nitrokey-app2";
 -    tag = "v${version}";
--    hash = "sha256-pv8XjKjZBUw5FmmUn1dakGeS1uw2xzF3wSIZOYQ2/3c=";
+-    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
 -  };
 -
--  build-system = with python3Packages; [ setuptools ];
--
--  dependencies =
--    with python3Packages;
--    [
--      aiohttp
--      beautifulsoup4
--      brotlipy
--      cvss
--      distro
--      filetype
--      jinja2
--      jsonschema
--      lib4sbom
--      lib4vex
--      packageurl-python
--      packaging
--      plotly
--      python-gnupg
--      pyyaml
--      requests
--      rich
--      rpmfile
--      setuptools
--      xmlschema
--      zipp
--      zstandard
--    ]
--    ++ aiohttp.optional-dependencies.speedups;
--
--  optional-dependencies = with python3Packages; {
--    pdf = [ reportlab ];
--  };
--
--  pythonRemoveDeps = [
--    # gsutil is only called as a binary at runtime instead of being used as a library
--    "gsutil"
+-  nativeBuildInputs = [
+-    wrapQtAppsHook
 -  ];
 -
--  # don't run pytestCheckHook because it wants to open a sqlite database, access the internet, etc
--  nativeCheckInputs = [
--    versionCheckHook
+-  buildInputs = [
+-    qtbase
 -  ]
--  ++ lib.concatAttrValues optional-dependencies;
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    qtwayland
+-    qtsvg
+-  ];
+-
+-  build-system = with python3Packages; [
+-    poetry-core
+-  ];
+-
+-  dependencies = with python3Packages; [
+-    fido2
+-    nitrokey
+-    pyside6
+-    usb-monitor
+-  ];
+-
+-  pythonRelaxDeps = [ "nitrokey" ];
 -
 -  pythonImportsCheck = [
--    "cve_bin_tool"
--    "cve_bin_tool.mismatch_loader"
+-    "nitrokeyapp"
 -  ];
 -
--  # provide gsutil
--  makeWrapperArgs = [
--    "--prefix"
--    "PATH"
--    ":"
--    (lib.makeBinPath [ google-cloud-sdk ])
--  ];
+-  postInstall = ''
+-    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
+-    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
+-  '';
+-
+-  # wrapQtApps only wrapps binary files and normally skips python programs.
+-  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
 -
 -  meta = {
--    description = "CVE Binary Checker Tool";
--    homepage = "https://github.com/ossf/cve-bin-tool";
--    changelog = "https://github.com/ossf/cve-bin-tool/releases/tag/${src.tag}";
--    license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
+-    description = "This application allows to manage Nitrokey 3 devices";
+-    homepage = "https://github.com/Nitrokey/nitrokey-app2";
+-    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      _999eagle
+-      panicgh
+-    ];
+-    mainProgram = "nitrokeyapp";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f58e7bf4ac84..454b3f4d509e 100644
+index 454b3f4d509e..5467ccf744c1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2033,8 +2033,6 @@ with pkgs;
-     ngtcp2 = ngtcp2-gnutls;
-   };
+@@ -11309,8 +11309,6 @@ with pkgs;
  
--  cve-bin-tool = callPackage ../tools/security/cve-bin-tool { };
+   torcs-without-data = callPackage ../by-name/to/torcs/without-data.nix { };
+ 
+-  nitrokey-app2 = callPackage ../tools/security/nitrokey-app2 { };
 -
-   dconf2nix = callPackage ../development/tools/haskell/dconf2nix { };
+   hy = with python3Packages; toPythonApplication hy;
  
-   inherit (callPackages ../applications/networking/p2p/deluge { })
+   ghc-standalone-archive =
