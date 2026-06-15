@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] brave: 1.91.168 -> 1.91.171
-Date: Mon, 15 Jun 2026 06:07:40 +0000
-Message-ID: <531502.merged.1781503660@nixpkgs.nixlore.dev>
-In-Reply-To: <531502@nixpkgs.nixlore.dev>
-References: <531502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mudlet: 4.20.1 -> 4.22.0
+Date: Mon, 15 Jun 2026 06:09:54 +0000
+Message-ID: <531384.c4705051549@nixpkgs.nixlore.dev>
+In-Reply-To: <531384@nixpkgs.nixlore.dev>
+References: <531384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531384#issuecomment-4705051549
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 59a3a73997dbe038cc98d5a6c208ee72729ba918.
+Tried it out, seems to work as expected.
