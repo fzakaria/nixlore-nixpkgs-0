@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/systemd-initrd: skip activation when init= is not a NixOS system
-Date: Mon, 15 Jun 2026 16:25:36 +0000
-Message-ID: <532008.closed.1781540736@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 16:25:38 +0000
+Message-ID: <532008.reopened.1781540738@nixpkgs.nixlore.dev>
 In-Reply-To: <532008@nixpkgs.nixlore.dev>
 References: <532008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
