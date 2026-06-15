@@ -1,17 +1,24 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.61.0 -> 1.63.1
-Date: Mon, 15 Jun 2026 05:08:41 +0000
-Message-ID: <531854.r4494587720@nixpkgs.nixlore.dev>
-In-Reply-To: <531854@nixpkgs.nixlore.dev>
-References: <531854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] easycrypt: 2026.05 -> 2026.06
+Date: Mon, 15 Jun 2026 05:08:46 +0000
+Message-ID: <531880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531854#pullrequestreview-4494587720
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #531160.
 
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531880
+base-commit: 522723bc77d91015e0eea86ba2d2175b8ff42dfe
