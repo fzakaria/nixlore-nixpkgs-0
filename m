@@ -1,161 +1,149 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] gdbgui: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:04 +0000
-Message-ID: <531983.patch.19c199ecf9f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] yakut: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:05 +0000
+Message-ID: <531983.patch.877e629311ff@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/19c199ecf9f3bb1ac4948ef900be828ad389fb0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/877e629311ff58a4ecba08c996f010f9138bd58b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gd/gdbgui/package.nix            | 57 +++++++++++++++++++
- .../development/tools/misc/gdbgui/default.nix | 57 -------------------
+ pkgs/by-name/ya/yakut/package.nix             | 51 +++++++++++++++++++
+ pkgs/development/tools/misc/yakut/default.nix | 51 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 57 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/gd/gdbgui/package.nix
- delete mode 100644 pkgs/development/tools/misc/gdbgui/default.nix
+ 3 files changed, 51 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/ya/yakut/package.nix
+ delete mode 100644 pkgs/development/tools/misc/yakut/default.nix
 
-diff --git a/pkgs/by-name/gd/gdbgui/package.nix b/pkgs/by-name/gd/gdbgui/package.nix
+diff --git a/pkgs/by-name/ya/yakut/package.nix b/pkgs/by-name/ya/yakut/package.nix
 new file mode 100644
-index 000000000000..ae7e1b01cbe6
+index 000000000000..12bd27538ddc
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdbgui/package.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/by-name/ya/yakut/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
++  stdenv,
 +  python3Packages,
 +  fetchPypi,
-+  gdb,
 +}:
 +
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "gdbgui";
-+  version = "0.15.3.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
++python3Packages.buildPythonApplication rec {
++  pname = "yakut";
++  version = "0.14.2";
++  format = "setuptools";
 +
 +  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
++    inherit pname version;
++    hash = "sha256-Z/lzUZwUKQne0iGRPvXiATPgegoSbNE4GBgU+i6H5q0=";
 +  };
 +
-+  postPatch = ''
-+    echo ${finalAttrs.version} > gdbgui/VERSION.txt
-+    # relax version requirements
-+    sed -i 's/==.*$//' requirements.txt
-+  '';
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  buildInputs = [ gdb ];
-+
-+  dependencies = with python3Packages; [
-+    eventlet
-+    flask-compress
-+    flask-socketio
-+    pygdbmi
-+    pygments
++  buildInputs = [
++    (lib.getLib stdenv.cc.cc)
 +  ];
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/gdbgui \
-+      --prefix PATH : ${lib.makeBinPath [ gdb ]}
-+  '';
++  dependencies = with python3Packages; [
++    click
++    coloredlogs
++    psutil
++    pycyphal
++    ruamel-yaml
++    requests
++    scipy
++    simplejson
++  ];
 +
-+  # tests do not work without stdout/stdin
++  optional-dependencies.joystick = with python3Packages; [
++    pysdl2
++    mido
++    python-rtmidi
++  ];
++
++  # All these require extra permissions and/or actual hardware connected
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Browser-based frontend for GDB";
-+    mainProgram = "gdbgui";
-+    homepage = "https://www.gdbgui.com/";
-+    license = lib.licenses.gpl3;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [
-+      yrashk
-+      dump_stack
-+    ];
++    description = "Simple CLI tool for diagnostics and debugging of Cyphal networks";
++    longDescription = ''
++      Yakút is a simple cross-platform command-line interface (CLI) tool for diagnostics and debugging of Cyphal networks. By virtue of being based on PyCyphal, Yakut supports all Cyphal transports (UDP, serial, CAN, ...) and is compatible with all major features of the protocol. It is designed to be usable with GNU/Linux, Windows, and macOS.
++    '';
++    homepage = "https://github.com/OpenCyphal/yakut/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kip93 ];
 +  };
-+})
-diff --git a/pkgs/development/tools/misc/gdbgui/default.nix b/pkgs/development/tools/misc/gdbgui/default.nix
++}
+diff --git a/pkgs/development/tools/misc/yakut/default.nix b/pkgs/development/tools/misc/yakut/default.nix
 deleted file mode 100644
-index ae7e1b01cbe6..000000000000
---- a/pkgs/development/tools/misc/gdbgui/default.nix
+index 12bd27538ddc..000000000000
+--- a/pkgs/development/tools/misc/yakut/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
 -  lib,
+-  stdenv,
 -  python3Packages,
 -  fetchPypi,
--  gdb,
 -}:
 -
--python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "gdbgui";
--  version = "0.15.3.0";
--  pyproject = true;
--
--  __structuredAttrs = true;
+-python3Packages.buildPythonApplication rec {
+-  pname = "yakut";
+-  version = "0.14.2";
+-  format = "setuptools";
 -
 -  src = fetchPypi {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
+-    inherit pname version;
+-    hash = "sha256-Z/lzUZwUKQne0iGRPvXiATPgegoSbNE4GBgU+i6H5q0=";
 -  };
 -
--  postPatch = ''
--    echo ${finalAttrs.version} > gdbgui/VERSION.txt
--    # relax version requirements
--    sed -i 's/==.*$//' requirements.txt
--  '';
--
--  build-system = with python3Packages; [ setuptools ];
--
--  buildInputs = [ gdb ];
--
--  dependencies = with python3Packages; [
--    eventlet
--    flask-compress
--    flask-socketio
--    pygdbmi
--    pygments
+-  buildInputs = [
+-    (lib.getLib stdenv.cc.cc)
 -  ];
 -
--  postInstall = ''
--    wrapProgram $out/bin/gdbgui \
--      --prefix PATH : ${lib.makeBinPath [ gdb ]}
--  '';
+-  dependencies = with python3Packages; [
+-    click
+-    coloredlogs
+-    psutil
+-    pycyphal
+-    ruamel-yaml
+-    requests
+-    scipy
+-    simplejson
+-  ];
 -
--  # tests do not work without stdout/stdin
+-  optional-dependencies.joystick = with python3Packages; [
+-    pysdl2
+-    mido
+-    python-rtmidi
+-  ];
+-
+-  # All these require extra permissions and/or actual hardware connected
 -  doCheck = false;
 -
 -  meta = {
--    description = "Browser-based frontend for GDB";
--    mainProgram = "gdbgui";
--    homepage = "https://www.gdbgui.com/";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [
--      yrashk
--      dump_stack
--    ];
+-    description = "Simple CLI tool for diagnostics and debugging of Cyphal networks";
+-    longDescription = ''
+-      Yakút is a simple cross-platform command-line interface (CLI) tool for diagnostics and debugging of Cyphal networks. By virtue of being based on PyCyphal, Yakut supports all Cyphal transports (UDP, serial, CAN, ...) and is compatible with all major features of the protocol. It is designed to be usable with GNU/Linux, Windows, and macOS.
+-    '';
+-    homepage = "https://github.com/OpenCyphal/yakut/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kip93 ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b1a0f534ed5f..7d75fc4901cc 100644
+index 7d75fc4901cc..c099c7c7eec9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5377,8 +5377,6 @@ with pkgs;
-     haskellPackages.callPackage ../tools/misc/fffuu { }
-   );
+@@ -4995,8 +4995,6 @@ with pkgs;
  
--  gdbgui = callPackage ../development/tools/misc/gdbgui { };
+   ansible-builder = with python3Packages; toPythonApplication ansible-builder;
+ 
+-  yakut = callPackage ../development/tools/misc/yakut { };
 -
-   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
-   flex = callPackage ../development/tools/parsing/flex { };
+   ### DEVELOPMENT / TOOLS / LANGUAGE-SERVERS
  
+   inherit (callPackages ../development/tools/language-servers/nixd { }) nixf nixt nixd;
