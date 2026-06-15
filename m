@@ -1,101 +1,112 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.mail-parser: 4.1.4 -> 4.4.0
-Date: Mon, 15 Jun 2026 23:25:26 +0000
-Message-ID: <532120.patch.f47a088a80b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.mailsuite: 1.11.2 -> 2.2.2
+Date: Mon, 15 Jun 2026 23:25:27 +0000
+Message-ID: <532120.patch.3b0b0e4ac34a@nixpkgs.nixlore.dev>
 In-Reply-To: <532120@nixpkgs.nixlore.dev>
 References: <532120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532120/commits/f47a088a80b2afce40794ac10d447a941f159d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532120/commits/3b0b0e4ac34a6f48bf4ce1de888e47216c4789c8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SpamScope/mail-parser/compare/4.1.4...4.4.0
----
- .../python-modules/mail-parser/default.nix    | 40 +++++++++----------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+Diff: https://github.com/seanthegeek/mailsuite/compare/1.11.2...2.2.2
 
-diff --git a/pkgs/development/python-modules/mail-parser/default.nix b/pkgs/development/python-modules/mail-parser/default.nix
-index c56abff52667..4a9958b594dd 100644
---- a/pkgs/development/python-modules/mail-parser/default.nix
-+++ b/pkgs/development/python-modules/mail-parser/default.nix
-@@ -2,58 +2,56 @@
+Changelog: https://github.com/seanthegeek/mailsuite/blob/2.2.2/CHANGELOG.md
+---
+ .../python-modules/mailsuite/default.nix      | 48 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
+index c402453f7e42..71203068559e 100644
+--- a/pkgs/development/python-modules/mailsuite/default.nix
++++ b/pkgs/development/python-modules/mailsuite/default.nix
+@@ -1,24 +1,35 @@
+ {
    lib,
++  azure-identity,
++  authres,
    buildPythonPackage,
-   python,
--  glibcLocales,
-+  extract-msg,
-   fetchFromGitHub,
-+  hatchling,
-   pytest-cov-stub,
-+  pytest-mock,
-   pytestCheckHook,
--  setuptools,
--  six,
++  cryptography,
++  dkimpy,
+   dnspython,
+   expiringdict,
+-  fetchPypi,
++  fetchFromGitHub,
++  google-api-python-client,
++  google-auth,
++  google-auth-oauthlib,
+   hatchling,
+   html2text,
+   imapclient,
+   mail-parser,
++  msgraph-sdk,
+   publicsuffix2,
++  pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "mail-parser";
--  version = "4.1.4";
-+  version = "4.4.0";
+   pname = "mailsuite";
+-  version = "1.11.2";
++  version = "2.2.2";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "SpamScope";
-     repo = "mail-parser";
--    tag = version;
--    hash = "sha256-wwLUD/k26utugK/Yx9eXYEdSOvrk0Cy6RkXGDnzZ+fE=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-ilcOH27lVKhh/xFO/dkWZkwtx6wPYrKTWR3n1xqoUdk=";
++  src = fetchFromGitHub {
++    owner = "seanthegeek";
++    repo = "mailsuite";
 +    tag = finalAttrs.version;
-+    hash = "sha256-fuL2cWQSkYQKhG/UVNOp4ch4MrZINizvsPCQUzb3Z9c=";
++    hash = "sha256-qQ+AaelLQED0mWCAItx/3d7o9QVUnhUVxvdCfnNRqzQ=";
    };
  
--  env.LC_ALL = "en_US.utf-8";
-+  build-system = [ hatchling ];
+   pythonRelaxDeps = [ "mail-parser" ];
+@@ -26,6 +37,9 @@ buildPythonPackage rec {
+   build-system = [ hatchling ];
  
--  nativeBuildInputs = [ glibcLocales ];
--
--  build-system = [ setuptools ];
--
--  pythonRemoveDeps = [ "ipaddress" ];
--
--  dependencies = [
--    six
--  ];
+   dependencies = [
++    authres
++    cryptography
++    dkimpy
+     dnspython
+     expiringdict
+     html2text
+@@ -34,16 +48,30 @@ buildPythonPackage rec {
+     publicsuffix2
+   ];
+ 
 +  optional-dependencies = {
-+    outlook = [ extract-msg ];
++    all = lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "all" ]);
++    gmail = [
++      google-api-python-client
++      google-auth
++      google-auth-oauthlib
++    ];
++    msgraph = [
++      azure-identity
++      msgraph-sdk
++    ];
 +  };
++
+   pythonImportsCheck = [ "mailsuite" ];
  
-   pythonImportsCheck = [ "mailparser" ];
- 
-   nativeCheckInputs = [
-     pytest-cov-stub
-+    pytest-mock
-     pytestCheckHook
--  ];
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
--  # Taken from .travis.yml
-+  # Taken from .github/workflows/main.yml
-   postCheck = ''
-     ${python.interpreter} -m mailparser -v
-     ${python.interpreter} -m mailparser -h
-     ${python.interpreter} -m mailparser -f tests/mails/mail_malformed_3 -j
-+    ${python.interpreter} -m mailparser -f tests/mails/mail_outlook_1 -j
-     cat tests/mails/mail_malformed_3 | ${python.interpreter} -m mailparser -k -j
-   '';
+-  # Module has no tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
    meta = {
-+    changelog = "https://github.com/SpamScope/mail-parser/releases/tag/${finalAttrs.src.tag}";
-     description = "Mail parser for python 2 and 3";
--    mainProgram = "mailparser";
-+    mainProgram = "mail-parser";
-     homepage = "https://github.com/SpamScope/mail-parser";
+     description = "Python package to simplify receiving, parsing, and sending email";
+     homepage = "https://seanthegeek.github.io/mailsuite/";
+-    changelog = "https://github.com/seanthegeek/mailsuite/blob/master/CHANGELOG.md";
++    changelog = "https://github.com/seanthegeek/mailsuite/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ psyanticy ];
+     maintainers = with lib.maintainers; [ talyz ];
    };
 -}
 +})
