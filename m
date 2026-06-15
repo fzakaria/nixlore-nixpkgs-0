@@ -1,15 +1,15 @@
-From: "Pascal0577" <Pascal0577@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vramfs: init at unstable-2025-11-02
-Date: Mon, 15 Jun 2026 14:35:04 +0000
-Message-ID: <531823.c4709030827@nixpkgs.nixlore.dev>
-In-Reply-To: <531823@nixpkgs.nixlore.dev>
-References: <531823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-components.mypyllant: 0.9.13 -> 0.9.16
+Date: Mon, 15 Jun 2026 14:35:34 +0000
+Message-ID: <531918.c4709035157@nixpkgs.nixlore.dev>
+In-Reply-To: <531918@nixpkgs.nixlore.dev>
+References: <531918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531823#issuecomment-4709030827
-X-GitHub-Login: Pascal0577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531918#issuecomment-4709035157
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the catch. I can fix it in a few hours when I get home. If anyone with the permissions to do so wants to fix it before then, that’s fine with me.
+I didn't use an LLM. The change was simple enough. I also wrote everything else myself (commit message, pr description, branch name... the whole shebang).
