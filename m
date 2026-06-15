@@ -1,38 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wariuccio" <wariuccio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: fix folder device ID name resolution
-Date: Mon, 15 Jun 2026 08:58:48 +0000
-Message-ID: <531772.rc3412229147@nixpkgs.nixlore.dev>
-In-Reply-To: <531772.rc3410742845@nixpkgs.nixlore.dev>
-References: <531772@nixpkgs.nixlore.dev> <531772.rc3410742845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/tests/prometheus-exporters: migrate to nspawn
+Date: Mon, 15 Jun 2026 08:59:02 +0000
+Message-ID: <531599.rc3412230386@nixpkgs.nixlore.dev>
+In-Reply-To: <531599.patch.8522bee21abf@nixpkgs.nixlore.dev>
+References: <531599@nixpkgs.nixlore.dev> <531599.patch.8522bee21abf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531772#discussion_r3412229147
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531599#discussion_r3412230386
+X-GitHub-Login: wariuccio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -46,6 +46,19 @@ let
-> [...]
-> +      folder
-> +      // {
-> +        devices = map (
-> +          device:
-> +          if builtins.isString device then
-> +            { deviceId = cfg.settings.devices.${device}.id; }
-> +          else
-> +            { deviceId = cfg.settings.devices.${device.name}.id; } // device
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1955,6 +1955,7 @@ mapAliases {
+>    ryujinx = throw "'ryujinx' has been replaced by 'ryubing' as the new upstream"; # Added 2025-07-30
+>    ryujinx-greemdev = throw "'ryujinx-greemdev' has been renamed to/replaced by 'ryubing'"; # Converted to throw 2025-10-27
+>    scantailor = throw "'scantailor' has been renamed to/replaced by 'scantailor-advanced'"; # Converted to throw 2025-10-27
+> +  scaphandra = throw "'scaphandra' was broken with no upstream progress since February 2025"; # Added 2026-06-14
 
-> Is that really necessary? Device already is:
-> 
-> ```
-> lib.types.oneOf [
->   lib.types.str
->   (lib.types.submodule (...)
-> ];
-> ```
-> 
-> Meaning by construction it has to be either a `String` or an `AttrSet`, or am I mistaken?
-
-This convinces me :).
+@mweinelt I found this PR looking into a build failure in `mqtt-exporter` (thanks for fixing it), had a look at the change and I believe there is a typo here:
+```suggestion
+  scaphandre = throw "'scaphandre' was broken with no upstream progress since February 2025"; # Added 2026-06-14
+```
