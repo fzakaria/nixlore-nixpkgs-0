@@ -1,15 +1,19 @@
-From: "sage-toubeau" <sage-toubeau@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-alloydb-auth-proxy: 1.15.0 -> 1.15.1
-Date: Mon, 15 Jun 2026 20:11:38 +0000
-Message-ID: <531685.c4712025700@nixpkgs.nixlore.dev>
-In-Reply-To: <531685@nixpkgs.nixlore.dev>
-References: <531685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakounePlugins.kak-ansi: 0.2.4 -> 0.3.0
+Date: Mon, 15 Jun 2026 20:13:12 +0000
+Message-ID: <531885.r4500801592@nixpkgs.nixlore.dev>
+In-Reply-To: <531885@nixpkgs.nixlore.dev>
+References: <531885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531685#issuecomment-4712025700
-X-GitHub-Login: sage-toubeau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531885#pullrequestreview-4500801592
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM!
+
+Reviewed-by: eraserhd <eraserhd@users.noreply.github.com>
