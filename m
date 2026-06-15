@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 318 -> 319
-Date: Mon, 15 Jun 2026 05:05:32 +0000
-Message-ID: <531163.rc3411142924@nixpkgs.nixlore.dev>
-In-Reply-To: <531163.rc3410020842@nixpkgs.nixlore.dev>
-References: <531163@nixpkgs.nixlore.dev> <531163.rc3410020842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easycrypt: 2026.05 -> 2026.06
+Date: Mon, 15 Jun 2026 05:07:20 +0000
+Message-ID: <531160.merged.1781500040@nixpkgs.nixlore.dev>
+In-Reply-To: <531160@nixpkgs.nixlore.dev>
+References: <531160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163#discussion_r3411142924
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531160
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-
-Can you file a separate PR for it?
+Merged into master as 736aa3bec70b944f7a96f7e063d75cccabbf29bc.
