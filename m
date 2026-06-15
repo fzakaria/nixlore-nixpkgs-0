@@ -1,32 +1,32 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/38] pandoc-tablenos: migrate to by-name
-Date: Mon, 15 Jun 2026 15:53:04 +0000
-Message-ID: <532002.patch.2c12507f5981@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/38] pdd: migrate to by-name
+Date: Mon, 15 Jun 2026 15:53:05 +0000
+Message-ID: <532002.patch.e6e0859d1619@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/2c12507f598170bb959bae24f12bf1ad6e907647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/e6e0859d16196f0b35f3756b1f8d25c6f7501957
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f333cfa682f8d6666880aff6a52e1d501ccf990c)
+(cherry picked from commit 24f4fe666e4b33b1220a0e89491fae67482c1dca)
 ---
- pkgs/by-name/pa/pandoc-tablenos/package.nix | 35 +++++++++++++++++++++
- pkgs/tools/misc/pandoc-tablenos/default.nix | 35 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 3 files changed, 35 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-tablenos/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-tablenos/default.nix
+ pkgs/by-name/pd/pdd/package.nix | 48 +++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/pdd/default.nix | 48 ---------------------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/pd/pdd/package.nix
+ delete mode 100644 pkgs/tools/misc/pdd/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-tablenos/package.nix b/pkgs/by-name/pa/pandoc-tablenos/package.nix
+diff --git a/pkgs/by-name/pd/pdd/package.nix b/pkgs/by-name/pd/pdd/package.nix
 new file mode 100644
-index 000000000000..318c7725b84d
+index 000000000000..41dbd38ece0d
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-tablenos/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/pd/pdd/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  python3Packages,
@@ -34,40 +34,53 @@ index 000000000000..318c7725b84d
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "pandoc-tablenos";
-+  version = "2.3.0";
-+  pyproject = true;
++  pname = "pdd";
++  version = "1.7";
++  pyproject = false;
 +
 +  src = fetchFromGitHub {
-+    owner = "tomduck";
-+    repo = "pandoc-tablenos";
-+    tag = version;
-+    hash = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
++    owner = "jarun";
++    repo = "pdd";
++    tag = "v${version}";
++    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
-+  ];
++  postPatch = ''
++    patchShebangs auto-completion/zsh/zsh_completion.py
++  '';
 +
-+  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
++  preInstall = ''
++    mkdir -p $out/share/bash-completion/compilations
++    mkdir -p $out/share/zsh/site-functions
++    mkdir -p $out/share/fish/vendor_completions.d
++  '';
 +
-+  # Different pandoc executables are not available
-+  doCheck = false;
++  dependencies = with python3Packages; [ python-dateutil ];
++
++  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = {
-+    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering tables and table references";
-+    homepage = "https://github.com/tomduck/pandoc-tablenos";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ppenguin ];
-+    mainProgram = "pandoc-tablenos";
++    homepage = "https://github.com/jarun/pdd";
++    description = "Tiny date, time diff calculator";
++    longDescription = ''
++      There are times you want to check how old you are (in years, months, days)
++      or how long you need to wait for the next flash sale or the number of days
++      left of your notice period in your current job. pdd (Python3 Date Diff) is
++      a small cmdline utility to calculate date and time difference. If no
++      program arguments are specified it shows the current date, time and
++      timezone.
++    '';
++    maintainers = [ ];
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "pdd";
 +  };
 +}
-diff --git a/pkgs/tools/misc/pandoc-tablenos/default.nix b/pkgs/tools/misc/pandoc-tablenos/default.nix
+diff --git a/pkgs/tools/misc/pdd/default.nix b/pkgs/tools/misc/pdd/default.nix
 deleted file mode 100644
-index 318c7725b84d..000000000000
---- a/pkgs/tools/misc/pandoc-tablenos/default.nix
+index 41dbd38ece0d..000000000000
+--- a/pkgs/tools/misc/pdd/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
@@ -75,44 +88,57 @@ index 318c7725b84d..000000000000
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "pandoc-tablenos";
--  version = "2.3.0";
--  pyproject = true;
+-  pname = "pdd";
+-  version = "1.7";
+-  pyproject = false;
 -
 -  src = fetchFromGitHub {
--    owner = "tomduck";
--    repo = "pandoc-tablenos";
--    tag = version;
--    hash = "sha256-FwzsRziY3PoySo9hIFuLw6tOO9oQij6oQEyoY8HgnII=";
+-    owner = "jarun";
+-    repo = "pdd";
+-    tag = "v${version}";
+-    hash = "sha256-jQCjqQxvJU2oYLSWpFriJIfD0EbqBx59AvRX77pX0Cg=";
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
--    setuptools
--  ];
+-  postPatch = ''
+-    patchShebangs auto-completion/zsh/zsh_completion.py
+-  '';
 -
--  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
+-  preInstall = ''
+-    mkdir -p $out/share/bash-completion/compilations
+-    mkdir -p $out/share/zsh/site-functions
+-    mkdir -p $out/share/fish/vendor_completions.d
+-  '';
 -
--  # Different pandoc executables are not available
--  doCheck = false;
+-  dependencies = with python3Packages; [ python-dateutil ];
+-
+-  installFlags = [ "PREFIX=$(out)" ];
 -
 -  meta = {
--    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering tables and table references";
--    homepage = "https://github.com/tomduck/pandoc-tablenos";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ ppenguin ];
--    mainProgram = "pandoc-tablenos";
+-    homepage = "https://github.com/jarun/pdd";
+-    description = "Tiny date, time diff calculator";
+-    longDescription = ''
+-      There are times you want to check how old you are (in years, months, days)
+-      or how long you need to wait for the next flash sale or the number of days
+-      left of your notice period in your current job. pdd (Python3 Date Diff) is
+-      a small cmdline utility to calculate date and time difference. If no
+-      program arguments are specified it shows the current date, time and
+-      timezone.
+-    '';
+-    maintainers = [ ];
+-    license = lib.licenses.gpl3Plus;
+-    mainProgram = "pdd";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bdc5023a2753..77c2c462a9ad 100644
+index 77c2c462a9ad..1dcd55b5a76f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2803,8 +2803,6 @@ with pkgs;
+@@ -2934,8 +2934,6 @@ with pkgs;
+     polkitSupport = true;
+   };
  
-   optimism = callPackage ../applications/blockchains/optimism { };
- 
--  pandoc-tablenos = callPackage ../tools/misc/pandoc-tablenos { };
+-  pdd = callPackage ../tools/misc/pdd { };
 -
-   pgbadger = perlPackages.callPackage ../tools/misc/pgbadger { };
+   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
  
-   nsjail = callPackage ../tools/security/nsjail {
+   pdfium-binaries-v8 = pdfium-binaries.override { withV8 = true; };
