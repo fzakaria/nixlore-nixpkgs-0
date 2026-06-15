@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vimPlugins.nvim-lsp-ts-utils: remove
-Date: Mon, 15 Jun 2026 18:56:09 +0000
-Message-ID: <532055.patch.3b742e22c605@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] vimPlugins.typescript-nvim: remove
+Date: Mon, 15 Jun 2026 18:56:10 +0000
+Message-ID: <532055.patch.c09c07a6649e@nixpkgs.nixlore.dev>
 In-Reply-To: <532055@nixpkgs.nixlore.dev>
 References: <532055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532055/commits/3b742e22c60556a4ea4ecd2aeed6258c30b5a7e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532055/commits/c09c07a6649ef35baa2a6e80930a18ccab499951
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,55 +16,78 @@ Upstream deleted the repository, so keep a throwing alias instead of a stale gen
 ---
  pkgs/applications/editors/vim/plugins/aliases.nix  |  1 +
  .../applications/editors/vim/plugins/generated.nix | 14 --------------
+ .../applications/editors/vim/plugins/overrides.nix | 11 -----------
  .../editors/vim/plugins/vim-plugin-names           |  1 -
- 3 files changed, 1 insertion(+), 15 deletions(-)
+ 4 files changed, 1 insertion(+), 26 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
-index 9bf4e706a40e..3cb69dfde76d 100644
+index 3cb69dfde76d..a83a782436c7 100644
 --- a/pkgs/applications/editors/vim/plugins/aliases.nix
 +++ b/pkgs/applications/editors/vim/plugins/aliases.nix
-@@ -57,6 +57,7 @@ mapAliases (
-     neuron-nvim = throw "'vimPlugins.neuron-nvim' has been removed: archived repository 2023-02-19"; # Added 2025-09-10
-     null-ls-nvim = throw "'vimPlugins.null-ls-nvim' has been removed: upstream deleted repository. Use none-ls-nvim instead."; # Added 2026-06-15
-     nvim-gps = throw "'vimPlugins.nvim-gps' has been archived since 2022. Use nvim-navic instead."; # Added 2025-12-18
-+    nvim-lsp-ts-utils = throw "'vimPlugins.nvim-lsp-ts-utils' has been removed: upstream deleted repository"; # Added 2026-06-15
-     nvim-ts-rainbow = throw "'vimPlugins.nvim-ts-rainbow' has been deprecated: Use rainbow-delimiters-nvim"; # Added 2023-11-30
-     nvim-ts-rainbow2 = throw "'vimPlugins.nvim-ts-rainbow2' has been deprecated: Use rainbow-delimiters-nvim"; # Added 2023-11-30
-     peskcolor-vim = throw "'vimPlugins.peskcolor-vim' has been removed: abandoned by upstream"; # Added 2024-08-23
+@@ -71,6 +71,7 @@ mapAliases (
+     sparkup = throw "'vimPlugins.sparkup' was removed: the upstream repository got deleted"; # Added 2025-08-06
+     syntax-tree-surfer = throw "'vimPlugins.syntax-tree-surfer' has been archived"; # Added 2025-12-18
+     todo-nvim = throw "'vimPlugins.todo-nvim' has been removed: abandoned by upstream"; # Added 2023-08-23
++    typescript-nvim = throw "'vimPlugins.typescript-nvim' has been removed: upstream deleted repository"; # Added 2026-06-15
+     vim-csharp = throw "'vimPlugins.vim-csharp' has been removed: repository deleted"; # Added 2026-05-12
+     vim-sourcetrail = throw "'vimPlugins.vim-sourcetrail' has been removed: abandoned by upstream"; # Added 2022-08-14
+     # keep-sorted end
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 316a0db1aa27..920f2b20e9a5 100644
+index 920f2b20e9a5..85489fefd586 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -13101,20 +13101,6 @@ final: prev: {
+@@ -18405,20 +18405,6 @@ final: prev: {
      meta.hydraPlatforms = [ ];
    };
  
--  nvim-lsp-ts-utils = buildVimPlugin {
--    pname = "nvim-lsp-ts-utils";
--    version = "0-unstable-2022-07-17";
+-  typescript-nvim = buildVimPlugin {
+-    pname = "typescript.nvim";
+-    version = "0-unstable-2023-08-12";
 -    src = fetchFromGitHub {
 -      owner = "jose-elias-alvarez";
--      repo = "nvim-lsp-ts-utils";
--      rev = "0a6a16ef292c9b61eac6dad00d52666c7f84b0e7";
--      hash = "sha256-38YOgLDtku2BPCaNEmX0555x1QmHuuDSCZL274bBhcg=";
+-      repo = "typescript.nvim";
+-      rev = "4de85ef699d7e6010528dcfbddc2ed4c2c421467";
+-      hash = "sha256-tStomym4qd7IXj/ohYAc3akImNsOJdC7nQL+CkdMomc=";
 -    };
--    meta.homepage = "https://github.com/jose-elias-alvarez/nvim-lsp-ts-utils/";
+-    meta.homepage = "https://github.com/jose-elias-alvarez/typescript.nvim/";
 -    meta.license = getLicenseFromSpdxId "Unlicense";
 -    meta.hydraPlatforms = [ ];
 -  };
 -
-   nvim-lspconfig = buildVimPlugin {
-     pname = "nvim-lspconfig";
-     version = "2.10.0";
+   typescript-tools-nvim = buildVimPlugin {
+     pname = "typescript-tools.nvim";
+     version = "0-unstable-2025-11-18";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 5fbeef6c5535..03edb8dac52b 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -4627,17 +4627,6 @@ assertNoAdditions {
+     runtimeDeps = [ television ];
+   };
+ 
+-  typescript-nvim = super.typescript-nvim.overrideAttrs {
+-    checkInputs = [
+-      # Optional null-ls integration
+-      self.none-ls-nvim
+-    ];
+-    dependencies = with self; [
+-      nvim-lspconfig
+-      plenary-nvim
+-    ];
+-  };
+-
+   typescript-tools-nvim = super.typescript-tools-nvim.overrideAttrs {
+     dependencies = with self; [
+       nvim-lspconfig
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index b88ffdcf9b7c..5917b790b245 100644
+index 5917b790b245..97bcfcc72948 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -934,7 +934,6 @@ https://github.com/martineausimon/nvim-lilypond-suite/,,
- https://codeberg.org/mfussenegger/nvim-lint/,,
- https://github.com/antosha417/nvim-lsp-file-operations/,,
- https://github.com/mrded/nvim-lsp-notify/,,
--https://github.com/jose-elias-alvarez/nvim-lsp-ts-utils/,,
- https://github.com/neovim/nvim-lspconfig/,,
- https://github.com/RishabhRD/nvim-lsputils/,,
- https://github.com/sam4llis/nvim-lua-gf/,,
+@@ -1314,7 +1314,6 @@ https://github.com/alexpasmantier/tv.nvim/,,
+ https://github.com/folke/twilight.nvim/,,
+ https://github.com/pmizio/typescript-tools.nvim/,,
+ https://github.com/leafgarland/typescript-vim/,,
+-https://github.com/jose-elias-alvarez/typescript.nvim/,,
+ https://github.com/MrPicklePinosaur/typst-conceal.vim/,,
+ https://github.com/chomosuke/typst-preview.nvim/,,
+ https://github.com/kaarmu/typst.vim/,,
