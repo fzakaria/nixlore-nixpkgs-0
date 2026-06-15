@@ -1,27 +1,37 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/run0: switch to run0-sudo-shim
-Date: Mon, 15 Jun 2026 18:34:38 +0000
-Message-ID: <531696.rc3415715653@nixpkgs.nixlore.dev>
-In-Reply-To: <531696.patch.f52355045fd0@nixpkgs.nixlore.dev>
-References: <531696@nixpkgs.nixlore.dev> <531696.patch.f52355045fd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] typst: 0.14.2 -> 0.15.0
+Date: Mon, 15 Jun 2026 18:35:13 +0000
+Message-ID: <532044.c4711145045@nixpkgs.nixlore.dev>
+In-Reply-To: <532044@nixpkgs.nixlore.dev>
+References: <532044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531696#discussion_r3415715653
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044#issuecomment-4711145045
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -58,7 +60,7 @@ in
->        assertions = [
->          {
->            assertion =
-> -            cfg.enableSudoAlias -> (!config.security.sudo.enable && !config.security.sudo-rs.enable);
-> +            cfg.sudo-shim.enable -> (!config.security.sudo.enable && !config.security.sudo-rs.enable);
->            message = "`security.run0.enableSudoAlias` cannot be enabled if `security.sudo` or `security.sudo-rs` are enabled.";
+## `nixpkgs-review` result
 
-```suggestion
-          message = "`security.run0.sudo-shim.enable` cannot be enabled if `security.sudo` or `security.sudo-rs` are enabled.";
-```
-i think this should be updated too? unless you intentionally kept the old name
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532044`
+Commit: `d58d5d573ef5499de2c0c0b8d317c78aed1e38c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- mitex
+- python313Packages.mpl-typst
+- python314Packages.mpl-typst
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- typst
+- typst-live
