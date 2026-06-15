@@ -1,42 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iroh-relay: 0.98.2 -> 1.0.0
-Date: Mon, 15 Jun 2026 17:03:41 +0000
-Message-ID: <532026.patch.36977f32c32f@nixpkgs.nixlore.dev>
-In-Reply-To: <532026@nixpkgs.nixlore.dev>
-References: <532026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.waqiasync: migrate to pyproject
+Date: Mon, 15 Jun 2026 17:05:31 +0000
+Message-ID: <532021.c4710347734@nixpkgs.nixlore.dev>
+In-Reply-To: <532021@nixpkgs.nixlore.dev>
+References: <532021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532026/commits/36977f32c32fea458c8f65755055a46305a0be0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532021#issuecomment-4710347734
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/iroh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/networking/iroh/default.nix b/pkgs/tools/networking/iroh/default.nix
-index df44ce53c60b..d0dc19d8b749 100644
---- a/pkgs/tools/networking/iroh/default.nix
-+++ b/pkgs/tools/networking/iroh/default.nix
-@@ -12,16 +12,16 @@ let
-     }:
-     rustPlatform.buildRustPackage rec {
-       pname = name;
--      version = "0.98.2";
-+      version = "1.0.0";
- 
-       src = fetchFromGitHub {
-         owner = "n0-computer";
-         repo = "iroh";
-         rev = "v${version}";
--        hash = "sha256-oYKl0dJLJtn2HDxu0ajlhzEWL741h4yN8ZVEQq2dwRk=";
-+        hash = "sha256-L5y2/u5Sxh0tnl1NJS5dcRVLHDExHMiF12p0gRY2fzM=";
-       };
- 
--      cargoHash = "sha256-hO7bJt4RnqE8PLvemISqN7fqIjDbVPHZrW5AQlGJeqw=";
-+      cargoHash = "sha256-R6b1BfKlgFCcPSif0qMHCj/gZ6v2beawbF4P3knkROw=";
- 
-       buildFeatures = cargoFeatures;
-       cargoBuildFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532021`
+Commit: [`ed2c9a706293ad775f761f3f4adf60d37187037a`](https://github.com/NixOS/nixpkgs/commit/ed2c9a706293ad775f761f3f4adf60d37187037a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed2c9a706293ad775f761f3f4adf60d37187037a..pull/532021/head))
+Merge: [`27b35ed3a82c9407074c1514842734035bf00523`](https://github.com/NixOS/nixpkgs/commit/27b35ed3a82c9407074c1514842734035bf00523)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27562181313
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waqiasync
+- python313Packages.waqiasync.dist
+- python314Packages.waqiasync
+- python314Packages.waqiasync.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waqiasync
+- python313Packages.waqiasync.dist
+- python314Packages.waqiasync
+- python314Packages.waqiasync.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waqiasync
+- python313Packages.waqiasync.dist
+- python314Packages.waqiasync
+- python314Packages.waqiasync.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waqiasync
+- python313Packages.waqiasync.dist
+- python314Packages.waqiasync
+- python314Packages.waqiasync.dist
