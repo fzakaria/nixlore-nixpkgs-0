@@ -1,50 +1,124 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/38] [Backport release-26.05] various: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:36 +0000
-Message-ID: <532002@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/38] bitwarden-menu: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:37 +0000
+Message-ID: <532002.patch.446f30c7d7c9@nixpkgs.nixlore.dev>
+In-Reply-To: <532002@nixpkgs.nixlore.dev>
+References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/446f30c7d7c9588e04f744158168fcda1142e386
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/531983
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e0efe0fa3b01d90ded22d58e05749a55917770bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532002
-base-commit: 55b718e201b8497591506967bf0c496feb88c800
+ .../misc/bitwarden-menu/default.nix           | 38 -------------------
+ pkgs/by-name/bi/bitwarden-menu/package.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 38 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bitwarden-menu/default.nix
+ create mode 100644 pkgs/by-name/bi/bitwarden-menu/package.nix
+
+diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
+deleted file mode 100644
+index 930ad053107b..000000000000
+--- a/pkgs/applications/misc/bitwarden-menu/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{
+-  lib,
+-  python3Packages,
+-  fetchPypi,
+-}:
+-
+-python3Packages.buildPythonApplication (finalAttrs: {
+-  pname = "bitwarden-menu";
+-  version = "0.4.5";
+-  pyproject = true;
+-
+-  src = fetchPypi {
+-    pname = "bitwarden_menu";
+-    inherit (finalAttrs) version;
+-    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
+-  };
+-
+-  nativeBuildInputs = with python3Packages; [
+-    hatch-vcs
+-    hatchling
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pynput
+-    xdg-base-dirs
+-  ];
+-
+-  doCheck = false;
+-
+-  meta = {
+-    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
+-    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
+-    mainProgram = "bwm";
+-    homepage = "https://github.com/firecat53/bitwarden-menu";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ aman9das ];
+-  };
+-})
+diff --git a/pkgs/by-name/bi/bitwarden-menu/package.nix b/pkgs/by-name/bi/bitwarden-menu/package.nix
+new file mode 100644
+index 000000000000..930ad053107b
+--- /dev/null
++++ b/pkgs/by-name/bi/bitwarden-menu/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  python3Packages,
++  fetchPypi,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "bitwarden-menu";
++  version = "0.4.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "bitwarden_menu";
++    inherit (finalAttrs) version;
++    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
++  };
++
++  nativeBuildInputs = with python3Packages; [
++    hatch-vcs
++    hatchling
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pynput
++    xdg-base-dirs
++  ];
++
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
++    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
++    mainProgram = "bwm";
++    homepage = "https://github.com/firecat53/bitwarden-menu";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aman9das ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5009f7d19a8f..d79050a0d7db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1428,8 +1428,6 @@ with pkgs;
+     bitwarden-directory-connector
+     ;
+ 
+-  bitwarden-menu = callPackage ../applications/misc/bitwarden-menu { };
+-
+   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
+ 
+   bucklespring-x11 = callPackage ../by-name/bu/bucklespring-libinput/package.nix { legacy = true; };
