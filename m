@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadbeefPlugins.vgmstream: 2026-05-24 -> 2026-06-22
-Date: Mon, 15 Jun 2026 11:59:42 +0000
-Message-ID: <531951.patch.70013b667314@nixpkgs.nixlore.dev>
-In-Reply-To: <531951@nixpkgs.nixlore.dev>
-References: <531951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs.formats.configobj: init
+Date: Mon, 15 Jun 2026 11:59:49 +0000
+Message-ID: <531952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531951/commits/70013b667314c8722504abcef9930fe76b665c52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/deadbeef/plugins/vgmstream.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR:
 
-diff --git a/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-index 665b685932f9..98669ee1c13d 100644
---- a/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-+++ b/pkgs/applications/audio/deadbeef/plugins/vgmstream.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "deadbeef-vgmstream-plugin";
--  version = "2026-05-24";
-+  version = "2026-06-22";
- 
-   src = fetchFromGitHub {
-     owner = "jchv";
-     repo = "deadbeef-vgmstream";
-     rev = finalAttrs.version;
--    hash = "sha256-wuyqAAcNQZH7HeDve4ZXXK5q28lFfSYracCVuGjxfbw=";
-+    hash = "sha256-pX6uhrLgJ2sWwm2tR45YuYbICrP8fKgOD/TXV79bHn4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+- Introduce a new format `configobj`, using https://pypi.org/project/configobj/. It is similar to a regular INI file, but it can contain nested sections. Some projects uses this very particular format.
+- Will be useful in https://github.com/NixOS/nixpkgs/pull/530406 to build Reticulum configuration
+- Some other modules might benefit from this (`sabnzbd` CC @strangeglyph)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531952
+base-commit: b75024738a598dc32275644bf286db7b9c565917
