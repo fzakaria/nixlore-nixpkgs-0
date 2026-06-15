@@ -1,33 +1,15 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.wasabi: fix meta URLs (ines -> explosion)
-Date: Mon, 15 Jun 2026 16:54:51 +0000
-Message-ID: <532023.patch.f60b2dc9bf35@nixpkgs.nixlore.dev>
-In-Reply-To: <532023@nixpkgs.nixlore.dev>
-References: <532023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2026.05.30.1 -> 2026.05.30.2
+Date: Mon, 15 Jun 2026 16:55:16 +0000
+Message-ID: <531817.merged.1781542516@nixpkgs.nixlore.dev>
+In-Reply-To: <531817@nixpkgs.nixlore.dev>
+References: <531817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532023/commits/f60b2dc9bf350b1b4edd723606d574c8b5e17b2a
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531817
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wasabi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wasabi/default.nix b/pkgs/development/python-modules/wasabi/default.nix
-index a4c6d00c91fb..286cdf7a1ecd 100644
---- a/pkgs/development/python-modules/wasabi/default.nix
-+++ b/pkgs/development/python-modules/wasabi/default.nix
-@@ -38,8 +38,8 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "Lightweight console printing and formatting toolkit";
--    homepage = "https://github.com/ines/wasabi";
--    changelog = "https://github.com/ines/wasabi/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/explosion/wasabi";
-+    changelog = "https://github.com/explosion/wasabi/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
+Merged into master as 45b61377dfba6c0dacaa077cac61d55d6bec0cc0.
