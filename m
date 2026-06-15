@@ -1,27 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
-Date: Mon, 15 Jun 2026 16:43:48 +0000
-Message-ID: <525608.rc3415093949@nixpkgs.nixlore.dev>
-In-Reply-To: <525608.rc3369867297@nixpkgs.nixlore.dev>
-References: <525608@nixpkgs.nixlore.dev> <525608.rc3369867297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_tootik:_0.20.2_=E2=86=92_0.23.3?=
+Date: Mon, 15 Jun 2026 18:53:41 +0000
+Message-ID: <526042.c4711294389@nixpkgs.nixlore.dev>
+In-Reply-To: <526042@nixpkgs.nixlore.dev>
+References: <526042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#discussion_r3415093949
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526042#issuecomment-4711294389
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    repo = "concord";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-y5/KzsJxhi4sZcOZ9ppEzodHYWmyQMIy227Bp+f1nmU=";
-> +  };
-> +
-> +  cargoHash = "sha256-iwUzRHtOmFK8HSaOKPYGiN1dtk4oMXhoGnqTCrYURpc=";
-> +
-> +  buildFeatures = [ "voice-playback" ];
+> https://github.com/dimkr/tootik/releases/tag/v0.23.3 is out
 
-it is, but you haven't updated this recipe
+requires go >= 1.26.4, https://github.com/NixOS/nixpkgs/pull/527289
