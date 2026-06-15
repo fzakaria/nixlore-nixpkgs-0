@@ -1,136 +1,79 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/systemd-initrd: skip activation when init= is not a NixOS system
-Date: Mon, 15 Jun 2026 16:16:51 +0000
-Message-ID: <532008.patch.feaf19ea2603@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos-init: pick the last init= on the kernel cmdline
+Date: Mon, 15 Jun 2026 16:16:52 +0000
+Message-ID: <532008.patch.ef86f4c78ea0@nixpkgs.nixlore.dev>
 In-Reply-To: <532008@nixpkgs.nixlore.dev>
 References: <532008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532008/commits/feaf19ea26038d7e6cc7c163d82fd2cfea0ffd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532008/commits/ef86f4c78ea012843cc97d7026441321cb0568ea
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-initrd-nixos-activation ran the closure's prepare-root unconditionally. For a
-non-NixOS init= there is no prepare-root, so the service failed, and since
-initrd-switch-root.service requires it, switch-root never ran and the machine
-dropped to the emergency shell. This broke init=/bin/sh recovery, and microVMs
-that serve /nix/store over virtiofs and boot an arbitrary binary as init=.
-
-initrd-find-nixos-closure already detects this and writes a non-empty NEW_INIT
-to /etc/switch-root.conf (empty for a NixOS init). Read it via the same
-EnvironmentFile= initrd-switch-root uses and skip activation when it's set, so
-a non-NixOS init= switch-roots into its target directly. The NixOS path is
-unchanged.
-
-Also add a test booting a non-NixOS init=. It uses a store path rather than
-/bin/sh: a real root already has /bin/sh and an os-release, but a fresh test
-root has neither, so the test uses a tmpfs root and writes os-release first.
-
-Assisted-by: Claude:claude-opus-4-8
+This matches the behaviour of both the scripted initrd and
+the kernel itself.
 ---
- nixos/modules/system/boot/systemd/initrd.nix |  9 ++++
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/systemd-initrd-non-nixos.nix     | 53 ++++++++++++++++++++
- 3 files changed, 63 insertions(+)
- create mode 100644 nixos/tests/systemd-initrd-non-nixos.nix
+ pkgs/by-name/ni/nixos-init/src/lib.rs | 41 +++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index f242cb8c6a5b..b53365ff26cf 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -763,6 +763,7 @@ in
-           ];
-         };
-         serviceConfig.Type = "oneshot";
-+        serviceConfig.EnvironmentFile = "-/etc/switch-root.conf";
-         description = "NixOS Activation";
+diff --git a/pkgs/by-name/ni/nixos-init/src/lib.rs b/pkgs/by-name/ni/nixos-init/src/lib.rs
+index c781757c9b82..3d38065f9a88 100644
+--- a/pkgs/by-name/ni/nixos-init/src/lib.rs
++++ b/pkgs/by-name/ni/nixos-init/src/lib.rs
+@@ -87,20 +87,16 @@ pub fn find_init_in_prefix(prefix: &str) -> Result<PathBuf> {
+ }
  
-         script = # bash
-@@ -770,6 +771,14 @@ in
-             set -uo pipefail
-             export PATH="/bin:${cfg.package.util-linux}/bin"
+ /// Extract the value of the `init` parameter from the given kernel `cmdline`.
++///
++/// If `init=` appears multiple times the last one wins, matching the kernel.
++/// This is what makes appending `init=/bin/sh` at the boot prompt work even
++/// though the boot entry already has an `init=`.
+ fn extract_init(cmdline: &str) -> Result<PathBuf> {
+-    let init_params: Vec<&str> = cmdline
++    let init = cmdline
+         .split_ascii_whitespace()
+-        .filter(|p| p.starts_with("init="))
+-        .collect();
+-
+-    if init_params.len() != 1 {
+-        bail!("Expected exactly one init param on kernel cmdline: {cmdline}")
+-    }
+-
+-    let init = init_params
+-        .first()
+-        .and_then(|s| s.split('=').next_back())
+-        .context("Failed to extract init path from kernel cmdline: {cmdline}")?;
++        .filter_map(|p| p.strip_prefix("init="))
++        .next_back()
++        .with_context(|| format!("No init= parameter on kernel cmdline: {cmdline}"))?;
  
-+            # A non-NixOS closure (e.g. init=/bin/sh) has no prepare-root;
-+            # initrd-find-nixos-closure records this as a non-empty NEW_INIT.
-+            # Skip activation and let initrd-switch-root hand over to it directly.
-+            if [ -n "''${NEW_INIT:-}" ]; then
-+              echo "$NEW_INIT is not a NixOS system - not activating"
-+              exit 0
-+            fi
-+
-             closure="$(realpath /nixos-closure)"
+     Ok(PathBuf::from(init))
+ }
+@@ -129,4 +125,25 @@ mod tests {
  
-             # Initialize the system
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 93ec2703c3e5..ef5f74aa8da1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1628,6 +1628,7 @@ in
-     "i686-linux"
-   ] ./initrd-network-openvpn { systemdStage1 = true; };
-   systemd-initrd-networkd-ssh = runTest ./systemd-initrd-networkd-ssh.nix;
-+  systemd-initrd-non-nixos = runTest ./systemd-initrd-non-nixos.nix;
-   systemd-initrd-shutdown = runTest {
-     imports = [ ./systemd-shutdown.nix ];
-     _module.args.systemdStage1 = true;
-diff --git a/nixos/tests/systemd-initrd-non-nixos.nix b/nixos/tests/systemd-initrd-non-nixos.nix
-new file mode 100644
-index 000000000000..225a98afbca2
---- /dev/null
-+++ b/nixos/tests/systemd-initrd-non-nixos.nix
-@@ -0,0 +1,53 @@
-+{ lib, pkgs, ... }:
-+let
-+  marker = "REACHED NON-NIXOS INIT AS PID 1";
+         Ok(())
+     }
 +
-+  # A non-NixOS init (no prepare-root). We use a store path, not literal
-+  # /bin/sh: a fresh disk has no /bin/sh yet (it is created by the activation a
-+  # non-NixOS init skips), while the store is always mounted; init=/bin/sh works
-+  # the same on a real system. Writes a marker, then stays alive so PID 1 lives.
-+  nonNixosInit = pkgs.writeShellScriptBin "non-nixos" ''
-+    echo "${marker}" > /dev/console
-+    exec ${pkgs.coreutils}/bin/sleep infinity
-+  '';
-+in
-+{
-+  name = "systemd-initrd-non-nixos";
++    #[test]
++    fn test_extract_init_single() {
++        assert_eq!(
++            extract_init("root=fstab init=/nix/store/xxx-nixos/init quiet").unwrap(),
++            PathBuf::from("/nix/store/xxx-nixos/init")
++        );
++    }
 +
-+  nodes.machine = {
-+    boot.initrd.systemd.enable = true;
++    #[test]
++    fn test_extract_init_last_wins() {
++        assert_eq!(
++            extract_init("init=/nix/store/xxx-nixos/init init=/bin/sh").unwrap(),
++            PathBuf::from("/bin/sh")
++        );
++    }
 +
-+    virtualisation = {
-+      # tmpfs root, like real non-NixOS closure init= microvm consumers.
-+      diskImage = null;
-+
-+      graphics = false;
-+    };
-+
-+    # Speed up wait_for_console.
-+    boot.consoleLogLevel = lib.mkForce 3;
-+    boot.initrd.systemd.managerEnvironment.SYSTEMD_LOG_LEVEL = "warning";
-+
-+    # switch-root needs an os-release on the target root. A real system has one
-+    # on disk; our fresh tmpfs does not, so create it.
-+    boot.initrd.systemd.tmpfiles.settings."10-os-release"."/sysroot/etc/os-release".f = {
-+      mode = "0644";
-+      argument = "ID=test-non-nixos";
-+    };
-+  };
-+
-+  testScript = ''
-+    import os
-+
-+    # The last init= on the cmdline wins; QEMU_KERNEL_PARAMS is appended after
-+    # the default one, so this boots our non-NixOS init.
-+    os.environ["QEMU_KERNEL_PARAMS"] = "init=${lib.getExe nonNixosInit}"
-+
-+    machine.start()
-+
-+    # If activation does not skip the non-NixOS init, switch-root is blocked and
-+    # the machine drops to emergency mode: the marker never appears and this
-+    # times out.
-+    machine.wait_for_console_text("${marker}", timeout=300)
-+  '';
-+}
++    #[test]
++    fn test_extract_init_missing() {
++        assert!(extract_init("root=fstab quiet").is_err());
++    }
+ }
