@@ -1,22 +1,27 @@
-From: "nikp123" <nikp123@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/upower: Missing ``ExpectBatteryRecalibration``
-Date: Mon, 15 Jun 2026 13:25:15 +0000
-Message-ID: <531958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] fetchFromGitProvider: init from fetchFromGitHub's implementation
+Date: Mon, 15 Jun 2026 13:25:54 +0000
+Message-ID: <531707.rc3413803826@nixpkgs.nixlore.dev>
+In-Reply-To: <531707.patch.29770ccadbdc@nixpkgs.nixlore.dev>
+References: <531707@nixpkgs.nixlore.dev> <531707.patch.29770ccadbdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531958
-X-GitHub-Login: nikp123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707#discussion_r3413803826
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPower 1.19.1 (which is already merged in both stable and unstable) introduced the ``ExpectBatteryRecalibration`` option in its configuration file. The default value is ``false`` and the option is a pure boolean option.
+> diff --git a/pkgs/build-support/fetchgitprovider/default.nix b/pkgs/build-support/fetchgitprovider/default.nix
+> @@ -0,0 +1,192 @@
+> [...]
+> +                    "${functionName} requires one of either `rev` or `tag` to be provided (not both)."
+> +                    fetchgit.getRevWithTag
+> +                    {
+> +                      inherit (finalAttrs) tag;
+> +                      rev = finalAttrs.revCustom;
+> +                    };
+> +                revCustom = rev;
+> +              }
 
-This option lets you override the logic which would have shut down your laptop while performing a battery recalibration. I've ran into the lack of this option while reading the relevant UPower/TLP documentation.
-
-See here: https://linrunner.de/tlp/faq/battery.html#thinkpad-shuts-down-before-tlp-recalibrate-discharge-is-complete
-
-Since the UPower NixOS module offers no way to append custom options, I need to file a report asking for the module to reflect the options presented in the program.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/531958
+I expected this in both paths; now, the other one silently fetches HEAD if neither `rev` nor `tag` is specified.
