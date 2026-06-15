@@ -1,94 +1,102 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-05-28 -> 0-unstable-2026-06-08
-Date: Mon, 15 Jun 2026 05:39:29 +0000
-Message-ID: <531879.c4704896000@nixpkgs.nixlore.dev>
-In-Reply-To: <531879@nixpkgs.nixlore.dev>
-References: <531879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
+Date: Mon, 15 Jun 2026 05:39:49 +0000
+Message-ID: <531887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531879#issuecomment-4704896000
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
-
-Command: `nixpkgs-review pr 531879`
-Commit: [`0bbca7411153835ff74c2da4b6bdb8917f159d23`](https://github.com/NixOS/nixpkgs/commit/0bbca7411153835ff74c2da4b6bdb8917f159d23) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0bbca7411153835ff74c2da4b6bdb8917f159d23..pull/531879/head))
-Merge: [`a8ef601fac5bb14da6dad195feb8f103fc71c8df`](https://github.com/NixOS/nixpkgs/commit/a8ef601fac5bb14da6dad195feb8f103fc71c8df)
-
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27526151932/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/sk1v36a77a4ka9wpzm5bl8d3ic34b2wi-renode-dts2repl-0-unstable-2026-06-08-dist \
-  /nix/store/1164m2g7f41fd3s849fkb3iqjss6fpzc-renode-dts2repl-0-unstable-2026-06-08
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/gxww2zc7zkchzssf7iisc8z82fn8g105-renode-dts2repl-0-unstable-2026-06-08-dist \
-  /nix/store/i223i6ldppam5m99bncyh90by6ylz2b5-renode-dts2repl-0-unstable-2026-06-08
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/yi90wh6dvkvjd2g462b4mq86l28ykhz8-renode-dts2repl-0-unstable-2026-06-08 \
-  /nix/store/fm8gakzhqmv4f3sxp863p959f93slxlw-renode-dts2repl-0-unstable-2026-06-08-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/jy9ycv8khv3a9wwx9wr8brjcc6mpqpjl-renode-dts2repl-0-unstable-2026-06-08-dist \
-  /nix/store/kraj3hnwh18i9iqzgqcldnxy3jw5q64m-renode-dts2repl-0-unstable-2026-06-08
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- renode-dts2repl
+* diff: https://github.com/stalwartlabs/stalwart/compare/v0.15.5...v0.16.10
+* changelog: https://github.com/stalwartlabs/stalwart/releases/tag/v0.16.10
+* update module to run more upstream unit/integration tests
+* clean up module to increase readability and group phase attributes
+  logically
+* update doCheck to run on all linux and darwin platforms
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- renode-dts2repl
+stalwart_0_16.spam-filter: init at 3.0.0
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- renode-dts2repl
+* 3.x.x introduces non-backwards compatible changes thus only compatible
+  with stalwart versions 0.16.x or greater
+* diff: https://github.com/stalwartlabs/spam-filter/compare/v2.0.5...v3.0.0
+* changelog: https://github.com/stalwartlabs/spam-filter/releases/tag/v3.0.0
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- renode-dts2repl
+stalwart_0_16.webui: init at 1.0.4
+
+* upstream switched to Vite as frontend framework
+* repo: https://github.com/stalwartlabs/webui
+* diff: https://github.com/stalwartlabs/webui/compare/v1.0.0...v1.0.4
+* changelog: https://github.com/stalwartlabs/webui/releases/tag/v1.0.4
+
+Resolves: https://github.com/NixOS/nixpkgs/issues/511880
+
+---
+
+stalwart: rename to stalwart_0_15
+
+* pin existing package defined at `stalwart` to `0.15.5`
+* add `stalwart` alias with warning to `stalwart_0_15`
+* update `stalwart-webadmin`, `stalwart-spam-filter`,
+  `stalwart-enterprise` references
+* add __structuredAttrs attr
+
+---
+
+stalwart.spam-filter: rename to stalwart_0_15.spam-filter
+
+* move sub-package to `stalwart_0_15`
+* add __structuredAttrs attr
+
+---
+
+stalwart.webadmin: rename to stalwart_0_15.webadmin
+
+* move sub-package to `stalwart_0_15`
+* add __structuredAttrs attr
+
+Related: https://github.com/NixOS/nixpkgs/issues/511880
+Related to: #511880 #512341
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531887
+base-commit: 0a6cb89ffee045e2095dfd97d1a3eefddf88e013
