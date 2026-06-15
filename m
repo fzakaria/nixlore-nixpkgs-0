@@ -1,27 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] fetchFromGitProvider: init from fetchFromGitHub's implementation
-Date: Mon, 15 Jun 2026 13:25:54 +0000
-Message-ID: <531707.rc3413803826@nixpkgs.nixlore.dev>
-In-Reply-To: <531707.patch.29770ccadbdc@nixpkgs.nixlore.dev>
-References: <531707@nixpkgs.nixlore.dev> <531707.patch.29770ccadbdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
+Date: Mon, 15 Jun 2026 13:25:56 +0000
+Message-ID: <531957.rc3413804065@nixpkgs.nixlore.dev>
+In-Reply-To: <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
+References: <531957@nixpkgs.nixlore.dev> <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531707#discussion_r3413803826
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#discussion_r3413804065
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitprovider/default.nix b/pkgs/build-support/fetchgitprovider/default.nix
-> @@ -0,0 +1,192 @@
+> diff --git a/pkgs/by-name/va/vazirmatn/package.nix b/pkgs/by-name/va/vazirmatn/package.nix
+> @@ -2,34 +2,35 @@
 > [...]
-> +                    "${functionName} requires one of either `rev` or `tag` to be provided (not both)."
-> +                    fetchgit.getRevWithTag
-> +                    {
-> +                      inherit (finalAttrs) tag;
-> +                      rev = finalAttrs.revCustom;
-> +                    };
-> +                revCustom = rev;
-> +              }
+>    version = "33.003";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rastikerdar";
+> -    repo = "vazir-font";
+> -    rev = "v${version}";
+> +    repo = "vazirmatn";
+> +    rev = "v${finalAttrs.version}";
 
-I expected this in both paths; now, the other one silently fetches HEAD if neither `rev` nor `tag` is specified.
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
