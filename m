@@ -1,27 +1,17 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rush-lyrics: init at 6.5.1
-Date: Mon, 15 Jun 2026 16:06:38 +0000
-Message-ID: <531990.c4709866685@nixpkgs.nixlore.dev>
-In-Reply-To: <531990@nixpkgs.nixlore.dev>
-References: <531990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] [Backport release-26.05] various: migrate to by-name
+Date: Mon, 15 Jun 2026 16:07:12 +0000
+Message-ID: <532002.r4499094015@nixpkgs.nixlore.dev>
+In-Reply-To: <532002@nixpkgs.nixlore.dev>
+References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531990#issuecomment-4709866685
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002#pullrequestreview-4499094015
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531990`
-Commit: `b3e507e118161263582302513c160a4738f0029b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rush-lyrics
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
