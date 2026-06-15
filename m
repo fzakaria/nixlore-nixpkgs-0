@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "LovesTha" <LovesTha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chhoto-url: Enable git LFS for pulling the images
-Date: Mon, 15 Jun 2026 02:48:46 +0000
-Message-ID: <531849.r4494134785@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 02:51:22 +0000
+Message-ID: <531849.c4704075634@nixpkgs.nixlore.dev>
 In-Reply-To: <531849@nixpkgs.nixlore.dev>
 References: <531849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531849#pullrequestreview-4494134785
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531849#issuecomment-4704075634
+X-GitHub-Login: LovesTha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `master` instead.
+Thank you bot, now if only I can find where to edit the target branch....
