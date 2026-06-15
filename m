@@ -1,27 +1,27 @@
-From: "Arnold Schelb" <12883086+ArDrift@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gnomeExtensions: auto-update
-Date: Mon, 15 Jun 2026 13:52:45 +0000
-Message-ID: <531963.patch.bead07aee5a6@nixpkgs.nixlore.dev>
-In-Reply-To: <531963@nixpkgs.nixlore.dev>
-References: <531963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
+Date: Mon, 15 Jun 2026 13:53:05 +0000
+Message-ID: <531744.rc3413984834@nixpkgs.nixlore.dev>
+In-Reply-To: <531744.rc3413113905@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev> <531744.rc3413113905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531963/commits/bead07aee5a62ecdff5bf5fe6783b8566d6bdc1b
-X-GitHub-Login: ArDrift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3413984834
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/collisions.json |   12 +
- .../gnome/extensions/extensionRenames.nix     |    9 +
- .../desktops/gnome/extensions/extensions.json | 1933 +++++++++++------
- 3 files changed, 1315 insertions(+), 639 deletions(-)
+> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    longDescription = ''
+> +      Mirth is inspired by Forth, Joy, Haskell, Lisp, and monoidal category theory.
+> +      Mirth compiles to C99.
+> +    '';
+> +    homepage = "https://git.sr.ht/~typeswitch/mirth";
+> +    license = lib.licenses.bsd0;
+> +    mainProgram = "mirth";
+> +    # Even tho these are the platforms explicitly supported, I wouldn’t be
 
-[nixlore: this patch is 2188944 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/bead07aee5a62ecdff5bf5fe6783b8566d6bdc1b.patch
+Fair.
