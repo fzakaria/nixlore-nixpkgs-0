@@ -1,35 +1,29 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Mon, 15 Jun 2026 15:10:14 +0000
-Message-ID: <527062.rc3414527520@nixpkgs.nixlore.dev>
-In-Reply-To: <527062.rc3407141697@nixpkgs.nixlore.dev>
-References: <527062@nixpkgs.nixlore.dev> <527062.rc3407141697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] compsize: adopt and give it some care
+Date: Mon, 15 Jun 2026 18:32:44 +0000
+Message-ID: <527207.rc3415705776@nixpkgs.nixlore.dev>
+In-Reply-To: <527207.patch.67936cc4f741@nixpkgs.nixlore.dev>
+References: <527207@nixpkgs.nixlore.dev> <527207.patch.67936cc4f741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#discussion_r3414527520
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527207#discussion_r3415705776
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-python-envs/default.nix
-> @@ -1,23 +1,53 @@
+> diff --git a/pkgs/by-name/co/compsize/package.nix b/pkgs/by-name/co/compsize/package.nix
+> @@ -2,49 +2,45 @@
 > [...]
-> +    // sources.${stdenvNoCC.hostPlatform.system}
-> +      or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
->  
->    meta = {
->      description = "Provides a unified python environment experience";
->      downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs";
->      homepage = "https://github.com/microsoft/vscode-python-environments";
-> +    changelog = "https://marketplace.visualstudio.com/items/ms-python.vscode-python-envs/changelog";
+> -  });
+> -
+> -in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation {
+>    pname = "compsize";
+> -  version = "1.5";
+> +  version = "unstable-2023-12-24";
 
-Although upstream does not make GitHub Release for every version they published to Marketplace, upstream does produce changelog in GitHub Release page: https://github.com/microsoft/vscode-python-environments/releases/tag/v1.34.0
+Versions must start with a number. Unstable versions should start with the base-version (e.g. `1.5-unstable-2026-12-24` if 1.5 was the most recent tag in `d79eacf7`'s history). When there has never been a release, we use `0-unstable-YYYY-MM-DD`.
 
-which make this line
-
-```suggestion
-    changelog = "https://github.com/microsoft/vscode-python-environments/releases/tag/v${finalAttrs.version}";
-```
-and some neccesary transformation
-https://github.com/NixOS/nixpkgs/blob/c30d3456ec51e510e957adc1e87a1ce645e01bd8/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix#L6
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
