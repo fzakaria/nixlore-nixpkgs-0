@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zigpy-zboss: 2.0.0 -> 2.0.1
-Date: Mon, 15 Jun 2026 03:06:43 +0000
-Message-ID: <531853.patch.d01f43605c39@nixpkgs.nixlore.dev>
-In-Reply-To: <531853@nixpkgs.nixlore.dev>
-References: <531853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.8 -> 0.2.16
+Date: Mon, 15 Jun 2026 03:07:33 +0000
+Message-ID: <531792.r4494183860@nixpkgs.nixlore.dev>
+In-Reply-To: <531792@nixpkgs.nixlore.dev>
+References: <531792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531853/commits/d01f43605c39598093aecc98290e15680de34e75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531792#pullrequestreview-4494183860
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zigpy-zboss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/zigpy-zboss/default.nix b/pkgs/development/python-modules/zigpy-zboss/default.nix
-index 6bec028b7cc2..980b2855446d 100644
---- a/pkgs/development/python-modules/zigpy-zboss/default.nix
-+++ b/pkgs/development/python-modules/zigpy-zboss/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "zigpy-zboss";
--  version = "2.0.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kardia-as";
-     repo = "zigpy-zboss";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mVOuBy/uf4NsWqSfpL/ETLMnUDF5H8x1n8XoNjH5DNY=";
-+    hash = "sha256-wG2lDj6bIx1HrKfvZbtf9aqfmv6E25S/ihYtQGs0guM=";
-   };
- 
-   build-system = [ setuptools ];
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 531792`
+Commit: `ad56b9a886d6d04687c74119f4985f38b0e3a615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rumdl
+
+---
+
+Worked for some *.md files
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
