@@ -1,36 +1,118 @@
 From: "Krysteq" <justkrysteq@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add justkrysteq
-Date: Mon, 15 Jun 2026 00:48:17 +0000
-Message-ID: <531832.patch.fd7b9a8554e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zennotes-desktop: init at 2.3.0
+Date: Mon, 15 Jun 2026 00:48:18 +0000
+Message-ID: <531832.patch.8321d6f30211@nixpkgs.nixlore.dev>
 In-Reply-To: <531832@nixpkgs.nixlore.dev>
 References: <531832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531832/commits/fd7b9a8554e535c13ecb2fb1c41fbb765a9b0a30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531832/commits/8321d6f30211e103e2d4c75773990cd248f42d09
 X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 93 ++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zennotes-desktop/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 98a3cbacd816..7b6e3ce20c2f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13861,6 +13861,13 @@
-     githubId = 2396926;
-     name = "Justin Woo";
-   };
-+  justkrysteq = {
-+    email = "justkrysteq@proton.me";
-+    github = "justkrysteq";
-+    githubId = 43525126;
-+    name = "Krysteq";
-+    matrix = "@krysteq:matrix.org";
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+new file mode 100644
+index 000000000000..1a43598fbd3a
+--- /dev/null
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -0,0 +1,93 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeDesktopItem,
++  copyDesktopItems,
++  electron_41,
++  makeBinaryWrapper,
++  nix-update-script,
++
++  installCli ? false,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "zennotes-desktop";
++  version = "2.3.0";
++  npmDepsHash = "sha256-7IpGnxVjaJvfSZyKjOylGMhFqa1bx8Ry5O1yqYfNnCE=";
++
++  src = fetchFromGitHub {
++    owner = "ZenNotes";
++    repo = "zennotes";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+tLPVnnMbtMa5blSwHav9ZMlnkUsrdG62mMGxhbmy6g=";
 +  };
-   jvanbruegge = {
-     email = "supermanitu@gmail.com";
-     github = "jvanbruegge";
++
++  npmWorkspace = "apps/desktop";
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    copyDesktopItems
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/node_modules/zennotes-monorepo
++    cp -r . $out/lib/node_modules/zennotes-monorepo/
++
++    for icon in apps/desktop/build/icons/*.png; do
++      size="$(basename "$icon" .png)"
++      install -Dm644 $icon $out/share/icons/hicolor/$size/apps/zennotes-desktop.png
++    done
++
++    mkdir -p $out/bin
++    makeWrapper ${electron_41}/bin/electron $out/bin/zennotes-desktop \
++      --add-flags "$out/lib/node_modules/zennotes-monorepo/apps/desktop"
++
++    ${lib.optionalString installCli ''
++      makeWrapper ${electron_41}/libexec/electron/electron $out/bin/zen \
++        --set ELECTRON_RUN_AS_NODE 1 \
++        --add-flags "$out/lib/node_modules/zennotes-monorepo/apps/desktop/out/main/cli.js"
++    ''}
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "zennotes-desktop";
++      desktopName = "ZenNotes";
++      exec = "zennotes-desktop %U";
++      icon = "zennotes-desktop";
++      comment = "Keyboard-first local Markdown notes";
++      categories = [
++        "Office"
++        "Utility"
++        "TextEditor"
++      ];
++      startupWMClass = "ZenNotes";
++      mimeTypes = [
++        "text/markdown"
++        "x-scheme-handler/zennotes"
++      ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
++
++  meta = {
++    description = "Keyboard-first local Markdown notes with Vim motions, diagrams, and MCP integration";
++    homepage = "https://zennotes.org/";
++    changelog = "https://github.com/ZenNotes/zennotes/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ justkrysteq ];
++    mainProgram = "zennotes-desktop";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++  };
++})
