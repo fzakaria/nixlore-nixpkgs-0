@@ -1,15 +1,24 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: add spk to blackfire
-Date: Mon, 15 Jun 2026 08:46:17 +0000
-Message-ID: <531926.c4706132056@nixpkgs.nixlore.dev>
-In-Reply-To: <531926@nixpkgs.nixlore.dev>
-References: <531926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] rocqPackages.mathcomp-analysis: update dependencies
+Date: Mon, 15 Jun 2026 08:47:58 +0000
+Message-ID: <531927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531926#issuecomment-4706132056
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #530989.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531927
+base-commit: 8e56d8bdaf6aa0ba60a3b81a7e30a2cad19817ec
