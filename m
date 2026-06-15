@@ -1,118 +1,166 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/38] pass2csv: migrate to by-name
-Date: Mon, 15 Jun 2026 15:53:13 +0000
-Message-ID: <532002.patch.2e463ba0c1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/38] cm-rgb: migrate to by-name
+Date: Mon, 15 Jun 2026 15:53:14 +0000
+Message-ID: <532002.patch.b4feed683fba@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/2e463ba0c1d330e960b80cb3730aa6afbdf1f3f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/b4feed683fbada64a74ab0d282c8f984a29a1e73
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 429b3932ad9aac93210f6c7b0236f88ea43a7ddd)
+(cherry picked from commit 7b6e892ead29e5376e9e656e905eeaa7d226ad1c)
 ---
- pkgs/by-name/pa/pass2csv/package.nix     | 35 ++++++++++++++++++++++++
- pkgs/tools/security/pass2csv/default.nix | 35 ------------------------
- pkgs/top-level/all-packages.nix          |  2 --
- 3 files changed, 35 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/pa/pass2csv/package.nix
- delete mode 100644 pkgs/tools/security/pass2csv/default.nix
+ pkgs/by-name/cm/cm-rgb/package.nix   | 59 ++++++++++++++++++++++++++++
+ pkgs/tools/system/cm-rgb/default.nix | 59 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 59 insertions(+), 61 deletions(-)
+ create mode 100644 pkgs/by-name/cm/cm-rgb/package.nix
+ delete mode 100644 pkgs/tools/system/cm-rgb/default.nix
 
-diff --git a/pkgs/by-name/pa/pass2csv/package.nix b/pkgs/by-name/pa/pass2csv/package.nix
+diff --git a/pkgs/by-name/cm/cm-rgb/package.nix b/pkgs/by-name/cm/cm-rgb/package.nix
 new file mode 100644
-index 000000000000..1bcc2707c964
+index 000000000000..2333e32b0b8c
 --- /dev/null
-+++ b/pkgs/by-name/pa/pass2csv/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/cm/cm-rgb/package.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchPypi,
++  fetchFromGitHub,
++  atk,
++  gobject-introspection,
++  wrapGAppsHook3,
++  udevCheckHook,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "pass2csv";
-+  version = "1.2.0";
-+  pyproject = true;
++  pname = "cm-rgb";
++  version = "0.3.6";
++  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
++  src = fetchFromGitHub {
++    owner = "gfduszynski";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
++  nativeBuildInputs = [
++    atk
++
++    # Populate GI_TYPELIB_PATH
++    gobject-introspection
++    wrapGAppsHook3
++    udevCheckHook
 +  ];
 +
 +  propagatedBuildInputs = with python3Packages; [
-+    python-gnupg
++    click
++    hidapi
++    psutil
++    pygobject3
 +  ];
 +
-+  # Project has no tests.
-+  doCheck = false;
++  postInstall = ''
++    mkdir -p $out/etc/udev/rules.d
++    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
++      > $out/etc/udev/rules.d/60-cm-rgb.rules
++  '';
 +
 +  meta = {
-+    description = "Export pass(1), \"Standard unix password manager\", to CSV";
-+    mainProgram = "pass2csv";
-+    homepage = "https://codeberg.org/svartstare/pass2csv";
++    description = "Control AMD Wraith Prism RGB LEDs";
++    longDescription = ''
++      cm-rgb controls AMD Wraith Prism RGB LEDS.
++
++      To permit non-root accounts to use this utility on
++      NixOS, add this package to <literal>services.udev.packages</literal>
++      in <filename>configuration.nix</filename>.
++    '';
++    homepage = "https://github.com/gfduszynski/cm-rgb";
 +    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
 +    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
+diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
 deleted file mode 100644
-index 1bcc2707c964..000000000000
---- a/pkgs/tools/security/pass2csv/default.nix
+index 2333e32b0b8c..000000000000
+--- a/pkgs/tools/system/cm-rgb/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,59 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  fetchPypi,
+-  fetchFromGitHub,
+-  atk,
+-  gobject-introspection,
+-  wrapGAppsHook3,
+-  udevCheckHook,
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "pass2csv";
--  version = "1.2.0";
--  pyproject = true;
+-  pname = "cm-rgb";
+-  version = "0.3.6";
+-  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
+-  src = fetchFromGitHub {
+-    owner = "gfduszynski";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
--    setuptools
+-  nativeBuildInputs = [
+-    atk
+-
+-    # Populate GI_TYPELIB_PATH
+-    gobject-introspection
+-    wrapGAppsHook3
+-    udevCheckHook
 -  ];
 -
 -  propagatedBuildInputs = with python3Packages; [
--    python-gnupg
+-    click
+-    hidapi
+-    psutil
+-    pygobject3
 -  ];
 -
--  # Project has no tests.
--  doCheck = false;
+-  postInstall = ''
+-    mkdir -p $out/etc/udev/rules.d
+-    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
+-      > $out/etc/udev/rules.d/60-cm-rgb.rules
+-  '';
 -
 -  meta = {
--    description = "Export pass(1), \"Standard unix password manager\", to CSV";
--    mainProgram = "pass2csv";
--    homepage = "https://codeberg.org/svartstare/pass2csv";
+-    description = "Control AMD Wraith Prism RGB LEDs";
+-    longDescription = ''
+-      cm-rgb controls AMD Wraith Prism RGB LEDS.
+-
+-      To permit non-root accounts to use this utility on
+-      NixOS, add this package to <literal>services.udev.packages</literal>
+-      in <filename>configuration.nix</filename>.
+-    '';
+-    homepage = "https://github.com/gfduszynski/cm-rgb";
 -    license = lib.licenses.mit;
+-    platforms = lib.platforms.all;
 -    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a8c366cfcaa..898b7e9e97ae 100644
+index 898b7e9e97ae..26305fc6c1a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9217,8 +9217,6 @@ with pkgs;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+@@ -8093,8 +8093,6 @@ with pkgs;
    };
+   busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
  
--  pass2csv = callPackage ../tools/security/pass2csv { };
+-  cm-rgb = callPackage ../tools/system/cm-rgb { };
 -
-   pinboard = with python3Packages; toPythonApplication pinboard;
- 
-   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
+   conky = callPackage ../os-specific/linux/conky (
+     {
+       lua = lua5_4;
