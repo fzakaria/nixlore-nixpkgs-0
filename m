@@ -1,121 +1,135 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/38] pandoc-imagine: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:10 +0000
-Message-ID: <531983.patch.d94038dc7120@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/38] pandoc-include: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:11 +0000
+Message-ID: <531983.patch.161d0eecaaf3@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/d94038dc7120b51bb088a7e65e727e646762d31a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/161d0eecaaf35311cab442efb92a7e7979a4f23c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pandoc-imagine/package.nix | 37 ++++++++++++++++++++++
- pkgs/tools/misc/pandoc-imagine/default.nix | 37 ----------------------
- pkgs/top-level/all-packages.nix            |  2 --
- 3 files changed, 37 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-imagine/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-imagine/default.nix
+ pkgs/by-name/pa/pandoc-include/package.nix | 44 ++++++++++++++++++++++
+ pkgs/tools/misc/pandoc-include/default.nix | 44 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 44 insertions(+), 46 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-include/package.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-include/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-imagine/package.nix b/pkgs/by-name/pa/pandoc-imagine/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-include/package.nix b/pkgs/by-name/pa/pandoc-include/package.nix
 new file mode 100644
-index 000000000000..aed98010d7f3
+index 000000000000..99263c7495f1
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-imagine/package.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/by-name/pa/pandoc-include/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
++  nix-update-script,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "pandoc-imagine";
-+  version = "0.1.7";
-+  format = "setuptools";
++  pname = "pandoc-include";
++  version = "1.4.4";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    repo = "imagine";
-+    owner = "hertogp";
-+    rev = version;
-+    sha256 = "sha256-IJAXrJakKjROF2xi9dsLvGzyGIyB+GDnx/Z7BRlwSqc=";
++    owner = "DCsunset";
++    repo = "pandoc-include";
++    tag = "v${version}";
++    hash = "sha256-M0frQGg2nHbgY53ejMdbXKLJjXQgx8aNUVxeDDIHdp4=";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    pandocfilters
-+    six
++  build-system = with python3Packages; [
++    setuptools
 +  ];
 +
-+  # No tests in archive
-+  doCheck = false;
++  passthru.updateScript = nix-update-script { };
++
++  propagatedBuildInputs = with python3Packages; [
++    natsort
++    panflute
++    lxml
++  ];
++
++  pythonImportsCheck = [ "pandoc_include.main" ];
 +
 +  meta = {
-+    homepage = src.meta.homepage;
-+    description = ''
-+      A pandoc filter that will turn code blocks tagged with certain classes
-+      into images or ASCII art
-+    '';
-+    license = with lib.licenses; [ mit ];
-+    maintainers = [ ];
-+    mainProgram = "pandoc-imagine";
++    description = "Pandoc filter to allow file and header includes";
++    homepage = "https://github.com/DCsunset/pandoc-include";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      ppenguin
++      DCsunset
++    ];
++    mainProgram = "pandoc-include";
 +  };
 +}
-diff --git a/pkgs/tools/misc/pandoc-imagine/default.nix b/pkgs/tools/misc/pandoc-imagine/default.nix
+diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
 deleted file mode 100644
-index aed98010d7f3..000000000000
---- a/pkgs/tools/misc/pandoc-imagine/default.nix
+index 99263c7495f1..000000000000
+--- a/pkgs/tools/misc/pandoc-include/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,44 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchFromGitHub,
+-  nix-update-script,
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "pandoc-imagine";
--  version = "0.1.7";
--  format = "setuptools";
+-  pname = "pandoc-include";
+-  version = "1.4.4";
+-  pyproject = true;
 -
 -  src = fetchFromGitHub {
--    repo = "imagine";
--    owner = "hertogp";
--    rev = version;
--    sha256 = "sha256-IJAXrJakKjROF2xi9dsLvGzyGIyB+GDnx/Z7BRlwSqc=";
+-    owner = "DCsunset";
+-    repo = "pandoc-include";
+-    tag = "v${version}";
+-    hash = "sha256-M0frQGg2nHbgY53ejMdbXKLJjXQgx8aNUVxeDDIHdp4=";
 -  };
 -
--  propagatedBuildInputs = with python3Packages; [
--    pandocfilters
--    six
+-  build-system = with python3Packages; [
+-    setuptools
 -  ];
 -
--  # No tests in archive
--  doCheck = false;
+-  passthru.updateScript = nix-update-script { };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    natsort
+-    panflute
+-    lxml
+-  ];
+-
+-  pythonImportsCheck = [ "pandoc_include.main" ];
 -
 -  meta = {
--    homepage = src.meta.homepage;
--    description = ''
--      A pandoc filter that will turn code blocks tagged with certain classes
--      into images or ASCII art
--    '';
--    license = with lib.licenses; [ mit ];
--    maintainers = [ ];
--    mainProgram = "pandoc-imagine";
+-    description = "Pandoc filter to allow file and header includes";
+-    homepage = "https://github.com/DCsunset/pandoc-include";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      ppenguin
+-      DCsunset
+-    ];
+-    mainProgram = "pandoc-include";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dac915c6519..49558fae2ef0 100644
+index 49558fae2ef0..57bea220e933 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2743,8 +2743,6 @@ with pkgs;
  
    nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
  
--  pandoc-imagine = callPackage ../tools/misc/pandoc-imagine { };
+-  pandoc-include = callPackage ../tools/misc/pandoc-include { };
 -
-   pandoc-include = callPackage ../tools/misc/pandoc-include { };
- 
    pandoc-drawio-filter = callPackage ../tools/misc/pandoc-drawio-filter { };
+ 
+   pandoc-plantuml-filter = callPackage ../tools/misc/pandoc-plantuml-filter { };
