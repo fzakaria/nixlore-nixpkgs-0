@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutar: `__structuredAttrs` & `enableParallelBuilding`
-Date: Mon, 15 Jun 2026 05:32:39 +0000
-Message-ID: <531818.c4704865487@nixpkgs.nixlore.dev>
-In-Reply-To: <531818@nixpkgs.nixlore.dev>
-References: <531818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.baidubce_baiducloud: 1.23.2 -> 1.23.3
+Date: Mon, 15 Jun 2026 05:34:22 +0000
+Message-ID: <531882.merged.1781501662@nixpkgs.nixlore.dev>
+In-Reply-To: <531882@nixpkgs.nixlore.dev>
+References: <531882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531818#issuecomment-4704865487
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531882
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` decided to fail the build because the build isn't finished yet...
+Merged into master as 9baa40680354f7eb5c674e43def15dd15cc95f72.
