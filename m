@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Charlotte_=F0=9F=A6=9D_Dele=C5=84kec?= <lotte@chir.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bcachefs-tools: mark as working on kernel 7.1
-Date: Mon, 15 Jun 2026 07:11:50 +0000
-Message-ID: <531909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bcachefs-tools: mark as working on kernel 7.1
+Date: Mon, 15 Jun 2026 07:11:51 +0000
+Message-ID: <531909.patch.b0c8003671a0@nixpkgs.nixlore.dev>
+In-Reply-To: <531909@nixpkgs.nixlore.dev>
+References: <531909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531909/commits/b0c8003671a05e45f0d7e5cda8b11c4cf0d8f07b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,19 @@ Content-Transfer-Encoding: 8bit
 Upstream supported kernel 7.1 since 1.38.1:
 
 https://github.com/koverstreet/bcachefs-tools/blob/daebabcc2e42877a2b59ab9d0c786aec679b93ca/Changelog.mdwn?plain=1#L152-L162
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531909
-base-commit: 6a809b111087c367c7b9dffb68157efb862bd221
+ pkgs/by-name/bc/bcachefs-tools/kernel-module.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+index ad9e4a9c5483..3660cf09f7d2 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/kernel-module.nix
+@@ -44,6 +44,6 @@ stdenv.mkDerivation {
+       platforms
+       ;
+ 
+-    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.1");
++    broken = !(lib.versionAtLeast kernel.version "6.16" && lib.versionOlder kernel.version "7.2");
+   };
+ }
