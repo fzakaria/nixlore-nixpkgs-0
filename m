@@ -1,37 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr-140-unwrapped: 141.11.0esr -> 140.12.0esr
-Date: Mon, 15 Jun 2026 14:05:41 +0000
-Message-ID: <531966.patch.6bb846221b20@nixpkgs.nixlore.dev>
-In-Reply-To: <531966@nixpkgs.nixlore.dev>
-References: <531966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg-headless: disable cuda-llvm support on Darwin
+Date: Mon, 15 Jun 2026 14:08:08 +0000
+Message-ID: <531960.r4498123985@nixpkgs.nixlore.dev>
+In-Reply-To: <531960@nixpkgs.nixlore.dev>
+References: <531960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531966/commits/6bb846221b204f0586c9cbbe1db8d005a1103a57
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531960#pullrequestreview-4498123985
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.12.0/releasenotes/
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index ca7547cf6f1b..41606db701de 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -9,11 +9,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.11.0esr";
-+  version = "140.12.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "d06adb3ef4de1324e3d61872d70de31ab08ac013f33903549bed28c6ebcc5b4dee94bb36388282c1935d77d1a564079f3adbf08d6bb80284a899cbb3d861300c";
-+    sha512 = "3d598dd964bca074d11b71f84d586811b0a736bdd4d1e6cedb9286c56b1e11584e85ca1d0369c9b2f8d9e4d0eaf014d1b9232a96e71ac25f71fa9ed0807f642d";
-   };
- 
-   meta = {
+I'd like to know why we're building with an unwrapped clang? That sounds wrong.
+
+I agree that it makes sense to disable any cuda support on darwin. Your changes disable the cuda-llvm feature independently of platform though?
+
+(Please also reword the commit title to summarise the change rather than the intended effect.)
