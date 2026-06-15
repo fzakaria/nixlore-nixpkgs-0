@@ -1,19 +1,15 @@
-From: "Peronia" <Peronia@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rss-bridge-cli: throws `The FileCache path is not writable: lib/../cache/` on invocation
-Date: Thu, 11 Jun 2026 14:24:31 +0000
-Message-ID: <467012.c4681595897@nixpkgs.nixlore.dev>
-In-Reply-To: <467012@nixpkgs.nixlore.dev>
-References: <467012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdotool: 3.20211022.1 -> 4.20260303.1
+Date: Mon, 15 Jun 2026 07:54:47 +0000
+Message-ID: <466719.c4705745232@nixpkgs.nixlore.dev>
+In-Reply-To: <466719@nixpkgs.nixlore.dev>
+References: <466719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/467012#issuecomment-4681595897
-X-GitHub-Login: Peronia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466719#issuecomment-4705745232
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next hint: It seems to trigger only if sqlite as cache is used. I removed this lines from my config above and _rss-brigde_ is working as expexted.
-```nix
-type = "sqlite";
-SQLiteCache.file = "${config.services.rss-bridge.config.FileCache.path}/cache.sqlite";
-```
+Superseded by #530193 closing out this PR see discussion there
