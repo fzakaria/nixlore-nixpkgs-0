@@ -1,37 +1,29 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelife-label-printer: 2.2.0.002 -> 2.3.1.001
-Date: Mon, 15 Jun 2026 15:46:23 +0000
-Message-ID: <528967.c4709690779@nixpkgs.nixlore.dev>
-In-Reply-To: <528967@nixpkgs.nixlore.dev>
-References: <528967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: switch to RFC42-style settings
+Date: Mon, 15 Jun 2026 16:59:58 +0000
+Message-ID: <528626.rc3415180781@nixpkgs.nixlore.dev>
+In-Reply-To: <528626.rc3413545282@nixpkgs.nixlore.dev>
+References: <528626@nixpkgs.nixlore.dev> <528626.rc3413545282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528967#issuecomment-4709690779
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528626#discussion_r3415180781
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -2,188 +2,173 @@
+> [...]
+> +      [ "services" "llama-cpp" "settings" "models-dir" ]
+> +    )
+> +    (lib.mkRemovedOptionModule [ "services" "llama-cpp" "modelsPreset" ] ''
+> +      Using a Nix attribute set for configuring model presets is no longer
+> +      supported. However, it's possible to use
+> +      `services.llama-cpp.settings.models-preset` to provide a path to an INI
+> +      file with desired options.
+> +    '')
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+My reasoning for removing aligns with what @teto outlined in a comment on that PR: https://github.com/NixOS/nixpkgs/pull/487436#issuecomment-3861065329. I believe that it's trivial for the end user to implement passing Nix attrs if needed.
 
-Command: `nixpkgs-review pr 528967`
-Commit: [`e161817c7f5fde81a642a8c85afb3e1c3af34b38`](https://github.com/NixOS/nixpkgs/commit/e161817c7f5fde81a642a8c85afb3e1c3af34b38) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e161817c7f5fde81a642a8c85afb3e1c3af34b38..pull/528967/head))
-Merge: [`a19894f2f3113778f4cdf4f83a76059a1dea0119`](https://github.com/NixOS/nixpkgs/commit/a19894f2f3113778f4cdf4f83a76059a1dea0119)
-
-Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/27558135722/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- labelife-label-printer
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- labelife-label-printer
+Regarding release notes: I can make a patch further elaborating on changes. Do you have any suggestions on how should I approach this?
