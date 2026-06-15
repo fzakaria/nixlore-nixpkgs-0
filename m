@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hayagriva: 0.10.0 -> 0.10.1
-Date: Mon, 15 Jun 2026 20:44:06 +0000
-Message-ID: <531698.merged.1781556246@nixpkgs.nixlore.dev>
-In-Reply-To: <531698@nixpkgs.nixlore.dev>
-References: <531698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everspace: drop
+Date: Mon, 15 Jun 2026 20:44:23 +0000
+Message-ID: <532053.r4501005475@nixpkgs.nixlore.dev>
+In-Reply-To: <532053@nixpkgs.nixlore.dev>
+References: <532053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531698
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532053#pullrequestreview-4501005475
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70fafceacc073c46cd6783981b6886bd8925ecdc.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
