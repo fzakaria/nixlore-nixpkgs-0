@@ -1,41 +1,32 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] lib.systems: performance improvements
-Date: Mon, 15 Jun 2026 15:54:01 +0000
-Message-ID: <520174.rc3414802793@nixpkgs.nixlore.dev>
-In-Reply-To: <520174.patch.add81e270cf5@nixpkgs.nixlore.dev>
-References: <520174@nixpkgs.nixlore.dev> <520174.patch.add81e270cf5@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 16:03:37 +0000
+Message-ID: <520174.rc3414862281@nixpkgs.nixlore.dev>
+In-Reply-To: <520174.patch.bbad0fcf206f@nixpkgs.nixlore.dev>
+References: <520174@nixpkgs.nixlore.dev> <520174.patch.bbad0fcf206f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520174#discussion_r3414802793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520174#discussion_r3414862281
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -46,20 +48,19 @@ let
-> [...]
-> +      in
-> +      mapAttrs (
-> +        name: value:
-> +        assert verify value;
-> +        { inherit name; } // value
-> +      )
-> +    else
-> +      mapAttrs (name: value: { inherit name; } // value);
+> diff --git a/lib/meta-types.nix b/lib/meta-types.nix
+> @@ -1,6 +1,7 @@
+>  { lib }:
+>  # Simple internal type checks for meta.
+> -# This file is not a stable interface and may be changed arbitrarily.
+> +# This file is only intended for internal nixpkgs use. It is not a stable
+> +# interface and may be changed arbitrarily.
 
-I'd personally find it more maintainable[^1] to do something like:
-```nix
-let
-  verify = type.verify or (_: true);
-in
-mapAttrs (
-  name: value:
-  assert verify value;
-  { inherit name; } // value
-);
+These kinda top-level file comments, and comments immediately before functions, fall into a bit of a grey-area between comments and docs. Maybe we could call them _internal_ docs?
+
+While [one-sentence-per-line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line) only applies _strictly_ to markdown docs & nixdoc-`/**`-comments, the principle behind the rule often applies to other doc-like text, such as these comments.
+
+**Completely optional**, but I personally think this flows better and is more reviewable as:
+
+```suggestion
+# This file is only intended for internal nixpkgs use.
+# It is not a stable interface and may be changed arbitrarily.
 ```
-
-Does that have a significant performance impact?
-
-[^1]: because it is DRY-er; avoids defining the implementation logic twice
