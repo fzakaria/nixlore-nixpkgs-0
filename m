@@ -1,19 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-25.11] openssl_4_0: 4.0.0 -> 4.0.1; openssl_3: 3.0.20 -> 3.0.21
-Date: Mon, 15 Jun 2026 07:12:12 +0000
-Message-ID: <531910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssl_3: 3.0.20 -> 3.0.21
+Date: Mon, 15 Jun 2026 07:12:13 +0000
+Message-ID: <531910.patch.d1930b75bbc8@nixpkgs.nixlore.dev>
+In-Reply-To: <531910@nixpkgs.nixlore.dev>
+References: <531910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531910/commits/d1930b75bbc8c233baf15996dcdfcbdac6a9bcb8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of PR https://github.com/NixOS/nixpkgs/pull/530955
+updated to fix multiple CVEs.
 
-We have no openssl 3.5.x on NixOS 25.11, so that commit is skipped, which is why the auto-backport failed.
+See: https://github.com/openssl/openssl/releases/tag/openssl-3.0.21
 
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
+(cherry picked from commit 3ec7a2b08845e07be27bbd5b6fbdacaeef14c734)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531910
-base-commit: 59a3a73997dbe038cc98d5a6c208ee72729ba918
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 4fec5bbc1085..28c6f3af4125 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -429,8 +429,8 @@ in
+   };
+ 
+   openssl_3 = common {
+-    version = "3.0.20";
+-    hash = "sha256-yAoB38cOzk3CEWiTLDdzkELUBNRszIGlmG3XUxTs2m8=";
++    version = "3.0.21";
++    hash = "sha256-YX4pr45CH0ZklISkk35IxoXkf0ZIgWfJgviLxOwdUi8=";
+ 
+     patches = [
+       # Support for NIX_SSL_CERT_FILE, motivation:
