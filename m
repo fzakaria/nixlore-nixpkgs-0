@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-06-05 -> 0-unstable-2026-06-12
-Date: Mon, 15 Jun 2026 09:58:43 +0000
-Message-ID: <531866.merged.1781517523@nixpkgs.nixlore.dev>
-In-Reply-To: <531866@nixpkgs.nixlore.dev>
-References: <531866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
+Date: Mon, 15 Jun 2026 10:02:42 +0000
+Message-ID: <531887.rc3412598435@nixpkgs.nixlore.dev>
+In-Reply-To: <531887.patch.e84561a8ea9c@nixpkgs.nixlore.dev>
+References: <531887@nixpkgs.nixlore.dev> <531887.patch.e84561a8ea9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531866
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3412598435
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7b3f135664c466f550358c4c86999a88c3adc2c.
+> diff --git a/pkgs/by-name/st/stalwart/package.nix b/pkgs/by-name/st/stalwart/package.nix
+> @@ -101,78 +142,43 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    #   right: 5
+> +    "smtp::reporting::analyze::report_analyze"
+> +    # flaky test: ... panicked at tests/src/smtp/queue/manager.rs:200:32: Expected rcpt b not found in [Recipient { address: "c", retry: Schedule { due: 1781399468, inner: 0 }, notify: Schedule { due: 1781399473, inner: 0 }, expires: Ttl(9), queue: QueueName([100, 101, 102, 97, 117, 108, 116, 0]), status: Scheduled, flags: 0, orcpt: None }]
+> +    "smtp::queue::manager::queue_due"
+> +    # flaky test: ... panicked at tests/src/smtp/queue/retry.rs:237:5: assertion `left == right` failed
+>      #   left: [1, 2, 2]
+> -    #  right: [1, 2, 3]
+> +    #   right: [1, 2, 3]
+
+Looks like an accidental space added
