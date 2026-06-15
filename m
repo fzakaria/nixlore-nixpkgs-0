@@ -1,27 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
-Date: Mon, 15 Jun 2026 13:26:43 +0000
-Message-ID: <531957.rc3413809351@nixpkgs.nixlore.dev>
-In-Reply-To: <531957.rc3413804065@nixpkgs.nixlore.dev>
-References: <531957@nixpkgs.nixlore.dev> <531957.rc3413804065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] giflib: suppress missing symbol error on Darwin
+Date: Mon, 15 Jun 2026 13:27:05 +0000
+Message-ID: <531959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#discussion_r3413809351
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531959
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vazirmatn/package.nix b/pkgs/by-name/va/vazirmatn/package.nix
-> @@ -2,34 +2,35 @@
-> [...]
->    version = "33.003";
->  
->    src = fetchFromGitHub {
->      owner = "rastikerdar";
-> -    repo = "vazir-font";
-> -    rev = "v${version}";
-> +    repo = "vazirmatn";
-> +    rev = "v${finalAttrs.version}";
+giflib fails to build due to a missing symbol in libutil.dylib. The included patch is based on the discussion in the upstream bug. Unfortunately, the problem is being blamed on the toolchain, so I don’t know whether or when this will be fixed upstream. In the meantime, I’m vendoring a patch to fix the build in Nixpkgs.
 
-optional, but it'd be nice.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531959
+base-commit: de5f8585f0e07a4fa649cedb89e00fe2aa445897
