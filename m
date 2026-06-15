@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 0.9.30 -> 0.9.31
-Date: Mon, 15 Jun 2026 20:31:33 +0000
-Message-ID: <531778.merged.1781555493@nixpkgs.nixlore.dev>
-In-Reply-To: <531778@nixpkgs.nixlore.dev>
-References: <531778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hayagriva: 0.10.0 -> 0.10.1
+Date: Mon, 15 Jun 2026 20:32:36 +0000
+Message-ID: <531698.r4500931639@nixpkgs.nixlore.dev>
+In-Reply-To: <531698@nixpkgs.nixlore.dev>
+References: <531698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531698#pullrequestreview-4500931639
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23197ee335108cf868a4a8692bb24f9448620f81.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
