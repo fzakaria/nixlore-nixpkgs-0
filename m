@@ -1,15 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-wallpaperengine:_update_to_rev:b016d7d1fd?= =?utf-8?q?cf4e5fd2f9c9fa420a8aaa=E2=80=A6?=
-Date: Mon, 15 Jun 2026 07:29:41 +0000
-Message-ID: <531461.c4705574128@nixpkgs.nixlore.dev>
-In-Reply-To: <531461@nixpkgs.nixlore.dev>
-References: <531461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] knot-dns: 3.5.4 -> 3.5.5
+Date: Mon, 15 Jun 2026 07:41:13 +0000
+Message-ID: <531268.c4705651596@nixpkgs.nixlore.dev>
+In-Reply-To: <531268@nixpkgs.nixlore.dev>
+References: <531268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531461#issuecomment-4705574128
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531268#issuecomment-4705651596
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep! Good work and welcome :D
+I built `knot-dns.tests` on x86_64-linux, and `nixosTests.kea` is still flaky 😞
