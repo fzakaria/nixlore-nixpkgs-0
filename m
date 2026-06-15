@@ -1,15 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.17.31 -> 2.17.36
-Date: Mon, 15 Jun 2026 07:59:54 +0000
-Message-ID: <531806.c4705779592@nixpkgs.nixlore.dev>
-In-Reply-To: <531806@nixpkgs.nixlore.dev>
-References: <531806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: mark as working on kernel 7.1
+Date: Mon, 15 Jun 2026 08:00:42 +0000
+Message-ID: <531909.c4705785210@nixpkgs.nixlore.dev>
+In-Reply-To: <531909@nixpkgs.nixlore.dev>
+References: <531909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531806#issuecomment-4705779592
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531909#issuecomment-4705785210
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Maintainers: @davidak @johnrtitor
+
+It's a frequent annoyance that we ship the ISO also with the latest kernel by default, and bcachefs tends to block eval (blocking everything) when a new kernel comes out.
