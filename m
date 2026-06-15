@@ -1,90 +1,37 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.21.14 -> 1.21.16
-Date: Mon, 15 Jun 2026 16:13:31 +0000
-Message-ID: <532004.c4709935593@nixpkgs.nixlore.dev>
-In-Reply-To: <532004@nixpkgs.nixlore.dev>
-References: <532004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] p2pool: 4.14 -> 4.16
+Date: Mon, 15 Jun 2026 16:13:49 +0000
+Message-ID: <531968.c4709938326@nixpkgs.nixlore.dev>
+In-Reply-To: <531968@nixpkgs.nixlore.dev>
+References: <531968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532004#issuecomment-4709935593
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531968#issuecomment-4709938326
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 532004`
-Commit: [`5986fcd20fa8cdc00a6df3eb5fdfae66b4c3fee2`](https://github.com/NixOS/nixpkgs/commit/5986fcd20fa8cdc00a6df3eb5fdfae66b4c3fee2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5986fcd20fa8cdc00a6df3eb5fdfae66b4c3fee2..pull/532004/head))
-Merge: [`afe2d84342e9885eff8581ef1c134d498a48cc3a`](https://github.com/NixOS/nixpkgs/commit/afe2d84342e9885eff8581ef1c134d498a48cc3a)
+Command: `nixpkgs-review pr 531968`
+Commit: [`ff328071a5ff9766b29030b5c27c48eeb620e1d8`](https://github.com/NixOS/nixpkgs/commit/ff328071a5ff9766b29030b5c27c48eeb620e1d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff328071a5ff9766b29030b5c27c48eeb620e1d8..pull/531968/head))
+Merge: [`c2aa50cf93a0a5460d1fcae9c8adf48bf853cde9`](https://github.com/NixOS/nixpkgs/commit/c2aa50cf93a0a5460d1fcae9c8adf48bf853cde9)
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27559542363/attempts/1
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/27557770043
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/qz1vif2s1psxlkr955cbka0fsbijra55-mochi-1.21.16
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/997wm6a7si0w8rg67slh294v1bid8zv6-mochi-1.21.16
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/vj5749srnphfhv42pkc59kdxrpxyyq15-mochi-1.21.16
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/7ym5wylz65b6lxdvhwjr0167i21s8zlb-mochi-1.21.16
-```
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- mochi
+  :white_check_mark: 1 package built:
+
+- p2pool
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- mochi
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mochi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- mochi
+- p2pool
