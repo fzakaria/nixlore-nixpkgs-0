@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] brave: 1.91.168 -> 1.91.171
-Date: Mon, 15 Jun 2026 21:20:45 +0000
-Message-ID: <531503.merged.1781558445@nixpkgs.nixlore.dev>
-In-Reply-To: <531503@nixpkgs.nixlore.dev>
-References: <531503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove olebedev
+Date: Mon, 15 Jun 2026 21:26:54 +0000
+Message-ID: <531347.merged.1781558814@nixpkgs.nixlore.dev>
+In-Reply-To: <531347@nixpkgs.nixlore.dev>
+References: <531347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531347
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a71f1c1546e8dd8cd5e103787090663abc481fa7.
+Merged into master as c4d8f3da257fb2c2e4a515fd42de9739615e167d.
