@@ -1,38 +1,78 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liquidsoap: 2.4.4 -> 2.4.5
-Date: Mon, 15 Jun 2026 21:46:55 +0000
-Message-ID: <532095.patch.40e584142597@nixpkgs.nixlore.dev>
-In-Reply-To: <532095@nixpkgs.nixlore.dev>
-References: <532095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sparsediffpy: 0.4.0 -> 0.5.1
+Date: Mon, 15 Jun 2026 21:47:44 +0000
+Message-ID: <532078.c4712728888@nixpkgs.nixlore.dev>
+In-Reply-To: <532078@nixpkgs.nixlore.dev>
+References: <532078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532095/commits/40e58414259798402366d3257d6b4144521aaf0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532078#issuecomment-4712728888
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liquidsoap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liquidsoap/package.nix b/pkgs/by-name/li/liquidsoap/package.nix
-index 79efc4495c76..a67ec71124cc 100644
---- a/pkgs/by-name/li/liquidsoap/package.nix
-+++ b/pkgs/by-name/li/liquidsoap/package.nix
-@@ -26,13 +26,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liquidsoap";
--  version = "2.4.4";
-+  version = "2.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "liquidsoap";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uRqYyxLF6PuSDvbL77qn2PvttqqM9S00BjcaKUFxlQw=";
-+    hash = "sha256-aNsN65phkfFM7OD4oCMl0wP3quvUquHR325DDVIqs/M=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532078`
+Commit: `daafbd9ccbb29200181f158180e1e98cf477aca3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- python313Packages.brax
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.qutip
+- python313Packages.sparsediffpy
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.qutip
+- python314Packages.sparsediffpy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.brax
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.sparsediffpy
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.sparsediffpy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.cvxpy
+- python313Packages.pepit
+- python313Packages.sparsediffpy
+- python314Packages.cvxpy
+- python314Packages.pepit
+- python314Packages.sparsediffpy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.sparsediffpy
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.sparsediffpy
