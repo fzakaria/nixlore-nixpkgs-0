@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 1.16.10 -> 1.16.11
-Date: Mon, 15 Jun 2026 22:49:32 +0000
-Message-ID: <531159.merged.1781563772@nixpkgs.nixlore.dev>
-In-Reply-To: <531159@nixpkgs.nixlore.dev>
-References: <531159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.idna: modernize
+Date: Mon, 15 Jun 2026 22:57:32 +0000
+Message-ID: <531132.c4713146059@nixpkgs.nixlore.dev>
+In-Reply-To: <531132@nixpkgs.nixlore.dev>
+References: <531132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531159
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531132#issuecomment-4713146059
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4c1b059f9485d1bcbe0e15952d97734e0364ab5.
+Ah, sorry.
