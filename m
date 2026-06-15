@@ -1,78 +1,44 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.translate-toolkit: 3.19.5 -> 3.19.10
-Date: Mon, 15 Jun 2026 13:57:24 +0000
-Message-ID: <531965.patch.134d51630ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <531965@nixpkgs.nixlore.dev>
-References: <531965@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/27] cosmic-store: 1.0.13 -> 1.0.16
+Date: Mon, 15 Jun 2026 13:57:25 +0000
+Message-ID: <531964.patch.ed997efa5370@nixpkgs.nixlore.dev>
+In-Reply-To: <531964@nixpkgs.nixlore.dev>
+References: <531964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965/commits/134d51630ec8ef87f1ebcd713db218df203e3419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531964/commits/ed997efa5370200b109d0546b7d9d7daf2b42b96
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/translate/translate/compare/3.19.5...3.19.10
-
-Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.19.10.html
-(cherry picked from commit 478109bb6c1e956612d9a9f7c90010b1b075120d)
+(cherry picked from commit 989b10591b0a4014212540a12e91e9350338df2b)
 ---
- .../python-modules/translate-toolkit/default.nix   | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index 28e64d4cb293..e5f603b78ba6 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -29,18 +29,19 @@
-   addBinToPathHook,
-   pytest-xdist,
-   gettext,
-+  syrupy,
- }:
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 91c564377333..25c9ad72ac4a 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -15,17 +15,17 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "translate-toolkit";
--  version = "3.19.5";
-+  version = "3.19.10";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cosmic-store";
+-  version = "1.0.13";
++  version = "1.0.16";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "translate";
-     repo = "translate";
-     tag = finalAttrs.version;
--    hash = "sha256-NJuhkJyXfGO2iwvcHUrfMZi55t1+89RN6jEIxHk8mcs=";
-+    hash = "sha256-bDvj+zTD15bCr8xA+ovKWEMabC4xB9Jsdz66RYtdaBU=";
+     owner = "pop-os";
+     repo = "cosmic-store";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-4jD9Rv4K0xaqNvepbWIJ7BP3XzMErda4wcafJkSilJ0=";
++    hash = "sha256-JE8LcFlhG4e3QqobzUNfCw3Eg10+FrlVuQu+J+96/es=";
    };
  
-   build-system = [ setuptools-scm ];
-@@ -50,6 +51,8 @@ buildPythonPackage (finalAttrs: {
-     unicode-segmentation-rs
-   ];
+-  cargoHash = "sha256-uK9qXc6A1b1J/KOocUee2oVnVkubX0S7qtEwKcPwulI=";
++  cargoHash = "sha256-+lOt+mSTKKsSm3UzGXq43ZjbktiCCV8dnHdvnnx2vqA=";
  
-+  pythonRelaxDeps = [ "lxml" ];
-+
-   optional-dependencies = {
-     chardet = [ charset-normalizer ];
-     fluent = [ fluent-syntax ];
-@@ -69,6 +72,7 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-     addBinToPathHook
-     pytest-xdist
-+    syrupy
-     gettext
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-@@ -78,12 +82,6 @@ buildPythonPackage (finalAttrs: {
-     "test_timezones"
-   ];
- 
--  disabledTestPaths = [
--    # Require pytest-snapshot but there are no snapshots checked in
--    "tests/translate/tools/test_pocount.py"
--    "tests/translate/tools/test_junitmsgfmt.py"
--  ];
--
-   pythonImportsCheck = [ "translate" ];
- 
-   __darwinAllowLocalNetworking = true;
+   separateDebugInfo = true;
+   __structuredAttrs = true;
