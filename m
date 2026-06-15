@@ -1,15 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfaketime: `structDeps` -> `strictDeps`
-Date: Mon, 15 Jun 2026 19:11:47 +0000
-Message-ID: <532054.c4711454600@nixpkgs.nixlore.dev>
-In-Reply-To: <532054@nixpkgs.nixlore.dev>
-References: <532054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Mon, 15 Jun 2026 19:24:07 +0000
+Message-ID: <531953.merged.1781551447@nixpkgs.nixlore.dev>
+In-Reply-To: <531953@nixpkgs.nixlore.dev>
+References: <531953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532054#issuecomment-4711454600
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531953
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unrelated CI failure due to https://github.com/NixOS/nixpkgs/pull/520436#issuecomment-4708969502
+Merged into release-26.05 as be6b2562bf6a88cd738515c32a3b8fe6940539de.
