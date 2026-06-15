@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: fix folder device ID name resolution
-Date: Mon, 15 Jun 2026 09:01:28 +0000
-Message-ID: <531772.c4706243502@nixpkgs.nixlore.dev>
-In-Reply-To: <531772@nixpkgs.nixlore.dev>
-References: <531772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
+Date: Mon, 15 Jun 2026 09:01:36 +0000
+Message-ID: <531744.rc3412245391@nixpkgs.nixlore.dev>
+In-Reply-To: <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev> <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531772#issuecomment-4706243502
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3412245391
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's merge this in 3-4 hours if @jfly is not responding - we have to merge it quickly to fix eval.
+> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +
+> +  # The raw binary @ $bin will need wrapping to get the stdlib @ $lib, but this
+> +  # allows more flexiblity to build one’s own wrapper with a different stdlib.
+> +  # In the future, this could be extended with mirthPackages.
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/bin" "$bin/bin" "$lib/lib/mirth" "$doc/share/doc/mirth" \
+
+suggestion: use `install` with the `-t` (`--target-directory`) flag to create target directories, copy files and set permissions in one command.
