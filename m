@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: add spk to blackfire
-Date: Mon, 15 Jun 2026 21:22:17 +0000
-Message-ID: <531926.merged.1781558537@nixpkgs.nixlore.dev>
-In-Reply-To: <531926@nixpkgs.nixlore.dev>
-References: <531926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara-x: 1.17.0 -> 1.18.0
+Date: Mon, 15 Jun 2026 21:22:37 +0000
+Message-ID: <532007.merged.1781558557@nixpkgs.nixlore.dev>
+In-Reply-To: <532007@nixpkgs.nixlore.dev>
+References: <532007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531926
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7a30006f9ee4a4bec4fca5c0f1d19965128eaf0b.
+Merged into master as bb91dfe7ea5d53e865dc4a7f9c2bd840a3cf9277.
