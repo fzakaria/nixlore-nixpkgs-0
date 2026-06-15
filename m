@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.slowapi: 0.1.9 -> 0.1.10
-Date: Mon, 15 Jun 2026 06:56:45 +0000
-Message-ID: <531868.c4705325363@nixpkgs.nixlore.dev>
-In-Reply-To: <531868@nixpkgs.nixlore.dev>
-References: <531868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pubnub: 10.6.3 -> 10.7.0
+Date: Mon, 15 Jun 2026 06:58:25 +0000
+Message-ID: <531904.c4705335606@nixpkgs.nixlore.dev>
+In-Reply-To: <531904@nixpkgs.nixlore.dev>
+References: <531904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531868#issuecomment-4705325363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531904#issuecomment-4705335606
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 531868`
-Commit: `eaffa2adf20debd49ab293b93aa4464a1711c705`
+Command: `nixpkgs-review pr 531904`
+Commit: `4eeb675665cb6d74334d7750f6b1d4ac97ab4ac5`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 4 packages built:
 
-- dnsrecon
-- frigate
-- gitingest (python313Packages.gitingest)
-- python313Packages.slowapi
-- python314Packages.gitingest
-- python314Packages.slowapi
-- qbit-manage
-- theharvester
+- python313Packages.pubnub
+- python313Packages.pubnubsub-handler
+- python314Packages.pubnub
+- python314Packages.pubnubsub-handler
