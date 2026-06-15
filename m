@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg: 0.8.9 -> 0.9.0
-Date: Mon, 15 Jun 2026 20:59:57 +0000
-Message-ID: <532003.rc3416533491@nixpkgs.nixlore.dev>
-In-Reply-To: <532003.patch.b3b897b4956e@nixpkgs.nixlore.dev>
-References: <532003@nixpkgs.nixlore.dev> <532003.patch.b3b897b4956e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cz-cli: 4.3.0 -> 4.3.2
+Date: Mon, 15 Jun 2026 21:00:14 +0000
+Message-ID: <531804.merged.1781557214@nixpkgs.nixlore.dev>
+In-Reply-To: <531804@nixpkgs.nixlore.dev>
+References: <531804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003#discussion_r3416533491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
-
-Drop this.
+Merged into master as 16857cae3985fb9cd7aee0a07e282e31b72b7765.
