@@ -1,27 +1,42 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 15 Jun 2026 12:03:15 +0000
-Message-ID: <531744.rc3413280991@nixpkgs.nixlore.dev>
-In-Reply-To: <531744.rc3413113905@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev> <531744.rc3413113905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
+Date: Mon, 15 Jun 2026 12:07:19 +0000
+Message-ID: <531887.c4707747357@nixpkgs.nixlore.dev>
+In-Reply-To: <531887@nixpkgs.nixlore.dev>
+References: <531887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3413280991
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#issuecomment-4707747357
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    longDescription = ''
-> +      Mirth is inspired by Forth, Joy, Haskell, Lisp, and monoidal category theory.
-> +      Mirth compiles to C99.
-> +    '';
-> +    homepage = "https://git.sr.ht/~typeswitch/mirth";
-> +    license = lib.licenses.bsd0;
-> +    mainProgram = "mirth";
-> +    # Even tho these are the platforms explicitly supported, I wouldn’t be
+## :x: `nixpkgs-review` result
 
-I suppose if I kept a diary/notebook & probably wouldn’t need to leave such notes for myself later XD
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+
+Command: `nixpkgs-review pr 531887 -p stalwart`
+Commit: [`24c436d587a971fa3ac3166424130c24d41ab096`](https://github.com/NixOS/nixpkgs/commit/24c436d587a971fa3ac3166424130c24d41ab096) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24c436d587a971fa3ac3166424130c24d41ab096..pull/531887/head))
+Merge: [`44ec20c967f15c1cce02dac6da76f1fa488e0f61`](https://github.com/NixOS/nixpkgs/commit/44ec20c967f15c1cce02dac6da76f1fa488e0f61)
+
+Triggered by @debtquity (225436867)
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/27538086717/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- stalwart
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stalwart
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- stalwart
