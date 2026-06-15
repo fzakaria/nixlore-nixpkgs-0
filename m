@@ -1,17 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermostLatest: 11.7.2 -> 11.7.3
-Date: Mon, 15 Jun 2026 06:54:53 +0000
-Message-ID: <531067.r4495033358@nixpkgs.nixlore.dev>
-In-Reply-To: <531067@nixpkgs.nixlore.dev>
-References: <531067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.18.3 -> 2.21.0
+Date: Mon, 15 Jun 2026 06:59:46 +0000
+Message-ID: <531250.c4705343372@nixpkgs.nixlore.dev>
+In-Reply-To: <531250@nixpkgs.nixlore.dev>
+References: <531250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531067#pullrequestreview-4495033358
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531250#issuecomment-4705343372
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: numinit <numinit@users.noreply.github.com>
+no worries, thanks for the contribution anyway!
