@@ -1,42 +1,53 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.plover_5: handle PySide6-Essentials exclusion with pythonRemoveDeps
-Date: Mon, 15 Jun 2026 21:20:33 +0000
-Message-ID: <532085.patch.3002121e4431@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] plover_4, plover_5: add optional-dependencies.gui-qt
+Date: Mon, 15 Jun 2026 21:20:34 +0000
+Message-ID: <532085.patch.f6eaeda255d6@nixpkgs.nixlore.dev>
 In-Reply-To: <532085@nixpkgs.nixlore.dev>
 References: <532085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085/commits/3002121e4431e52388c21980854e4c12f1d80b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085/commits/f6eaeda255d6957b6ab10fb6174b8a79e8b45480
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit da525beb6c40ee2245e7f8acdb6d316082b2a550)
+(cherry picked from commit 22ecf4e4ab34caa7d5669d39e11bc5917d5aba65)
 ---
- pkgs/development/python-modules/plover/5.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/plover/4.nix | 5 +++++
+ pkgs/development/python-modules/plover/5.nix | 6 ++++++
+ 2 files changed, 11 insertions(+)
 
+diff --git a/pkgs/development/python-modules/plover/4.nix b/pkgs/development/python-modules/plover/4.nix
+index eee8ac5e5dc8..50a262bf043c 100644
+--- a/pkgs/development/python-modules/plover/4.nix
++++ b/pkgs/development/python-modules/plover/4.nix
+@@ -56,6 +56,11 @@ buildPythonPackage (finalAttrs: {
+     wcwidth
+     xlib
+   ];
++  optional-dependencies = {
++    gui-qt = [
++      pyqt5
++    ];
++  };
+   nativeBuildInputs = [
+     wrapQtAppsHook
+   ];
 diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
-index 7676abeb0ee2..e6d992c64974 100644
+index e6d992c64974..c34003ea1585 100644
 --- a/pkgs/development/python-modules/plover/5.nix
 +++ b/pkgs/development/python-modules/plover/5.nix
-@@ -53,10 +53,16 @@ buildPythonPackage (finalAttrs: {
-   # pythonRelaxDeps seemingly doesn't work here
-   postPatch = ''
-     sed -i 's/,<77//g' pyproject.toml
--    sed -i /PySide6-Essentials/d pyproject.toml
-   '';
- 
--  pythonRelaxDeps = [ "xkbcommon" ];
-+  pythonRelaxDeps = [
-+    "xkbcommon"
-+  ];
-+
-+  pythonRemoveDeps = [
-+    # We currently don't have it in Nixpkgs.
-+    "PySide6-Essentials"
-+  ];
- 
-   build-system = [
-     babel
+@@ -110,6 +110,12 @@ buildPythonPackage (finalAttrs: {
+     pyobjc-framework-Cocoa
+     pyobjc-framework-Quartz
+   ];
++  optional-dependencies = {
++    gui-qt = [
++      # TODO(@ShamrockLee): use PySide6-Essentials once available
++      pyside6
++    ];
++  };
+   nativeBuildInputs = [
+     wrapQtAppsHook
+   ];
