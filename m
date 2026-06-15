@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts: add coverage script
-Date: Mon, 15 Jun 2026 05:21:04 +0000
-Message-ID: <530162.c4704815398@nixpkgs.nixlore.dev>
-In-Reply-To: <530162@nixpkgs.nixlore.dev>
-References: <530162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foks-server: 0.1.7 -> 0.1.8
+Date: Mon, 15 Jun 2026 06:22:30 +0000
+Message-ID: <530075.closed.1781504550@nixpkgs.nixlore.dev>
+In-Reply-To: <530075@nixpkgs.nixlore.dev>
+References: <530075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4704815398
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530075
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SandaruKasa you may find this interesting
+Closed without merging.
