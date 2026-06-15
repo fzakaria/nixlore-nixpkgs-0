@@ -1,136 +1,164 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/38] pandoc-include: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:58 +0000
-Message-ID: <532002.patch.303d95e423c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/38] pandoc-drawio-filter: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:59 +0000
+Message-ID: <532002.patch.3c1f1a0576bb@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/303d95e423c8ab6029efab38a3f98f390ad26423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/3c1f1a0576bba12b998f90c6cd381eaddd68cc58
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 161d0eecaaf35311cab442efb92a7e7979a4f23c)
+(cherry picked from commit 7437d3628c20987a96739f0c9c674d01b24c6c67)
 ---
- pkgs/by-name/pa/pandoc-include/package.nix | 44 ++++++++++++++++++++++
- pkgs/tools/misc/pandoc-include/default.nix | 44 ----------------------
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 44 insertions(+), 46 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-include/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-include/default.nix
+ .../pa/pandoc-drawio-filter/package.nix       | 58 +++++++++++++++++++
+ .../misc/pandoc-drawio-filter/default.nix     | 58 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 58 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-drawio-filter/package.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-drawio-filter/default.nix
 
-diff --git a/pkgs/by-name/pa/pandoc-include/package.nix b/pkgs/by-name/pa/pandoc-include/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-drawio-filter/package.nix b/pkgs/by-name/pa/pandoc-drawio-filter/package.nix
 new file mode 100644
-index 000000000000..99263c7495f1
+index 000000000000..dad4b5e784be
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-include/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/pa/pandoc-drawio-filter/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchFromGitHub,
-+  nix-update-script,
++  drawio-headless,
++  pandoc,
++  runCommand,
++  texliveTeTeX,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "pandoc-include";
-+  version = "1.4.4";
-+  pyproject = true;
++let
++  version = "1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "DCsunset";
-+    repo = "pandoc-include";
-+    tag = "v${version}";
-+    hash = "sha256-M0frQGg2nHbgY53ejMdbXKLJjXQgx8aNUVxeDDIHdp4=";
++    owner = "tfc";
++    repo = "pandoc-drawio-filter";
++    rev = version;
++    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+  ];
++  pandoc-drawio-filter = python3Packages.buildPythonApplication {
++    format = "setuptools";
++    pname = "pandoc-drawio-filter";
 +
-+  passthru.updateScript = nix-update-script { };
++    inherit src version;
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    natsort
-+    panflute
-+    lxml
-+  ];
-+
-+  pythonImportsCheck = [ "pandoc_include.main" ];
-+
-+  meta = {
-+    description = "Pandoc filter to allow file and header includes";
-+    homepage = "https://github.com/DCsunset/pandoc-include";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      ppenguin
-+      DCsunset
++    propagatedBuildInputs = [
++      drawio-headless
++      python3Packages.pandocfilters
 +    ];
-+    mainProgram = "pandoc-include";
++
++    passthru.tests.example-doc =
++      let
++        env = {
++          nativeBuildInputs = [
++            pandoc
++            pandoc-drawio-filter
++            texliveTeTeX
++          ];
++        };
++      in
++      runCommand "$pandoc-drawio-filter-example-doc.pdf" env ''
++        cp -r ${src}/example/* .
++        pandoc -F pandoc-drawio example.md -T pdf -o $out
++      '';
++
++    meta = {
++      homepage = "https://github.com/tfc/pandoc-drawio-filter";
++      description = "Pandoc filter which converts draw.io diagrams to PDF";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ tfc ];
++      mainProgram = "pandoc-drawio";
++    };
 +  };
-+}
-diff --git a/pkgs/tools/misc/pandoc-include/default.nix b/pkgs/tools/misc/pandoc-include/default.nix
++
++in
++
++pandoc-drawio-filter
+diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
 deleted file mode 100644
-index 99263c7495f1..000000000000
---- a/pkgs/tools/misc/pandoc-include/default.nix
+index dad4b5e784be..000000000000
+--- a/pkgs/tools/misc/pandoc-drawio-filter/default.nix
 +++ /dev/null
-@@ -1,44 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchFromGitHub,
--  nix-update-script,
+-  drawio-headless,
+-  pandoc,
+-  runCommand,
+-  texliveTeTeX,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "pandoc-include";
--  version = "1.4.4";
--  pyproject = true;
+-let
+-  version = "1.1";
 -
 -  src = fetchFromGitHub {
--    owner = "DCsunset";
--    repo = "pandoc-include";
--    tag = "v${version}";
--    hash = "sha256-M0frQGg2nHbgY53ejMdbXKLJjXQgx8aNUVxeDDIHdp4=";
+-    owner = "tfc";
+-    repo = "pandoc-drawio-filter";
+-    rev = version;
+-    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
 -  };
 -
--  build-system = with python3Packages; [
--    setuptools
--  ];
+-  pandoc-drawio-filter = python3Packages.buildPythonApplication {
+-    format = "setuptools";
+-    pname = "pandoc-drawio-filter";
 -
--  passthru.updateScript = nix-update-script { };
+-    inherit src version;
 -
--  propagatedBuildInputs = with python3Packages; [
--    natsort
--    panflute
--    lxml
--  ];
--
--  pythonImportsCheck = [ "pandoc_include.main" ];
--
--  meta = {
--    description = "Pandoc filter to allow file and header includes";
--    homepage = "https://github.com/DCsunset/pandoc-include";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      ppenguin
--      DCsunset
+-    propagatedBuildInputs = [
+-      drawio-headless
+-      python3Packages.pandocfilters
 -    ];
--    mainProgram = "pandoc-include";
+-
+-    passthru.tests.example-doc =
+-      let
+-        env = {
+-          nativeBuildInputs = [
+-            pandoc
+-            pandoc-drawio-filter
+-            texliveTeTeX
+-          ];
+-        };
+-      in
+-      runCommand "$pandoc-drawio-filter-example-doc.pdf" env ''
+-        cp -r ${src}/example/* .
+-        pandoc -F pandoc-drawio example.md -T pdf -o $out
+-      '';
+-
+-    meta = {
+-      homepage = "https://github.com/tfc/pandoc-drawio-filter";
+-      description = "Pandoc filter which converts draw.io diagrams to PDF";
+-      license = lib.licenses.mit;
+-      maintainers = with lib.maintainers; [ tfc ];
+-      mainProgram = "pandoc-drawio";
+-    };
 -  };
--}
+-
+-in
+-
+-pandoc-drawio-filter
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f543da1d7852..5042b7c67b10 100644
+index 5042b7c67b10..2d07c222f33d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2803,8 +2803,6 @@ with pkgs;
  
    optimism = callPackage ../applications/blockchains/optimism { };
  
--  pandoc-include = callPackage ../tools/misc/pandoc-include { };
+-  pandoc-drawio-filter = callPackage ../tools/misc/pandoc-drawio-filter { };
 -
-   pandoc-drawio-filter = callPackage ../tools/misc/pandoc-drawio-filter { };
- 
    pandoc-plantuml-filter = callPackage ../tools/misc/pandoc-plantuml-filter { };
+ 
+   pandoc-eqnos = callPackage ../tools/misc/pandoc-eqnos { };
