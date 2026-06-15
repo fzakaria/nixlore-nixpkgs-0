@@ -1,15 +1,36 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: add spk to blackfire
-Date: Mon, 15 Jun 2026 08:54:55 +0000
-Message-ID: <531926.c4706195112@nixpkgs.nixlore.dev>
-In-Reply-To: <531926@nixpkgs.nixlore.dev>
-References: <531926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: fix folder device ID name resolution
+Date: Mon, 15 Jun 2026 08:56:05 +0000
+Message-ID: <531772.rc3412213609@nixpkgs.nixlore.dev>
+In-Reply-To: <531772.rc3410742845@nixpkgs.nixlore.dev>
+References: <531772@nixpkgs.nixlore.dev> <531772.rc3410742845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531926#issuecomment-4706195112
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531772#discussion_r3412213609
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I won't be able to merge https://github.com/NixOS/nixpkgs/pull/531913 and https://github.com/NixOS/nixpkgs/pull/529949 without this one
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -46,6 +46,19 @@ let
+> [...]
+> +      folder
+> +      // {
+> +        devices = map (
+> +          device:
+> +          if builtins.isString device then
+> +            { deviceId = cfg.settings.devices.${device}.id; }
+> +          else
+> +            { deviceId = cfg.settings.devices.${device.name}.id; } // device
+
+Is that really necessary? Device already is:
+
+```
+lib.types.oneOf [
+  lib.types.str
+  (lib.types.submodule (...)
+];
+```
+
+Meaning by construction it has to be either a `String` or an `AttrSet`, or am I mistaken?
