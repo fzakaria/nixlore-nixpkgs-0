@@ -1,15 +1,15 @@
-From: "cielavenir" <cielavenir@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: cannot pull image if credential-helper exists in current directory
-Date: Mon, 15 Jun 2026 02:41:58 +0000
-Message-ID: <530304.c4704045453@nixpkgs.nixlore.dev>
-In-Reply-To: <530304@nixpkgs.nixlore.dev>
-References: <530304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers/scripts: add coverage script
+Date: Mon, 15 Jun 2026 05:21:04 +0000
+Message-ID: <530162.c4704815398@nixpkgs.nixlore.dev>
+In-Reply-To: <530162@nixpkgs.nixlore.dev>
+References: <530162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530304#issuecomment-4704045453
-X-GitHub-Login: cielavenir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4704815398
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s I even fear if any other packages have this security matter
+@SandaruKasa you may find this interesting
