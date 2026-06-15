@@ -1,38 +1,38 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "superwhiskers" <whiskerdev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakounePlugins.kak-ansi: 0.2.4 -> 0.3.0
-Date: Mon, 15 Jun 2026 05:34:44 +0000
-Message-ID: <531885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakounePlugins.kak-ansi: 0.2.4 -> 0.3.0
+Date: Mon, 15 Jun 2026 05:34:45 +0000
+Message-ID: <531885.patch.600439305761@nixpkgs.nixlore.dev>
+In-Reply-To: <531885@nixpkgs.nixlore.dev>
+References: <531885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531885/commits/6004393057619a04b7b1fcec654b00425fe0109e
 X-GitHub-Login: superwhiskers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updates `kakounePlugins.kak-ansi` to the latest git revision manually
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531885
-base-commit: 3b6621985202f81f3e5160a672c007bf7a52d7d4
+ pkgs/applications/editors/kakoune/plugins/overrides.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+index 054ad9cebd92..71537c1f51ac 100644
+--- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
++++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+@@ -47,13 +47,13 @@ self: super: {
+ 
+   kak-ansi = stdenv.mkDerivation (finalAttrs: {
+     pname = "kak-ansi";
+-    version = "0.2.4";
++    version = "0.3.0";
+ 
+     src = fetchFromGitHub {
+       owner = "eraserhd";
+       repo = "kak-ansi";
+       rev = "v${finalAttrs.version}";
+-      sha256 = "kFjTYFy0KF5WWEHU4hHFAnD/03/d3ptjqMMbTSaGImE=";
++      sha256 = "sha256-Tp+cKZxDESlpks6l+6J0H/1BvHyfQSqCxeutUcsZrEc=";
+     };
+ 
+     installPhase = ''
