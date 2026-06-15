@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohttp: 3.13.5 -> 3.14.0
-Date: Mon, 15 Jun 2026 14:25:24 +0000
-Message-ID: <526853.c4708938886@nixpkgs.nixlore.dev>
-In-Reply-To: <526853@nixpkgs.nixlore.dev>
-References: <526853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: fix yescrypt cracking
+Date: Mon, 15 Jun 2026 15:34:45 +0000
+Message-ID: <526933.c4709585050@nixpkgs.nixlore.dev>
+In-Reply-To: <526933@nixpkgs.nixlore.dev>
+References: <526933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526853#issuecomment-4708938886
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526933#issuecomment-4709585050
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This regressed aiorespones. https://github.com/pnuckowski/aioresponses/issues/289
+> It would be easier to review this if you posted a more spelled-out example of the issue that it addresses.
 
-Will push a fix shortly.
+That is written in the issue, see https://github.com/NixOS/nixpkgs/issues/384837
