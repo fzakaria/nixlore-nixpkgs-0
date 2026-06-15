@@ -1,17 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 318 -> 319
-Date: Mon, 15 Jun 2026 02:56:56 +0000
-Message-ID: <531163.rc3410795982@nixpkgs.nixlore.dev>
-In-Reply-To: <531163.rc3410020842@nixpkgs.nixlore.dev>
-References: <531163@nixpkgs.nixlore.dev> <531163.rc3410020842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyme: 3.0.0 -> 3.0.1
+Date: Mon, 15 Jun 2026 02:58:59 +0000
+Message-ID: <531169.r4494163928@nixpkgs.nixlore.dev>
+In-Reply-To: <531169@nixpkgs.nixlore.dev>
+References: <531169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163#discussion_r3410795982
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531169#pullrequestreview-4494163928
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+Approved.
 
-Not 319 specific.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
