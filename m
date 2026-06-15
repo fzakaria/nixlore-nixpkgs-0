@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Biswa96" <Biswa96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotp: 2.9.0 -> 2.10.0
-Date: Mon, 15 Jun 2026 04:57:16 +0000
-Message-ID: <531718.merged.1781499436@nixpkgs.nixlore.dev>
-In-Reply-To: <531718@nixpkgs.nixlore.dev>
-References: <531718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unearth: fix tests with new pacakging 26.0
+Date: Mon, 15 Jun 2026 04:58:18 +0000
+Message-ID: <531757.c4704709211@nixpkgs.nixlore.dev>
+In-Reply-To: <531757@nixpkgs.nixlore.dev>
+References: <531757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531718
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531757#issuecomment-4704709211
+X-GitHub-Login: Biswa96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7bbc2ab4a983056b5b21df23b4d734d653bdf35.
+> * alternative: [pdm: 2.26.6 -> 2.27.0, unbreak #531813](https://github.com/NixOS/nixpkgs/pull/531813)
+
+That looks better than this. So, I am closing this one. Thanks.
