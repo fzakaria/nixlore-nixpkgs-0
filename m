@@ -1,34 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.1.2 -> 1.1.3
-Date: Mon, 15 Jun 2026 17:03:32 +0000
-Message-ID: <531943.c4710332453@nixpkgs.nixlore.dev>
-In-Reply-To: <531943@nixpkgs.nixlore.dev>
-References: <531943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/run0: switch to run0-sudo-shim
+Date: Mon, 15 Jun 2026 17:03:33 +0000
+Message-ID: <531696.r4499448513@nixpkgs.nixlore.dev>
+In-Reply-To: <531696@nixpkgs.nixlore.dev>
+References: <531696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531943#issuecomment-4710332453
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531696#pullrequestreview-4499448513
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 531943`
-Commit: `62da410f886286911999e62086c3b22bc9f6925f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tombi
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tombi
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
