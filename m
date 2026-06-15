@@ -1,78 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nikhilmaddirala" <nikhilmaddirala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sparsediffpy: 0.4.0 -> 0.5.1
-Date: Mon, 15 Jun 2026 21:47:44 +0000
-Message-ID: <532078.c4712728888@nixpkgs.nixlore.dev>
-In-Reply-To: <532078@nixpkgs.nixlore.dev>
-References: <532078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] openclaw: 2026.6.5 -> 2026.6.6
+Date: Mon, 15 Jun 2026 21:50:31 +0000
+Message-ID: <532096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532078#issuecomment-4712728888
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532096
+X-GitHub-Login: nikhilmaddirala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Update OpenClaw from 2026.6.5 to 2026.6.6.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changelog: https://github.com/openclaw/openclaw/releases/tag/v2026.6.6
 
-Command: `nixpkgs-review pr 532078`
-Commit: `daafbd9ccbb29200181f158180e1e98cf477aca3`
+This also adjusts the pnpm dependency-fetch path for this release. OpenClaw's lockfile and workspace metadata currently disagree around `patchedDependencies`, which breaks reproducible frozen/offline installation. The package now normalizes those files before both `fetchPnpmDeps` and the build-time pnpm install, so both phases see the same input.
 
----
-### `x86_64-linux`
+Changes:
+- Update OpenClaw to 2026.6.6
+- Update source and pnpm dependency hashes
+- Keep `pnpm_11` for this package
+- Use `fetcherVersion = 4` for `fetchPnpmDeps`
+- Strip mismatched `patchedDependencies` metadata before dependency fetch and build
 
-  :white_check_mark: 11 packages built:
+Assisted-by: Codex (GPT-5.5)
 
-- python313Packages.brax
-- python313Packages.cvxpy
-- python313Packages.jaxopt
-- python313Packages.pepit
-- python313Packages.qutip
-- python313Packages.sparsediffpy
-- python314Packages.cvxpy
-- python314Packages.jaxopt
-- python314Packages.pepit
-- python314Packages.qutip
-- python314Packages.sparsediffpy
+## Things done
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.brax
-- python313Packages.cvxpy
-- python313Packages.jaxopt
-- python313Packages.pepit
-- python313Packages.sparsediffpy
-- python314Packages.cvxpy
-- python314Packages.jaxopt
-- python314Packages.pepit
-- python314Packages.sparsediffpy
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.cvxpy
-- python313Packages.pepit
-- python313Packages.sparsediffpy
-- python314Packages.cvxpy
-- python314Packages.pepit
-- python314Packages.sparsediffpy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.cvxpy
-- python313Packages.jaxopt
-- python313Packages.pepit
-- python313Packages.sparsediffpy
-- python314Packages.cvxpy
-- python314Packages.jaxopt
-- python314Packages.pepit
-- python314Packages.sparsediffpy
+GitHub: https://github.com/NixOS/nixpkgs/pull/532096
+base-commit: 9214c62a66d958ec8f1a40558dab61fd48f9351b
