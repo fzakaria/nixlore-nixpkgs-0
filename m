@@ -1,24 +1,27 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.manuel: migrate to pyproject, enable __structuredAttrs, use finalAttrs, add changelog, enable tests
-Date: Mon, 15 Jun 2026 17:53:20 +0000
-Message-ID: <530486.rc3415475908@nixpkgs.nixlore.dev>
-In-Reply-To: <530486.rc3414588086@nixpkgs.nixlore.dev>
-References: <530486@nixpkgs.nixlore.dev> <530486.rc3414588086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
+Date: Mon, 15 Jun 2026 17:56:13 +0000
+Message-ID: <530369.rc3415491177@nixpkgs.nixlore.dev>
+In-Reply-To: <530369.rc3410335788@nixpkgs.nixlore.dev>
+References: <530369@nixpkgs.nixlore.dev> <530369.rc3410335788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530486#discussion_r3415475908
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3415491177
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manuel/default.nix b/pkgs/development/python-modules/manuel/default.nix
-> @@ -22,6 +23,13 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/pkgs/by-name/ni/nixbang/package.nix b/pkgs/by-name/ni/nixbang/package.nix
+> @@ -4,17 +4,19 @@
+> [...]
 >  
->    nativeCheckInputs = [ zope-testing ];
->  
-> +  # https://github.com/benji-york/manuel/issues/34#issuecomment-2016443027
-> +  checkPhase = ''
-> +    ${python.interpreter} -m unittest -vv manuel.tests.test_suite
+> -python3Packages.buildPythonApplication rec {
+> +python3Packages.buildPythonApplication (finalAttrs: {
+>    pname = "nixbang";
+>    version = "0.1.2";
+> -  format = "setuptools";
+> +  pyproject = true;
+>    namePrefix = "";
 
-Neither of those discover any tests.
+I removed the namePrefix
