@@ -1,43 +1,44 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.translate-toolkit: 3.19.10 -> 3.19.11
-Date: Mon, 15 Jun 2026 13:57:28 +0000
-Message-ID: <531965.patch.61124f8b81f8@nixpkgs.nixlore.dev>
-In-Reply-To: <531965@nixpkgs.nixlore.dev>
-References: <531965@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/27] xdg-desktop-portal-cosmic: 1.0.13 -> 1.0.16
+Date: Mon, 15 Jun 2026 13:57:29 +0000
+Message-ID: <531964.patch.0a4059a6c34e@nixpkgs.nixlore.dev>
+In-Reply-To: <531964@nixpkgs.nixlore.dev>
+References: <531964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965/commits/61124f8b81f868105ae2bd897597ed94a82cf97a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531964/commits/0a4059a6c34e781df8c0c7903b190558b3064b24
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/translate/translate/compare/3.19.10...3.19.11
-
-Changelog: https://docs.translatehouse.org/projects/translate-toolkit/en/latest/releases/3.19.11.html
-(cherry picked from commit 79f4be41c286b2f7eee03fab76629ac14ba303cc)
+(cherry picked from commit cbe1f8981a86a1f978946d6ae74a27109842d974)
 ---
- pkgs/development/python-modules/translate-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
-index e5f603b78ba6..de0e669b4cca 100644
---- a/pkgs/development/python-modules/translate-toolkit/default.nix
-+++ b/pkgs/development/python-modules/translate-toolkit/default.nix
-@@ -34,14 +34,14 @@
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index 78c101b4b370..78c5edf0a4fa 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -17,17 +17,17 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "translate-toolkit";
--  version = "3.19.10";
-+  version = "3.19.11";
-   pyproject = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "xdg-desktop-portal-cosmic";
+-  version = "1.0.13";
++  version = "1.0.16";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "translate";
-     repo = "translate";
-     tag = finalAttrs.version;
--    hash = "sha256-bDvj+zTD15bCr8xA+ovKWEMabC4xB9Jsdz66RYtdaBU=";
-+    hash = "sha256-+94oo6IYnRR4jnR60C3WNjesK6Tk6jND3xsYyx6sw0U=";
+     owner = "pop-os";
+     repo = "xdg-desktop-portal-cosmic";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-/mUSpPdv8cSJ2oAuwIAYXjpy0Zy9ERarWMUrLEKf9a0=";
++    hash = "sha256-LwZqF3Yg4DMis21wtu1XMAoPTjJ39GPrf07K9Yc2YAg=";
    };
  
-   build-system = [ setuptools-scm ];
+-  cargoHash = "sha256-/7jxEktXW1+4nFK7ZFUO3oJhmLNuKMwErnqwgjBQiao=";
++  cargoHash = "sha256-wSwXzaU872KqcRgAIKRuQFvG9f/q4z0OysysLyYMwdg=";
+ 
+   separateDebugInfo = true;
+ 
