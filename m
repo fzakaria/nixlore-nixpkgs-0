@@ -1,29 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.formats.configobj: init
-Date: Mon, 15 Jun 2026 21:51:13 +0000
-Message-ID: <531952.rc3416783454@nixpkgs.nixlore.dev>
-In-Reply-To: <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
-References: <531952@nixpkgs.nixlore.dev> <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.githubkit: 0.14.4 -> 0.16.0, unbreak
+Date: Mon, 15 Jun 2026 21:52:29 +0000
+Message-ID: <531815.c4712760664@nixpkgs.nixlore.dev>
+In-Reply-To: <531815@nixpkgs.nixlore.dev>
+References: <531815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952#discussion_r3416783454
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531815#issuecomment-4712760664
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/configobj/default.nix b/pkgs/pkgs-lib/formats/configobj/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +        description = "ConfigObj mapping";
-> +      };
-> +
-> +      lib.types.atom = anything;
-> +
-> +      generate =
-> +        name: value:
-> +        pkgs.runCommand name
-
-```suggestion
-        pkgs.runCommandLocal name
-```
+makes sense https://hydra.nixos.org/job/nixpkgs/unstable/spoolman.aarch64-darwin
