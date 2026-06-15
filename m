@@ -1,48 +1,59 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] typst: 0.14.2 -> 0.15.0
-Date: Mon, 15 Jun 2026 18:03:25 +0000
-Message-ID: <532044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] typst: 0.14.2 -> 0.15.0
+Date: Mon, 15 Jun 2026 18:03:26 +0000
+Message-ID: <532044.patch.e9275611efec@nixpkgs.nixlore.dev>
+In-Reply-To: <532044@nixpkgs.nixlore.dev>
+References: <532044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044/commits/e9275611efecde6ba48bf166e91ecbcc2b974313
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532044
-base-commit: 85446c002be20d5d35b3738354942936d3f86a03
+ pkgs/by-name/ty/typst/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+index a021056a1980..6a3a102e978e 100644
+--- a/pkgs/by-name/ty/typst/package.nix
++++ b/pkgs/by-name/ty/typst/package.nix
+@@ -12,13 +12,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "typst";
+-  version = "0.14.2";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "typst";
+     repo = "typst";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-EXcmL/KNj9vCChCs6RH1J/+aetYcXnEdGEhvVzGNNZA=";
++    hash = "sha256-R8hgStbn/oWN+FklUkbuKnODTToRvvw3XSE0AxN/EG0=";
+     leaveDotGit = true;
+     postFetch = ''
+       cd $out
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-HDu7/kgpBgUe/CrHm17BkNlg3DYlegTevgAeBCXp6so=";
++  cargoHash = "sha256-g+w0fkATxnWNcLuNrEMzI52psPKXMrsWqnHgfXNc8tI=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -51,9 +51,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace tests/src/args.rs --replace-fail \
+       'num_threads' \
+       'test_threads'
+-    substituteInPlace crates/typst-cli/build.rs --replace-fail \
+-      '"cargo:rustc-env=TYPST_COMMIT_SHA={}", typst_commit_sha()' \
+-      "\"cargo:rustc-env=TYPST_COMMIT_SHA={}\", \"$(cat COMMIT | cut -c1-8)\""
++
++    export TYPST_COMMIT_SHA="$(cat COMMIT | cut -c1-8)"
+   '';
+ 
+   postInstall = ''
