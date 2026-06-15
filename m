@@ -1,86 +1,32 @@
-From: "Morgan Jones" <me@numin.it>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qdl: 2.6 -> 2.7
-Date: Mon, 15 Jun 2026 18:23:24 +0000
-Message-ID: <532049.patch.38098ee064a4@nixpkgs.nixlore.dev>
-In-Reply-To: <532049@nixpkgs.nixlore.dev>
-References: <532049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] typst: 0.14.2 -> 0.15.0
+Date: Mon, 15 Jun 2026 18:24:10 +0000
+Message-ID: <532044.rc3415656537@nixpkgs.nixlore.dev>
+In-Reply-To: <532044.patch.153f04275207@nixpkgs.nixlore.dev>
+References: <532044@nixpkgs.nixlore.dev> <532044.patch.153f04275207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532049/commits/38098ee064a4eafa4e303d2423d539b02a930101
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044#discussion_r3415656537
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch to the new Meson build system.
----
- pkgs/by-name/qd/qdl/package.nix | 36 +++++++++++++++++++++++++++------
- 1 file changed, 30 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+> @@ -51,9 +51,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      substituteInPlace tests/src/args.rs --replace-fail \
+>        'num_threads' \
+>        'test_threads'
+> -    substituteInPlace crates/typst-cli/build.rs --replace-fail \
+> -      '"cargo:rustc-env=TYPST_COMMIT_SHA={}", typst_commit_sha()' \
+> -      "\"cargo:rustc-env=TYPST_COMMIT_SHA={}\", \"$(cat COMMIT | cut -c1-8)\""
+> +
+> +    export TYPST_COMMIT_SHA="$(cat COMMIT | cut -c1-8)"
 
-diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
-index fcd080c60d05..bde84a5f85f2 100644
---- a/pkgs/by-name/qd/qdl/package.nix
-+++ b/pkgs/by-name/qd/qdl/package.nix
-@@ -2,32 +2,56 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-+  meson,
-   pkg-config,
-   libxml2,
-   libusb1,
-+  libzip,
-+  cmocka,
-+  ninja,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qdl";
--  version = "2.6";
-+  version = "2.7";
- 
-   src = fetchFromGitHub {
-     owner = "linux-msm";
-     repo = "qdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/lvKMC0bJdfqhPCuBYChX/6Aybpu+cPg0Vjl2HDbOeE=";
-+    hash = "sha256-oZ/1Pe81VOAmZiywSC2jC1OcDtaH84GAuo8AqiE77d4=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  patches = [
-+    # allow VERSION to be overridden, will land in 2.8
-+    (fetchpatch2 {
-+      url = "https://github.com/linux-msm/qdl/commit/6f8700ed81b3614baa12786a9845c9abeab1e178.patch";
-+      hash = "sha256-fDC34Wq4MadDDLHVQ5zuRKE2zD2dOMTU8EGINcJTYuI=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    pkg-config
-+    cmocka
-+    ninja
-+  ];
-   buildInputs = [
-     libxml2
-     libusb1
-+    libzip
-   ];
- 
--  makeFlags = [
--    "VERSION=${finalAttrs.src.rev}"
--    "prefix=${placeholder "out"}"
-+  mesonFlags = [
-+    "--prefix=${placeholder "out"}"
-+    "-DVERSION=${finalAttrs.src.rev}"
-+
-+    # Tests currently fail to link but seem rather new
-+    # https://github.com/linux-msm/qdl/issues/260
-+    # test_contents_selectors.c:(.text+0x234e): undefined reference to `firehose_alloc_op'
-+    "-Dtests=disabled"
-   ];
- 
-   enableParallelBuilding = true;
+```suggestion
+    substituteInPlace crates/typst-utils/src/version.rs --replace-fail \
+      'None => "unknown commit"' \
+      "None => \"$(cat COMMIT | cut -c1-8)\""
+```
+
+This works, not sure if it's better though.
