@@ -1,40 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sqlalchemy: 2.0.50 -> 2.0.51
-Date: Mon, 15 Jun 2026 15:46:45 +0000
-Message-ID: <531997.patch.eea62504755a@nixpkgs.nixlore.dev>
-In-Reply-To: <531997@nixpkgs.nixlore.dev>
-References: <531997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
+Date: Mon, 15 Jun 2026 15:48:37 +0000
+Message-ID: <531957.rc3414770977@nixpkgs.nixlore.dev>
+In-Reply-To: <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
+References: <531957@nixpkgs.nixlore.dev> <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531997/commits/eea62504755a60a7bed09378d3175a19c5b9ffbf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#discussion_r3414770977
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_51
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/va/vazirmatn/package.nix b/pkgs/by-name/va/vazirmatn/package.nix
+> @@ -2,34 +2,36 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-C1UtfrRFzz0uv/hj8e7huXe4sNd5h7ozVhirWEAyXGg=";
+>    };
+> -
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
+>    dontBuild = true;
+> +  dontInstallWebfonts = true;
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 1e57fb444030..ea8d784e831f 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -43,14 +43,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sqlalchemy";
--  version = "2.0.50";
-+  version = "2.0.51";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     tag = "rel_${lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-pZgkQa+qXuXSSlBXba5qByXFqegaIB/XGgp7Q2Bsz9U=";
-+    hash = "sha256-2t3NhfLiu/rLI2yvFPK9uQXGyzqNUj7ImDRx0EasdsI=";
-   };
- 
-   postPatch = ''
+why no webfonts?
