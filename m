@@ -1,165 +1,29 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/38] cm-rgb: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:27 +0000
-Message-ID: <531983.patch.7b6e892ead29@nixpkgs.nixlore.dev>
-In-Reply-To: <531983@nixpkgs.nixlore.dev>
-References: <531983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro: 1.1.0 -> 1.2.1
+Date: Mon, 15 Jun 2026 15:03:51 +0000
+Message-ID: <531932.c4709308032@nixpkgs.nixlore.dev>
+In-Reply-To: <531932@nixpkgs.nixlore.dev>
+References: <531932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/7b6e892ead29e5376e9e656e905eeaa7d226ad1c
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531932#issuecomment-4709308032
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cm-rgb/package.nix   | 59 ++++++++++++++++++++++++++++
- pkgs/tools/system/cm-rgb/default.nix | 59 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 -
- 3 files changed, 59 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/cm/cm-rgb/package.nix
- delete mode 100644 pkgs/tools/system/cm-rgb/default.nix
+@alper-han wants to merge this PR.
 
-diff --git a/pkgs/by-name/cm/cm-rgb/package.nix b/pkgs/by-name/cm/cm-rgb/package.nix
-new file mode 100644
-index 000000000000..2333e32b0b8c
---- /dev/null
-+++ b/pkgs/by-name/cm/cm-rgb/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  atk,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  udevCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "cm-rgb";
-+  version = "0.3.6";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "gfduszynski";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
-+  };
-+
-+  nativeBuildInputs = [
-+    atk
-+
-+    # Populate GI_TYPELIB_PATH
-+    gobject-introspection
-+    wrapGAppsHook3
-+    udevCheckHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    click
-+    hidapi
-+    psutil
-+    pygobject3
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/etc/udev/rules.d
-+    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
-+      > $out/etc/udev/rules.d/60-cm-rgb.rules
-+  '';
-+
-+  meta = {
-+    description = "Control AMD Wraith Prism RGB LEDs";
-+    longDescription = ''
-+      cm-rgb controls AMD Wraith Prism RGB LEDS.
-+
-+      To permit non-root accounts to use this utility on
-+      NixOS, add this package to <literal>services.udev.packages</literal>
-+      in <filename>configuration.nix</filename>.
-+    '';
-+    homepage = "https://github.com/gfduszynski/cm-rgb";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/tools/system/cm-rgb/default.nix b/pkgs/tools/system/cm-rgb/default.nix
-deleted file mode 100644
-index 2333e32b0b8c..000000000000
---- a/pkgs/tools/system/cm-rgb/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchFromGitHub,
--  atk,
--  gobject-introspection,
--  wrapGAppsHook3,
--  udevCheckHook,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "cm-rgb";
--  version = "0.3.6";
--  format = "setuptools";
--
--  src = fetchFromGitHub {
--    owner = "gfduszynski";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-m0ZAjSLRzcjzygLEbvCiDd7krc1gRqTg1ZV4H/o2c68=";
--  };
--
--  nativeBuildInputs = [
--    atk
--
--    # Populate GI_TYPELIB_PATH
--    gobject-introspection
--    wrapGAppsHook3
--    udevCheckHook
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    click
--    hidapi
--    psutil
--    pygobject3
--  ];
--
--  postInstall = ''
--    mkdir -p $out/etc/udev/rules.d
--    echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2516", ATTR{idProduct}=="0051", TAG+="uaccess"' \
--      > $out/etc/udev/rules.d/60-cm-rgb.rules
--  '';
--
--  meta = {
--    description = "Control AMD Wraith Prism RGB LEDs";
--    longDescription = ''
--      cm-rgb controls AMD Wraith Prism RGB LEDS.
--
--      To permit non-root accounts to use this utility on
--      NixOS, add this package to <literal>services.udev.packages</literal>
--      in <filename>configuration.nix</filename>.
--    '';
--    homepage = "https://github.com/gfduszynski/cm-rgb";
--    license = lib.licenses.mit;
--    platforms = lib.platforms.all;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89f8644de59c..9320a56ea5d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7951,8 +7951,6 @@ with pkgs;
-   };
-   busybox-sandbox-shell = callPackage ../os-specific/linux/busybox/sandbox-shell.nix { };
- 
--  cm-rgb = callPackage ../tools/system/cm-rgb { };
--
-   conky = callPackage ../os-specific/linux/conky (
-     {
-       lua = lua5_4;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: alper-han is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: alper-han is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
