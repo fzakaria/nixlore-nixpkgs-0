@@ -1,30 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "SkohTV" <SkohTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 1.4.3 -> 1.5.2
-Date: Mon, 15 Jun 2026 10:21:33 +0000
-Message-ID: <525764.rc3412714744@nixpkgs.nixlore.dev>
-In-Reply-To: <525764.rc3383948451@nixpkgs.nixlore.dev>
-References: <525764@nixpkgs.nixlore.dev> <525764.rc3383948451@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_tootik:_0.20.2_=E2=86=92_0.23.3?=
+Date: Mon, 15 Jun 2026 13:33:26 +0000
+Message-ID: <526042.r4497840611@nixpkgs.nixlore.dev>
+In-Reply-To: <526042@nixpkgs.nixlore.dev>
+References: <526042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525764#discussion_r3412714744
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526042#pullrequestreview-4497840611
+X-GitHub-Login: SkohTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clamav/package.nix b/pkgs/by-name/cl/clamav/package.nix
-> @@ -67,11 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    "-DCVD_CERTS_DIRECTORY=${placeholder "out"}/share/clamav/certs"
->    ];
->  
-> -  # Seems to only fail on x86_64-darwin with sandboxing
-> -  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64);
-> -  __darwinAllowLocalNetworking = true;
-> +  # Fails on darwin with sandboxing
-> +  doCheck = !(stdenv.hostPlatform.isDarwin);
-
-@Hythera This is still a good to leave this as it is, because some people do use sandboxing on MacOS.
-
-
-NOTE: I am trying to be one of those users*
+https://github.com/dimkr/tootik/releases/tag/v0.23.3 is out
