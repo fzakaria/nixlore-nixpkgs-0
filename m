@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdemu-client: 3.3.0 -> 3.3.1
-Date: Mon, 15 Jun 2026 03:45:52 +0000
-Message-ID: <531863.patch.a93061ccc778@nixpkgs.nixlore.dev>
-In-Reply-To: <531863@nixpkgs.nixlore.dev>
-References: <531863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evilginx2: init at 3.3.0
+Date: Mon, 15 Jun 2026 03:51:11 +0000
+Message-ID: <531851.rc3410918850@nixpkgs.nixlore.dev>
+In-Reply-To: <531851.patch.cc813e14d999@nixpkgs.nixlore.dev>
+References: <531851@nixpkgs.nixlore.dev> <531851.patch.cc813e14d999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531863/commits/a93061ccc7789ec3fcf3866eec9ef01bbd211dc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531851#discussion_r3410918850
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdemu-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7432,6 +7432,12 @@
+>      githubId = 82293276;
+>      name = "David Villafaña";
+>    };
+> +  Duckii92 = {
+> +    email = "duckii21.01.1991@gmail.com";
+> +    name = "Hoang Minh Duc";
+> +    github = "Duckii92";
+> +    githubId = 12345678; # Optional, you can omit githubId if you want
 
-diff --git a/pkgs/by-name/cd/cdemu-client/package.nix b/pkgs/by-name/cd/cdemu-client/package.nix
-index 9e409d46fb4c..f5915f76ef43 100644
---- a/pkgs/by-name/cd/cdemu-client/package.nix
-+++ b/pkgs/by-name/cd/cdemu-client/package.nix
-@@ -11,11 +11,11 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "cdemu-client";
--  version = "3.3.0";
-+  version = "3.3.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/cdemu/cdemu-client-${finalAttrs.version}.tar.xz";
--    hash = "sha256-WiKm00ZKUDeHX6RII4+JKruAzUyWzZWyI0iZeDqksnA=";
-+    hash = "sha256-26KMd2NtoMHG2AJgPGSJTgcshfSyJzW0dUipmA3NGlw=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+```
