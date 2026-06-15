@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccgo: fix build from minimal-bootstrap.gnugrep-static
-Date: Mon, 15 Jun 2026 06:24:24 +0000
-Message-ID: <531305.c4705136433@nixpkgs.nixlore.dev>
-In-Reply-To: <531305@nixpkgs.nixlore.dev>
-References: <531305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_linux-wallpaperengine:_update_to_rev:b016d7d1fd?= =?utf-8?q?cf4e5fd2f9c9fa420a8aaa=E2=80=A6?=
+Date: Mon, 15 Jun 2026 06:40:06 +0000
+Message-ID: <531461.r4494960929@nixpkgs.nixlore.dev>
+In-Reply-To: <531461@nixpkgs.nixlore.dev>
+References: <531461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531305#issuecomment-4705136433
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531461#pullrequestreview-4494960929
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+Changes requested.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-531305-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-531305-to-staging-26.05
-git switch --create backport-531305-to-staging-26.05
-git cherry-pick -x 23eb9d22438eb163f258eaae9f2f9a32f7659eba
-```
+Welcome to Nixpkgs! Thanks for working on this. Diff LGTM, but please squash your two commits into just one titled `linux-wallpaperengine: 0-unstable-2026-05-12 -> 0-unstable-2026-06-09`
