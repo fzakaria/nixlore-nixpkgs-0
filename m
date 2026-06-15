@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/system-path: don't link `/etc/xdg/` uncoditionally
-Date: Mon, 15 Jun 2026 13:41:01 +0000
-Message-ID: <530382.closed.1781530861@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 13:41:02 +0000
+Message-ID: <530382.reopened.1781530862@nixpkgs.nixlore.dev>
 In-Reply-To: <530382@nixpkgs.nixlore.dev>
 References: <530382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
