@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdal: 3.12.4 -> 3.13.1
-Date: Mon, 15 Jun 2026 15:35:14 +0000
-Message-ID: <518799.c4709588868@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 20:36:05 +0000
+Message-ID: <518799.c4712216280@nixpkgs.nixlore.dev>
 In-Reply-To: <518799@nixpkgs.nixlore.dev>
 References: <518799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518799#issuecomment-4709588868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518799#issuecomment-4712216280
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,7 +22,7 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 ---
 ### `x86_64-linux`
 
-  :x: 153 packages failed to build:
+  :x: 149 packages failed to build:
 
 - ants
 - appcsxcad
@@ -47,7 +47,6 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 - linux-enable-ir-emitter
 - mirtk
 - mrtrix
-- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
 - octavePackages.dicom
 - openems
 - optiland
@@ -65,9 +64,6 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 - pyspread
 - python313Packages.bsuite
 - python313Packages.dicom2nifti
-- python313Packages.django-bootstrap4
-- python313Packages.django-bootstrap5
-- python313Packages.drf-extra-fields
 - python313Packages.emmiai-noether
 - python313Packages.f3d
 - python313Packages.fast-simplification
@@ -178,7 +174,7 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 - vtkWithQt6
 - vtk_9_6
 
-  :white_check_mark: 47 packages built:
+  :white_check_mark: 51 packages built:
 
 - apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
 - brlcad
@@ -192,6 +188,7 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 - mapserver
 - merkaartor
 - mysql-workbench
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
 - ocamlPackages.gdal (ocamlPackages_latest.gdal)
 - octavePackages.mapping
 - openorienteering-mapper
@@ -200,6 +197,9 @@ Commit: `959953143a3cf335d81e15da5a631b9f3965a85d`
 - python313Packages.async-geotiff
 - python313Packages.async-tiff
 - python313Packages.cartopy
+- python313Packages.django-bootstrap4
+- python313Packages.django-bootstrap5
+- python313Packages.drf-extra-fields
 - python313Packages.morecantile
 - python313Packages.pygmt
 - python313Packages.rasterio
@@ -251,12 +251,11 @@ pyscripts/gdal2tiles/test_vsimem.py::test_gdal2tiles_vsimem
 FAILED gdrivers/zarr_driver.py::test_zarr_read_simple_sharding - AssertionError: assert None is not None
  +  where None = &lt;function VSIStatL at 0x7ffff6356c00&gt;(((PosixPath(&#x27;/build/pytest-of-nixbld/pytest-0/test_zarr_read_simple_sharding0&#x27;) / &#x27;simple_sharding.zarr&#x27;) / &#x27;zarr.json.gmac&#x27;))
  +    where &lt;function VSIStatL at 0x7ffff6356c00&gt; = gdal.VSIStatL
-= 1 failed, 18686 passed, 3714 skipped, 46 deselected, 5 xfailed, 2 warnings in 339.30s (0:05:39) =
+= 1 failed, 18686 passed, 3714 skipped, 46 deselected, 5 xfailed, 2 warnings in 610.74s (0:10:10) =
 100 - done.</pre>
 
 gplates
-<pre>  104 |                 char **driver_metadata = driver-&gt;GetMetadata();
-      |                                          ~~~~~~~~~~~~~~~~~~~^~
+<pre>      |                                          ~~~~~~~~~~~~~~~~~~~^~
       |                                                             |
       |                                                             CSLConstList {aka const char* const*}
 /build/source/src/file-io/GdalRasterWriter.cc: In function &#x27;std::vector&lt;GPlatesPropertyValues::RasterType::Type&gt; {anonymous}::get_supported_band_types(const char*)&#x27;:
@@ -271,6 +270,7 @@ gplates
       |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^~
       |                                                                 |
       |                                                                 CSLConstList {aka const char* const*}
+[ 25%] Building CXX object src/CMakeFiles/gplates-lib.dir/file-io/GmapReader.cc.o
 make[2]: *** [src/CMakeFiles/gplates-lib.dir/build.make:3507: src/CMakeFiles/gplates-lib.dir/file-io/GdalRasterWriter.cc.o] Error 1
 make[2]: *** Waiting for unfinished jobs....
 make[1]: *** [CMakeFiles/Makefile2:600: src/CMakeFiles/gplates-lib.dir/all] Error 2
@@ -318,7 +318,7 @@ FAILED tests/test_remove.py::test_remove[GeoJSON-path-False] - fiona.errors.Data
 FAILED tests/test_remove.py::test_remove[GeoJSON-collection-True] - fiona.errors.DatasetDeleteError: Driver does not support dataset removal op...
 FAILED tests/test_remove.py::test_remove[GeoJSON-collection-False] - fiona.errors.DatasetDeleteError: Driver does not support dataset removal op...
 FAILED tests/test_subtypes.py::test_write_bool_subtype - assert &#x27;&quot;bool&quot;: true&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test_wr...
-= 7 failed, 1463 passed, 11 skipped, 580 deselected, 1 xfailed, 2 warnings in 34.19s =</pre>
+= 7 failed, 1463 passed, 11 skipped, 580 deselected, 1 xfailed, 2 warnings in 43.36s =</pre>
 
 python313Packages.pyogrio
 <pre>        filename = tmp_path / &quot;test.geojson&quot;
@@ -340,7 +340,7 @@ pyogrio/tests/test_raw_io.py::test_write_gdalclose_error
 =========================== short test summary info ============================
 FAILED pyogrio/tests/test_raw_io.py::test_write_float_nan_null[float32] - assert &#x27;{ &quot;col&quot;: null }&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test...
 FAILED pyogrio/tests/test_raw_io.py::test_write_float_nan_null[float64] - assert &#x27;{ &quot;col&quot;: null }&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test...
-====== 2 failed, 304 passed, 69 skipped, 6 deselected, 1 warning in 3.66s ======</pre>
+====== 2 failed, 304 passed, 69 skipped, 6 deselected, 1 warning in 6.29s ======</pre>
 
 python314Packages.fiona
 <pre>DEBUG    fiona.collection:collection.py:662 Stopped session
@@ -362,7 +362,7 @@ FAILED tests/test_remove.py::test_remove[GeoJSON-path-False] - fiona.errors.Data
 FAILED tests/test_remove.py::test_remove[GeoJSON-collection-True] - fiona.errors.DatasetDeleteError: Driver does not support dataset removal op...
 FAILED tests/test_remove.py::test_remove[GeoJSON-collection-False] - fiona.errors.DatasetDeleteError: Driver does not support dataset removal op...
 FAILED tests/test_subtypes.py::test_write_bool_subtype - assert &#x27;&quot;bool&quot;: true&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test_wr...
-= 7 failed, 1463 passed, 11 skipped, 580 deselected, 1 xfailed, 2 warnings in 34.90s =</pre>
+= 7 failed, 1463 passed, 11 skipped, 580 deselected, 1 xfailed, 2 warnings in 7.42s =</pre>
 
 python314Packages.pyogrio
 <pre>        filename = tmp_path / &quot;test.geojson&quot;
@@ -384,7 +384,7 @@ pyogrio/tests/test_raw_io.py::test_write_gdalclose_error
 =========================== short test summary info ============================
 FAILED pyogrio/tests/test_raw_io.py::test_write_float_nan_null[float32] - assert &#x27;{ &quot;col&quot;: null }&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test...
 FAILED pyogrio/tests/test_raw_io.py::test_write_float_nan_null[float64] - assert &#x27;{ &quot;col&quot;: null }&#x27; in &#x27;{\n&quot;type&quot;: &quot;FeatureCollection&quot;,\n&quot;name&quot;: &quot;test...
-===== 2 failed, 304 passed, 69 skipped, 6 deselected, 1 warning in 24.28s ======</pre>
+====== 2 failed, 304 passed, 69 skipped, 6 deselected, 1 warning in 6.13s ======</pre>
 
 vpv
 <pre>[ 88%] Building CXX object CMakeFiles/libvpv.dir/src/icons.cpp.o
