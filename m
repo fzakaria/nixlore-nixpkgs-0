@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Mon, 15 Jun 2026 19:59:37 +0000
-Message-ID: <527809.c4711917940@nixpkgs.nixlore.dev>
-In-Reply-To: <527809@nixpkgs.nixlore.dev>
-References: <527809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mail-tlsa-check-exporter: init at 0-unstable-2025-06-12, nixos/prometheus-exporters/mail-tlsa-check: init
+Date: Mon, 15 Jun 2026 21:10:47 +0000
+Message-ID: <527698.c4712473425@nixpkgs.nixlore.dev>
+In-Reply-To: <527698@nixpkgs.nixlore.dev>
+References: <527698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#issuecomment-4711917940
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527698#issuecomment-4712473425
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij thank you, checking the label is a great pro-tip I didn't realize that was there.
+I'm sorry for letting this die, let me take a look at the review.
