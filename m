@@ -1,21 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: disable cuda-llvm support on Darwin
-Date: Mon, 15 Jun 2026 14:08:08 +0000
-Message-ID: <531960.r4498123985@nixpkgs.nixlore.dev>
-In-Reply-To: <531960@nixpkgs.nixlore.dev>
-References: <531960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] createrepo-rs: init at 0.1.9
+Date: Mon, 15 Jun 2026 14:12:09 +0000
+Message-ID: <531948.rc3414117359@nixpkgs.nixlore.dev>
+In-Reply-To: <531948.patch.c3a4593f546c@nixpkgs.nixlore.dev>
+References: <531948@nixpkgs.nixlore.dev> <531948.patch.c3a4593f546c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531960#pullrequestreview-4498123985
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531948#discussion_r3414117359
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/cr/createrepo-rs/package.nix b/pkgs/by-name/cr/createrepo-rs/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "createrepo-rs";
+> +  version = "0.1.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "jamesarch";
+> +    repo = "createrepo_rs";
+> +    rev = "v${finalAttrs.version}";
 
-I'd like to know why we're building with an unwrapped clang? That sounds wrong.
-
-I agree that it makes sense to disable any cuda support on darwin. Your changes disable the cuda-llvm feature independently of platform though?
-
-(Please also reword the commit title to summarise the change rather than the intended effect.)
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
