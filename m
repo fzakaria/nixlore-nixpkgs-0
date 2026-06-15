@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.httpcore2: 2.4.0 -> 2.5.0
-Date: Mon, 15 Jun 2026 07:56:36 +0000
-Message-ID: <531917.patch.7af2d5603a91@nixpkgs.nixlore.dev>
-In-Reply-To: <531917@nixpkgs.nixlore.dev>
-References: <531917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-complete: 0.16.0 -> 0.18.0
+Date: Mon, 15 Jun 2026 07:57:34 +0000
+Message-ID: <531915.c4705764151@nixpkgs.nixlore.dev>
+In-Reply-To: <531915@nixpkgs.nixlore.dev>
+References: <531915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531917/commits/7af2d5603a9148f0b2eaf01344668abc6b274885
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531915#issuecomment-4705764151
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httpcore2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/httpcore2/default.nix b/pkgs/development/python-modules/httpcore2/default.nix
-index eddeeb5178fd..fb4b68102f82 100644
---- a/pkgs/development/python-modules/httpcore2/default.nix
-+++ b/pkgs/development/python-modules/httpcore2/default.nix
-@@ -29,14 +29,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "httpcore2";
--  version = "2.4.0";
-+  version = "2.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "httpx2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T5As4cdZRHkWszzaDZX8G8Z35TkaBsB/oy92FtOhuBY=";
-+    hash = "sha256-vIWAUjHPyafbeeUc2OvGpkiOoTj1fTniRnQiKSdkm6s=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+
+Command: `nixpkgs-review pr 531915`
+Commit: [`1ad109c7f7a67ffb45d3611701d6104c77d09c83`](https://github.com/NixOS/nixpkgs/commit/1ad109c7f7a67ffb45d3611701d6104c77d09c83) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1ad109c7f7a67ffb45d3611701d6104c77d09c83..pull/531915/head))
+Merge: [`f7b4632011ffc3259fd343a9acefe1e4cadb978e`](https://github.com/NixOS/nixpkgs/commit/f7b4632011ffc3259fd343a9acefe1e4cadb978e)
+
+Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/27531319750/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ghost-complete
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ghost-complete
