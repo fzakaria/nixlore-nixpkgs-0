@@ -1,173 +1,163 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/38] mavproxy: migrate to by-name
-Date: Mon, 15 Jun 2026 15:01:57 +0000
-Message-ID: <531983.patch.86a650ba837f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/38] sumorobot-manager: migrate to by-name
+Date: Mon, 15 Jun 2026 15:01:58 +0000
+Message-ID: <531983.patch.9c30dc238a63@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/86a650ba837f627ab0755605aeb64ffe3662b35e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/9c30dc238a63ec23922e56feb0426045ede74fd3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/robotics/mavproxy/default.nix     | 63 -------------------
- pkgs/by-name/ma/mavproxy/package.nix          | 63 +++++++++++++++++++
+ .../robotics/sumorobot-manager/default.nix    | 58 -------------------
+ pkgs/by-name/su/sumorobot-manager/package.nix | 58 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 63 insertions(+), 65 deletions(-)
- delete mode 100644 pkgs/applications/science/robotics/mavproxy/default.nix
- create mode 100644 pkgs/by-name/ma/mavproxy/package.nix
+ 3 files changed, 58 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/applications/science/robotics/sumorobot-manager/default.nix
+ create mode 100644 pkgs/by-name/su/sumorobot-manager/package.nix
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
+diff --git a/pkgs/applications/science/robotics/sumorobot-manager/default.nix b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
 deleted file mode 100644
-index 872628416793..000000000000
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
+index fefee038a714..000000000000
+--- a/pkgs/applications/science/robotics/sumorobot-manager/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
+@@ -1,58 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  python3Packages,
+-  qt5,
 -  fetchFromGitHub,
--  fetchpatch,
--  versionCheckHook,
+-  dos2unix,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  pname = "MAVProxy";
--  version = "1.8.74";
--  pyproject = true;
+-stdenv.mkDerivation rec {
+-  pname = "sumorobot-manager";
+-  version = "1.0.0";
 -
 -  src = fetchFromGitHub {
--    owner = "ArduPilot";
--    repo = "MAVProxy";
--    tag = "v${version}";
--    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
+-    owner = "robokoding";
+-    repo = "sumorobot-manager";
+-    rev = "v${version}";
+-    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
 -  };
 -
--  patches = [
--    # Remove python 2 future imports
--    (fetchpatch {
--      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
--      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
--    })
+-  buildInputs = [ python3Packages.python ];
+-
+-  pythonPath = with python3Packages; [
+-    pyqt5.dev
+-    pyserial
 -  ];
 -
--  build-system = with python3Packages; [ setuptools ];
+-  nativeBuildInputs = [
+-    python3Packages.wrapPython
+-    qt5.wrapQtAppsHook
+-    dos2unix
+-  ];
 -
--  dependencies =
--    with python3Packages;
--    [
--      lxml
--      matplotlib
--      numpy
--      opencv-python
--      pymavlink
--      pynmeagps
--      pyserial
--      setuptools # Imports `pkg_resources` at runtime
--      wxpython
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      billiard
--      gnureadline
--    ];
+-  dontBuild = true;
 -
--  pythonImportsCheck = [ "MAVProxy" ];
+-  installPhase = ''
+-    mkdir -p $out/opt/sumorobot-manager
+-    cp -r main.py lib res $out/opt/sumorobot-manager
+-    chmod -R 644 $out/opt/sumorobot-manager/lib/*
+-    mkdir $out/bin
+-    dos2unix $out/opt/sumorobot-manager/main.py
+-    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
+-      --chdir "$out/opt/sumorobot-manager"
+-  '';
 -
--  # No tests, but we can check the version
--  nativeInstallCheckInputs = [ versionCheckHook ];
+-  preFixup = ''
+-    patchShebangs $out/opt/sumorobot-manager/main.py
+-    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
+-  '';
 -
 -  meta = {
--    description = "MAVLink proxy and command line ground station";
--    mainProgram = "mavproxy.py";
--    homepage = "https://github.com/ArduPilot/MAVProxy";
--    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
--    license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ lopsided98 ];
+-    description = "Desktop App for managing SumoRobots";
+-    mainProgram = "sumorobot-manager";
+-    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
 -  };
 -}
-diff --git a/pkgs/by-name/ma/mavproxy/package.nix b/pkgs/by-name/ma/mavproxy/package.nix
+diff --git a/pkgs/by-name/su/sumorobot-manager/package.nix b/pkgs/by-name/su/sumorobot-manager/package.nix
 new file mode 100644
-index 000000000000..872628416793
+index 000000000000..fefee038a714
 --- /dev/null
-+++ b/pkgs/by-name/ma/mavproxy/package.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/by-name/su/sumorobot-manager/package.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  stdenv,
 +  python3Packages,
++  qt5,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  versionCheckHook,
++  dos2unix,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "MAVProxy";
-+  version = "1.8.74";
-+  pyproject = true;
++stdenv.mkDerivation rec {
++  pname = "sumorobot-manager";
++  version = "1.0.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "ArduPilot";
-+    repo = "MAVProxy";
-+    tag = "v${version}";
-+    hash = "sha256-1/bp3vlCXt4Hg36zwMKSzPSxW7xlxpfx2o+2uQixdos=";
++    owner = "robokoding";
++    repo = "sumorobot-manager";
++    rev = "v${version}";
++    sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
 +  };
 +
-+  patches = [
-+    # Remove python 2 future imports
-+    (fetchpatch {
-+      url = "https://github.com/ArduPilot/MAVProxy/commit/db52f3f5d1991942026c00b51a3ce1ce85998cbd.patch";
-+      hash = "sha256-mNhOfXJMiUihsso3fjzlbeXW/3ENvrdkFSLo23dMCY4=";
-+    })
++  buildInputs = [ python3Packages.python ];
++
++  pythonPath = with python3Packages; [
++    pyqt5.dev
++    pyserial
 +  ];
 +
-+  build-system = with python3Packages; [ setuptools ];
++  nativeBuildInputs = [
++    python3Packages.wrapPython
++    qt5.wrapQtAppsHook
++    dos2unix
++  ];
 +
-+  dependencies =
-+    with python3Packages;
-+    [
-+      lxml
-+      matplotlib
-+      numpy
-+      opencv-python
-+      pymavlink
-+      pynmeagps
-+      pyserial
-+      setuptools # Imports `pkg_resources` at runtime
-+      wxpython
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      billiard
-+      gnureadline
-+    ];
++  dontBuild = true;
 +
-+  pythonImportsCheck = [ "MAVProxy" ];
++  installPhase = ''
++    mkdir -p $out/opt/sumorobot-manager
++    cp -r main.py lib res $out/opt/sumorobot-manager
++    chmod -R 644 $out/opt/sumorobot-manager/lib/*
++    mkdir $out/bin
++    dos2unix $out/opt/sumorobot-manager/main.py
++    makeQtWrapper $out/opt/sumorobot-manager/main.py $out/bin/sumorobot-manager \
++      --chdir "$out/opt/sumorobot-manager"
++  '';
 +
-+  # No tests, but we can check the version
-+  nativeInstallCheckInputs = [ versionCheckHook ];
++  preFixup = ''
++    patchShebangs $out/opt/sumorobot-manager/main.py
++    wrapPythonProgramsIn "$out/opt" "''${pythonPath[*]}"
++  '';
 +
 +  meta = {
-+    description = "MAVLink proxy and command line ground station";
-+    mainProgram = "mavproxy.py";
-+    homepage = "https://github.com/ArduPilot/MAVProxy";
-+    changelog = "https://github.com/ArduPilot/MAVProxy/releases/tag/${src.tag}";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ lopsided98 ];
++    description = "Desktop App for managing SumoRobots";
++    mainProgram = "sumorobot-manager";
++    homepage = "https://www.robokoding.com/kits/sumorobot/sumomanager/";
++    license = lib.licenses.mit;
++    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51f64e221199..089b5e867e78 100644
+index 089b5e867e78..4a33955ecc02 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5448,8 +5448,6 @@ with pkgs;
-   maven3 = maven;
-   inherit (maven) buildMaven;
+@@ -3079,8 +3079,6 @@ with pkgs;
  
--  mavproxy = callPackage ../applications/science/robotics/mavproxy { };
+   strip-nondeterminism = perlPackages.strip-nondeterminism;
+ 
+-  sumorobot-manager = callPackage ../applications/science/robotics/sumorobot-manager { };
 -
-   python-matter-server =
-     with python3Packages;
-     toPythonApplication (
+   sslscan = callPackage ../tools/security/sslscan {
+     openssl = openssl.override { withZlib = true; };
+   };
