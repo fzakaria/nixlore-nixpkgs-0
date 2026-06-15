@@ -1,17 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/hocon: use structuredAttrs instead of passAsFile
-Date: Mon, 15 Jun 2026 17:26:16 +0000
-Message-ID: <530354.r4499598479@nixpkgs.nixlore.dev>
-In-Reply-To: <530354@nixpkgs.nixlore.dev>
-References: <530354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.manuel: migrate to pyproject, enable __structuredAttrs, use finalAttrs, add changelog, enable tests
+Date: Mon, 15 Jun 2026 17:53:20 +0000
+Message-ID: <530486.rc3415475908@nixpkgs.nixlore.dev>
+In-Reply-To: <530486.rc3414588086@nixpkgs.nixlore.dev>
+References: <530486@nixpkgs.nixlore.dev> <530486.rc3414588086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530354#pullrequestreview-4499598479
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530486#discussion_r3415475908
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/manuel/default.nix b/pkgs/development/python-modules/manuel/default.nix
+> @@ -22,6 +23,13 @@ buildPythonPackage (finalAttrs: {
+>  
+>    nativeCheckInputs = [ zope-testing ];
+>  
+> +  # https://github.com/benji-york/manuel/issues/34#issuecomment-2016443027
+> +  checkPhase = ''
+> +    ${python.interpreter} -m unittest -vv manuel.tests.test_suite
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Neither of those discover any tests.
