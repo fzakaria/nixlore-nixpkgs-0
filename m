@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.slowapi: 0.1.9 -> 0.1.10
-Date: Mon, 15 Jun 2026 04:12:30 +0000
-Message-ID: <531868.patch.32806179bd89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.slowapi: migrate to finalAttrs
+Date: Mon, 15 Jun 2026 04:12:31 +0000
+Message-ID: <531868.patch.eaffa2adf20d@nixpkgs.nixlore.dev>
 In-Reply-To: <531868@nixpkgs.nixlore.dev>
 References: <531868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531868/commits/32806179bd89c120dde0a1d3d39cf013b21e4e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531868/commits/eaffa2adf20debd49ab293b93aa4464a1711c705
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/slowapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/slowapi/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/slowapi/default.nix b/pkgs/development/python-modules/slowapi/default.nix
-index bf4412ff471a..aaff6c495eb6 100644
+index aaff6c495eb6..4edaf8921aee 100644
 --- a/pkgs/development/python-modules/slowapi/default.nix
 +++ b/pkgs/development/python-modules/slowapi/default.nix
-@@ -15,14 +15,14 @@
+@@ -13,7 +13,7 @@
+   starlette,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "slowapi";
--  version = "0.1.9";
-+  version = "0.1.10";
+   version = "0.1.10";
    pyproject = true;
- 
+@@ -21,13 +21,13 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "laurentS";
      repo = "slowapi";
-     tag = "v${version}";
--    hash = "sha256-R/Mr+Qv22AN7HCDGmAUVh4efU8z4gMIyhC0AuKmxgdE=";
-+    hash = "sha256-YNL/xfs8fmkAGagMhqJX3tXoltjHznZjUrF/a2RWCDs=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-YNL/xfs8fmkAGagMhqJX3tXoltjHznZjUrF/a2RWCDs=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     limits
+     redis
+   ];
+@@ -52,8 +52,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for API rate limiting";
+     homepage = "https://github.com/laurentS/slowapi";
+-    changelog = "https://github.com/laurentS/slowapi/blob/v${version}/CHANGELOG.md";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/laurentS/slowapi/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
