@@ -1,15 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] browsertrix-crawler: init at 1.12.4
-Date: Fri, 12 Jun 2026 18:53:42 +0000
-Message-ID: <441904.closed.1781290422@nixpkgs.nixlore.dev>
-In-Reply-To: <441904@nixpkgs.nixlore.dev>
-References: <441904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kafka-python: re-init at 2.3.2
+Date: Mon, 15 Jun 2026 23:25:56 +0000
+Message-ID: <441688.c4713320610@nixpkgs.nixlore.dev>
+In-Reply-To: <441688@nixpkgs.nixlore.dev>
+References: <441688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441904
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/441688#issuecomment-4713320610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@DESPsyched Can you remove https://github.com/NixOS/nixpkgs/commit/14d939baeb551fa9b592f640c9e62ea02e3e2dea? We can reapply it once pytest-kafka was removed.
