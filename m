@@ -1,44 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxicloud: 0.6.0 -> 0.7.0
-Date: Mon, 15 Jun 2026 21:33:30 +0000
-Message-ID: <532090.patch.25ab2b5b94fe@nixpkgs.nixlore.dev>
-In-Reply-To: <532090@nixpkgs.nixlore.dev>
-References: <532090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord: fix Darwin wrapper bypass
+Date: Mon, 15 Jun 2026 21:35:11 +0000
+Message-ID: <532084.c4712643868@nixpkgs.nixlore.dev>
+In-Reply-To: <532084@nixpkgs.nixlore.dev>
+References: <532084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532090/commits/25ab2b5b94fe18bdb4acdccc95fca7c50d0b3214
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532084#issuecomment-4712643868
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ox/oxicloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ox/oxicloud/package.nix b/pkgs/by-name/ox/oxicloud/package.nix
-index 11a83e473327..72fa5699564c 100644
---- a/pkgs/by-name/ox/oxicloud/package.nix
-+++ b/pkgs/by-name/ox/oxicloud/package.nix
-@@ -8,7 +8,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "oxicloud";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "AtalayaLabs";
-     repo = "OxiCloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7alpcK0KYg+ZusK2K7FPdQMLdPrawvL5wsfB6NpSXQw=";
-+    hash = "sha256-8mPUH5oW7oMJFv4dR4kSy4qdG4BnOs+evW1HUuf0hB4=";
-   };
- 
--  cargoHash = "sha256-4gxpTCsS1W2CmRzdnRcsuRe+kr+TgG4hjkzdgihop5I=";
-+  cargoHash = "sha256-1LnWrxZw6KeCh2xABIForBlYiQp3YXT/1pNN5obSH+s=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+
+Command: `nixpkgs-review pr 532084 -p discord -p discord-canary -p discord-ptb -p discord-development`
+Commit: [`6b1e73a65925dbde26f56f780f0308333c7e76a6`](https://github.com/NixOS/nixpkgs/commit/6b1e73a65925dbde26f56f780f0308333c7e76a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b1e73a65925dbde26f56f780f0308333c7e76a6..pull/532084/head))
+Merge: [`e70480f1bb828916e039a97164db5b539b520ae5`](https://github.com/NixOS/nixpkgs/commit/e70480f1bb828916e039a97164db5b539b520ae5)
+
+Logs: https://github.com/ap-1/nixpkgs-review-gha/actions/runs/27577188306/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
