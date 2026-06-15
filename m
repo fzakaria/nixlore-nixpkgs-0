@@ -1,16 +1,15 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
-Date: Mon, 15 Jun 2026 16:42:36 +0000
-Message-ID: <522410.c4710170679@nixpkgs.nixlore.dev>
-In-Reply-To: <522410@nixpkgs.nixlore.dev>
-References: <522410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmux: 3.6a -> 3.7
+Date: Mon, 15 Jun 2026 17:08:05 +0000
+Message-ID: <522296.c4710367927@nixpkgs.nixlore.dev>
+In-Reply-To: <522296@nixpkgs.nixlore.dev>
+References: <522296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#issuecomment-4710170679
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#issuecomment-4710367927
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can do that yes. Will do in around ~3h if that's fine by you.
-Thanks for telling me!
+No, it is not, @ethancedwards8, there this PR was changed to draft until 3.7 is out. Unless that takes too long and there is interest in merging 3.6b prior to that.
