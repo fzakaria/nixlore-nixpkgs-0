@@ -1,50 +1,47 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "imcvampire" <anhnq0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghost-complete: 0.16.0 -> 0.18.0
-Date: Mon, 15 Jun 2026 07:37:21 +0000
-Message-ID: <531915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghost-complete: 0.16.0 -> 0.18.0
+Date: Mon, 15 Jun 2026 07:37:22 +0000
+Message-ID: <531915.patch.1ad109c7f7a6@nixpkgs.nixlore.dev>
+In-Reply-To: <531915@nixpkgs.nixlore.dev>
+References: <531915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531915/commits/1ad109c7f7a67ffb45d3611701d6104c77d09c83
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close https://github.com/NixOS/nixpkgs/issues/531891
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531915
-base-commit: b31362fefcb5164e06b3fb499c9ec1e7e9189d44
+ pkgs/by-name/gh/ghost-complete/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gh/ghost-complete/package.nix b/pkgs/by-name/gh/ghost-complete/package.nix
+index 8e21d5edc8e4..5b845d9fb6c0 100644
+--- a/pkgs/by-name/gh/ghost-complete/package.nix
++++ b/pkgs/by-name/gh/ghost-complete/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ghost-complete";
+-  version = "0.16.0";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "StanMarek";
+     repo = "ghost-complete";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SL0PRGppuiglP/BStlvc//6dn2lP472lLfhz3Hq7ZVw=";
++    hash = "sha256-AOhH98qGHISf8AZw3MSMnS5ADL6wQJ5jlo4PXsw7CAo=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '"-C", "link-arg=-fuse-ld=/usr/bin/ld",' ""
+   '';
+ 
+-  cargoHash = "sha256-F568kxHWcbBQuAwUpkT1AwAr/u486/k094wVmB9SiqY=";
++  cargoHash = "sha256-l1Gp9FVtrGhzobM2Wdq110y1W7V6PNsQsJLBJ3sgOEs=";
+ 
+   cargoBuildFlags = [ "--package=ghost-complete" ];
+ 
