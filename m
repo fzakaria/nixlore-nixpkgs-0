@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lighttpd: 1.4.82 -> 1.4.83
-Date: Mon, 15 Jun 2026 06:32:40 +0000
-Message-ID: <531893.merged.1781505160@nixpkgs.nixlore.dev>
-In-Reply-To: <531893@nixpkgs.nixlore.dev>
-References: <531893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.26.6 -> 2.27.0, unbreak
+Date: Mon, 15 Jun 2026 06:33:10 +0000
+Message-ID: <531813.merged.1781505190@nixpkgs.nixlore.dev>
+In-Reply-To: <531813@nixpkgs.nixlore.dev>
+References: <531813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531893
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531813
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7556282d1548de7853453790689c854d2a64688c.
+Merged into master as ad5744459a891a3500435a073b7e0937883f8a62.
