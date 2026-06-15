@@ -1,31 +1,35 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/38] pandoc-fignos: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:15 +0000
-Message-ID: <531983.patch.9abcd7e905b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/38] pandoc-secnos: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:16 +0000
+Message-ID: <531983.patch.b703eedd203e@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/9abcd7e905b40017ee89bfeca10bdc3d06a4104d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/b703eedd203eb83fe179728b12881dbec510ae0f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/pandoc-fignos/package.nix | 35 +++++++++++++++++++++++
- pkgs/tools/misc/pandoc-fignos/default.nix | 35 -----------------------
- pkgs/top-level/all-packages.nix           |  1 -
- 3 files changed, 35 insertions(+), 36 deletions(-)
- create mode 100644 pkgs/by-name/pa/pandoc-fignos/package.nix
- delete mode 100644 pkgs/tools/misc/pandoc-fignos/default.nix
+ pkgs/by-name/pa/pandoc-secnos/package.nix     | 39 +++++++++++++++++++
+ .../pa/pandoc-secnos/patch/fix-manifest.patch | 39 +++++++++++++++++++
+ pkgs/tools/misc/pandoc-secnos/default.nix     | 39 -------------------
+ .../pandoc-secnos/patch/fix-manifest.patch    | 39 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 5 files changed, 78 insertions(+), 79 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pandoc-secnos/package.nix
+ create mode 100644 pkgs/by-name/pa/pandoc-secnos/patch/fix-manifest.patch
+ delete mode 100644 pkgs/tools/misc/pandoc-secnos/default.nix
+ delete mode 100644 pkgs/tools/misc/pandoc-secnos/patch/fix-manifest.patch
 
-diff --git a/pkgs/by-name/pa/pandoc-fignos/package.nix b/pkgs/by-name/pa/pandoc-fignos/package.nix
+diff --git a/pkgs/by-name/pa/pandoc-secnos/package.nix b/pkgs/by-name/pa/pandoc-secnos/package.nix
 new file mode 100644
-index 000000000000..eb257c306ae4
+index 000000000000..c32530bf5a32
 --- /dev/null
-+++ b/pkgs/by-name/pa/pandoc-fignos/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/pa/pandoc-secnos/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  python3Packages,
@@ -33,15 +37,15 @@ index 000000000000..eb257c306ae4
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "pandoc-fignos";
-+  version = "2.4.0";
++  pname = "pandoc-secnos";
++  version = "2.2.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "tomduck";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-eDwAW0nLB4YqrWT3Ajt9bmX1A43wl+tOPm2St5VpCLk=";
++    sha256 = "sha256-J9KLZvioYM3Pl2UXjrEgd4PuLTwCLYy9SsJIzgw5/jU=";
 +  };
 +
 +  nativeBuildInputs = with python3Packages; [
@@ -50,23 +54,72 @@ index 000000000000..eb257c306ae4
 +
 +  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
 +
++  patches = [
++    ./patch/fix-manifest.patch
++  ];
++
 +  # Different pandoc executables are not available
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering figures and figure references";
-+    homepage = "https://github.com/tomduck/pandoc-fignos";
++    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering sections and section references";
++    homepage = "https://github.com/tomduck/pandoc-secnos";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ ppenguin ];
-+    mainProgram = "pandoc-fignos";
++    mainProgram = "pandoc-secnos";
 +  };
 +}
-diff --git a/pkgs/tools/misc/pandoc-fignos/default.nix b/pkgs/tools/misc/pandoc-fignos/default.nix
+diff --git a/pkgs/by-name/pa/pandoc-secnos/patch/fix-manifest.patch b/pkgs/by-name/pa/pandoc-secnos/patch/fix-manifest.patch
+new file mode 100644
+index 000000000000..782e5b5e07c7
+--- /dev/null
++++ b/pkgs/by-name/pa/pandoc-secnos/patch/fix-manifest.patch
+@@ -0,0 +1,39 @@
++From 165ee1f4c1208636254392335d34934dc50d273e Mon Sep 17 00:00:00 2001
++From: ppenguin <hieronymusv@gmail.com>
++Date: Tue, 15 Mar 2022 23:15:07 +0100
++Subject: [PATCH] fix setup.py to work in nixpkgs
++
++---
++ setup.py | 13 ++-----------
++ 1 file changed, 2 insertions(+), 11 deletions(-)
++
++diff --git a/setup.py b/setup.py
++index d705846..d7345a2 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -42,10 +42,10 @@
++ 
++     author='Thomas J. Duck',
++     author_email='tomduck@tomduck.ca',
++-    description='Equation number filter for pandoc',
+++    description='Section number filter for pandoc',
++     long_description=DESCRIPTION,
++     license='GPL',
++-    keywords='pandoc equation numbers filter',
+++    keywords='pandoc section numbers filter',
++     url='https://github.com/tomduck/pandoc-secnos',
++     download_url='https://github.com/tomduck/pandoc-secnos/tarball/' + \
++                  __version__,
++@@ -63,12 +63,3 @@
++         'Programming Language :: Python'
++         ]
++ )
++-
++-# Check that the pandoc-secnos script is on the PATH
++-if not shutil.which('pandoc-secnos'):
++-    msg = """
++-          ERROR: `pandoc-secnos` script not found. This will need to 
++-          be corrected.  If you need help, please file an Issue at
++-          https://github.com/tomduck/pandoc-secnos/issues.\n"""
++-    print(textwrap.dedent(msg))
++-    sys.exit(-1)
+diff --git a/pkgs/tools/misc/pandoc-secnos/default.nix b/pkgs/tools/misc/pandoc-secnos/default.nix
 deleted file mode 100644
-index eb257c306ae4..000000000000
---- a/pkgs/tools/misc/pandoc-fignos/default.nix
+index c32530bf5a32..000000000000
+--- a/pkgs/tools/misc/pandoc-secnos/default.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
+@@ -1,39 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
@@ -74,15 +127,15 @@ index eb257c306ae4..000000000000
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "pandoc-fignos";
--  version = "2.4.0";
+-  pname = "pandoc-secnos";
+-  version = "2.2.2";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "tomduck";
 -    repo = pname;
 -    rev = version;
--    sha256 = "sha256-eDwAW0nLB4YqrWT3Ajt9bmX1A43wl+tOPm2St5VpCLk=";
+-    sha256 = "sha256-J9KLZvioYM3Pl2UXjrEgd4PuLTwCLYy9SsJIzgw5/jU=";
 -  };
 -
 -  nativeBuildInputs = with python3Packages; [
@@ -91,26 +144,75 @@ index eb257c306ae4..000000000000
 -
 -  propagatedBuildInputs = with python3Packages; [ pandoc-xnos ];
 -
+-  patches = [
+-    ./patch/fix-manifest.patch
+-  ];
+-
 -  # Different pandoc executables are not available
 -  doCheck = false;
 -
 -  meta = {
--    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering figures and figure references";
--    homepage = "https://github.com/tomduck/pandoc-fignos";
+-    description = "Standalone pandoc filter from the pandoc-xnos suite for numbering sections and section references";
+-    homepage = "https://github.com/tomduck/pandoc-secnos";
 -    license = lib.licenses.gpl3Only;
 -    maintainers = with lib.maintainers; [ ppenguin ];
--    mainProgram = "pandoc-fignos";
+-    mainProgram = "pandoc-secnos";
 -  };
 -}
+diff --git a/pkgs/tools/misc/pandoc-secnos/patch/fix-manifest.patch b/pkgs/tools/misc/pandoc-secnos/patch/fix-manifest.patch
+deleted file mode 100644
+index 782e5b5e07c7..000000000000
+--- a/pkgs/tools/misc/pandoc-secnos/patch/fix-manifest.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-From 165ee1f4c1208636254392335d34934dc50d273e Mon Sep 17 00:00:00 2001
+-From: ppenguin <hieronymusv@gmail.com>
+-Date: Tue, 15 Mar 2022 23:15:07 +0100
+-Subject: [PATCH] fix setup.py to work in nixpkgs
+-
+----
+- setup.py | 13 ++-----------
+- 1 file changed, 2 insertions(+), 11 deletions(-)
+-
+-diff --git a/setup.py b/setup.py
+-index d705846..d7345a2 100644
+---- a/setup.py
+-+++ b/setup.py
+-@@ -42,10 +42,10 @@
+- 
+-     author='Thomas J. Duck',
+-     author_email='tomduck@tomduck.ca',
+--    description='Equation number filter for pandoc',
+-+    description='Section number filter for pandoc',
+-     long_description=DESCRIPTION,
+-     license='GPL',
+--    keywords='pandoc equation numbers filter',
+-+    keywords='pandoc section numbers filter',
+-     url='https://github.com/tomduck/pandoc-secnos',
+-     download_url='https://github.com/tomduck/pandoc-secnos/tarball/' + \
+-                  __version__,
+-@@ -63,12 +63,3 @@
+-         'Programming Language :: Python'
+-         ]
+- )
+--
+--# Check that the pandoc-secnos script is on the PATH
+--if not shutil.which('pandoc-secnos'):
+--    msg = """
+--          ERROR: `pandoc-secnos` script not found. This will need to 
+--          be corrected.  If you need help, please file an Issue at
+--          https://github.com/tomduck/pandoc-secnos/issues.\n"""
+--    print(textwrap.dedent(msg))
+--    sys.exit(-1)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7990e8e54065..ba7c50676f95 100644
+index ba7c50676f95..3dc93a79d9c6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -2743,7 +2743,6 @@ with pkgs;
  
    nvfetcher = haskell.lib.compose.justStaticExecutables haskellPackages.nvfetcher;
  
--  pandoc-fignos = callPackage ../tools/misc/pandoc-fignos { };
-   pandoc-secnos = callPackage ../tools/misc/pandoc-secnos { };
+-  pandoc-secnos = callPackage ../tools/misc/pandoc-secnos { };
    pandoc-tablenos = callPackage ../tools/misc/pandoc-tablenos { };
  
+   pgbadger = perlPackages.callPackage ../tools/misc/pgbadger { };
