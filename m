@@ -1,15 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-act-runner: init at 0.13.0
-Date: Mon, 15 Jun 2026 22:29:42 +0000
-Message-ID: <530693.r4501709425@nixpkgs.nixlore.dev>
-In-Reply-To: <530693@nixpkgs.nixlore.dev>
-References: <530693@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 22:34:54 +0000
+Message-ID: <530693.rc3416964272@nixpkgs.nixlore.dev>
+In-Reply-To: <530693.rc3416939264@nixpkgs.nixlore.dev>
+References: <530693@nixpkgs.nixlore.dev> <530693.rc3416939264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530693#pullrequestreview-4501709425
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530693#discussion_r3416964272
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nits
+> diff --git a/pkgs/by-name/gi/github-act-runner/package.nix b/pkgs/by-name/gi/github-act-runner/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  git,
+> +  versionCheckHook,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "github-act-runner";
+> +  version = "0.13.0";
+
+Hi,
+
+Why after version ?
+
+Best Regards
