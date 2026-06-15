@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigsum: 0.14.0 -> 0.14.1
-Date: Mon, 15 Jun 2026 08:43:56 +0000
-Message-ID: <531864.merged.1781513036@nixpkgs.nixlore.dev>
-In-Reply-To: <531864@nixpkgs.nixlore.dev>
-References: <531864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.vscode-python-envs: 1.33.2026051501 -> 1.36.0
+Date: Mon, 15 Jun 2026 08:45:00 +0000
+Message-ID: <531561.c4706122647@nixpkgs.nixlore.dev>
+In-Reply-To: <531561@nixpkgs.nixlore.dev>
+References: <531561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531864
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531561#issuecomment-4706122647
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f14eb80cc5c265a4ad76130a01e640feb30ef5.
+@Zocker1999NET If that PR looks (generally) good, then I'd prefer that PR to do update as well rather than wait here because that PR will make this PR conflict hence become useless.
