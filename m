@@ -1,16 +1,24 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: embedded PDF does not render
-Date: Mon, 15 Jun 2026 12:12:17 +0000
-Message-ID: <531596.c4707788355@nixpkgs.nixlore.dev>
-In-Reply-To: <531596@nixpkgs.nixlore.dev>
-References: <531596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Mon, 15 Jun 2026 12:15:43 +0000
+Message-ID: <531953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531596#issuecomment-4707788355
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/b57f62a0-9efb-4eea-a00b-70c243fe8527
-Yes the image i showed in my message was actually after clicking on open button, sorry i think i confused everyone 🤦‍♂️
+Bot-based backport to `release-26.05`, triggered by a label in #508497.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531953
+base-commit: 1849322e2d5bbc7db76b1d00424b4f79c3131acb
