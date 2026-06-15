@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p2pool: 4.14 -> 4.16
-Date: Mon, 15 Jun 2026 14:23:09 +0000
-Message-ID: <531577.c4708916702@nixpkgs.nixlore.dev>
-In-Reply-To: <531577@nixpkgs.nixlore.dev>
-References: <531577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.liger-kernel: init at 0.8.0
+Date: Mon, 15 Jun 2026 14:23:46 +0000
+Message-ID: <531922.r4498257748@nixpkgs.nixlore.dev>
+In-Reply-To: <531922@nixpkgs.nixlore.dev>
+References: <531922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531577#issuecomment-4708916702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531922#pullrequestreview-4498257748
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #531967
+Approved.
+
+Looking good now, thanks!
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
