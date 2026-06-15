@@ -1,32 +1,30 @@
 From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] discord: symlink .app wrapper to $out/bin on Darwin
-Date: Mon, 15 Jun 2026 21:15:01 +0000
-Message-ID: <532084.patch.b2d320cdb68e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] discord: add anish to maintainers
+Date: Mon, 15 Jun 2026 21:15:02 +0000
+Message-ID: <532084.patch.aad9424a8f05@nixpkgs.nixlore.dev>
 In-Reply-To: <532084@nixpkgs.nixlore.dev>
 References: <532084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532084/commits/b2d320cdb68e82c44dafdfd9e0ea9d7ba1ae7bcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532084/commits/aad9424a8f05ff1c2f0d6babf24af2715cc49252
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/discord/darwin.nix           | 3 +++
- 1 file changed, 3 insertions(+)
+ .../networking/instant-messengers/discord/default.nix            | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index 92a62fe0ee27..6889e3a5b7f2 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -113,6 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
-       --run '[ -t 1 ] || exec > /dev/null 2>&1' \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-+    mkdir -p $out/bin
-+    ln -s "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}"
-+
-     runHook postInstall
-   '';
- 
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index 31facadf34d7..03d5ebce8335 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -72,6 +72,7 @@ let
+     license = lib.licenses.unfree;
+     mainProgram = "discord";
+     maintainers = with lib.maintainers; [
++      anish
+       artturin
+       _4evy
+       infinidoge
