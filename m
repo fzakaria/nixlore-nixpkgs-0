@@ -1,94 +1,79 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.plover-combo: init at 2.0.0-unstable-2025-09-11
-Date: Mon, 15 Jun 2026 21:20:35 +0000
-Message-ID: <532085.patch.12a56c34a857@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] plover_5: fix plover_build_utils.setup pyside6-rcc and pyside6-uic invocation
+Date: Mon, 15 Jun 2026 21:20:36 +0000
+Message-ID: <532085.patch.446e8713bbd1@nixpkgs.nixlore.dev>
 In-Reply-To: <532085@nixpkgs.nixlore.dev>
 References: <532085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085/commits/12a56c34a857e2a76b359de6496a03dbe0e9547f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532085/commits/446e8713bbd1a9e1bce96d33f68c5203eb061c57
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add plover-combo to test plover_5's plover_build_utils.setup.BuildUi
-
-(cherry picked from commit 10fdfd69124a46a216cbb0c888492855718d4236)
+(cherry picked from commit 428dff617c5f2ed04b045803463df27a6e9a3859)
 ---
- .../python-modules/plover-combo/default.nix   | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/plover-combo/default.nix
+ pkgs/development/python-modules/plover/5.nix | 33 +++++++++++---------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plover-combo/default.nix b/pkgs/development/python-modules/plover-combo/default.nix
-new file mode 100644
-index 000000000000..1f9d43488c21
---- /dev/null
-+++ b/pkgs/development/python-modules/plover-combo/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  plover,
-+  setuptools,
-+  wheel,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "plover-combo";
-+  version = "2.0.0-unstable-2025-09-11";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "opensteno";
-+    repo = "plover_combo";
-+    rev = "82e4b498bd0d7878af4e60fd26453362f41132a8";
-+    hash = "sha256-GCRfoYu/LZDIGs/9RXDCcTEke3PHMifBEuDUrGH/Juc=";
-+  };
-+
-+  build-system = [
-+    plover
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependency = [
-+    plover
-+  ]
-+  ++ plover.optional-dependencies.gui-qt;
-+
-+  pythonImportsCheck = [
-+    "plover_combo"
-+
-+    # Modules providing Plover entry points
-+    "plover_combo.combo_ui"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Combo Mode for Plover";
-+    homepage = "https://github.com/opensteno/plover_combo";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      ShamrockLee
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3e36fb99dccb..9b3d6c7cb898 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12806,6 +12806,8 @@ self: super: with self; {
-   # https://github.com/opensteno/plover_plugins_registry/blob/master/unsupported.json
-   plover = plover_5;
+diff --git a/pkgs/development/python-modules/plover/5.nix b/pkgs/development/python-modules/plover/5.nix
+index c34003ea1585..9a5db28094f0 100644
+--- a/pkgs/development/python-modules/plover/5.nix
++++ b/pkgs/development/python-modules/plover/5.nix
+@@ -36,6 +36,20 @@
+   pyobjc-core,
+ }:
  
-+  plover-combo = callPackage ../development/python-modules/plover-combo { };
-+
-   plover-dict-commands = callPackage ../development/python-modules/plover-dict-commands { };
++let
++  # Replacement for missing pyside6-essentials tools,
++  # workaround for https://github.com/NixOS/nixpkgs/issues/277849.
++  # Ideally this would be solved in pyside6 itself but I spent four
++  # hours trying to untangle its build system before giving up. If
++  # anyone wants to spend the time fixing it feel free to request
++  # me (@Pandapip1) as a reviewer.
++  pyside-tools-rcc = buildPackages.writeShellScriptBin "pyside6-rcc" ''
++    exec ${buildPackages.qt6.qtbase}/libexec/rcc -g python "$@"
++  '';
++  pyside-tools-uic = buildPackages.writeShellScriptBin "pyside6-uic" ''
++    exec ${buildPackages.qt6.qtbase}/libexec/uic -g python "$@"
++  '';
++in
+ buildPythonPackage (finalAttrs: {
+   __structuredAttrs = true;
  
-   plover-lapwing-aio = callPackage ../development/python-modules/plover-lapwing-aio { };
+@@ -50,9 +64,13 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-1NpZmUDq806geKANqswPYglHwInxum/c/Hxq7JhTpbc=";
+   };
+ 
+-  # pythonRelaxDeps seemingly doesn't work here
+   postPatch = ''
++    # pythonRelaxDeps doesn't work for build-system dependencies
+     sed -i 's/,<77//g' pyproject.toml
++
++    substituteInPlace plover_build_utils/setup.py \
++      --replace-fail "pyside6-rcc" ${lib.getExe pyside-tools-rcc} \
++      --replace-fail "pyside6-uic" ${lib.getExe pyside-tools-uic}
+   '';
+ 
+   pythonRelaxDeps = [
+@@ -69,19 +87,6 @@ buildPythonPackage (finalAttrs: {
+     setuptools
+     pyside6
+     wheel
+-
+-    # Replacement for missing pyside6-essentials tools,
+-    # workaround for https://github.com/NixOS/nixpkgs/issues/277849.
+-    # Ideally this would be solved in pyside6 itself but I spent four
+-    # hours trying to untangle its build system before giving up. If
+-    # anyone wants to spend the time fixing it feel free to request
+-    # me (@Pandapip1) as a reviewer.
+-    (buildPackages.writeShellScriptBin "pyside6-uic" ''
+-      exec ${qtbase}/libexec/uic -g python "$@"
+-    '')
+-    (buildPackages.writeShellScriptBin "pyside6-rcc" ''
+-      exec ${qtbase}/libexec/rcc -g python "$@"
+-    '')
+   ];
+   dependencies = [
+     appdirs
