@@ -1,13 +1,13 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "skaphi" <skaphi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-initrd: add systemd.*.services.path to initrd store
-Date: Sun, 14 Jun 2026 19:52:20 +0000
-Message-ID: <462515.rc3410136975@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 21:59:50 +0000
+Message-ID: <462515.rc3416822263@nixpkgs.nixlore.dev>
 In-Reply-To: <462515.rc3408795420@nixpkgs.nixlore.dev>
 References: <462515@nixpkgs.nixlore.dev> <462515.rc3408795420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462515#discussion_r3410136975
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/462515#discussion_r3416822263
+X-GitHub-Login: skaphi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        ++ map (c: removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents)
 > +      ++ unitPaths
 
-`make-initrd-ng` takes care of that automatically.
+Changed to buildEnv now. Not super pretty but makes sense I think
