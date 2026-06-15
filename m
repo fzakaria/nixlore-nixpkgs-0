@@ -1,27 +1,15 @@
-From: "dcdq" <dcdq@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
-Date: Mon, 15 Jun 2026 18:07:07 +0000
-Message-ID: <529621.rc3415557041@nixpkgs.nixlore.dev>
-In-Reply-To: <529621.rc3414002735@nixpkgs.nixlore.dev>
-References: <529621@nixpkgs.nixlore.dev> <529621.rc3414002735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] phpExtensions.blackfire: 1.92.51 -> 2026.5.0
+Date: Mon, 15 Jun 2026 21:26:42 +0000
+Message-ID: <529949.merged.1781558802@nixpkgs.nixlore.dev>
+In-Reply-To: <529949@nixpkgs.nixlore.dev>
+References: <529949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#discussion_r3415557041
-X-GitHub-Login: dcdq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529949
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-> @@ -0,0 +1,476 @@
-> [...]
-> +        ];
-> +        wantedBy = [
-> +          "multi-user.target"
-> +        ];
-> +        environment = {
-> +          HOME = "/var/lib/forgejo-runner/${name}";
-> +        }
-> +        // optionalAttrs (instance.isDockerRunner && hasPodman) {
-
-I wish I could remember exactly. The things contributing to the issue were the infix booleans potentially in combination with the docker/podman issue identified here. It was annoying, I was experimenting with the runner in kubernetes and trying nix-snapshotter and similar approaches, beats me its been a while but i had to patch or fork the gitea-actions-runner module to get past it. If it's possible without much trouble to let users set these flags manually, it can only help I think.
+Merged into release-26.05 as 1738f45aeeeba47822914ff35bf8a0cec6d2bb2a.
