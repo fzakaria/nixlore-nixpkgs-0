@@ -1,28 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] hinoirisetr: init at 1.6.3
-Date: Mon, 15 Jun 2026 06:02:29 +0000
-Message-ID: <531793.c4705011602@nixpkgs.nixlore.dev>
-In-Reply-To: <531793@nixpkgs.nixlore.dev>
-References: <531793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.82 -> 1.4.83
+Date: Mon, 15 Jun 2026 06:02:41 +0000
+Message-ID: <531827.c4705012477@nixpkgs.nixlore.dev>
+In-Reply-To: <531827@nixpkgs.nixlore.dev>
+References: <531827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531793#issuecomment-4705011602
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531827#issuecomment-4705012477
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vavakado wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: vavakado is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 531827`
+Commit: `79d52c4140d8df686dc7cb1788ab5e805bd7e626`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- lighttpd
+- lighttpd.debug
+- nix-binary-cache
