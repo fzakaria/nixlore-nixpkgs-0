@@ -1,39 +1,39 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openssl_3: 3.0.20 -> 3.0.21
-Date: Mon, 15 Jun 2026 07:12:13 +0000
-Message-ID: <531910.patch.d1930b75bbc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openssl_4_0: 4.0.0 -> 4.0.1
+Date: Mon, 15 Jun 2026 07:12:14 +0000
+Message-ID: <531910.patch.bdf063de85ca@nixpkgs.nixlore.dev>
 In-Reply-To: <531910@nixpkgs.nixlore.dev>
 References: <531910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531910/commits/d1930b75bbc8c233baf15996dcdfcbdac6a9bcb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531910/commits/bdf063de85ca31fb2c5651663366df5d8054f382
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated to fix multiple CVEs.
+Update to fix multiple CVEs.
 
-See: https://github.com/openssl/openssl/releases/tag/openssl-3.0.21
+See: https://github.com/openssl/openssl/releases/tag/openssl-4.0.1
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
-(cherry picked from commit 3ec7a2b08845e07be27bbd5b6fbdacaeef14c734)
+(cherry picked from commit 66c77575f3a223840119f303ae7bfb9035316480)
 ---
  pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 4fec5bbc1085..28c6f3af4125 100644
+index 28c6f3af4125..428c0f70fa9d 100644
 --- a/pkgs/development/libraries/openssl/default.nix
 +++ b/pkgs/development/libraries/openssl/default.nix
-@@ -429,8 +429,8 @@ in
+@@ -484,8 +484,8 @@ in
    };
  
-   openssl_3 = common {
--    version = "3.0.20";
--    hash = "sha256-yAoB38cOzk3CEWiTLDdzkELUBNRszIGlmG3XUxTs2m8=";
-+    version = "3.0.21";
-+    hash = "sha256-YX4pr45CH0ZklISkk35IxoXkf0ZIgWfJgviLxOwdUi8=";
+   openssl_4_0 = common {
+-    version = "4.0.0";
+-    hash = "sha256-wyz0mpWcTzRflgaYLdNufSj3xYsZwuJddWJNKz0veaw=";
++    version = "4.0.1";
++    hash = "sha256-LbPzoNbqS1nh8JSs4sjNU23/uHzcOQhMWvoeb3833Qk=";
  
      patches = [
        # Support for NIX_SSL_CERT_FILE, motivation:
