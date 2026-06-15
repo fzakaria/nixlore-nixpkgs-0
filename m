@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.2.97 -> 0.2.101
-Date: Mon, 15 Jun 2026 07:48:52 +0000
-Message-ID: <531916.patch.c0806c0451da@nixpkgs.nixlore.dev>
-In-Reply-To: <531916@nixpkgs.nixlore.dev>
-References: <531916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evilginx2: init at 3.3.0
+Date: Mon, 15 Jun 2026 07:50:52 +0000
+Message-ID: <531851.rc3411806765@nixpkgs.nixlore.dev>
+In-Reply-To: <531851.patch.a3b48b5c0c78@nixpkgs.nixlore.dev>
+References: <531851@nixpkgs.nixlore.dev> <531851.patch.a3b48b5c0c78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531916/commits/c0806c0451daf3c387fcd41bd85e3f84f38afad4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531851#discussion_r3411806765
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ev/evilginx2/package.nix b/pkgs/by-name/ev/evilginx2/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +}:
+> +
+> +buildGoModule rec {
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index 420ebd02156f..c24b84006289 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.2.97";
-+  version = "0.2.101";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Xq+qFAgJj4jnCLdgLaSW+ogJcdJc/VDgBlD2SQ7xnnw=";
-+    hash = "sha256-6ZEXjZZSdw+IOPB4DSSJwVfCEAjgIIs9vholJSeRXoY=";
-   };
- 
-   build-system = [ hatchling ];
+```suggestion
+buildGoModule (finalAttrs: {
+```
+finalAttrs is better for overriding the package if necessary.
