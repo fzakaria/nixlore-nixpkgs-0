@@ -1,63 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.waqiasync: migrate to pyproject
-Date: Mon, 15 Jun 2026 17:05:31 +0000
-Message-ID: <532021.c4710347734@nixpkgs.nixlore.dev>
-In-Reply-To: <532021@nixpkgs.nixlore.dev>
-References: <532021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cairo: default ipc_rmid_deferred_release to false
+Date: Mon, 15 Jun 2026 17:05:33 +0000
+Message-ID: <532027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532021#issuecomment-4710347734
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532027
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This avoids the need to specify a value for every platform.  Upstream does this since commit 8d5037ed ("meson: always skip IPC_RMID_DEFERRED_RELEASE check when cross-compiling").  We might as well keep the known true values for Linux and FreeBSD around to preserve the small optimization.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 532021`
-Commit: [`ed2c9a706293ad775f761f3f4adf60d37187037a`](https://github.com/NixOS/nixpkgs/commit/ed2c9a706293ad775f761f3f4adf60d37187037a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed2c9a706293ad775f761f3f4adf60d37187037a..pull/532021/head))
-Merge: [`27b35ed3a82c9407074c1514842734035bf00523`](https://github.com/NixOS/nixpkgs/commit/27b35ed3a82c9407074c1514842734035bf00523)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27562181313
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.waqiasync
-- python313Packages.waqiasync.dist
-- python314Packages.waqiasync
-- python314Packages.waqiasync.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.waqiasync
-- python313Packages.waqiasync.dist
-- python314Packages.waqiasync
-- python314Packages.waqiasync.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.waqiasync
-- python313Packages.waqiasync.dist
-- python314Packages.waqiasync
-- python314Packages.waqiasync.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.waqiasync
-- python313Packages.waqiasync.dist
-- python314Packages.waqiasync
-- python314Packages.waqiasync.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/532027
+base-commit: 53f08fedf6609d29812e42e44afe2a7dfb4d77b7
