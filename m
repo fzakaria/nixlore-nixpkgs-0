@@ -1,39 +1,29 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openssl_4_0: 4.0.0 -> 4.0.1
-Date: Mon, 15 Jun 2026 07:12:14 +0000
-Message-ID: <531910.patch.bdf063de85ca@nixpkgs.nixlore.dev>
-In-Reply-To: <531910@nixpkgs.nixlore.dev>
-References: <531910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] foks: 0.1.7 -> 0.1.8; dedup
+Date: Mon, 15 Jun 2026 07:13:32 +0000
+Message-ID: <531897.rc3411613038@nixpkgs.nixlore.dev>
+In-Reply-To: <531897.rc3411555138@nixpkgs.nixlore.dev>
+References: <531897@nixpkgs.nixlore.dev> <531897.rc3411555138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531910/commits/bdf063de85ca31fb2c5651663366df5d8054f382
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531897#discussion_r3411613038
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to fix multiple CVEs.
+> diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
+> @@ -3,16 +3,26 @@
+> [...]
+> +let
+> +  client = !server;
+> +  pname = if server then "foks-server" else "foks";
+> +  subPackages = if server then [ "server/foks-server" ] else [ "client/foks" ];
+> +in
+>  buildGoModule (finalAttrs: {
+> -  pname = "foks";
+> +  inherit pname;
 
-See: https://github.com/openssl/openssl/releases/tag/openssl-4.0.1
+> I had in mind that the `pname` should not be dynamically generated... but I can we wrong.
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
-(cherry picked from commit 66c77575f3a223840119f303ae7bfb9035316480)
----
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 28c6f3af4125..428c0f70fa9d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -484,8 +484,8 @@ in
-   };
- 
-   openssl_4_0 = common {
--    version = "4.0.0";
--    hash = "sha256-wyz0mpWcTzRflgaYLdNufSj3xYsZwuJddWJNKz0veaw=";
-+    version = "4.0.1";
-+    hash = "sha256-LbPzoNbqS1nh8JSs4sjNU23/uHzcOQhMWvoeb3833Qk=";
- 
-     patches = [
-       # Support for NIX_SSL_CERT_FILE, motivation:
+Indeed, in general we prefer explicitly hardcoding the program name instead of relying on `pname`. In this case, as it's dynamic, I think that it's relevant.
