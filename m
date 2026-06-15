@@ -1,27 +1,27 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_transmission=5F4-gtk:_bump_build_dep_GTK3?= =?utf-8?q?=E2=86=92GTK4?=
-Date: Mon, 15 Jun 2026 12:30:03 +0000
-Message-ID: <530986.rc3413436069@nixpkgs.nixlore.dev>
-In-Reply-To: <530986.rc3410356496@nixpkgs.nixlore.dev>
-References: <530986@nixpkgs.nixlore.dev> <530986.rc3410356496@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 12:37:14 +0000
+Message-ID: <530986.c4707992434@nixpkgs.nixlore.dev>
+In-Reply-To: <530986@nixpkgs.nixlore.dev>
+References: <530986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530986#discussion_r3413436069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530986#issuecomment-4707992434
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
-> @@ -25,10 +25,13 @@
->    libnatpmp,
->    # Build options
->    enableGTK3 ? false,
+## `nixpkgs-review` result
 
-Done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Should we apply the same logic and drop the `-qt5` variant? (since the `-qt6` is also available).
+Command: `nixpkgs-review pr 530986`
+Commit: `01fd2d2972770359bf1411c0826570ffd98210e7`
 
-(I would do that in a subsequent PR, though).
+---
+### `x86_64-linux`
 
-(@nyanloutre @SuperSandro2000 @haansn08)
+  :white_check_mark: 1 package built:
+
+- transmission_4-gtk
