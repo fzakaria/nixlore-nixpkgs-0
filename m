@@ -1,90 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MartenBE" <MartenBE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] athens: 0.17.1 -> 0.18.0
-Date: Mon, 15 Jun 2026 06:01:43 +0000
-Message-ID: <531884.c4705008029@nixpkgs.nixlore.dev>
-In-Reply-To: <531884@nixpkgs.nixlore.dev>
-References: <531884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ghost-complete_0.16.0-2026-05-13_=E2=86=92_0.18?= =?utf-8?q?.0-2026-06-14?=
+Date: Mon, 15 Jun 2026 06:01:46 +0000
+Message-ID: <531891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531884#issuecomment-4705008029
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531891
+X-GitHub-Login: MartenBE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 531884`
-Commit: [`8d3bc2ec905e65f268daacbfbbc730aec6f7b5fc`](https://github.com/NixOS/nixpkgs/commit/8d3bc2ec905e65f268daacbfbbc730aec6f7b5fc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d3bc2ec905e65f268daacbfbbc730aec6f7b5fc..pull/531884/head))
-Merge: [`a99e5a15d684684e6d4565f7655e97f5298fb80b`](https://github.com/NixOS/nixpkgs/commit/a99e5a15d684684e6d4565f7655e97f5298fb80b)
+### Package name
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27526753328/attempts/1
+ghost-complete
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/gwimwlpl2d8lrgb86zqzf9c9smf7f5c4-athens-0.18.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/g3rfg2rr0kd3n1f3c9m2g10v2gl0fj7h-athens-0.18.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/rkcndql5vzgnpbhy73kadqh9pjww8yj4-athens-0.18.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/5ddyry63h7gbjpplvgslsj2brijyn2x2-athens-0.18.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+0.18.0-2026-06-14
 
-- athens
+### Nixpkgs version
+
+0.16.0-2026-05-13
+
+### Changelog
+
+https://github.com/StanMarek/ghost-complete/releases/tag/v0.18.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@imcvampire 
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- athens
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- athens
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- athens
+GitHub: https://github.com/NixOS/nixpkgs/issues/531891
