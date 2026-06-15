@@ -1,13 +1,13 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "andrewzah" <andrewzah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openssl: add enableFIPS feature
-Date: Mon, 15 Jun 2026 17:10:59 +0000
-Message-ID: <453273.rc3415239356@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 18:14:12 +0000
+Message-ID: <453273.rc3415603290@nixpkgs.nixlore.dev>
 In-Reply-To: <453273.rc3414517003@nixpkgs.nixlore.dev>
 References: <453273@nixpkgs.nixlore.dev> <453273.rc3414517003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#discussion_r3415239356
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453273#discussion_r3415603290
+X-GitHub-Login: andrewzah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-#  define X509_CERT_FILE          OPENSSLDIR "/cert.pem"
 > ++#  define X509_CERT_FILE          "/etc/ssl/certs/ca-certificates.crt"
 
-Please don't disable the global CA certificates here. "/etc/ssl/certs/ca-certificates.crt" is correct.
+Ah, okay.
