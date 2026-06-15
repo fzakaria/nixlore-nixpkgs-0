@@ -1,15 +1,17 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.47.2->0.47.4
-Date: Mon, 15 Jun 2026 08:20:17 +0000
-Message-ID: <531311.c4705939658@nixpkgs.nixlore.dev>
-In-Reply-To: <531311@nixpkgs.nixlore.dev>
-References: <531311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allmytoes: init at 0.5.1
+Date: Mon, 15 Jun 2026 08:26:19 +0000
+Message-ID: <531241.c4705985030@nixpkgs.nixlore.dev>
+In-Reply-To: <531241@nixpkgs.nixlore.dev>
+References: <531241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531311#issuecomment-4705939658
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531241#issuecomment-4705985030
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @fabaff, can you help us with this merge?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7073
