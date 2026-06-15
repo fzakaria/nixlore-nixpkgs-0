@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.volvooncall: migrate to pyproject
-Date: Mon, 15 Jun 2026 22:17:32 +0000
-Message-ID: <532017.rc3416895753@nixpkgs.nixlore.dev>
-In-Reply-To: <532017.patch.3c87485efdac@nixpkgs.nixlore.dev>
-References: <532017@nixpkgs.nixlore.dev> <532017.patch.3c87485efdac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.waqiasync: migrate to pyproject
+Date: Mon, 15 Jun 2026 22:21:03 +0000
+Message-ID: <532021.merged.1781562063@nixpkgs.nixlore.dev>
+In-Reply-To: <532021@nixpkgs.nixlore.dev>
+References: <532021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532017#discussion_r3416895753
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532021
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/volvooncall/default.nix b/pkgs/development/python-modules/volvooncall/default.nix
-> @@ -52,17 +57,18 @@ buildPythonPackage rec {
->      mock
->      pytest-asyncio_0
->      pytestCheckHook
-> -  ]
-> -  ++ optional-dependencies.mqtt;
-> +    amqtt
-> +    certifi
-
-```suggestion
-```
+Merged into master as 206efcae13b2bcb4720f9a734d477d539728fc4e.
