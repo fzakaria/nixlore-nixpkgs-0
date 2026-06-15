@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixtamal:_1.6.0_=E2=86=92_1.7.0?=
+Subject: [PATCH 2/2] kubebuilder: add hythera as maintainer
 Date: Mon, 15 Jun 2026 15:28:20 +0000
-Message-ID: <531970.rc3414648694@nixpkgs.nixlore.dev>
-In-Reply-To: <531970.patch.b1c5eac91be8@nixpkgs.nixlore.dev>
-References: <531970@nixpkgs.nixlore.dev> <531970.patch.b1c5eac91be8@nixpkgs.nixlore.dev>
+Message-ID: <531989.patch.e3697bb81d57@nixpkgs.nixlore.dev>
+In-Reply-To: <531989@nixpkgs.nixlore.dev>
+References: <531989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531970#discussion_r3414648694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531989/commits/e3697bb81d57f5701a76faf344642e1adc216962
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-> @@ -90,39 +93,57 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-> [...]
-> +        tmp="$(mktemp nixtamal-zsh-completions.XXXXXXXXXX)"
-> +        ${cmdliner} tool-completion --standalone-completion zsh nixtamal > "$tmp"
-> +        substituteInPlace "$tmp" --replace-fail "_nixtamal_cmdliner" "_nixtamal"
-> +        installShellCompletion --zsh --cmd nixtamal "$tmp"
-> +      ''}
-> +      ${lib.optionalString withFishCompletion /* sh */ ''
-> +        installShellCompletion --fish --cmd nixtamal script/completion.fish
-> +      ''}
+---
+ pkgs/by-name/ku/kubebuilder/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-This should rather be guarded behind if the histPlatform can execute the targetPlatform instead of having individual conditions.
+diff --git a/pkgs/by-name/ku/kubebuilder/package.nix b/pkgs/by-name/ku/kubebuilder/package.nix
+index e62476888f8d..70db72337fe5 100644
+--- a/pkgs/by-name/ku/kubebuilder/package.nix
++++ b/pkgs/by-name/ku/kubebuilder/package.nix
+@@ -69,6 +69,8 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/kubernetes-sigs/kubebuilder";
+     changelog = "https://github.com/kubernetes-sigs/kubebuilder/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [
++      hythera
++    ];
+   };
+ })
