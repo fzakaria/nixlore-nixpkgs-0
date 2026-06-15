@@ -1,54 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytensor: 3.0.5 -> 3.0.7
-Date: Mon, 15 Jun 2026 22:30:26 +0000
-Message-ID: <532109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytensor: 3.0.5 -> 3.0.7
+Date: Mon, 15 Jun 2026 22:30:27 +0000
+Message-ID: <532109.patch.1993c62802c1@nixpkgs.nixlore.dev>
+In-Reply-To: <532109@nixpkgs.nixlore.dev>
+References: <532109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532109/commits/1993c62802c10cabdd4f38f59e4997d9945b8637
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/pymc-devs/pytensor/compare/rel-3.0.5...rel-3.0.7
+
 Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-3.0.7
-
-cc @bcdarwin
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532109
-base-commit: 76e11c75b099ff27967d7a4330def9164b9aea32
+ pkgs/development/python-modules/pytensor/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 6292eef22fc0..5a8eb8e2159d 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -33,7 +33,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytensor";
+-  version = "3.0.5";
++  version = "3.0.7";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
+     '';
+-    hash = "sha256-99AjktuPPn55ZLPKCv4qdE1lgy9p+NBuaq0vZMVhC50=";
++    hash = "sha256-/ECRFuRSTXZtBD8EUY3dg0Z4SxLG1+7DzHSWFSAnsoU=";
+   };
+ 
+   build-system = [
+@@ -165,6 +165,13 @@ buildPythonPackage (finalAttrs: {
+     # Don't run the most compute-intense tests
+     "tests/scan/"
+     "tests/tensor/"
++
++    # The IndexedElemwise fusion is intentionally disabled on the 3.0.x line
++    # (it can trigger a RecursionError, see the comment in
++    # pytensor/tensor/rewriting/indexed_elemwise.py), but these tests still
++    # assert that the fusion produces an IndexedElemwise node. Upstream test bug.
++    "tests/link/numba/test_indexed_elemwise.py"
++    "tests/benchmarks/test_gather_fusion.py"
+   ];
+ 
+   passthru.updateScript = nix-update-script {
