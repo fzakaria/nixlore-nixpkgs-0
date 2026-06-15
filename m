@@ -1,41 +1,34 @@
-From: "Vinicius Deolindo" <git@vini.cat>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mos: 4.2.0 -> 4.2.1
-Date: Mon, 15 Jun 2026 23:34:49 +0000
-Message-ID: <532124.patch.742dca5b347b@nixpkgs.nixlore.dev>
-In-Reply-To: <532124@nixpkgs.nixlore.dev>
-References: <532124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: move some hooks to pkgs/by-name
+Date: Mon, 15 Jun 2026 23:37:38 +0000
+Message-ID: <532125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532124/commits/742dca5b347bfb8438071746bfe016e2468e696b
-X-GitHub-Login: iniw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532125
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mos/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mos/package.nix b/pkgs/by-name/mo/mos/package.nix
-index deaae5b146e1..2ed11eaf8ba9 100644
---- a/pkgs/by-name/mo/mos/package.nix
-+++ b/pkgs/by-name/mo/mos/package.nix
-@@ -3,15 +3,14 @@
-   stdenvNoCC,
-   fetchurl,
-   unzip,
--  nix-update-script,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "mos";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchurl {
--    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}-20260505.1.zip";
--    hash = "sha256-SswAG7V+7LbAbPcHwS4Kr+0TFg6XWhYTEK7lVC3lYCQ=";
-+    url = "https://github.com/Caldis/Mos/releases/download/${finalAttrs.version}/Mos.Versions.${finalAttrs.version}-20260531.1.zip";
-+    hash = "sha256-LqaelvCS5E2tqTpVvaHN2rMynFJ7vV8G4A37eOlTlgo=";
-   };
-   sourceRoot = ".";
- 
+## Things done
+
+- [x] 0 rebuilds.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532125
+base-commit: ab8a3f16ed4ddf63c3541f8cfbf610ac474a8dca
