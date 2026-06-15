@@ -1,27 +1,27 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mail-tlsa-check-exporter: init at 0-unstable-2025-06-12, nixos/prometheus-exporters/mail-tlsa-check: init
-Date: Mon, 15 Jun 2026 21:13:50 +0000
-Message-ID: <527698.rc3416604954@nixpkgs.nixlore.dev>
-In-Reply-To: <527698.rc3376752382@nixpkgs.nixlore.dev>
-References: <527698@nixpkgs.nixlore.dev> <527698.rc3376752382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Mon, 15 Jun 2026 21:48:53 +0000
+Message-ID: <527571.c4712738145@nixpkgs.nixlore.dev>
+In-Reply-To: <527571@nixpkgs.nixlore.dev>
+References: <527571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527698#discussion_r3416604954
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527571#issuecomment-4712738145
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mail-tlsa-check.nix b/nixos/modules/services/monitoring/prometheus/exporters/mail-tlsa-check.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +              default = null;
-> +              example = "smtp.example.org";
-> +            };
-> +            port = mkOption {
-> +              description = "The SMTP port to monitor";
-> +              type = types.port;
-> +              default = 587;
-> +              example = 465;
+## `nixpkgs-review` result
 
-This issue did not exist before, but I agree it is good to document this. I'll watch it as well :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527571`
+Commit: `41c5de4df0ad62b38c4a508dc73f415f76a70caf`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- librewolf-unwrapped
