@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wagtail-localize: add missing assets
-Date: Wed, 10 Jun 2026 01:13:08 +0000
-Message-ID: <475355.merged.1781053988@nixpkgs.nixlore.dev>
-In-Reply-To: <475355@nixpkgs.nixlore.dev>
-References: <475355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
+Date: Mon, 15 Jun 2026 18:51:58 +0000
+Message-ID: <475318.c4711280961@nixpkgs.nixlore.dev>
+In-Reply-To: <475318@nixpkgs.nixlore.dev>
+References: <475318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475355
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#issuecomment-4711280961
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567291cde6b0cb44959e9bf06bc1817472d61e6d.
+Hey, I just pushed a few minor review commits, please feel free to squash.
+
+I also added myself as a maintainer, so given that the committer requirement is met now I guess we can finally un-draft this PR!
