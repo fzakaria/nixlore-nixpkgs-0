@@ -1,39 +1,29 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hello: `strictDeps` & `enableParallelBuilding`
-Date: Mon, 15 Jun 2026 00:22:11 +0000
-Message-ID: <531824.patch.388307bf8869@nixpkgs.nixlore.dev>
-In-Reply-To: <531824@nixpkgs.nixlore.dev>
-References: <531824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waymore: 6.5 -> 8.9
+Date: Mon, 15 Jun 2026 00:26:47 +0000
+Message-ID: <531811.r4493856795@nixpkgs.nixlore.dev>
+In-Reply-To: <531811@nixpkgs.nixlore.dev>
+References: <531811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531824/commits/388307bf8869a2600d6e3cc1162d4c34d815d750
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531811#pullrequestreview-4493856795
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hello/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
-index 3a9966200bf7..6bc565738500 100644
---- a/pkgs/by-name/he/hello/package.nix
-+++ b/pkgs/by-name/he/hello/package.nix
-@@ -3,7 +3,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  nixos,
-   testers,
-   versionCheckHook,
-   hello,
-@@ -16,6 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "2.12.3";
- 
-   __structuredAttrs = true;
-+  strictDeps = true;
-+  enableParallelBuilding = true;
- 
-   src = fetchurl {
-     url = "mirror://gnu/hello/hello-${finalAttrs.version}.tar.gz";
+Instead of just displaying its version but online version check runs and shows whether your version is `latest` or `outdated`
+https://github.com/xnl-h4ck3r/waymore/blob/v8.9/waymore/waymore.py#L710-L718
+
+test version script needs to change but it shows
+
+```console
+$ /nix/store/lhbrbjyq5lvwhslxpi0j3g7zjv506bz9-waymore-8.9/bin/waymore --version
+Current waymore version 8.9 (latest)
+```
+
+as expected.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
