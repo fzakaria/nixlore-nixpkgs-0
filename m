@@ -1,18 +1,15 @@
-From: "asumbek" <asumbek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packages in `hardware.firmware` should decide whether it wants to be compressed or not
-Date: Mon, 15 Jun 2026 03:35:22 +0000
-Message-ID: <531862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy-zboss: 2.0.0 -> 2.0.1
+Date: Mon, 15 Jun 2026 03:44:58 +0000
+Message-ID: <531853.merged.1781495098@nixpkgs.nixlore.dev>
+In-Reply-To: <531853@nixpkgs.nixlore.dev>
+References: <531853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531862
-X-GitHub-Login: asumbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531853
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firmware compression was controlled by `hardware.firmwareCompression` option, there's nothing wrong with this since it helps to decrease sizes of big firmwares. But when it comes to text firmwares (e.g `snd-hda-intel` patch firmwares), it prevents certain kernel modules from ever successfully reading that text firmwares because it was compressed and not recognized.
-
-To fix this, firmware packages can simply add `passthru.dontCompressFirmware = true` into it's derivation args to prevent firmware files inside that package to be compressed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/531862
+Merged into master as c504c016779df4024166eef54142b5ad02e65188.
