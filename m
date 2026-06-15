@@ -1,29 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 15 Jun 2026 07:06:04 +0000
-Message-ID: <531744.rc3411579480@nixpkgs.nixlore.dev>
-In-Reply-To: <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev> <531744.patch.12b7e11d7b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfel-llm: 1.0.5 -> 1.6.1
+Date: Mon, 15 Jun 2026 07:06:37 +0000
+Message-ID: <531907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3411579480
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531907
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +
-> +    bin/mirth3 src/main.mth --docs "$doc/share/doc/mirth" -c
-> +    cp LICENSE README.md "$doc/share/doc/mirth"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+Bumps apfel-llm `1.0.5` -> `1.6.1`.
 
-```suggestion
-  meta = {
-```
+Release notes: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.6.1
+
+Opened by the package maintainer (I maintain apfel-llm). r-ryantm cannot auto-update this package: it is `meta.platforms = [ "aarch64-darwin" ]` only, so the bot's x86_64-linux worker refuses to evaluate it and never opens a PR (its log: https://nixpkgs-update-logs.nix-community.org/apfel-llm/ - "Refusing to evaluate ... hostPlatform.system = x86_64-linux"). The merge bot's "opened by r-ryantm or a committer" precondition is therefore unsatisfiable here, so a committer merge is appreciated whenever one has a moment. Only `pkgs/by-name` is touched.
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`./result/bin/apfel --version` -> `apfel v1.6.1`, via `versionCheckHook`)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy] (disclosure below).
+
+## Automation/AI disclosure
+
+The version + SRI-hash bump is produced by a deterministic update script equivalent to this package's `passthru.updateScript` (`nix-update-script`) and yields the identical diff - exempt as standard update-script automation. It was build-verified on aarch64-darwin before opening (`nix-build -A apfel-llm`). This PR was opened by the apfel project's release automation and the PR summary was assisted by an AI agent (Claude Code, Claude Opus 4.8); the package maintainer is the responsible person in the loop and is accountable for this change.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/531907
+base-commit: d133331fb47c66dde9776d233484a0c21ebb11ea
