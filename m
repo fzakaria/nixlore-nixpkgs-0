@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] diffoscope: add mdaniels5757 as co-maintainer
-Date: Mon, 15 Jun 2026 06:06:22 +0000
-Message-ID: <531892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: add mdaniels5757 as co-maintainer
+Date: Mon, 15 Jun 2026 06:06:23 +0000
+Message-ID: <531892.patch.2a5d6667c25a@nixpkgs.nixlore.dev>
+In-Reply-To: <531892@nixpkgs.nixlore.dev>
+References: <531892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531892/commits/2a5d6667c25a241333e6524f64b67e60569fc74b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531693.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93ac663ae2ac31b38607f44d2c89f6b3139dd0f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531892
-base-commit: 8e39180942ed5093bb839af306a26e3a4adab7d0
+ pkgs/by-name/di/diffoscope/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index 20e30df4e5ea..b65d2d1e07b4 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -344,6 +344,7 @@ python.pkgs.buildPythonApplication rec {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [
+       danielfullmer
++      mdaniels5757
+       raitobezarius
+     ];
+     platforms = lib.platforms.unix;
