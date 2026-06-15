@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bootstrap rust
-Date: Mon, 15 Jun 2026 01:36:26 +0000
-Message-ID: <528074.c4703816318@nixpkgs.nixlore.dev>
-In-Reply-To: <528074@nixpkgs.nixlore.dev>
-References: <528074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterbird: init at 140.11.0esr-bb23
+Date: Mon, 15 Jun 2026 07:04:05 +0000
+Message-ID: <528210.c4705369617@nixpkgs.nixlore.dev>
+In-Reply-To: <528210@nixpkgs.nixlore.dev>
+References: <528210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528074#issuecomment-4703816318
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528210#issuecomment-4705369617
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't seen an answer to how you plan to mitigate the impact on LLVM maintainance within nixpkgs, as has been stated before.
+IIRC most of the Firefox security issues don't practically apply (to Thunderbird) thanks to the reduced browsing usage by default (no JS, etc.) but there sure remain some important ones.
