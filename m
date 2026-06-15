@@ -1,39 +1,16 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 4.14 -> 4.16
-Date: Mon, 15 Jun 2026 14:23:06 +0000
-Message-ID: <531967.patch.60239cc6f559@nixpkgs.nixlore.dev>
-In-Reply-To: <531967@nixpkgs.nixlore.dev>
-References: <531967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p2pool: 4.14 -> 4.16
+Date: Mon, 15 Jun 2026 14:23:09 +0000
+Message-ID: <531577.c4708916702@nixpkgs.nixlore.dev>
+In-Reply-To: <531577@nixpkgs.nixlore.dev>
+References: <531577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531967/commits/60239cc6f55980bab28114194fd058900bf774f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531577#issuecomment-4708916702
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3c43ff8b8e26a0f0f9121fcb899aa57407b7f6a)
----
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index 04a838876267..75c5a157647b 100644
---- a/pkgs/by-name/p2/p2pool/package.nix
-+++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p2pool";
--  version = "4.14";
-+  version = "4.16";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-osVzCx5h52qbSG4iwd3r7lsxtkqakGDJp6W3Xfs0t4E=";
-+    hash = "sha256-PXJT+hFLD4LSy11/FvzDhi3RdsDYuzcxqr3nYn5XzDk=";
-     fetchSubmodules = true;
-   };
- 
+Successfully created backport PR for `release-25.11`:
+- #531967
