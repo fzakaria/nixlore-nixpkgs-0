@@ -1,62 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.volvooncall: modernize
-Date: Mon, 15 Jun 2026 16:50:55 +0000
-Message-ID: <532017.patch.3c87485efdac@nixpkgs.nixlore.dev>
-In-Reply-To: <532017@nixpkgs.nixlore.dev>
-References: <532017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.vpk: migrate to pyproject
+Date: Mon, 15 Jun 2026 16:51:30 +0000
+Message-ID: <532018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532017/commits/3c87485efdac5778710383c5fa9d36bf45f94544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532018
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/volvooncall/default.nix           | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/volvooncall/default.nix b/pkgs/development/python-modules/volvooncall/default.nix
-index eb87829a3382..ccb531b46691 100644
---- a/pkgs/development/python-modules/volvooncall/default.nix
-+++ b/pkgs/development/python-modules/volvooncall/default.nix
-@@ -14,15 +14,17 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "volvooncall";
-   version = "0.10.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "molobrakos";
-     repo = "volvooncall";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-xr3g93rt3jvxVZrZY7cFh5eBP3k0arsejsgvx8p5EV4=";
-   };
- 
-@@ -56,16 +58,16 @@ buildPythonPackage rec {
-     pytest-asyncio_0
-     pytestCheckHook
-   ]
--  ++ optional-dependencies.mqtt;
-+  ++ finalAttrs.passthru.optional-dependencies.mqtt;
- 
-   pythonImportsCheck = [ "volvooncall" ];
- 
-   meta = {
-     description = "Retrieve information from the Volvo On Call web service";
-     homepage = "https://github.com/molobrakos/volvooncall";
--    changelog = "https://github.com/molobrakos/volvooncall/releases/tag/v${version}";
-+    changelog = "https://github.com/molobrakos/volvooncall/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.unlicense;
-     mainProgram = "voc";
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532018
+base-commit: e358976a67d4e724e9de345b7568bc398a82a220
