@@ -1,29 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] foks: 0.1.7 -> 0.1.8; dedup
-Date: Mon, 15 Jun 2026 07:00:22 +0000
-Message-ID: <531897.rc3411555138@nixpkgs.nixlore.dev>
-In-Reply-To: <531897.patch.05337c5315d0@nixpkgs.nixlore.dev>
-References: <531897@nixpkgs.nixlore.dev> <531897.patch.05337c5315d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiodiscover: 3.3.1 -> 3.3.2
+Date: Mon, 15 Jun 2026 07:01:25 +0000
+Message-ID: <531900.c4705353459@nixpkgs.nixlore.dev>
+In-Reply-To: <531900@nixpkgs.nixlore.dev>
+References: <531900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531897#discussion_r3411555138
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531900#issuecomment-4705353459
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
-> @@ -3,16 +3,26 @@
-> [...]
-> +let
-> +  client = !server;
-> +  pname = if server then "foks-server" else "foks";
-> +  subPackages = if server then [ "server/foks-server" ] else [ "client/foks" ];
-> +in
->  buildGoModule (finalAttrs: {
-> -  pname = "foks";
-> +  inherit pname;
+## `nixpkgs-review` result
 
-I am a bit wary about changing the `pname` dynamically, even if this is controlled correctly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-How about just adding a `passthru.server` attribute ? (e.g., `packages.foks.server`)
+Command: `nixpkgs-review pr 531900`
+Commit: `9658d91c96da3dee132ca8328675883e16fbc0c8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.aiodiscover
+- python314Packages.aiodiscover
+- tests.home-assistant-components.default_config
+- tests.home-assistant-components.dhcp
