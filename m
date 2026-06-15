@@ -1,29 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] foks: 0.1.7 -> 0.1.8; dedup
-Date: Mon, 15 Jun 2026 07:13:32 +0000
-Message-ID: <531897.rc3411613038@nixpkgs.nixlore.dev>
-In-Reply-To: <531897.rc3411555138@nixpkgs.nixlore.dev>
-References: <531897@nixpkgs.nixlore.dev> <531897.rc3411555138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroclaw: 0.7.5 -> 0.8.0
+Date: Mon, 15 Jun 2026 07:13:33 +0000
+Message-ID: <531563.c4705432401@nixpkgs.nixlore.dev>
+In-Reply-To: <531563@nixpkgs.nixlore.dev>
+References: <531563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531897#discussion_r3411613038
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531563#issuecomment-4705432401
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
-> @@ -3,16 +3,26 @@
-> [...]
-> +let
-> +  client = !server;
-> +  pname = if server then "foks-server" else "foks";
-> +  subPackages = if server then [ "server/foks-server" ] else [ "client/foks" ];
-> +in
->  buildGoModule (finalAttrs: {
-> -  pname = "foks";
-> +  inherit pname;
+## :white_check_mark: `nixpkgs-review` result
 
-> I had in mind that the `pname` should not be dynamically generated... but I can we wrong.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
 
-Indeed, in general we prefer explicitly hardcoding the program name instead of relying on `pname`. In this case, as it's dynamic, I think that it's relevant.
+Command: `nixpkgs-review pr 531563`
+Commit: [`23aa189e95bb3305445ce29d83df6c70cbd6c79a`](https://github.com/NixOS/nixpkgs/commit/23aa189e95bb3305445ce29d83df6c70cbd6c79a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/23aa189e95bb3305445ce29d83df6c70cbd6c79a..pull/531563/head))
+Merge: [`8f9279ac044ed253f9a9fda19583567f4c668263`](https://github.com/NixOS/nixpkgs/commit/8f9279ac044ed253f9a9fda19583567f4c668263)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27527957597/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zeroclaw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zeroclaw
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zeroclaw
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- zeroclaw
