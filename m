@@ -1,27 +1,17 @@
-From: "dcdq" <dcdq@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/forgejo-runner: init
-Date: Mon, 15 Jun 2026 14:04:15 +0000
-Message-ID: <529621.rc3414060038@nixpkgs.nixlore.dev>
-In-Reply-To: <529621.rc3414002735@nixpkgs.nixlore.dev>
-References: <529621@nixpkgs.nixlore.dev> <529621.rc3414002735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umap: switch to finalAttrs, add strictDeps and structuredAttrs, add umapDeps to fix eval
+Date: Mon, 15 Jun 2026 14:29:42 +0000
+Message-ID: <529600.r4498306831@nixpkgs.nixlore.dev>
+In-Reply-To: <529600@nixpkgs.nixlore.dev>
+References: <529600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529621#discussion_r3414060038
-X-GitHub-Login: dcdq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529600#pullrequestreview-4498306831
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/forgejo-runner.nix b/nixos/modules/services/continuous-integration/forgejo-runner.nix
-> @@ -0,0 +1,476 @@
-> [...]
-> +        ];
-> +        wantedBy = [
-> +          "multi-user.target"
-> +        ];
-> +        environment = {
-> +          HOME = "/var/lib/forgejo-runner/${name}";
-> +        }
-> +        // optionalAttrs (instance.isDockerRunner && hasPodman) {
+Approved.
 
-I've had similar awkwardness with this heuristic in gitea-runner, being able to explicitly set the runtime would be appreciated.
+Reviewed-by: jcollie <jcollie@users.noreply.github.com>
