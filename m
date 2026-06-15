@@ -1,27 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 15 Jun 2026 09:03:02 +0000
-Message-ID: <531744.rc3412253210@nixpkgs.nixlore.dev>
-In-Reply-To: <531744.rc3411582596@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev> <531744.rc3411582596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.24.2021 -> 0.24.2066
+Date: Mon, 15 Jun 2026 09:04:30 +0000
+Message-ID: <531590.c4706266558@nixpkgs.nixlore.dev>
+In-Reply-To: <531590@nixpkgs.nixlore.dev>
+References: <531590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3412253210
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531590#issuecomment-4706266558
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-> @@ -0,0 +1,110 @@
-> [...]
-> +      "aarch64-linux"
-> +      "aarch64-windows"
-> +      "i686-linux"
-> +      "i686-windows"
-> +      "x86_64-darwin"
-> +      "x86_64-linux"
-> +      "x86_64-windows"
-> +    ];
-
-Not sure how safe it is to patch this out.
+@NixOS/nixpkgs-merge-bot merge
