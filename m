@@ -1,52 +1,34 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gawk: `finalAttrs`
-Date: Mon, 15 Jun 2026 00:08:27 +0000
-Message-ID: <531819.patch.106695500c7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gawk: `__structuredAttrs` & `enableParallelBuilding`
+Date: Mon, 15 Jun 2026 00:08:28 +0000
+Message-ID: <531819.patch.d588d92eefc8@nixpkgs.nixlore.dev>
 In-Reply-To: <531819@nixpkgs.nixlore.dev>
 References: <531819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531819/commits/106695500c7f595311b588720f6edc1be29f155a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531819/commits/d588d92eefc8e6ca3f8dfe4a1eecafe8eaa03d77
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does not change the eval
+`nix store make-content-addressed` gives the same output
+before and after this change.
 ---
- pkgs/tools/text/gawk/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/text/gawk/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 87d2946e6160..210c78f909c7 100644
+index 210c78f909c7..955c6b8d892f 100644
 --- a/pkgs/tools/text/gawk/default.nix
 +++ b/pkgs/tools/text/gawk/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   removeReferencesTo,
-   runtimeShellPackage,
-   texinfo,
-@@ -24,12 +23,12 @@
+@@ -49,7 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optional (!interactive) "man";
  
- assert (doCheck && stdenv.hostPlatform.isLinux) -> glibcLocales != null;
++  __structuredAttrs = true;
+   strictDeps = true;
++  enableParallelBuilding = true;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gawk" + lib.optionalString interactive "-interactive";
-   version = "5.4.1";
- 
-   src = fetchurl {
--    url = "mirror://gnu/gawk/gawk-${version}.tar.xz";
-+    url = "mirror://gnu/gawk/gawk-${finalAttrs.version}.tar.xz";
-     hash = "sha256-B/b3NCt/6+QxP8LCVCrZPWT+IK2HFyABCfEFqCb1/Tc=";
-   };
- 
-@@ -129,4 +128,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "gawk";
-   };
--}
-+})
+   # no-pma fix
+   nativeBuildInputs = [
