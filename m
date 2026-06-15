@@ -1,15 +1,15 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Mon, 15 Jun 2026 04:00:54 +0000
-Message-ID: <527809.c4704419413@nixpkgs.nixlore.dev>
-In-Reply-To: <527809@nixpkgs.nixlore.dev>
-References: <527809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.colorful: 0.5.8 -> 0.6.0a1
+Date: Mon, 15 Jun 2026 07:08:11 +0000
+Message-ID: <527906.c4705395828@nixpkgs.nixlore.dev>
+In-Reply-To: <527906@nixpkgs.nixlore.dev>
+References: <527906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#issuecomment-4704419413
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527906#issuecomment-4705395828
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix the merge conflict.
+see: https://github.com/NixOS/nixpkgs/pull/527979
