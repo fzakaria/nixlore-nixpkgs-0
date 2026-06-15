@@ -1,16 +1,15 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elixir: elixir and erlang versions are not in sync
-Date: Mon, 15 Jun 2026 11:37:31 +0000
-Message-ID: <526423.c4707517651@nixpkgs.nixlore.dev>
-In-Reply-To: <526423@nixpkgs.nixlore.dev>
-References: <526423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.fingers: 2.6.2 -> 2.7.1
+Date: Mon, 15 Jun 2026 12:52:30 +0000
+Message-ID: <526373.merged.1781527950@nixpkgs.nixlore.dev>
+In-Reply-To: <526373@nixpkgs.nixlore.dev>
+References: <526373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526423#issuecomment-4707517651
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notify maintainers: @happysalada @DianaOlympos @adamcstephens @ankhers @gleber @minijackson @yurrriq
-I forgot to add it in the issue description. Sorry if it's unnecessary.
+Merged into master as 7310e83ce2ab9ac51651ac78d339711b648d7407.
