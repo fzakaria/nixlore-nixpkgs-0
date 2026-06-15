@@ -1,27 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 15 Jun 2026 13:53:05 +0000
-Message-ID: <531744.rc3413984834@nixpkgs.nixlore.dev>
-In-Reply-To: <531744.rc3413113905@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev> <531744.rc3413113905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dae: 1.0.0 -> 1.1.0
+Date: Mon, 15 Jun 2026 13:53:39 +0000
+Message-ID: <531955.c4708640561@nixpkgs.nixlore.dev>
+In-Reply-To: <531955@nixpkgs.nixlore.dev>
+References: <531955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3413984834
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531955#issuecomment-4708640561
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    longDescription = ''
-> +      Mirth is inspired by Forth, Joy, Haskell, Lisp, and monoidal category theory.
-> +      Mirth compiles to C99.
-> +    '';
-> +    homepage = "https://git.sr.ht/~typeswitch/mirth";
-> +    license = lib.licenses.bsd0;
-> +    mainProgram = "mirth";
-> +    # Even tho these are the platforms explicitly supported, I wouldn’t be
+> Please make sure you follow our [Automation/AI Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) as i noticed the absent of it's checkbox in your pr description.
 
-Fair.
+Read, thanks for noticing.
