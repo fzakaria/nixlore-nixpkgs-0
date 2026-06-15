@@ -1,209 +1,117 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/38] nitrokey-app2: migrate to by-name
-Date: Mon, 15 Jun 2026 15:02:25 +0000
-Message-ID: <531983.patch.90e651958e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/38] pass2csv: migrate to by-name
+Date: Mon, 15 Jun 2026 15:02:26 +0000
+Message-ID: <531983.patch.429b3932ad9a@nixpkgs.nixlore.dev>
 In-Reply-To: <531983@nixpkgs.nixlore.dev>
 References: <531983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/90e651958e773155b329c0460be6dd12b8ffbe5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531983/commits/429b3932ad9aac93210f6c7b0236f88ea43a7ddd
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nitrokey-app2/package.nix     | 81 +++++++++++++++++++
- pkgs/tools/security/nitrokey-app2/default.nix | 81 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 81 insertions(+), 83 deletions(-)
- create mode 100644 pkgs/by-name/ni/nitrokey-app2/package.nix
- delete mode 100644 pkgs/tools/security/nitrokey-app2/default.nix
+ pkgs/by-name/pa/pass2csv/package.nix     | 35 ++++++++++++++++++++++++
+ pkgs/tools/security/pass2csv/default.nix | 35 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/pa/pass2csv/package.nix
+ delete mode 100644 pkgs/tools/security/pass2csv/default.nix
 
-diff --git a/pkgs/by-name/ni/nitrokey-app2/package.nix b/pkgs/by-name/ni/nitrokey-app2/package.nix
+diff --git a/pkgs/by-name/pa/pass2csv/package.nix b/pkgs/by-name/pa/pass2csv/package.nix
 new file mode 100644
-index 000000000000..6dc5284cfe4b
+index 000000000000..1bcc2707c964
 --- /dev/null
-+++ b/pkgs/by-name/ni/nitrokey-app2/package.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/by-name/pa/pass2csv/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
-+  stdenv,
 +  python3Packages,
-+  fetchFromGitHub,
-+  qt6,
++  fetchPypi,
 +}:
 +
-+let
-+  inherit (qt6)
-+    wrapQtAppsHook
-+    qtbase
-+    qtwayland
-+    qtsvg
-+    ;
-+in
-+
 +python3Packages.buildPythonApplication rec {
-+  pname = "nitrokey-app2";
-+  version = "2.5.2";
++  pname = "pass2csv";
++  version = "1.2.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Nitrokey";
-+    repo = "nitrokey-app2";
-+    tag = "v${version}";
-+    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
 +  };
 +
-+  nativeBuildInputs = [
-+    wrapQtAppsHook
++  nativeBuildInputs = with python3Packages; [
++    setuptools
 +  ];
 +
-+  buildInputs = [
-+    qtbase
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    qtwayland
-+    qtsvg
++  propagatedBuildInputs = with python3Packages; [
++    python-gnupg
 +  ];
 +
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    fido2
-+    nitrokey
-+    pyside6
-+    usb-monitor
-+  ];
-+
-+  pythonRelaxDeps = [ "nitrokey" ];
-+
-+  pythonImportsCheck = [
-+    "nitrokeyapp"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
-+    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
-+  '';
-+
-+  # wrapQtApps only wrapps binary files and normally skips python programs.
-+  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
++  # Project has no tests.
++  doCheck = false;
 +
 +  meta = {
-+    description = "This application allows to manage Nitrokey 3 devices";
-+    homepage = "https://github.com/Nitrokey/nitrokey-app2";
-+    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      _999eagle
-+      panicgh
-+    ];
-+    mainProgram = "nitrokeyapp";
++    description = "Export pass(1), \"Standard unix password manager\", to CSV";
++    mainProgram = "pass2csv";
++    homepage = "https://codeberg.org/svartstare/pass2csv";
++    license = lib.licenses.mit;
++    maintainers = [ ];
 +  };
 +}
-diff --git a/pkgs/tools/security/nitrokey-app2/default.nix b/pkgs/tools/security/nitrokey-app2/default.nix
+diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
 deleted file mode 100644
-index 6dc5284cfe4b..000000000000
---- a/pkgs/tools/security/nitrokey-app2/default.nix
+index 1bcc2707c964..000000000000
+--- a/pkgs/tools/security/pass2csv/default.nix
 +++ /dev/null
-@@ -1,81 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
--  stdenv,
 -  python3Packages,
--  fetchFromGitHub,
--  qt6,
+-  fetchPypi,
 -}:
 -
--let
--  inherit (qt6)
--    wrapQtAppsHook
--    qtbase
--    qtwayland
--    qtsvg
--    ;
--in
--
 -python3Packages.buildPythonApplication rec {
--  pname = "nitrokey-app2";
--  version = "2.5.2";
+-  pname = "pass2csv";
+-  version = "1.2.0";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "Nitrokey";
--    repo = "nitrokey-app2";
--    tag = "v${version}";
--    hash = "sha256-HkGdu8A8xpZheO+2NcKkTPXZGln28CnhRQzdpwRUlRE=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-IdcSwQ9O2HmCvT8p4tC7e2GQuhkE3kvMINszZH970og=";
 -  };
 -
--  nativeBuildInputs = [
--    wrapQtAppsHook
+-  nativeBuildInputs = with python3Packages; [
+-    setuptools
 -  ];
 -
--  buildInputs = [
--    qtbase
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
--    qtwayland
--    qtsvg
+-  propagatedBuildInputs = with python3Packages; [
+-    python-gnupg
 -  ];
 -
--  build-system = with python3Packages; [
--    poetry-core
--  ];
--
--  dependencies = with python3Packages; [
--    fido2
--    nitrokey
--    pyside6
--    usb-monitor
--  ];
--
--  pythonRelaxDeps = [ "nitrokey" ];
--
--  pythonImportsCheck = [
--    "nitrokeyapp"
--  ];
--
--  postInstall = ''
--    install -Dm755 meta/com.nitrokey.nitrokey-app2.desktop $out/share/applications/com.nitrokey.nitrokey-app2.desktop
--    install -Dm755 meta/nk-app2.png $out/share/icons/hicolor/128x128/apps/com.nitrokey.nitrokey-app2.png
--  '';
--
--  # wrapQtApps only wrapps binary files and normally skips python programs.
--  # Manually pass the qtWrapperArgs from wrapQtAppsHook to wrap python programs.
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
+-  # Project has no tests.
+-  doCheck = false;
 -
 -  meta = {
--    description = "This application allows to manage Nitrokey 3 devices";
--    homepage = "https://github.com/Nitrokey/nitrokey-app2";
--    changelog = "https://github.com/Nitrokey/nitrokey-app2/releases/tag/${src.tag}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      _999eagle
--      panicgh
--    ];
--    mainProgram = "nitrokeyapp";
+-    description = "Export pass(1), \"Standard unix password manager\", to CSV";
+-    mainProgram = "pass2csv";
+-    homepage = "https://codeberg.org/svartstare/pass2csv";
+-    license = lib.licenses.mit;
+-    maintainers = [ ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 454b3f4d509e..5467ccf744c1 100644
+index 5467ccf744c1..89f8644de59c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11309,8 +11309,6 @@ with pkgs;
+@@ -9071,8 +9071,6 @@ with pkgs;
+     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+   };
  
-   torcs-without-data = callPackage ../by-name/to/torcs/without-data.nix { };
- 
--  nitrokey-app2 = callPackage ../tools/security/nitrokey-app2 { };
+-  pass2csv = callPackage ../tools/security/pass2csv { };
 -
-   hy = with python3Packages; toPythonApplication hy;
+   pinboard = with python3Packages; toPythonApplication pinboard;
  
-   ghc-standalone-archive =
+   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
