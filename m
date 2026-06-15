@@ -1,15 +1,29 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwebsockets: Fix darwin dylib install names
-Date: Mon, 15 Jun 2026 12:53:40 +0000
-Message-ID: <531947.c4708118546@nixpkgs.nixlore.dev>
-In-Reply-To: <531947@nixpkgs.nixlore.dev>
-References: <531947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.3.16 -> 0.3.21
+Date: Mon, 15 Jun 2026 12:54:14 +0000
+Message-ID: <531623.c4708123071@nixpkgs.nixlore.dev>
+In-Reply-To: <531623@nixpkgs.nixlore.dev>
+References: <531623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531947#issuecomment-4708118546
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531623#issuecomment-4708123071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the driftnet build errors to be unrelated to the changes in this PR as driftnet unconditionally includes the `byteswap` header, which is non-existent on Darwin.
+@AkosSeres wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
