@@ -1,152 +1,47 @@
 From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] foks-server: convert to an alias
-Date: Mon, 15 Jun 2026 06:22:00 +0000
-Message-ID: <531897.patch.f35179843a3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] foks: 0.1.7 -> 0.1.8
+Date: Mon, 15 Jun 2026 06:22:01 +0000
+Message-ID: <531897.patch.870a998b294a@nixpkgs.nixlore.dev>
 In-Reply-To: <531897@nixpkgs.nixlore.dev>
 References: <531897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531897/commits/f35179843a3afd5f535810a1970ba85d54b5444f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531897/commits/870a998b294a8c78514c96c5463c47f51993931d
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-foks: add versionCheckHook
+`nix-shell -p nix-update --run "nix-update --version=0.1.8 foks"`
 
 Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
- pkgs/by-name/fo/foks-server/package.nix | 24 -------------------
- pkgs/by-name/fo/foks/package.nix        | 32 ++++++++++++++++++-------
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 26 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/by-name/fo/foks-server/package.nix
+ pkgs/by-name/fo/foks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/foks-server/package.nix b/pkgs/by-name/fo/foks-server/package.nix
-deleted file mode 100644
-index 2834f572ba2f..000000000000
---- a/pkgs/by-name/fo/foks-server/package.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{
--  foks,
--}:
--foks.overrideAttrs (
--  finalAttrs: prevAttrs: {
--    pname = "${foks.pname}-server";
--    subPackages = [ "server/foks-server" ];
--
--    postPatch = ''
--      cd ./server/web/templates
--      templ generate
--      cd -
--    '';
--
--    postInstall = ''
--      ln -s $out/bin/{foks-server,git-remote-foks}
--    '';
--
--    nativeBuildInputs = (prevAttrs.nativeBuildInputs or [ ]) ++ [
--      foks.passthru.templ
--      foks
--    ];
--  }
--)
 diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
-index 321041e9e657..e0da01bc3184 100644
+index e0da01bc3184..bfbab868b3d6 100644
 --- a/pkgs/by-name/fo/foks/package.nix
 +++ b/pkgs/by-name/fo/foks/package.nix
-@@ -2,17 +2,27 @@
-   lib,
-   stdenv,
-   buildGoModule,
-+  buildPackages,
-   fetchFromGitHub,
-+  versionCheckHook,
- 
-   pcsclite,
-   pkg-config,
--  templ,
-+  foks, # self
-+
-+  server ? false,
- }:
-+let
-+  client = !server;
-+  pname = if server then "foks-server" else "foks";
-+  subPackages = if server then [ "server/foks-server" ] else [ "client/foks" ];
-+in
+@@ -19,7 +19,7 @@ let
+ in
  buildGoModule (finalAttrs: {
--  pname = "foks";
-+  inherit pname;
-   version = "0.1.7";
+   inherit pname;
+-  version = "0.1.7";
++  version = "0.1.8";
  
    __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchFromGitHub {
+   strictDeps = true;
+@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
      owner = "foks-proj";
-@@ -25,24 +35,29 @@ buildGoModule (finalAttrs: {
+     repo = "go-foks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UZ4BZ2/S44hnG+uLHtWR/qqQtr6tbbQbQOgIrN4ciT0=";
++    hash = "sha256-JY0ec+LNRQf0S8gTeazvQhvQ7LRM3zz1qvopGPaKM1k=";
+   };
+ 
+-  vendorHash = "sha256-+ysHa5KNhoxtoXPgOWC9ZDJKYqF+84s7oyxRib2S6a8=";
++  vendorHash = "sha256-W0lyLy7k3xin8VSdxNgeh1FpHprOKIDduHIW3Oqk1LY=";
  
    postPatch = ''
      cd ./server/web/templates
--    ${finalAttrs.passthru.templ}/bin/templ generate
-+    templ generate
-     cd -
-   '';
- 
--  subPackages = [ "client/foks" ];
-+  inherit subPackages;
-   excludedPackages = [ "server" ];
- 
--  buildInputs = lib.optionals (stdenv.hostPlatform.isLinux) [ pcsclite ];
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ];
-   nativeBuildInputs = [
-     pkg-config
-+    finalAttrs.passthru.templ
-   ];
- 
--  postInstall = ''
-+  postInstall = lib.optionalString client ''
-     ln -s $out/bin/{foks,git-remote-foks}
-   '';
- 
-+  doInstallCheck = true;
-+  versionCheckProgramArg = "version";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   passthru = {
--    templ = templ.overrideAttrs (old: {
-+    templ = buildPackages.templ.overrideAttrs (old: {
-       pname = "templ-foks";
-       version = "0.3.833";
-       src = old.src.override {
-@@ -50,6 +65,7 @@ buildGoModule (finalAttrs: {
-       };
-       vendorHash = "sha256-OPADot7Lkn9IBjFCfbrqs3es3F6QnWNjSOHxONjG4MM=";
-     });
-+    server = foks.override { server = true; };
-   };
- 
-   meta = {
-@@ -59,6 +75,6 @@ buildGoModule (finalAttrs: {
-     changelog = "https://github.com/foks-proj/go-foks/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ poptart ];
--    mainProgram = "foks";
-+    mainProgram = pname;
-   };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8eb6f69b6a3c..9cb689540262 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9627,6 +9627,8 @@ with pkgs;
- 
-   rstudio-server = rstudio.override { server = true; };
- 
-+  foks-server = foks.server;
-+
-   inherit (callPackages ../applications/radio/rtl-sdr { })
-     rtl-sdr-librtlsdr
-     rtl-sdr-osmocom
