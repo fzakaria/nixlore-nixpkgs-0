@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform: Improve Cargo.lock mismatch error message
-Date: Mon, 15 Jun 2026 15:09:04 +0000
-Message-ID: <531979.r4498644388@nixpkgs.nixlore.dev>
-In-Reply-To: <531979@nixpkgs.nixlore.dev>
-References: <531979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crossmacro: 1.1.0 -> 1.2.1
+Date: Mon, 15 Jun 2026 15:10:18 +0000
+Message-ID: <531932.merged.1781536218@nixpkgs.nixlore.dev>
+In-Reply-To: <531932@nixpkgs.nixlore.dev>
+References: <531932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531979#pullrequestreview-4498644388
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531932
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging`, but 4 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 9842582be0ea3729aaac4f36d581a01957f564c1 fcd97538963e80867a3d3541291f063cce9703cb
-  git push --force-with-lease
-  ```
+Merged into master as 646c5f18668a694ef4c89b1c6e31f2c36c8d004b.
