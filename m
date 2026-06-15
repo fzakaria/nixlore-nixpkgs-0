@@ -1,19 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installFonts: move to pkgs/by-name
-Date: Mon, 15 Jun 2026 22:31:23 +0000
-Message-ID: <532094.r4501726442@nixpkgs.nixlore.dev>
-In-Reply-To: <532094@nixpkgs.nixlore.dev>
-References: <532094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] dmidecode: add mainProgram attribute
+Date: Mon, 15 Jun 2026 22:31:43 +0000
+Message-ID: <532110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532094#pullrequestreview-4501726442
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #525017.
 
-:o
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532110
+base-commit: 301b35c72d154da04a71ad497677f792b185eda0
