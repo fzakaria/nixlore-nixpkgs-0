@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] typst: 0.14.2 -> 0.15.0
-Date: Mon, 15 Jun 2026 20:58:51 +0000
-Message-ID: <532044.r4501092825@nixpkgs.nixlore.dev>
-In-Reply-To: <532044@nixpkgs.nixlore.dev>
-References: <532044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sensu-go-backend: 6.14.1 -> 6.14.2
+Date: Mon, 15 Jun 2026 20:59:03 +0000
+Message-ID: <532001.c4712383857@nixpkgs.nixlore.dev>
+In-Reply-To: <532001@nixpkgs.nixlore.dev>
+References: <532001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044#pullrequestreview-4501092825
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532001#issuecomment-4712383857
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/531998
