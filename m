@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rfc: 1.0.1 -> 2.0.0
-Date: Mon, 15 Jun 2026 10:28:03 +0000
-Message-ID: <531942.patch.e116dafc00b8@nixpkgs.nixlore.dev>
-In-Reply-To: <531942@nixpkgs.nixlore.dev>
-References: <531942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
+Date: Mon, 15 Jun 2026 10:35:01 +0000
+Message-ID: <531887.rc3412789957@nixpkgs.nixlore.dev>
+In-Reply-To: <531887.r4496302154@nixpkgs.nixlore.dev>
+References: <531887@nixpkgs.nixlore.dev> <531887.r4496302154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531942/commits/e116dafc00b86f3c8821d56d4cf3a68efbac0af0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3412789957
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rf/rfc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stalwart/webui.nix b/pkgs/by-name/st/stalwart/webui.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Stalwart WebUI";
+> +    longDescription = ''
+> +      Stalwart WebUI is schema-driven single-page application for administering Stalwart. After authentication the panel fetches a JSON schema from the server and dynamically generates all forms, lists, navigation, and layouts from that schema. Nothing is hardcoded.
 
-diff --git a/pkgs/by-name/rf/rfc/package.nix b/pkgs/by-name/rf/rfc/package.nix
-index b8abd94abe97..92bc84f0683e 100644
---- a/pkgs/by-name/rf/rfc/package.nix
-+++ b/pkgs/by-name/rf/rfc/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "rfc";
--  version = "1.0.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "bfontaine";
-     repo = "rfc";
-     rev = "v${version}";
--    hash = "sha256-bCqgLkbZGQFcxhLwekVw+rUGinXTc7QJHlVRGtNf6Jc=";
-+    hash = "sha256-g6JUdN58Q5630Qb1kijWtReGCq1o5FBE4SWifL6lirI=";
-   };
- 
-   nativeBuildInputs = [
+Please add linebreaks. This is markdown so it doesn't matter for the end result but improves readability here.
