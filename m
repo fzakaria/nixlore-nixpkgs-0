@@ -1,31 +1,65 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] labelife-label-printer: 2.2.0.002 -> 2.3.1.001
-Date: Mon, 15 Jun 2026 21:10:19 +0000
-Message-ID: <528967.c4712469785@nixpkgs.nixlore.dev>
-In-Reply-To: <528967@nixpkgs.nixlore.dev>
-References: <528967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkrun-efi: 1.18.0 -> 1.19.0
+Date: Mon, 15 Jun 2026 22:14:59 +0000
+Message-ID: <528610.c4712911998@nixpkgs.nixlore.dev>
+In-Reply-To: <528610@nixpkgs.nixlore.dev>
+References: <528610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528967#issuecomment-4712469785
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528610#issuecomment-4712911998
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange, works for me...
+## `nixpkgs-review` result
 
-```
-% NIXPKGS_ALLOW_UNFREE=1 nom-build -A labelife-label-printer.src --check
-Label_Printer_Driver_Linux.zip> checking outputs of '/nix/store/w7yvzw3d1bcsi0jp9b1ki7pv9hsjnld0-Label_Printer_Driver_Linux.zip.drv'
-Label_Printer_Driver_Linux.zip> structuredAttrs is enabled
-Label_Printer_Driver_Linux.zip>
-Label_Printer_Driver_Linux.zip> trying https://web.archive.org/web/20260607010653/https://oss.qu-in.ltd/Labelife/Label_Printer_Driver_Linux.zip
-Label_Printer_Driver_Linux.zip>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-Label_Printer_Driver_Linux.zip>                                  Dload  Upload  Total   Spent   Left   Speed
-Label_Printer_Driver_Linux.zip> 100  4.11M 100  4.11M   0      0  1.29M      0   00:03   00:03          1.40M
-┏━ Dependency Graph:
-┃ ✔ Label_Printer_Driver_Linux.zip ⏱ 3s
-┣━━━ Builds
-┗━ ∑ ⏵ 0 │ ✔ 1 │ ⏸ 0 │ Finished at 17:09:24 after 5s
-/nix/store/cp93bjksk0rm9wym4wki78say56imypk-Label_Printer_Driver_Linux.zip
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 528610`
+Commit: `7ace88a586e8d88264ee8cb4deb2d04826541525`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- snouty
+
+  :white_check_mark: 11 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- colima
+- krunkit
+- libkrun-efi
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+
+---
+
+snouty
+<pre>    failures:
+        api::tests::cache_serves_repeated_get_with_cache_control
+
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 176 filtered out; finished in 0.00s
+
+  stderr ---
+    The application panicked (crashed).
+    Message:  Failed to bind an OS port for a mock server.: Os { code: 1, kind: PermissionDenied, message: &quot;Operation not permitted&quot; }
+    Location: /nix/var/nix/builds/nix-44565-696052783/snouty-0.5.0-vendor/source-registry-0/wiremock-0.6.5/src/mock_server/builder.rs:107
+
+    Backtrace omitted. Run with RUST_BACKTRACE=1 environment variable to display it.
+    Run with RUST_BACKTRACE=full to include source snippets.
+
+  Cancelling due to test failure: 1 test still running
+        PASS [   0.015s] snouty api::tests::format_api_client_error_keeps_snippet_for_non_empty_invalid_payload
+------------
+     Summary [   0.054s] 5/288 tests run: 4 passed, 1 failed, 0 skipped
+        FAIL [   0.016s] snouty api::tests::cache_serves_repeated_get_with_cache_control
+warning: 283/288 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+error: test run failed</pre>
