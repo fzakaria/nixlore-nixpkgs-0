@@ -1,38 +1,53 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diswall: 0.6.1 -> 0.7.2
-Date: Mon, 15 Jun 2026 07:08:44 +0000
-Message-ID: <531908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diswall: 0.6.1 -> 0.7.2
+Date: Mon, 15 Jun 2026 07:08:45 +0000
+Message-ID: <531908.patch.f74b373b6619@nixpkgs.nixlore.dev>
+In-Reply-To: <531908@nixpkgs.nixlore.dev>
+References: <531908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531908/commits/f74b373b6619c317de4146fa15a265bb9de021ed
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.7.2 / add openssl dependency
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/531908
-base-commit: 2a54d34b17310c3179085516f447a5b349cd7309
+ pkgs/by-name/di/diswall/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/di/diswall/package.nix b/pkgs/by-name/di/diswall/package.nix
+index 96f52d4809aa..b8799c290b1b 100644
+--- a/pkgs/by-name/di/diswall/package.nix
++++ b/pkgs/by-name/di/diswall/package.nix
+@@ -2,20 +2,27 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  pkg-config,
++  openssl,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "diswall";
+-  version = "0.6.1";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dis-works";
+     repo = "diswall-rs";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-t2ZBi3ab6OUWzc0L0Hq/ay+s3KNDMeu6mkYxti48BuE=";
++    hash = "sha256-5kKVEdzN38gyovGAg3/FE5sbSwCBEiQH1GPsDeQ+rCg=";
+   };
+ 
+-  cargoHash = "sha256-I4jfeOtK+ho2jksGHgQqHE+L6UzS240t+7v3/Eb/xAs=";
++  cargoHash = "sha256-WXaNLlTbZc2On19azFUbcsx0fA2LpsNNWxO6BzJ469M=";
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ];
++
++  OPENSSL_NO_VENDOR = 1;
+ 
+   doCheck = false;
+ 
