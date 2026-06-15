@@ -1,27 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixbang: migrate to pyproject; use tag and hash
-Date: Mon, 15 Jun 2026 17:56:13 +0000
-Message-ID: <530369.rc3415491177@nixpkgs.nixlore.dev>
-In-Reply-To: <530369.rc3410335788@nixpkgs.nixlore.dev>
-References: <530369@nixpkgs.nixlore.dev> <530369.rc3410335788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dotnet: june 2026 releases
+Date: Mon, 15 Jun 2026 18:57:30 +0000
+Message-ID: <530349.merged.1781549850@nixpkgs.nixlore.dev>
+In-Reply-To: <530349@nixpkgs.nixlore.dev>
+References: <530349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530369#discussion_r3415491177
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530349
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixbang/package.nix b/pkgs/by-name/ni/nixbang/package.nix
-> @@ -4,17 +4,19 @@
-> [...]
->  
-> -python3Packages.buildPythonApplication rec {
-> +python3Packages.buildPythonApplication (finalAttrs: {
->    pname = "nixbang";
->    version = "0.1.2";
-> -  format = "setuptools";
-> +  pyproject = true;
->    namePrefix = "";
-
-I removed the namePrefix
+Merged into master as c008fbacb71a3b46322165730505c5fa88083320.
