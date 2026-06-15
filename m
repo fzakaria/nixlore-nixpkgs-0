@@ -1,45 +1,61 @@
-From: "Marian Hammer" <marian.hammer@meetwise.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/modules/gitlab-runner: add outputLimit option
-Date: Mon, 15 Jun 2026 10:48:04 +0000
-Message-ID: <531946.patch.83cb12efbd3f@nixpkgs.nixlore.dev>
-In-Reply-To: <531946@nixpkgs.nixlore.dev>
-References: <531946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aubio: add darwin platform
+Date: Mon, 15 Jun 2026 10:49:06 +0000
+Message-ID: <531936.c4707117742@nixpkgs.nixlore.dev>
+In-Reply-To: <531936@nixpkgs.nixlore.dev>
+References: <531936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531946/commits/83cb12efbd3fd9af852b7ec301dd388c8b5904a2
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531936#issuecomment-4707117742
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how much of the buildlog is captured before it gets truncated, default is 4MB which may not be enough for large builds
----
- .../continuous-integration/gitlab-runner/runner.nix       | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/continuous-integration/gitlab-runner/runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner/runner.nix
-index cc96d1373f56..dd3935c5749b 100644
---- a/nixos/modules/services/continuous-integration/gitlab-runner/runner.nix
-+++ b/nixos/modules/services/continuous-integration/gitlab-runner/runner.nix
-@@ -161,6 +161,7 @@ let
-                       ++ service.registrationFlags
-                       ++ optional (service.buildsDir != null) "--builds-dir ${service.buildsDir}"
-                       ++ optional (service.cloneUrl != null) "--clone-url ${service.cloneUrl}"
-+                      ++ optional (service.outputLimit != null) "--output-limit ${toString service.outputLimit}"
-                       ++ optional (
-                         service.preGetSourcesScript != null
-                       ) "--pre-get-sources-script ${service.preGetSourcesScript}"
-@@ -578,6 +579,13 @@ in
-                 Whitelist allowed privileged services.
-               '';
-             };
-+            outputLimit = mkOption {
-+              type = types.nullOr types.int;
-+              default = null;
-+              description = ''
-+                Maximum build log size in kilobytes. Default is 4096 (4 MB).
-+              '';
-+            };
-             preGetSourcesScript = mkOption {
-               type = types.nullOr (types.either types.str types.path);
-               default = null;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 531936`
+Commit: [`7b0fbcf6abdd6c1d0882643b28cc7bfc7de65a68`](https://github.com/NixOS/nixpkgs/commit/7b0fbcf6abdd6c1d0882643b28cc7bfc7de65a68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b0fbcf6abdd6c1d0882643b28cc7bfc7de65a68..pull/531936/head))
+Merge: [`b1ffab419ab4512dc3cdb0fc29f03f848128a844`](https://github.com/NixOS/nixpkgs/commit/b1ffab419ab4512dc3cdb0fc29f03f848128a844)
+
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/27536575060
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ardour
+- ardour_8
+- aubio
+- denemo
+- performous
+- qtractor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ardour
+- ardour_8
+- aubio
+- denemo
+- performous
+- qtractor
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- aubio
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- aubio
