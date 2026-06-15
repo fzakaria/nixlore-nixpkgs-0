@@ -1,106 +1,162 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/38] vimwiki-markdown: migrate to by-name
-Date: Mon, 15 Jun 2026 15:53:07 +0000
-Message-ID: <532002.patch.11938aa6d0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/38] namespaced-openvpn: migrate to by-name
+Date: Mon, 15 Jun 2026 15:53:08 +0000
+Message-ID: <532002.patch.6845c6efceae@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/11938aa6d0efbba33b3b7e1d3b10b590fcd865e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/6845c6efceae62c0ed319e626ebd444813f205cc
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ec02b3b4cc1a01c84d4c2e897b8c23158a9ded0)
+(cherry picked from commit 9be717162a4793602642aae8a8dd42d344a83d86)
 ---
- pkgs/by-name/vi/vimwiki-markdown/package.nix | 29 ++++++++++++++++++++
- pkgs/tools/misc/vimwiki-markdown/default.nix | 29 --------------------
- pkgs/top-level/all-packages.nix              |  2 --
- 3 files changed, 29 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/vi/vimwiki-markdown/package.nix
- delete mode 100644 pkgs/tools/misc/vimwiki-markdown/default.nix
+ .../by-name/na/namespaced-openvpn/package.nix | 57 +++++++++++++++++++
+ .../networking/namespaced-openvpn/default.nix | 57 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/na/namespaced-openvpn/package.nix
+ delete mode 100644 pkgs/tools/networking/namespaced-openvpn/default.nix
 
-diff --git a/pkgs/by-name/vi/vimwiki-markdown/package.nix b/pkgs/by-name/vi/vimwiki-markdown/package.nix
+diff --git a/pkgs/by-name/na/namespaced-openvpn/package.nix b/pkgs/by-name/na/namespaced-openvpn/package.nix
 new file mode 100644
-index 000000000000..f0214cacddbb
+index 000000000000..2325c09d8d44
 --- /dev/null
-+++ b/pkgs/by-name/vi/vimwiki-markdown/package.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/by-name/na/namespaced-openvpn/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchPypi,
++  fetchFromGitHub,
++  openvpn,
++  iproute2,
++  iptables,
++  util-linux,
 +}:
 +
-+python3Packages.buildPythonApplication rec {
-+  version = "0.4.1";
-+  format = "setuptools";
-+  pname = "vimwiki-markdown";
++python3Packages.buildPythonPackage rec {
++  pname = "namespaced-openvpn";
++  version = "0.6.0";
++  pyproject = false;
 +
-+  src = fetchPypi {
-+    inherit version pname;
-+    hash = "sha256-hJl0OTE6kHucVGOxgOZBG0noYRfxma3yZSrUWEssLN4=";
++  src = fetchFromGitHub {
++    owner = "slingamn";
++    repo = pname;
++    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
++    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    markdown
-+    pygments
++  buildInputs = [
++    openvpn
++    iproute2
++    util-linux
 +  ];
 +
++  postPatch = ''
++    substituteInPlace namespaced-openvpn \
++      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
++      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
++      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
++      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
++      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
++
++    substituteInPlace seal-unseal-gateway \
++      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
++  '';
++
++  dontBuild = true;
++  doCheck = false;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp namespaced-openvpn seal-unseal-gateway $out/bin
++  '';
++
 +  meta = {
-+    description = "Vimwiki markdown plugin";
-+    homepage = "https://github.com/WnP/vimwiki_markdown";
++    homepage = "https://github.com/slingamn/namespaced-openvpn";
++    description = "Network namespace isolation for OpenVPN tunnels";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ seqizz ];
-+    mainProgram = "vimwiki_markdown";
++    maintainers = [ lib.maintainers.lodi ];
++    platforms = lib.platforms.linux;
++    mainProgram = "namespaced-openvpn";
 +  };
 +}
-diff --git a/pkgs/tools/misc/vimwiki-markdown/default.nix b/pkgs/tools/misc/vimwiki-markdown/default.nix
+diff --git a/pkgs/tools/networking/namespaced-openvpn/default.nix b/pkgs/tools/networking/namespaced-openvpn/default.nix
 deleted file mode 100644
-index f0214cacddbb..000000000000
---- a/pkgs/tools/misc/vimwiki-markdown/default.nix
+index 2325c09d8d44..000000000000
+--- a/pkgs/tools/networking/namespaced-openvpn/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
+@@ -1,57 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  fetchPypi,
+-  fetchFromGitHub,
+-  openvpn,
+-  iproute2,
+-  iptables,
+-  util-linux,
 -}:
 -
--python3Packages.buildPythonApplication rec {
--  version = "0.4.1";
--  format = "setuptools";
--  pname = "vimwiki-markdown";
+-python3Packages.buildPythonPackage rec {
+-  pname = "namespaced-openvpn";
+-  version = "0.6.0";
+-  pyproject = false;
 -
--  src = fetchPypi {
--    inherit version pname;
--    hash = "sha256-hJl0OTE6kHucVGOxgOZBG0noYRfxma3yZSrUWEssLN4=";
+-  src = fetchFromGitHub {
+-    owner = "slingamn";
+-    repo = pname;
+-    rev = "a3fa42b2d8645272cbeb6856e26a7ea9547cb7d1";
+-    sha256 = "+Fdaw9EGyFGH9/DSeVJczS8gPzAOv+qn+1U20zQBBqQ=";
 -  };
 -
--  propagatedBuildInputs = with python3Packages; [
--    markdown
--    pygments
+-  buildInputs = [
+-    openvpn
+-    iproute2
+-    util-linux
 -  ];
 -
+-  postPatch = ''
+-    substituteInPlace namespaced-openvpn \
+-      --replace-fail "/usr/sbin/openvpn" "${openvpn}/bin/openvpn" \
+-      --replace-fail "/sbin/ip" "${iproute2}/bin/ip" \
+-      --replace-fail "/usr/bin/nsenter" "${util-linux}/bin/nsenter" \
+-      --replace-fail "/bin/mount" "${util-linux}/bin/mount" \
+-      --replace-fail "/bin/umount" "${util-linux}/bin/umount"
+-
+-    substituteInPlace seal-unseal-gateway \
+-      --replace-fail "/sbin/iptables" "${iptables}/bin/iptables"
+-  '';
+-
+-  dontBuild = true;
+-  doCheck = false;
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp namespaced-openvpn seal-unseal-gateway $out/bin
+-  '';
+-
 -  meta = {
--    description = "Vimwiki markdown plugin";
--    homepage = "https://github.com/WnP/vimwiki_markdown";
+-    homepage = "https://github.com/slingamn/namespaced-openvpn";
+-    description = "Network namespace isolation for OpenVPN tunnels";
 -    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ seqizz ];
--    mainProgram = "vimwiki_markdown";
+-    maintainers = [ lib.maintainers.lodi ];
+-    platforms = lib.platforms.linux;
+-    mainProgram = "namespaced-openvpn";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 658f13778c05..f4e4b06725fa 100644
+index f4e4b06725fa..4e70fbe4edc1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3216,8 +3216,6 @@ with pkgs;
-   vimpager = callPackage ../tools/misc/vimpager { };
-   vimpager-latest = callPackage ../tools/misc/vimpager/latest.nix { };
- 
--  vimwiki-markdown = callPackage ../tools/misc/vimwiki-markdown { };
--
-   vkbasalt = callPackage ../tools/graphics/vkbasalt {
-     vkbasalt32 = pkgsi686Linux.vkbasalt;
+@@ -2875,8 +2875,6 @@ with pkgs;
+     inherit (llvmPackages) stdenv;
    };
+ 
+-  namespaced-openvpn = callPackage ../tools/networking/namespaced-openvpn { };
+-
+   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
+ 
+   update-nix-fetchgit = haskell.lib.compose.justStaticExecutables haskellPackages.update-nix-fetchgit;
