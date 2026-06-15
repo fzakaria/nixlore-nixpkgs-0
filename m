@@ -1,52 +1,62 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "Artur Manuel" <amadaluzia@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmg: 0.8.9 -> 0.9.0
-Date: Mon, 15 Jun 2026 15:58:22 +0000
-Message-ID: <532003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmg: 0.8.9 -> 0.9.0
+Date: Mon, 15 Jun 2026 15:58:23 +0000
+Message-ID: <532003.patch.b3b897b4956e@nixpkgs.nixlore.dev>
+In-Reply-To: <532003@nixpkgs.nixlore.dev>
+References: <532003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003/commits/b3b897b4956ef4056f248e26b1e9054b9a73ddd2
 X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Rosalie241/RMG/releases/tag/v0.9.0
-
-https://github.com/Rosalie241/RMG/compare/v0.8.9...v0.9.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532003
-base-commit: b38530584b29cc6adb99ed995efd30d4fc9fa2d2
+ pkgs/by-name/rm/rmg/package.nix | 19 ++-----------------
+ 1 file changed, 2 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+index 8f5707c82b09..8192570ab4f8 100644
+--- a/pkgs/by-name/rm/rmg/package.nix
++++ b/pkgs/by-name/rm/rmg/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   gitUpdater,
+   boost,
+   cmake,
+@@ -31,29 +30,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rmg";
+-  version = "0.8.9";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Rosalie241";
+     repo = "RMG";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L8fA2D1BQWhJiygHmbOmINBFk27X2Vd7zHCGnElM9EE=";
++    hash = "sha256-7ULpuecg8n5AEpWEYIln2SQV6CsGKMyO9ZHT71bDcIg=";
+   };
+ 
+-  # Fixes include errors from including minizip libraries
+-  patches = [
+-    (fetchpatch2 {
+-      name = "0000-fix-minizip-include-archive";
+-      url = "https://github.com/Rosalie241/RMG/commit/7e4e402f277803d3a998e96ea04064063bd1551a.patch";
+-      hash = "sha256-uyEYv2r7J2nou9AHkezEX0LS/mOnIa6lbQqhxHY9ibo=";
+-    })
+-    (fetchpatch2 {
+-      name = "0001-fix-minizip-include-mupen64plus-core";
+-      url = "https://github.com/Rosalie241/RMG/commit/8ee3410680c247dcfee806562073626a0b7bf46b.patch";
+-      hash = "sha256-29zg90ScPNizWq3BzNuM6yfCwmMXRYFfbjOg3YpCrGI=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     nasm
