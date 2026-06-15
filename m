@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.liger-kernel: init at 0.8.0
-Date: Mon, 15 Jun 2026 13:39:44 +0000
-Message-ID: <531922.rc3413893767@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jun 2026 13:40:03 +0000
+Message-ID: <531922.rc3413895819@nixpkgs.nixlore.dev>
 In-Reply-To: <531922.patch.a2808548304e@nixpkgs.nixlore.dev>
 References: <531922@nixpkgs.nixlore.dev> <531922.patch.a2808548304e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531922#discussion_r3413893767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531922#discussion_r3413895819
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/liger-kernel/default.nix b/pkgs/development/python-modules/liger-kernel/default.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +  meta = {
-> +    description = "Efficient Triton Kernels for LLM Training";
-> +    homepage = "hhttps://github.com/linkedin/liger-kernel";
-> +    changelog = "https://github.com/linkedin/liger-kernel/releases/tag/v${version}";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ jherland ];
-> +  };
-> +}
+> +  setuptools,
+> +  setuptools-scm,
+> +  torch,
+> +  triton,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  name = "liger-kernel";
 
 ```suggestion
-})
+  pname = "liger-kernel";
 ```
