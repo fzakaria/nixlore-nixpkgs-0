@@ -1,17 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
-Date: Mon, 15 Jun 2026 13:28:01 +0000
-Message-ID: <531957.rc3413817215@nixpkgs.nixlore.dev>
-In-Reply-To: <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
-References: <531957@nixpkgs.nixlore.dev> <531957.patch.f40fc1dd1c9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backintime-common: Add dependency on fuse3
+Date: Mon, 15 Jun 2026 13:28:39 +0000
+Message-ID: <531622.c4708419280@nixpkgs.nixlore.dev>
+In-Reply-To: <531622@nixpkgs.nixlore.dev>
+References: <531622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#discussion_r3413817215
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531622#issuecomment-4708419280
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vazirmatn/package.nix b/pkgs/by-name/va/vazirmatn/package.nix
+> @notklea Is there any intention to back port this to release-26.05?
 
-Would be nice to enable both `__structuredAttrs` and `strictDeps`. nixpkgs-vet is complaining tho.
+I wasn't thinking of, but since it's a bug that causes parts of the functionality to not work, I guess I can.
