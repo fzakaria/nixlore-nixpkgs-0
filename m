@@ -1,52 +1,37 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mattermostLatest: 11.7.0 -> 11.8.1
-Date: Mon, 15 Jun 2026 19:12:54 +0000
-Message-ID: <532061.patch.caa619f0515b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mattermost: 10.11.18 -> 10.11.20
+Date: Mon, 15 Jun 2026 19:12:55 +0000
+Message-ID: <532061.patch.a2d42e2feb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <532061@nixpkgs.nixlore.dev>
 References: <532061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532061/commits/caa619f0515b8a816fcf226c8a90cbf0c31b9474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532061/commits/a2d42e2feb6fefd98f0b549dc1a21aa1a27048b1
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: Mattermost versioning diverged from unstable
+Not-cherry-picked-because: Unstable has gone onto 11.7
 ---
- pkgs/by-name/ma/mattermost/package.nix       | 2 +-
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ma/mattermost/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index d9035b09bf85..a724c52b516d 100644
+index a724c52b516d..2d285b18ec7e 100644
 --- a/pkgs/by-name/ma/mattermost/package.nix
 +++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -270,7 +270,7 @@ buildMattermost rec {
-       buildPhase = ''
-         runHook preBuild
- 
--        for ws in platform/{types,client,components,shared} channels; do
-+        for ws in platform/{types,client,shared,components} channels; do
-           if [ -d "$ws" ]; then
-             npm run build --workspace="$ws"
-           fi
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index d304cd80ff02..e0fd905a82d2 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -15,10 +15,10 @@ mattermost.override (
-       # and make sure the version regex is up to date here.
-       # Ensure you also check ../mattermost/package.nix for ESR releases.
-       regex = "^v(11\\.[0-9]+\\.[0-9]+)$";
--      version = "11.7.1";
--      srcHash = "sha256-9eI9tX6qHEEzm7aro7ky2JORfAmqbjmrmxABFVTZzW8=";
--      vendorHash = "sha256-xu399pAtIJUIns+GhKFlDR0crWV+8HiN9Wf38EMu5q8=";
--      npmDepsHash = "sha256-M+yoCLR4yT30n3rhqZu1z8zeWas+5VniP4aaIJPz6VU=";
-+      version = "11.8.1";
-+      srcHash = "sha256-9EIbTwnEeZQKg5uixkMp3sp/n+9I2N9W7hxsW5juF3M=";
-+      vendorHash = "sha256-F2QMrLbio7812ZTGQZZPTqHWtIXbwbDmjUhtvv0DJ9s=";
-+      npmDepsHash = "sha256-9GRM0VXrh1eR16ocSGEV/F2eflOflzkhrhRRnm9uB6s=";
-       autoUpdate = ./package.nix;
-     };
-   }
+@@ -26,10 +26,10 @@
+     #
+     # Ensure you also check ../mattermostLatest/package.nix.
+     regex = "^v(10\\.11\\.[0-9]+)$";
+-    version = "10.11.18";
+-    srcHash = "sha256-oHBuC31mvWiPbL6iOBg7yTxCXQbXmnfsCvSTGdmz+xk=";
++    version = "10.11.20";
++    srcHash = "sha256-t4mdb1agOl5k+IaHXy1hnpBsp/OfKwrJSuWZR9atnrY=";
+     vendorHash = "sha256-zngDxO3UCuB53PMpaE+ga8v2FL5l78BD2NmJsu+zZ00=";
+-    npmDepsHash = "sha256-p9dq31qw0EZDQIl2ysKE38JgDyLA6XvSv+VtHuRh+8A=";
++    npmDepsHash = "sha256-CBv8LQtuSxxySM5A+FubEFbGSMQqdkD09pCcXS+Nx1s=";
+     lockfileOverlay = ''
+       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
+     '';
