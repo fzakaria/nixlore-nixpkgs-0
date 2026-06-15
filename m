@@ -1,124 +1,118 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/38] bitwarden-menu: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:37 +0000
-Message-ID: <532002.patch.446f30c7d7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/38] bluetooth_battery: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:38 +0000
+Message-ID: <532002.patch.54a2faff09a3@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/446f30c7d7c9588e04f744158168fcda1142e386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/54a2faff09a366678c8e9f315e79eccf7aed370a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0efe0fa3b01d90ded22d58e05749a55917770bb)
+(cherry picked from commit a63cf1c6a418fc461f038df91a9e86b877e82e68)
 ---
- .../misc/bitwarden-menu/default.nix           | 38 -------------------
- pkgs/by-name/bi/bitwarden-menu/package.nix    | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 38 insertions(+), 40 deletions(-)
- delete mode 100644 pkgs/applications/misc/bitwarden-menu/default.nix
- create mode 100644 pkgs/by-name/bi/bitwarden-menu/package.nix
+ .../misc/bluetooth_battery/default.nix        | 35 -------------------
+ pkgs/by-name/bl/bluetooth_battery/package.nix | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bluetooth_battery/default.nix
+ create mode 100644 pkgs/by-name/bl/bluetooth_battery/package.nix
 
-diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
+diff --git a/pkgs/applications/misc/bluetooth_battery/default.nix b/pkgs/applications/misc/bluetooth_battery/default.nix
 deleted file mode 100644
-index 930ad053107b..000000000000
---- a/pkgs/applications/misc/bitwarden-menu/default.nix
+index afae33d6616a..000000000000
+--- a/pkgs/applications/misc/bluetooth_battery/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
+@@ -1,35 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
--  fetchPypi,
+-  fetchFromGitHub,
 -}:
 -
 -python3Packages.buildPythonApplication (finalAttrs: {
--  pname = "bitwarden-menu";
--  version = "0.4.5";
--  pyproject = true;
+-  pname = "bluetooth_battery";
+-  version = "1.3.1";
 -
--  src = fetchPypi {
--    pname = "bitwarden_menu";
--    inherit (finalAttrs) version;
--    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
+-  src = fetchFromGitHub {
+-    owner = "TheWeirdDev";
+-    repo = "Bluetooth_Headset_Battery_Level";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "067qfxh228cy1x95bnjp88dx4k00ajj7ay7fz5vr1gkj2yfa203s";
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
--    hatch-vcs
--    hatchling
--  ];
+-  propagatedBuildInputs = with python3Packages; [ pybluez ];
 -
--  propagatedBuildInputs = with python3Packages; [
--    pynput
--    xdg-base-dirs
--  ];
+-  pyproject = false;
 -
--  doCheck = false;
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp $src/bluetooth_battery.py $out/bin/bluetooth_battery
+-  '';
 -
 -  meta = {
--    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
--    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
--    mainProgram = "bwm";
--    homepage = "https://github.com/firecat53/bitwarden-menu";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ aman9das ];
+-    description = "Fetch the battery charge level of some Bluetooth headsets";
+-    mainProgram = "bluetooth_battery";
+-    homepage = "https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level";
+-    license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ cheriimoya ];
 -  };
 -})
-diff --git a/pkgs/by-name/bi/bitwarden-menu/package.nix b/pkgs/by-name/bi/bitwarden-menu/package.nix
+diff --git a/pkgs/by-name/bl/bluetooth_battery/package.nix b/pkgs/by-name/bl/bluetooth_battery/package.nix
 new file mode 100644
-index 000000000000..930ad053107b
+index 000000000000..afae33d6616a
 --- /dev/null
-+++ b/pkgs/by-name/bi/bitwarden-menu/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/bl/bluetooth_battery/package.nix
+@@ -0,0 +1,35 @@
 +{
 +  lib,
 +  python3Packages,
-+  fetchPypi,
++  fetchFromGitHub,
 +}:
 +
 +python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "bitwarden-menu";
-+  version = "0.4.5";
-+  pyproject = true;
++  pname = "bluetooth_battery";
++  version = "1.3.1";
 +
-+  src = fetchPypi {
-+    pname = "bitwarden_menu";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-vUlNqSVdGhfN5WjDjf1ub32Y2WoBndIdFzfCNwo5+Vg=";
++  src = fetchFromGitHub {
++    owner = "TheWeirdDev";
++    repo = "Bluetooth_Headset_Battery_Level";
++    rev = "v${finalAttrs.version}";
++    sha256 = "067qfxh228cy1x95bnjp88dx4k00ajj7ay7fz5vr1gkj2yfa203s";
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
-+    hatch-vcs
-+    hatchling
-+  ];
++  propagatedBuildInputs = with python3Packages; [ pybluez ];
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    pynput
-+    xdg-base-dirs
-+  ];
++  pyproject = false;
 +
-+  doCheck = false;
++  installPhase = ''
++    mkdir -p $out/bin
++    cp $src/bluetooth_battery.py $out/bin/bluetooth_battery
++  '';
 +
 +  meta = {
-+    changelog = "https://github.com/firecat53/bitwarden-menu/releases/tag/v${finalAttrs.version}";
-+    description = "Dmenu/Rofi frontend for managing Bitwarden vaults. Uses the Bitwarden CLI tool to interact with the Bitwarden database";
-+    mainProgram = "bwm";
-+    homepage = "https://github.com/firecat53/bitwarden-menu";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ aman9das ];
++    description = "Fetch the battery charge level of some Bluetooth headsets";
++    mainProgram = "bluetooth_battery";
++    homepage = "https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ cheriimoya ];
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5009f7d19a8f..d79050a0d7db 100644
+index d79050a0d7db..1d589e120f6e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1428,8 +1428,6 @@ with pkgs;
-     bitwarden-directory-connector
-     ;
+@@ -2002,8 +2002,6 @@ with pkgs;
  
--  bitwarden-menu = callPackage ../applications/misc/bitwarden-menu { };
+   blacken-docs = with python3Packages; toPythonApplication blacken-docs;
+ 
+-  bluetooth_battery = callPackage ../applications/misc/bluetooth_battery { };
 -
-   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
- 
-   bucklespring-x11 = callPackage ../by-name/bu/bucklespring-libinput/package.nix { legacy = true; };
+   calyx-vpn = qt6Packages.callPackage ../tools/networking/bitmask-vpn {
+     provider = "calyx";
+   };
