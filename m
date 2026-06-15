@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keifu: 0.3.0 -> 0.4.0
-Date: Mon, 15 Jun 2026 08:34:07 +0000
-Message-ID: <531876.merged.1781512447@nixpkgs.nixlore.dev>
-In-Reply-To: <531876@nixpkgs.nixlore.dev>
-References: <531876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-06-06 -> 0-unstable-2026-06-15
+Date: Mon, 15 Jun 2026 08:37:26 +0000
+Message-ID: <531895.r4495744699@nixpkgs.nixlore.dev>
+In-Reply-To: <531895@nixpkgs.nixlore.dev>
+References: <531895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531895#pullrequestreview-4495744699
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8f1ae5f266448047fa8534709c1f89af50a13c6.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
