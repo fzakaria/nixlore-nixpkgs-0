@@ -1,40 +1,16 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "haug1" <haug1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo: default ipc_rmid_deferred_release to false
-Date: Mon, 15 Jun 2026 17:05:34 +0000
-Message-ID: <532027.patch.70f51cc0b2ec@nixpkgs.nixlore.dev>
-In-Reply-To: <532027@nixpkgs.nixlore.dev>
-References: <532027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] faugus-launcher: 1.16.6 -> 1.20.4
+Date: Mon, 15 Jun 2026 17:08:28 +0000
+Message-ID: <531953.c4710370861@nixpkgs.nixlore.dev>
+In-Reply-To: <531953@nixpkgs.nixlore.dev>
+References: <531953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532027/commits/70f51cc0b2ec472a85e06cb88b7e6542cb612bd8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531953#issuecomment-4710370861
+X-GitHub-Login: haug1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids the need to specify a value for every platform.  Upstream
-does this since commit 8d5037ed ("meson: always skip
-IPC_RMID_DEFERRED_RELEASE check when cross-compiling").  We might as
-well keep the known true values for Linux and FreeBSD around to
-preserve the small optimization.
----
- pkgs/by-name/ca/cairo/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cairo/package.nix b/pkgs/by-name/ca/cairo/package.nix
-index 163a15c9bfca..172deabc7149 100644
---- a/pkgs/by-name/ca/cairo/package.nix
-+++ b/pkgs/by-name/ca/cairo/package.nix
-@@ -99,11 +99,8 @@ stdenv.mkDerivation (
-           {
-             linux = "true";
-             freebsd = "true";
--            netbsd = "false";
--            windows = "false";
-           }
--          .${stdenv.hostPlatform.parsed.kernel.name}
--            or (throw "Unknown value for ipc_rmid_deferred_release on ${stdenv.hostPlatform.parsed.kernel.name}")
-+          .${stdenv.hostPlatform.parsed.kernel.name} or "false"
-         }
-       ''}"
-     ];
+P.S.: I tried downgrading [my fix mentioned in the issue](https://github.com/NixOS/nixpkgs/pull/508497), and I also can't reproduce it anymore, same as @RoGreat said. I'm not sure anymore whether backporting is necessary or not, what happened to me. 
+Full story for me: I upgraded from 25.11 to 26.05, then faugus wouldn't launch an app anymore, complaining about Proton-GE not found. I thought that after applying the fix(setting `PROTONPATH` in wrapper's `preFixup`), it started working for me. But after removing the wrapper and updating flake the issue is gone, but I'm still on the same faugus-launcher version, so I'm not sure anymore, honestly..
