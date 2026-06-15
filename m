@@ -1,15 +1,15 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-cli: all versions pre 0.14.5 broken
-Date: Mon, 15 Jun 2026 06:04:23 +0000
-Message-ID: <531775.c4705020491@nixpkgs.nixlore.dev>
-In-Reply-To: <531775@nixpkgs.nixlore.dev>
-References: <531775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-authenticator: fix crash on Wayland
+Date: Mon, 15 Jun 2026 06:05:04 +0000
+Message-ID: <531671.merged.1781503504@nixpkgs.nixlore.dev>
+In-Reply-To: <531671@nixpkgs.nixlore.dev>
+References: <531671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531775#issuecomment-4705020491
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531671
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm waiting for #530853 to get it's review concerns addressed, but if that isn't done in a few days, I'll likely make my own.
+Merged into master as 9955b1b4266ff1489518405bc17b6211fe2b89e3.
