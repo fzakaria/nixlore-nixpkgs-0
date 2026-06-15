@@ -1,109 +1,141 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 15 Jun 2026 14:32:49 +0000
-Message-ID: <531744.c4709009916@nixpkgs.nixlore.dev>
-In-Reply-To: <531744@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev>
+Subject: nixos/yggdrasil: systemd unit makes empty /private-key file
+Date: Mon, 15 Jun 2026 14:33:43 +0000
+Message-ID: <531972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#issuecomment-4709009916
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531972
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 531744`
-Commit: `14643569a079c5f52e97dfba9718aabc1267fa44`
+### Describe the bug
+
+It seems that a empty file is created in the root directory named `private-key`, I think it's caused by this line, but I don't know what to set it to.
+https://github.com/NixOS/nixpkgs/blob/ad524718501f3fcd2ad76fcc189d7326269f5a1e/nixos/modules/services/networking/yggdrasil.nix#L330
+
+### Steps to reproduce
+
+This is a redacted snippet of my configuration:
+```
+{ config, ... }:
+
+{
+  age.secrets.yggdrasil.file = ../age/yggdrasil-${config.networking.hostName}.age;
+
+  services.yggdrasil = {
+    enable = true;
+    persistentKeys = false; # keys stored in config
+    settings.PrivateKeyPath = config.age.secrets.yggdrasil.path;
+  };
+}
+```
+
+I believe this to be reproducible without needing to use the age module, by putting "/root/example-key-path" in the `services.yggrasil.settings.PrivateKeyPath` setting, but I haven't tried doing so.
+
+It makes a systemd unit like so:
+```
+[Unit]
+After=network-pre.target
+Before=network.target
+Description=Yggdrasil Network Service
+Wants=network.target
+
+[Service]
+Environment="LOCALE_ARCHIVE=/nix/store/pg0h4abp75vwjrv8ndiy21cxln7ijibz-glibc-locales-2.42-61/lib/locale/locale-archive"
+Environment="PATH=/nix/store/9ypz3flqsrl5xl495mm8h645gadjsxi1-coreutils-9.11/bin:/nix/store/c1cjgg6p8m8fssivzrc2p13mwwml3p3v-findutils-4.10.0/bin:/nix/store/gn94gpcp5q08x4v6g8mvw8v4r65rcjzk-gnugrep-3.12/bin:/nix/store/kgxafhycw2kybbqih759ykc2043qyi5j-gnused-4.9/bin:/nix/store/a8avqfxd649rfgfpqldja6v38ljb8fj5-systemd-260.1/bin:/nix/store/9ypz3flqsrl5xl495mm8h645gadjsxi1-coreutils-9.11/sbin:/nix/store/c1cjgg6p8m8fssivzrc2p13mwwml3p3v-findutils-4.10.0/sbin:/nix/store/gn94gpcp5q08x4v6g8mvw8v4r65rcjzk-gnugrep-3.12/sbin:/nix/store/kgxafhycw2kybbqih759ykc2043qyi5j-gnused-4.9/sbin:/nix/store/a8avqfxd649rfgfpqldja6v38ljb8fj5-systemd-260.1/sbin"
+Environment="TZDIR=/nix/store/v2hsfkf03b3l79rhcxw4nq7w79kr3qkw-tzdata-2026b/share/zoneinfo"
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+BindReadOnlyPaths=%d/private-key:/private-key
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+DynamicUser=true
+ExecReload=/nix/store/9ypz3flqsrl5xl495mm8h645gadjsxi1-coreutils-9.11/bin/kill -HUP $MAINPID
+ExecStart=/nix/store/ph5wky416smr7h23fvrwyifx3ws7kfs5-unit-script-yggdrasil-start/bin/yggdrasil-start 
+LoadCredential=private-key:/run/agenix/yggdrasil
+MemoryDenyWriteExecute=true
+ProtectControlGroups=true
+ProtectHome=tmpfs
+ProtectKernelModules=true
+ProtectKernelTunables=true
+Restart=always
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=true
+RestrictRealtime=true
+RuntimeDirectory=yggdrasil
+RuntimeDirectoryMode=0750
+StateDirectory=yggdrasil
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @keyring
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Which makes that empty `/private-key` file.
+
+### Expected behaviour
+
+The yggdrasil service working without needing to drop an empty file.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33, NixOS, 26.05 (Yarara), 26.05.20260523.64c08a7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.94.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/user/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/user/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/user/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/user/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/hmqgwax4s290mg1mi1g9vbabyjckr0db-lix-2.94.2/share`
+ - nixpkgs: `/nix/store/81sr43harc753claf8bzyv3mrnjzq652-source`
+
+### Notify maintainers
+
+@gazally @nagy @pinpox 
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- mirth
-- vimPlugins.mirth
 
----
-### `aarch64-linux`
+### I assert that this issue is relevant for Nixpkgs
 
-  :x: 2 packages failed to build:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-- mirth
-- vimPlugins.mirth
+### Is this issue important to you?
 
----
-### `x86_64-darwin`
+Add a :+1: [reaction] to [issues you find important].
 
-  :x: 2 packages failed to build:
-
-- mirth
-- vimPlugins.mirth
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- mirth
-- vimPlugins.mirth
-
----
-
-mirth
-<pre>structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/26wcd94asnxczhagc6wap1m3s1dy0zax-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-build flags: SHELL=/nix/store/zm75q602pac1pp3yv2za4zf9wj36dd76-bash-5.3p9/bin/bash bin/mirth2 bin/mirth3
-gcc -std=c99 -Wall -Wextra -Wno-unused-variable -Wno-unused-function -Wno-unused-parameter -Wno-unused-value -Wno-unused-but-set-variable -Wno-missing-braces -Wno-overlength-strings -Wno-sometimes-uninitialized -Wno-infinite-recursion -Werror -pedantic -O1 -fmax-errors=9 -Wno-unused-command-line-argument -o bin/mirth0 bin/mirth0.c
-bin/mirth0 src/main.mth -o bin/mirth1-new.c
-Compiling src/main.mth
-Building.
-src/main.mth:3:8: error: std
-Fatal error. Stopping early.
-??
-make: *** [Makefile:134: bin/mirth1-new.c] Error 1</pre>
-
----
-
-mirth
-<pre>structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/26wcd94asnxczhagc6wap1m3s1dy0zax-source
-source root is source
-Running phase: patchPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-build flags: SHELL=/nix/store/npq7nkdjjq3i17hgkfslx53jdyy36h3n-bash-5.3p9/bin/bash bin/mirth2 bin/mirth3
-gcc -std=c99 -Wall -Wextra -Wno-unused-variable -Wno-unused-function -Wno-unused-parameter -Wno-unused-value -Wno-unused-but-set-variable -Wno-missing-braces -Wno-overlength-strings -Wno-sometimes-uninitialized -Wno-infinite-recursion -Werror -pedantic -O1 -fmax-errors=9 -Wno-unused-command-line-argument -o bin/mirth0 bin/mirth0.c
-/nix/store/npq7nkdjjq3i17hgkfslx53jdyy36h3n-bash-5.3p9/bin/bash: line 1: gcc: command not found
-make: *** [Makefile:113: bin/mirth0] Error 127</pre>
-
----
-
-mirth
-<pre>copying path &#x27;/nix/store/dfdi6q2h9dz6qcz3s66l27lrgd7m1qfk-die-hook&#x27; from &#x27;https://cache.nixos.org&#x27;...
-copying path &#x27;/nix/store/821i231dwfddarc4g270ka6pdscpqbng-make-shell-wrapper-hook&#x27; from &#x27;https://cache.nixos.org&#x27;...
-structuredAttrs is enabled
-Running phase: unpackPhase
-unpacking source archive /nix/store/26wcd94asnxczhagc6wap1m3s1dy0zax-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-build flags: SHELL=/nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9/bin/bash bin/mirth2 bin/mirth3
-gcc -std=c99 -Wall -Wextra -Wno-unused-variable -Wno-unused-function -Wno-unused-parameter -Wno-unused-value -Wno-unused-but-set-variable -Wno-missing-braces -Wno-overlength-strings -Wno-sometimes-uninitialized -Wno-infinite-recursion -Werror -pedantic -O1 -fmax-errors=9 -Wno-unused-command-line-argument -o bin/mirth0 bin/mirth0.c
-/nix/store/55976waa157aqb1ncbwm6b8sa64b6m3h-bash-5.3p9/bin/bash: line 1: gcc: command not found
-make: *** [Makefile:113: bin/mirth0] Error 127</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/531972
