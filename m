@@ -1,17 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] john: fix yescrypt cracking
-Date: Mon, 15 Jun 2026 15:34:45 +0000
-Message-ID: <526933.c4709585050@nixpkgs.nixlore.dev>
-In-Reply-To: <526933@nixpkgs.nixlore.dev>
-References: <526933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapGAppsHook: only wrap out/$outputBin by default
+Date: Mon, 15 Jun 2026 16:34:14 +0000
+Message-ID: <526688.rc3415040970@nixpkgs.nixlore.dev>
+In-Reply-To: <526688.patch.e858e80fb18c@nixpkgs.nixlore.dev>
+References: <526688@nixpkgs.nixlore.dev> <526688.patch.e858e80fb18c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526933#issuecomment-4709585050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526688#discussion_r3415040970
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be easier to review this if you posted a more spelled-out example of the issue that it addresses.
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
+> @@ -42,15 +42,34 @@ wrapGApp() {
+>      wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
+>  }
+>  
+> +_wrapGAppsHookMayRunForOutput() {
 
-That is written in the issue, see https://github.com/NixOS/nixpkgs/issues/384837
+This should take an argument rather than being dynamically scoped. Took me a moment to figure out what the heck it is doing;
+```suggestion
+_wrapGAppsHookMayRunForOutput() {
+    local -r output="$1"
+```
