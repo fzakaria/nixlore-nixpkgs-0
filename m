@@ -1,150 +1,156 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/38] enochecker-test: migrate to by-name
-Date: Mon, 15 Jun 2026 15:52:50 +0000
-Message-ID: <532002.patch.1081087c1275@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/38] gdbgui: migrate to by-name
+Date: Mon, 15 Jun 2026 15:52:51 +0000
+Message-ID: <532002.patch.2c3007401e15@nixpkgs.nixlore.dev>
 In-Reply-To: <532002@nixpkgs.nixlore.dev>
 References: <532002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/1081087c1275a624b7907b068b6ca16258c45e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532002/commits/2c3007401e1528fb3adb21dc78ce86846fdcbe1c
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 999b01b89e6755a5475de8f325b7e5dd3bc1d332)
+(cherry picked from commit 19c199ecf9f3bb1ac4948ef900be828ad389fb0a)
 ---
- pkgs/by-name/en/enochecker-test/package.nix   | 51 +++++++++++++++++++
- .../tools/enochecker-test/default.nix         | 51 -------------------
+ pkgs/by-name/gd/gdbgui/package.nix            | 54 +++++++++++++++++++
+ .../development/tools/misc/gdbgui/default.nix | 54 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 51 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/en/enochecker-test/package.nix
- delete mode 100644 pkgs/development/tools/enochecker-test/default.nix
+ 3 files changed, 54 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/gd/gdbgui/package.nix
+ delete mode 100644 pkgs/development/tools/misc/gdbgui/default.nix
 
-diff --git a/pkgs/by-name/en/enochecker-test/package.nix b/pkgs/by-name/en/enochecker-test/package.nix
+diff --git a/pkgs/by-name/gd/gdbgui/package.nix b/pkgs/by-name/gd/gdbgui/package.nix
 new file mode 100644
-index 000000000000..bda92eaf7153
+index 000000000000..a64c37640a15
 --- /dev/null
-+++ b/pkgs/by-name/en/enochecker-test/package.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/by-name/gd/gdbgui/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  python3Packages,
 +  fetchPypi,
++  gdb,
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "enochecker-test";
-+  version = "0.9.0";
++  pname = "gdbgui";
++
++  version = "0.15.3.0";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "enochecker_test";
-+    hash = "sha256-M0RTstFePU7O51YVEncVDuuR6F7R8mfdKbO0j7k/o8Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+  ];
-+
-+  pythonRelaxDeps = true;
++  buildInputs = [ gdb ];
 +
 +  propagatedBuildInputs = with python3Packages; [
-+    certifi
-+    charset-normalizer
-+    enochecker-core
-+    exceptiongroup
-+    idna
-+    iniconfig
-+    jsons
-+    packaging
-+    pluggy
-+    pytest
-+    requests
-+    tomli
-+    typish
-+    urllib3
++    eventlet
++    flask-compress
++    flask-socketio
++    pygdbmi
++    pygments
 +  ];
 +
-+  # tests require network access
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
++  };
++
++  postPatch = ''
++    echo ${version} > gdbgui/VERSION.txt
++    # relax version requirements
++    sed -i 's/==.*$//' requirements.txt
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/gdbgui \
++      --prefix PATH : ${lib.makeBinPath [ gdb ]}
++  '';
++
++  # tests do not work without stdout/stdin
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Automatically test services/checker using the enochecker API";
-+    mainProgram = "enochecker_test";
-+    homepage = "https://github.com/enowars/enochecker_test";
-+    changelog = "https://github.com/enowars/enochecker_test/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fwc ];
++    description = "Browser-based frontend for GDB";
++    mainProgram = "gdbgui";
++    homepage = "https://www.gdbgui.com/";
++    license = lib.licenses.gpl3;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      yrashk
++      dump_stack
++    ];
 +  };
 +}
-diff --git a/pkgs/development/tools/enochecker-test/default.nix b/pkgs/development/tools/enochecker-test/default.nix
+diff --git a/pkgs/development/tools/misc/gdbgui/default.nix b/pkgs/development/tools/misc/gdbgui/default.nix
 deleted file mode 100644
-index bda92eaf7153..000000000000
---- a/pkgs/development/tools/enochecker-test/default.nix
+index a64c37640a15..000000000000
+--- a/pkgs/development/tools/misc/gdbgui/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,54 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
 -  fetchPypi,
+-  gdb,
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "enochecker-test";
--  version = "0.9.0";
+-  pname = "gdbgui";
+-
+-  version = "0.15.3.0";
 -  format = "setuptools";
 -
--  src = fetchPypi {
--    inherit version;
--    pname = "enochecker_test";
--    hash = "sha256-M0RTstFePU7O51YVEncVDuuR6F7R8mfdKbO0j7k/o8Q=";
--  };
--
--  nativeBuildInputs = [
--  ];
--
--  pythonRelaxDeps = true;
+-  buildInputs = [ gdb ];
 -
 -  propagatedBuildInputs = with python3Packages; [
--    certifi
--    charset-normalizer
--    enochecker-core
--    exceptiongroup
--    idna
--    iniconfig
--    jsons
--    packaging
--    pluggy
--    pytest
--    requests
--    tomli
--    typish
--    urllib3
+-    eventlet
+-    flask-compress
+-    flask-socketio
+-    pygdbmi
+-    pygments
 -  ];
 -
--  # tests require network access
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-/HyFE0JnoN03CDyCQCo/Y9RyH4YOMoeB7khReIb8t7Y=";
+-  };
+-
+-  postPatch = ''
+-    echo ${version} > gdbgui/VERSION.txt
+-    # relax version requirements
+-    sed -i 's/==.*$//' requirements.txt
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/gdbgui \
+-      --prefix PATH : ${lib.makeBinPath [ gdb ]}
+-  '';
+-
+-  # tests do not work without stdout/stdin
 -  doCheck = false;
 -
 -  meta = {
--    description = "Automatically test services/checker using the enochecker API";
--    mainProgram = "enochecker_test";
--    homepage = "https://github.com/enowars/enochecker_test";
--    changelog = "https://github.com/enowars/enochecker_test/releases/tag/v${version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fwc ];
+-    description = "Browser-based frontend for GDB";
+-    mainProgram = "gdbgui";
+-    homepage = "https://www.gdbgui.com/";
+-    license = lib.licenses.gpl3;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [
+-      yrashk
+-      dump_stack
+-    ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d88abc9ab02..95984ad974be 100644
+index 95984ad974be..dce50e901003 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -401,8 +401,6 @@ with pkgs;
+@@ -5480,8 +5480,6 @@ with pkgs;
+     haskellPackages.callPackage ../tools/misc/fffuu { }
+   );
  
-   dnf4 = python3Packages.callPackage ../development/python-modules/dnf4/wrapper.nix { };
- 
--  enochecker-test = callPackage ../development/tools/enochecker-test { };
+-  gdbgui = callPackage ../development/tools/misc/gdbgui { };
 -
-   inherit (gridlock) nyarr;
+   flex_2_5_35 = callPackage ../development/tools/parsing/flex/2.5.35.nix { };
+   flex = callPackage ../development/tools/parsing/flex { };
  
-   lshw-gui = lshw.override { withGUI = true; };
