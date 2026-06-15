@@ -1,63 +1,27 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asyncprawcore: 3.0.2 -> 4.0.0; python3Packages.asyncpraw: 7.8.1-unstable-2025-10-08 -> 8.0.1
-Date: Mon, 15 Jun 2026 13:26:34 +0000
-Message-ID: <531613.c4708401253@nixpkgs.nixlore.dev>
-In-Reply-To: <531613@nixpkgs.nixlore.dev>
-References: <531613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vazir-fonts: rename to vazirmatn and use installFonts hook
+Date: Mon, 15 Jun 2026 13:26:43 +0000
+Message-ID: <531957.rc3413809351@nixpkgs.nixlore.dev>
+In-Reply-To: <531957.rc3413804065@nixpkgs.nixlore.dev>
+References: <531957@nixpkgs.nixlore.dev> <531957.rc3413804065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531613#issuecomment-4708401253
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531957#discussion_r3413809351
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/va/vazirmatn/package.nix b/pkgs/by-name/va/vazirmatn/package.nix
+> @@ -2,34 +2,35 @@
+> [...]
+>    version = "33.003";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rastikerdar";
+> -    repo = "vazir-font";
+> -    rev = "v${version}";
+> +    repo = "vazirmatn";
+> +    rev = "v${finalAttrs.version}";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
-
-Command: `nixpkgs-review pr 531613`
-Commit: [`5ad07b37b891b55a4b8cc1569f0ab6a067a98fd8`](https://github.com/NixOS/nixpkgs/commit/5ad07b37b891b55a4b8cc1569f0ab6a067a98fd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ad07b37b891b55a4b8cc1569f0ab6a067a98fd8..pull/531613/head))
-Merge: [`f583a657e7309e13dfde82a64789c422f4e2ae17`](https://github.com/NixOS/nixpkgs/commit/f583a657e7309e13dfde82a64789c422f4e2ae17)
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/27548981356/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.asyncpraw
-- python313Packages.asyncprawcore
-- python314Packages.asyncpraw
-- python314Packages.asyncprawcore
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.asyncpraw
-- python313Packages.asyncprawcore
-- python314Packages.asyncpraw
-- python314Packages.asyncprawcore
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.asyncpraw
-- python313Packages.asyncprawcore
-- python314Packages.asyncpraw
-- python314Packages.asyncprawcore
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.asyncpraw
-- python313Packages.asyncprawcore
-- python314Packages.asyncpraw
-- python314Packages.asyncprawcore
+optional, but it'd be nice.
