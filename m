@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-06-07_->_23.0.0-unstable-2026-=E2=80=A6?=
-Date: Tue, 16 Jun 2026 12:17:01 +0000
-Message-ID: <532308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_git: 23.0.0-unstable-2026-06-07 -> 23.0.0-unstable-2026-06-14
+Date: Tue, 16 Jun 2026 12:17:02 +0000
+Message-ID: <532308.patch.16b0663b29ae@nixpkgs.nixlore.dev>
+In-Reply-To: <532308@nixpkgs.nixlore.dev>
+References: <532308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532308/commits/16b0663b29ae66ec09633aad9646b06c408bf73e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531877.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4d8211ff1d4239a9a59a6547ba3db4c005710759)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532308
-base-commit: c4b70dbcf6f3e64459280a1d7007c34f4c82d167
+ pkgs/development/compilers/llvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+index 969c736a70d1..88a0db6b77b9 100644
+--- a/pkgs/development/compilers/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/default.nix
+@@ -28,9 +28,9 @@ let
+     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
+     "22.1.5".officialRelease.sha256 = "sha256-eunfMOH+HVpefZJ+CG7hXDoM+pi6iYvHpD3DoSAsjoE=";
+     "23.0.0-git".gitRelease = {
+-      rev = "47ef7495ad781b742a0c4435ca72590d297ba8bf";
+-      rev-version = "23.0.0-unstable-2026-06-07";
+-      sha256 = "sha256-5x3wvNti/OCmdam0tUmkiiq/ONn23m4mcTh491hWLVA=";
++      rev = "625facd4375f6bfa5de501d0559bd262062e2dc3";
++      rev-version = "23.0.0-unstable-2026-06-14";
++      sha256 = "sha256-myNSe9+nBTd28BnEmq+Ysp0kiY6KtOJSmbnGjQgGxRI=";
+     };
+   }
+   // llvmVersions;
