@@ -1,44 +1,44 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OliveTin has a Concurrent Template Parsing Race Condition which Leads to Cross-Request Command Contamination
-Date: Tue, 16 Jun 2026 09:43:28 +0000
-Message-ID: <532256@nixpkgs.nixlore.dev>
+Subject: OliveTin: ValidateArgumentType API Endpoint Missing Authentication Allows Action and Argument Enumeration
+Date: Tue, 16 Jun 2026 09:43:30 +0000
+Message-ID: <532257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532257
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1929)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1930)
 
-## [CVE-2026-48708](https://nvd.nist.gov/vuln/detail/CVE-2026-48708)
+## [CVE-2026-48709](https://nvd.nist.gov/vuln/detail/CVE-2026-48709)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): High (H)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): High (H)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): None (N)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
+- Modified Confidentiality (MC): Low (L)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): High (H)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
 
-**OliveTin has a Concurrent Template Parsing Race Condition which Leads to Cross-Request Command Contamination**
-OliveTin gives access to predefined shell commands from a web interface. In versions 3000.0.0 and prior, the template engine uses a single shared text/template.Template instance (tpl package-level variable in service/internal/tpl/templates.go) across all goroutines. Every action execution calls tpl.Parse(source) followed by t.Execute() on this shared instance with no synchronization. When two or more actions execute concurrently (which is the normal case — each ExecRequest spawns a goroutine), a race condition occurs: one goroutine's Parse overwrites the template tree while another goroutine is calling Execute, causing cross-user command contamination, Go runtime panic, and incorrect command execution. This issue has been resolved in version 3000.13.0.
+**OliveTin: ValidateArgumentType API Endpoint Missing Authentication Allows Action and Argument Enumeration**
+OliveTin gives access to predefined shell commands from a web interface. In versions 3000.0.0 and prior, The ValidateArgumentType RPC endpoint in service/internal/api/api.go does not perform any authentication or authorization checks. Unlike all other data-returning API endpoints, it does not call auth.UserFromApiCall or checkDashboardAccess. When AuthRequireGuestsToLogin is enabled (the security-conscious configuration), this endpoint remains accessible to unauthenticated users and can be used as an oracle to enumerate valid action binding IDs and their argument configurations. This issue has been fixed in version 3000.13.0.
 
 ### References
 
-- [https://github.com/OliveTin/OliveTin/security/advisories/GHSA-7fq5-7wr8-rjwj](https://github.com/OliveTin/OliveTin/security/advisories/GHSA-7fq5-7wr8-rjwj) (`x_refsource_CONFIRM`)
+- [https://github.com/OliveTin/OliveTin/security/advisories/GHSA-f637-w7p2-m7fx](https://github.com/OliveTin/OliveTin/security/advisories/GHSA-f637-w7p2-m7fx) (`x_refsource_CONFIRM`)
 - [https://github.com/OliveTin/OliveTin/releases/tag/3000.13.0](https://github.com/OliveTin/OliveTin/releases/tag/3000.13.0) (`x_refsource_MISC`)
 
 ### Affected packages
@@ -55,4 +55,4 @@ Affected package maintainers: cc @Defelo
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/532256
+GitHub: https://github.com/NixOS/nixpkgs/issues/532257
