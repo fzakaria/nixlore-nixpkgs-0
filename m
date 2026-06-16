@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple64: fix strictDeps typo, enable __structuredAttrs
-Date: Tue, 16 Jun 2026 19:20:25 +0000
-Message-ID: <532424.c4722578866@nixpkgs.nixlore.dev>
-In-Reply-To: <532424@nixpkgs.nixlore.dev>
-References: <532424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.correctionlib: 2.8.0 -> 2.9.0
+Date: Tue, 16 Jun 2026 19:20:39 +0000
+Message-ID: <532368.merged.1781637639@nixpkgs.nixlore.dev>
+In-Reply-To: <532368@nixpkgs.nixlore.dev>
+References: <532368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532424#issuecomment-4722578866
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532368
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532424`
-Commit: `dc5302f4ea3147904cddc60c54ad49dd3be33590`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- simple64
+Merged into master as 37185f3c2d1aac679f1c9a0347e5690919d76d16.
