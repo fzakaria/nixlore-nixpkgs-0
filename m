@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 2.12.7 -> 3.0.3
-Date: Tue, 16 Jun 2026 17:14:17 +0000
-Message-ID: <532378.c4721376572@nixpkgs.nixlore.dev>
-In-Reply-To: <532378@nixpkgs.nixlore.dev>
-References: <532378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.22.5 -> 2.23.4
+Date: Tue, 16 Jun 2026 17:17:51 +0000
+Message-ID: <532366.c4721405824@nixpkgs.nixlore.dev>
+In-Reply-To: <532366@nixpkgs.nixlore.dev>
+References: <532366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532378#issuecomment-4721376572
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532366#issuecomment-4721405824
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532378`
-Commit: `ff602adfcab1f0a639e85a161bb5946f34f0c797`
+Command: `nixpkgs-review pr 532366 --package n8n.tests`
+Commit: `37d342ce6ff04bde43a92e25f11900a014581878`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- stats
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- stats
+- n8n.tests
