@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] appium-inspector: 2026.2.1 -> 2026.5.1
-Date: Tue, 16 Jun 2026 23:08:03 +0000
-Message-ID: <530623.c4724362875@nixpkgs.nixlore.dev>
-In-Reply-To: <530623@nixpkgs.nixlore.dev>
-References: <530623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shen-sbcl: 41 -> 41.1
+Date: Tue, 16 Jun 2026 23:11:00 +0000
+Message-ID: <531028.c4724376870@nixpkgs.nixlore.dev>
+In-Reply-To: <531028@nixpkgs.nixlore.dev>
+References: <531028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530623#issuecomment-4724362875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531028#issuecomment-4724376870
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 530623`
-Commit: `6fc09275e2e0e7c0206496dad8d6620f39421e3f`
+Command: `nixpkgs-review pr 531028`
+Commit: `1264e5d45027a6f1e1a87a689c8dca95e0908485`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- appium-inspector
+- shen-sbcl
