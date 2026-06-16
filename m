@@ -1,17 +1,27 @@
-From: "Azelphur" <Azelphur@users.noreply.github.com>
+From: "limwa" <limwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
-Date: Tue, 16 Jun 2026 19:12:28 +0000
-Message-ID: <522351.c4722497858@nixpkgs.nixlore.dev>
-In-Reply-To: <522351@nixpkgs.nixlore.dev>
-References: <522351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
+Date: Tue, 16 Jun 2026 22:59:15 +0000
+Message-ID: <522341.rc3424514001@nixpkgs.nixlore.dev>
+In-Reply-To: <522341.rc3388830603@nixpkgs.nixlore.dev>
+References: <522341@nixpkgs.nixlore.dev> <522341.rc3388830603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#issuecomment-4722497858
-X-GitHub-Login: Azelphur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#discussion_r3424514001
+X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just fyi, looks like no longer builds because of some changes made here: https://github.com/NixOS/nixpkgs/commit/57076ba5390b6f7a06c142f62e829870d492f7cd
+> diff --git a/nixos/tests/systemd-xdg-autostart.nix b/nixos/tests/systemd-xdg-autostart.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  testScript = ''
+> +    start_all()
+> +
+> +    machine.wait_for_unit("multi-user.target")
+> +
+> +    machine.systemctl("start run-xdg-autostart.target", user="${user}")
+> +    machine.wait_for_file("/tmp/test-ran-successfully", timeout=60)
+> +  '';
 
-Excited for this to get merged, thanks for packaging it :)
+Okay, I've added the test as `nixosTests.systemd-xdg-autostart.disabled`! Thank you for the suggestion.
