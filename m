@@ -1,34 +1,23 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fraggerfox" <fraggerfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] portmaster: init at 2.2.1; nixos/portmaster: init
-Date: Sat, 13 Jun 2026 21:35:51 +0000
-Message-ID: <442904.rc3408640471@nixpkgs.nixlore.dev>
-In-Reply-To: <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
-References: <442904@nixpkgs.nixlore.dev> <442904.patch.1191021a7a48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yopass: init at 14.2.0
+Date: Tue, 16 Jun 2026 07:30:01 +0000
+Message-ID: <442730.c4716044040@nixpkgs.nixlore.dev>
+In-Reply-To: <442730@nixpkgs.nixlore.dev>
+References: <442730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442904#discussion_r3408640471
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442730#issuecomment-4716044040
+X-GitHub-Login: fraggerfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/portmaster.nix b/nixos/modules/services/networking/portmaster.nix
-> @@ -0,0 +1,759 @@
-> [...]
-> +        description = "How to match the fingerprint value: `equals` for exact string match, `regex` for regular expression match.";
-> +      };
-> +      value = mkOption {
-> +        type = nonEmptyStringType;
-> +        description = "The value to match against.";
-> +      };
-> +    };
-> +  };
+> I appreciate the comments, I think they should all be resolved now. Thanks!
 
-The `env` type is missing. Example:
-```yaml
-fingerprints:
-    - type: env
-      key: CHROME_DESKTOP
-      operation: equals
-      value: vesktop.desktop
-```
+@ivarmedi apologies for the very delayed reply, would you still be interested to tend to this PR? If so
+- Can you bump the version to `14.2.0`?
+- Run `nixpkgs-review`  and post the result?
+
+If things look good, we can merge this and we can also follow up with `nixos/modules/services` so that one can configure and host `yopass` using `nix`.
+
+cc: @Lassulus
