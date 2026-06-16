@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.warrant: migrate to pyproject
-Date: Tue, 16 Jun 2026 16:08:23 +0000
-Message-ID: <532301.r4508215311@nixpkgs.nixlore.dev>
-In-Reply-To: <532301@nixpkgs.nixlore.dev>
-References: <532301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-text: 1.10.2 -> 1.10.3
+Date: Tue, 16 Jun 2026 16:09:29 +0000
+Message-ID: <532349.merged.1781626169@nixpkgs.nixlore.dev>
+In-Reply-To: <532349@nixpkgs.nixlore.dev>
+References: <532349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532301#pullrequestreview-4508215311
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532349
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into master as 0581cabca5829b7bbf4272f65e1c72cbd259e244.
