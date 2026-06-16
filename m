@@ -1,54 +1,72 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {pkgs,nixos}/README: document commit convention for drop
-Date: Tue, 16 Jun 2026 22:50:56 +0000
-Message-ID: <532485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {pkgs,nixos}/README: document commit convention for drop
+Date: Tue, 16 Jun 2026 22:50:57 +0000
+Message-ID: <532485.patch.878cfa8d4be9@nixpkgs.nixlore.dev>
+In-Reply-To: <532485@nixpkgs.nixlore.dev>
+References: <532485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532485/commits/878cfa8d4be9e8b23e49d03bf24c6ebfb64324a6
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-| Domain   | Window          | `: drop` | `: remove` | drop share |
-| -------- | --------------- | -------: | ---------: | ---------: |
-| Packages | 2 mo (PR-level) |      117 |          9 |       ~93% |
-| Modules | 6 mo            |        9 |          2 |       ~82% |
-| Modules | 12 mo           |       21 |          4 |       ~84% |
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532485
-base-commit: 4061f1bf71710853c64e98c08e5d1c1c5fb7ff0b
+ nixos/README.md | 5 ++++-
+ pkgs/README.md  | 5 +++--
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/README.md b/nixos/README.md
+index 2d166c0c18b0..8bf0ea5e1c50 100644
+--- a/nixos/README.md
++++ b/nixos/README.md
+@@ -15,7 +15,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
+ - Format the commit messages in the following way:
+ 
+   ```
+-  nixos/(module): (init module | add setting | refactor | etc)
++  nixos/(module): (init module | drop | add setting | refactor | `your message`)
+ 
+   (Motivation for change. Link to release notes. Additional information.)
+   ```
+@@ -28,6 +28,9 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
+   * nixos/nginx: refactor config generation
+ 
+     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
++  * nixos/matrix: drop
++
++    Unmaintained upstream since 2022, package fails to build with gcc 15
+ 
+ ## Reviewing contributions
+ 
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 5578e8df3a96..2de10de358eb 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -175,7 +175,7 @@ To add a package to Nixpkgs:
+ - Format the commit messages in the following way:
+ 
+   ```
+-  (pkg-name): (from -> to | init at version | refactor | etc)
++  (pkg-name): (from -> to | init at `version` | drop | refactor | `your message`)
+ 
+   (Motivation for change. Link to release notes. Additional information.)
+   ```
+@@ -183,6 +183,7 @@ To add a package to Nixpkgs:
+   Examples:
+ 
+   * nginx: init at 2.0.1
++  * hello: drop
+   * firefox: 54.0.1 -> 55.0
+ 
+     https://www.mozilla.org/en-US/firefox/55.0/releasenotes/
+@@ -715,7 +716,7 @@ We use jbidwatcher as an example for a discontinued project here.
+     Example commit message:
+ 
+     ```
+-    jbidwatcher: remove
++    jbidwatcher: drop
+ 
+     project was discontinued in march 2021. the program does not work anymore because ebay changed the login.
+ 
