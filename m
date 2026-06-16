@@ -1,17 +1,15 @@
-From: "573" <573@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diffutils: enableParallelBuilding
-Date: Mon, 15 Jun 2026 07:40:43 +0000
-Message-ID: <530048.c4705648260@nixpkgs.nixlore.dev>
-In-Reply-To: <530048@nixpkgs.nixlore.dev>
-References: <530048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
+Date: Tue, 16 Jun 2026 17:09:58 +0000
+Message-ID: <530025.c4721343034@nixpkgs.nixlore.dev>
+In-Reply-To: <530025@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530048#issuecomment-4705648260
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#issuecomment-4721343034
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah. Its a `nix` thing. I just don't think there's anyone who's interested in working on it. Plus it's a hard problem to work on.
-
-Does `nix` thing in this context mean, some or newer versions of `nix` do not encounter the issue ?
+I've gone through the plugins and updated them to their latest versions. Still don't have a way to test them (other than the ones that I personally use) beyond the fact that the derivation builds.
