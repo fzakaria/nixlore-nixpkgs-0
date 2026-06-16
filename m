@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdm: 2.26.6 -> 2.26.8
-Date: Mon, 15 Jun 2026 06:33:13 +0000
-Message-ID: <513116.closed.1781505193@nixpkgs.nixlore.dev>
-In-Reply-To: <513116@nixpkgs.nixlore.dev>
-References: <513116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [25.11] zellij: 0.43.1 -> 0.44.1
+Date: Tue, 16 Jun 2026 13:33:23 +0000
+Message-ID: <513117.closed.1781616803@nixpkgs.nixlore.dev>
+In-Reply-To: <513117@nixpkgs.nixlore.dev>
+References: <513117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513117
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
