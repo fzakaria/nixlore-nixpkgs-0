@@ -1,27 +1,35 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AriaNg: fix build failure
-Date: Tue, 16 Jun 2026 05:17:09 +0000
-Message-ID: <529998.rc3418295801@nixpkgs.nixlore.dev>
-In-Reply-To: <529998.rc3410367676@nixpkgs.nixlore.dev>
-References: <529998@nixpkgs.nixlore.dev> <529998.rc3410367676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alps: 2022-10-18 -> 1
+Date: Tue, 16 Jun 2026 06:46:47 +0000
+Message-ID: <529858.c4715742958@nixpkgs.nixlore.dev>
+In-Reply-To: <529858@nixpkgs.nixlore.dev>
+References: <529858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529998#discussion_r3418295801
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858#issuecomment-4715742958
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/ariang/package.nix b/pkgs/by-name/ar/ariang/package.nix
-> @@ -19,7 +20,20 @@ buildNpmPackage rec {
-> [...]
->    };
->  
-> -  npmDepsHash = "sha256-kxoSEdM8H7M9s6U2dtCdfuvqVROEk35jAkO7MgyVVRg=";
-> +  patches = [
-> +    # https://github.com/mayswind/AriaNg/pull/826
-> +    (fetchpatch {
-> +      name = "fix-package-lock.patch";
-> +      url = "https://github.com/mayswind/AriaNg/commit/7d0538b3e139bc6c56f8bc76d5f0d3d0485cbd01.patch";
+Log output from `aarch64-linux` build:
 
-That is correct: https://github.com/NixOS/nixpkgs/tree/master/pkgs#vendoring-patches
+```
+error: Cannot build '/nix/store/lnp8b1rvds6qh468x1g45qc80znw3kb1-vm-test-run-alps.drv'.
+       Reason: missing system features
+       Required features: {kvm, nixos-test}
+       Available features: {benchmark, big-parallel, nixos-test, uid-range}
+error: Cannot build '/nix/store/nb3y102z1dic500x2pbqmbdqn4h0l87l-review-shell.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/ak4q69p4wl4prm9b2hm2ia45g0b6w0c9-review-shell
+error: Build failed due to failed dependency
+1 package failed to build:
+alps.tests.alps
+
+got build log for '/nix/store/71icmrh145yxy04bzh0z8avaz03mv3cq-alps-1.drv^*' from 'daemon'
+error: build log of '/nix/store/lnp8b1rvds6qh468x1g45qc80znw3kb1-vm-test-run-alps.drv^*' is not available
+
+```
+
+@Prince213 , are you able to check [this](https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27253889802/job/80483970254#step:6:1887) ?
