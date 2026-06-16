@@ -1,61 +1,56 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprland: 0.55.2 -> 0.55.3
-Date: Tue, 16 Jun 2026 01:56:34 +0000
-Message-ID: <532160.patch.140c895ce5ab@nixpkgs.nixlore.dev>
-In-Reply-To: <532160@nixpkgs.nixlore.dev>
-References: <532160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmstate: fix install logic to not do a rebuild
+Date: Tue, 16 Jun 2026 01:57:56 +0000
+Message-ID: <532161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532160/commits/140c895ce5abdd11d60fb5595e7a372db3eba9c3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532161
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hyprwm/hyprland/compare/v0.55.2...v0.55.3
+Discovered some issues while working on https://github.com/NixOS/nixpkgs/pull/532152
 
-Changelog: https://github.com/hyprwm/Hyprland/releases/tag/v0.55.3
-(cherry picked from commit 94fe78dfcc3704a96707b2137cd4bf79fb88afef)
+Firstly, I moved the install logic into `installPhase`, because previously `cargoInstallHook` still ran even though the `Makefile` would handle installing the main binary and the `.so` and `.a` files.
+
+Secondly, I edited the `Makefile` so that it actually detects the binaries built by `cargoBuildHook`, so that it doesn't try to rebuild the app in the expected location.
+
+The other solution would have been to get rid of `cargoBuildHook` entirely and *just* run `make install`. This would've meant that everything would be done in the `installPhase`, even the building. I'd rather avoid that so I did what I did. It would be cleaner, though.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/hy/hyprland/info.json   | 10 +++++-----
- pkgs/by-name/hy/hyprland/package.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/hy/hyprland/info.json b/pkgs/by-name/hy/hyprland/info.json
-index c98e8ffb220e..82987690e8b5 100644
---- a/pkgs/by-name/hy/hyprland/info.json
-+++ b/pkgs/by-name/hy/hyprland/info.json
-@@ -1,7 +1,7 @@
- {
--  "branch": "v0.55.2-b",
--  "commit_hash": "39d7e209c79d451efab1b21151d5938289da838d",
--  "commit_message": "version: bump to 0.55.2",
--  "date": "2026-05-16",
--  "tag": "v0.55.2"
-+  "branch": "v0.55.3-b",
-+  "commit_hash": "fe5fe79a29ac3adaf3e75560b2f4b7a6d58b31c9",
-+  "commit_message": "[gha] Nix: update inputs",
-+  "date": "2026-06-07",
-+  "tag": "v0.55.3"
- }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index c8253c178cf7..016902c9a300 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -83,14 +83,14 @@ let
- in
- customStdenv.mkDerivation (finalAttrs: {
-   pname = "hyprland" + optionalString debug "-debug";
--  version = "0.55.2";
-+  version = "0.55.3";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprland";
-     fetchSubmodules = true;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RuXKYFqd+yr9ppkbRzq07Jt0IgiNa8nCpyfoBElpSDY=";
-+    hash = "sha256-g3kzroSoipkMXv5wJWVYQDL+gI1qRJ7UhOrUzyTk9Zs=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/532161
+base-commit: 5a21d1bfeeeeba343204117aad149718eb3d235f
