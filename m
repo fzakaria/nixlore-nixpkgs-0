@@ -1,31 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 16 Jun 2026 14:35:51 +0000
-Message-ID: <531657.rc3421602669@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.rc3421355328@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.rc3421355328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-initrd: skip activation when init= is not a NixOS system
+Date: Tue, 16 Jun 2026 14:35:59 +0000
+Message-ID: <532008.c4719937744@nixpkgs.nixlore.dev>
+In-Reply-To: <532008@nixpkgs.nixlore.dev>
+References: <532008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421602669
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532008#issuecomment-4719937744
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/pnpm-cache-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-cache/pnpm-cache-config-hook.sh
-> @@ -0,0 +1,77 @@
-> [...]
-> +    runHook prePnpmInstall
-> +
-> +    echo "Final pnpm config:"
-> +    pnpm config list
-> +    echo
-> +
-> +    if ! pnpm install \
-> +        --reporter append-only \
+> Can you extend the test to test both the nixos-init and the current approach?
 
-As you saw in the docs, this use case is covered by `pnpmInstallFlags`.
-
-I don't see too much value in `pnpmWorkspaces`, especially when using [pnpm's more advanced filtering](https://pnpm.io/filtering) it can look a little weird.
-
-Apart from that, the name `pnpmWorkspaces` isn't quite accurate as the root of the pnpm project is the workspace, where as members of it are just called packages in pnpm. `pnpmPackages` sounds too ambiguous to me.
+I extended the tests and found out that some logic in nixos-init and etc-overlay needed to be changed.
