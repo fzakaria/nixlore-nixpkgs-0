@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] qbittorrent-nox: 5.2.1 -> 5.2.2
-Date: Tue, 16 Jun 2026 14:08:59 +0000
-Message-ID: <532336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbittorrent-nox: 5.2.1 -> 5.2.2
+Date: Tue, 16 Jun 2026 14:09:00 +0000
+Message-ID: <532336.patch.a948bead33ba@nixpkgs.nixlore.dev>
+In-Reply-To: <532336@nixpkgs.nixlore.dev>
+References: <532336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532336/commits/a948bead33babb75a6775db61dd1752834073c22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532239.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5b932f07cf97e731583e540dc2b0c03bc356202d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532336
-base-commit: 1d92060175b76bf5b7d8a1d5d1d924e31ef76ff8
+ pkgs/by-name/qb/qbittorrent/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
+index 7d21ed81972b..671e1d0e3d2b 100644
+--- a/pkgs/by-name/qb/qbittorrent/package.nix
++++ b/pkgs/by-name/qb/qbittorrent/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
+-  version = "5.2.1";
++  version = "5.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "qbittorrent";
+     repo = "qBittorrent";
+     rev = "release-${finalAttrs.version}";
+-    hash = "sha256-xC0XCVbshs4rtfLoJKKp0+IeSN2SRg7J5G504TcXFPI=";
++    hash = "sha256-5lGv1ajuDE/DTqUbnVeRRBcXntrzn6bs72mZbQMf7Fc=";
+   };
+ 
+   nativeBuildInputs = [
