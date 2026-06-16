@@ -1,24 +1,26 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] fetchPnpmCache: init
-Date: Tue, 16 Jun 2026 17:59:10 +0000
-Message-ID: <531657.rc3422917259@nixpkgs.nixlore.dev>
-In-Reply-To: <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
-References: <531657@nixpkgs.nixlore.dev> <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 18:01:34 +0000
+Message-ID: <531657.rc3422932208@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.r4508981749@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.r4508981749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422917259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422932208
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2911,6 +2911,11 @@ with pkgs;
->      pnpmConfigHook
->      ;
->  
-> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
-> +    fetchPnpmCache
-> +    pnpmCacheConfigHook
+> diff --git a/pkgs/by-name/pn/pnpm-fetch-cache/src/registry.ts b/pkgs/by-name/pn/pnpm-fetch-cache/src/registry.ts
+> @@ -0,0 +1,38 @@
+> +import { getLogger } from '@logtape/logtape'
+> +import { removeSuffix } from '@pnpm/deps.path'
+> +
+> +const logger = getLogger(['pnpm-fetch-cache', 'index'])
+> +
+> +export const defaultRegistry = 'https://registry.npmjs.org' as const
+> +
+> +const namePattern = /^(@?[^@/]+(?:\/([^@/]+))?)@(.+)$/
 
-I think this should probably go in `by-name`
+Good to give an example of what this regex is extracting data from. Cause it's just a blob of characters here, not sure what it's supposed to do.
