@@ -1,23 +1,29 @@
-From: "kmittman" <kmittman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_13_3.cccl: init at 13.3.3.3.1; cudaPackages_13_3.cuda_cccl: alias to cccl
-Date: Tue, 16 Jun 2026 03:49:13 +0000
-Message-ID: <528773.rc3417985751@nixpkgs.nixlore.dev>
-In-Reply-To: <528773.rc3399636636@nixpkgs.nixlore.dev>
-References: <528773@nixpkgs.nixlore.dev> <528773.rc3399636636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] slimevr: 18.2.0 -> 20.1.0
+Date: Tue, 16 Jun 2026 04:00:37 +0000
+Message-ID: <528943.c4714779898@nixpkgs.nixlore.dev>
+In-Reply-To: <528943@nixpkgs.nixlore.dev>
+References: <528943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528773#discussion_r3417985751
-X-GitHub-Login: kmittman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528943#issuecomment-4714779898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/packages/cccl.nix b/pkgs/development/cuda-modules/packages/cccl.nix
-> @@ -7,7 +7,7 @@
->  }:
->  buildRedist {
->    redistName = "cuda";
-> -  pname = "cuda_cccl";
-> +  pname = if cudaAtLeast "13.3" then "cccl" else "cuda_cccl";
+@loucass003 wants to merge this PR.
 
-We should discuss this one further but it'll have to wait for next week
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: loucass003 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: loucass003 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
