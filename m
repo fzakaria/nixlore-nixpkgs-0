@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 5.1.1 -> 5.2.0
-Date: Tue, 16 Jun 2026 09:37:26 +0000
-Message-ID: <529833.merged.1781602646@nixpkgs.nixlore.dev>
-In-Reply-To: <529833@nixpkgs.nixlore.dev>
-References: <529833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alps: 2022-10-18 -> 1
+Date: Tue, 16 Jun 2026 10:05:04 +0000
+Message-ID: <529858.c4717337634@nixpkgs.nixlore.dev>
+In-Reply-To: <529858@nixpkgs.nixlore.dev>
+References: <529858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529833
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858#issuecomment-4717337634
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef9bbd324a28dd75abc2052dd5e80b38c73e9921.
+This seems to be normal as aarch64-linux runners doesn't support KVM out of the box.  There are other similar cases like https://github.com/NixOS/nixpkgs/pull/509812.
