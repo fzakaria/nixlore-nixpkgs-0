@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
-Date: Tue, 16 Jun 2026 20:29:32 +0000
-Message-ID: <530537.rc3423832260@nixpkgs.nixlore.dev>
-In-Reply-To: <530537.patch.7306d692f3c4@nixpkgs.nixlore.dev>
-References: <530537@nixpkgs.nixlore.dev> <530537.patch.7306d692f3c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hackernews-tui: init at 0.13.5
+Date: Tue, 16 Jun 2026 20:30:42 +0000
+Message-ID: <530204.merged.1781641842@nixpkgs.nixlore.dev>
+In-Reply-To: <530204@nixpkgs.nixlore.dev>
+References: <530204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#discussion_r3423832260
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530204
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mumble/package.nix b/pkgs/by-name/mu/mumble/package.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +      "-D Ice_SLICE_DIR=${lib.getDev zeroc-ice}/share/ice/slice"
-> +    ]
-> +  )
-> +  ++ lib.optionals isOverlay [
-> +    "-D server=OFF"
-> +    "-D client=OFF"
-> +    "-D overlay=ON"
-> +  ];
-
-Same
+Merged into master as ed04c7bdd2e371c44102b2e79ba851bbbd8e9ebd.
