@@ -1,15 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] silver-searcher-ng: Bring back silver-searcher with PCRE2 support
-Date: Tue, 16 Jun 2026 18:35:14 +0000
-Message-ID: <530882.merged.1781634914@nixpkgs.nixlore.dev>
-In-Reply-To: <530882@nixpkgs.nixlore.dev>
-References: <530882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cp2k: fix rocm support
+Date: Tue, 16 Jun 2026 21:35:27 +0000
+Message-ID: <530635.merged.1781645727@nixpkgs.nixlore.dev>
+In-Reply-To: <530635@nixpkgs.nixlore.dev>
+References: <530635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530882
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530635
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f54f022fc2acbe329c5a32555d577b8695569a.
+Merged into master as bdc60ed90f33b2eb9c41051ba6d336f1f91cfb7f.
