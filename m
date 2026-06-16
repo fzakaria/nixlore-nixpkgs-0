@@ -1,53 +1,65 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wiffi: modernize
-Date: Tue, 16 Jun 2026 13:54:04 +0000
-Message-ID: <532333.patch.e4c56a27798f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wiffi: migrate to pyproject
+Date: Tue, 16 Jun 2026 14:01:26 +0000
+Message-ID: <532333.c4719589933@nixpkgs.nixlore.dev>
 In-Reply-To: <532333@nixpkgs.nixlore.dev>
 References: <532333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532333/commits/e4c56a27798f111ec98ec789b036a7a9852cae6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532333#issuecomment-4719589933
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wiffi/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/wiffi/default.nix b/pkgs/development/python-modules/wiffi/default.nix
-index ff2d6025069d..929f2ec335f7 100644
---- a/pkgs/development/python-modules/wiffi/default.nix
-+++ b/pkgs/development/python-modules/wiffi/default.nix
-@@ -6,15 +6,17 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "wiffi";
-   version = "1.1.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "mampfes";
-     repo = "python-wiffi";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-pnbzJxq8K947Yg54LysPPho6IRKf0cc+szTETgyzFao=";
-   };
- 
-@@ -30,8 +32,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module to interface with STALL WIFFI devices";
-     homepage = "https://github.com/mampfes/python-wiffi";
--    changelog = "https://github.com/mampfes/python-wiffi/blob/${version}/HISTORY.md";
-+    changelog = "https://github.com/mampfes/python-wiffi/blob/${finalAttrs.version}/HISTORY.md";
-     license = with lib.licenses; [ mit ];
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532333`
+Commit: [`e4c56a27798f111ec98ec789b036a7a9852cae6b`](https://github.com/NixOS/nixpkgs/commit/e4c56a27798f111ec98ec789b036a7a9852cae6b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e4c56a27798f111ec98ec789b036a7a9852cae6b..pull/532333/head))
+Merge: [`ef5470b4c6d8b59660cdea0077e4a3e2bc86fb59`](https://github.com/NixOS/nixpkgs/commit/ef5470b4c6d8b59660cdea0077e4a3e2bc86fb59)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27622621765
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.wiffi
+- python313Packages.wiffi.dist
+- python314Packages.wiffi
+- python314Packages.wiffi.dist
+- tests.home-assistant-components.wiffi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.wiffi
+- python313Packages.wiffi.dist
+- python314Packages.wiffi
+- python314Packages.wiffi.dist
+- tests.home-assistant-components.wiffi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.wiffi
+- python313Packages.wiffi.dist
+- python314Packages.wiffi
+- python314Packages.wiffi.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.wiffi
+- python313Packages.wiffi.dist
+- python314Packages.wiffi
+- python314Packages.wiffi.dist
