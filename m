@@ -1,27 +1,24 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.deap: migrate to pyproject, enable __structuredAttrs, use finalAttrs, 1.4.3 -> 1.4.4
-Date: Tue, 16 Jun 2026 20:46:53 +0000
-Message-ID: <532326.rc3423933831@nixpkgs.nixlore.dev>
-In-Reply-To: <532326.patch.7b33a17b224f@nixpkgs.nixlore.dev>
-References: <532326@nixpkgs.nixlore.dev> <532326.patch.7b33a17b224f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] n8n: 2.23.4 -> 2.25.7
+Date: Tue, 16 Jun 2026 20:47:26 +0000
+Message-ID: <532463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532326#discussion_r3423933831
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532463
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deap/default.nix b/pkgs/development/python-modules/deap/default.nix
-> @@ -2,25 +2,33 @@
-> [...]
-> +  pyproject = true;
-> +
-> +  __structuredAttrs = true;
->  
->    src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-fJcIj7BYNb3CVb7EdcsOd43itD5Ey++/K81lWu7IZf0=";
-> +    inherit (finalAttrs) pname version;
+Bot-based backport to `release-26.05`, triggered by a label in #532288.
 
-Let’s not inherit `pname`. See #277994
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532463
+base-commit: 280da17ce4f4e7818308004af3fbf3561e1288e6
