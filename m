@@ -1,159 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] cai: init at 1.1.5-unstable-2026-06-05
-Date: Tue, 16 Jun 2026 10:22:12 +0000
-Message-ID: <532277.patch.2b8a1f0842fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.opentelemetry-instrumentation: migrate to finalAttrs
+Date: Tue, 16 Jun 2026 10:22:13 +0000
+Message-ID: <532277.patch.de1c0631189f@nixpkgs.nixlore.dev>
 In-Reply-To: <532277@nixpkgs.nixlore.dev>
 References: <532277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/2b8a1f0842fbccebf45a016f96561853161c03cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/de1c0631189ff3c2455de84dab9d5c6af2f5811b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Framework for AI Security
-
-https://github.com/aliasrobotics/cai
 ---
- pkgs/by-name/ca/cai/package.nix | 131 ++++++++++++++++++++++++++++++++
- 1 file changed, 131 insertions(+)
- create mode 100644 pkgs/by-name/ca/cai/package.nix
+ .../opentelemetry-instrumentation/default.nix          | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cai/package.nix b/pkgs/by-name/ca/cai/package.nix
-new file mode 100644
-index 000000000000..2bc457a2ccfd
---- /dev/null
-+++ b/pkgs/by-name/ca/cai/package.nix
-@@ -0,0 +1,131 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "cai";
-+  version = "1.1.5-unstable-2026-06-05";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "aliasrobotics";
-+    repo = "cai";
-+    rev = "1c79507140845d0c57455e3b623e489680fd80e8";
-+    hash = "sha256-LcU9GoUulpeAaaBZr2Mg/C+UmjZ74UL+SGqdB0P9JtA=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "cryptography"
-+    "dotenv"
-+    "openinference-instrumentation-openai"
-+    "pypdf2"
-+  ];
-+
-+  pythonRelaxDeps = [ "openai" ];
-+
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  dependencies = with python3Packages; [
-+    cryptography
-+    curl-cffi
-+    dnspython
-+    docker
-+    fastapi
-+    flask
-+    folium
-+    graphviz
-+    griffe
-+    litellm
-+    mako
-+    matplotlib
-+    mcp
-+    mkdocs
-+    mkdocs-material
-+    nest-asyncio
-+    networkx
-+    numpy
-+    numpy
-+    openai
-+    openinference-instrumentation-openai
-+    pandas
-+    paramiko
-+    prompt-toolkit
-+    pydantic
-+    pypdf
-+    python-dotenv
-+    questionary
-+    requests
-+    rich
-+    textual
-+    trafilatura
-+    types-requests
-+    typing-extensions
-+    wasabi
-+    websockets
-+  ];
-+
-+  nativeInstallCheckInputs = with python3Packages; [
-+    inline-snapshot
-+    litellm
-+    pytest-asyncio
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pythonImportsCheck = [ "cai" ];
-+
-+  disabledTestPaths = [
-+    # Exclude examples
-+    "examples/"
-+    # API key is required
-+    "tests/agents/test_agent_inference.py"
-+    "tests/agents/test_agent_one_tool.py"
-+    "tests/agents/test_blue_teamer_gctr.py"
-+    "tests/api/test_api.py"
-+    "tests/cli/test_cli_headless_cancellation.py"
-+    "tests/commands/"
-+    "tests/integration/"
-+    "tests/refusals/"
-+    "tests/test_unified_pattern.py"
-+    "tools/tpm_test.py"
-+    # openai 2.x API changes
-+    "tests/cli/test_cli_streaming.py"
-+    "tests/core/test_openai_chatcompletions.py"
-+    "tests/core/test_openai_chatcompletions_stream.py"
-+    "tests/mcp/test_runner_calls_mcp.py"
-+    "tests/tracing/test_agent_tracing.py"
-+    "tests/tracing/test_responses_tracing.py"
-+    "tests/tracing/test_tracing.py"
-+    "tests/tracing/test_tracing_errors.py"
-+    "tests/tracing/test_tracing_errors_streamed.py"
-+    "tests/voice/test_workflow.py"
-+    # Missing symbols (version mismatch)
-+    "tests/core/test_auto_compact.py"
-+    "tests/core/test_context_optimization.py"
-+    # Probing the live interpreter outside sandbox
-+    "tests/continuous_ops/test_wizard_worker_python_bin.py"
-+    # Tests requires live CTF infrastructure
-+    "tests/ctfs/test_ctf.py"
-+    # Other error
-+    "tests/test_cli_print_deduplication.py"
-+    "tests/tools/test_output_tool.py"
-+    "tests/util/test_wait_hints_compact.py"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Framework for AI Security";
-+    homepage = "https://github.com/aliasrobotics/cai";
-+    changelog = "https://github.com/aliasrobotics/cai/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "cai";
-+  };
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+index 80c5e8536de1..d8534e95f7f5 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+@@ -10,7 +10,7 @@
+   wrapt,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "opentelemetry-instrumentation";
+   version = "0.55b0";
+   pyproject = true;
+@@ -19,11 +19,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "open-telemetry";
+     repo = "opentelemetry-python-contrib";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-UM9ezCh3TVwyj257O0rvTCIgfrddobWcVIgJmBUj/Vo=";
+   };
+ 
+-  sourceRoot = "${src.name}/opentelemetry-instrumentation";
++  sourceRoot = "${finalAttrs.src.name}/opentelemetry-instrumentation";
+ 
+   build-system = [ hatchling ];
+ 
+@@ -53,8 +53,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Instrumentation Tools & Auto Instrumentation for OpenTelemetry Python";
+     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/opentelemetry-instrumentation";
+-    changelog = "https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/v${version}";
++    changelog = "https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.natsukium ];
+   };
+-}
 +})
