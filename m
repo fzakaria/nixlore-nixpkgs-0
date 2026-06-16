@@ -1,24 +1,27 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/netbox: uplift
-Date: Tue, 16 Jun 2026 21:01:13 +0000
-Message-ID: <531455.r4510194733@nixpkgs.nixlore.dev>
-In-Reply-To: <531455@nixpkgs.nixlore.dev>
-References: <531455@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 21:01:28 +0000
+Message-ID: <531455.rc3424009738@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.rc3415819816@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.rc3415819816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#pullrequestreview-4510194733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3424009738
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks a lot for this, lots of much needed improvements.
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -364,59 +642,54 @@ in
+> [...]
+> +                "${cfg.bind}"
+> +                "--pythonpath"
+> +                "${finalPackage}/opt/netbox/netbox"
+> +              ]
+> +              ++ cfg.gunicornArgs
+> +            );
+>              PrivateTmp = true;
+> +            RuntimeDirectory = "netbox";
 
-I'm having trouble understanding your "fix extra config merging" commit, how is the secret management code never applied? I checked the `configuration.py` generated from the `netbox_4_5` test, and it does load the secrets.
-
-Could you write a summary of your changes in the NixOS release notes (including the change that NetBox now listens on a UNIX socket by default)? I think folks would be happy to be notified of the changes.
-
-There is a typo in your commit: `nixos/nextcloud: allow opt-out from local postgres and redis`
-The scope should be `nixos/netbox: ...`.
-
-Otherwise, I quite the changes you're bringing.
+That is better for security, so I'm all for it, but if we do this, we should document that reverse proxies must be part of the `netbox` group to be able to access the default NetBox UNIX socket.
