@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] strace: 7.0 -> 7.1
-Date: Tue, 16 Jun 2026 12:19:39 +0000
-Message-ID: <532311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 7.0 -> 7.1
+Date: Tue, 16 Jun 2026 12:19:40 +0000
+Message-ID: <532311.patch.dca378dd6bfd@nixpkgs.nixlore.dev>
+In-Reply-To: <532311@nixpkgs.nixlore.dev>
+References: <532311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532311/commits/dca378dd6bfdf1d50a93172ba85f724c93018db5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532086.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+ChangeLog: https://github.com/strace/strace/releases/tag/v7.1
+(cherry picked from commit 33986e15ea67894604ea5ff677844bdddda70dcc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532311
-base-commit: 05180b245907cc134cc543fdaf7b2b37939571df
+ pkgs/by-name/st/strace/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
+index 86f8b0fa4c42..77345bd6a3ae 100644
+--- a/pkgs/by-name/st/strace/package.nix
++++ b/pkgs/by-name/st/strace/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "strace";
+-  version = "7.0";
++  version = "7.1";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-bJJBm+Py7FYLMXKKRlIhfFmGTIZCunsbN3GxsBOtB0s=";
++    hash = "sha256-gXQ+zypbRBhrL1A4r9yL7aflxwrtFbT7+8xuns4kSQ8=";
+   };
+ 
+   separateDebugInfo = true;
