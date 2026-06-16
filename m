@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 26.3.12.3-lts -> 26.3.13.31-lts
-Date: Tue, 16 Jun 2026 15:52:21 +0000
-Message-ID: <532163.c4720683532@nixpkgs.nixlore.dev>
-In-Reply-To: <532163@nixpkgs.nixlore.dev>
-References: <532163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl: 1.36.1 -> 1.36.2
+Date: Tue, 16 Jun 2026 15:52:22 +0000
+Message-ID: <532127.c4720683733@nixpkgs.nixlore.dev>
+In-Reply-To: <532127@nixpkgs.nixlore.dev>
+References: <532127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532163#issuecomment-4720683532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532127#issuecomment-4720683733
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thevar1able wants to merge this PR.
+@johanot wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thevar1able is a maintainer of all touched packages on the master branch.
+- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: johanot is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
