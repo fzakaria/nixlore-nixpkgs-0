@@ -1,33 +1,24 @@
-From: "Rebecca Turner" <rebeccat@mercury.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.git-revise: Remove redundant `rec`
-Date: Tue, 16 Jun 2026 17:42:12 +0000
-Message-ID: <532390.patch.96402cbd9bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <532390@nixpkgs.nixlore.dev>
-References: <532390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.ansible: 13.6.0 -> 13.7.0
+Date: Tue, 16 Jun 2026 17:42:49 +0000
+Message-ID: <532391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532390/commits/96402cbd9bbf1d49e0ab0665fa4cae44a3d69b41
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After pointing the `meta.changelog` attr to the `CHANGELOG.md` on
-`main`, the `rec` isn't used for anything.
----
- pkgs/development/python-modules/git-revise/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523543.
 
-diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-index afd01dcad68c..12cc6f7e715a 100644
---- a/pkgs/development/python-modules/git-revise/default.nix
-+++ b/pkgs/development/python-modules/git-revise/default.nix
-@@ -8,7 +8,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "git-revise";
-   version = "0.7.0-unstable-2025-01-28";
-   format = "setuptools";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532391
+base-commit: 081f99d3c9e5c0adfd3f7a3b84bf8e28a5185be2
