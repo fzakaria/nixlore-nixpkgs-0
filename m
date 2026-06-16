@@ -1,46 +1,27 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright-mcp: fix readonly profile destination
-Date: Tue, 16 Jun 2026 12:37:15 +0000
-Message-ID: <525695.rc3420728728@nixpkgs.nixlore.dev>
-In-Reply-To: <525695.rc3408620300@nixpkgs.nixlore.dev>
-References: <525695@nixpkgs.nixlore.dev> <525695.rc3408620300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
+Date: Tue, 16 Jun 2026 13:49:04 +0000
+Message-ID: <525608.rc3421241817@nixpkgs.nixlore.dev>
+In-Reply-To: <525608.patch.12c24e84fd56@nixpkgs.nixlore.dev>
+References: <525608@nixpkgs.nixlore.dev> <525608.patch.12c24e84fd56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525695#discussion_r3420728728
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#discussion_r3421241817
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/playwright-mcp/package.nix b/pkgs/by-name/pl/playwright-mcp/package.nix
-> @@ -38,7 +38,8 @@ buildNpmPackage rec {
->  
->      wrapProgram $out/bin/playwright-mcp \
->        --set PLAYWRIGHT_BROWSERS_PATH ${playwright-driver.browsers} \
-> -      --set-default PLAYWRIGHT_MCP_BROWSER chromium
-> +      --set-default PLAYWRIGHT_MCP_BROWSER chromium \
-> +      --run 'if [ -z "$PLAYWRIGHT_MCP_USER_DATA_DIR" ]; then PLAYWRIGHT_MCP_USER_DATA_DIR="$(mktemp -d -t mcp-pw-XXXXXX)"; export PLAYWRIGHT_MCP_USER_DATA_DIR; trap "rm -rf \"$PLAYWRIGHT_MCP_USER_DATA_DIR\"" EXIT; fi'
+> diff --git a/pkgs/by-name/co/concord-tui/package.nix b/pkgs/by-name/co/concord-tui/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  cmake,
+> +  opus,
+> +  lib,
+> +  stdenv,
+> +}:
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "concord-tui";
+> +  version = "2.1.6";
 
-something like that can work
-
-```
-        --run '
-          has_user_data_dir=
-          for arg in "$@"; do
-            case "$arg" in
-              --user-data-dir|--user-data-dir=*)
-                has_user_data_dir=1
-                break
-                ;;
-            esac
-          done
-
-          if [ -z "''${PLAYWRIGHT_MCP_ISOLATED-}" ] \
-            && [ -z "''${PLAYWRIGHT_MCP_USER_DATA_DIR-}" ] \
-            && [ -z "$has_user_data_dir" ]; then
-            export PLAYWRIGHT_MCP_ISOLATED=1
-          fi
-        '
- ```
- 
- but I'm happy to have this pr merged as is.
+2.2.2 is out: https://github.com/chojs23/concord/releases/tag/v2.2.2
