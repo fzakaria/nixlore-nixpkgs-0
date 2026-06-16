@@ -1,17 +1,17 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "smissingham" <smissingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kubectl: 1.36.1 -> 1.36.2
-Date: Tue, 16 Jun 2026 16:36:39 +0000
-Message-ID: <532365.r4508422125@nixpkgs.nixlore.dev>
-In-Reply-To: <532365@nixpkgs.nixlore.dev>
-References: <532365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: brave-origin: init at 1.91.172
+Date: Tue, 16 Jun 2026 16:37:11 +0000
+Message-ID: <532364.c4721082667@nixpkgs.nixlore.dev>
+In-Reply-To: <532364@nixpkgs.nixlore.dev>
+References: <532364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532365#pullrequestreview-4508422125
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532364#issuecomment-4721082667
+X-GitHub-Login: smissingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Personal failure on my side not finding https://github.com/NixOS/nixpkgs/pull/511131 
 
-Reviewed-by: johanot <johanot@users.noreply.github.com>
+Closing and putting my efforts there
