@@ -1,24 +1,50 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Typos in derivation attribute names
-Date: Tue, 16 Jun 2026 20:23:23 +0000
-Message-ID: <532401.c4723204478@nixpkgs.nixlore.dev>
-In-Reply-To: <532401@nixpkgs.nixlore.dev>
-References: <532401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyobjus: fix __structuredAttrs typo
+Date: Tue, 16 Jun 2026 20:24:42 +0000
+Message-ID: <532451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532401#issuecomment-4723204478
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532451
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `python3Packages.jug` (using `dependenciesk`) seems to be in a dire state ...
+## Things done
 
-```
-CRITICAL:root:Could not import file 'jugfile.py' (error: [Errno 2] No such file or directory: 'jugfile.py')
-Traceback (most recent call last):
-  File "/nix/store/n65wmfv720wydjbg237yihzz7y6cq040-python3.13-jug-2.5.0/lib/python3.13/site-packages/jug/jug.py", line 101, in init
-    with open(jugfile) as jfile:
-         ~~~~^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'jugfile.py'
-```
+Link: https://github.com/NixOS/nixpkgs/issues/532401#issuecomment-4723001173
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532451
+base-commit: 354e62f75fce76d0d1a206bcc70c00a072a6c252
