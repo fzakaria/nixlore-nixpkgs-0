@@ -1,17 +1,17 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-synologydsm-api: 2.7.3 -> 2.10.0
-Date: Mon, 15 Jun 2026 09:15:30 +0000
-Message-ID: <506821.r4496025173@nixpkgs.nixlore.dev>
-In-Reply-To: <506821@nixpkgs.nixlore.dev>
-References: <506821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightcore: init at 3.2.2
+Date: Tue, 16 Jun 2026 16:20:48 +0000
+Message-ID: <506992.c4720944070@nixpkgs.nixlore.dev>
+In-Reply-To: <506992@nixpkgs.nixlore.dev>
+References: <506992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506821#pullrequestreview-4496025173
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506992#issuecomment-4720944070
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7081
