@@ -1,72 +1,44 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nmstate: clean up vendor tarball usage
-Date: Tue, 16 Jun 2026 01:09:47 +0000
-Message-ID: <532152.patch.6b272758c3a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nmstate: add updateScript for updating src and vendorTarball together
+Date: Tue, 16 Jun 2026 01:09:48 +0000
+Message-ID: <532152.patch.ebcf5be0fcf0@nixpkgs.nixlore.dev>
 In-Reply-To: <532152@nixpkgs.nixlore.dev>
 References: <532152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532152/commits/6b272758c3a9912e8b43397db1321eb359ece60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532152/commits/ebcf5be0fcf094c12d8ee1db34f6785b85deb5c3
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nm/nmstate/package.nix | 37 +++++++++++++----------------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ pkgs/by-name/nm/nmstate/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/nm/nmstate/package.nix b/pkgs/by-name/nm/nmstate/package.nix
-index c6814571555e..fc5fe1b77e34 100644
+index fc5fe1b77e34..6b6e13312c3a 100644
 --- a/pkgs/by-name/nm/nmstate/package.nix
 +++ b/pkgs/by-name/nm/nmstate/package.nix
-@@ -10,32 +10,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nmstate";
-   version = "2.2.57";
+@@ -4,6 +4,7 @@
+   fetchurl,
+   rustPlatform,
+   libfaketime,
++  nix-update-script,
+ }:
  
--  srcs = [
--    (fetchFromGitHub {
--      owner = "nmstate";
--      repo = "nmstate";
--      tag = "v${finalAttrs.version}";
--      hash = "sha256-7X51XmoSwlIrbsdJFfTQ23bhO3bitkHXOObL6JaGpvI=";
--    })
--    (fetchurl {
--      url = "https://github.com/nmstate/nmstate/releases/download/v${finalAttrs.version}/nmstate-vendor-${finalAttrs.version}.tar.xz";
--      hash = "sha256-stOHNezPLPjSrt/f3HmhqWMxSaSfOh/hYVGB2+l8Pb4=";
--    })
--  ];
--  sourceRoot = ".";
--  postUnpack = ''
--    mv vendor source/rust/
--    cd source
--  '';
-+  src = fetchFromGitHub {
-+    owner = "nmstate";
-+    repo = "nmstate";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7X51XmoSwlIrbsdJFfTQ23bhO3bitkHXOObL6JaGpvI=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -43,6 +44,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     PREFIX=$out LIBDIR=$out/lib RELEASE=1 SKIP_PYTHON_INSTALL=1 faketime -f "$source_date" make install
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      # also update the hash for vendorTarball
++      "--custom-dep=vendorTarball"
++    ];
 +  };
- 
--  postPatch = ''
--    substituteInPlace packaging/nmstate.service --replace-fail /usr/bin $out/bin
--  '';
-+  vendorTarball = fetchurl {
-+    url = "https://github.com/nmstate/nmstate/releases/download/v${finalAttrs.version}/nmstate-vendor-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-stOHNezPLPjSrt/f3HmhqWMxSaSfOh/hYVGB2+l8Pb4=";
-+  };
- 
-   cargoRoot = "rust";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
-   cargoVendorDir = "vendor";
- 
-+  postPatch = ''
-+    # the tarball has a directory called "vendor" in it
-+    tar xf "$vendorTarball" -C "$cargoRoot"
 +
-+    substituteInPlace packaging/nmstate.service --replace-fail /usr/bin $out/bin
-+  '';
-+
-   nativeBuildInputs = [
-     libfaketime
-   ];
+   meta = {
+     description = "Nmstate: A Declarative Network API";
+     homepage = "https://nmstate.io/";
