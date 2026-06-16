@@ -1,15 +1,19 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Mon, 15 Jun 2026 22:57:15 +0000
-Message-ID: <524127.c4713144363@nixpkgs.nixlore.dev>
-In-Reply-To: <524127@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: 23.0.0 -> 24.0.0
+Date: Tue, 16 Jun 2026 13:29:06 +0000
+Message-ID: <524340.c4719279282@nixpkgs.nixlore.dev>
+In-Reply-To: <524340@nixpkgs.nixlore.dev>
+References: <524340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#issuecomment-4713144363
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524340#issuecomment-4719279282
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @rnhmjoj
+In order to build `pyarrow`, I had to add these changes:
+
+- First, change the build backend of pyarrow: https://github.com/b-rodrigues/nixpkgs/commit/0c659e4a2b0d9a2dd0422988ff70fd4563d67216.diff
+
+- Second, update python-sh: https://github.com/b-rodrigues/nixpkgs/commit/fbf0139729059ebce29b87b94c6983f2cd9aa2d5.diff
