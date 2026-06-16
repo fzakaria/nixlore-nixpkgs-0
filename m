@@ -1,47 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.formats.configobj: init
-Date: Tue, 16 Jun 2026 06:04:13 +0000
-Message-ID: <531952.rc3418465357@nixpkgs.nixlore.dev>
-In-Reply-To: <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
-References: <531952@nixpkgs.nixlore.dev> <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.3.0 -> 3.10.0
+Date: Tue, 16 Jun 2026 06:04:27 +0000
+Message-ID: <531593.c4715482629@nixpkgs.nixlore.dev>
+In-Reply-To: <531593@nixpkgs.nixlore.dev>
+References: <531593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952#discussion_r3418465357
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531593#issuecomment-4715482629
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/configobj/default.nix b/pkgs/pkgs-lib/formats/configobj/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    serializableValueWith
-> +    ;
-> +in
-> +{
-> +  format =
-> +    { ... }:
-> +    {
-> +      type = serializableValueWith { typeName = "ConfigObj mapping"; };
+@Moraxyc wants to merge this PR.
 
-`serializableValueWith` is implemented as:
-https://github.com/NixOS/nixpkgs/blob/567a49d1913ce81ac6e9582e3553dd90a955875f/lib/types.nix#L1607-L1621
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-This will accept essentially any non-nullable JSON-compatible nix, which still seems a bit too permissive... I'm not sure an INI-like format would support attrs-within-lists, for example?
-```nix
-{
-  foo = [
-    "bar"
-    { baz = true; }
-    { list = [ 1 2 3 ]; }
-    456
-  ];
-}
-```
-is this valid configobj?
-
-For comparison, INI's type is:
-https://github.com/NixOS/nixpkgs/blob/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs/pkgs-lib/formats.nix#L296
-https://github.com/NixOS/nixpkgs/blob/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs/pkgs-lib/formats.nix#L248-L253
-https://github.com/NixOS/nixpkgs/blob/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs/pkgs-lib/formats.nix#L288-L292
-https://github.com/NixOS/nixpkgs/blob/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs/pkgs-lib/formats.nix#L216-L225
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
