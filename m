@@ -1,17 +1,21 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 318 -> 319
-Date: Tue, 16 Jun 2026 21:24:02 +0000
-Message-ID: <531163.r4510438062@nixpkgs.nixlore.dev>
-In-Reply-To: <531163@nixpkgs.nixlore.dev>
-References: <531163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Tue, 16 Jun 2026 21:27:00 +0000
+Message-ID: <531455.rc3424137290@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531163#pullrequestreview-4510438062
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3424137290
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -463,12 +735,5 @@ in
+>      };
+>      users.groups.netbox = { };
+>      users.groups."${config.services.redis.servers.netbox.user}".members = [ "netbox" ];
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+We should probably only add netbox as a member when we set `cfg.redis.createLocally`?
