@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goperf: 0-unstable-2026-05-12 -> 0-unstable-2026-06-15
-Date: Tue, 16 Jun 2026 17:37:00 +0000
-Message-ID: <532388.patch.deb3ad2f00c7@nixpkgs.nixlore.dev>
-In-Reply-To: <532388@nixpkgs.nixlore.dev>
-References: <532388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openclaw: 2026.6.5 -> 2026.6.6
+Date: Tue, 16 Jun 2026 17:37:39 +0000
+Message-ID: <532096.c4721545019@nixpkgs.nixlore.dev>
+In-Reply-To: <532096@nixpkgs.nixlore.dev>
+References: <532096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532388/commits/deb3ad2f00c72449a96b965319d01ed9281374f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532096#issuecomment-4721545019
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index 72e33364d2c9..8e7dee2c1b42 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goperf";
--  version = "0-unstable-2026-05-12";
-+  version = "0-unstable-2026-06-15";
- 
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "3cf34090a3db6bb64df2259e30021db7ff5d9595";
--    hash = "sha256-2dz8GCzmyS8LkN1zzyCO8cn/NBKmPhIqFRfILc9/lVo=";
-+    rev = "9e4b9ddef5b6a4371594ec978cb4b8088bec845d";
-+    hash = "sha256-q03UUW5fJPLd6UicH+q2KEC9sx3Ph64ebzi4sxW4+rg=";
-   };
- 
--  vendorHash = "sha256-H9aP7PGzq5gmFvlYrkrOFfqCSdlpoQkIkTwKMgwr2hs=";
-+  vendorHash = "sha256-qGQpf0T1qBcu+25VF2xnbvImj+Fs81Ru9tho/0RJwzo=";
- 
-   passthru.updateScript = writeShellScript "update-goperf" ''
-     export UPDATE_NIX_ATTR_PATH=goperf
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532096`
+Commit: [`d1f723afc7902a5eb0d8a7301fdb46ed32f5e823`](https://github.com/NixOS/nixpkgs/commit/d1f723afc7902a5eb0d8a7301fdb46ed32f5e823) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1f723afc7902a5eb0d8a7301fdb46ed32f5e823..pull/532096/head))
+Merge: [`f59aab5c6f50f1dc18b47d6ca0e4e5b63699ba70`](https://github.com/NixOS/nixpkgs/commit/f59aab5c6f50f1dc18b47d6ca0e4e5b63699ba70)
+
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/27634414629
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openclaw
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openclaw
