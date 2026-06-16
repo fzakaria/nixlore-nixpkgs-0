@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "username-generic" <username-generic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutter: fix aapt errors in flake environments
-Date: Tue, 16 Jun 2026 21:18:54 +0000
-Message-ID: <528976.rc3424099107@nixpkgs.nixlore.dev>
-In-Reply-To: <528976@nixpkgs.nixlore.dev>
-References: <528976@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 22:52:32 +0000
+Message-ID: <528976.rc3424488463@nixpkgs.nixlore.dev>
+In-Reply-To: <528976.rc3424099107@nixpkgs.nixlore.dev>
+References: <528976@nixpkgs.nixlore.dev> <528976.rc3424099107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528976#discussion_r3424099107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528976#discussion_r3424488463
+X-GitHub-Login: username-generic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > ++    options.add(
 > ++      '-Pandroid.aapt2FromMavenOverride=${globals.platform.environment['NIX_AAPT2_BINARY_PATH']}',
 
-Why not substitute the path in the patch to avoid expanding the wrapper more?
+I'm not sure whether I follow, so please elaborate if I have misunderstood your comment.
+
+Are you talking about replacing the call to read the `NIX_AAPT2_BINARY_PATH` environment variable with a full path, via a Nix expression (`${aapt}/bin/aapt2`)? If so, wouldn't that require _patching_ the generated  `.patch` file during a phase? That seems hackier than my proposal.
+
+Though, having looked at it again, I could probably harden the `options.add` call with an extra assertion (something akin to `assert(globals.platform.environment['NIX_AAPT2_BINARY_PATH'].isNotEmpty)`).
