@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlever-control: 0.5.47 -> 0.5.48
-Date: Tue, 16 Jun 2026 12:30:09 +0000
-Message-ID: <532315.patch.34c8ce36563e@nixpkgs.nixlore.dev>
-In-Reply-To: <532315@nixpkgs.nixlore.dev>
-References: <532315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.15.0 -> 2.16.1
+Date: Tue, 16 Jun 2026 12:30:41 +0000
+Message-ID: <532272.c4718746864@nixpkgs.nixlore.dev>
+In-Reply-To: <532272@nixpkgs.nixlore.dev>
+References: <532272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532315/commits/34c8ce36563e363c578c5e81d13ab560345eeeaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532272#issuecomment-4718746864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ql/qlever-control/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ql/qlever-control/package.nix b/pkgs/by-name/ql/qlever-control/package.nix
-index ed6aeef694e1..b6610311a142 100644
---- a/pkgs/by-name/ql/qlever-control/package.nix
-+++ b/pkgs/by-name/ql/qlever-control/package.nix
-@@ -5,14 +5,14 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "qlever-control";
--  version = "0.5.47";
-+  version = "0.5.48";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "qlever-dev";
-     repo = "qlever-control";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sNTI8H7dzK4rDhLzRrf3nWSkn3Z5xHG1rU77+59CwHY=";
-+    hash = "sha256-mjWMRXRo2iU8C8fArXTcuVmts67MuCq8nR9dD87nR1g=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532272`
+Commit: `e5431964f5ae70d4435ee441c626843acfb7dbf2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
