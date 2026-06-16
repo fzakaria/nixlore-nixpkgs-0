@@ -1,12 +1,12 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.xstatic: migrate to pyproject
-Date: Tue, 16 Jun 2026 15:53:33 +0000
-Message-ID: <532304.r4508105731@nixpkgs.nixlore.dev>
-In-Reply-To: <532304@nixpkgs.nixlore.dev>
-References: <532304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xlrd: migrate to pyproject
+Date: Tue, 16 Jun 2026 15:55:32 +0000
+Message-ID: <532303.r4508120416@nixpkgs.nixlore.dev>
+In-Reply-To: <532303@nixpkgs.nixlore.dev>
+References: <532303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532304#pullrequestreview-4508105731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532303#pullrequestreview-4508120416
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
