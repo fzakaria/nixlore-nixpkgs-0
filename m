@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] gnome: 50.1 -> 50.2
-Date: Tue, 16 Jun 2026 15:45:45 +0000
-Message-ID: <530103.merged.1781624745@nixpkgs.nixlore.dev>
-In-Reply-To: <530103@nixpkgs.nixlore.dev>
-References: <530103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dune:_3.22.2_=E2=86=92_3.23.1?=
+Date: Tue, 16 Jun 2026 17:23:24 +0000
+Message-ID: <530453.r4508747582@nixpkgs.nixlore.dev>
+In-Reply-To: <530453@nixpkgs.nixlore.dev>
+References: <530453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530103
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530453#pullrequestreview-4508747582
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de51b6369f3e5dae8e71ac179f04cf1f42ba936d.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
