@@ -1,38 +1,663 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plymouth: add bash to buildInputs
-Date: Tue, 16 Jun 2026 16:28:39 +0000
-Message-ID: <532372.patch.bb6eada71568@nixpkgs.nixlore.dev>
-In-Reply-To: <532372@nixpkgs.nixlore.dev>
-References: <532372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: 1.16.1 -> 1.16.2
+Date: Tue, 16 Jun 2026 16:29:24 +0000
+Message-ID: <532324.c4721019972@nixpkgs.nixlore.dev>
+In-Reply-To: <532324@nixpkgs.nixlore.dev>
+References: <532324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532372/commits/bb6eada7156875dee614ffc4d71f03c013176d46
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532324#issuecomment-4721019972
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plymouth/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pl/plymouth/package.nix b/pkgs/by-name/pl/plymouth/package.nix
-index d310814f1cc7..03386071bf0c 100644
---- a/pkgs/by-name/pl/plymouth/package.nix
-+++ b/pkgs/by-name/pl/plymouth/package.nix
-@@ -20,6 +20,7 @@
-   systemd,
-   xkeyboard-config,
-   fontconfig,
-+  bashNonInteractive,
-   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
- }:
- 
-@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
-+    bashNonInteractive
-     gtk3
-     libdrm
-     libevdev
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 532324`
+Commit: [`8005dd26f5a99991c15429c589c0fdf20a6acc4f`](https://github.com/NixOS/nixpkgs/commit/8005dd26f5a99991c15429c589c0fdf20a6acc4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8005dd26f5a99991c15429c589c0fdf20a6acc4f..pull/532324/head))
+Merge: [`850bab94d0be9ba85741e2ad27066dbd5fce4e10`](https://github.com/NixOS/nixpkgs/commit/850bab94d0be9ba85741e2ad27066dbd5fce4e10)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27623905427/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/zj12yy7358jjl4p0dc7m3dgxkk2jx7wr-marble-shell-theme-48.3.2 \
+  /nix/store/j01qscbs22mmjn2vwnzqvinsbdmzi8nc-gnome-panel-3.58.1-man \
+  /nix/store/6c4wb1a24zajgdx81wyp4kf9yj1r600w-nemo-6.6.4-man \
+  /nix/store/430lrdrxvii1j49qv3qk35fm68955zhk-grilo-plugins-0.3.18 \
+  /nix/store/sr9j5dgqppqxjx7zm4ra4zr1dbczq0rk-coretime-5.0.1 \
+  /nix/store/jpbfrhpchy6gvhz78nyci9wwcp080x9q-corerenamer-5.0.1 \
+  /nix/store/xkfnlyd4xxldq4r18rclvzvjwz6yqpdn-plasticity-26.1.3 \
+  /nix/store/l7swpcc8rsdcqri86b6r4axir2rfzns1-tokyonight-gtk-theme-0-unstable-2025-10-23 \
+  /nix/store/a9v786nbf9nvm9dyfn2w9idciyfr3wiv-corepdf-5.0.1 \
+  /nix/store/h1k0m4r0qkndyvb9lb8d6mh1yv03vhi0-corepins-5.0.1 \
+  /nix/store/j41d3r6yfr2cynklq74q77sndln49wbq-ns-usbloader-7.2 \
+  /nix/store/zgaf23b0fxgncajwq5p2wh7kvns4ybzc-elementary-tasks-6.3.3 \
+  /nix/store/m3fiw7hixgr1fklywgwnzs5gqhklwi0j-libmsgraph-0.3.4 \
+  /nix/store/9szw46vvrqvgghizqbcqdfhh9y55m5fd-gitg-44 \
+  /nix/store/fnhpkhipl91q1708yyay0qaw2injg6j9-gnome-browser-connector-42.1 \
+  /nix/store/3pdhr187knc0fdg6fm7hjkjkwfbrpqkv-gnome-panel-with-modules-3.58.1 \
+  /nix/store/bsmiygk6z50kx0l6137q1xgvl5iayb07-evolution-3.60.1-man \
+  /nix/store/7bprlb2ccliwj75hvwmpsyc0v09x0syq-rapid-photo-downloader-0.9.37-dist \
+  /nix/store/i06hx8k8h7y9xg5zzc30kf0dpc0k7sps-gnome-shell-50.1 \
+  /nix/store/1xa91y7gnf901n2dh1aqasipdxa0gk10-gnome-online-accounts-3.58.1 \
+  /nix/store/h81md920apvmjzxhgicplifp5s0mvny9-wingpanel-with-indicators-8.0.4 \
+  /nix/store/nsvjkwxl1bgvlqy2608maiz415h22s7q-gvfs-1.60.0 \
+  /nix/store/7ndn63l9swiw9jffpjzabjzjdi0ifzfq-gnome-shell-50.1-devdoc \
+  /nix/store/2a1fv7zfnnxnwxns8nxg1i0akyw3fih3-gnome-control-center-50.1-debug \
+  /nix/store/yngwivj8rv4w3ilkyc6lmhwfrijrrz3w-corefm-5.0.0 \
+  /nix/store/584parqi7br7bd3vrnl0jrdzs7b9xfn1-gnome-shell-extension-gsconnect-72 \
+  /nix/store/vrk5g7jkf6zqqxcya2jjbb0qykixwhy2-libblockdev-3.5.0 \
+  /nix/store/yq30kd8klswm8rjjv0wm7asy5g2301p4-vimix-gtk-themes-2025-06-20 \
+  /nix/store/1wc2rkgwchbmq6gdrar0b1kjp310xr7x-evolution-data-server-3.60.1-dev \
+  /nix/store/lzc3y3my6p3mlxsbrckbrm5pgqmmk1l6-gnome-flashback-3.58.0 \
+  /nix/store/jn9y943q1i3w2qcd6bjciaz5dn7z4192-elementary-monitor-8.0.1 \
+  /nix/store/g0wrza0k0j3j6wv8qn1iv8djg6w60dyq-gnome-panel-3.58.1-dev \
+  /nix/store/14bgjr49cf9j6q8v5lj7p1vjx7vilhff-swaysettings-0.5.0 \
+  /nix/store/0si2872hpwg0rwg9i845z1ny9sdncnsq-evolution-data-server-3.60.1 \
+  /nix/store/0y5gih31i7jmdc1y1rcryn63chzj641a-gnome-panel-3.58.1 \
+  /nix/store/z6iqrvra7zxqgn6ldlwh6g658m4xmj96-mate-utils-1.28.1-man \
+  /nix/store/d80bjnpr1gl7ryyvsan508hv0c7bxzrz-libmsgraph-0.3.4-devdoc \
+  /nix/store/0rrrksr3dv1gh8fsrkf054v9qqvzdf6y-blivet-gui-2.6.0-dist \
+  /nix/store/k649bjdkxkqxs0bh381x87xpm5qm7xxp-python3.13-blivet-3.13.2-dist \
+  /nix/store/bmyl0c8j7m1h5i4xq20d8m4krr2i1imh-sedutil-1.49.13 \
+  /nix/store/z2mkvsvpcfw7nmd6mr15pqx3kqj5g25l-ayatana-indicator-datetime-26.6.0 \
+  /nix/store/z4bjsykvc832sxvam876d9kg6v8h8pmc-rapidraw-1.5.6 \
+  /nix/store/a9c75gavfbdkci8km5kb3md3nzpfg177-gnome-photos-44.0 \
+  /nix/store/fi8a217s9knnqhvz1bsb59r08s9lyq6l-gnome-control-center-50.1 \
+  /nix/store/sihb88nxha8djv2n7ga5yn5d2n1pxsd9-nemo-6.6.4-dev \
+  /nix/store/7bqrv0x8a9ywsx4sbq9ng4hpgvakgzs1-planify-4.19.4 \
+  /nix/store/s5c43a2smh81svafy83gxb34hrvrzf6f-nemo-python-6.6.0 \
+  /nix/store/x52lkl3zl83gpvyjpv42li85adh26i08-udisks-2.11.1-man \
+  /nix/store/gcv65703cqf1x8yvsmnnjfcbzs2sxdf6-mediawriter-5.3.1 \
+  /nix/store/wm5gvm9hsjkhdxkilig4jvxscp3h9dnp-evolution-with-plugins \
+  /nix/store/dyqvrd93qlhzapbpnhi2y61bi6qij5bs-coreterminal-5.0.0 \
+  /nix/store/ynwvv37l6hvgic28g1d7dv9ml1iidvfw-gnome-contacts-50.0 \
+  /nix/store/wqz6ijalf9lqnl7bgkdykd07jf1nyw6a-gnome-online-accounts-3.58.1-devdoc \
+  /nix/store/6dpzmlwksnk9yk5q41311v4k1nd31qr2-lomiri-music-app-3.3.0 \
+  /nix/store/aly04sll9x9gp2dn1rm8dixsn65aw5z5-coreshot-5.0.0 \
+  /nix/store/wbbqwan1rz3pn417zmkkz91j17fnvqin-udisks-2.11.1 \
+  /nix/store/diwf66hwmzmlzw7qd80mmz4ivy3hv50p-nemo-with-extensions-6.6.4 \
+  /nix/store/cdii8x3d6cc96kmv0g44qyw3qbirv79i-eos-installer-5.1.0 \
+  /nix/store/a3m3zqb6ldayl27l157fszh00js7z8pf-elementary-calendar-8.0.1 \
+  /nix/store/2z91r082mrihas4ihmzma4q88113l0zi-mediascanner2-0.200-dev \
+  /nix/store/9f19vf1cgz0bhvzkyxh7651v36jr4qj2-budgie-control-center-2.1.1-debug \
+  /nix/store/vhgjsb2gml0zvdiv9srgqykkhkv64avg-evolution-data-server-3.60.1-dev \
+  /nix/store/bik6bgjmi71dr7axd7gpk6mhpg2b0zrh-mate-panel-with-applets-1.28.7 \
+  /nix/store/bzfspwbgl42whm1l8931hgpb6l33jgpa-libblockdev-3.5.0-python \
+  /nix/store/x36y2fx4zzn3lc69z1gk7rzbx4asx4pq-libblockdev-3.5.0-dev \
+  /nix/store/n6cgzqiqf808nslmw64ajlqlh6n0n6r4-python3.14-blivet-3.13.2-dist \
+  /nix/store/ka9jcxdba28mjfj6v08a8mp5xnzmwbjf-valent-1.0.0.alpha.49 \
+  /nix/store/dhrq635m0diyk0svl9n0khpma8ffgari-google-guest-configs-20211116.00 \
+  /nix/store/1n846qqk6d4420g3bjc0l8y843kim3xy-coretoppings-5.0.0 \
+  /nix/store/cby5zp14lb5ap0ginp3qf4w63s3qq7f9-switchboard-plug-about-8.2.3 \
+  /nix/store/ffy10nd5qxhh2kv2vs1x0qwc79s30p9w-cinnamon-6.6.8 \
+  /nix/store/0ah4cb94yf7iziq6ba6vmkgpdxwvin7q-usermount-0.1 \
+  /nix/store/sjhiq4rxcvbp7p8bx9r7fgzlrxsv79g5-almanah-0.12.4 \
+  /nix/store/sig890x0v6ym68k2r4ammw4bf954jnm2-gnome-photos-44.0-installedTests \
+  /nix/store/hc8jmsd0p9295afdl2m3bsg1rp6j5qqs-libnvme-1.16.2 \
+  /nix/store/z6ahx98i1my06kggv5mw4cac7z05b395-budgie-control-center-2.1.1 \
+  /nix/store/kh5mnvm2c49q6fdl0qf5r1n1r0lqkkm3-gvfs-1.60.0-debug \
+  /nix/store/156lsyrn4h7hccmbkzjkp9p49qkyfz4a-mate-settings-daemon-wrapped-1.28.0-man \
+  /nix/store/08akx7k6wppy0g36hdfgn0p01p9gar76-hyprpanel-0-unstable-2026-04-23 \
+  /nix/store/14i6sspj28331mpnmvwyhswvxx985d5m-clementine-1.4.1-60-g1a3e8b56f \
+  /nix/store/k72fzaki36rwn86ra3cpaymmvfiar8y1-gnome-tweaks-49.0 \
+  /nix/store/iwxsly0f6jrdd96jknyfwybpd9b196z1-mate-control-center-1.28.1 \
+  /nix/store/xn67j4j0nbhhkb81qp1vmkiyw7zm51rk-python3.13-blivet-3.13.2 \
+  /nix/store/dhh0dj5f5bgjlm8p5xaabs8cz0dsssn0-elementary-gsettings-desktop-schemas \
+  /nix/store/ygrgxqv2663pdcq5gprw3mw036fwba29-gnome-applets-3.58.0 \
+  /nix/store/s8znk7wc79cg6cimx0vpfp5wjx3fj4dn-phosh-0.54.0 \
+  /nix/store/niqvi2n63kfjv22dd8ciklza2n76bbga-cheese-44.1-devdoc \
+  /nix/store/jrlspbvw5xi4xqgjpdia89jpq1mj86xc-switchboard-with-plugs-8.0.3 \
+  /nix/store/9g72qm3dw4l5fxhxlzp7zqkpn26mck70-elementary-mail-8.0.1 \
+  /nix/store/ws56kv2cscpdxgcjr2jnkznkg95kd2nk-corestats-5.0.1 \
+  /nix/store/vx0nsk0kc8yqq66iq0yxid07ckni6ck8-cheese-44.1 \
+  /nix/store/ys7drf10ph9z0irf3zc8x7jg1vaprqqr-libblockdev-3.5.0-devdoc \
+  /nix/store/fm6ak82qx12bk1c0f7sgb3mz1c1vfcp6-coregarage-5.0.1 \
+  /nix/store/q9z7lqm034mgz0p8awym41sxv2a1f787-libcsys-5.0.0 \
+  /nix/store/r5372hg9jxv76sbj9x3kssc59hq4mlmw-nvme-cli-2.16 \
+  /nix/store/578hyv71lwcbg9ph7jf9acfkgzrjaidp-gnome-shell-extension-gsconnect-72-installedTests \
+  /nix/store/chvkqr2rq5xkd00w2s5qlfrkssz1rl1h-blivet-gui-2.6.0 \
+  /nix/store/vd9r5g7a59mim1lx98pvx06whl7dp76w-totem-43.2 \
+  /nix/store/wagplyry4a1p53a52v6y1p7cclmgrx88-cheese-44.1-man \
+  /nix/store/a6r1plnrz018387aim3ya2fk4y9xsm8f-bubblemail-1.9-dist \
+  /nix/store/1si4pkh10a2yfb0nlz5nx95ljgslxbjn-wingpanel-applications-menu-8.0.4 \
+  /nix/store/a12pmjfl15y085aj8606gq36ssz1dnx6-nemo-seahorse-6.6.0 \
+  /nix/store/17cmggv7mdfaqga07d126swliq3g16gz-guest-agent-20230821.00 \
+  /nix/store/g7qwjkvjslh8md49r4yf7ncshc7dgjfq-mate-settings-daemon-wrapped-1.28.0 \
+  /nix/store/xr8r237i6qvwyqi5977nlnj6jmdzi5l0-gvfs-1.60.0 \
+  /nix/store/ivwmwvf75fcfq59b0cxkcnczfsvmmqpc-gnome-calendar-50.0 \
+  /nix/store/kysmkkzqn0yag9xprd5a89ix7dr1kpai-folks-0.15.12 \
+  /nix/store/njq79wb9ms27v59rdvsqgqbr6s9ii8ki-nemo-preview-6.6.0 \
+  /nix/store/a7cbw9wrgiw606ay14g1wnpgycf3w9xh-libnvme-1.16.2-man \
+  /nix/store/6yjlnv8pvj8y6wqlfj42ycpqf49hyi9m-bubblemail-1.9 \
+  /nix/store/idmp1p8c8dh3dm7n00jc861hr6p3jzhq-elementary-session-settings-8.1.0 \
+  /nix/store/wm6grzngl9s8ihwskil4s6w1gsavyn88-gnome-disk-utility-46.1 \
+  /nix/store/zgf8mykaq2dzw52warmrcrk6jdzcars4-gnome-online-accounts-3.58.1-debug \
+  /nix/store/0jdpqhdmh8rr12iz1sajsas0wfsfrp3q-nemo-6.6.4 \
+  /nix/store/nis8brbddlizcrxvkf76wnd8sh4svaca-coreinfo-5.0.1 \
+  /nix/store/fc1rzjn08pqfxm03rwisvf0hwszq7r7v-cinnamon-gsettings-overrides \
+  /nix/store/yfzpsn051yckhrqr9fq3n7g6b10hvrpn-gnome-online-accounts-3.58.1-dev \
+  /nix/store/alz9dqazn1i638ls1d609wb16rcxb20p-gnome-online-accounts-gtk-3.50.10 \
+  /nix/store/dnk1gqnyc09ldd7bciayphm9gmghish0-geary-46.0 \
+  /nix/store/s4cqn15lkcfbk68l83bfpa1f91jyrnk0-corepaint-5.0.1 \
+  /nix/store/1577h8m6rylx8y6m7573yg4f1qq9axzm-python3.14-blivet-3.13.2 \
+  /nix/store/kjjj81g5ih7aqa65xv244i4daky307gl-gnome-shell-extension-freon-61 \
+  /nix/store/i1fcc3729pxgcxmib5bfsx4qz34zhs1k-coreaction-5.0.1 \
+  /nix/store/mr689gadg6icfhv9braw7xp2gb0czs1a-mediascanner2-0.200 \
+  /nix/store/ilrnx0y6vyywz5bhi89zxns7490f42q5-gnome-online-accounts-3.58.1-man \
+  /nix/store/f19q7fphjgr33a2hjzxk32cg2qm6q4ws-udiskie-2.6.2 \
+  /nix/store/lmk7a06pd5bfc8mm36zp832z9rxih9ck-gvfs-1.60.0-debug \
+  /nix/store/q0l0aad5i9d6xidyi2mmjgnqpkixv0gn-udisks-2.11.1-dev \
+  /nix/store/bqm347krzd9fjlnpjvq1bnmf9qbzyspi-corepad-5.0.1 \
+  /nix/store/lm7451pvm2hxfwb6wqxbgc1dbgxdhiqp-coreimage-5.0.1 \
+  /nix/store/i8s30yskr96181va5fcjlayjk1xa1p6b-cantata-3.4.0 \
+  /nix/store/5m36c24xlczrzs2hq9373is592gvlzwz-themechanger-0.12.1 \
+  /nix/store/mvvl5xfw5wpfb01rk228pvsxl4zvk0jn-wingpanel-indicator-datetime-2.4.2 \
+  /nix/store/x1c40dzrl32jfcyz16dr219bf6bp0bz8-gnome-music-49.1 \
+  /nix/store/x95wkjd5np1whwcp78piyybbql71js9f-phosh-mobile-settings-0.54.0 \
+  /nix/store/wki3vbbryl7lyyn1ib6q51mxjabpxlng-SwayNotificationCenter-0.12.6 \
+  /nix/store/6mdsriigky2kja92jmam68bmhj9wlcdv-folks-0.15.12-dev \
+  /nix/store/af6ijrj2qvawbq5sdky6z8nnpljzw03h-usbimager-1.0.10 \
+  /nix/store/dalspyg4i36bm3yd6wjqgzqim536ifn1-evolution-data-server-3.60.1 \
+  /nix/store/0lmny6w7zglzlxwdak99akxf5m9xx07j-gnome-shell-50.1-debug \
+  /nix/store/cj67v3xkzk0xpap816zjmh0n5h4jjjl8-hardinfo2-2.2.16 \
+  /nix/store/d8fy7ydsh6cigbdvxk7w0hrx34mc2gx0-matrix-gtk-theme-0-unstable-2025-10-15 \
+  /nix/store/j7d2kaz16qr8k6zhfdjcgl9dgigcd8yp-astal-mpris-0-unstable-2025-11-26 \
+  /nix/store/iqw5f9yd836k11azplfkdxdnn75x2s90-endeavour-43.0 \
+  /nix/store/9vy8ph01v95sbq1jgpdq0cy2a4aghzjz-elementary-greeter-8.1.2-unstable-2025-01-12 \
+  /nix/store/zr7gpfapnf6hmcwawaqach13x206sp8y-evolution-3.60.1 \
+  /nix/store/136d2sqf9qm6jixn8hhvwfi4i3b6l24z-exaile-4.2.2 \
+  /nix/store/5y7i2l1059cm6ggnxyj7rdsrf0cizf3k-switchboard-plug-onlineaccounts-8.0.2 \
+  /nix/store/f745yx4kmid38lacg7g70w85laz0slbr-enlightenment-0.27.1 \
+  /nix/store/glcp8056wqczqrhwipis5qpzpi18ydj4-gnome-session-50.0-sessions \
+  /nix/store/pblc37w8hzp3w7vfk5a1xf96ld9i1a7w-rapid-photo-downloader-0.9.37 \
+  /nix/store/jww8wb293w8jzs18ck440bd8jvvdny0b-gnome-session-50.0 \
+  /nix/store/4swrlhq32s1gkaqydfjm68dhjlrsa8ip-gnome-gsettings-overrides \
+  /nix/store/b71fw8qa6nxp4jixy50znsb8h4vp4mhn-udisks-2.11.1-devdoc \
+  /nix/store/sfyp7cs2bcdva4k7hqmwc7l196iz9ial-cinnamon-screensaver-6.6.1 \
+  /nix/store/c4bssvhfd9yjn1jf365fx6qz3gxq7aja-gnome-session-50.0-debug \
+  /nix/store/pa3gxav91a7y66r7xc4ka3d4y9zbqfq4-nemo-fileroller-6.6.0 \
+  /nix/store/ynbp4i5s2rbrkzgrx52p0iv0yix046rs-corehunt-5.0.1 \
+  /nix/store/i6d2cq0w3590ks3l3hm6mqm6qcjs905l-corearchiver-5.0.1 \
+  /nix/store/267jin499clxqqmm11174mq0icjy3j4k-gnome-shell-extension-EasyScreenCast-1.12.0 \
+  /nix/store/kzzvqlgl2b3kmivz73la30p2l4qg8g6s-gnome-multi-writer-3.35.90 \
+  /nix/store/3ic1jkxssb40xz92i0qiyc8fyp5pcxvm-adapta-gtk-theme-3.95.0.11 \
+  /nix/store/y6p0x4yqy3c5hpv356ijzxphyqj0h75b-corekeyboard-5.0.1 \
+  /nix/store/qg1h1iibkbw76lm8hw0psvlqlkbj5ljr-gnome-notes-40.2 \
+  /nix/store/z7rglj8v630jfqfnil89ifq17hslxr93-mojave-gtk-theme-2024-11-15 \
+  /nix/store/lfdyg2jjm480ygi7ixxcjr0lllvxdjcd-coreuniverse-5.0.0 \
+  /nix/store/dvk95g2c6msmxq0xkwiavmi1wd9f53ag-folks-0.15.12-devdoc \
+  /nix/store/p19v2pjx5rw50r20jlckngrgbhd58b9g-vifm-full-0.14.4 \
+  /nix/store/zkkhqa4qr71lq3ylc8rlifk6bgxj0jxx-evolution-ews-3.60.1 \
+  /nix/store/6g64zj3r38bg93vi8qihb1dyz10scin5-libmsgraph-0.3.4-dev \
+  /nix/store/2y43zzdvbqn4y1vavprrq42z9vghhjmm-udiskie-2.6.2-dist \
+  /nix/store/j9p689dc3jwcgz92jkqwycm0g5x1ngkg-mate-utils-1.28.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/rp9r7q00h99pa17gpadfy4g1v2rsjp1m-astal-mpris-0-unstable-2025-11-26 \
+  /nix/store/02cvi2klpd1nin68v9f6kdymzq7amdh0-phosh-mobile-settings-0.54.0 \
+  /nix/store/vpah41al17kcdmrnzyfb3s96qcfmlq9d-gnome-panel-with-modules-3.58.1 \
+  /nix/store/lr5n2jdfkr3xvqnxj7cx1z9jcki49hgk-libcsys-5.0.0 \
+  /nix/store/krfflg5d9pa6zq5wav0s439fzh53srhx-gnome-shell-50.1-debug \
+  /nix/store/b6x00n4j5s0p6h5wif26xywrw81kzy99-corepins-5.0.1 \
+  /nix/store/1xrl3cjn93a5d4hfwzbkvw8vrnk19ws7-swaysettings-0.5.0 \
+  /nix/store/b90hhfwjrcyy88x8wila5q8wq0vs6hx0-corekeyboard-5.0.1 \
+  /nix/store/wgcf9v14jf8rlc8rvy4hz869sahlrgl5-gnome-multi-writer-3.35.90 \
+  /nix/store/afls1aphap7m6cp1ih6wjfpm4pm94mr5-valent-1.0.0.alpha.49 \
+  /nix/store/qa6jg3n3gk0bmdrp0bvc5pzwg0bvnz1w-gnome-online-accounts-3.58.1 \
+  /nix/store/x1m3sg2ghw4a428n573ckck5gsgni72z-matrix-gtk-theme-0-unstable-2025-10-15 \
+  /nix/store/wncl6q2hp8lnaizihmr365qxycpavs3d-elementary-session-settings-8.1.0 \
+  /nix/store/3hs2xmnfh34bh941p1zx5rfjbap59049-cinnamon-gsettings-overrides \
+  /nix/store/6ll056migrwnlwc74ncdyw50qavk2iz0-gnome-flashback-3.58.0 \
+  /nix/store/96pgnzzah84b6qcd3vzdln0qcqx5j2qc-elementary-monitor-8.0.1 \
+  /nix/store/cfp2k7j7cfrxc90vh19a3z1c1p4j03kb-bubblemail-1.9 \
+  /nix/store/p9r4h2avghmyvd27xdps3k0vssj062b0-gvfs-1.60.0 \
+  /nix/store/2wkxblxmf41pmcqbi2civs1dz36pi8sh-elementary-gsettings-desktop-schemas \
+  /nix/store/1r3xj81jbzfgjiwahdwc4d717ibgfvcx-corefm-5.0.0 \
+  /nix/store/igggjsqlsd295rv0xay53lj28kq35in6-nemo-seahorse-6.6.0 \
+  /nix/store/94cq78l69akjmxmwclw7hpcwrfd9lf8k-corepdf-5.0.1 \
+  /nix/store/9wkmparb40a03sbw1icdfsdvzfnlvk55-rapid-photo-downloader-0.9.37 \
+  /nix/store/mjak5gbvs9ymlhq22wqg4b53qin6idr1-libmsgraph-0.3.4-dev \
+  /nix/store/ikmlcqjj3c122516kk3hkql44p4q5qmz-libblockdev-3.5.0-python \
+  /nix/store/hv4jlyminch6ymn9p1fjjsrh4961jqmn-gnome-shell-extension-EasyScreenCast-1.12.0 \
+  /nix/store/aj61c1k00p4rcq9a725dvwhq24y06yv4-coregarage-5.0.1 \
+  /nix/store/dasb5xf3z3fdhw3jvhlwlzp0yidiwd8a-corepaint-5.0.1 \
+  /nix/store/hsrrbr4srj0ppk4bcgicgp3ys02g8vsq-gnome-online-accounts-gtk-3.50.10 \
+  /nix/store/p93krlwm31y4yd06v1bl1542ma5pz6qi-mate-panel-with-applets-1.28.7 \
+  /nix/store/glrnfq0nabjhkx0zn1nj2cl8k6gpw78f-bubblemail-1.9-dist \
+  /nix/store/i2pkadi5495lm47dyzk3dhacarsm3nrp-gnome-control-center-50.1 \
+  /nix/store/ad45qlm5akd5dmflkgrgyjxrq7ybv4zc-coretime-5.0.1 \
+  /nix/store/1p0rp0bn42bxqzdjpjibfwhpi1c9k29v-folks-0.15.12-dev \
+  /nix/store/3l25l3b83y98hn94466b6k8pm5pq8dcg-libmsgraph-0.3.4 \
+  /nix/store/81rr74crr8152c0prn55h46s8n2q0dwn-udisks-2.11.1-dev \
+  /nix/store/f64h97z50r0lkcsg17lyzas6rv6iy7bm-mediascanner2-0.200 \
+  /nix/store/pxn8jlkbdf8g2jfmf7z4499g1ign4n7i-gnome-session-50.0-debug \
+  /nix/store/y573gl9xw9zgjwxwczppp0rjhvpycbf4-mediawriter-5.3.1 \
+  /nix/store/krgxc5pmmqwjxzsk58s8rgd5i6f5rknw-gnome-shell-50.1-devdoc \
+  /nix/store/0phkbjaiv71bvbdhjvjs5lfpiwcisaif-nemo-python-6.6.0 \
+  /nix/store/c0l1asvscmnp7c9kk1rppfyd0lvlvdf2-mate-utils-1.28.1 \
+  /nix/store/j65fqz0rr11brlg5d5rr1ml64k0spzr6-mojave-gtk-theme-2024-11-15 \
+  /nix/store/j10y8lyriv82jpfz77qh5dd17nh0dgai-gnome-shell-extension-freon-61 \
+  /nix/store/xa07jbs91yxxrb9drmlq8a33d3i1vldb-lomiri-music-app-3.3.0 \
+  /nix/store/r9xii8hn3g3lyzv38fy4vs8bz1da58n3-switchboard-plug-onlineaccounts-8.0.2 \
+  /nix/store/6ypp9r1v78sbigh3wql40rgc89xl1k4y-rapidraw-1.5.6 \
+  /nix/store/jw0ad8rmmkm06wmc9p9agsdm9z7bbmbb-evolution-3.60.1 \
+  /nix/store/vixdff27izp1bjqw4q0mvjsx5wwhrz9d-gnome-online-accounts-3.58.1-debug \
+  /nix/store/pacqhzhnpxbibsp6hgran2jal5k05bjg-elementary-mail-8.0.1 \
+  /nix/store/sc01b7hksxgj9ch29qil72xhf73r7g0g-cinnamon-screensaver-6.6.1 \
+  /nix/store/91qbm7d4lhy76adpkh2ac354n69k4046-gnome-gsettings-overrides \
+  /nix/store/rpclk2ivw4zd3lq61hv48z8gc89z54wh-SwayNotificationCenter-0.12.6 \
+  /nix/store/b62cgvmjhybi1pr2rjn1mbs3wab3gk2b-corearchiver-5.0.1 \
+  /nix/store/8ys164f8lbdcrcpgpvjbwkn6mk319q5q-adapta-gtk-theme-3.95.0.11 \
+  /nix/store/rl50rgxs2ksm1qmpa9sz3xd0i6y9rfdv-gnome-panel-3.58.1-man \
+  /nix/store/89scgfm7y124bx906zicfk2kj7wbsq1d-gvfs-1.60.0-debug \
+  /nix/store/57h3amc6nfy2g5sqxvfp2fkp6w8rpw3z-gvfs-1.60.0-debug \
+  /nix/store/5c2awb8x1x650zibrlxkwa60cii7kly8-gnome-session-50.0-sessions \
+  /nix/store/2qkc3rnlnmr5i3nj404yivgkpmywq4y5-gnome-shell-extension-gsconnect-72-installedTests \
+  /nix/store/vs57wlbyssifbdy0z9xan7b7svxpbrqk-gitg-44 \
+  /nix/store/4yml9xh2w6jnbd73kpja81bfi8wjk6sb-evolution-data-server-3.60.1-dev \
+  /nix/store/pc094ck6qhp8np4hi3z75zasxlqlhs7a-guest-agent-20230821.00 \
+  /nix/store/l33467fp2k40gnfhfk4ci2gap57zrx5z-coreinfo-5.0.1 \
+  /nix/store/36x69zfakax5yiyr7wby95xcws4405jz-evolution-data-server-3.60.1 \
+  /nix/store/lsb2cbxqv3ik4pjv6svvad1l9j9w51zc-tokyonight-gtk-theme-0-unstable-2025-10-23 \
+  /nix/store/nfgjkjrda0n0w7bgbhhsjzjmrp78sb4s-usermount-0.1 \
+  /nix/store/wl0iibblsps9bsvawhgg0x5n7l2myjjf-gnome-browser-connector-42.1 \
+  /nix/store/4ic3hyr0v7z0ms7r3z1dhl195zwwysjm-vimix-gtk-themes-2025-06-20 \
+  /nix/store/66n1k998zq9s4m0s7ih8cyiw07xn028d-gnome-online-accounts-3.58.1-man \
+  /nix/store/hfm3sm73yy4ybzk1qf533k9ai8sq9ma9-clementine-1.4.1-60-g1a3e8b56f \
+  /nix/store/w5gj9d0f8gx06zi5iqw7yi5hvpab0n9x-udisks-2.11.1-devdoc \
+  /nix/store/lphzyl45q4zwpfq9zf1dzc94m8lvxp57-budgie-control-center-2.1.1 \
+  /nix/store/9w23ra8k8y8w0bnhwnk3wcjd980azzs2-mate-settings-daemon-wrapped-1.28.0-man \
+  /nix/store/lxcmj1v53wykha79agpvc0j06qzlj4s5-totem-43.2 \
+  /nix/store/7913vq2dqi87xbqnm1ciqfyq2wvv6w0w-wingpanel-with-indicators-8.0.4 \
+  /nix/store/4623f2fazkrirmw6r0w6ybz5vzjbbgqa-libmsgraph-0.3.4-devdoc \
+  /nix/store/jyasq0kskjmkhlrsq2bkvcd7ia9mg37r-evolution-data-server-3.60.1 \
+  /nix/store/a924423zqqykqq5wh9s99kxb8zyyy6x1-planify-4.19.4 \
+  /nix/store/3dxikwzf86gg6pdv7d88s2hnkyp7fmgi-libblockdev-3.5.0 \
+  /nix/store/0xq8swjhn3s98fd7x1giw8dk1fqfls63-grilo-plugins-0.3.18 \
+  /nix/store/8gwmmwcd3g7pna8sgl9rd5dl6zzi0yc2-gnome-tweaks-49.0 \
+  /nix/store/a37r0mh2nc0pr67a3z7j8yrfwzd8arsa-cheese-44.1-man \
+  /nix/store/pxrsggl7wqg0l9jzpv2wp14q2dyw9id3-gnome-online-accounts-3.58.1-devdoc \
+  /nix/store/kwvhxpvcnvr3y24q6qgqivcpmq474g9y-nemo-fileroller-6.6.0 \
+  /nix/store/y49gbbxpiwdmcl3zmmkz7di7kp48scgr-gnome-disk-utility-46.1 \
+  /nix/store/9piqgzdvg47m3zsacr3r5x07z27j2ssy-evolution-data-server-3.60.1-dev \
+  /nix/store/z3ng8gvah67qx7912xv4n6v547m1i6li-nemo-6.6.4 \
+  /nix/store/8hs451jv732mv6lqv5hky54ds1pfs5fn-nvme-cli-2.16 \
+  /nix/store/izdqd0jvcj5qsv34l7c2km5yamy5dl70-coreterminal-5.0.0 \
+  /nix/store/s79a7j7w3hhqvjxkkw1zp9c1b5k5xyml-gnome-notes-40.2 \
+  /nix/store/20bfc2yv1pazvnh0ri7g7mk3ym06ck8s-udiskie-2.6.2-dist \
+  /nix/store/87146rqibfr6jkqv41idkyd2z3qanxml-enlightenment-0.27.1 \
+  /nix/store/zx3kz8zkgagssqiqqd8vk3346yipy8l2-almanah-0.12.4 \
+  /nix/store/9h8sjwbdxnbvn47vga4bcwngla999n53-corepad-5.0.1 \
+  /nix/store/l68nnlhxhw1i0jfxainplfmpa3rvgf1n-rapid-photo-downloader-0.9.37-dist \
+  /nix/store/0lx17xzv1n4iz9yiy3w7dkaf7s2mqkzq-cantata-3.4.0 \
+  /nix/store/450ibfhr3qw0ka0ygz3763ana4gl5npj-switchboard-plug-about-8.2.3 \
+  /nix/store/7hagl961dl4smhiz13ckir3pvc66fk17-nemo-6.6.4-man \
+  /nix/store/k5a5z1y9c51pvmxd2yih318is6aa4q14-gnome-session-50.0 \
+  /nix/store/jbmgb3xdagml71g7ch19gg2skipd9zky-wingpanel-indicator-datetime-2.4.2 \
+  /nix/store/6w6qy1ci43xhw1bcx5ys32gbgaci4l34-elementary-tasks-6.3.3 \
+  /nix/store/mw9ni0xjhql12rl8b36kcmdhf6cjvqnk-eos-installer-5.1.0 \
+  /nix/store/8i1x3svilizz0ygyi83jxxfnsxw373i5-gnome-photos-44.0-installedTests \
+  /nix/store/8jl478yxspy1h5gx7m4lxm6rsk747xb1-mate-settings-daemon-wrapped-1.28.0 \
+  /nix/store/i7dgyhrrwrdhpfphxh9rfsnqd3ivgq55-vifm-full-0.14.4 \
+  /nix/store/91j6smy99l3jayq8bk2sn3pm48cwpi56-evolution-3.60.1-man \
+  /nix/store/yb8pnxklifs9l7l8fycxc11cgfh8k5pj-gnome-shell-50.1 \
+  /nix/store/hdgy8yc4clkhkvpnv885fzg2zi87hmy6-cinnamon-6.6.8 \
+  /nix/store/9b8gkiwwx27s7b9xgaf1s7pqqj0h9wl7-libnvme-1.16.2-man \
+  /nix/store/bkyvlnqmjahq83p05zydi2szfg9ns61c-nemo-6.6.4-dev \
+  /nix/store/hdfljspswgxss7vlrpdqr8a6k3z16yrf-udisks-2.11.1-man \
+  /nix/store/88wb8nh7pqwml9snn3k8l7wpywam2sp3-gvfs-1.60.0 \
+  /nix/store/lslmpa352w0dnhz9vq53n427a008gbl0-libnvme-1.16.2 \
+  /nix/store/pllb6s916h7157kbqjsrqddjxw6g5kvq-coreuniverse-5.0.0 \
+  /nix/store/mgjz1ic58v9308nyrpmzhpdal6scifwj-nemo-preview-6.6.0 \
+  /nix/store/3fcw0iwx4ic5npir2r3v13fc3l40ll2w-elementary-calendar-8.0.1 \
+  /nix/store/c885hw5jy68lhx4cncb77vq3rca5b8fi-libblockdev-3.5.0-devdoc \
+  /nix/store/4zzkikb8qz4v2rrpbnj1cqpnzg51i9rz-libblockdev-3.5.0-dev \
+  /nix/store/xxmh36454b6yh6msyg2dmnvg17nnqck2-gnome-panel-3.58.1 \
+  /nix/store/x9sij1zw5wswklaf7618d8q9jpphfjy3-hardinfo2-2.2.16 \
+  /nix/store/9cbplrkzzk9wvymglhzy1dpldxkc8lm5-coretoppings-5.0.0 \
+  /nix/store/hclnnyc1795smyvagqrx00qcwj5vbw5n-corestats-5.0.1 \
+  /nix/store/xylxd4p38baypq91gcgnfifzg9hwmw1i-coreaction-5.0.1 \
+  /nix/store/5czs7wgr358x70a4hbna39zymzs2xw63-gnome-shell-extension-gsconnect-72 \
+  /nix/store/gngaabfg7dpy41f2ivfpbqs20n2s21la-budgie-control-center-2.1.1-debug \
+  /nix/store/kbijm8kppzq2ngmsi3h7wkvj0hhwslxm-switchboard-with-plugs-8.0.3 \
+  /nix/store/0xk531gv21sawib4wdxx3jgxfi7c9wl1-coreshot-5.0.0 \
+  /nix/store/x8fwl6zi2s8acf0xpmr2iwsz5f1s22pk-endeavour-43.0 \
+  /nix/store/0fj6grdcdxr7qvxv6zbm8vp7d80613qg-mate-control-center-1.28.1 \
+  /nix/store/xp27cxifynkj5plw08j473nl41l9bsvl-hyprpanel-0-unstable-2026-04-23 \
+  /nix/store/qychq7vaa30dc0smh2bm7mz060j56vwb-cheese-44.1 \
+  /nix/store/6b12cq3llhycyimirgrl66myi0fldsjh-themechanger-0.12.1 \
+  /nix/store/llan7wahknwxc14czw69xx9i91mrlf5g-phosh-0.54.0 \
+  /nix/store/w1qfj8nd1rvbsqfa1q8wx6hj7ifb1ajg-mate-utils-1.28.1-man \
+  /nix/store/p4bgnaji30y6llmfn2lrfmrf2rdipz5w-gnome-calendar-50.0 \
+  /nix/store/qz7fb8r1fmvmlisgyq04fl7iv8h1vw1f-folks-0.15.12 \
+  /nix/store/cc39n1kykbl0rgpdfvyryf8b94yndw7f-mediascanner2-0.200-dev \
+  /nix/store/yyd3dpzkrcgi7kg4s2npq4cgbzhylx7v-evolution-ews-3.60.1 \
+  /nix/store/6m4n157g9c2ms36ig298ns61klaid02p-udiskie-2.6.2 \
+  /nix/store/yacghaad8c1s15kwddvsgm96z84srbd0-marble-shell-theme-48.3.2 \
+  /nix/store/xq6vgrqj22gq5x9i8m6if9c28013l2hf-gnome-online-accounts-3.58.1-dev \
+  /nix/store/ck376fxj7pgnd58m1mrdbp2i8m13lpvl-gnome-panel-3.58.1-dev \
+  /nix/store/d4jn77d0c4afdxwkc9xq7h3413vwrw78-udisks-2.11.1 \
+  /nix/store/dssaczd80igbsms9m2y4d1wbf4v96b7v-gnome-photos-44.0 \
+  /nix/store/5z9vibh5n3khq7bwrirzjh6cpzvhn19k-folks-0.15.12-devdoc \
+  /nix/store/l2vdkzqzili14fl04a1s5n6va45g8d2g-corerenamer-5.0.1 \
+  /nix/store/mrxrf31hg18wh9d2y1iryf5bbm4xkddw-sedutil-1.49.13 \
+  /nix/store/7kavdn7idd80ynbywy8qigykygia9hj4-corehunt-5.0.1 \
+  /nix/store/zsw4l43y5w4m9shlfi8hhz88wdj02bik-ayatana-indicator-datetime-26.6.0 \
+  /nix/store/j64121imy9bm1azb0a74yzjqlb6m9z06-nemo-with-extensions-6.6.4 \
+  /nix/store/4cr5kmmji2ixslnr1fl957k5hkhhp52f-gnome-applets-3.58.0 \
+  /nix/store/9i1j34vyjwprnrm20iksz7qhjgfqsv7s-google-guest-configs-20211116.00 \
+  /nix/store/y37kvx3s7khikhrcd6ii2z1gqk8nlczr-elementary-greeter-8.1.2-unstable-2025-01-12 \
+  /nix/store/jflif80nzf13sdiwis0djkramvgbizz6-cheese-44.1-devdoc \
+  /nix/store/diyigwz4svnq10ih0f41bvbpd8843l6f-geary-46.0 \
+  /nix/store/blvc858y8ihcgw4ik3c1bdbdbha0jbxw-gnome-music-49.1 \
+  /nix/store/7qwsybxw9zvwnqbj4cbjzgm4aw176i0y-gnome-control-center-50.1-debug \
+  /nix/store/vnwbw9w3v32dkzxszjaj92bzwih6lc2s-wingpanel-applications-menu-8.0.4 \
+  /nix/store/7w0cwikvi8m57kvjrx899vga7swalq6m-evolution-with-plugins \
+  /nix/store/6f7686szyjw2jc6y2a0n8nsxqxl4kz2b-exaile-4.2.2 \
+  /nix/store/wvmfc2iq57bx6wi35px10syz3pyx9kq2-ns-usbloader-7.2 \
+  /nix/store/hchjgybxlpx49lsyf7pqjrmndn4dh37y-gnome-contacts-50.0 \
+  /nix/store/wrrz2lyrkqiph9y0064yya5j3nb01ymm-coreimage-5.0.1
+```
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- chatty
+:x: 1 package failed to build:
+
+- calls
+:white_check_mark: 129 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- astal.mpris
+- ayatana-indicator-datetime
+- blivet-gui
+- bubblemail
+- budgie-control-center
+- cantata
+- cheese
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- folks
+- geary
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-photos
+- gnome-session
+- gnome-shell
+- gnome-tweaks
+- gnome.gvfs
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.freon
+- gnomeExtensions.gsconnect
+- google-guest-agent
+- google-guest-configs
+- grilo-plugins
+- gvfs
+- hardinfo2
+- hyprpanel
+- libblockdev
+- libmsgraph
+- libnvme
+- lomiri.lomiri-music-app
+- lomiri.mediascanner2
+- marble-shell-theme
+- mate-control-center
+- mate-panel-with-applets
+- mate-settings-daemon-wrapped
+- mate-utils
+- matrix-gtk-theme
+- mediawriter
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- ns-usbloader
+- nvme-cli
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- plasticity
+- python313Packages.blivet
+- python314Packages.blivet
+- rapid-photo-downloader
+- rapidraw
+- sedutil
+- swaynotificationcenter
+- swaysettings
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- udiskie
+- udisks
+- usbimager
+- usermount
+- valent
+- vifm-full
+- vimix-gtk-themes
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- chatty
+:x: 1 package failed to build:
+
+- calls
+:white_check_mark: 124 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- astal.mpris
+- ayatana-indicator-datetime
+- bubblemail
+- budgie-control-center
+- cantata
+- cheese
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- clementine
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- folks
+- geary
+- gitg
+- gnome-applets
+- gnome-browser-connector
+- gnome-calendar
+- gnome-contacts
+- gnome-control-center
+- gnome-disk-utility
+- gnome-flashback
+- gnome-multi-writer
+- gnome-music
+- gnome-notes
+- gnome-online-accounts
+- gnome-online-accounts-gtk
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-photos
+- gnome-session
+- gnome-shell
+- gnome-tweaks
+- gnome.gvfs
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.freon
+- gnomeExtensions.gsconnect
+- google-guest-agent
+- google-guest-configs
+- grilo-plugins
+- gvfs
+- hardinfo2
+- hyprpanel
+- libblockdev
+- libmsgraph
+- libnvme
+- lomiri.lomiri-music-app
+- lomiri.mediascanner2
+- marble-shell-theme
+- mate-control-center
+- mate-panel-with-applets
+- mate-settings-daemon-wrapped
+- mate-utils
+- matrix-gtk-theme
+- mediawriter
+- mojave-gtk-theme
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- ns-usbloader
+- nvme-cli
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-mail
+- pantheon.elementary-monitor
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- rapid-photo-downloader
+- rapidraw
+- sedutil
+- swaynotificationcenter
+- swaysettings
+- themechanger
+- tokyonight-gtk-theme
+- totem
+- udiskie
+- udisks
+- usermount
+- valent
+- vifm-full
+- vimix-gtk-themes
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
