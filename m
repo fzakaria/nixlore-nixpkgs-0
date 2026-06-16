@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: 2.22.5 -> 2.23.4
-Date: Tue, 16 Jun 2026 16:04:14 +0000
-Message-ID: <529143.c4720801923@nixpkgs.nixlore.dev>
-In-Reply-To: <529143@nixpkgs.nixlore.dev>
-References: <529143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctx7: 0.4.4 -> 0.5.2
+Date: Tue, 16 Jun 2026 16:18:44 +0000
+Message-ID: <529162.c4720925860@nixpkgs.nixlore.dev>
+In-Reply-To: <529162@nixpkgs.nixlore.dev>
+References: <529162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529143#issuecomment-4720801923
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529162#issuecomment-4720925860
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532366
+@NixOS/nixpkgs-merge-bot merge
