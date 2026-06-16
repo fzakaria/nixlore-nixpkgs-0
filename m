@@ -1,42 +1,22 @@
-From: "daskladas" <xvzrsm@tutanota.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viddy: 1.3.0 -> 1.3.1
-Date: Tue, 16 Jun 2026 20:28:45 +0000
-Message-ID: <532454.patch.e68072c42d2d@nixpkgs.nixlore.dev>
-In-Reply-To: <532454@nixpkgs.nixlore.dev>
-References: <532454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.15.0 -> 2.16.1
+Date: Tue, 16 Jun 2026 20:29:22 +0000
+Message-ID: <532272.rc3423831111@nixpkgs.nixlore.dev>
+In-Reply-To: <532272.rc3423413569@nixpkgs.nixlore.dev>
+References: <532272@nixpkgs.nixlore.dev> <532272.rc3423413569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532454/commits/e68072c42d2d7019af38fa4fc9b6c07dc4dab8a2
-X-GitHub-Login: daskladas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532272#discussion_r3423831111
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/viddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+> @@ -22,21 +22,32 @@ let
+>            hash = "sha256-1KVy9s+zjlB4w7E45PMCWRxPus24bgBmmM3k2R9d+Jg=";
+>          };
+>        });
+> +      opentelemetry-exporter-otlp-proto-http =
 
-diff --git a/pkgs/by-name/vi/viddy/package.nix b/pkgs/by-name/vi/viddy/package.nix
-index 5c3c6a040c5a..def486b62e13 100644
---- a/pkgs/by-name/vi/viddy/package.nix
-+++ b/pkgs/by-name/vi/viddy/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "viddy";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "sachaos";
-     repo = "viddy";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ZdDe0ymPkj0ZGiPLo1Y0qMDk2SsUcPsSStay+Tuf4p0=";
-+    hash = "sha256-RyPG8OAg3i9N2Fq5Hij48wMvfQuTNmJFpatvB3HbXKg=";
-   };
- 
--  cargoHash = "sha256-Bp3t/fjaFeouIoKlRvQPVDlc46Ggitfx6HUXE+RZN0A=";
-+  cargoHash = "sha256-P+TtxV2kuHeBHr8GQeJ0VWPkjimfcAtBUFt0z79ML6A=";
- 
-   env.VERGEN_BUILD_DATE = "2024-11-28"; # managed via the update script
-   env.VERGEN_GIT_DESCRIBE = "Nixpkgs";
+I couldn't replicate the error on our regular `opentelemetry-exporter-otlp-proto-http` package. I suspect the error from happening only in this overlay context.
