@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: also substitute aha
-Date: Tue, 16 Jun 2026 16:14:45 +0000
-Message-ID: <532362.merged.1781626485@nixpkgs.nixlore.dev>
-In-Reply-To: <532362@nixpkgs.nixlore.dev>
-References: <532362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 11.9.0 -> 11.10.0
+Date: Tue, 16 Jun 2026 16:19:06 +0000
+Message-ID: <532276.merged.1781626746@nixpkgs.nixlore.dev>
+In-Reply-To: <532276@nixpkgs.nixlore.dev>
+References: <532276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532362
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532276
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44004824b6b209e911cd50e46ddc00ec7d9239f3.
+Merged into master as d4dc630e7f2eb67724e8281f3cf805f0b0a8f746.
