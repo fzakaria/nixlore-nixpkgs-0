@@ -1,19 +1,31 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.kulala-nvim: init at 6.14.0-1
+Subject: [PATCH 1/1] python3Packages.jug: fix dependencies attribute
 Date: Tue, 16 Jun 2026 20:46:47 +0000
-Message-ID: <532450.rc3423933306@nixpkgs.nixlore.dev>
-In-Reply-To: <532450.rc3423784593@nixpkgs.nixlore.dev>
-References: <532450@nixpkgs.nixlore.dev> <532450.rc3423784593@nixpkgs.nixlore.dev>
+Message-ID: <532462.patch.0356dd376d9b@nixpkgs.nixlore.dev>
+In-Reply-To: <532462@nixpkgs.nixlore.dev>
+References: <532462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532450#discussion_r3423933306
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532462/commits/0356dd376d9b5b6a157aca0e2dad087466961f37
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -2020,10 +2020,6 @@ assertNoAdditions {
->        );
+---
+ pkgs/development/python-modules/jug/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Opened an issue for this: https://github.com/NixOS/nixpkgs/issues/532461
+diff --git a/pkgs/development/python-modules/jug/default.nix b/pkgs/development/python-modules/jug/default.nix
+index 88fd98e418a0..309d0b83cbf2 100644
+--- a/pkgs/development/python-modules/jug/default.nix
++++ b/pkgs/development/python-modules/jug/default.nix
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependenciesk = [ bottle ];
++  dependencies = [ bottle ]; # needed for webstatus sub-command
+ 
+   nativeCheckInputs = [
+     numpy
