@@ -1,38 +1,42 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/17]_gnome-control-center:_50.1_=E2=86=92_50.2?=
-Date: Tue, 16 Jun 2026 18:21:52 +0000
-Message-ID: <532400.patch.e45a15826051@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/17]_gnome-session:_50.0_=E2=86=92_50.1?=
+Date: Tue, 16 Jun 2026 18:21:53 +0000
+Message-ID: <532400.patch.5a438929e5dc@nixpkgs.nixlore.dev>
 In-Reply-To: <532400@nixpkgs.nixlore.dev>
 References: <532400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532400/commits/e45a15826051f85b3511ddb6757c855e0892e121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532400/commits/5a438929e5dc8effaa5b8c93c6eaad5f08908cd8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/50.1...50.2
-(cherry picked from commit df9ee173ed727614d166cb33d0e01d3b26ce7723)
+https://gitlab.gnome.org/GNOME/gnome-session/-/compare/50.0...50.1
+(cherry picked from commit 9179733defecd874460759e58778c5dc65c0872a)
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-session/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index 6fdf165b7ec8..d4d1d2eeaa6e 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -77,11 +77,11 @@
- 
+diff --git a/pkgs/by-name/gn/gnome-session/package.nix b/pkgs/by-name/gn/gnome-session/package.nix
+index f1f41e7ea312..2ae9f47e8790 100644
+--- a/pkgs/by-name/gn/gnome-session/package.nix
++++ b/pkgs/by-name/gn/gnome-session/package.nix
+@@ -27,7 +27,7 @@
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "50.1";
-+  version = "50.2";
+   pname = "gnome-session";
+   # Also bump ./ctl.nix when bumping major version.
+-  version = "50.0";
++  version = "50.1";
+ 
+   outputs = [
+     "out"
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-64MkkdCI5PdCbopZKxBCikWlc2wL/+IQXFHExow6Ud0=";
-+    hash = "sha256-tWvriHuUMumAp1e5juydMdiWlev/tHkbPDvUeWI6kmE=";
+     url = "mirror://gnome/sources/gnome-session/${lib.versions.major finalAttrs.version}/gnome-session-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-vncIzZ0mDhrBg4FTE9u2ILGHbq1bo5zn6i5tx629ckY=";
++    hash = "sha256-Yom2r6RNPkyZnOV2H/iywQujCfVflCXysT+YIIyB9vs=";
    };
  
    patches = [
