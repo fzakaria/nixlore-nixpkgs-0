@@ -1,23 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "nixos/nixpkgs.config: make use of the module defined in config
-Date: Mon, 15 Jun 2026 11:28:59 +0000
-Message-ID: <523622.c4707454953@nixpkgs.nixlore.dev>
-In-Reply-To: <523622@nixpkgs.nixlore.dev>
-References: <523622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oshu: init at 2.0.3
+Date: Tue, 16 Jun 2026 07:29:37 +0000
+Message-ID: <523713.c4716040927@nixpkgs.nixlore.dev>
+In-Reply-To: <523713@nixpkgs.nixlore.dev>
+References: <523713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523622#issuecomment-4707454953
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523713#issuecomment-4716040927
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you know what else could break?
+> holy moly the packaging lgtm but the game play on this is so a$$ -_- i tried it on a map i could normally get 95%+ but this...
 
-Pretty much all the stuff thats not getting tested in ci but build by hydra eg.
-
-- all nixos tests
-- stdenvBootstrapTools
-- tarball
-- channel
-- iso/vm images/sd image/other images
+It is tough to beat the UI and gameplay of official osu app
