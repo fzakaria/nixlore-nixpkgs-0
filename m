@@ -1,25 +1,50 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: move some hooks to pkgs/by-name
+Subject: [PATCH 0/1] reddsaver: fix erroned attribute
 Date: Tue, 16 Jun 2026 20:37:07 +0000
-Message-ID: <532125.rc3423878319@nixpkgs.nixlore.dev>
-In-Reply-To: <532125.rc3420251570@nixpkgs.nixlore.dev>
-References: <532125@nixpkgs.nixlore.dev> <532125.rc3420251570@nixpkgs.nixlore.dev>
+Message-ID: <532458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532125#discussion_r3423878319
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532458
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/OWNERS b/ci/OWNERS
-> @@ -74,8 +74,6 @@
->  /pkgs/build-support/bintools-wrapper             @Ericson2314
->  /pkgs/build-support/setup-hooks                  @Ericson2314
->  /pkgs/build-support/setup-hooks/arrayUtilities   @ConnorBaker
-> -/pkgs/build-support/setup-hooks/auto-patchelf.sh @layus
-> -/pkgs/by-name/au/auto-patchelf                   @layus
+- #532401
 
-Yes and no. First why remove it just because it is not needed. It may be needed later. Also, if it is not broken, do not change it, and you are changing it.
-autopatchelf is not just a package, it's a mass rebuild bomb.
-So keep it, it gives a clear indication that these paths are not normal paths, they are worth being "owned"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532458
+base-commit: 5e38a171808d960a9e0d44e8cb36b1159f503724
