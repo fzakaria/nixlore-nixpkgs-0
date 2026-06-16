@@ -1,29 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyobjus: fix __structuredAttrs typo
-Date: Tue, 16 Jun 2026 20:52:33 +0000
-Message-ID: <532451.c4723550477@nixpkgs.nixlore.dev>
-In-Reply-To: <532451@nixpkgs.nixlore.dev>
-References: <532451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [Backport release-26.05] gnome: 50.1 -> 50.2
+Date: Tue, 16 Jun 2026 20:53:06 +0000
+Message-ID: <532400.r4510256760@nixpkgs.nixlore.dev>
+In-Reply-To: <532400@nixpkgs.nixlore.dev>
+References: <532400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532451#issuecomment-4723550477
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532400#pullrequestreview-4510256760
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested it in a VM and on real hardware, did some basic checks and had it running for a few hours, observed no obvious issues (x86_64).
 
-Command: `nixpkgs-review pr 532451`
-Commit: `763b4cc1777c3258e55516e045cfb57eaaf5f4e2`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyobjus
-- python314Packages.pyobjus
-- sideband
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
