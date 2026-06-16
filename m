@@ -1,17 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yscan: init at 0.1.0
-Date: Tue, 16 Jun 2026 22:53:08 +0000
-Message-ID: <529090.rc3424491501@nixpkgs.nixlore.dev>
-In-Reply-To: <529090.rc3369700475@nixpkgs.nixlore.dev>
-References: <529090@nixpkgs.nixlore.dev> <529090.rc3369700475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxedo: 2026.5.12 -> 2026.6.2
+Date: Tue, 16 Jun 2026 23:08:20 +0000
+Message-ID: <529370.c4724364309@nixpkgs.nixlore.dev>
+In-Reply-To: <529370@nixpkgs.nixlore.dev>
+References: <529370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529090#discussion_r3424491501
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529370#issuecomment-4724364309
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ys/yscan/package.nix b/pkgs/by-name/ys/yscan/package.nix
+## `nixpkgs-review` result
 
-I was hoping that upstream resolve the issue quickly as the developer seems very active. I will give it some more days and then decide what to do as I'm not in a mood to add something that stand still.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529370`
+Commit: `02651ee3ea85e8dc94b8cf216d819eff6cfc0444`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuxedo
