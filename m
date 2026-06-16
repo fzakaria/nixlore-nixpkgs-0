@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.safetensors: 0.7.0 -> 0.8.0
-Date: Mon, 15 Jun 2026 22:05:26 +0000
-Message-ID: <529838.merged.1781561126@nixpkgs.nixlore.dev>
-In-Reply-To: <529838@nixpkgs.nixlore.dev>
-References: <529838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devin-cli: optimize update.sh, bump
+Date: Tue, 16 Jun 2026 00:23:18 +0000
+Message-ID: <529692.r4502277971@nixpkgs.nixlore.dev>
+In-Reply-To: <529692@nixpkgs.nixlore.dev>
+References: <529692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529838
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529692#pullrequestreview-4502277971
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3d92c99e6a490d8751b92f7a50aadfecf5ce559.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
