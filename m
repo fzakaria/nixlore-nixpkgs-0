@@ -1,15 +1,16 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpm_11: 11.5.3 -> 11.6.0
-Date: Tue, 16 Jun 2026 11:41:36 +0000
-Message-ID: <531014.merged.1781610096@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 11:43:05 +0000
+Message-ID: <531014.c4718351356@nixpkgs.nixlore.dev>
 In-Reply-To: <531014@nixpkgs.nixlore.dev>
 References: <531014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531014
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531014#issuecomment-4718351356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58e6444cc778cfd432783ec2dbe56d0a4c11654.
+Successfully created backport PR for `release-26.05`:
+- #532293
