@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.jupyterlab: 4.5.7 -> 4.5.8
-Date: Tue, 16 Jun 2026 22:50:16 +0000
-Message-ID: <532374.c4724274265@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 22:50:22 +0000
+Message-ID: <532374.c4724274793@nixpkgs.nixlore.dev>
 In-Reply-To: <532374@nixpkgs.nixlore.dev>
 References: <532374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532374#issuecomment-4724274265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532374#issuecomment-4724274793
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,267 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532374 --package python3Packages.jupyterlab --package python314Packages.jupyterlab`
+Command: `nixpkgs-review pr 532374`
 Commit: `10cac15763a9d4ce8b5d6bce7615e2f06ea4a09b`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 4 packages marked as broken and skipped:
 
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- vllm
+
+  :x: 3 packages failed to build:
+
+- sage
+- sageWithDoc
+- wolfram-notebook
+
+  :white_check_mark: 243 packages built:
+
+- adscan
+- aider-chat-full
+- aider-chat-with-browser
+- alpaca
+- convertx
+- crewai (python313Packages.crewai)
+- ihaskell
+- jupyter
+- jupyter-all
+- markitdown-mcp
+- minari (python313Packages.minari)
+- mlflow-server
+- nbqa
+- open-webui
+- pocket-tts (python313Packages.pocket-tts)
+- python313Packages.ale-py
+- python313Packages.amd-aiter
+- python313Packages.ansible-kernel
+- python313Packages.arviz
+- python313Packages.arviz-plots
+- python313Packages.augmax
+- python313Packages.ax-platform
+- python313Packages.bambi
+- python313Packages.batchspawner
+- python313Packages.bayesian-optimization
+- python313Packages.bqplot
+- python313Packages.bqscales
+- python313Packages.brax
+- python313Packages.clu
+- python313Packages.cometx
+- python313Packages.compressai
+- python313Packages.corner
+- python313Packages.dm-sonnet
+- python313Packages.dockerspawner
+- python313Packages.einops
+- python313Packages.emmiai-noether
+- python313Packages.encodec
+- python313Packages.euporie
+- python313Packages.evosax
+- python313Packages.executorch
+- python313Packages.experiment-utilities
+- python313Packages.extra-streamlit-components
+- python313Packages.flash-attn-4
+- python313Packages.flash-linear-attention
+- python313Packages.flax
+- python313Packages.flowjax
+- python313Packages.guidance
+- python313Packages.guidance-stitch
+- python313Packages.gymnasium
+- python313Packages.hyper-connections
+- python313Packages.ipycanvas
+- python313Packages.ipydatagrid
+- python313Packages.ipylab
+- python313Packages.ipympl
+- python313Packages.ipytablewidgets
+- python313Packages.jupysql
+- python313Packages.jupysql-plugin
+- python313Packages.jupyter
+- python313Packages.jupyter-collaboration
+- python313Packages.jupyter-contrib-core
+- python313Packages.jupyter-nbextensions-configurator
+- python313Packages.jupyter-themes
+- python313Packages.jupyterhub
+- python313Packages.jupyterhub-ldapauthenticator
+- python313Packages.jupyterhub-systemdspawner
+- python313Packages.jupyterhub-tmpauthenticator
+- python313Packages.jupyterlab
+- python313Packages.jupyterlab-execute-time
+- python313Packages.jupyterlab-git
+- python313Packages.jupyterlab-lsp
+- python313Packages.jupyterlab-vim
+- python313Packages.jupytext
+- python313Packages.k-diffusion
+- python313Packages.layoutparser
+- python313Packages.lerobot
+- python313Packages.llm-sentence-transformers
+- python313Packages.local-attention
+- python313Packages.markitdown
+- python313Packages.mkdocs-jupyter
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.mpltoolbox
+- python313Packages.nbdime
+- python313Packages.nglview
+- python313Packages.nikola
+- python313Packages.nix-kernel
+- python313Packages.notebook
+- python313Packages.notedown
+- python313Packages.numpyro
+- python313Packages.nutpie
+- python313Packages.oauthenticator
+- python313Packages.optuna-dashboard
+- python313Packages.otter-grader
+- python313Packages.pdfplumber
+- python313Packages.pettingzoo
+- python313Packages.plopp
+- python313Packages.pyannote-audio
+- python313Packages.pydeck
+- python313Packages.pymc
+- python313Packages.pymoo
+- python313Packages.pytest-notebook
+- python313Packages.pythreejs
+- python313Packages.qgrid
+- python313Packages.quack-kernels
+- python313Packages.rotary-embedding-torch
+- python313Packages.shimmy
+- python313Packages.skops
+- python313Packages.skrl
+- python313Packages.spsdk
+- python313Packages.st-pages
+- python313Packages.stable-baselines3
+- streamlit (python313Packages.streamlit)
+- python313Packages.streamlit-avatar
+- python313Packages.streamlit-card
+- python313Packages.streamlit-echarts
+- python313Packages.streamlit-folium
+- python313Packages.streamlit-kpi-card
+- python313Packages.streamlit-notify
+- python313Packages.tensorflow-datasets
+- python313Packages.tianshou
+- python313Packages.torch-einops-utils
+- python313Packages.torchio
+- python313Packages.torchtitan
+- python313Packages.torchtune
+- python313Packages.txtai
+- python313Packages.unsloth
+- python313Packages.unstructured-inference
+- python313Packages.vega
+- python313Packages.vegafusion
+- python313Packages.vmas
+- python313Packages.vqgan-jax
+- python313Packages.waymax
+- whisperx (python313Packages.whisperx)
+- python313Packages.x-transformers
+- python313Packages.xarray-einstats
+- python313Packages.xformers
+- python314Packages.amd-aiter
+- python314Packages.ansible-kernel
+- python314Packages.arviz
+- python314Packages.arviz-plots
+- python314Packages.augmax
+- python314Packages.ax-platform
+- python314Packages.batchspawner
+- python314Packages.bayesian-optimization
+- python314Packages.bqplot
+- python314Packages.bqscales
+- python314Packages.cometx
+- python314Packages.compressai
+- python314Packages.corner
+- python314Packages.crewai
+- python314Packages.dockerspawner
+- python314Packages.einops
+- python314Packages.emmiai-noether
+- python314Packages.encodec
+- python314Packages.experiment-utilities
+- python314Packages.extra-streamlit-components
+- python314Packages.flash-attn-4
+- python314Packages.flash-linear-attention
+- python314Packages.guidance
+- python314Packages.guidance-stitch
+- python314Packages.hyper-connections
+- python314Packages.ipycanvas
+- python314Packages.ipydatagrid
+- python314Packages.ipylab
+- python314Packages.ipympl
+- python314Packages.ipytablewidgets
+- python314Packages.jupysql
+- python314Packages.jupysql-plugin
+- python314Packages.jupyter
+- python314Packages.jupyter-collaboration
+- python314Packages.jupyter-contrib-core
+- python314Packages.jupyter-nbextensions-configurator
+- python314Packages.jupyterhub
+- python314Packages.jupyterhub-ldapauthenticator
+- python314Packages.jupyterhub-systemdspawner
+- python314Packages.jupyterhub-tmpauthenticator
 - python314Packages.jupyterlab
-- python3Packages.jupyterlab
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.jupyterlab
-- python3Packages.jupyterlab
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.jupyterlab
-- python3Packages.jupyterlab
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.jupyterlab
-- python3Packages.jupyterlab
+- python314Packages.jupyterlab-execute-time
+- python314Packages.jupyterlab-git
+- python314Packages.jupyterlab-lsp
+- python314Packages.jupyterlab-vim
+- python314Packages.jupytext
+- python314Packages.k-diffusion
+- python314Packages.layoutparser
+- python314Packages.llm-sentence-transformers
+- python314Packages.local-attention
+- python314Packages.markitdown
+- python314Packages.mkdocs-jupyter
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.mpltoolbox
+- python314Packages.nbdime
+- python314Packages.nglview
+- python314Packages.nikola
+- python314Packages.nix-kernel
+- python314Packages.notebook
+- python314Packages.notedown
+- python314Packages.oauthenticator
+- python314Packages.optuna-dashboard
+- python314Packages.otter-grader
+- python314Packages.pdfplumber
+- python314Packages.plopp
+- python314Packages.pocket-tts
+- python314Packages.pyannote-audio
+- python314Packages.pydeck
+- python314Packages.pymoo
+- python314Packages.pytest-notebook
+- python314Packages.pythreejs
+- python314Packages.qgrid
+- python314Packages.quack-kernels
+- python314Packages.rotary-embedding-torch
+- python314Packages.skops
+- python314Packages.spsdk
+- python314Packages.st-pages
+- python314Packages.streamlit
+- python314Packages.streamlit-avatar
+- python314Packages.streamlit-card
+- python314Packages.streamlit-echarts
+- python314Packages.streamlit-folium
+- python314Packages.streamlit-kpi-card
+- python314Packages.streamlit-notify
+- python314Packages.torch-einops-utils
+- python314Packages.torchio
+- python314Packages.torchtitan
+- python314Packages.txtai
+- python314Packages.unstructured-inference
+- python314Packages.vega
+- python314Packages.vegafusion
+- python314Packages.whisperx
+- python314Packages.x-transformers
+- python314Packages.xarray-einstats
+- python314Packages.xformers
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- tocpdf
+- tts
+- unstructured-api
+- whisper-ctranslate2
