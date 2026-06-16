@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple64: fix strictDeps attribute
-Date: Tue, 16 Jun 2026 20:35:29 +0000
-Message-ID: <532452.c4723366546@nixpkgs.nixlore.dev>
-In-Reply-To: <532452@nixpkgs.nixlore.dev>
-References: <532452@nixpkgs.nixlore.dev>
+Subject: Re: Typos in derivation attribute names
+Date: Tue, 16 Jun 2026 20:36:30 +0000
+Message-ID: <532401.c4723380482@nixpkgs.nixlore.dev>
+In-Reply-To: <532401@nixpkgs.nixlore.dev>
+References: <532401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532452#issuecomment-4723366546
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532401#issuecomment-4723380482
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:eyes: https://github.com/NixOS/nixpkgs/pull/532424
+> try to run it :)
+
+Works fine. My guess is you are running it without any files to run it with or something.
