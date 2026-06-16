@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TerrorJack" <TerrorJack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd-operator-mcp: 0.50.0 -> 0.52.0
-Date: Tue, 16 Jun 2026 11:47:15 +0000
-Message-ID: <532296.patch.dddb0d1d8917@nixpkgs.nixlore.dev>
-In-Reply-To: <532296@nixpkgs.nixlore.dev>
-References: <532296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun: 1.18.1 -> 1.19.0
+Date: Tue, 16 Jun 2026 11:52:54 +0000
+Message-ID: <532281.c4718424845@nixpkgs.nixlore.dev>
+In-Reply-To: <532281@nixpkgs.nixlore.dev>
+References: <532281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532296/commits/dddb0d1d8917210457daf44eb0629b3b88a37815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532281#issuecomment-4718424845
+X-GitHub-Login: TerrorJack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluxcd-operator-mcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-index 2cfcd09beb1d..09e787515f45 100644
---- a/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-+++ b/pkgs/by-name/fl/fluxcd-operator-mcp/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "fluxcd-operator-mcp";
--  version = "0.50.0";
-+  version = "0.52.0";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio-fluxcd";
-     repo = "fluxcd-operator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4FIsad3/57KtyTVQE0T4jhQGEvuEw9/ZFWsriLyc6Ok=";
-+    hash = "sha256-l+IJtFmVR3WZaFW4aaYjirTqj+X1FGLAVgbA21MHO1k=";
-   };
- 
--  vendorHash = "sha256-DxXTepwTjgc+Xy3MAIFcYZ/XZZ3zGgyStmXN2/BqM74=";
-+  vendorHash = "sha256-DW+dnakqnpSiV7MlzshGEzoy3Osv93dAsJYe4cR0sJ4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532281`
+Commit: `8d4affe421bded73a86eaacc88841bf872632c02`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- buildah
+- cri-o
+- crun
+- glances
+- hci
+- hercules-ci-agent
+- krunvm
+- libkrun
+- libkrun-sev
+- libkrun-tdx
+- muvm
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- glances
+- snouty
+
+  :white_check_mark: 18 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- buildah
+- cri-o
+- crun
+- hci
+- hercules-ci-agent
+- krunvm
+- libkrun
+- muvm
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
