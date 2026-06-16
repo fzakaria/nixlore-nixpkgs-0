@@ -1,54 +1,236 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miriway: 26.01 -> 26.06.3
-Date: Tue, 16 Jun 2026 00:08:09 +0000
-Message-ID: <532137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miriway: 26.01 -> 26.06.3
+Date: Tue, 16 Jun 2026 00:08:10 +0000
+Message-ID: <532137.patch.706bc06df61c@nixpkgs.nixlore.dev>
+In-Reply-To: <532137@nixpkgs.nixlore.dev>
+References: <532137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532137/commits/706bc06df61c984c8c483833f89bccf23f31f55f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Miriway/Miriway/releases/tag/v26.06
-
-~~Says it dropped compatibility with Mir < 2.28, but doesn't seem to require #532136 to build… will nonetheless delay until that PR is merged.~~
-
-Settings got split across different files. I've added a warning to the module when one of the settings that got moved is in the wrong config option.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532137
-base-commit: 1e78637806c14b81a1e8dccadf00be7e93dda457
+ nixos/modules/programs/miriway.nix  | 92 ++++++++++++++++++++---------
+ nixos/tests/miriway.nix             | 12 ++--
+ pkgs/by-name/mi/miriway/package.nix | 10 +++-
+ 3 files changed, 79 insertions(+), 35 deletions(-)
+
+diff --git a/nixos/modules/programs/miriway.nix b/nixos/modules/programs/miriway.nix
+index b9a6288c4c2a..bfe6acb338da 100644
+--- a/nixos/modules/programs/miriway.nix
++++ b/nixos/modules/programs/miriway.nix
+@@ -14,56 +14,93 @@ in
+       Miriway, a Mir based Wayland compositor. You can manually launch Miriway by
+       executing "exec miriway" on a TTY, or launch it from a display manager. Copy
+       /etc/xdg/xdg-miriway/miriway-shell.config to ~/.config/miriway-shell.config
++      and /etc/xdg/xdg-miriway/miriway-shell.settings to ~/.config/miriway-shell.settings
+       to modify the system-wide configuration on a per-user basis. See <https://github.com/Miriway/Miriway>,
+       and "miriway --help" for more information'';
+ 
+     config = lib.mkOption {
++      description = ''
++        Contents of system-wide miriway-shell.config. See Miriway's configuration documentation for details.
++      '';
+       type = lib.types.lines;
+       default = ''
+         x11-window-title=Miriway (Mir-on-X)
+         idle-timeout=600
+-        ctrl-alt=t:miriway-terminal # Default "terminal emulator finder"
+-
+-        shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
+-
+-        meta=Left:@dock-left
+-        meta=Right:@dock-right
+-        meta=Space:@toggle-maximized
+-        meta=Home:@workspace-begin
+-        meta=End:@workspace-end
+-        meta=Page_Up:@workspace-up
+-        meta=Page_Down:@workspace-down
+-        ctrl-alt=BackSpace:@exit
+       '';
+       example = ''
+         idle-timeout=300
+-        ctrl-alt=t:weston-terminal
+         add-wayland-extensions=all
+ 
+-        shell-components=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
+-
+         shell-component=waybar
+         shell-component=wbg Pictures/wallpaper
++      '';
++    };
+ 
+-        shell-meta=a:synapse
++    settings = lib.mkOption {
++      description = ''
++        Contents of system-wide miriway-shell.settings. See Miriway's configuration documentation for details.
++      '';
++      type = lib.types.lines;
++      default = ''
++        command_ctrl_alt=t:miriway-terminal # Default "terminal emulator finder"
+ 
+-        meta=Left:@dock-left
+-        meta=Right:@dock-right
+-        meta=Space:@toggle-maximized
+-        meta=Home:@workspace-begin
+-        meta=End:@workspace-end
+-        meta=Page_Up:@workspace-up
+-        meta=Page_Down:@workspace-down
+-        ctrl-alt=BackSpace:@exit
++        command_meta=Left:@dock-left
++        command_meta=Right:@dock-right
++        command_meta=Space:@toggle-maximized
++        command_meta=Home:@workspace-begin
++        command_meta=End:@workspace-end
++        command_meta=Page_Up:@workspace-up
++        command_meta=Page_Down:@workspace-down
++        command_ctrl_alt=BackSpace:@exit
+       '';
+-      description = ''
+-        Miriway's config. This will be installed system-wide.
+-        The default will install the miriway package's barebones example config.
++      example = ''
++        command_ctrl_alt=t:weston-terminal
++        command_shell_meta=a:synapse
++
++        command_meta=Left:@dock-left
++        command_meta=Right:@dock-right
++        command_meta=Space:@toggle-maximized
++        command_meta=Home:@workspace-begin
++        command_meta=End:@workspace-end
++        command_meta=Page_Up:@workspace-up
++        command_meta=Page_Down:@workspace-down
++        command_ctrl_alt=BackSpace:@exit
+       '';
+     };
+   };
+ 
+   config = lib.mkIf cfg.enable {
++    warnings =
++      let
++        optionsNoLongerInConfig = [
++          "ctrl-alt"
++          "meta"
++          "shell-ctrl-alt"
++          "shell-meta"
++          "shell-plain"
++
++          "command_ctrl_alt"
++          "command_meta"
++          "command_shell_ctrl_alt"
++          "command_shell_meta"
++          "command_plain"
++        ];
++      in
++      # Added 2026-07-17
++      lib.optional
++        (builtins.foldl' (
++          acc: option: acc || (lib.strings.hasInfix "${option}=" cfg.config)
++        ) false optionsNoLongerInConfig)
++        ''
++          Since Miriway 26.06, configuration options got partially renamed and split across different files.
++          A new option `programs.miriway.settings` got introduced for options that belong into miriway-shell.settings
++          instead of miriway-shell.config.
++
++          You appear to have one of the following options in `programs.miriway.config` that should now go into
++          `programs.miriway.settings`, and may need to be renamed:
++          ${lib.strings.concatStringsSep ", " optionsNoLongerInConfig}
++        '';
++
+     environment = {
+       systemPackages = with pkgs; [
+         miriway
+@@ -71,6 +108,7 @@ in
+       ];
+       etc = {
+         "xdg/xdg-miriway/miriway-shell.config".text = cfg.config;
++        "xdg/xdg-miriway/miriway-shell.settings".text = cfg.settings;
+       };
+     };
+ 
+diff --git a/nixos/tests/miriway.nix b/nixos/tests/miriway.nix
+index bb450bf4ca0a..d5b146ed6dc5 100644
+--- a/nixos/tests/miriway.nix
++++ b/nixos/tests/miriway.nix
+@@ -33,13 +33,12 @@
+           add-wayland-extensions=all
+           enable-x11=
+ 
+-          ctrl-alt=t:foot --maximized
+-          ctrl-alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty --option window.startup_mode=\"maximized\"
+-
+-          shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
+-
+           shell-component=foot --maximized
+         '';
++        settings = ''
++          command_ctrl_alt=t:foot --maximized
++          command_ctrl_alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty --option window.startup_mode=\"maximized\"
++        '';
+       };
+ 
+       environment = {
+@@ -59,8 +58,9 @@
+         etc."xdg/foot/foot.ini".source = (pkgs.formats.ini { }).generate "foot.ini" {
+           main = {
+             font = "inconsolata:size=16";
++            initial-color-theme = "light";
+           };
+-          colors = rec {
++          colors-light = rec {
+             foreground = "000000";
+             background = "ffffff";
+             regular2 = foreground;
+diff --git a/pkgs/by-name/mi/miriway/package.nix b/pkgs/by-name/mi/miriway/package.nix
+index b2e45f5acde5..46a42e22bd32 100644
+--- a/pkgs/by-name/mi/miriway/package.nix
++++ b/pkgs/by-name/mi/miriway/package.nix
+@@ -7,23 +7,25 @@
+   bash,
+   boost,
+   cmake,
++  dbus,
+   inotify-tools,
+   pkg-config,
+   mir,
+   libxkbcommon,
+   swaybg,
++  systemd,
+   wayland,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "miriway";
+-  version = "26.01";
++  version = "26.06.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Miriway";
+     repo = "Miriway";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JHLP5M9uBS4CmTGx3xgNq7YN1Tj8FZyKo1C8aGTtG9E=";
++    hash = "sha256-q1CYySy5lB1bMZYdakHintRH2ZAinThm9rk7WkyY39U=";
+   };
+ 
+   postPatch = ''
+@@ -41,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     bash
+     boost
++    dbus
+     mir
+     libxkbcommon
+     wayland # wayland-server.pc, for mirwayland.pc
+@@ -52,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace $out/bin/miriway-run \
+       --replace-fail 'inotifywait -qq' '${lib.getExe' inotify-tools "inotifywait"} -qq'
++
++    substituteInPlace $out/libexec/miriway-session-startup \
++      --replace-fail 'dbus-update-activation-environment' '${lib.getExe' dbus "dbus-update-activation-environment"}'
+   '';
+ 
+   passthru = {
