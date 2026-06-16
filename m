@@ -1,27 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "flashonfire" <flashonfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] various: move some hooks to pkgs/by-name
-Date: Tue, 16 Jun 2026 08:22:51 +0000
-Message-ID: <532125.rc3419179343@nixpkgs.nixlore.dev>
-In-Reply-To: <532125.patch.258f97415d07@nixpkgs.nixlore.dev>
-References: <532125@nixpkgs.nixlore.dev> <532125.patch.258f97415d07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxicloud: 0.6.0 -> 0.7.0
+Date: Tue, 16 Jun 2026 08:23:25 +0000
+Message-ID: <532090.r4504523239@nixpkgs.nixlore.dev>
+In-Reply-To: <532090@nixpkgs.nixlore.dev>
+References: <532090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532125#discussion_r3419179343
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532090#pullrequestreview-4504523239
+X-GitHub-Login: flashonfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autoPatchelfHook/package.nix b/pkgs/by-name/au/autoPatchelfHook/package.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +    auto-patchelf
-> +    bintools
-> +  ];
-> +  substitutions = {
-> +    hostPlatform = stdenv.hostPlatform.config;
-> +  };
-> +  meta = {
-> +    maintainers = with lib.maintainers; [ layus ];
+Changes requested.
 
-Oh it seems like i missed the meta.license on that one :o
+Don't merge this, the new version uses hardcoded path to find locales instead of relying on  the OXICLOUD_STATIC_PATH env var
+It panics on startup
+I will open an issue / pr upstream to fix this
