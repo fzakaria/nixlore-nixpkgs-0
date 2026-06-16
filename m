@@ -1,28 +1,48 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: brave-origin: init at 1.91.172
-Date: Tue, 16 Jun 2026 16:20:47 +0000
-Message-ID: <532364.c4720944003@nixpkgs.nixlore.dev>
-In-Reply-To: <532364@nixpkgs.nixlore.dev>
-References: <532364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_22: 22.1.7 -> 22.1.8
+Date: Tue, 16 Jun 2026 16:22:52 +0000
+Message-ID: <532370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532364#issuecomment-4720944003
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532370
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixpkgs policy around browsers is pretty strict as they are very security sensitive. 
+## Things done
 
-1. Does upstream keep up with its upstream?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Does the Brave[-origin] upstream keep up with chromium? If chromium has a breaking/major change, can the trivalent browser developers have a patch ready quickly?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-2. Can Nixpkgs maintainer have patches merged in a timely manner?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-This means that there must be AT LEAST one committer as maintainer. The bot is not reliable for security patches. But even that is not enough, as time has shown several times. 
-
-
-Merging new browsers to Nixpkgs has a very high standard, and even well known forks (LibreWolf) have struggled to meet the demands. 
-
-As this stands, this PR cannot be merged.  I will not close this PR yet, but the burden of proof is on upstream and an active maintainer signing up as a package maintainer. Many committers already have browsers, and there are few willing to volunteer for one.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532370
+base-commit: d4dc630e7f2eb67724e8281f3cf805f0b0a8f746
