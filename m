@@ -1,31 +1,15 @@
-From: "Tristan Ross" <tristan.ross@determinate.systems>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_22: 22.1.7 -> 22.1.8
-Date: Tue, 16 Jun 2026 16:22:53 +0000
-Message-ID: <532370.patch.559fe1e719de@nixpkgs.nixlore.dev>
-In-Reply-To: <532370@nixpkgs.nixlore.dev>
-References: <532370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] simulide: 1.1.0-SR1 -> 1.1.0-SR2
+Date: Tue, 16 Jun 2026 16:23:22 +0000
+Message-ID: <532291.merged.1781627002@nixpkgs.nixlore.dev>
+In-Reply-To: <532291@nixpkgs.nixlore.dev>
+References: <532291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532370/commits/559fe1e719de2e3ac72d86df59ec60b425db7cdc
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532291
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index ac4a5ef58288..8d7fffead8b5 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -26,7 +26,7 @@ let
-     "19.1.7".officialRelease.sha256 = "sha256-cZAB5vZjeTsXt9QHbP5xluWNQnAHByHtHnAhVDV0E6I=";
-     "20.1.8".officialRelease.sha256 = "sha256-ysyB/EYxi2qE9fD5x/F2zI4vjn8UDoo1Z9ukiIrjFGw=";
-     "21.1.8".officialRelease.sha256 = "sha256-pgd8g9Yfvp7abjCCKSmIn1smAROjqtfZaJkaUkBSKW0=";
--    "22.1.7".officialRelease.sha256 = "sha256-AmozlrL8AAlfr+F7OrJqr3ecd/KhBx5Bngj3SopPdyY=";
-+    "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
-     "23.0.0-git".gitRelease = {
-       rev = "47ef7495ad781b742a0c4435ca72590d297ba8bf";
-       rev-version = "23.0.0-unstable-2026-06-07";
+Merged into release-26.05 as 081f99d3c9e5c0adfd3f7a3b84bf8e28a5185be2.
