@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-26.05] weblate: 5.17 -> 2026.6.1
+Subject: Re: [PATCH 0/1] mochi: 1.21.14 -> 1.21.16
 Date: Tue, 16 Jun 2026 18:54:22 +0000
-Message-ID: <531965.merged.1781636062@nixpkgs.nixlore.dev>
-In-Reply-To: <531965@nixpkgs.nixlore.dev>
-References: <531965@nixpkgs.nixlore.dev>
+Message-ID: <532004.merged.1781636062@nixpkgs.nixlore.dev>
+In-Reply-To: <532004@nixpkgs.nixlore.dev>
+References: <532004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531965
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532004
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b0379aeb62013e0e770c6d07885353d16884a683.
+Merged into master as 2168092a44ccc3350c5260cb29e1ff5650141a1c.
