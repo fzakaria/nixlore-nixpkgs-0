@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-hls-client: 1.6.2 -> 1.7.0
-Date: Tue, 16 Jun 2026 00:05:08 +0000
-Message-ID: <519972.merged.1781568308@nixpkgs.nixlore.dev>
-In-Reply-To: <519972@nixpkgs.nixlore.dev>
-References: <519972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 2.0.0 -> 2.0.1
+Date: Tue, 16 Jun 2026 06:03:02 +0000
+Message-ID: <519922.c4715473105@nixpkgs.nixlore.dev>
+In-Reply-To: <519922@nixpkgs.nixlore.dev>
+References: <519922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519972
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519922#issuecomment-4715473105
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f4a5cf27a0eb848c6212be746a0a718f3bb019.
+solved by https://github.com/NixOS/nixpkgs/pull/531694
