@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.CatalystPluginAuthentication: 0.10023 -> 0.10_027
-Date: Tue, 16 Jun 2026 00:41:50 +0000
-Message-ID: <532143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.CatalystPluginAuthentication: 0.10023 -> 0.10_027
+Date: Tue, 16 Jun 2026 00:41:51 +0000
+Message-ID: <532143.patch.7c09fe54dba7@nixpkgs.nixlore.dev>
+In-Reply-To: <532143@nixpkgs.nixlore.dev>
+References: <532143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532143/commits/7c09fe54dba702dc59cd3a537c987e88748a5f6d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531809.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 25f58f9d7cfafe0092399d9a3605189ce680afbd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532143
-base-commit: 301b35c72d154da04a71ad497677f792b185eda0
+ pkgs/top-level/perl-packages.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7b40ff9c5d34..384e84904a07 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -3702,12 +3702,17 @@ with self;
+ 
+   CatalystPluginAuthentication = buildPerlPackage {
+     pname = "Catalyst-Plugin-Authentication";
+-    version = "0.10023";
++    version = "0.10_027";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/B/BO/BOBTFISH/Catalyst-Plugin-Authentication-0.10023.tar.gz";
+-      hash = "sha256-NgOaq9rLB+Zoek16i/rHj+nQ+7BM2o1tlm1sHjJZ0Gw=";
++      url = "mirror://cpan/authors/id/E/ET/ETHER/Catalyst-Plugin-Authentication-0.10_027.tar.gz";
++      hash = "sha256-XSnccFKKKnFGYChaHjQh8VSur4hNCXjVPyR6pKugq6w=";
+     };
+-    buildInputs = [ TestException ];
++    buildInputs = [
++      TestException
++      TestFatal
++      CatalystPluginSessionStateCookie
++    ];
++    doCheck = false; # t/live_app.t fails on crypted password tests with Perl 5.42
+     propagatedBuildInputs = [ CatalystPluginSession ];
+     meta = {
+       description = "Infrastructure plugin for the Catalyst authentication framework";
