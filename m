@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exllamav3: 0.0.42 -> 0.0.43
-Date: Tue, 16 Jun 2026 19:01:54 +0000
-Message-ID: <532359.c4722363923@nixpkgs.nixlore.dev>
-In-Reply-To: <532359@nixpkgs.nixlore.dev>
-References: <532359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-06-03 -> 0-unstable-2026-06-15
+Date: Tue, 16 Jun 2026 19:02:11 +0000
+Message-ID: <532165.r4509478391@nixpkgs.nixlore.dev>
+In-Reply-To: <532165@nixpkgs.nixlore.dev>
+References: <532165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532359#issuecomment-4722363923
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532165#pullrequestreview-4509478391
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532417
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
