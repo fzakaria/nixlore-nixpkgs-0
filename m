@@ -1,51 +1,27 @@
-From: "chrisportela" <chrisportela@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openclaw: 2026.6.5 -> 2026.6.6
-Date: Mon, 15 Jun 2026 23:58:28 +0000
-Message-ID: <532096.c4713529206@nixpkgs.nixlore.dev>
-In-Reply-To: <532096@nixpkgs.nixlore.dev>
-References: <532096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ieda: `enableParallelBuilding` & `__structuredAttrs`
+Date: Tue, 16 Jun 2026 00:00:49 +0000
+Message-ID: <532134.c4713540896@nixpkgs.nixlore.dev>
+In-Reply-To: <532134@nixpkgs.nixlore.dev>
+References: <532134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532096#issuecomment-4713529206
-X-GitHub-Login: chrisportela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532134#issuecomment-4713540896
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532096`
-Commit: [`354819d060fe9cfb9661ff754173db511d216df3`](https://github.com/NixOS/nixpkgs/commit/354819d060fe9cfb9661ff754173db511d216df3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/354819d060fe9cfb9661ff754173db511d216df3..pull/532096/head))
-Merge: [`2e8d93924d13a31078c6d70cd62113e2a334969e`](https://github.com/NixOS/nixpkgs/commit/2e8d93924d13a31078c6d70cd62113e2a334969e)
-
-Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/27583992825
+Command: `nixpkgs-review pr 532134`
+Commit: `b393a9f05ebbcc58fcb61ca7fd7addeeab350230`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- openclaw
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- openclaw
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- openclaw
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- openclaw
+- ieda
