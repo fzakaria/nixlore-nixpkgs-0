@@ -1,47 +1,40 @@
 From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.low-index: add update script
-Date: Tue, 16 Jun 2026 16:04:28 +0000
-Message-ID: <532367.patch.b0fdea5f9951@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.low-index: 1.2.1 -> 1.3
+Date: Tue, 16 Jun 2026 16:04:29 +0000
+Message-ID: <532367.patch.e367fdbde4f0@nixpkgs.nixlore.dev>
 In-Reply-To: <532367@nixpkgs.nixlore.dev>
 References: <532367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532367/commits/b0fdea5f9951bf86a784c61e0c8fad9faba615f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532367/commits/e367fdbde4f01d574ff1f46e07c7a7eea622a266
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default `nix-update-script { }` does not work.
-
-(cherry picked from commit 2a73bf3e84bb0db4c76da5420172a9a3512d4d36)
+(cherry picked from commit 5d6d986a6466f2f0485de3ca04da3d0c8c945ee6)
 ---
- pkgs/development/python-modules/low-index/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/low-index/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/low-index/default.nix b/pkgs/development/python-modules/low-index/default.nix
-index c753e78d2ff5..0f0a48415c0e 100644
+index 0f0a48415c0e..6bd1711c40ee 100644
 --- a/pkgs/development/python-modules/low-index/default.nix
 +++ b/pkgs/development/python-modules/low-index/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-+  nix-update-script,
- }:
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-@@ -28,6 +29,13 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
+   pname = "low-index";
+-  version = "1.2.1";
++  version = "1.3";
+   pyproject = true;
  
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "v(.*)_as_released"
-+    ];
-+  };
-+
-   meta = {
-     description = "Enumerates low index subgroups of a finitely presented group";
-     changelog = "https://github.com/3-manifolds/low_index/releases/tag/${src.tag}";
+   src = fetchFromGitHub {
+     owner = "3-manifolds";
+     repo = "low_index";
+     tag = "v${version}_as_released";
+-    hash = "sha256-T8hzC9ulikQ1pUdbXgjuKAX5oMJEycPvXWv74rCkQGY=";
++    hash = "sha256-m3p05bqu70pMOsb9drW1B6+N893eBSZBFTNNS23OY6w=";
+   };
+ 
+   build-system = [ setuptools ];
