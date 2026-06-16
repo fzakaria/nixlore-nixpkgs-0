@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipqr: 1.3.0 -> 1.4.0
-Date: Tue, 16 Jun 2026 23:11:23 +0000
-Message-ID: <530988.c4724378708@nixpkgs.nixlore.dev>
-In-Reply-To: <530988@nixpkgs.nixlore.dev>
-References: <530988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] appium-inspector: 2026.2.1 -> 2026.5.1
+Date: Tue, 16 Jun 2026 23:13:33 +0000
+Message-ID: <530623.merged.1781651613@nixpkgs.nixlore.dev>
+In-Reply-To: <530623@nixpkgs.nixlore.dev>
+References: <530623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530988#issuecomment-4724378708
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530623
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 530988`
-Commit: `2742edbf36f7554d8d50ee8b24aeb197cbee92ca`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- clipqr
+Merged into master as 0204bb8cf319a9636e75c1da579b95a217fecff6.
