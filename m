@@ -1,35 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] alps: 2022-10-18 -> 1
-Date: Tue, 16 Jun 2026 06:46:47 +0000
-Message-ID: <529858.c4715742958@nixpkgs.nixlore.dev>
-In-Reply-To: <529858@nixpkgs.nixlore.dev>
-References: <529858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadmMinimal: allow overriding`yadm`'s arguments
+Date: Tue, 16 Jun 2026 07:15:20 +0000
+Message-ID: <529970.c4715939199@nixpkgs.nixlore.dev>
+In-Reply-To: <529970@nixpkgs.nixlore.dev>
+References: <529970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858#issuecomment-4715742958
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529970#issuecomment-4715939199
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Log output from `aarch64-linux` build:
+Okay, V2 explanation! Unlike my previous thoughts, this works identically whether package.override or callPackage file {} is used.
 
+Take this trivial override in all-packages.nix:
 ```
-error: Cannot build '/nix/store/lnp8b1rvds6qh468x1g45qc80znw3kb1-vm-test-run-alps.drv'.
-       Reason: missing system features
-       Required features: {kvm, nixos-test}
-       Available features: {benchmark, big-parallel, nixos-test, uid-range}
-error: Cannot build '/nix/store/nb3y102z1dic500x2pbqmbdqn4h0l87l-review-shell.drv'.
-       Reason: 1 dependency failed.
-       Output paths:
-         /nix/store/ak4q69p4wl4prm9b2hm2ia45g0b6w0c9-review-shell
-error: Build failed due to failed dependency
-1 package failed to build:
-alps.tests.alps
-
-got build log for '/nix/store/71icmrh145yxy04bzh0z8avaz03mv3cq-alps-1.drv^*' from 'daemon'
-error: build log of '/nix/store/lnp8b1rvds6qh468x1g45qc80znw3kb1-vm-test-run-alps.drv^*' is not available
-
+  lightdm_qt = lightdm.override { withQt5 = true; };
 ```
+When the user references `pkgs.lightdm_qt`, they are directly interacting with the callPackage of the original `lightdm`. Thus, the user is capable of making their own changes because overrides can be chained indefinitely.
 
-@Prince213 , are you able to check [this](https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27253889802/job/80483970254#step:6:1887) ?
+A naive expression of this in by-name land would be like this:
+```
+# pkgs/by-name/lightdm_qt/package.nix
+{
+  lightdm,
+}:
+
+lightdm.override { withQt5 = true; }
+```
+However, this blocks the user from overriding via these packages. This is because of the callPackage implicit to the by-name structure: any .overrides land on the parameters of the package.nix file, not of the statement that it generates.
+
+Therefore I think the part of my initial comments relating to migration is correct: we should use this pattern when migrating aliases/overrides like in this example, to avoid breaking users who do `lightdm_qt.override {}`. However, I don't think that we should necessarily do this for every other modifying alias, including this one, because doing so will lock us into providing it in the future. (Whether this is something that is desirable is a topic for wider consultation.)
+
+Treat these as a backwards-compatibility measure, not as the future of all aliases.
+
+(Sorry for rubber-duckying in a random PR comments section! I hope it's slightly insightful, maybe. Moreso it was helpful to me to write and reason this all out.)
