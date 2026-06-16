@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylutron-caseta: 0.28.0 -> 0.29.0
-Date: Tue, 16 Jun 2026 15:58:35 +0000
-Message-ID: <532216.r4508142431@nixpkgs.nixlore.dev>
-In-Reply-To: <532216@nixpkgs.nixlore.dev>
-References: <532216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] qlever-control: 0.5.47 -> 0.5.48
+Date: Tue, 16 Jun 2026 15:58:47 +0000
+Message-ID: <532340.merged.1781625527@nixpkgs.nixlore.dev>
+In-Reply-To: <532340@nixpkgs.nixlore.dev>
+References: <532340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532216#pullrequestreview-4508142431
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-26.05 as 0e45d4de999deab1b27a41979ef6afb18e6dd1ea.
