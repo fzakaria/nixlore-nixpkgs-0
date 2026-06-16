@@ -1,74 +1,52 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.liberaforms: init
-Date: Tue, 16 Jun 2026 18:07:54 +0000
-Message-ID: <532395.patch.ec161c0be8a7@nixpkgs.nixlore.dev>
-In-Reply-To: <532395@nixpkgs.nixlore.dev>
-References: <532395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release: remove tests.allDrivers
+Date: Tue, 16 Jun 2026 18:09:25 +0000
+Message-ID: <532396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532395/commits/ec161c0be8a761df46a511af2a5d152857d57cef
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532396
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix   |  1 +
- nixos/tests/liberaforms.nix | 36 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 nixos/tests/liberaforms.nix
+We discussed in #staging:nixos.org (Matrix) that the drivers itself are helpful for development, but that executing them in Hydra don't provide a benefit over executing the tests themself.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c893b7bc7e8f..23bf6a7c13c8 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -895,6 +895,7 @@ in
-   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
-   lemurs-xorg = runTest ./lemurs/lemurs-xorg.nix;
-   lemurs-xorg-script = runTest ./lemurs/lemurs-xorg-script.nix;
-+  liberaforms = runTest ./liberaforms.nix;
-   libinput = runTest ./libinput.nix;
-   librechat = runTest ./librechat.nix;
-   librenms = runTest ./librenms.nix;
-diff --git a/nixos/tests/liberaforms.nix b/nixos/tests/liberaforms.nix
-new file mode 100644
-index 000000000000..948245fbfbb2
---- /dev/null
-+++ b/nixos/tests/liberaforms.nix
-@@ -0,0 +1,36 @@
-+{ lib, ... }:
-+{
-+  name = "liberaforms";
-+  meta.maintainers = lib.teams.ngi.members;
-+
-+  containers.machine = {
-+    services.liberaforms = {
-+      enable = true;
-+      settings = {
-+        FLASK_CONFIG = "default";
-+        BASE_URL = "http://127.0.0.1:80";
-+        ROOT_USER = "ngi@nixos.org";
-+        SECRET_KEY = "a_secret_key";
-+        SESSION_TYPE = "filesystem";
-+        TOKEN_EXPIRATION = "604800";
-+        DEFAULT_TIMEZONE = "Asia/Shanghai";
-+        TOTAL_UPLOADS_LIMIT = "1 GB";
-+        DEFAULT_USER_UPLOADS_LIMIT = "50 MB";
-+        ENABLE_REMOTE_STORAGE = "False";
-+        MAX_MEDIA_SIZE = "512000";
-+        MAX_ATTACHMENT_SIZE = "1572864";
-+        ENABLE_PROMETHEUS_METRICS = "False";
-+        ENABLE_RSS_FEED = "False";
-+        DEFAULT_LANGUAGE = "en";
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("multi-user.target")
-+
-+    machine.wait_for_unit("liberaforms.service")
-+    machine.wait_until_succeeds("curl --fail http://127.0.0.1:8000/")
-+  '';
-+}
+## Things done
+
+I checked that a partial eval of `tests` in `nixos/release.nix` still works
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532396
+base-commit: 1c3f37f9709c304d14b7243202fe884ed1e975ec
