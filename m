@@ -1,52 +1,41 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
-Date: Tue, 16 Jun 2026 18:25:35 +0000
-Message-ID: <532402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] szurubooru: 2.5-unstable-2025-07-19 -> 2.5-unstable-2026-07-25
+Date: Tue, 16 Jun 2026 18:25:36 +0000
+Message-ID: <532402.patch.a0a29c9ac6af@nixpkgs.nixlore.dev>
+In-Reply-To: <532402@nixpkgs.nixlore.dev>
+References: <532402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532402/commits/a0a29c9ac6af64eac20d0fd79a2f56acf16b9815
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes #522895.
-
-Downgraded to latest version that is used by szurubooru, only package using this.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532402
-base-commit: 3b54c7b3b8a0cfd029a2c0a7873901f93665401f
+ pkgs/servers/web-apps/szurubooru/server.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/szurubooru/server.nix b/pkgs/servers/web-apps/szurubooru/server.nix
+index 9eee0883c0f9..9037b3e66e74 100644
+--- a/pkgs/servers/web-apps/szurubooru/server.nix
++++ b/pkgs/servers/web-apps/szurubooru/server.nix
+@@ -15,8 +15,8 @@ python3.pkgs.buildPythonApplication {
+ 
+   src = "${src}/server";
+ 
+-  nativeBuildInputs = with python3.pkgs; [ setuptools ];
+-  propagatedBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [ setuptools ];
++  dependencies = with python3.pkgs; [
+     certifi
+     coloredlogs
+     legacy-cgi
+@@ -50,6 +50,7 @@ python3.pkgs.buildPythonApplication {
+       szurubooru.server
+     ];
+   });
++
+   # Waitress is used to run the serer.
+   passthru.waitress = python3.pkgs.waitress.overrideAttrs (old: {
+     propagatedBuildInputs = old.propagatedBuildInputs ++ [
