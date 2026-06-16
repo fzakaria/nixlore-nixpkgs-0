@@ -1,65 +1,48 @@
-From: "Johan Herland" <johan.herland@tweag.io>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.executorch: 1.2.0 -> 1.3.1 (#490038)
-Date: Tue, 16 Jun 2026 08:43:27 +0000
-Message-ID: <532236.patch.dcd770c0adf3@nixpkgs.nixlore.dev>
-In-Reply-To: <532236@nixpkgs.nixlore.dev>
-References: <532236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmtime: 45.0.1 -> 45.0.2
+Date: Tue, 16 Jun 2026 08:46:03 +0000
+Message-ID: <532237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532236/commits/dcd770c0adf3419ed48e16d8f3238acc8592b773
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532237
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/executorch/default.nix         | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
-index 0fc670c7ded9..e4fe62894755 100644
---- a/pkgs/development/python-modules/executorch/default.nix
-+++ b/pkgs/development/python-modules/executorch/default.nix
-@@ -54,7 +54,7 @@
- }:
- buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-   pname = "executorch";
--  version = "1.2.0";
-+  version = "1.3.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -68,7 +68,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     name = "executorch";
- 
-     fetchSubmodules = true;
--    hash = "sha256-Rkw6+keOygQaf6iOCpGoW9JgXiCimgx8gsxLEH3bxME=";
-+    hash = "sha256-UyMPY+qYTHYZDeftj4YVqzO2ibTswzd+HWW5JeXHW0Q=";
-   };
- 
-   postPatch =
-@@ -76,8 +76,8 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     ''
-       substituteInPlace exir/_serialize/_flatbuffer.py \
-         --replace-fail \
--          'flatc_path = "flatc"' \
--          'flatc_path = "${lib.getExe pkgs.flatbuffers}"'
-+          '_flatc_cached_path = os.getenv("FLATC_EXECUTABLE", "flatc")' \
-+          '_flatc_cached_path = os.getenv("FLATC_EXECUTABLE", "${lib.getExe pkgs.flatbuffers}")'
-     ''
-     # Relax build-system dependencies
-     + ''
-@@ -102,13 +102,6 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
- 
-       sed -i "1i #include <cstdint>" backends/apple/coreml/runtime/inmemoryfs/memory_buffer.hpp
-       sed -i "1i #include <cstdint>" extension/llm/tokenizers/third-party/sentencepiece/src/sentencepiece_processor.h
--    ''
--    # AssertionError: '1.3.0' != '0.1.0'
--    + ''
--      substituteInPlace extension/llm/tokenizers/test/test_python_bindings.py \
--        --replace-fail \
--          'self.assertEqual(pytorch_tokenizers.__version__, "0.1.0")' \
--          'self.assertEqual(pytorch_tokenizers.__version__, "${pytorch-tokenizers.version}")'
-     '';
- 
-   env = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532237
+base-commit: f86ea5d660cddcdd1114f3953e4038e6b5931c67
