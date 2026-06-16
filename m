@@ -1,13 +1,13 @@
-From: "zweiler1" <zweiler1@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add flint lang packages
-Date: Tue, 16 Jun 2026 20:50:13 +0000
-Message-ID: <530494.rc3423951715@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 21:15:18 +0000
+Message-ID: <530494.rc3424082981@nixpkgs.nixlore.dev>
 In-Reply-To: <530494.rc3423272346@nixpkgs.nixlore.dev>
 References: <530494@nixpkgs.nixlore.dev> <530494.rc3423272346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#discussion_r3423951715
-X-GitHub-Login: zweiler1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#discussion_r3424082981
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    platforms = [ "x86_64-linux" ];
 
-I did not even try to compile it for ARM yet at all, actually, so i have absolutely no idea whether it would even work. Is ARM required for nixpkgs?
+No, it's not required, but we support what we can (on supported systems at least).  If you're not sure, leaving this is fine.
