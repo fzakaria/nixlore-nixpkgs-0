@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sunshine: 2025.924.154138 -> 2026.516.143833
-Date: Tue, 16 Jun 2026 21:13:23 +0000
-Message-ID: <521906.merged.1781644403@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 21:14:55 +0000
+Message-ID: <521906.c4723710601@nixpkgs.nixlore.dev>
 In-Reply-To: <521906@nixpkgs.nixlore.dev>
 References: <521906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521906#issuecomment-4723710601
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97783091ede0df1dd8af091b893c96d1e4e3c131.
+Successfully created backport PR for `release-26.05`:
+- #532472
