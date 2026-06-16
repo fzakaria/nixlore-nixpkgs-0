@@ -1,23 +1,55 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetch: init at 2.1.0
-Date: Tue, 16 Jun 2026 12:54:55 +0000
-Message-ID: <532310.c4718949240@nixpkgs.nixlore.dev>
-In-Reply-To: <532310@nixpkgs.nixlore.dev>
-References: <532310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qlever-control: 0.5.47 -> 0.5.48
+Date: Tue, 16 Jun 2026 12:56:20 +0000
+Message-ID: <532315.c4718960446@nixpkgs.nixlore.dev>
+In-Reply-To: <532315@nixpkgs.nixlore.dev>
+References: <532315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532310#issuecomment-4718949240
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532315#issuecomment-4718960446
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
+## `nixpkgs-review` result for [#532315](https://github.com/NixOS/nixpkgs/pull/532315)
 
-Make sure to check out the commit message guidelines: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Namely in your case, the commit adding the package should be titled `fetch: init at <version>` As your second commit immediately updates the package, it's a little tidier if you could squash those commits into a single commit.
+Command: `nixpkgs-review pr 532315`
+Commit: [`34c8ce36563e363c578c5e81d13ab560345eeeaa`](https://github.com/NixOS/nixpkgs/commit/34c8ce36563e363c578c5e81d13ab560345eeeaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34c8ce36563e363c578c5e81d13ab560345eeeaa..pull/532315/head))
+Merge: [`8e082f3af1bfb1b969927d96a1206a8296fda945`](https://github.com/NixOS/nixpkgs/commit/8e082f3af1bfb1b969927d96a1206a8296fda945)
 
-Additionally, we try to keep nixpkgs evaluation intact for every commit that lands in master. In your case, you are adding your maintainers-list entry *after* already using it in the package.
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27618727266
 
-In order to fix this, you may use `git rebase --interactive`, to move the last commit to the top and then squash the other two commits.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qlever-control
+- qlever-control.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qlever-control
+- qlever-control.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- qlever-control
+- qlever-control.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- qlever-control
+- qlever-control.dist
