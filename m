@@ -1,15 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plakar: 1.0.6 -> 1.1.0
-Date: Tue, 16 Jun 2026 20:27:20 +0000
-Message-ID: <528488.closed.1781641640@nixpkgs.nixlore.dev>
-In-Reply-To: <528488@nixpkgs.nixlore.dev>
-References: <528488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamlib: update hamlib to version 4.7.1
+Date: Tue, 16 Jun 2026 21:09:41 +0000
+Message-ID: <528494.rc3424052368@nixpkgs.nixlore.dev>
+In-Reply-To: <528494.patch.07feee855f1d@nixpkgs.nixlore.dev>
+References: <528494@nixpkgs.nixlore.dev> <528494.patch.07feee855f1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528488
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#discussion_r3424052368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ha/hamlib_4/package.nix b/pkgs/by-name/ha/hamlib_4/package.nix
+> @@ -23,11 +23,11 @@ let
+> [...]
+>    pname = "hamlib";
+> -  version = "4.6.2";
+> +  version = "4.7.1";
+>  
+>    src = fetchurl {
+> -    url = "mirror://sourceforge/hamlib/hamlib-${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
+> +    url = "https://github.com/Hamlib/Hamlib/releases/download/${finalAttrs.version}/hamlib-${finalAttrs.version}.tar.gz";
+
+Can we use the github generated source tarball using fetchFromGitHub instead?
