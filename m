@@ -1,71 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.xstatic: migrate to pyproject
-Date: Tue, 16 Jun 2026 12:23:22 +0000
-Message-ID: <532304.c4718690185@nixpkgs.nixlore.dev>
-In-Reply-To: <532304@nixpkgs.nixlore.dev>
-References: <532304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] unofficial-homestuck-collection: upgrade Electron requirement to 14
+Date: Tue, 16 Jun 2026 12:23:54 +0000
+Message-ID: <532314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532304#issuecomment-4718690185
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532314
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #523535.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 532304`
-Commit: [`c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f`](https://github.com/NixOS/nixpkgs/commit/c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f..pull/532304/head))
-Merge: [`d1454bdf21a4aff515d59043b761cbbf911ac5c9`](https://github.com/NixOS/nixpkgs/commit/d1454bdf21a4aff515d59043b761cbbf911ac5c9)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27616602084
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic
-- python313Packages.xstatic.dist
-- python314Packages.xstatic
-- python314Packages.xstatic.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic
-- python313Packages.xstatic.dist
-- python314Packages.xstatic
-- python314Packages.xstatic.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic
-- python313Packages.xstatic.dist
-- python314Packages.xstatic
-- python314Packages.xstatic.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic
-- python313Packages.xstatic.dist
-- python314Packages.xstatic
-- python314Packages.xstatic.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/532314
+base-commit: d50ac3c7a5f4e6460621d313b13a4acca290ee57
