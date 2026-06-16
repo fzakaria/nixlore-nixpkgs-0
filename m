@@ -1,27 +1,24 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-today: init at 0.1.7
-Date: Tue, 16 Jun 2026 18:21:38 +0000
-Message-ID: <532229.rc3423050338@nixpkgs.nixlore.dev>
-In-Reply-To: <532229.patch.e881e1be92ed@nixpkgs.nixlore.dev>
-References: <532229@nixpkgs.nixlore.dev> <532229.patch.e881e1be92ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] [Backport release-26.05] gnome: 50.1 -> 50.2
+Date: Tue, 16 Jun 2026 18:21:49 +0000
+Message-ID: <532400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532229#discussion_r3423050338
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532400
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3614,6 +3614,12 @@
-> [...]
->      githubId = 45184892;
->    };
-> +  bitSheriff = {
-> +    email = "root@bitsheriff.dev";
-> +    github = "bitSheriff";
-> +    githubId = 44727821;
-> +    name = "bitSheriff";
-> +  };
+Bot-based backport to `release-26.05`, triggered by a label in #530103.
 
-should be in a separate commit called `maintainers: add bitSheriff`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532400
+base-commit: e06f355c6ebf993053a379e18b741bba19e0986a
