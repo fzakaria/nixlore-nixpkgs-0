@@ -1,27 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-revise: 0.7.0-unstable-2025-01-28 -> 0.8.0
-Date: Tue, 16 Jun 2026 17:55:04 +0000
-Message-ID: <522830.rc3422889400@nixpkgs.nixlore.dev>
-In-Reply-To: <522830.rc3422859474@nixpkgs.nixlore.dev>
-References: <522830@nixpkgs.nixlore.dev> <522830.rc3422859474@nixpkgs.nixlore.dev>
+Subject: Re: szurubooru: Package build is broken
+Date: Tue, 16 Jun 2026 18:12:44 +0000
+Message-ID: <522895.c4721886369@nixpkgs.nixlore.dev>
+In-Reply-To: <522895@nixpkgs.nixlore.dev>
+References: <522895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522830#discussion_r3422889400
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522895#issuecomment-4721886369
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-> @@ -2,27 +2,32 @@
-> [...]
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "git-revise";
-> -  version = "0.7.0-unstable-2025-01-28";
-> -  format = "setuptools";
-> +  version = "0.8.0-unstable-2026-03-02";
-
-oh true, looks like there's nothing on main since then. i'm happy either way
+Sorry for the wait, I was busy then I went on vacations. szurubooru support is complex as some python packages have not been updated for years! I'll try to fix this and I think I will try to move to oxibooru that is a maintained fork of szurubooru with a compatible API
