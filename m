@@ -1,19 +1,28 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2026.2 -> 2026.3
-Date: Tue, 16 Jun 2026 16:58:59 +0000
-Message-ID: <532233.r4508574404@nixpkgs.nixlore.dev>
-In-Reply-To: <532233@nixpkgs.nixlore.dev>
-References: <532233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: 1.16.1 -> 1.16.2
+Date: Tue, 16 Jun 2026 17:00:05 +0000
+Message-ID: <532324.c4721264561@nixpkgs.nixlore.dev>
+In-Reply-To: <532324@nixpkgs.nixlore.dev>
+References: <532324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532233#pullrequestreview-4508574404
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532324#issuecomment-4721264561
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Works fine for me. Tested basic functionality with the result of the build. Thanks :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Command: `nixpkgs-review pr 532324 --package calls`
+Commit: `8005dd26f5a99991c15429c589c0fdf20a6acc4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calls
+- calls.devdoc (calls.devdoc.devdoc)
