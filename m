@@ -1,14 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.mypy-boto3-*: updates
-Date: Tue, 16 Jun 2026 09:47:51 +0000
-Message-ID: <532259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260611 -> 1.0.2.20260615
+Date: Tue, 16 Jun 2026 09:48:04 +0000
+Message-ID: <532260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532260
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260615-gha/CHANGES.md
 
 ## Things done
 
@@ -44,5 +46,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532259
-base-commit: 6aa26dc716b32b206d35a346456b590ec61693fc
+GitHub: https://github.com/NixOS/nixpkgs/pull/532260
+base-commit: 8cd2f19f726a639ce4f86acf955928bd22ed2ef7
