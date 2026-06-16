@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl: 1.36.1 -> 1.36.2
-Date: Tue, 16 Jun 2026 16:00:24 +0000
-Message-ID: <532127.merged.1781625624@nixpkgs.nixlore.dev>
-In-Reply-To: <532127@nixpkgs.nixlore.dev>
-References: <532127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kubectl: 1.36.1 -> 1.36.2
+Date: Tue, 16 Jun 2026 16:01:48 +0000
+Message-ID: <532365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532365
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8736204fe8f8529560e6051f6693b15061019ea8.
+Bot-based backport to `release-26.05`, triggered by a label in #532127.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532365
+base-commit: 0e45d4de999deab1b27a41979ef6afb18e6dd1ea
