@@ -1,19 +1,27 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciinema: 3.2.0 -> 3.2.1
-Date: Tue, 16 Jun 2026 16:54:50 +0000
-Message-ID: <532371.r4508542704@nixpkgs.nixlore.dev>
-In-Reply-To: <532371@nixpkgs.nixlore.dev>
-References: <532371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvme: 1.16.1 -> 1.16.2
+Date: Tue, 16 Jun 2026 16:55:12 +0000
+Message-ID: <532324.c4721223683@nixpkgs.nixlore.dev>
+In-Reply-To: <532324@nixpkgs.nixlore.dev>
+References: <532324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532371#pullrequestreview-4508542704
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532324#issuecomment-4721223683
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result (with `NIXPKGS_ALLOW_INSECURE=1`)
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: jiriks74 <jiriks74@users.noreply.github.com>
+Command: `nixpkgs-review pr 532324 --package chatty`
+Commit: `8005dd26f5a99991c15429c589c0fdf20a6acc4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- chatty
