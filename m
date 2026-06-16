@@ -1,47 +1,22 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gomuks-web: remove `libheif` patches
-Date: Tue, 16 Jun 2026 15:33:00 +0000
-Message-ID: <532354.patch.a0157ad5193d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomuks-web: 26.05 -> 26.06
+Date: Tue, 16 Jun 2026 15:33:38 +0000
+Message-ID: <532354.r4507948410@nixpkgs.nixlore.dev>
 In-Reply-To: <532354@nixpkgs.nixlore.dev>
 References: <532354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532354/commits/a0157ad5193dbf42c1c52bba6b18a59fe8e8eeb0
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532354#pullrequestreview-4507948410
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomuks-web/package.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index 7c85ab2f0abe..8e63af527577 100644
---- a/pkgs/by-name/go/gomuks-web/package.nix
-+++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-UH/T3eqFy0KrG/ouEzifJeWXXwe5cUPYG7DpIO0GsYc=";
-+  vendorHash = "sha256-iuSu5MvNRt+eCZ9wxUwMo6X0joos7q9WPyXBwhn/0yE=";
- 
-   nativeBuildInputs = [
-     nodejs
-@@ -42,15 +42,6 @@ buildGoModule (finalAttrs: {
-   };
- 
-   postPatch = ''
--    # required until libheif gets bumped
--    substituteInPlace ./go.mod \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0' 'github.com/strukturag/libheif v1.21.2'
--
--    substituteInPlace ./go.sum \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0 h1:G9Fjf/b8dvTgLIk148tUKp7Z7rgu88FC+Mc8o92U98k=' 'github.com/strukturag/libheif v1.21.2 h1:YFD3crf+d33cFVQh3aTkkVGwJFyWpfqVT4XhzHWU6mA=' \
--      --replace-fail 'github.com/strukturag/libheif v1.23.0/go.mod h1:E/PNRlmVtrtj9j2AvBZlrO4dsBDu6KfwDZn7X1Ce8Ks=' 'github.com/strukturag/libheif v1.21.2/go.mod h1:E/PNRlmVtrtj9j2AvBZlrO4dsBDu6KfwDZn7X1Ce8Ks='
--
--
-     substituteInPlace ./web/build-wasm.sh \
-       --replace-fail 'go.mau.fi/gomuks/version.Tag=$(git describe --exact-match --tags 2>/dev/null)' "go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}" \
-       --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown"
+The PR's base branch is set to `staging-nixos-26.05`, but 243 commits from the `staging-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos-26.05` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos-26.05 HEAD) $(git merge-base upstream/staging-26.05 HEAD)
+  git rebase --onto 301b35c72d154da04a71ad497677f792b185eda0 c73f5373d4b8f26442bc76890bdc964476482866
+  git push --force-with-lease
+  ```
