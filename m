@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gf: 0-unstable-2026-05-03 -> 0-unstable-2026-06-16
-Date: Tue, 16 Jun 2026 23:18:38 +0000
-Message-ID: <532492.patch.2fcdff762a54@nixpkgs.nixlore.dev>
-In-Reply-To: <532492@nixpkgs.nixlore.dev>
-References: <532492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 149.0.7827.114 -> 149.0.7827.155
+Date: Tue, 16 Jun 2026 23:19:20 +0000
+Message-ID: <532489.c4724416648@nixpkgs.nixlore.dev>
+In-Reply-To: <532489@nixpkgs.nixlore.dev>
+References: <532489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532492/commits/2fcdff762a548f9b4472bc5882640552ad6f700c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532489#issuecomment-4724416648
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gf/gf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gf/gf/package.nix b/pkgs/by-name/gf/gf/package.nix
-index a86e316e8c70..ffbac9d48f2b 100644
---- a/pkgs/by-name/gf/gf/package.nix
-+++ b/pkgs/by-name/gf/gf/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation {
-   pname = "gf";
--  version = "0-unstable-2026-05-03";
-+  version = "0-unstable-2026-06-16";
- 
-   src = fetchFromGitHub {
-     repo = "gf";
-     owner = "nakst";
--    rev = "46174e9b25850c9898ca0c2de90af31ad83122d7";
--    hash = "sha256-UnMpV9RCDsJEDBj4/gypzYFhR4IqEVKYKLpvrLlTGaA=";
-+    rev = "1c04ed95d45d49fb4b06cbc620c61acd58818977";
-+    hash = "sha256-42uB2HVJaEXgjA+/iUrML6biUOqj9b7mCQfSrj/nKvw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532489`
+Commit: `c014c14d2481a7a00e985ecb2b315cd4510e9c4a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
