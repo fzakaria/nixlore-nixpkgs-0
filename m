@@ -1,15 +1,24 @@
-From: "skaphi" <skaphi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtklib-ex: 2.5.0 -> 2.5.1_pre
-Date: Tue, 16 Jun 2026 19:25:39 +0000
-Message-ID: <532271.closed.1781637939@nixpkgs.nixlore.dev>
-In-Reply-To: <532271@nixpkgs.nixlore.dev>
-References: <532271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/release: remove tests.allDrivers
+Date: Tue, 16 Jun 2026 19:25:56 +0000
+Message-ID: <532429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532271
-X-GitHub-Login: skaphi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532429
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-26.05`, triggered by a label in #532396.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532429
+base-commit: 7dc43a59c7d415ef105901ef1574da18a80e2cbc
