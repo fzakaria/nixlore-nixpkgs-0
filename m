@@ -1,15 +1,16 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/eval-config: nixpkgs.pkgs = mkDefault
-Date: Tue, 16 Jun 2026 14:46:54 +0000
-Message-ID: <529358.closed.1781621214@nixpkgs.nixlore.dev>
-In-Reply-To: <529358@nixpkgs.nixlore.dev>
-References: <529358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.22.5 -> 2.23.4
+Date: Tue, 16 Jun 2026 16:04:14 +0000
+Message-ID: <529143.c4720801923@nixpkgs.nixlore.dev>
+In-Reply-To: <529143@nixpkgs.nixlore.dev>
+References: <529143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529358
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529143#issuecomment-4720801923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #532366
