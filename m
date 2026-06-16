@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebuff: 1.0.680 -> 1.0.681
-Date: Tue, 16 Jun 2026 17:38:00 +0000
-Message-ID: <531871.c4721547849@nixpkgs.nixlore.dev>
-In-Reply-To: <531871@nixpkgs.nixlore.dev>
-References: <531871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20260603-1 -> 20260615
+Date: Tue, 16 Jun 2026 17:38:07 +0000
+Message-ID: <531977.c4721548662@nixpkgs.nixlore.dev>
+In-Reply-To: <531977@nixpkgs.nixlore.dev>
+References: <531977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531871#issuecomment-4721547849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531977#issuecomment-4721548662
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
