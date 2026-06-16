@@ -1,27 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.comet-ml: 3.55.0 -> 3.58.1
-Date: Tue, 16 Jun 2026 09:25:04 +0000
-Message-ID: <532236.rc3419551749@nixpkgs.nixlore.dev>
-In-Reply-To: <532236.patch.dcd770c0adf3@nixpkgs.nixlore.dev>
-References: <532236@nixpkgs.nixlore.dev> <532236.patch.dcd770c0adf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.177 -> 2.1.178
+Date: Tue, 16 Jun 2026 09:27:05 +0000
+Message-ID: <532241.c4716979787@nixpkgs.nixlore.dev>
+In-Reply-To: <532241@nixpkgs.nixlore.dev>
+References: <532241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532236#discussion_r3419551749
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532241#issuecomment-4716979787
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
-> @@ -68,19 +68,19 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-> [...]
-> -          'flatc_path = "${lib.getExe pkgs.flatbuffers}"'
-> -    ''
-> +    # ''
-> +    #   substituteInPlace exir/_serialize/_flatbuffer.py \
-> +    #     --replace-fail \
-> +    #       'flatc_path = "flatc"' \
-> +    #       'flatc_path = "${lib.getExe pkgs.flatbuffers}"'
-> +    # ''
+## :white_check_mark: `nixpkgs-review` result
 
-Won't this be required at run time? If so, we need to leave this patch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+
+Command: `nixpkgs-review pr 532241`
+Commit: [`7dfb191d02690c0d83173ceace3bb41f35c4031b`](https://github.com/NixOS/nixpkgs/commit/7dfb191d02690c0d83173ceace3bb41f35c4031b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7dfb191d02690c0d83173ceace3bb41f35c4031b..pull/532241/head))
+Merge: [`c08dee0ef19e552860f29a32df29814753d49c9e`](https://github.com/NixOS/nixpkgs/commit/c08dee0ef19e552860f29a32df29814753d49c9e)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/27607519978/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
