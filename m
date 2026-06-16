@@ -1,46 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] maintainers/scripts: add coverage script
-Date: Tue, 16 Jun 2026 07:41:29 +0000
-Message-ID: <530162.c4716127061@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 07:47:29 +0000
+Message-ID: <530162.c4716169895@nixpkgs.nixlore.dev>
 In-Reply-To: <530162@nixpkgs.nixlore.dev>
 References: <530162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4716127061
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4716169895
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell maintainers/scripts/coverage.nix --argstr package fava`
+on interesting i thought this was standardized across all fetchers... can you run with `--show-trace` and tell me what derivation it failed on? edit: oh nvm i see fava
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
-         at «nix-internal»/derivation-internal.nix:37:12:
-           36|
-           37|   strict = derivationStrict drvAttrs;
-             |            ^
-           38|
-
-       … while evaluating derivation 'nixpkgs-coverage-checker'
-         whose name attribute is located at /home/sigmanificient/repos/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:651:11
-
-       … while evaluating attribute 'shellHook' of derivation 'nixpkgs-coverage-checker'
-         at /home/sigmanificient/repos/nixpkgs/maintainers/scripts/coverage.nix:352:3:
-          351|   '';
-          352|   shellHook = ''
-             |   ^
-          353|     unset shellHook # do not contaminate nested shells
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: attribute 'hash' missing
-       at /home/sigmanificient/repos/nixpkgs/maintainers/scripts/coverage.nix:265:40:
-          264|           # https://github.com/NixOS/nixpkgs/issues/325892
-          265|           srihash = !(lib.hasInfix ":" package.src.hash);
-             |                                        ^
-          266|         };
-```
-
-:eyes:
+edit2: interesting looks like its src is a npm derivation... i see something new everyday lol
