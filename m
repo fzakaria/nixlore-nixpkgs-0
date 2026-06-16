@@ -1,38 +1,67 @@
 From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] tblite: 0.5.0 -> 0.6.0
-Date: Tue, 16 Jun 2026 19:26:19 +0000
-Message-ID: <532430.patch.3ff70b50cdcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] cp2k: 2026.1 -> 2026.1-unstable-2026-06-16
+Date: Tue, 16 Jun 2026 19:26:20 +0000
+Message-ID: <532430.patch.fa49789f4027@nixpkgs.nixlore.dev>
 In-Reply-To: <532430@nixpkgs.nixlore.dev>
 References: <532430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430/commits/3ff70b50cdcf819b776e1eebea598614590dbc80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430/commits/fa49789f402782f5d9a07901fde9a07925515d6b
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/chemistry/tblite/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cp/cp2k/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/tblite/default.nix b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-index bd40a12cea03..86aa4bb87fd3 100644
---- a/pkgs/development/libraries/science/chemistry/tblite/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/tblite/default.nix
-@@ -29,13 +29,13 @@ assert (
- 
- stdenv.mkDerivation rec {
-   pname = "tblite";
--  version = "0.5.0";
-+  version = "0.6.0";
+diff --git a/pkgs/by-name/cp/cp2k/package.nix b/pkgs/by-name/cp/cp2k/package.nix
+index ac1b21918707..a89ef4cccf51 100644
+--- a/pkgs/by-name/cp/cp2k/package.nix
++++ b/pkgs/by-name/cp/cp2k/package.nix
+@@ -26,7 +26,7 @@
+   pkg-config,
+   plumed,
+   zlib,
+-  hdf5-fortran,
++  hdf5-fortran-mpi,
+   sirius,
+   libvdwxc,
+   spla,
+@@ -131,13 +131,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cp2k";
+-  version = "2025.2";
++  version = "2026.1-unstable-2026-06-16";
  
    src = fetchFromGitHub {
-     owner = "tblite";
-     repo = "tblite";
-     rev = "v${version}";
--    hash = "sha256-hePy/slEeM2o1gtrAbq/nkEUILa6oQjkD2ddDstQ2Zc=";
-+    hash = "sha256-z0g+bf6APqNLB9mDE49FelitQ9ptZXdFQuYeXIT0NIw=";
+     owner = "cp2k";
+     repo = "cp2k";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-vfl5rCoFeGtYuZ7LcsVsESjKxFbN5IYDvBSzOqsd64w=";
++    rev = "c28f603b5956aa638ef130b21b091da4e3a17639";
++    hash = "sha256-LIghR2gCYbJDux4bFfeKCi+a+VDVbjcZfcVpYwjPkEg=";
+     fetchSubmodules = true;
    };
  
-   patches = [
+@@ -175,7 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dbcsr
+     plumed
+     zlib
+-    hdf5-fortran
++    hdf5-fortran-mpi
+     spla
+     spfft
+     libvdwxc
+@@ -207,9 +207,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs tools exts/dbcsr/tools/build_utils exts/dbcsr/.cp2k
+-    substituteInPlace exts/build_dbcsr/Makefile \
+-      --replace '/usr/bin/env python3' '${python3}/bin/python' \
+-      --replace 'SHELL = /bin/sh' 'SHELL = bash'
+   '';
+ 
+   cmakeFlags = [
