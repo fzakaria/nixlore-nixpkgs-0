@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.warrant: migrate to pyproject
-Date: Tue, 16 Jun 2026 12:17:54 +0000
-Message-ID: <532301.c4718644232@nixpkgs.nixlore.dev>
-In-Reply-To: <532301@nixpkgs.nixlore.dev>
-References: <532301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.webthing: migrate to pyproject
+Date: Tue, 16 Jun 2026 12:18:09 +0000
+Message-ID: <532302.c4718646371@nixpkgs.nixlore.dev>
+In-Reply-To: <532302@nixpkgs.nixlore.dev>
+References: <532302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532301#issuecomment-4718644232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532302#issuecomment-4718646371
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,48 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 532301`
-Commit: [`993bcc931b1f0c9956fc4ec8c6816b1d0a90f8a5`](https://github.com/NixOS/nixpkgs/commit/993bcc931b1f0c9956fc4ec8c6816b1d0a90f8a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/993bcc931b1f0c9956fc4ec8c6816b1d0a90f8a5..pull/532301/head))
-Merge: [`514dc9cd0b7d87f4add96f74294a33ac8d7fdf44`](https://github.com/NixOS/nixpkgs/commit/514dc9cd0b7d87f4add96f74294a33ac8d7fdf44)
+Command: `nixpkgs-review pr 532302`
+Commit: [`fe42f0be9f9776aa2a72a4a7c557ab79b8979fa3`](https://github.com/NixOS/nixpkgs/commit/fe42f0be9f9776aa2a72a4a7c557ab79b8979fa3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fe42f0be9f9776aa2a72a4a7c557ab79b8979fa3..pull/532302/head))
+Merge: [`4f3055c84641cc1cc6032518986846f16ad9275f`](https://github.com/NixOS/nixpkgs/commit/4f3055c84641cc1cc6032518986846f16ad9275f)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27616535623
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27616556539
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.warrant
-- python313Packages.warrant.dist
-- python314Packages.warrant
-- python314Packages.warrant.dist
+- python313Packages.webthing
+- python313Packages.webthing.dist
+- python314Packages.webthing
+- python314Packages.webthing.dist
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.warrant
-- python313Packages.warrant.dist
-- python314Packages.warrant
-- python314Packages.warrant.dist
+- python313Packages.webthing
+- python313Packages.webthing.dist
+- python314Packages.webthing
+- python314Packages.webthing.dist
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.warrant
-- python313Packages.warrant.dist
-- python314Packages.warrant
-- python314Packages.warrant.dist
+- python313Packages.webthing
+- python313Packages.webthing.dist
+- python314Packages.webthing
+- python314Packages.webthing.dist
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
   :white_check_mark: 4 packages built:
 
-- python313Packages.warrant
-- python313Packages.warrant.dist
-- python314Packages.warrant
-- python314Packages.warrant.dist
+- python313Packages.webthing
+- python313Packages.webthing.dist
+- python314Packages.webthing
+- python314Packages.webthing.dist
