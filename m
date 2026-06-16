@@ -1,50 +1,94 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.3_?= =?utf-8?q?=E2=86=92_4.14.4?=
-Date: Tue, 16 Jun 2026 11:45:58 +0000
-Message-ID: <532295@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.3_?= =?utf-8?q?=E2=86=92_4.14.4?=
+Date: Tue, 16 Jun 2026 11:45:59 +0000
+Message-ID: <532295.patch.1e150a99b7c3@nixpkgs.nixlore.dev>
+In-Reply-To: <532295@nixpkgs.nixlore.dev>
+References: <532295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532295/commits/1e150a99b7c3d3166cc5914075ca3f28d0db12ca
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcement: https://discuss.ocaml.org/t/ocaml-4-14-4-released/18258
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532295
-base-commit: b58e6444cc778cfd432783ec2dbe56d0a4c11654
+ pkgs/development/compilers/ocaml/4.14.nix             | 11 ++---------
+ .../ocaml-modules/stdcompat/ocaml-4_14_3.patch        |  6 ++++--
+ pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix |  3 ++-
+ pkgs/development/tools/ocaml/merlin/4.x.nix           |  1 +
+ 4 files changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/4.14.nix b/pkgs/development/compilers/ocaml/4.14.nix
+index 2f8e06691eb3..9df634cf627a 100644
+--- a/pkgs/development/compilers/ocaml/4.14.nix
++++ b/pkgs/development/compilers/ocaml/4.14.nix
+@@ -1,13 +1,6 @@
+ import ./generic.nix {
+   major_version = "4";
+   minor_version = "14";
+-  patch_version = "3";
+-  sha256 = "sha256-pdWDuPurnqe/bPly75w45/7ay/9tt6NOMQURXTQ+sGk=";
+-
+-  patches = [
+-    {
+-      url = "https://github.com/ocaml/ocaml/commit/929f9aa7c00b45acf2d42f3f127b4ee28f926407.patch";
+-      hash = "sha256-zeYT+JM71aUcl0sOG2ByjMpp3JPs7kDJ6BKcrZjzoDM=";
+-    }
+-  ];
++  patch_version = "4";
++  sha256 = "sha256-Ux32KA7PPTAp7UQEhY03wSJHCgTJpBBOa0juT3YvF1w=";
+ }
+diff --git a/pkgs/development/ocaml-modules/stdcompat/ocaml-4_14_3.patch b/pkgs/development/ocaml-modules/stdcompat/ocaml-4_14_3.patch
+index eda0a8283330..590966f6b239 100644
+--- a/pkgs/development/ocaml-modules/stdcompat/ocaml-4_14_3.patch
++++ b/pkgs/development/ocaml-modules/stdcompat/ocaml-4_14_3.patch
+@@ -2,19 +2,21 @@ diff --git a/tools/compiler_version.ml b/tools/compiler_version.ml
+ index f675a20..c3e7912 100644
+ --- a/tools/compiler_version.ml
+ +++ b/tools/compiler_version.ml
+-@@ -81,6 +81,7 @@ let v4_13_1 = mk 4 13 1
++@@ -81,6 +81,8 @@ let v4_13_1 = mk 4 13 1
+  let v4_14_0 = mk 4 14 0
+  let v4_14_1 = mk 4 14 1
+  let v4_14_2 = mk 4 14 2
+ +let v4_14_3 = mk 4 14 3
+++let v4_14_4 = mk 4 14 4
+  let v5_0_0 = mk 5 0 0
+  let v5_1_0 = mk 5 1 0
+  let v5_1_1 = mk 5 1 1
+-@@ -127,6 +128,7 @@ let known_versions =
++@@ -127,6 +129,8 @@ let known_versions =
+    v4_14_0;
+    v4_14_1;
+    v4_14_2;
+ +  v4_14_3;
+++  v4_14_4;
+    v5_0_0;
+    v5_1_0;
+    v5_1_1;
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+index 1ece2268541f..c871583f5ce5 100644
+--- a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
++++ b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
+@@ -56,6 +56,7 @@ buildDunePackage {
+     license = lib.licenses.gpl2;
+     maintainers = [ lib.maintainers.vbgl ];
+     mainProgram = "js_of_ocaml";
+-    broken = ocaml.version == "4.14.3" && !lib.versionAtLeast version "6.0.0";
++    broken =
++      (ocaml.version == "4.14.3" || ocaml.version == "4.14.4") && !lib.versionAtLeast version "6.0.0";
+   };
+ }
+diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
+index 4029c36ad3f4..d48fa76bb0c2 100644
+--- a/pkgs/development/tools/ocaml/merlin/4.x.nix
++++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
+@@ -25,6 +25,7 @@
+       "4.14.1" = "4.19-414";
+       "4.14.2" = "4.19-414";
+       "4.14.3" = "4.19-414";
++      "4.14.4" = "4.19-414";
+       "5.0.0" = "4.14-500";
+       "5.1.0" = "4.17.1-501";
+       "5.1.1" = "4.17.1-501";
