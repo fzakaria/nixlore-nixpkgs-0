@@ -1,16 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocqPackages.micromega-plugin: fix hash
-Date: Tue, 16 Jun 2026 08:28:52 +0000
-Message-ID: <530228.c4716496623@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 08:36:58 +0000
+Message-ID: <530228.merged.1781599018@nixpkgs.nixlore.dev>
 In-Reply-To: <530228@nixpkgs.nixlore.dev>
 References: <530228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228#issuecomment-4716496623
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl thanks! CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/475
-(sorry about it, this release had to be redone and I forgot to update the hash here)
+Merged into master as f86ea5d660cddcdd1114f3953e4038e6b5931c67.
