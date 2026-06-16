@@ -1,15 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] supercollider: re-enable QtWebEngine and fix -FFTW3F-INCLUDE-DIR build error
-Date: Tue, 16 Jun 2026 18:56:32 +0000
-Message-ID: <531489.merged.1781636192@nixpkgs.nixlore.dev>
-In-Reply-To: <531489@nixpkgs.nixlore.dev>
-References: <531489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zen-notes: init at v2.3.0
+Date: Tue, 16 Jun 2026 19:36:25 +0000
+Message-ID: <531304.rc3423517198@nixpkgs.nixlore.dev>
+In-Reply-To: <531304.patch.c25f5c5a866f@nixpkgs.nixlore.dev>
+References: <531304@nixpkgs.nixlore.dev> <531304.patch.c25f5c5a866f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531489
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531304#discussion_r3423517198
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed7e258fc3a3adfeae42bed3431e6f9e319ae9dc.
+> diff --git a/pkgs/by-name/ze/zen-notes/package.nix b/pkgs/by-name/ze/zen-notes/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  meta = with lib; {
+> +    description = "Keyboard-first local Markdown notes with Vim motions, diagrams, and MCP integration";
+> +    homepage = "https://github.com/ZenNotes/zennotes";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ voidwalter ];
+> +    platforms = [ "x86_64-linux" ];
+
+```suggestion
+```
+Is the package unsupported on ARM Linux?  If we build from source, would it work on Darwin machines as well?
