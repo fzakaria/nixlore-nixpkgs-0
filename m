@@ -1,24 +1,19 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
-Date: Tue, 16 Jun 2026 20:35:48 +0000
-Message-ID: <530537.rc3423870568@nixpkgs.nixlore.dev>
-In-Reply-To: <530537.patch.ebf238f0871b@nixpkgs.nixlore.dev>
-References: <530537@nixpkgs.nixlore.dev> <530537.patch.ebf238f0871b@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 20:39:02 +0000
+Message-ID: <530537.r4510100728@nixpkgs.nixlore.dev>
+In-Reply-To: <530537@nixpkgs.nixlore.dev>
+References: <530537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#discussion_r3423870568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#pullrequestreview-4510100728
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -20,6 +20,8 @@
-> 
-> +- The `mumble` and `murmur` packages no longer read the `config.mumble.jackSupport`, `config.mumble.speechdSupport` and `config.murmur.iceSupport` Nixpkgs configuration options. Configure these feature flags through `.override` instead, for example `mumble.override { jackSupport = true; }` or `murmur.override { iceSupport = false; }`.
+I don't intend to review this "properly",[^1] but I approve of the cleanup effort!
 
-Nit: [one-sentence-per-line](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#one-sentence-per-line)
-```suggestion
-- The `mumble` and `murmur` packages no longer read the `config.mumble.jackSupport`, `config.mumble.speechdSupport` and `config.murmur.iceSupport` Nixpkgs configuration options.
-  Configure these feature flags through `.override` instead, for example `mumble.override { jackSupport = true; }` or `murmur.override { iceSupport = false; }`.
-```
+I had a quick look over the diff, and have some _minor_ comments. Some are probably pre-existing issues, as git isn't doing a great job of recognizing moved-around existing code.
+
+[^1]: I don't have the bandwidth to fully understand this package/diff.
