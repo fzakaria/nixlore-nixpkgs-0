@@ -1,33 +1,21 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "shibahex" <shibahex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
-Date: Tue, 16 Jun 2026 23:07:10 +0000
-Message-ID: <522341.c4724358403@nixpkgs.nixlore.dev>
-In-Reply-To: <522341@nixpkgs.nixlore.dev>
-References: <522341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] partydeck: init at 0.8.6
+Date: Tue, 16 Jun 2026 23:14:09 +0000
+Message-ID: <522351.c4724391476@nixpkgs.nixlore.dev>
+In-Reply-To: <522351@nixpkgs.nixlore.dev>
+References: <522351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#issuecomment-4724358403
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522351#issuecomment-4724391476
+X-GitHub-Login: shibahex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> Just fyi, looks like no longer builds because of some changes made here: [57076ba](https://github.com/NixOS/nixpkgs/commit/57076ba5390b6f7a06c142f62e829870d492f7cd)
+> 
+> Excited for this to get merged, thanks for packaging it :)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+I wonder if its just better just to fetch the github of gamescope-kbm-main so it will never break, but we miss upstream changes. anyway Im going to switch to using [this build flake](https://github.com/cseelhoff/partydeck/blob/main/flake.nix)
 
-Command: `nixpkgs-review pr 522341 -p nixosTests.systemd-xdg-autostart.basic -p nixosTests.systemd-xdg-autostart.disabled -p nixosTests.systemd-xdg-autostart.in-system-environment -p nixosTests.systemd-xdg-autostart.in-user-environment`
-Commit: [`d67047c1aa76f7ab41baf6b4ac2f08310713ca88`](https://github.com/NixOS/nixpkgs/commit/d67047c1aa76f7ab41baf6b4ac2f08310713ca88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d67047c1aa76f7ab41baf6b4ac2f08310713ca88..pull/522341/head))
-Merge: [`8e8a24ca76a567b85a95e360b14a3dcc2c84311a`](https://github.com/NixOS/nixpkgs/commit/8e8a24ca76a567b85a95e360b14a3dcc2c84311a)
-
-Logs: https://github.com/limwa/nixpkgs-review-gha/actions/runs/27653898427/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.systemd-xdg-autostart.basic
-- nixosTests.systemd-xdg-autostart.disabled
-- nixosTests.systemd-xdg-autostart.in-system-environment
-- nixosTests.systemd-xdg-autostart.in-user-environment
+and maybe switch back to this package when the maintainer is more active and fixes all the problems.
