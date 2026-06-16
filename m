@@ -1,19 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: add dependency on sniffio
-Date: Tue, 16 Jun 2026 16:08:20 +0000
-Message-ID: <532319.r4508214984@nixpkgs.nixlore.dev>
-In-Reply-To: <532319@nixpkgs.nixlore.dev>
-References: <532319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legitify: unbreak build
+Date: Tue, 16 Jun 2026 16:08:23 +0000
+Message-ID: <532075.c4720838701@nixpkgs.nixlore.dev>
+In-Reply-To: <532075@nixpkgs.nixlore.dev>
+References: <532075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532319#pullrequestreview-4508214984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532075#issuecomment-4720838701
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-So far `anyio` is pulling but better to add it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 532075`
+Commit: `62d203b03d229f4ee1d01edbbcfbdc155628f9e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- legitify
