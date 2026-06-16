@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rocqPackages.micromega-plugin: fix hash
-Date: Tue, 16 Jun 2026 08:37:48 +0000
-Message-ID: <532234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.micromega-plugin: fix hash
+Date: Tue, 16 Jun 2026 08:37:49 +0000
+Message-ID: <532234.patch.403eece08a11@nixpkgs.nixlore.dev>
+In-Reply-To: <532234@nixpkgs.nixlore.dev>
+References: <532234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532234/commits/403eece08a11d619a669da77100161300c1b6685
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530228.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e45516ba3bf2cccc2bb34fec7e4e4477a71a365b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532234
-base-commit: fd22b0bd7a1eb44b14129a7a4fc0f1c21698ae5f
+ pkgs/development/rocq-modules/micromega-plugin/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/micromega-plugin/default.nix b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+index 5be07cf07077..cc0be5454447 100644
+--- a/pkgs/development/rocq-modules/micromega-plugin/default.nix
++++ b/pkgs/development/rocq-modules/micromega-plugin/default.nix
+@@ -19,7 +19,7 @@ mkRocqDerivation {
+     ] null;
+ 
+   release = {
+-    "1.1.0".sha256 = "sha256-OszFXGLnm0rGAZVRCq/riQUK1DuhPyfv49GBePkQWAI=";
++    "1.1.0".hash = "sha256-CWMbGErC5bu20Yu9eskgslLkzmSof6klNlOYEkQjUjc=";
+   };
+   releaseRev = v: "v${v}";
+ 
