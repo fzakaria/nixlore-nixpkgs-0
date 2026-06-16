@@ -1,17 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: disable tests that fail
-Date: Tue, 16 Jun 2026 19:56:08 +0000
-Message-ID: <532345.c4722879776@nixpkgs.nixlore.dev>
-In-Reply-To: <532345@nixpkgs.nixlore.dev>
-References: <532345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ed-odyssey-materials-helper: 3.6.6 -> 3.7.0
+Date: Tue, 16 Jun 2026 19:57:45 +0000
+Message-ID: <532438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532345#issuecomment-4722879776
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  the problem only happens with python3.12 for me
+Bot-based backport to `release-26.05`, triggered by a label in #518618.
 
-Can you just use 3.13? 3.12 is going to be removed in a few weeks.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532438
+base-commit: 7dc43a59c7d415ef105901ef1574da18a80e2cbc
