@@ -1,15 +1,24 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-05-26 -> 0-unstable-2026-06-06
-Date: Tue, 16 Jun 2026 17:59:02 +0000
-Message-ID: <531743.c4721760452@nixpkgs.nixlore.dev>
-In-Reply-To: <531743@nixpkgs.nixlore.dev>
-References: <531743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Tue, 16 Jun 2026 17:59:10 +0000
+Message-ID: <531657.rc3422917259@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531743#issuecomment-4721760452
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3422917259
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2911,6 +2911,11 @@ with pkgs;
+>      pnpmConfigHook
+>      ;
+>  
+> +  inherit (callPackages ../build-support/node/fetch-pnpm-cache { })
+> +    fetchPnpmCache
+> +    pnpmCacheConfigHook
+
+I think this should probably go in `by-name`
