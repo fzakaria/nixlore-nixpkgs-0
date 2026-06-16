@@ -1,15 +1,29 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "kybe236" <kybe236@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: 1.26.5 -> 1.26.6
-Date: Tue, 16 Jun 2026 18:19:33 +0000
-Message-ID: <532119.c4721947408@nixpkgs.nixlore.dev>
-In-Reply-To: <532119@nixpkgs.nixlore.dev>
-References: <532119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-today: init at 0.1.7
+Date: Tue, 16 Jun 2026 18:19:36 +0000
+Message-ID: <532229.rc3423039051@nixpkgs.nixlore.dev>
+In-Reply-To: <532229.patch.14bec770ed3c@nixpkgs.nixlore.dev>
+References: <532229@nixpkgs.nixlore.dev> <532229.patch.14bec770ed3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532119#issuecomment-4721947408
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532229#discussion_r3423039051
+X-GitHub-Login: kybe236
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/gi/git-today/package.nix b/pkgs/by-name/gi/git-today/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  version = "0.1.7";
+> +
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bitSheriff";
+> +    repo = "git-today";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
