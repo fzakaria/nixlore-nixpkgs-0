@@ -1,55 +1,80 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "BergCyrill" <BergCyrill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Valhalla has reflected XSS via unsanitized JSONP callback parameter
-Date: Tue, 16 Jun 2026 09:42:24 +0000
-Message-ID: <532254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?kubernetes-helm:_build_fails_on_Darwin_=E2=80=94_preCheck_patch?= =?utf-8?q?es_test_files_at_cmd/helm/_that_moved_to_pkg/cmd/_in_4.2.0?=
+Date: Tue, 16 Jun 2026 09:42:35 +0000
+Message-ID: <532255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532254
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532255
+X-GitHub-Login: BergCyrill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1928)
+### Describe the bug
 
-## [CVE-2026-49294](https://nvd.nist.gov/vuln/detail/CVE-2026-49294)
+  Building `kubernetes-helm` (4.2.0) from source on **Darwin** fails in `checkPhase`. The Darwin-only `preCheck` block patches several test files under `cmd/helm/`, but in Helm 4 those test files were relocated to `pkg/cmd/`. `substituteInPlace … --replace-fail` then aborts on the first missing file:
 
-**6.1 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): None (N)
+  ```
+  Running phase: checkPhase
+  substitute(): ERROR: file 'cmd/helm/dependency_build_test.go' does not exist
+  ```
 
-**Valhalla has reflected XSS via unsanitized JSONP callback parameter**
-Valhalla is an open source routing engine and accompanying libraries for use with OpenStreetMap data. Versions 3.6.3 and prior are vulnerable to reflected cross-site scripting (XSS) due to improper neutralization of input in the JSONP callback parameter. When a request specifies a JSONP callback, the value is reflected directly into the HTTP response body with Content-Type: application/javascript, without any validation, output encoding, or allowlist filtering. An attacker can craft a URL containing arbitrary JavaScript in the callback parameter; if a victim is induced to load that URL via a <script src="..."> tag, the injected script executes in the context of the serving origin, potentially leading to session token theft, credential disclosure, or actions performed on behalf of the victim. This issue was not fixed at time of publication.
+  The offending block is the `lib.optionalString stdenv.hostPlatform.isDarwin` section in [`pkgs/applications/networking/cluster/helm/default.nix#L73`](https://github.com/NixOS/nixpkgs/blob/9ae611a455b90cf061d8f332b977e387bda8e1ca/pkgs/applications/networking/cluster/helm/default.nix#L73):
 
-### References
+  ```nix
+  substituteInPlace cmd/helm/dependency_build_test.go  ...   # now pkg/cmd/dependency_build_test.go
+  substituteInPlace cmd/helm/dependency_update_test.go ...   # now pkg/cmd/dependency_update_test.go
+  substituteInPlace cmd/helm/install_test.go           ...   # now pkg/cmd/install_test.go
+  substituteInPlace cmd/helm/pull_test.go              ...   # now pkg/cmd/pull_test.go
+  ```
 
-- [https://github.com/valhalla/valhalla/security/advisories/GHSA-85xx-39j8-r56x](https://github.com/valhalla/valhalla/security/advisories/GHSA-85xx-39j8-r56x) (`x_refsource_CONFIRM`, `exploit`)
+  In the v4.2.0 source, `cmd/helm/` contains only `helm.go` and `helm_test.go`; the rest moved to `pkg/cmd/`. The non-Darwin substitutions already use the new layout (`pkg/cmd/version_test.go`, `pkg/cmd/plugin_test.go`) and `cmd/helm/helm_test.go` is still valid — only the four Darwin-only paths were missed during the Helm 3 → 4 migration.
+That makes the breakage **Darwin-specific**, so Hydra's Linux build is green and the package is never substituted for `aarch64-darwin`; consumers build it locally and it fails deterministically.
 
-### Affected packages
+  ### Steps To Reproduce
 
-- `valhalla` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+valhalla+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.3@nixos-unstable
-Affected package maintainers: cc @Thra11
+  On any Darwin host:
 
-# Next steps
+  ```
+  nix build github:NixOS/nixpkgs/9ae611a455b90cf061d8f332b977e387bda8e1ca#kubernetes-helm
+  ```
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+  Build fails at `checkPhase` with the `substitute(): ERROR` above.
+
+  ### Expected behavior
+
+  `kubernetes-helm` builds on Darwin.
+
+  ### Proposed fix
+
+  Update the four paths in the `isDarwin` block from `cmd/helm/` to `pkg/cmd/`:
+
+  ```nix
+  substituteInPlace pkg/cmd/dependency_build_test.go \
+    --replace-fail "TestDependencyBuildCmd" "SkipDependencyBuildCmd"
+  substituteInPlace pkg/cmd/dependency_update_test.go \
+    --replace-fail "TestDependencyUpdateCmd" "SkipDependencyUpdateCmd"
+  substituteInPlace pkg/cmd/install_test.go \
+    --replace-fail "TestInstall" "SkipInstall"
+  substituteInPlace pkg/cmd/pull_test.go \
+    --replace-fail "TestPullCmd" "SkipPullCmd" \
+    --replace-fail "TestPullWithCredentialsCmd" "SkipPullWithCredentialsCmd"
+  ```
+
+  Verified locally on `aarch64-darwin`: with these paths corrected (and, as a cross-check, with `doCheck = false`) the package builds and produces a working `helm`.
+
+  ### Metadata
+
+  - nixpkgs revision: `9ae611a455b90cf061d8f332b977e387bda8e1ca`
+  - system: `aarch64-darwin`
+  - Nix: `2.34.7`
+  - macOS: Darwin 25.5.0
+
+  (Generate your own with `nix-shell -p nix-info --run "nix-info -m"`.)
+
+  ### Notify maintainers
+
+  cc @rlupton20 @edude03 @saschagrunert @Frostman @Chili-Man @techknowlogick
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/532254
+GitHub: https://github.com/NixOS/nixpkgs/issues/532255
