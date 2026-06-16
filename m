@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyobjus: fix __structuredAttrs typo
-Date: Tue, 16 Jun 2026 21:00:10 +0000
-Message-ID: <532451.r4510297711@nixpkgs.nixlore.dev>
-In-Reply-To: <532451@nixpkgs.nixlore.dev>
-References: <532451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/release: remove tests.allDrivers
+Date: Tue, 16 Jun 2026 21:02:57 +0000
+Message-ID: <532429.merged.1781643777@nixpkgs.nixlore.dev>
+In-Reply-To: <532429@nixpkgs.nixlore.dev>
+References: <532429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532451#pullrequestreview-4510297711
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532429
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into release-26.05 as 6aea15569eab3ed9035763e6a5da9e1a6803ddf2.
