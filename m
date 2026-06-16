@@ -1,22 +1,29 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mudlet: 4.20.1 -> 4.22.0
-Date: Tue, 16 Jun 2026 13:40:07 +0000
-Message-ID: <531384.c4719380432@nixpkgs.nixlore.dev>
-In-Reply-To: <531384@nixpkgs.nixlore.dev>
-References: <531384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.10.5 -> 1.11.0
+Date: Tue, 16 Jun 2026 14:07:02 +0000
+Message-ID: <531076.c4719643871@nixpkgs.nixlore.dev>
+In-Reply-To: <531076@nixpkgs.nixlore.dev>
+References: <531076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531384#issuecomment-4719380432
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531076#issuecomment-4719643871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine on aarch64-darwin, but fails to run;
-```
-Termination Reason:    Namespace DYLD, Code 1 Library missing
-Library not loaded: @rpath/libQTagEdit.dylib
-Referenced from: <EAF43EC6-C60B-3B21-80CB-E71F2234733B> /Volumes/VOLUME/*/mudlet.app/Contents/MacOS/.mudlet-wrapped
-Reason: tried: '/libQTagEdit.dylib' (no such file), '/nix/store/wl1s56b19wmwfpj6ia5c9ac3cxsmqj0g-mudlet-4.21.0/Applications/mudlet.app/Contents/MacOS/libQTagEdit.dylib' (no such file), '/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/resource-root/lib/darwin/libQTagEdit.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/resource-root/lib/darwin/libQTagEdit.dylib' (no such file), '/nix/store/wl1s56b19wmwfpj6ia5c9ac3cxsmqj0g-mudlet-4.21.0/Applications/mudlet.app/Contents/MacOS/libQTagEdit.dylib' (no such file), '/nix/store/l32bv33wqwkj2l1y8dp5x6h9r3q9im77-clang-wrapper-21.1.8/resource-root/lib/darwin/libQTagEdit.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/nix/store/l32bv33wqwkj2l1y8dp5x6h9r
-(terminated at launch; ignore backtrace)
-```
+@matthiasbeyer wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
