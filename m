@@ -1,15 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "AsPulse" <AsPulse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix missing preview
-Date: Tue, 16 Jun 2026 01:10:27 +0000
-Message-ID: <531346.c4713929179@nixpkgs.nixlore.dev>
-In-Reply-To: <531346@nixpkgs.nixlore.dev>
-References: <531346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-poi: 0.17.2 -> 0.18.1
+Date: Tue, 16 Jun 2026 01:32:55 +0000
+Message-ID: <531213.c4714031241@nixpkgs.nixlore.dev>
+In-Reply-To: <531213@nixpkgs.nixlore.dev>
+References: <531213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531346#issuecomment-4713929179
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531213#issuecomment-4714031241
+X-GitHub-Login: AsPulse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, rebased.
+@NixOS/nixpkgs-merge-bot merge
