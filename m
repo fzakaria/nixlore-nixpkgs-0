@@ -1,17 +1,15 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "superm1" <superm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zap-chip-gui: remove, zap-chip: 2026.02.26 -> 2026.05.21
-Date: Tue, 16 Jun 2026 02:20:55 +0000
-Message-ID: <526127.r4502738569@nixpkgs.nixlore.dev>
-In-Reply-To: <526127@nixpkgs.nixlore.dev>
-References: <526127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fwupd: allow fwupd-refresh user to refresh metadata via polkit
+Date: Tue, 16 Jun 2026 13:48:40 +0000
+Message-ID: <526476.c4719459981@nixpkgs.nixlore.dev>
+In-Reply-To: <526476@nixpkgs.nixlore.dev>
+References: <526476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526127#pullrequestreview-4502738569
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526476#issuecomment-4719459981
+X-GitHub-Login: superm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>
+Would you mind sending that rule upstream? I think it can apply to more operating systems than nix.
