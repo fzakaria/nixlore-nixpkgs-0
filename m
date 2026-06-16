@@ -1,48 +1,41 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.elijah-potter.harper: pin architecture to linux-x64
-Date: Tue, 16 Jun 2026 06:36:47 +0000
-Message-ID: <496604.c4715679482@nixpkgs.nixlore.dev>
-In-Reply-To: <496604@nixpkgs.nixlore.dev>
-References: <496604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lowfi: 2.0.2 -> 2.0.6
+Date: Tue, 16 Jun 2026 22:52:59 +0000
+Message-ID: <496985.c4724288015@nixpkgs.nixlore.dev>
+In-Reply-To: <496985@nixpkgs.nixlore.dev>
+References: <496985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496604#issuecomment-4715679482
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496985#issuecomment-4724288015
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 496604`
-Commit: [`190c35f67e8ac3160c15b413edc961fefbd699e3`](https://github.com/NixOS/nixpkgs/commit/190c35f67e8ac3160c15b413edc961fefbd699e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/190c35f67e8ac3160c15b413edc961fefbd699e3..pull/496604/head))
-Merge: [`b5d9d469a62a875e9c118fe068ac02a450f283dc`](https://github.com/NixOS/nixpkgs/commit/b5d9d469a62a875e9c118fe068ac02a450f283dc)
-
-Triggered by @MasterEvarior (36074738)
-Logs: https://github.com/MasterEvarior/nixpkgs-review-gha/actions/runs/27598784130/attempts/2
+Command: `nixpkgs-review pr 496985`
+Commit: `7e29261840b0ca3e940a9a5500f12514a161821f`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- vscode-extensions.elijah-potter.harper
+  :white_check_mark: 1 package built:
+
+- lowfi
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- vscode-extensions.elijah-potter.harper
+  :white_check_mark: 1 package built:
 
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- vscode-extensions.elijah-potter.harper
+- lowfi
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin`
 
-- vscode-extensions.elijah-potter.harper
+  :white_check_mark: 1 package built:
+
+- lowfi
