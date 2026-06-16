@@ -1,22 +1,27 @@
 From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oshu: init at 2.0.3
-Date: Tue, 16 Jun 2026 07:30:25 +0000
-Message-ID: <523713.c4716047093@nixpkgs.nixlore.dev>
-In-Reply-To: <523713@nixpkgs.nixlore.dev>
-References: <523713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Game/solvitaire
+Date: Tue, 16 Jun 2026 13:28:24 +0000
+Message-ID: <523730.rc3421096052@nixpkgs.nixlore.dev>
+In-Reply-To: <523730.rc3381257959@nixpkgs.nixlore.dev>
+References: <523730@nixpkgs.nixlore.dev> <523730.rc3381257959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523713#issuecomment-4716047093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523730#discussion_r3421096052
 X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > this seems like this could get into nixpkgs. I wanted to try it but this is kinda hard, I need to create an account to get a beatmap (the mirror is not secure), and to create an account apparently you need to start osu. Can #521962 help to create the account ?
-> 
-> The package itself only need a local mode 0 beatmap to play, can I attach the file?
+> diff --git a/pkgs/by-name/so/solvitaire/package.nix b/pkgs/by-name/so/solvitaire/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "solvitaire";
+> +  version = "0-unstable-2022-05-19";
+> +
+> +  src = fetchurl {
+> +    url = "https://git.gir.st/solVItaire.git/snapshot/1883ee0c67f3e5f7807f7a886333360e31f804be.tar.gz";
+> +    hash = "sha256-jxLhkb2ouVQTy7G0YXcppPOBPWbu/4uvAo+NIvkFj+o=";
+> +  };
 
-@teto 
-
-Beatmap files: https://github.com/castorNova2/nixpkgs/tree/asset/oshu/oshu_assets
-Refrences: https://osu.ppy.sh/beatmapsets/2546090#osu/5640885
+done
