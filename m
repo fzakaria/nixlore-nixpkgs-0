@@ -1,20 +1,30 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: asusctl: new upstream repo
-Date: Tue, 16 Jun 2026 22:51:22 +0000
-Message-ID: <532486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.131 -> 6.4.138
+Date: Tue, 16 Jun 2026 22:52:32 +0000
+Message-ID: <532357.c4724285478@nixpkgs.nixlore.dev>
+In-Reply-To: <532357@nixpkgs.nixlore.dev>
+References: <532357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532486
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532357#issuecomment-4724285478
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The asus-linux project joined the Open Gaming Collective and moved the development of asusctl to https://github.com/OpenGamingCollective/asusctl and archived the GitLab repo.
+## `nixpkgs-review` result
 
-**However** it seems like recent tags have not been migrated, so i opted to just inform package maintainers here for now instead of PR'ing the new source.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Maintainer ping: @K900 @aacebedo @yuannan
+Command: `nixpkgs-review pr 532357`
+Commit: `917d02a40568b3da36e0f08795852d91d6e8c3a5`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/532486
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit
