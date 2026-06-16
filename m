@@ -1,51 +1,48 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] limine{,-full}: 12.3.2 -> 12.3.3
-Date: Tue, 16 Jun 2026 03:33:09 +0000
-Message-ID: <532170.c4714610252@nixpkgs.nixlore.dev>
-In-Reply-To: <532170@nixpkgs.nixlore.dev>
-References: <532170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luau: 0.720 -> 0.725
+Date: Tue, 16 Jun 2026 03:33:25 +0000
+Message-ID: <532172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532170#issuecomment-4714610252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532172
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 532170 -p limine -p limine.tests`
-Commit: [`1b8673ddb36e4c71e5b8d97a5f86b10717a65fc1`](https://github.com/NixOS/nixpkgs/commit/1b8673ddb36e4c71e5b8d97a5f86b10717a65fc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b8673ddb36e4c71e5b8d97a5f86b10717a65fc1..pull/532170/head))
-Merge: [`984bf0a9ac6228156e5e5fbe30ea46e98dc3ed15`](https://github.com/NixOS/nixpkgs/commit/984bf0a9ac6228156e5e5fbe30ea46e98dc3ed15)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27591868174/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- limine
-- limine.tests.bios
-- limine.tests.checksum
-- limine.tests.distroName
-- limine.tests.secureBoot
-- limine.tests.specialisations
-- limine.tests.uefi
-
----
-### `aarch64-linux`
-
-  :x: 5 packages failed to build:
-
-- limine.tests.checksum
-- limine.tests.distroName
-- limine.tests.secureBoot
-- limine.tests.specialisations
-- limine.tests.uefi
-
-  :white_check_mark: 1 package built:
-
-- limine
+GitHub: https://github.com/NixOS/nixpkgs/pull/532172
+base-commit: 567a49d1913ce81ac6e9582e3553dd90a955875f
