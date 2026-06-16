@@ -1,17 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.1.131 -> 6.4.138
-Date: Tue, 16 Jun 2026 22:49:18 +0000
-Message-ID: <532357.rc3424476799@nixpkgs.nixlore.dev>
-In-Reply-To: <532357.rc3423312048@nixpkgs.nixlore.dev>
-References: <532357@nixpkgs.nixlore.dev> <532357.rc3423312048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyterlab: 4.5.7 -> 4.5.8
+Date: Tue, 16 Jun 2026 22:50:16 +0000
+Message-ID: <532374.c4724274265@nixpkgs.nixlore.dev>
+In-Reply-To: <532374@nixpkgs.nixlore.dev>
+References: <532374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532357#discussion_r3424476799
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532374#issuecomment-4724274265
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
+## `nixpkgs-review` result
 
-I'm not sure...`nixfmt` was not complaining locally, `treefmt` did. Maybe only a glitch. I guess that with the next update we will know more.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532374 --package python3Packages.jupyterlab --package python314Packages.jupyterlab`
+Commit: `10cac15763a9d4ce8b5d6bce7615e2f06ea4a09b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.jupyterlab
+- python3Packages.jupyterlab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.jupyterlab
+- python3Packages.jupyterlab
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.jupyterlab
+- python3Packages.jupyterlab
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.jupyterlab
+- python3Packages.jupyterlab
