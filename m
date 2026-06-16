@@ -1,23 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: add showDelay option
-Date: Tue, 16 Jun 2026 23:13:06 +0000
-Message-ID: <532392.rc3424557549@nixpkgs.nixlore.dev>
-In-Reply-To: <532392.patch.044b1b8fea44@nixpkgs.nixlore.dev>
-References: <532392@nixpkgs.nixlore.dev> <532392.patch.044b1b8fea44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osmium: 0.0.26-alpha -> 0.0.29-alpha
+Date: Tue, 16 Jun 2026 23:15:58 +0000
+Message-ID: <532088.c4724399998@nixpkgs.nixlore.dev>
+In-Reply-To: <532088@nixpkgs.nixlore.dev>
+References: <532088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532392#discussion_r3424557549
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532088#issuecomment-4724399998
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-> @@ -68,7 +68,7 @@ let
->  
->    configFile = pkgs.writeText "plymouthd.conf" ''
->      [Daemon]
-> -    ShowDelay=0
-> +    ShowDelay=${cfg.showDelay}
+## `nixpkgs-review` result
 
-Have you tested this? I think this will throw, since the option has a numeric type and you are not using `toString`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532088`
+Commit: `2b7563a10688d2b533d9eb467e39cbed19ebcdef`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- osmium
