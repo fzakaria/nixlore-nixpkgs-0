@@ -1,17 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abc-verifier: update license to be more precise
-Date: Tue, 16 Jun 2026 07:45:37 +0000
-Message-ID: <532048.r4504257957@nixpkgs.nixlore.dev>
-In-Reply-To: <532048@nixpkgs.nixlore.dev>
-References: <532048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
+Date: Tue, 16 Jun 2026 07:47:52 +0000
+Message-ID: <531744.c4716172525@nixpkgs.nixlore.dev>
+In-Reply-To: <531744@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532048#pullrequestreview-4504257957
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#issuecomment-4716172525
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This is a bit unexpected since with the changes now Darwin is resolved, but aarch64-linux isn’t. However pkgCross to aarch64 worked locally—& stopped showing that std being missing on cross compilation.
 
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Cross compilation is very different from native compilation. You can use nixpkgs-review-gha to build your package on other architectures natively
