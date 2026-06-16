@@ -1,46 +1,24 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.gibberish-detector: migrate to pyproject
-Date: Tue, 16 Jun 2026 12:15:44 +0000
-Message-ID: <532306.patch.053b78277da4@nixpkgs.nixlore.dev>
-In-Reply-To: <532306@nixpkgs.nixlore.dev>
-References: <532306@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-25.11]_llvmPackages=5Fgit:_23.0.0?= =?utf-8?q?-unstable-2026-06-07_->_23.0.0-unstable-2026-=E2=80=A6?=
+Date: Tue, 16 Jun 2026 12:16:28 +0000
+Message-ID: <532307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532306/commits/053b78277da4a9af0c2e801dc77a015f35006b36
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/gibberish-detector/default.nix            | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #531877.
 
-diff --git a/pkgs/development/python-modules/gibberish-detector/default.nix b/pkgs/development/python-modules/gibberish-detector/default.nix
-index 9f9f04f2bf53..6a0bf85180c2 100644
---- a/pkgs/development/python-modules/gibberish-detector/default.nix
-+++ b/pkgs/development/python-modules/gibberish-detector/default.nix
-@@ -3,12 +3,13 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "gibberish-detector";
-   version = "0.1.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -19,6 +20,8 @@ buildPythonPackage (finalAttrs: {
-     sha256 = "1si0fkpnk9vjkwl31sq5jkyv3rz8a5f2nh3xq7591j9wv2b6dn0b";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "gibberish_detector" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532307
+base-commit: d50ac3c7a5f4e6460621d313b13a4acca290ee57
