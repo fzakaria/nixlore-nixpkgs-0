@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.crypto{datahub,parser,lyzer}: 1.1.0 -> 1.2.1
-Date: Tue, 16 Jun 2026 07:31:01 +0000
-Message-ID: <532213.r4504154378@nixpkgs.nixlore.dev>
-In-Reply-To: <532213@nixpkgs.nixlore.dev>
-References: <532213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: fix build on darwin
+Date: Tue, 16 Jun 2026 07:32:50 +0000
+Message-ID: <532214.c4716064806@nixpkgs.nixlore.dev>
+In-Reply-To: <532214@nixpkgs.nixlore.dev>
+References: <532214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532213#pullrequestreview-4504154378
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532214#issuecomment-4716064806
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532214 --package nezha`
+Commit: `936e310bdc5082dad52672478711b7fd301db8fa`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nezha
