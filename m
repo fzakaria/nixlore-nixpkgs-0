@@ -1,19 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasm-tools: add shell completions, drop outdated workaround
-Date: Tue, 16 Jun 2026 06:35:00 +0000
-Message-ID: <532022.r4503821712@nixpkgs.nixlore.dev>
-In-Reply-To: <532022@nixpkgs.nixlore.dev>
-References: <532022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
+Date: Tue, 16 Jun 2026 07:44:49 +0000
+Message-ID: <531744.c4716151161@nixpkgs.nixlore.dev>
+In-Reply-To: <531744@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532022#pullrequestreview-4503821712
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#issuecomment-4716151161
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks for your contribution @kilyanni! LGTM
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Looks like this time the error is coming from mirth?
