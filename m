@@ -1,15 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yanknvim" <yanknvim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s-tui: 1.3.0 -> 1.4.0
-Date: Sun, 14 Jun 2026 21:23:06 +0000
-Message-ID: <501548.merged.1781472186@nixpkgs.nixlore.dev>
-In-Reply-To: <501548@nixpkgs.nixlore.dev>
-References: <501548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.69.1 -> 0.73.0
+Date: Tue, 16 Jun 2026 01:04:03 +0000
+Message-ID: <501283.c4713901386@nixpkgs.nixlore.dev>
+In-Reply-To: <501283@nixpkgs.nixlore.dev>
+References: <501283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501548
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501283#issuecomment-4713901386
+X-GitHub-Login: yanknvim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9419963f77e1937ded9c37efe21a65373d912d24.
+Built successfully on x86_64-linux.
+
+- nix build .#flix succeed.
+- ./result/bin/flix worked.
+
+The currently packaged version 0.69.1 has a bug fixed in [#12785](https://github.com/flix/flix/issues/12785).
