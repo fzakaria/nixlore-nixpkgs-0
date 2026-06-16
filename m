@@ -1,90 +1,37 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] typst: 0.14.2 -> 0.15.0
-Date: Tue, 16 Jun 2026 05:46:23 +0000
-Message-ID: <532044.c4715376836@nixpkgs.nixlore.dev>
-In-Reply-To: <532044@nixpkgs.nixlore.dev>
-References: <532044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.formats.configobj: init
+Date: Tue, 16 Jun 2026 05:53:17 +0000
+Message-ID: <531952.rc3418422982@nixpkgs.nixlore.dev>
+In-Reply-To: <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
+References: <531952@nixpkgs.nixlore.dev> <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532044#issuecomment-4715376836
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952#discussion_r3418422982
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/development/settings-options.section.md b/nixos/doc/manual/development/settings-options.section.md
+> @@ -322,6 +322,14 @@ have a predefined type and string generator already declared under
+> [...]
+>  
+> +  `pkgs.formats.configobj` { }
+> +
+> +  :   A function taking an attribute set with values
+> +
+> +  It returns a set with ConfigObj-specific attributes `type` and `generate` as specified [below](#pkgs-formats-result).
+> +  The type of the input is an attribute mapping supporting both atoms and nested attribute sets (sections/subsections), as supported by ConfigObj.
+> +  The renderer is based on Python's `configobj` module.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`7095f96`](https://github.com/Defelo/nixpkgs-review-gha/commit/7095f966ab4fc67ccf3e487ae3c0ce4ab45d4874))
+Sorry I was vague in my earlier review. Looking at this in-context, the indentation should be:
 
-Command: `nixpkgs-review pr 532044`
-Commit: [`d58d5d573ef5499de2c0c0b8d317c78aed1e38c4`](https://github.com/NixOS/nixpkgs/commit/d58d5d573ef5499de2c0c0b8d317c78aed1e38c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d58d5d573ef5499de2c0c0b8d317c78aed1e38c4..pull/532044/head))
-Merge: [`43b7ec376c98ff57be8ab47ff0652df7876d2424`](https://github.com/NixOS/nixpkgs/commit/43b7ec376c98ff57be8ab47ff0652df7876d2424)
+```suggestion
+`pkgs.formats.configobj` { }
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27569260182/attempts/2
+:   A function taking an attribute set with values
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- mitex
-- python313Packages.mpl-typst
-- python314Packages.mpl-typst
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- typst
-- typst-live
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- mitex
-- python313Packages.mpl-typst
-- python314Packages.mpl-typst
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- typst
-- typst-live
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 4 packages failed to build:
-
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-
-  :white_check_mark: 5 packages built:
-
-- mitex
-- python313Packages.mpl-typst
-- python314Packages.mpl-typst
-- typst
-- typst-live
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 9 packages built:
-
-- mitex
-- python313Packages.mpl-typst
-- python314Packages.mpl-typst
-- quarto
-- quartoMinimal
-- rstudio
-- rstudioWrapper
-- typst
-- typst-live
+    It returns a set with ConfigObj-specific attributes `type` and `generate` as specified [below](#pkgs-formats-result).
+    The type of the input is an attribute mapping supporting both atoms and nested attribute sets (sections/subsections), as supported by ConfigObj.
+    The renderer is based on Python's `configobj` module.
+```
