@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gharial: init at 0.2.1
 Date: Tue, 16 Jun 2026 20:26:35 +0000
-Message-ID: <525676.c4723249618@nixpkgs.nixlore.dev>
+Message-ID: <525676.closed.1781641595@nixpkgs.nixlore.dev>
 In-Reply-To: <525676@nixpkgs.nixlore.dev>
 References: <525676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525676#issuecomment-4723249618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525676
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs is not an incubator for new projects, especially your own. For now please put it into your own config and we can revisit it in nixpkgs when the package gained some traction.
+Closed without merging.
