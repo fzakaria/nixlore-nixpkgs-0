@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixseparatedebuginfod2: 2.0.0 -> 2.0.1
-Date: Mon, 15 Jun 2026 19:43:09 +0000
-Message-ID: <526141.c4711768686@nixpkgs.nixlore.dev>
-In-Reply-To: <526141@nixpkgs.nixlore.dev>
-References: <526141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zap-chip-gui: remove, zap-chip: 2026.02.26 -> 2026.05.21
+Date: Tue, 16 Jun 2026 02:20:55 +0000
+Message-ID: <526127.r4502738569@nixpkgs.nixlore.dev>
+In-Reply-To: <526127@nixpkgs.nixlore.dev>
+References: <526127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526141#issuecomment-4711768686
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526127#pullrequestreview-4502738569
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532068
+Approved.
+
+Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>
