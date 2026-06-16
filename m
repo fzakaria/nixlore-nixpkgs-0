@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Robert Sliwinski" <r@sliwi.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.ansible: 13.6.0 -> 13.7.0
-Date: Tue, 16 Jun 2026 17:42:49 +0000
-Message-ID: <532391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ansible: 13.6.0 -> 13.7.0
+Date: Tue, 16 Jun 2026 17:42:50 +0000
+Message-ID: <532391.patch.cdef36260a7d@nixpkgs.nixlore.dev>
+In-Reply-To: <532391@nixpkgs.nixlore.dev>
+References: <532391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532391/commits/cdef36260a7dfe2f35df95853a80f142a3c1725b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523543.
+Changelog: https://github.com/ansible-community/ansible-build-data/blob/13.7.0/13/CHANGELOG-v13.md
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Resolves #523456
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 186f6b11236ffbbdcd59185678577527372afeab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532391
-base-commit: 081f99d3c9e5c0adfd3f7a3b84bf8e28a5185be2
+ pkgs/development/python-modules/ansible/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
+index 8d01b3bfb070..9354743714f9 100644
+--- a/pkgs/development/python-modules/ansible/default.nix
++++ b/pkgs/development/python-modules/ansible/default.nix
+@@ -24,7 +24,7 @@
+ 
+ let
+   pname = "ansible";
+-  version = "13.6.0";
++  version = "13.7.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -32,7 +32,7 @@ buildPythonPackage {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UUFVLBvTf1aDnrWxHvDZPpI5EpXJeUfVB7ja9yZbErg=";
++    hash = "sha256-68pYmDRpY2kZFb/qGQSPUBm05G9X6FbcG3kLzeN2kiQ=";
+   };
+ 
+   # we make ansible-core depend on ansible, not the other way around,
