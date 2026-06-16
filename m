@@ -1,58 +1,31 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "Yuxuan Shui" <yshuiv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/inputplumber: install device configuration files
-Date: Tue, 16 Jun 2026 23:52:02 +0000
-Message-ID: <532504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/inputplumber: install device configuration files
+Date: Tue, 16 Jun 2026 23:52:03 +0000
+Message-ID: <532504.patch.29ffde5188fe@nixpkgs.nixlore.dev>
+In-Reply-To: <532504@nixpkgs.nixlore.dev>
+References: <532504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532504/commits/29ffde5188fee2b6f3ef81f27f551df2569f6293
 X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix log spam about not being able to find config:
-```
- WARN  inputplumber::config::path] Config base path not found. Using fallback path.
- WARN  inputplumber::config::path] Config base path not found. Using fallback path.
- WARN  inputplumber::config::path] Config base path not found. Using fallback path.
- WARN  inputplumber::config::path] Config base path not found. Using fallback path.
-...
-```
-and make inputplumber actually useful
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532504
-base-commit: 80d810b29f3e79650943836f183f557567f1fc10
+ nixos/modules/services/hardware/inputplumber.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/inputplumber.nix b/nixos/modules/services/hardware/inputplumber.nix
+index ebefa3263961..0ba2fa1351db 100644
+--- a/nixos/modules/services/hardware/inputplumber.nix
++++ b/nixos/modules/services/hardware/inputplumber.nix
+@@ -17,6 +17,8 @@ in
+   config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
+ 
++    environment.pathsToLink = [ "/share/inputplumber" ];
++
+     systemd.services.inputplumber = {
+       description = "InputPlumber Service";
+       wantedBy = [ "multi-user.target" ];
