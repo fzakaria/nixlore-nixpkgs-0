@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 6.1.1.10360 -> 6.2.1.10461
-Date: Tue, 16 Jun 2026 13:42:11 +0000
-Message-ID: <531636.c4719398718@nixpkgs.nixlore.dev>
-In-Reply-To: <531636@nixpkgs.nixlore.dev>
-References: <531636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Tue, 16 Jun 2026 13:45:57 +0000
+Message-ID: <531657.rc3421214730@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531636#issuecomment-4719398718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421214730
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532329
+> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/default.nix b/pkgs/build-support/node/fetch-pnpm-cache/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  cacert,
+> +  makeSetupHook,
+> +  writableTmpDirAsHomeHook,
+> +  pnpm-fetch-cache,
+> +  mitm-cache,
+> +}:
+> +{
+> +  fetchPnpmCache = lib.makeOverridable (
+
+This should really use `lib.extendMkDerivation` and not `makeOverridable`. Let me know if you want some examples for reference.
