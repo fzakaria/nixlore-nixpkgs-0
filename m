@@ -1,21 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_stalwart_0.15.5_=E2=86=92_0.16.0_(+ui,spamr?= =?utf-8?q?ules)?=
-Date: Mon, 15 Jun 2026 20:32:01 +0000
-Message-ID: <511880.c4712185810@nixpkgs.nixlore.dev>
-In-Reply-To: <511880@nixpkgs.nixlore.dev>
-References: <511880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: 0-unstable-2026-04-11 -> 0-unstable-2026-05-16
+Date: Tue, 16 Jun 2026 21:35:52 +0000
+Message-ID: <512020.c4723847202@nixpkgs.nixlore.dev>
+In-Reply-To: <512020@nixpkgs.nixlore.dev>
+References: <512020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511880#issuecomment-4712185810
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512020#issuecomment-4723847202
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada appreciate reviewing and adding those 2 pull requests ( #530899 and #530918) to merge queue.
-
-I forgot to add this one in previous comment:
-
-* [x] https://github.com/NixOS/nixpkgs/pull/531352 (CLI used to apply "plan" to stalwart instance)
-
-I'll take a look at review comments on #531887 and build failures on  x86_64-linux and aarch64-darwin platforms.
+https://github.com/NixOS/nixpkgs/pull/532475
