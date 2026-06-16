@@ -1,31 +1,17 @@
-From: "tsrk." <tsrk@tsrk.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Tue, 16 Jun 2026 12:23:55 +0000
-Message-ID: <532314.patch.3d57a5f9f96d@nixpkgs.nixlore.dev>
-In-Reply-To: <532314@nixpkgs.nixlore.dev>
-References: <532314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] strace: 7.0 -> 7.1
+Date: Tue, 16 Jun 2026 12:24:46 +0000
+Message-ID: <532311.r4506283881@nixpkgs.nixlore.dev>
+In-Reply-To: <532311@nixpkgs.nixlore.dev>
+References: <532311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532314/commits/3d57a5f9f96df3ad082e15d3c1f0a28149e4bccd
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532311#pullrequestreview-4506283881
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: tsrk. <tsrk@tsrk.me>
-(cherry picked from commit 7b38b2c0ded6b3f4068071432d2860b63c5dc82e)
----
- ...14-to-force-removal-of-remote-module.patch |    40 +
- .../package.nix                               |     8 +-
- .../unofficial-homestuck-collection/yarn.lock | 15326 ++++++++++++++++
- 3 files changed, 15372 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+The PR's base branch is set to `release-26.05`, but this PR rebuilds all NixOS tests.
 
-[nixlore: this patch is 711865 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock b/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3d57a5f9f96df3ad082e15d3c1f0a28149e4bccd.patch
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably either `staging-nixos-26.05` or `staging-26.05`).
