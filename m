@@ -1,48 +1,90 @@
-From: "wetrustinprize" <wetrustinprize@users.noreply.github.com>
+From: "Prize" <git@wetrustinprize.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zennotes-bin: init at 2.3.0
-Date: Tue, 16 Jun 2026 19:06:09 +0000
-Message-ID: <532419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zennotes-bin: init at 2.3.0
+Date: Tue, 16 Jun 2026 19:06:10 +0000
+Message-ID: <532419.patch.85b3b9e4f7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <532419@nixpkgs.nixlore.dev>
+References: <532419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532419/commits/85b3b9e4f7fa0c73bb0cc1c337aa77fd524fe4f1
 X-GitHub-Login: wetrustinprize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532419
-base-commit: 1a4ecdf9270c512ef07d6e447aa94107a3a7d7a8
+ pkgs/by-name/ze/zennotes-bin/package.nix | 65 ++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zennotes-bin/package.nix
+
+diff --git a/pkgs/by-name/ze/zennotes-bin/package.nix b/pkgs/by-name/ze/zennotes-bin/package.nix
+new file mode 100644
+index 000000000000..b10a5edf75cd
+--- /dev/null
++++ b/pkgs/by-name/ze/zennotes-bin/package.nix
+@@ -0,0 +1,65 @@
++{
++  stdenv,
++  fetchurl,
++  appimageTools,
++  makeWrapper,
++  electron_41,
++  lib,
++}:
++let
++  electron = electron_41;
++in
++stdenv.mkDerivation rec {
++  pname = "ZenNotes";
++  version = "2.3.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchurl {
++    url = "https://github.com/ZenNotes/zennotes/releases/download/v${version}/ZenNotes-${version}-linux-x86_64.AppImage";
++    sha256 = "sha256-IvFGK7n3KQVGETmt6hQUy+bZNTOCkfuwH8ifl4KTxxw=";
++    name = "${pname}-${version}.AppImage";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname;
++    inherit version;
++    inherit src;
++  };
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname} $out/share/applications
++
++    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++    cp -a ${appimageContents}/ZenNotes.desktop $out/share/applications/${pname}.desktop
++    cp -a ${appimageContents}/usr/share/icons $out/share
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
++      --add-flags $out/share/${pname}/resources/app.asar \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc ]}"
++  '';
++
++  meta = {
++    description = "ZenNotes is a keyboard-first Markdown notes app with a shared product core and multiple runtimes";
++    homepage = "https://github.com/ZenNotes/zennotes";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wetrustinprize ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
