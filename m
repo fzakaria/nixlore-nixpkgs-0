@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotify: always starts in xwayland (regression from 25.11)
-Date: Tue, 16 Jun 2026 19:50:36 +0000
-Message-ID: <531950.c4722832100@nixpkgs.nixlore.dev>
-In-Reply-To: <531950@nixpkgs.nixlore.dev>
-References: <531950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nile: 1.1.2 -> 1.2.0, add theobori as maintainer
+Date: Tue, 16 Jun 2026 20:31:19 +0000
+Message-ID: <531660.merged.1781641879@nixpkgs.nixlore.dev>
+In-Reply-To: <531660@nixpkgs.nixlore.dev>
+References: <531660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531950#issuecomment-4722832100
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true`
-Those flags don't do anything in electron versions greater than 38, and the oldest Electron we support is Electron40 in 26.05. That means there is something that makes Electron think it must run in an x window in your setup. Or something weird in Spotify.
+Merged into master as 9fc8ed08e69b97089253b8228a7b2f37362ba166.
