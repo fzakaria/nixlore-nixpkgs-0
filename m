@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] azure-cli: 2.86.0 -> 2.87.0
-Date: Tue, 16 Jun 2026 09:37:26 +0000
-Message-ID: <528758.merged.1781602646@nixpkgs.nixlore.dev>
-In-Reply-To: <528758@nixpkgs.nixlore.dev>
-References: <528758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt-ng: 2.10 -> 2.17
+Date: Tue, 16 Jun 2026 10:30:29 +0000
+Message-ID: <528669.c4717667006@nixpkgs.nixlore.dev>
+In-Reply-To: <528669@nixpkgs.nixlore.dev>
+References: <528669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528758
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528669#issuecomment-4717667006
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7568dc6d917f8d6ef2826702f6031622130e95b.
+any feedback from upstream on the rewritten tags?
