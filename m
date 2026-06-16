@@ -1,29 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ed-odyssey-materials-helper: 3.6.6 -> 3.7.0
-Date: Tue, 16 Jun 2026 21:06:59 +0000
-Message-ID: <532438.c4723654219@nixpkgs.nixlore.dev>
-In-Reply-To: <532438@nixpkgs.nixlore.dev>
-References: <532438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] various: move some hooks to pkgs/by-name
+Date: Tue, 16 Jun 2026 21:07:28 +0000
+Message-ID: <532125.rc3424039931@nixpkgs.nixlore.dev>
+In-Reply-To: <532125.rc3420251570@nixpkgs.nixlore.dev>
+References: <532125@nixpkgs.nixlore.dev> <532125.rc3420251570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532438#issuecomment-4723654219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532125#discussion_r3424039931
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+> diff --git a/ci/OWNERS b/ci/OWNERS
+> @@ -74,8 +74,6 @@
+>  /pkgs/build-support/bintools-wrapper             @Ericson2314
+>  /pkgs/build-support/setup-hooks                  @Ericson2314
+>  /pkgs/build-support/setup-hooks/arrayUtilities   @ConnorBaker
+> -/pkgs/build-support/setup-hooks/auto-patchelf.sh @layus
+> -/pkgs/by-name/au/auto-patchelf                   @layus
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+I am on the CI team. It won't be needed later; adding you as a maintainer (with the packages in pkgs/by-name) will have the same effect.
