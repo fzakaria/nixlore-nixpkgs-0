@@ -1,50 +1,52 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/uwsm: set restartIfChanged = false on session units
-Date: Tue, 16 Jun 2026 10:20:48 +0000
-Message-ID: <532275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/uwsm: set restartIfChanged = false on session units
+Date: Tue, 16 Jun 2026 10:20:49 +0000
+Message-ID: <532275.patch.184d1b4c0f6e@nixpkgs.nixlore.dev>
+In-Reply-To: <532275@nixpkgs.nixlore.dev>
+References: <532275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532275/commits/184d1b4c0f6e5e05e079a8a6cca67879a317ea2f
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the desktop session being killed when uwsm is updated. The approach here was copied from the niri module.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532275
-base-commit: f99ec465ee6a6db1a7c163eaec8617eb6acbf6e3
+ nixos/modules/programs/wayland/uwsm.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/nixos/modules/programs/wayland/uwsm.nix b/nixos/modules/programs/wayland/uwsm.nix
+index 2ed6a643f39a..838ac2ef01de 100644
+--- a/nixos/modules/programs/wayland/uwsm.nix
++++ b/nixos/modules/programs/wayland/uwsm.nix
+@@ -37,6 +37,11 @@ let
+         ;
+     }
+   ) cfg.waylandCompositors;
++
++  sessionServices = [
++    "wayland-wm@"
++    "wayland-session-bindpid@"
++  ];
+ in
+ {
+   options.programs.uwsm = {
+@@ -136,6 +141,17 @@ in
+ 
+         # UWSM recommends dbus broker for better compatibility
+         services.dbus.implementation = "broker";
++
++        # Restarting these kills the graphical session, same treatment as the
++        # display-manager modules.
++        systemd.user.services = lib.genAttrs sessionServices (_: {
++          restartIfChanged = false;
++          # Defining the units here generates drop-ins; without this they
++          # would carry the NixOS default Environment="PATH=coreutils:…",
++          # clobbering the PATH that uwsm imported into the user manager
++          # and breaking spawn actions that rely on it.
++          enableDefaultPath = false;
++        });
+       }
+ 
+       (lib.mkIf (cfg.waylandCompositors != { }) {
