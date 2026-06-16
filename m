@@ -1,38 +1,35 @@
-From: "hadal84" <hadal84@users.noreply.github.com>
+From: "hadal84" <hadal84@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] byedpi: add darwin support
-Date: Tue, 16 Jun 2026 23:34:58 +0000
-Message-ID: <532501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hadal84
+Date: Tue, 16 Jun 2026 23:34:59 +0000
+Message-ID: <532501.patch.a41df154c6d7@nixpkgs.nixlore.dev>
+In-Reply-To: <532501@nixpkgs.nixlore.dev>
+References: <532501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532501/commits/a41df154c6d700057ede6897d34fb324cd9c039f
 X-GitHub-Login: hadal84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install phase for byedpi is very simple and efficient, and it can easily be supported by Darwin with little to no changes to the original package expression. Compiled and tested on aarch64 Darwin.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532501
-base-commit: d3f7067669024ba30778dce3967538c1293586b0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 61211f99f36c..bd5d3f7d2974 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10466,6 +10466,12 @@
+     github = "hacker1024";
+     githubId = 20849728;
+   };
++  hadal84 = {
++    name = "hadal84";
++    email = "business.masses555@passinbox.com";
++    github = "hadal84";
++    githubId = 143954694;
++  };
+   hadilq = {
+     name = "Hadi Lashkari Ghouchani";
+     email = "hadilq.dev@gmail.com";
