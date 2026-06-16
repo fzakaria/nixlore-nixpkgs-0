@@ -1,17 +1,24 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] radarr: 6.1.1.10360 -> 6.2.1.10461
-Date: Tue, 16 Jun 2026 14:09:26 +0000
-Message-ID: <532329.r4507199165@nixpkgs.nixlore.dev>
-In-Reply-To: <532329@nixpkgs.nixlore.dev>
-References: <532329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Tue, 16 Jun 2026 14:09:31 +0000
+Message-ID: <532337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532329#pullrequestreview-4507199165
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-25.11`, triggered by a label in #532080.
 
-Reviewed-by: karaolidis <karaolidis@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532337
+base-commit: 07d44d93b2f1125167a78709adc56071cc47cfee
