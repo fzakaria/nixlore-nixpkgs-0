@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathicgb: 1.3 -> 1.4
-Date: Tue, 16 Jun 2026 19:10:41 +0000
-Message-ID: <532386.merged.1781637041@nixpkgs.nixlore.dev>
-In-Reply-To: <532386@nixpkgs.nixlore.dev>
-References: <532386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-06-03 -> 0-unstable-2026-06-15
+Date: Tue, 16 Jun 2026 19:11:26 +0000
+Message-ID: <532165.merged.1781637086@nixpkgs.nixlore.dev>
+In-Reply-To: <532165@nixpkgs.nixlore.dev>
+References: <532165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532386
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dadba15a51a49dd4e50572c8c01f1c5a33579474.
+Merged into master as 72c7b684fc96a840630a7cd8cf06aed880cc5890.
