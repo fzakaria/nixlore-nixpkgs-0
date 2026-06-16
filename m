@@ -1,19 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport release-26.05] gnome: 50.1 -> 50.2
-Date: Tue, 16 Jun 2026 20:53:06 +0000
-Message-ID: <532400.r4510256760@nixpkgs.nixlore.dev>
-In-Reply-To: <532400@nixpkgs.nixlore.dev>
-References: <532400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.comet-ml: 3.55.0 -> 3.58.1
+Date: Tue, 16 Jun 2026 20:53:09 +0000
+Message-ID: <532236.rc3423966992@nixpkgs.nixlore.dev>
+In-Reply-To: <532236.patch.dcd770c0adf3@nixpkgs.nixlore.dev>
+References: <532236@nixpkgs.nixlore.dev> <532236.patch.dcd770c0adf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532400#pullrequestreview-4510256760
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532236#discussion_r3423966992
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
 
-Tested it in a VM and on real hardware, did some basic checks and had it running for a few hours, observed no obvious issues (x86_64).
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+You need to nuke this one.
