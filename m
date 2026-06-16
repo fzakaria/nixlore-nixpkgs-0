@@ -1,27 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polonium: reinit at 1.1
-Date: Tue, 16 Jun 2026 21:40:59 +0000
-Message-ID: <532117.rc3424199917@nixpkgs.nixlore.dev>
-In-Reply-To: <532117.rc3423892988@nixpkgs.nixlore.dev>
-References: <532117@nixpkgs.nixlore.dev> <532117.rc3423892988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.webthing: migrate to pyproject
+Date: Tue, 16 Jun 2026 21:42:42 +0000
+Message-ID: <532302.r4510545485@nixpkgs.nixlore.dev>
+In-Reply-To: <532302@nixpkgs.nixlore.dev>
+References: <532302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532117#discussion_r3424199917
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532302#pullrequestreview-4510545485
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/polonium/package.nix b/pkgs/by-name/po/polonium/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Rn6mfn1R7K36fcLfIlt89SSfDQ8r6Ck0lHcI0H/yGWI=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  npmDepsHash = "sha256-9j5UxPRfFnaqDAW877TDNHH4rmN5QvzsUSeRVCjIz3g=";
-> +
-> +  __structuredAttrs = true;
+Approved.
 
-Cool! Didn't know about that
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
