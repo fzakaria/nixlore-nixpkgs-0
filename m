@@ -1,19 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-unwrapped: add thbemme to maintainers
-Date: Tue, 16 Jun 2026 09:52:20 +0000
-Message-ID: <532067.r4505183339@nixpkgs.nixlore.dev>
-In-Reply-To: <532067@nixpkgs.nixlore.dev>
-References: <532067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smg-grpc-servicer: 0.5.3 -> 0.5.5
+Date: Tue, 16 Jun 2026 09:52:21 +0000
+Message-ID: <532244.r4505183402@nixpkgs.nixlore.dev>
+In-Reply-To: <532244@nixpkgs.nixlore.dev>
+References: <532244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532067#pullrequestreview-4505183339
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532244#pullrequestreview-4505183402
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
