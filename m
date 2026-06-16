@@ -1,13 +1,13 @@
-From: "attilaolah" <attilaolah@users.noreply.github.com>
+From: "kenshineto" <kenshineto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.140.0
-Date: Tue, 16 Jun 2026 12:33:09 +0000
-Message-ID: <532297.c4718768825@nixpkgs.nixlore.dev>
-In-Reply-To: <532297@nixpkgs.nixlore.dev>
-References: <532297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] unofficial-homestuck-collection: upgrade Electron requirement to 14
+Date: Tue, 16 Jun 2026 12:33:25 +0000
+Message-ID: <532313.c4718771029@nixpkgs.nixlore.dev>
+In-Reply-To: <532313@nixpkgs.nixlore.dev>
+References: <532313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532297#issuecomment-4718768825
-X-GitHub-Login: attilaolah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532313#issuecomment-4718771029
+X-GitHub-Login: kenshineto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532297`
-Commit: `4201124868727935fb65c7190f7c22b0a4d3b74a`
+Command: `nixpkgs-review pr 532313`
+Commit: `a8a839ac228bd68a25775fe23b5f9384eeb914a9`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- codex
-- t3code
+- unofficial-homestuck-collection
