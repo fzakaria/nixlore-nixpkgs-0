@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Coca162" <Coca162@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pizauth: fix systemd units substitutions
-Date: Tue, 16 Jun 2026 10:04:54 +0000
-Message-ID: <532263.c4717335264@nixpkgs.nixlore.dev>
-In-Reply-To: <532263@nixpkgs.nixlore.dev>
-References: <532263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] space-station-14-launcher: 0.37.1 -> 0.38.0
+Date: Tue, 16 Jun 2026 10:05:00 +0000
+Message-ID: <532269.c4717336608@nixpkgs.nixlore.dev>
+In-Reply-To: <532269@nixpkgs.nixlore.dev>
+References: <532269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532263#issuecomment-4717335264
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532269#issuecomment-4717336608
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Too bad the 1.1.0 upstream release didn't reach the release channel.
-
-I meant, too bad upstream released 1.1.0 after we feature freezed 26.05 :).
+@NixOS/nixpkgs-merge-bot merge
