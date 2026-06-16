@@ -1,46 +1,28 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 45.0.1 -> 45.0.2
-Date: Tue, 16 Jun 2026 08:46:04 +0000
-Message-ID: <532237.patch.6e32a8db8b34@nixpkgs.nixlore.dev>
-In-Reply-To: <532237@nixpkgs.nixlore.dev>
-References: <532237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2026.2 -> 2026.3
+Date: Tue, 16 Jun 2026 08:47:00 +0000
+Message-ID: <532233.c4716638922@nixpkgs.nixlore.dev>
+In-Reply-To: <532233@nixpkgs.nixlore.dev>
+References: <532233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532237/commits/6e32a8db8b34e8e00d4ba0be17bc0b8a35e029be
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532233#issuecomment-4716638922
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Weird... I can see this:
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index f83f0ffc470d..a3cd6a1f0701 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -13,20 +13,20 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasmtime";
--  version = "45.0.1";
-+  version = "45.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasmtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6PZ+r+slOegjiTwkfTvBY3QeWCU69YQnpoiOC/mUND4=";
-+    hash = "sha256-LEQitwz+UDSX4mrjEecmoO/ZPgRnYTZ3DsD1pu8Jybs=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
- 
--  cargoHash = "sha256-2s3v0o8H2EWAzSCwc3wgsslcf+eYaRDxItwy7ccCKv4=";
-+  cargoHash = "sha256-uTgEW2w0RSMetd2W1ucGiVMEEvz2A7CQ79SEsE8/+BM=";
-   cargoBuildFlags = [
-     "--package"
-     "wasmtime-cli"
+```
+./result/bin/mullvad-vpn --version
+2026.3
+Electron version: 39.8.5
+```
+
+But nixpkgs-review reports
+
+```
+Did not find version 2026.3 in the output of the command /nix/store/zgd0srp338agdr9cb8d4ayqwpfdhxjja-mullvad-vpn-2026.3/bin/mullvad-vpn --version
+[247:0616/084211.508492:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that {{storeDir}}/share/mullvad/chrome-sandbox is owned by root and has mode 4755.
+```
