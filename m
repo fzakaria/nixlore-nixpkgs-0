@@ -1,50 +1,50 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmstate: fix install logic to not do a rebuild
-Date: Tue, 16 Jun 2026 01:57:57 +0000
-Message-ID: <532161.patch.e460aa50b691@nixpkgs.nixlore.dev>
-In-Reply-To: <532161@nixpkgs.nixlore.dev>
-References: <532161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsForQt5.qmenumodel: 0.9.2 -> 0.10.0, qt6Packages.qmenumodel: init at 0.10.0
+Date: Tue, 16 Jun 2026 02:02:32 +0000
+Message-ID: <532162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532161/commits/e460aa50b691e05eceb903761c387e5d15ee3d14
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532162
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nm/nmstate/package.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+https://github.com/AyatanaIndicators/qmenumodel/blob/0.10.0/ChangeLog
 
-diff --git a/pkgs/by-name/nm/nmstate/package.nix b/pkgs/by-name/nm/nmstate/package.nix
-index c6814571555e..9d01eced5704 100644
---- a/pkgs/by-name/nm/nmstate/package.nix
-+++ b/pkgs/by-name/nm/nmstate/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   fetchFromGitHub,
-   fetchurl,
-   rustPlatform,
-@@ -40,10 +41,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libfaketime
-   ];
- 
--  postInstall = ''
--    ln -s ../target rust/target
-+  # don't use cargoInstallHook's installPhase because the Makefile handles installing both the binaries and the extra files
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # the target location and layout created by cargoBuildHook is different than what the Makefile expects
-+    substituteInPlace Makefile \
-+      --replace-fail 'rust/target/release' 'target/${stdenv.hostPlatform.rust.cargoShortTarget}/release'
-+
-     source_date=$(date --utc --date=@$SOURCE_DATE_EPOCH "+%F %T")
-     PREFIX=$out LIBDIR=$out/lib RELEASE=1 SKIP_PYTHON_INSTALL=1 faketime -f "$source_date" make install
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532162
+base-commit: 5a21d1bfeeeeba343204117aad149718eb3d235f
