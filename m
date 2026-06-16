@@ -1,17 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chhoto-url: Enable git LFS for pulling the images
-Date: Tue, 16 Jun 2026 12:11:16 +0000
-Message-ID: <531849.r4506178590@nixpkgs.nixlore.dev>
-In-Reply-To: <531849@nixpkgs.nixlore.dev>
-References: <531849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systems: set rust.platform.env as rustc does
+Date: Tue, 16 Jun 2026 12:12:28 +0000
+Message-ID: <531986.r4506187577@nixpkgs.nixlore.dev>
+In-Reply-To: <531986@nixpkgs.nixlore.dev>
+References: <531986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531849#pullrequestreview-4506178590
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531986#pullrequestreview-4506187577
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+lib changes look fine to me. No familiarity with buildRustCrate to review that part.
