@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.5.3 -> 11.6.0
-Date: Tue, 16 Jun 2026 11:43:05 +0000
-Message-ID: <531014.c4718351356@nixpkgs.nixlore.dev>
-In-Reply-To: <531014@nixpkgs.nixlore.dev>
-References: <531014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl_3_6: 3.6.2 -> 3.6.3
+Date: Tue, 16 Jun 2026 17:00:53 +0000
+Message-ID: <530964.c4721270464@nixpkgs.nixlore.dev>
+In-Reply-To: <530964@nixpkgs.nixlore.dev>
+References: <530964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531014#issuecomment-4718351356
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530964#issuecomment-4721270464
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532293
+Reminder to also merge backports, I did these ones for now
