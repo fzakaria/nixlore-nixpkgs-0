@@ -1,27 +1,22 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcaselector: 2.7 -> 2.8
-Date: Tue, 16 Jun 2026 10:57:15 +0000
-Message-ID: <532092.c4717994577@nixpkgs.nixlore.dev>
-In-Reply-To: <532092@nixpkgs.nixlore.dev>
-References: <532092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
+Date: Tue, 16 Jun 2026 10:58:18 +0000
+Message-ID: <532071.rc3420156240@nixpkgs.nixlore.dev>
+In-Reply-To: <532071.rc3419035679@nixpkgs.nixlore.dev>
+References: <532071@nixpkgs.nixlore.dev> <532071.rc3419035679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532092#issuecomment-4717994577
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#discussion_r3420156240
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
+> @@ -61,6 +61,14 @@ in
+>          '';
+>        };
+>      };
+> +    pepperFile = mkOption {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532092`
-Commit: `e8edee782352f6740a51bcb4f2adb0d2c297d5c7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcaselector
+I think just `secretFile` is a bit to generic, but I like the idea of explicitely stating that it should be secret.
