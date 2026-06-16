@@ -1,27 +1,30 @@
-From: "pieter0101" <pieter0101@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2025.310.174671 -> 2026.160.6555
-Date: Tue, 16 Jun 2026 18:26:16 +0000
-Message-ID: <528849.c4722005368@nixpkgs.nixlore.dev>
-In-Reply-To: <528849@nixpkgs.nixlore.dev>
-References: <528849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: switch to RFC42-style settings
+Date: Tue, 16 Jun 2026 20:35:48 +0000
+Message-ID: <528626.rc3423870541@nixpkgs.nixlore.dev>
+In-Reply-To: <528626.rc3413545282@nixpkgs.nixlore.dev>
+References: <528626@nixpkgs.nixlore.dev> <528626.rc3413545282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528849#issuecomment-4722005368
-X-GitHub-Login: pieter0101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528626#discussion_r3423870541
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -2,188 +2,173 @@
+> [...]
+> +      [ "services" "llama-cpp" "settings" "models-dir" ]
+> +    )
+> +    (lib.mkRemovedOptionModule [ "services" "llama-cpp" "modelsPreset" ] ''
+> +      Using a Nix attribute set for configuring model presets is no longer
+> +      supported. However, it's possible to use
+> +      `services.llama-cpp.settings.models-preset` to provide a path to an INI
+> +      file with desired options.
+> +    '')
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+llama.cpp is quite fast moving. Keeping on top of all available options is indeed a maintenance effert, so it makes sense to expose it as a generic settings.
+If certain options like `mode-preset` should be expose explicitly? I don't know and I don't have a strong oppinion here. The rename error is also quite clear what to change.
 
-Command: `nixpkgs-review pr 528849`
-Commit: `497be6a918c43089b720481b87007e461b56bb11`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- twingate
+A release note entry that the llama-cpp module was switched to RFC42 style settings would be worth tough.
