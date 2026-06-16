@@ -1,50 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.smg-grpc-servicer: 0.5.3 -> 0.5.5
-Date: Tue, 16 Jun 2026 09:29:09 +0000
-Message-ID: <532244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.smg-grpc-servicer: 0.5.3 -> 0.5.5
+Date: Tue, 16 Jun 2026 09:29:10 +0000
+Message-ID: <532244.patch.fcd31344c3da@nixpkgs.nixlore.dev>
+In-Reply-To: <532244@nixpkgs.nixlore.dev>
+References: <532244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532244/commits/fcd31344c3da2cbd921c5852e3c935a5facf5429
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/532130.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532244
-base-commit: 13f2b5649ed08512e46fc7a9d3b3981d85bd92e2
+ pkgs/development/python-modules/smg-grpc-servicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/smg-grpc-servicer/default.nix b/pkgs/development/python-modules/smg-grpc-servicer/default.nix
+index 701466ef7a54..c367990e4103 100644
+--- a/pkgs/development/python-modules/smg-grpc-servicer/default.nix
++++ b/pkgs/development/python-modules/smg-grpc-servicer/default.nix
+@@ -14,7 +14,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "smg-grpc-servicer";
+-  version = "0.5.3";
++  version = "0.5.5";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
+     format = "setuptools";
+     pname = "smg_grpc_servicer";
+     inherit (finalAttrs) version;
+-    hash = "sha256-/stjZWK+5XSTmD9iIRWq+dqthd5kRhty6F7Ffvbfr74=";
++    hash = "sha256-g3SCR/WjoSpxoq1a+Elvf9z+kAvb8nGgayMRMR/q4d8=";
+   };
+ 
+   build-system = [
