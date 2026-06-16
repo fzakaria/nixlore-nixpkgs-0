@@ -1,116 +1,74 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/liberaforms: init
-Date: Tue, 16 Jun 2026 18:07:53 +0000
-Message-ID: <532395.patch.748bff515817@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.liberaforms: init
+Date: Tue, 16 Jun 2026 18:07:54 +0000
+Message-ID: <532395.patch.ec161c0be8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <532395@nixpkgs.nixlore.dev>
 References: <532395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532395/commits/748bff515817dfff89481cacdd10f3702ca7ea35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532395/commits/ec161c0be8a761df46a511af2a5d152857d57cef
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/liberaforms.nix       | 78 +++++++++++++++++++
- 2 files changed, 79 insertions(+)
- create mode 100644 nixos/modules/services/networking/liberaforms.nix
+ nixos/tests/all-tests.nix   |  1 +
+ nixos/tests/liberaforms.nix | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 nixos/tests/liberaforms.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3467f312c430..57606771ee85 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1270,6 +1270,7 @@
-   ./services/networking/kresd.nix
-   ./services/networking/lambdabot.nix
-   ./services/networking/legit.nix
-+  ./services/networking/liberaforms.nix
-   ./services/networking/libreswan.nix
-   ./services/networking/livekit-ingress.nix
-   ./services/networking/livekit.nix
-diff --git a/nixos/modules/services/networking/liberaforms.nix b/nixos/modules/services/networking/liberaforms.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c893b7bc7e8f..23bf6a7c13c8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -895,6 +895,7 @@ in
+   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
+   lemurs-xorg = runTest ./lemurs/lemurs-xorg.nix;
+   lemurs-xorg-script = runTest ./lemurs/lemurs-xorg-script.nix;
++  liberaforms = runTest ./liberaforms.nix;
+   libinput = runTest ./libinput.nix;
+   librechat = runTest ./librechat.nix;
+   librenms = runTest ./librenms.nix;
+diff --git a/nixos/tests/liberaforms.nix b/nixos/tests/liberaforms.nix
 new file mode 100644
-index 000000000000..6f934daa5ef9
+index 000000000000..948245fbfbb2
 --- /dev/null
-+++ b/nixos/modules/services/networking/liberaforms.nix
-@@ -0,0 +1,78 @@
++++ b/nixos/tests/liberaforms.nix
+@@ -0,0 +1,36 @@
++{ lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.services.liberaforms;
-+in
-+{
-+  options.services.liberaforms = {
-+    enable = lib.mkEnableOption "LiberaForms";
-+    package = lib.mkPackageOption pkgs "liberaforms" { };
++  name = "liberaforms";
++  meta.maintainers = lib.teams.ngi.members;
 +
-+    settings = lib.mkOption {
-+      type = lib.types.submodule {
-+        freeformType = lib.types.attrsOf lib.types.str;
-+        options = { };
-+      };
-+      default = { };
-+      description = ''
-+        Configuration for LiberaForms, which will be passed as environment variables.
-+        See <https://codeberg.org/LiberaForms/server/src/branch/main/dotenv.example>.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.liberaforms = {
-+      description = "LiberaForms";
-+      wantedBy = [ "multi-user.target" ];
-+      requires = [ "postgresql.service" ];
-+      after = [
-+        "network.target"
-+        "postgresql.service"
-+      ];
-+      environment = {
-+        PGHOST = "/run/postgresql";
-+        PGDATABASE = "liberaforms";
-+        TMP_DIR = "/tmp";
-+        LOG_DIR = "/var/log/liberaforms";
-+        UPLOADS_DIR = "/var/lib/liberaforms/uploads";
-+      }
-+      // cfg.settings;
-+      serviceConfig = {
-+        User = "liberaforms";
-+        Group = "liberaforms";
-+        ExecStart = lib.getExe cfg.package;
-+        CacheDirectory = "liberaforms";
-+        LogsDirectory = "liberaforms";
-+        StateDirectory = "liberaforms";
-+        WorkingDirectory = "%S/liberaforms";
-+      };
-+      preStart = ''
-+        ${lib.getExe' cfg.package "liberaforms-flask"} database upgrade
-+      '';
-+    };
-+
-+    services.postgresql = {
++  containers.machine = {
++    services.liberaforms = {
 +      enable = true;
-+      ensureUsers = [
-+        {
-+          name = "liberaforms";
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+      ensureDatabases = [ "liberaforms" ];
-+    };
-+
-+    users = {
-+      groups.liberaforms = { };
-+      users.liberaforms = {
-+        isSystemUser = true;
-+        group = "liberaforms";
++      settings = {
++        FLASK_CONFIG = "default";
++        BASE_URL = "http://127.0.0.1:80";
++        ROOT_USER = "ngi@nixos.org";
++        SECRET_KEY = "a_secret_key";
++        SESSION_TYPE = "filesystem";
++        TOKEN_EXPIRATION = "604800";
++        DEFAULT_TIMEZONE = "Asia/Shanghai";
++        TOTAL_UPLOADS_LIMIT = "1 GB";
++        DEFAULT_USER_UPLOADS_LIMIT = "50 MB";
++        ENABLE_REMOTE_STORAGE = "False";
++        MAX_MEDIA_SIZE = "512000";
++        MAX_ATTACHMENT_SIZE = "1572864";
++        ENABLE_PROMETHEUS_METRICS = "False";
++        ENABLE_RSS_FEED = "False";
++        DEFAULT_LANGUAGE = "en";
 +      };
 +    };
 +  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("multi-user.target")
++
++    machine.wait_for_unit("liberaforms.service")
++    machine.wait_until_succeeds("curl --fail http://127.0.0.1:8000/")
++  '';
 +}
