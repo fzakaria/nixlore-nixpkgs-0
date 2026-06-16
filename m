@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.5.3 -> 11.6.0
-Date: Tue, 16 Jun 2026 11:43:02 +0000
-Message-ID: <532293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm_11: 11.5.3 -> 11.6.0
+Date: Tue, 16 Jun 2026 11:43:03 +0000
+Message-ID: <532293.patch.747e1cdd1bb3@nixpkgs.nixlore.dev>
+In-Reply-To: <532293@nixpkgs.nixlore.dev>
+References: <532293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532293/commits/747e1cdd1bb3902ffcbb4653578b51215b1b5b1f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531014.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 408759f3731cdfff9be5b52c68b37d7f1299194f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532293
-base-commit: c4b70dbcf6f3e64459280a1d7007c34f4c82d167
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 25a01ffdb1ee..332f05e64293 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -26,8 +26,8 @@ let
+       hash = "sha256-jnDdxmSbGLw9iVzzqQjAKR6kw4A5rYcixH4Bja8enPw=";
+     };
+     "11" = {
+-      version = "11.5.3";
+-      hash = "sha256-I41jmkdxIni7cui22ywpesHM2A3XZC98kztzrr3ntR8=";
++      version = "11.6.0";
++      hash = "sha256-oBYpSdGrGeEuizzZ8PWe8C1750oouAbPf0n7f0wH5c4=";
+     };
+   };
+ 
