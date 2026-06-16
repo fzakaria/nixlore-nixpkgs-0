@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsoncpp: 1.9.7 -> 1.9.8
-Date: Tue, 16 Jun 2026 01:43:54 +0000
-Message-ID: <532159.patch.2675e16bfad6@nixpkgs.nixlore.dev>
-In-Reply-To: <532159@nixpkgs.nixlore.dev>
-References: <532159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hyprland: 0.55.2 -> 0.55.3
+Date: Tue, 16 Jun 2026 01:56:33 +0000
+Message-ID: <532160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532159/commits/2675e16bfad6a4fa73a5277b361515d17a1381f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532160
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jsoncpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529343.
 
-diff --git a/pkgs/by-name/js/jsoncpp/package.nix b/pkgs/by-name/js/jsoncpp/package.nix
-index dc3d94b78260..b5f4373d5bd1 100644
---- a/pkgs/by-name/js/jsoncpp/package.nix
-+++ b/pkgs/by-name/js/jsoncpp/package.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jsoncpp";
--  version = "1.9.7";
-+  version = "1.9.8";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "open-source-parsers";
-     repo = "jsoncpp";
-     rev = finalAttrs.version;
--    sha256 = "sha256-rf8d2UNTVEZhuiyChK2XnUbfGDvsfXnKADhaSp8qBwQ=";
-+    sha256 = "sha256-5cH9G4/TVCM5HX6QSk3P4m5+cwuK4x8hP9FohBcmjik=";
-   };
- 
-   /*
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532160
+base-commit: b01613f8c0423b31b9e257b4b03462a4b6a793b5
