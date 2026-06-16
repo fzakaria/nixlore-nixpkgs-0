@@ -1,52 +1,71 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plugdata: use upstream desktop item
-Date: Tue, 16 Jun 2026 02:20:37 +0000
-Message-ID: <532164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plugdata: use upstream desktop item
+Date: Tue, 16 Jun 2026 02:20:38 +0000
+Message-ID: <532164.patch.0849a96b0e08@nixpkgs.nixlore.dev>
+In-Reply-To: <532164@nixpkgs.nixlore.dev>
+References: <532164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532164/commits/0849a96b0e08194e4c5a029f2a0801924dc5e5d9
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this fixes the icon in the gnome overview due to startupwmclass, and also means it's one less thing to manually keep in sync with upstream.
-
-apologies for not catching it sooner, gnome makes this hard to catch by eye without fully installing on your system, which i didn't do during the pixmaps migration, (i only looked at `result/`, so I didn't catch that the naming was inconsistent).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532164
-base-commit: 6fb39ad0bbcc9dee1c986ebfe748617294f99395
+ pkgs/by-name/pl/plugdata/package.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/by-name/pl/plugdata/package.nix b/pkgs/by-name/pl/plugdata/package.nix
+index 9c876530d1d8..4c98030d3bfb 100644
+--- a/pkgs/by-name/pl/plugdata/package.nix
++++ b/pkgs/by-name/pl/plugdata/package.nix
+@@ -4,8 +4,6 @@
+   fetchFromGitHub,
+   fetchpatch2,
+   ensureNewerSourcesForZipFilesHook,
+-  makeDesktopItem,
+-  copyDesktopItems,
+   cmake,
+   pkg-config,
+   alsa-lib,
+@@ -49,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     pkg-config
+     ensureNewerSourcesForZipFilesHook
+-    copyDesktopItems
+     python3
+     makeWrapper
+     writableTmpDirAsHomeHook
+@@ -77,21 +74,6 @@ stdenv.mkDerivation (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "PlugData";
+-      desktopName = "PlugData";
+-      exec = "plugdata";
+-      icon = "plugdata_logo";
+-      comment = "Pure Data as a plugin, with a new GUI";
+-      type = "Application";
+-      categories = [
+-        "AudioVideo"
+-        "Music"
+-      ];
+-    })
+-  ];
+-
+   env.NIX_LDFLAGS = toString [
+     "-lX11"
+     "-lXext"
+@@ -131,7 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r Plugins/VST3/plugdata{,-fx}.vst3 $out/lib/vst3
+     cp -r Plugins/LV2/plugdata{,-fx}.lv2   $out/lib/lv2
+ 
+-    install -Dm444 $src/Resources/Icons/plugdata_logo_linux.png $out/share/icons/hicolor/512x512/apps/plugdata_logo.png
++    install -Dm444 Resources/Icons/plugdata_logo_linux.png $out/share/icons/hicolor/512x512/apps/plugdata.png
++    install -Dm444 Resources/Installer/plugdata.desktop -t $out/share/applications
+ 
+     runHook postInstall
+   '';
