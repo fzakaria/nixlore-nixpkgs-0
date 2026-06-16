@@ -1,15 +1,15 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-today: init at 0.1.7
-Date: Tue, 16 Jun 2026 18:43:36 +0000
-Message-ID: <532229.c4722161255@nixpkgs.nixlore.dev>
-In-Reply-To: <532229@nixpkgs.nixlore.dev>
-References: <532229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redumper: 722 -> 724
+Date: Tue, 16 Jun 2026 18:44:27 +0000
+Message-ID: <532106.merged.1781635467@nixpkgs.nixlore.dev>
+In-Reply-To: <532106@nixpkgs.nixlore.dev>
+References: <532106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532229#issuecomment-4722161255
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. if you would remove the trailing `#532229` from the commit message.
+Merged into master as ea46c85bf893ff73c7d69eee86ef7d86d8b7031c.
