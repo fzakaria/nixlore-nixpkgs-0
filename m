@@ -1,15 +1,17 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cfn-lint: disable tests that fail
-Date: Tue, 16 Jun 2026 20:00:43 +0000
-Message-ID: <532345.closed.1781640043@nixpkgs.nixlore.dev>
-In-Reply-To: <532345@nixpkgs.nixlore.dev>
-References: <532345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.22.5 -> 2.23.4
+Date: Tue, 16 Jun 2026 20:01:19 +0000
+Message-ID: <532366.r4509907977@nixpkgs.nixlore.dev>
+In-Reply-To: <532366@nixpkgs.nixlore.dev>
+References: <532366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532345
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532366#pullrequestreview-4509907977
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
