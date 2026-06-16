@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rustical: fix unix domain socket support
-Date: Tue, 16 Jun 2026 22:58:07 +0000
-Message-ID: <532334.merged.1781650687@nixpkgs.nixlore.dev>
-In-Reply-To: <532334@nixpkgs.nixlore.dev>
-References: <532334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.7.0 -> 1.7.1
+Date: Tue, 16 Jun 2026 22:58:27 +0000
+Message-ID: <532487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532334
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1de55f5cfbc0468fc32cb90403c419a1cb247e3.
+Bot-based backport to `release-26.05`, triggered by a label in #530480.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532487
+base-commit: 703e147d41bef69e5a94a20167be39c92a6078e6
