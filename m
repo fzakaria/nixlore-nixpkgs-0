@@ -1,20 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 3008.0 -> 3008.1
-Date: Tue, 16 Jun 2026 22:47:42 +0000
-Message-ID: <532383.r4510863012@nixpkgs.nixlore.dev>
-In-Reply-To: <532383@nixpkgs.nixlore.dev>
-References: <532383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.1.131 -> 6.4.138
+Date: Tue, 16 Jun 2026 22:49:18 +0000
+Message-ID: <532357.rc3424476799@nixpkgs.nixlore.dev>
+In-Reply-To: <532357.rc3423312048@nixpkgs.nixlore.dev>
+References: <532357@nixpkgs.nixlore.dev> <532357.rc3423312048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532383#pullrequestreview-4510863012
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532357#discussion_r3424476799
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
 
-LGTM based on the build log
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+I'm not sure...`nixfmt` was not complaining locally, `treefmt` did. Maybe only a glitch. I guess that with the next update we will know more.
