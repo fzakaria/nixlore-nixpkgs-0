@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gorillamoe" <gorillamoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waffle: 1.8.1 -> 1.8.2
-Date: Tue, 16 Jun 2026 12:01:35 +0000
-Message-ID: <531829.c4718494170@nixpkgs.nixlore.dev>
-In-Reply-To: <531829@nixpkgs.nixlore.dev>
-References: <531829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vimPlugins: update on 2026-06-15
+Date: Tue, 16 Jun 2026 12:03:05 +0000
+Message-ID: <532055.rc3420519751@nixpkgs.nixlore.dev>
+In-Reply-To: <532055.rc3415868218@nixpkgs.nixlore.dev>
+References: <532055@nixpkgs.nixlore.dev> <532055.rc3415868218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531829#issuecomment-4718494170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532055#discussion_r3420519751
+X-GitHub-Login: gorillamoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flakebi wants to merge this PR.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -2012,10 +2013,19 @@ assertNoAdditions {
+> [...]
+> +            rev = "cb7a092a6e9923f611c34d0448a9084c9949c923";
+> +            hash = "sha256-waldW9KmNMY7sFanW6sqVMURwhseH/BnpqDwGJd36oY=";
+> +          };
+>            generate = false;
+> +          meta = {
+> +            description = "Tree-sitter grammar for Kulala HTTP files";
+> +            homepage = "https://github.com/mistweaverco/tree-sitter-kulala-http";
+> +          };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Flakebi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Flakebi is a maintainer of all touched packages on the master branch.
+I don't know what life after nvim-treesitter refers to, but I see no harm in distributed parsers and grammars. The PR is very welcome.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'll edit it slightly and then merge it.
+
+Thanks!
