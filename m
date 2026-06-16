@@ -1,15 +1,27 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gimp 3.2.4 crashes during startup (NixOS unstable)
-Date: Tue, 16 Jun 2026 13:48:04 +0000
-Message-ID: <532005.closed.1781617684@nixpkgs.nixlore.dev>
-In-Reply-To: <532005@nixpkgs.nixlore.dev>
-References: <532005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Tue, 16 Jun 2026 13:52:50 +0000
+Message-ID: <531657.rc3421276869@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.patch.0ef3b26f3069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532005
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421276869
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/default.nix b/pkgs/build-support/node/fetch-pnpm-cache/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    substitutions = {
+> +      npmArch = stdenvNoCC.targetPlatform.node.arch;
+> +      npmPlatform = stdenvNoCC.targetPlatform.node.platform;
+> +    };
+> +
+> +    __structuredAttrs = true;
+> +
+> +    meta.license = lib.licenses.mit;
+
+Should also add yourself to maintainer so you get reviewer assignments for this.
