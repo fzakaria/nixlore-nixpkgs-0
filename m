@@ -1,54 +1,31 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
-Date: Tue, 16 Jun 2026 00:33:39 +0000
-Message-ID: <532141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/adguardhome: allow AF_UNIX when log.file=="syslog"
+Date: Tue, 16 Jun 2026 00:33:40 +0000
+Message-ID: <532141.patch.6ac56136e5ca@nixpkgs.nixlore.dev>
+In-Reply-To: <532141@nixpkgs.nixlore.dev>
+References: <532141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532141/commits/6ac56136e5ca34117b18f98cae244b934182a0c8
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a conditional setting, allowing adguardhome.service to use AF_UNIX when log.file is set to "syslog", as otherwise the service fails to start because it cannot initialize its logging to syslog/journal.
-
-Also added a test ensuring that logging to syslog keeps working in the future with naive setting.
-
-This feature was broken by PR #487773 which was introduced into stable with 26.05. Hence I would prefer if this PR could be considered for backporting to 26.05 to fix this regression. But I would leave the final decision to a maintainer of AdGuardHome. I have added the backport tag for now. Thanks for considering.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532141
-base-commit: 22e1003a42d8545ffb809413a23c43dcb62a0cbb
+ nixos/modules/services/networking/adguardhome.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 1df503146b54..9a0eec481062 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -228,6 +228,8 @@ in
+           "AF_INET"
+           "AF_INET6"
+         ]
++        # AF_UNIX to be able to connect to e.g. /dev/log
++        ++ lib.optionals (cfg.settings.log.file or "" == "syslog") [ "AF_UNIX" ]
+         ++ lib.optionals cfg.allowDHCP [ "AF_PACKET" ];
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
