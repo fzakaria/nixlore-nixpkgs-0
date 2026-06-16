@@ -1,29 +1,24 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.comet-ml: 3.55.0 -> 3.58.1
-Date: Tue, 16 Jun 2026 10:01:37 +0000
-Message-ID: <532236.rc3419791331@nixpkgs.nixlore.dev>
-In-Reply-To: <532236.rc3419551749@nixpkgs.nixlore.dev>
-References: <532236@nixpkgs.nixlore.dev> <532236.rc3419551749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] space-station-14-launcher: 0.37.1 -> 0.38.0
+Date: Tue, 16 Jun 2026 10:02:00 +0000
+Message-ID: <532269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532236#discussion_r3419791331
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532269
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/executorch/default.nix b/pkgs/development/python-modules/executorch/default.nix
-> @@ -68,19 +68,19 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-> [...]
-> -          'flatc_path = "${lib.getExe pkgs.flatbuffers}"'
-> -    ''
-> +    # ''
-> +    #   substituteInPlace exir/_serialize/_flatbuffer.py \
-> +    #     --replace-fail \
-> +    #       'flatc_path = "flatc"' \
-> +    #       'flatc_path = "${lib.getExe pkgs.flatbuffers}"'
-> +    # ''
+Bot-based backport to `release-26.05`, triggered by a label in #531995.
 
-Hmm. The patch did not apply to the latest version, and when I looked at the source,  Newer versions of executorch seems to have more logic which allows for passing `$FLATC_EXECUTABLE` through the environment: https://github.com/pytorch/executorch/blob/e257a7169007a81be608a1156e8a5f62ec3d0133/exir/_serialize/_flatbuffer.py#L300
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-But you're right that this needs to be patched so that we don't need to pass `$FLATC_EXECUTABLE` at runtime. Will fix in a sec...
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532269
+base-commit: 85281f6512c2af8470df370e6149c3b1e35817e0
