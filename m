@@ -1,53 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.openinference-instrumentation: init at 0.1.53
-Date: Tue, 16 Jun 2026 10:22:09 +0000
-Message-ID: <532277.patch.e2a645256b87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.openinference-instrumentation-claude-agent-sdk: init at 0.1.6
+Date: Tue, 16 Jun 2026 10:22:10 +0000
+Message-ID: <532277.patch.0598a8aa02bc@nixpkgs.nixlore.dev>
 In-Reply-To: <532277@nixpkgs.nixlore.dev>
 References: <532277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/e2a645256b873e9b302075e781e8a98e60f13eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/0598a8aa02bcb84789a18bdcbe842f47c6d66153
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenTelemetry Instrumentation for AI Observability
+OpenInference Claude Agent SDK Instrumentation
 
 https://github.com/Arize-ai/openinference
 ---
- .../openinference-instrumentation/default.nix | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/openinference-instrumentation/default.nix
+ .../default.nix                               | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openinference-instrumentation-claude-agent-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/openinference-instrumentation/default.nix b/pkgs/development/python-modules/openinference-instrumentation/default.nix
+diff --git a/pkgs/development/python-modules/openinference-instrumentation-claude-agent-sdk/default.nix b/pkgs/development/python-modules/openinference-instrumentation-claude-agent-sdk/default.nix
 new file mode 100644
-index 000000000000..6c2e2fbf3a3b
+index 000000000000..e65aeb508cb3
 --- /dev/null
-+++ b/pkgs/development/python-modules/openinference-instrumentation/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/openinference-instrumentation-claude-agent-sdk/default.nix
+@@ -0,0 +1,74 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  claude-agent-sdk,
 +  fetchFromGitHub,
 +  hatchling,
-+  jsonschema,
 +  nix-update-script,
-+  openai,
++  openinference-instrumentation,
 +  openinference-semantic-conventions,
 +  opentelemetry-api,
-+  opentelemetry-sdk,
++  opentelemetry-instrumentation,
++  opentelemetry-semantic-conventions,
 +  pytest-asyncio,
-+  pytest-vcr,
++  pytest-timeout,
 +  pytestCheckHook,
++  pyyaml,
++  sniffio,
 +  typing-extensions,
 +  wrapt,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "openinference-instrumentation";
-+  version = "0.1.53";
++  pname = "openinference-instrumentation-claude-agent-sdk";
++  version = "0.1.6";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
@@ -55,41 +58,43 @@ index 000000000000..6c2e2fbf3a3b
 +  src = fetchFromGitHub {
 +    owner = "Arize-ai";
 +    repo = "openinference";
-+    tag = "python-openinference-instrumentation-v${finalAttrs.version}";
-+    hash = "sha256-1FzAiO3Vxt2o9YCzwPfHOn4hwvOLDt9Luv3zQTJ6J2Q=";
++    tag = "python-openinference-instrumentation-claude-agent-sdk-v${finalAttrs.version}";
++    hash = "sha256-wmwqmN/rN521TaXVZfkaRzHPVhANSgKaBVc4rhXgIII=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python/${finalAttrs.pname}";
++  sourceRoot = "${finalAttrs.src.name}/python/instrumentation/${finalAttrs.pname}";
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
 +    opentelemetry-api
-+    opentelemetry-sdk
++    opentelemetry-instrumentation
++    opentelemetry-semantic-conventions
 +    openinference-semantic-conventions
++    openinference-instrumentation
 +    typing-extensions
 +    wrapt
 +  ];
 +
++  optional-dependencies = {
++    instruments = [ claude-agent-sdk ];
++  };
++
 +  nativeCheckInputs = [
-+    jsonschema
-+    openai
 +    pytest-asyncio
-+    pytest-vcr
++    pytest-timeout
 +    pytestCheckHook
-+  ];
++    pyyaml
++    sniffio
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 +
-+  pythonImportsCheck = [ "openinference.instrumentation" ];
-+
-+  disabledTests = [
-+    # Tests want to connect to OpenAI's API
-+    "TestTracerLLMDecorator"
-+  ];
++  pythonImportsCheck = [ "openinference.instrumentation.claude_agent_sdk" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "OpenTelemetry Instrumentation for AI Observability";
++    description = "OpenInference Claude Agent SDK Instrumentation";
 +    homepage = "https://github.com/Arize-ai/openinference";
 +    changelog = "https://github.com/Arize-ai/openinference/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
@@ -97,15 +102,15 @@ index 000000000000..6c2e2fbf3a3b
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5037dbcb8db..4f2035834d92 100644
+index 4f2035834d92..0e51df8e5721 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11834,6 +11834,10 @@ self: super: with self; {
-     }
-   );
+@@ -11838,6 +11838,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/openinference-instrumentation
+       { };
  
-+  openinference-instrumentation =
-+    callPackage ../development/python-modules/openinference-instrumentation
++  openinference-instrumentation-claude-agent-sdk =
++    callPackage ../development/python-modules/openinference-instrumentation-claude-agent-sdk
 +      { };
 +
    openinference-semantic-conventions =
