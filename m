@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.parsedmarc: 9.6.0 -> 10.1.1
-Date: Tue, 16 Jun 2026 06:00:22 +0000
-Message-ID: <532120.c4715457537@nixpkgs.nixlore.dev>
-In-Reply-To: <532120@nixpkgs.nixlore.dev>
-References: <532120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.19.8 -> 0.19.9
+Date: Tue, 16 Jun 2026 06:00:40 +0000
+Message-ID: <532121.r4503641802@nixpkgs.nixlore.dev>
+In-Reply-To: <532121@nixpkgs.nixlore.dev>
+References: <532121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532120#issuecomment-4715457537
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532121#pullrequestreview-4503641802
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer having the commits be more split, but this works.
+Approved.
 
-In which sense? I can make the change to `finalAttrs` separate commits.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
