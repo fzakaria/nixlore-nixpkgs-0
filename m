@@ -1,28 +1,15 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Tue, 16 Jun 2026 18:27:19 +0000
-Message-ID: <530138.rc3423083652@nixpkgs.nixlore.dev>
-In-Reply-To: <530138.patch.731003ec4078@nixpkgs.nixlore.dev>
-References: <530138@nixpkgs.nixlore.dev> <530138.patch.731003ec4078@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dune:_3.22.2_=E2=86=92_3.23.1?=
+Date: Tue, 16 Jun 2026 18:41:17 +0000
+Message-ID: <530453.merged.1781635277@nixpkgs.nixlore.dev>
+In-Reply-To: <530453@nixpkgs.nixlore.dev>
+References: <530453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#discussion_r3423083652
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530453
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +  meta = {
-> +    description = "Command-line interface for Proton Drive";
-> +    homepage = "https://github.com/ProtonDriveApps/sdk/tree/${finalAttrs.src.rev}/js/cli";
-> +    changelog = "https://github.com/ProtonDriveApps/sdk/blob/${finalAttrs.src.rev}/js/cli/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ cameroncandau ];
-> +    mainProgram = "proton-drive";
-> +    platforms = [ "x86_64-linux" ];
-
-Can this be extended to at least arm64 and maybe darwin?
-At least I can download all of those from the [Proton website](https://proton.me/download/drive/cli/index.html).
+Merged into staging as 145226306d570a118c150f22f14950c25cea7d7b.
