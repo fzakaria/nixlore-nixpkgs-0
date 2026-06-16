@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.swanstation: 0-unstable-2026-05-20 -> 0-unstable-2026-06-14
-Date: Tue, 16 Jun 2026 21:40:41 +0000
-Message-ID: <532408.merged.1781646041@nixpkgs.nixlore.dev>
-In-Reply-To: <532408@nixpkgs.nixlore.dev>
-References: <532408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polonium: reinit at 1.1
+Date: Tue, 16 Jun 2026 21:40:59 +0000
+Message-ID: <532117.rc3424199917@nixpkgs.nixlore.dev>
+In-Reply-To: <532117.rc3423892988@nixpkgs.nixlore.dev>
+References: <532117@nixpkgs.nixlore.dev> <532117.rc3423892988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532408
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532117#discussion_r3424199917
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768d2535a94138fa50bec09bb3905bee2b48b31b.
+> diff --git a/pkgs/by-name/po/polonium/package.nix b/pkgs/by-name/po/polonium/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-Rn6mfn1R7K36fcLfIlt89SSfDQ8r6Ck0lHcI0H/yGWI=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  npmDepsHash = "sha256-9j5UxPRfFnaqDAW877TDNHH4rmN5QvzsUSeRVCjIz3g=";
+> +
+> +  __structuredAttrs = true;
+
+Cool! Didn't know about that
