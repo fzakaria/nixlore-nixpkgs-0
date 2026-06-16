@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iroh-relay: 0.98.2 -> 1.0.0
-Date: Tue, 16 Jun 2026 14:25:17 +0000
-Message-ID: <532026.merged.1781619917@nixpkgs.nixlore.dev>
-In-Reply-To: <532026@nixpkgs.nixlore.dev>
-References: <532026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchPnpmCache: init
+Date: Tue, 16 Jun 2026 14:31:39 +0000
+Message-ID: <531657.rc3421571103@nixpkgs.nixlore.dev>
+In-Reply-To: <531657.rc3421314010@nixpkgs.nixlore.dev>
+References: <531657@nixpkgs.nixlore.dev> <531657.rc3421314010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532026
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531657#discussion_r3421571103
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaebcea3487964a1c21584b10e669f17e54a8e7a.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-cache/pnpm-cache-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-cache/pnpm-cache-config-hook.sh
+> @@ -0,0 +1,77 @@
+> [...]
+> +    popd
+> +
+> +    echo "Found 'pnpm' with version '$pnpmVersion'"
+> +
+> +    export npm_config_arch="@npmArch@"
+> +    export pnpm_config_arch="@npmArch@"
+> +    export npm_config_platform="@npmPlatform@"
+> +    export pnpm_config_platform="@npmPlatform@"
+
+Well technically the npm_ ones are still needed for pnpm < 11. I don't think the ones prefixed with pnpm_ do anything though, but it needs testing both here and for fetchPnpmDeps.
