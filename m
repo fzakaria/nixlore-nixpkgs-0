@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mochi: 1.21.14 -> 1.21.16
-Date: Tue, 16 Jun 2026 18:48:11 +0000
-Message-ID: <532004.r4509359458@nixpkgs.nixlore.dev>
-In-Reply-To: <532004@nixpkgs.nixlore.dev>
-References: <532004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: 0.8.9 -> 0.9.0
+Date: Tue, 16 Jun 2026 18:53:30 +0000
+Message-ID: <532003.merged.1781636010@nixpkgs.nixlore.dev>
+In-Reply-To: <532003@nixpkgs.nixlore.dev>
+References: <532003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532004#pullrequestreview-4509359458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532003
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as be2eed9543bc927e656ed73e593cc2cdacfd7666.
