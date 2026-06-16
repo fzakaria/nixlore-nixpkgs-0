@@ -1,28 +1,17 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add flint lang packages
-Date: Tue, 16 Jun 2026 18:57:14 +0000
-Message-ID: <530494.rc3423273782@nixpkgs.nixlore.dev>
-In-Reply-To: <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
-References: <530494@nixpkgs.nixlore.dev> <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jun 2026 19:04:33 +0000
+Message-ID: <530494.r4509496339@nixpkgs.nixlore.dev>
+In-Reply-To: <530494@nixpkgs.nixlore.dev>
+References: <530494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#discussion_r3423273782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#pullrequestreview-4509496339
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flintc/package.nix b/pkgs/by-name/fl/flintc/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Flint programming language compiler and language server";
-> +    homepage = "https://github.com/flint-lang/flintc";
-> +    license = licenses.mit;
-> +    platforms = [ "x86_64-linux" ];
+Changes requested.
 
-```suggestion
-```
+Thanks for your first contribution to nixpkgs!  One big thing I noticed looking at the files you committed is that they're fetching binaries.  When possible, we try to build packages from source.  Also, to keep the commit log clean, please refactor your commits so that the maintainer commit is followed by *two* commits, one initiating each package.  Feel free to ping me if you have any questions.
