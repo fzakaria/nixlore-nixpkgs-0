@@ -1,53 +1,37 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] buildMozillaMach: fix 152+ build with apple-sdk_26==26.0
-Date: Tue, 16 Jun 2026 04:19:44 +0000
-Message-ID: <532182.patch.03cf7038dbe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] firefox-unwrapped: 151.0.4 -> 152.0
+Date: Tue, 16 Jun 2026 04:19:45 +0000
+Message-ID: <532182.patch.0884974f058b@nixpkgs.nixlore.dev>
 In-Reply-To: <532182@nixpkgs.nixlore.dev>
 References: <532182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532182/commits/03cf7038dbe17889b3348f9f2be4f11fa77f43e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532182/commits/0884974f058b4bdf2755109cadce5d2df72daf76
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox 152 added security-key WebAuthn PRF support using
-AuthenticationServices declarations first available in SDK 26.4 [1].
-But release-25.11 still carries 26.0. This breaks the build.
-
-A "proper" fx would be to backport the new SDK to this branch (in
-addition to the current 26.0 - to avoid rebuilds and regressions). But
-since the branch is 2 weeks from EOL, and since the firefox patch that
-requires the new version only fixes a Yubikey PRF authN flow that never
-worked before Firefox 152, this patch only reverts the triggering patch.
-
-[1] https://bugzilla.mozilla.org/show_bug.cgi?id=2036607
-
-Assisted-by: OpenAI Codex <codex@openai.com>
+https://www.firefox.com/en-US/firefox/152.0/releasenotes/
+(cherry picked from commit e65715b74d6c1529969efe4dee366d7f535d9b9d)
 ---
- pkgs/build-support/build-mozilla-mach/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 060b064f59ec..c7b7c84c2560 100644
---- a/pkgs/build-support/build-mozilla-mach/default.nix
-+++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -327,6 +327,17 @@ buildStdenv.mkDerivation {
-       # https://hg-edge.mozilla.org/mozilla-central/rev/aa8a29bd1fb9
-       ./139-wayland-drag-animation.patch
-     ]
-+    # Revert WebAuthn PRF support for security keys, which uses
-+    # AuthenticationServices declarations first available in SDK 26.4.
-+    ++
-+      lib.optionals (lib.versionAtLeast version "152" && lib.versionOlder apple-sdk_26.version "26.4")
-+        [
-+          (fetchpatch {
-+            url = "https://github.com/mozilla-firefox/firefox/commit/f93c08b69a84009d794c20ce648605b70beef389.patch";
-+            hash = "sha256-/m/y+m/eOe17XRqCIfsFHz3Sp1GT0e/xeKgfBCwlcQo=";
-+            revert = true;
-+          })
-+        ]
-     # Revert apple sdk bump to 26.1, 26.2 and 26.4
-     ++
-       lib.optionals (lib.versionAtLeast version "151" && lib.versionOlder apple-sdk_26.version "26.4")
+diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+index c24ed2dd9b13..8d00e83f5fa0 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
+@@ -9,10 +9,10 @@
+ 
+ buildMozillaMach rec {
+   pname = "firefox";
+-  version = "151.0.4";
++  version = "152.0";
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-    sha512 = "7df6099411843764321e1480b058530193bf134f590b97aadf053603c356c34599f42d6b83d739c2d6440a78cd81dd0b19fd2ddc2a59746d6bbe7e39f00b7e04";
++    sha512 = "2c7adf367004063ee9f3385e692f612d8e5c0c10662bf294996c118001e43dec12ca8cb4fd70e67a25a903dbf5adf83d22e487f04bf3f930da2a815c80378ceb";
+   };
+ 
+   meta = {
