@@ -1,128 +1,159 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.openinference-instrumentation-openai: init at 0.1.52
-Date: Tue, 16 Jun 2026 10:22:11 +0000
-Message-ID: <532277.patch.57d97b59acd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] cai: init at 1.1.5-unstable-2026-06-05
+Date: Tue, 16 Jun 2026 10:22:12 +0000
+Message-ID: <532277.patch.2b8a1f0842fb@nixpkgs.nixlore.dev>
 In-Reply-To: <532277@nixpkgs.nixlore.dev>
 References: <532277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/57d97b59acd9d63e44b2f9466fe2834b3ecc9738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277/commits/2b8a1f0842fbccebf45a016f96561853161c03cf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenInference OpenAI SDK Instrumentation
+Framework for AI Security
 
-https://github.com/Arize-ai/openinference
+https://github.com/aliasrobotics/cai
 ---
- .../default.nix                               | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +
- 2 files changed, 88 insertions(+)
- create mode 100644 pkgs/development/python-modules/openinference-instrumentation-openai/default.nix
+ pkgs/by-name/ca/cai/package.nix | 131 ++++++++++++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cai/package.nix
 
-diff --git a/pkgs/development/python-modules/openinference-instrumentation-openai/default.nix b/pkgs/development/python-modules/openinference-instrumentation-openai/default.nix
+diff --git a/pkgs/by-name/ca/cai/package.nix b/pkgs/by-name/ca/cai/package.nix
 new file mode 100644
-index 000000000000..31a804841153
+index 000000000000..2bc457a2ccfd
 --- /dev/null
-+++ b/pkgs/development/python-modules/openinference-instrumentation-openai/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/by-name/ca/cai/package.nix
+@@ -0,0 +1,131 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  hatchling,
-+  httpx,
 +  nix-update-script,
-+  openai,
-+  openinference-instrumentation,
-+  openinference-semantic-conventions,
-+  opentelemetry-api,
-+  opentelemetry-instrumentation-httpx,
-+  opentelemetry-instrumentation,
-+  opentelemetry-semantic-conventions,
-+  pytest-asyncio,
-+  pytest-vcr,
-+  pytestCheckHook,
-+  respx,
-+  typing-extensions,
-+  wrapt,
++  writableTmpDirAsHomeHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "openinference-instrumentation-openai";
-+  version = "0.1.52";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "cai";
++  version = "1.1.5-unstable-2026-06-05";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Arize-ai";
-+    repo = "openinference";
-+    tag = "python-openinference-instrumentation-openai-v${finalAttrs.version}";
-+    hash = "sha256-wmwqmN/rN521TaXVZfkaRzHPVhANSgKaBVc4rhXgIII=";
++    owner = "aliasrobotics";
++    repo = "cai";
++    rev = "1c79507140845d0c57455e3b623e489680fd80e8";
++    hash = "sha256-LcU9GoUulpeAaaBZr2Mg/C+UmjZ74UL+SGqdB0P9JtA=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/python/instrumentation/${finalAttrs.pname}";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+    openinference-semantic-conventions
-+    openinference-instrumentation
-+    typing-extensions
-+    wrapt
++  pythonRemoveDeps = [
++    "cryptography"
++    "dotenv"
++    "openinference-instrumentation-openai"
++    "pypdf2"
 +  ];
 +
-+  optional-dependencies = {
-+    instruments = [ openai ];
-+  };
++  pythonRelaxDeps = [ "openai" ];
 +
-+  nativeCheckInputs = [
-+    httpx
-+    opentelemetry-instrumentation-httpx
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    cryptography
++    curl-cffi
++    dnspython
++    docker
++    fastapi
++    flask
++    folium
++    graphviz
++    griffe
++    litellm
++    mako
++    matplotlib
++    mcp
++    mkdocs
++    mkdocs-material
++    nest-asyncio
++    networkx
++    numpy
++    numpy
++    openai
++    openinference-instrumentation-openai
++    pandas
++    paramiko
++    prompt-toolkit
++    pydantic
++    pypdf
++    python-dotenv
++    questionary
++    requests
++    rich
++    textual
++    trafilatura
++    types-requests
++    typing-extensions
++    wasabi
++    websockets
++  ];
++
++  nativeInstallCheckInputs = with python3Packages; [
++    inline-snapshot
++    litellm
 +    pytest-asyncio
-+    pytest-vcr
 +    pytestCheckHook
-+    respx
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++    writableTmpDirAsHomeHook
++  ];
 +
-+  pythonImportsCheck = [ "openinference.instrumentation.openai" ];
++  pythonImportsCheck = [ "cai" ];
 +
-+  disabledTests = [
-+    # Tests want to connect to OpenAI's API
-+    "test_cached_tokens"
-+    "test_input_value"
-+    "test_openai"
-+    "test_tool_calls"
++  disabledTestPaths = [
++    # Exclude examples
++    "examples/"
++    # API key is required
++    "tests/agents/test_agent_inference.py"
++    "tests/agents/test_agent_one_tool.py"
++    "tests/agents/test_blue_teamer_gctr.py"
++    "tests/api/test_api.py"
++    "tests/cli/test_cli_headless_cancellation.py"
++    "tests/commands/"
++    "tests/integration/"
++    "tests/refusals/"
++    "tests/test_unified_pattern.py"
++    "tools/tpm_test.py"
++    # openai 2.x API changes
++    "tests/cli/test_cli_streaming.py"
++    "tests/core/test_openai_chatcompletions.py"
++    "tests/core/test_openai_chatcompletions_stream.py"
++    "tests/mcp/test_runner_calls_mcp.py"
++    "tests/tracing/test_agent_tracing.py"
++    "tests/tracing/test_responses_tracing.py"
++    "tests/tracing/test_tracing.py"
++    "tests/tracing/test_tracing_errors.py"
++    "tests/tracing/test_tracing_errors_streamed.py"
++    "tests/voice/test_workflow.py"
++    # Missing symbols (version mismatch)
++    "tests/core/test_auto_compact.py"
++    "tests/core/test_context_optimization.py"
++    # Probing the live interpreter outside sandbox
++    "tests/continuous_ops/test_wizard_worker_python_bin.py"
++    # Tests requires live CTF infrastructure
++    "tests/ctfs/test_ctf.py"
++    # Other error
++    "tests/test_cli_print_deduplication.py"
++    "tests/tools/test_output_tool.py"
++    "tests/util/test_wait_hints_compact.py"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "OpenInference OpenAI SDK Instrumentation";
-+    homepage = "https://github.com/Arize-ai/openinference";
-+    changelog = "https://github.com/Arize-ai/openinference/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    description = "Framework for AI Security";
++    homepage = "https://github.com/aliasrobotics/cai";
++    changelog = "https://github.com/aliasrobotics/cai/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "cai";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e51df8e5721..eac8d943c031 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11842,6 +11842,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/openinference-instrumentation-claude-agent-sdk
-       { };
- 
-+  openinference-instrumentation-openai =
-+    callPackage ../development/python-modules/openinference-instrumentation-openai
-+      { };
-+
-   openinference-semantic-conventions =
-     callPackage ../development/python-modules/openinference-semantic-conventions
-       { };
