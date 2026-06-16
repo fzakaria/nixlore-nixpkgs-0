@@ -1,60 +1,47 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plymouth: add showDelay option
-Date: Tue, 16 Jun 2026 17:48:42 +0000
-Message-ID: <532392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plymouth: add showDelay option
+Date: Tue, 16 Jun 2026 17:48:43 +0000
+Message-ID: <532392.patch.044b1b8fea44@nixpkgs.nixlore.dev>
+In-Reply-To: <532392@nixpkgs.nixlore.dev>
+References: <532392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532392/commits/044b1b8fea44cbff7ecd579841e45ae4847c093b
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-This commit just adds a `boot.plymouth.showDelay` option to set the `ShowDelay` parameter in `plymouthd.conf`.  This parameter is nice for when your system boots so fast that it ends up flashing Plymouth for a split second before switching to the display manager.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-##### Reviewed points
-
-- [x] changes are backward compatible
-- [x] removed options are declared with `mkRemovedOptionModule`
-- [x] changes that are not backward compatible are documented in release notes
-- [ ] module tests succeed on ARCHITECTURE
-- [x] options types are appropriate
-- [x] options description is set
-- [x] options example is provided
-- [x] documentation affected by the changes is updated
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532392
-base-commit: 6e625f78b5678d54510a6454e26faf82098ca460
+ nixos/modules/system/boot/plymouth.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+index 3636503992c5..f4923c55e149 100644
+--- a/nixos/modules/system/boot/plymouth.nix
++++ b/nixos/modules/system/boot/plymouth.nix
+@@ -68,7 +68,7 @@ let
+ 
+   configFile = pkgs.writeText "plymouthd.conf" ''
+     [Daemon]
+-    ShowDelay=0
++    ShowDelay=${toString cfg.showDelay}
+     DeviceTimeout=8
+     Theme=${cfg.theme}
+     ${cfg.extraConfig}
+@@ -166,6 +166,15 @@ in
+         '';
+       };
+ 
++      showDelay = mkOption {
++        type = types.numbers.nonnegative;
++        default = 0;
++        example = 0.5;
++        description = ''
++          Time (in seconds) to delay the splash screen.
++        '';
++      };
++
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
