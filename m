@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nezha: fix build on darwin
-Date: Tue, 16 Jun 2026 07:40:10 +0000
-Message-ID: <532218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha: fix build on darwin
+Date: Tue, 16 Jun 2026 07:40:11 +0000
+Message-ID: <532218.patch.244508963703@nixpkgs.nixlore.dev>
+In-Reply-To: <532218@nixpkgs.nixlore.dev>
+References: <532218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532218/commits/2445089637036a48f54e3da9e4ebd505bece9c9a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532214.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 936e310bdc5082dad52672478711b7fd301db8fa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532218
-base-commit: 9cb70aaec9650a74ce827159abbb85d00e56db39
+ pkgs/by-name/ne/nezha/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
+index 88070b405075..eefd6b8f17ff 100644
+--- a/pkgs/by-name/ne/nezha/package.nix
++++ b/pkgs/by-name/ne/nezha/package.nix
+@@ -101,6 +101,7 @@ buildGoModule (finalAttrs: {
+     "-X github.com/nezhahq/nezha/service/singleton.Version=${finalAttrs.version}"
+   ];
+ 
++  __darwinAllowLocalNetworking = true; # TestOptionalAuth_PATWithoutScopeIsDenied
+   checkFlags = "-skip=^TestSplitDomainSOA$";
+ 
+   postInstall = ''
