@@ -1,31 +1,71 @@
-From: "tsrk." <tsrk@tsrk.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Tue, 16 Jun 2026 12:22:00 +0000
-Message-ID: <532313.patch.a8a839ac228b@nixpkgs.nixlore.dev>
-In-Reply-To: <532313@nixpkgs.nixlore.dev>
-References: <532313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.xstatic: migrate to pyproject
+Date: Tue, 16 Jun 2026 12:23:22 +0000
+Message-ID: <532304.c4718690185@nixpkgs.nixlore.dev>
+In-Reply-To: <532304@nixpkgs.nixlore.dev>
+References: <532304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532313/commits/a8a839ac228bd68a25775fe23b5f9384eeb914a9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532304#issuecomment-4718690185
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: tsrk. <tsrk@tsrk.me>
-(cherry picked from commit 7b38b2c0ded6b3f4068071432d2860b63c5dc82e)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532304`
+Commit: [`c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f`](https://github.com/NixOS/nixpkgs/commit/c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c42f6ec3b8f86f6b0faec5255eedaeb53f11fb1f..pull/532304/head))
+Merge: [`d1454bdf21a4aff515d59043b761cbbf911ac5c9`](https://github.com/NixOS/nixpkgs/commit/d1454bdf21a4aff515d59043b761cbbf911ac5c9)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27616602084
+
 ---
- ...14-to-force-removal-of-remote-module.patch |    40 +
- .../package.nix                               |     8 +-
- .../unofficial-homestuck-collection/yarn.lock | 15326 ++++++++++++++++
- 3 files changed, 15372 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+### `x86_64-linux`
 
-[nixlore: this patch is 711865 bytes, so its hunks are left out. The file headers below are complete.]
+  :white_check_mark: 6 packages built:
 
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock b/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic
+- python313Packages.xstatic.dist
+- python314Packages.xstatic
+- python314Packages.xstatic.dist
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/a8a839ac228bd68a25775fe23b5f9384eeb914a9.patch
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic
+- python313Packages.xstatic.dist
+- python314Packages.xstatic
+- python314Packages.xstatic.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic
+- python313Packages.xstatic.dist
+- python314Packages.xstatic
+- python314Packages.xstatic.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic
+- python313Packages.xstatic.dist
+- python314Packages.xstatic
+- python314Packages.xstatic.dist
