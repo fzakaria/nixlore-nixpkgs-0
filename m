@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.13.12 -> 1.13.13
-Date: Tue, 16 Jun 2026 03:23:46 +0000
-Message-ID: <532171.patch.a149ff98678a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sing-box: 1.13.12 -> 1.13.13
+Date: Tue, 16 Jun 2026 03:30:50 +0000
+Message-ID: <532171.c4714599471@nixpkgs.nixlore.dev>
 In-Reply-To: <532171@nixpkgs.nixlore.dev>
 References: <532171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532171/commits/a149ff98678ae82f212340822fda2422148adba8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532171#issuecomment-4714599471
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 461a2ed53342572815f117ed3f5db7e59394c376)
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 407b9e9c692f..9f8d4eec4e87 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
--  version = "1.13.12";
-+  version = "1.13.13";
- 
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AGv/0zUYWD32mQMkdiltWjMzHjfiAGIC1QDqZpK5sCw=";
-+    hash = "sha256-RsiBxPQOE4rE3cFRjl81x1uIG2A4/smSBUg+G0vm7uQ=";
-   };
- 
--  vendorHash = "sha256-lA7EuNsjCWlgZZNc/fSEnNQz2pX8jCqy12tukrBs8j8=";
-+  vendorHash = "sha256-FUzGQx0TIJdWWYtF6781BSXLViFrXbPEdLKjuvtuleM=";
- 
-   tags = [
-     "with_gvisor"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ff36915`](https://github.com/Defelo/nixpkgs-review-gha/commit/ff36915f1e28da0b665acd3c3c5cc93c6bcb12c1))
+
+Command: `nixpkgs-review pr 532171 -p sing-box -p nixosTests.sing-box`
+Commit: [`a149ff98678ae82f212340822fda2422148adba8`](https://github.com/NixOS/nixpkgs/commit/a149ff98678ae82f212340822fda2422148adba8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a149ff98678ae82f212340822fda2422148adba8..pull/532171/head))
+Merge: [`7938e27e36683f0e9643604f17aeb5494f378c82`](https://github.com/NixOS/nixpkgs/commit/7938e27e36683f0e9643604f17aeb5494f378c82)
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27591991156/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.sing-box
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sing-box
