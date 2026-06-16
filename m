@@ -1,15 +1,15 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.micromega-plugin: fix hash
-Date: Tue, 16 Jun 2026 11:34:46 +0000
-Message-ID: <530228.c4718289304@nixpkgs.nixlore.dev>
-In-Reply-To: <530228@nixpkgs.nixlore.dev>
-References: <530228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] gnome: 50.1 -> 50.2
+Date: Tue, 16 Jun 2026 15:24:00 +0000
+Message-ID: <530103.c4720422783@nixpkgs.nixlore.dev>
+In-Reply-To: <530103@nixpkgs.nixlore.dev>
+References: <530103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228#issuecomment-4718289304
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530103#issuecomment-4720422783
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! The coq toolbox is now up to date: https://github.com/rocq-community/coq-nix-toolbox/pull/475
+(Fixed incorrect diff url for gupnp-av)
