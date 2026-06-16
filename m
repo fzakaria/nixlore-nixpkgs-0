@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] napari: add requests module as dependency
-Date: Tue, 16 Jun 2026 02:35:37 +0000
-Message-ID: <529711.merged.1781577337@nixpkgs.nixlore.dev>
-In-Reply-To: <529711@nixpkgs.nixlore.dev>
-References: <529711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yadmMinimal: allow overriding`yadm`'s arguments
+Date: Tue, 16 Jun 2026 04:38:00 +0000
+Message-ID: <529970.c4715031503@nixpkgs.nixlore.dev>
+In-Reply-To: <529970@nixpkgs.nixlore.dev>
+References: <529970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529711
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529970#issuecomment-4715031503
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b20487526741a08876f5bedcfbc312a5cd739163.
+This is all inaccurate. See the below comment.
