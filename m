@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "EdouardVanbelle" <EdouardVanbelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.comet-ml: 3.55.0 -> 3.58.1
-Date: Tue, 16 Jun 2026 09:24:42 +0000
-Message-ID: <532236.rc3419549604@nixpkgs.nixlore.dev>
-In-Reply-To: <532236.patch.c065263d5c55@nixpkgs.nixlore.dev>
-References: <532236@nixpkgs.nixlore.dev> <532236.patch.c065263d5c55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxicloud: 0.6.0 -> 0.7.0
+Date: Tue, 16 Jun 2026 09:25:00 +0000
+Message-ID: <532090.c4716962325@nixpkgs.nixlore.dev>
+In-Reply-To: <532090@nixpkgs.nixlore.dev>
+References: <532090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532236#discussion_r3419549604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532090#issuecomment-4716962325
+X-GitHub-Login: EdouardVanbelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
-
-Does the executable have a `--version` flag?
+Hello good catch, I pushed a fix following your report
