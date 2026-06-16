@@ -1,28 +1,28 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Tue, 16 Jun 2026 18:50:40 +0000
-Message-ID: <530138.r4509142717@nixpkgs.nixlore.dev>
-In-Reply-To: <530138@nixpkgs.nixlore.dev>
-References: <530138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add flint lang packages
+Date: Tue, 16 Jun 2026 18:53:53 +0000
+Message-ID: <530494.rc3423250426@nixpkgs.nixlore.dev>
+In-Reply-To: <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
+References: <530494@nixpkgs.nixlore.dev> <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#pullrequestreview-4509142717
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#discussion_r3423250426
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs!
+> diff --git a/pkgs/by-name/fl/flintc/package.nix b/pkgs/by-name/fl/flintc/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm755 $flintcSrc $out/bin/flintc
+> +    install -Dm755 $flsSrc $out/bin/fls
+> +
+> +    runHook postInstall
+> +  '';
 
-Unfortunately running `nixpkgs-review` runs into the following error for me:
+```suggestion
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/igslsa6nvsw52v786f0x1sjmlwjxkm47-proton-drive-cli-node_modules-0.4.2.drv':
-         specified: sha256-8F1wphESKqr9s00BPH6gClkxsOuuMQBpRsL8yx+FHms=
-            got:    sha256-nL+HjHH+L+C8r3vxQGZyis/X1MDwdJYn535HxCnliVM=
-```
-So I cannot build the package?!
-Ran it multiple times and the output hash does not seem stable for me for some reason :/
-
-Otherwise the diff looks fine to me. I did leave some more general comments and questions.
-
-Lastly, when fixing issues, you can just squash and force push your commits. Such that you end up with one commit adding you as maintainer and a second commit to init this package.
