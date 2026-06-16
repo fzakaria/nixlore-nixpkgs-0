@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tsrk." <tsrk@tsrk.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Tue, 16 Jun 2026 12:21:59 +0000
-Message-ID: <532313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unofficial-homestuck-collection: upgrade Electron requirement to 14
+Date: Tue, 16 Jun 2026 12:22:00 +0000
+Message-ID: <532313.patch.a8a839ac228b@nixpkgs.nixlore.dev>
+In-Reply-To: <532313@nixpkgs.nixlore.dev>
+References: <532313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532313/commits/a8a839ac228bd68a25775fe23b5f9384eeb914a9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523535.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: tsrk. <tsrk@tsrk.me>
+(cherry picked from commit 7b38b2c0ded6b3f4068071432d2860b63c5dc82e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532313
-base-commit: c4b70dbcf6f3e64459280a1d7007c34f4c82d167
+ ...14-to-force-removal-of-remote-module.patch |    40 +
+ .../package.nix                               |     8 +-
+ .../unofficial-homestuck-collection/yarn.lock | 15326 ++++++++++++++++
+ 3 files changed, 15372 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
+ create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+
+[nixlore: this patch is 711865 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
+diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
+diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock b/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a8a839ac228bd68a25775fe23b5f9384eeb914a9.patch
