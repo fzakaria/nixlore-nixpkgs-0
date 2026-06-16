@@ -1,30 +1,27 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hostapd: add meta.mainProgram
-Date: Tue, 16 Jun 2026 10:56:20 +0000
-Message-ID: <532282.patch.0797f6e79361@nixpkgs.nixlore.dev>
-In-Reply-To: <532282@nixpkgs.nixlore.dev>
-References: <532282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcaselector: 2.7 -> 2.8
+Date: Tue, 16 Jun 2026 10:57:15 +0000
+Message-ID: <532092.c4717994577@nixpkgs.nixlore.dev>
+In-Reply-To: <532092@nixpkgs.nixlore.dev>
+References: <532092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532282/commits/0797f6e79361eff44e51658b09726359b7638297
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532092#issuecomment-4717994577
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hostapd/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/hostapd/package.nix b/pkgs/by-name/ho/hostapd/package.nix
-index 1d6b53f4c8a0..1387b69dffdd 100644
---- a/pkgs/by-name/ho/hostapd/package.nix
-+++ b/pkgs/by-name/ho/hostapd/package.nix
-@@ -128,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://w1.fi/hostapd/";
-     description = "User space daemon for access point and authentication servers";
-     license = lib.licenses.bsd3;
-+    mainProgram = "hostapd";
-     maintainers = with lib.maintainers; [ oddlama ];
-     platforms = lib.platforms.linux;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532092`
+Commit: `e8edee782352f6740a51bcb4f2adb0d2c297d5c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcaselector
