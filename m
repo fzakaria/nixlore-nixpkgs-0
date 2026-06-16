@@ -1,53 +1,24 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.webthing-ws: modernize
-Date: Tue, 16 Jun 2026 12:20:46 +0000
-Message-ID: <532312.patch.462d114cc4b3@nixpkgs.nixlore.dev>
-In-Reply-To: <532312@nixpkgs.nixlore.dev>
-References: <532312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] unofficial-homestuck-collection: upgrade Electron requirement to 14
+Date: Tue, 16 Jun 2026 12:21:59 +0000
+Message-ID: <532313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532312/commits/462d114cc4b302388f470c0897e7008817dc4b29
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/webthing-ws/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #523535.
 
-diff --git a/pkgs/development/python-modules/webthing-ws/default.nix b/pkgs/development/python-modules/webthing-ws/default.nix
-index 73cb50838ccd..10195eefd35a 100644
---- a/pkgs/development/python-modules/webthing-ws/default.nix
-+++ b/pkgs/development/python-modules/webthing-ws/default.nix
-@@ -7,15 +7,17 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "webthing-ws";
-   version = "0.2.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "home-assistant-ecosystem";
-     repo = "webthing-ws";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-j7nc4yJczDs28RVFDHeQ2ZIG9mIW2m25AAeErVKi4E4=";
-   };
- 
-@@ -34,8 +36,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "WebThing WebSocket consumer and API client";
-     homepage = "https://github.com/home-assistant-ecosystem/webthing-ws";
--    changelog = "https://github.com/home-assistant-ecosystem/webthing-ws/releases/tag/${version}";
-+    changelog = "https://github.com/home-assistant-ecosystem/webthing-ws/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532313
+base-commit: c4b70dbcf6f3e64459280a1d7007c34f4c82d167
