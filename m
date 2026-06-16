@@ -1,19 +1,17 @@
-From: "sepointon" <sepointon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ostui: 1.3.2 -> 1.3.3
-Date: Tue, 16 Jun 2026 17:53:44 +0000
-Message-ID: <531746.r4508939585@nixpkgs.nixlore.dev>
-In-Reply-To: <531746@nixpkgs.nixlore.dev>
-References: <531746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nile: 1.1.2 -> 1.2.0, add theobori as maintainer
+Date: Tue, 16 Jun 2026 17:55:28 +0000
+Message-ID: <531660.c4721713191@nixpkgs.nixlore.dev>
+In-Reply-To: <531660@nixpkgs.nixlore.dev>
+References: <531660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531746#pullrequestreview-4508939585
-X-GitHub-Login: sepointon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531660#issuecomment-4721713191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Builds and runs; no reason I can see not to merge.
-
-Reviewed-by: sepointon <sepointon@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3100
