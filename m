@@ -1,20 +1,24 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
-Date: Tue, 16 Jun 2026 11:34:21 +0000
-Message-ID: <532071.r4505589307@nixpkgs.nixlore.dev>
-In-Reply-To: <532071@nixpkgs.nixlore.dev>
-References: <532071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] wasmtime: 44.0.1 -> 45.0.0
+Date: Tue, 16 Jun 2026 11:35:48 +0000
+Message-ID: <532290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#pullrequestreview-4505589307
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532290
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.05`, triggered by a label in #522774.
 
-Thank you for this. I have a few small nits and two larger points.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-1. I think automatically generating this would be quite nice, but I see your point in not suddenly invalidating all existing API key. I think gating this behind some `stateVersion` check would be a nice solution. E.g. people on 26.05 or lower have to set it explicitely whereas new installs starting with 26.11 do not and will get a generated one.
-2. It would be nice to have a more generic secrets solution, that can be used to read any config value from file, not just this one. E.g. allow people to set `settings.HBOX_API_KEY_PEPPER._file = /run/lol/pfeffer`. I think there are existing modules that do this  or something similar [1](https://github.com/NixOS/nixpkgs/blob/3e41b24abd260e8f71dbe2f5737d24122f972158/nixos/modules/services/web-apps/bookstack.nix#L20),[2](https://github.com/NixOS/nixpkgs/blob/3e41b24abd260e8f71dbe2f5737d24122f972158/nixos/modules/services/web-apps/firefly-iii.nix#L20). But this is not a blocker, just would be nice to have, if we add secrets anyway.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532290
+base-commit: c4b70dbcf6f3e64459280a1d7007c34f4c82d167
