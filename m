@@ -1,15 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stonith404 pingvin-share Sign-in Auto-Redirect signIn.tsx getServerSideProps cross site scripting
-Date: Tue, 16 Jun 2026 18:09:03 +0000
-Message-ID: <524775.c4721847637@nixpkgs.nixlore.dev>
-In-Reply-To: <524775@nixpkgs.nixlore.dev>
-References: <524775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sunshine_2025.924.154138_=E2=86=92_2026.516?= =?utf-8?q?.143833?=
+Date: Tue, 16 Jun 2026 21:13:24 +0000
+Message-ID: <524668.closed.1781644404@nixpkgs.nixlore.dev>
+In-Reply-To: <524668@nixpkgs.nixlore.dev>
+References: <524668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524775#issuecomment-4721847637
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/524668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pingvin share has been dropped few monthes ago and is marked as end of life, I don't think it is important to take measures as 25.11 support will be dropped soon
+Closed.
