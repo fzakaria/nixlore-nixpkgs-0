@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antidote: 1.10.3 -> 2.1.0
-Date: Sun, 07 Jun 2026 23:56:37 +0000
-Message-ID: <502945.c4644484170@nixpkgs.nixlore.dev>
-In-Reply-To: <502945@nixpkgs.nixlore.dev>
-References: <502945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liberaforms: init at 4.8.1
+Date: Tue, 16 Jun 2026 18:13:09 +0000
+Message-ID: <502754.c4721890049@nixpkgs.nixlore.dev>
+In-Reply-To: <502754@nixpkgs.nixlore.dev>
+References: <502754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502945#issuecomment-4644484170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502754#issuecomment-4721890049
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #529329
+https://github.com/NixOS/nixpkgs/pull/532395
