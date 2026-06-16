@@ -1,48 +1,83 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofu: unstable-2023-04-25 -> 2026.2
-Date: Tue, 16 Jun 2026 16:55:24 +0000
-Message-ID: <532377.patch.2d846cb42afa@nixpkgs.nixlore.dev>
-In-Reply-To: <532377@nixpkgs.nixlore.dev>
-References: <532377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 202602 -> 202605
+Date: Tue, 16 Jun 2026 16:56:08 +0000
+Message-ID: <532363.c4721231541@nixpkgs.nixlore.dev>
+In-Reply-To: <532363@nixpkgs.nixlore.dev>
+References: <532363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532377/commits/2d846cb42afa49cfd11ccffab96fd5055ee538fa
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532363#issuecomment-4721231541
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gofu/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gofu/package.nix b/pkgs/by-name/go/gofu/package.nix
-index 1b95bd33f4c0..3f709205e055 100644
---- a/pkgs/by-name/go/gofu/package.nix
-+++ b/pkgs/by-name/go/gofu/package.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
- }:
- 
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "gofu";
--  version = "unstable-2023-04-25";
-+  version = "2026.2";
- 
-   src = fetchFromGitHub {
-     owner = "majewsky";
-     repo = "gofu";
--    rev = "f308ca92d1631e579fbfe3b3da13c93709dc18a2";
--    hash = "sha256-8c/Z+44gX7diAhXq8sHOqISoGhYdFA7VUYn7eNMCYxY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-4ssDfWsV1/3iQ7beR+kyqsN+rMe6cxda4OB6f8KkWVY=";
-   };
- 
-   vendorHash = null;
-@@ -30,4 +30,4 @@ buildGoModule {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532363`
+Commit: `14ef94b0cf79e2b979bb4df8c6eae9fcf2ce8ca3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- OVMF
+- OVMF-cloud-hypervisor
+- OVMF-xen
+- OVMFFull
+- appvm
+- collectd
+- diffoscope
+- edk2
+- edk2-uefi-shell
+- fdroidserver
+- field-monitor
+- gnome-boxes
+- goldboot
+- kraft
+- libguestfs (python313Packages.guestfs)
+- librenms
+- libvirt
+- libvirt-dbus
+- libvirt-glib
+- libvmi
+- mgmt
+- minikube
+- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
+- perlPackages.SysVirt (perl5Packages.SysVirt)
+- podman-bootc
+- prometheus-libvirt-exporter
+- python313Packages.libvirt
+- xen (python313Packages.xen)
+- python314Packages.guestfs
+- python314Packages.libvirt
+- python314Packages.xen
+- qemu_xen
+- quickemu
+- quickgui
+- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
+- rubyPackages_3_3.ruby-libvirt
+- rubyPackages_4_0.ruby-libvirt
+- vagrant
+- virt-manager
+- virt-top
+- virt-v2v
+- virt-viewer
+- virtnbdbackup
+- xen-guest-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- OVMF
+- OVMF-cloud-hypervisor
+- OVMFFull
+- edk2
+- edk2-uefi-shell
+- goldboot
+- quickemu
