@@ -1,27 +1,27 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.5.0 -> 18.12.0
-Date: Tue, 16 Jun 2026 01:24:01 +0000
-Message-ID: <527809.rc3417564820@nixpkgs.nixlore.dev>
-In-Reply-To: <527809.rc3417535393@nixpkgs.nixlore.dev>
-References: <527809@nixpkgs.nixlore.dev> <527809.rc3417535393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Tue, 16 Jun 2026 04:04:13 +0000
+Message-ID: <527571.c4714797282@nixpkgs.nixlore.dev>
+In-Reply-To: <527571@nixpkgs.nixlore.dev>
+References: <527571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527809#discussion_r3417564820
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527571#issuecomment-4714797282
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-> @@ -6,32 +6,31 @@
-> [...]
-> +  version = "18.10.0";
->  
->    src = fetchFromGitHub {
->      owner = "johannesjo";
->      repo = "super-productivity";
->      tag = "v${version}";
-> -    hash = "sha256-LPLbHmUsFS0iw0iUfWrc4fXJ+/R33ne7aWcPKEtgtyc=";
-> -
+## `nixpkgs-review` result
 
-Good idea. I will move the `version` and the `src` back into the derivation. I will keep the `nodejs` var at the top with `electron`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 527571 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }' --package librewolf-unwrapped`
+Commit: `41c5de4df0ad62b38c4a508dc73f415f76a70caf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librewolf-unwrapped
