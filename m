@@ -1,17 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] maintainers/scripts: add coverage script
-Date: Tue, 16 Jun 2026 07:47:29 +0000
-Message-ID: <530162.c4716169895@nixpkgs.nixlore.dev>
-In-Reply-To: <530162@nixpkgs.nixlore.dev>
-References: <530162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.micromega-plugin: fix hash
+Date: Tue, 16 Jun 2026 08:28:52 +0000
+Message-ID: <530228.c4716496623@nixpkgs.nixlore.dev>
+In-Reply-To: <530228@nixpkgs.nixlore.dev>
+References: <530228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530162#issuecomment-4716169895
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530228#issuecomment-4716496623
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on interesting i thought this was standardized across all fetchers... can you run with `--show-trace` and tell me what derivation it failed on? edit: oh nvm i see fava
-
-edit2: interesting looks like its src is a npm derivation... i see something new everyday lol
+@vbgl thanks! CI green both here and on https://github.com/rocq-community/coq-nix-toolbox/pull/475
+(sorry about it, this release had to be redone and I forgot to update the hash here)
