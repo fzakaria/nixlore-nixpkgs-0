@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cocoon: 0.9.0 -> 0.10
-Date: Tue, 16 Jun 2026 19:11:39 +0000
-Message-ID: <532412.merged.1781637099@nixpkgs.nixlore.dev>
-In-Reply-To: <532412@nixpkgs.nixlore.dev>
-References: <532412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-xwin: 0.22.0 -> 0.23.0
+Date: Tue, 16 Jun 2026 19:11:48 +0000
+Message-ID: <532369.r4509549532@nixpkgs.nixlore.dev>
+In-Reply-To: <532369@nixpkgs.nixlore.dev>
+References: <532369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532412
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532369#pullrequestreview-4509549532
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 98790d5f8d2049890b0a32a2bae1c981bdcdcc35.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
