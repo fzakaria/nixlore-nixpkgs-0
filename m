@@ -1,29 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.4.4 -> 0.5.2
-Date: Tue, 16 Jun 2026 17:37:43 +0000
-Message-ID: <529162.c4721545551@nixpkgs.nixlore.dev>
-In-Reply-To: <529162@nixpkgs.nixlore.dev>
-References: <529162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stats: fix app bundle signing; 2.12.7 -> 3.0.3
+Date: Tue, 16 Jun 2026 17:42:24 +0000
+Message-ID: <529479.rc3422813975@nixpkgs.nixlore.dev>
+In-Reply-To: <529479.patch.fc4dd33f627b@nixpkgs.nixlore.dev>
+References: <529479@nixpkgs.nixlore.dev> <529479.patch.fc4dd33f627b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529162#issuecomment-4721545551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529479#discussion_r3422813975
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+> diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+> @@ -333,6 +331,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  postFixup = ''
+> +    # Stats is an app bundle with nested frameworks, so sign the bundle to
+> +    # generate sealed resources instead of signing only the Mach-O files
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Consider moving comments  out of nix strings to prevent unnecessary hash changes when rewording them.
