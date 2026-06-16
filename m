@@ -1,17 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-desktop: enable egl
-Date: Tue, 16 Jun 2026 18:12:52 +0000
-Message-ID: <531202.r4509084942@nixpkgs.nixlore.dev>
-In-Reply-To: <531202@nixpkgs.nixlore.dev>
-References: <531202@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pijul_1.0.0-beta.11_=E2=86=92_1.0.0-beta.14?=
+Date: Tue, 16 Jun 2026 18:23:21 +0000
+Message-ID: <531551.closed.1781634201@nixpkgs.nixlore.dev>
+In-Reply-To: <531551@nixpkgs.nixlore.dev>
+References: <531551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531202#pullrequestreview-4509084942
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531551
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Closed.
