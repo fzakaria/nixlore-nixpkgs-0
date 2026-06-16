@@ -1,17 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.forge: 49.3 -> 50.1
-Date: Tue, 16 Jun 2026 21:42:59 +0000
-Message-ID: <530429.r4510547593@nixpkgs.nixlore.dev>
-In-Reply-To: <530429@nixpkgs.nixlore.dev>
-References: <530429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
+Date: Tue, 16 Jun 2026 21:47:56 +0000
+Message-ID: <530537.c4723922742@nixpkgs.nixlore.dev>
+In-Reply-To: <530537@nixpkgs.nixlore.dev>
+References: <530537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530429#pullrequestreview-4510547593
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#issuecomment-4723922742
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Agree it's unrelated, but it should really have a `meta.broken` that's conditional on its dependencies being present. I'm assuming this is showing up as an assertion-on-instantiation? Sadly, it seems there's no maintainer to ping:
 
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Opened #532468
