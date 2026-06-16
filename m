@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Typos in derivation attribute names
-Date: Tue, 16 Jun 2026 20:36:30 +0000
-Message-ID: <532401.c4723380482@nixpkgs.nixlore.dev>
-In-Reply-To: <532401@nixpkgs.nixlore.dev>
-References: <532401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.kulala-nvim: init at 6.14.0-1
+Date: Tue, 16 Jun 2026 20:36:34 +0000
+Message-ID: <532450.merged.1781642194@nixpkgs.nixlore.dev>
+In-Reply-To: <532450@nixpkgs.nixlore.dev>
+References: <532450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532401#issuecomment-4723380482
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532450
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> try to run it :)
-
-Works fine. My guess is you are running it without any files to run it with or something.
+Merged into master as 5e38a171808d960a9e0d44e8cb36b1159f503724.
