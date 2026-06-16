@@ -1,33 +1,29 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs.formats.configobj: init
-Date: Tue, 16 Jun 2026 18:58:00 +0000
-Message-ID: <531952.rc3423278859@nixpkgs.nixlore.dev>
-In-Reply-To: <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
-References: <531952@nixpkgs.nixlore.dev> <531952.patch.29c66c6eaac5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2026-05-26 -> 0-unstable-2026-06-06
+Date: Tue, 16 Jun 2026 19:00:31 +0000
+Message-ID: <531743.c4722345064@nixpkgs.nixlore.dev>
+In-Reply-To: <531743@nixpkgs.nixlore.dev>
+References: <531743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531952#discussion_r3423278859
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531743#issuecomment-4722345064
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/configobj/default.nix b/pkgs/pkgs-lib/formats/configobj/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  inherit (lib.types)
-> +    serializableValueWith
-> +    ;
-> +in
-> +{
-> +  format =
-> +    { ... }:
+@majiru wants to merge this PR.
 
-Very minor nit: lib (and pkgs-lib) functions should typically avoid `...` and instead have strict inputs:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: majiru is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: majiru is a maintainer of all touched packages on the master branch.
 
-```suggestion
-    { }:
-```)
-
-This turns unsupported arguments from silent no-op to explicit failure.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
