@@ -1,44 +1,77 @@
-From: "sectore" <sectore@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vhs: recording failed (ttyd: navigation failed)
-Date: Wed, 17 Jun 2026 19:44:08 +0000
-Message-ID: <532638.c4734542554@nixpkgs.nixlore.dev>
-In-Reply-To: <532638@nixpkgs.nixlore.dev>
-References: <532638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 595.80 -> 595.84
+Date: Wed, 17 Jun 2026 19:46:00 +0000
+Message-ID: <532767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532638#issuecomment-4734542554
-X-GitHub-Login: sectore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532767
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Attempting to run vhs has broken since [the commit that upgrades vhs from v0.10.0 > v0.11.0](https://github.com/NixOS/nixpkgs/commit/b5ca3ee563ddfe718cfbaebb02a519059cc5110c). Fails due to a ttyd error which refuses a connection.
+- Fixed a bug that could cause suspend and resume to fail on systems with runtime D3 (RTD3) power management enabled.
+- Fixed hangs or corruption problems in the following games:
+  - 007 First Light
+  - Assassin's Creed Origins
+- Fixed a regression, introduced with the 595 driver series, which led to black screens in Total War: Warhammer III.
+- Fixed an issue that could cause application hangs or a black screen in several games, including:
+  - Crimson Desert
+  - Elden Ring
+  - Elden Ring Nightrein
+  - ExoDomia
+  - Far Far West
+  - Grounded 2
+  - Incursion Red River
+  - John Carpenter's Toxic Commando
+  - Paradise Nowhere
+  - Screamer
+  - Star Rupture
+  - Windrose
+- Fixed a bug that could prevent DKMS kernel module builds from succeeding after installing with nvidia-installer.
+- Fixed a bug that caused delayed wakeups when multiple threads wait on the same Vulkan semaphore, leading to stutter and reduced performance in some applications
+- Fixed a bug that could cause black screens after modesets in X11 applications using the Present extension.
+- Fixed an issue where OpenGL buffers allocated with glBufferStorage and no storage flags were allowed to migrate from GPU memory to host memory.
+- Fixed a regression introduced in 580.65.06, that caused some mode timings, such as 1920x1080@75, to no longer be available.
+- Reverted a change that led to a user regression in 580.105.08 that caused display modes to be invalidated on a number of monitors.
 
-Not sure if that ^ commit broke it. 
+Currently a draft pending the other parts of this release.
 
-I have just tried to update [`flake.nix`](https://github.com/sectore/timr-tui/blob/main/flake.nix) of [`timr-tui`](https://github.com/sectore/timr-tui/) to replace a [custom build of `vhs`](https://github.com/sectore/timr-tui/blob/d27dabd15993455b25a6d50483a9cc6afc5e5af1/flake.nix#L49-L80) for using latest `pkgs.vhs` (version 0.11.0). It failed with a similar error: 
+Fixes #532757
 
-```sh
-vhs demo/timer.tape
-File: demo/timer.tape
-could not open ttyd: navigation failed: net::ERR_CONNECTION_REFUSED
-recording failed
-```
+## Things done
 
-After reverting back to the custom build of `vhs`, but still using latest pinned `nixpkgs`, it failed again (same error).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-However, using my previous **pinned nixpkgs from few days ago (`2026-06-06`) it works** with `pkgs.vhs` (version 0.11.0) or with my custom build.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Pinned `nixpkgs` before/after running `nix flake update`: 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-```sh
-nix flake update
-
-[...]
-
-• Updated input 'nixpkgs':
-    'github:NixOS/nixpkgs/a799d3e3886da994fa307f817a6bc705ae538eeb?narHash=sha256-3av0pIjlOWQ6rDbNOmpUSvbNnJkGORQKKjb4LtCZsIY%3D' (2026-06-06)
-  → 'github:NixOS/nixpkgs/567a49d1913ce81ac6e9582e3553dd90a955875f?narHash=sha256-lrp67w8AulE9Ks53n27I45ADSzbOCn4H%2BCNW1Ck8B%2B8%3D' (2026-06-16)
-```
-
-More investigation is needed to find the commit, which broke `nixpkgs` + `vhs` between 2026-06-06 - 2026-06-16.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532767
+base-commit: 7e2d2fc2f9ed5cfdb8f9a836059f37dab7be7d69
