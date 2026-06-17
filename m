@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages: drop mesa dependencies
-Date: Wed, 17 Jun 2026 17:41:29 +0000
-Message-ID: <532710.c4733546918@nixpkgs.nixlore.dev>
-In-Reply-To: <532710@nixpkgs.nixlore.dev>
-References: <532710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] maintainers: remove superherointj
+Date: Wed, 17 Jun 2026 17:43:59 +0000
+Message-ID: <532708.r4518212898@nixpkgs.nixlore.dev>
+In-Reply-To: <532708@nixpkgs.nixlore.dev>
+References: <532708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532710#issuecomment-4733546918
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532708#pullrequestreview-4518212898
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(oops wrong button)
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
