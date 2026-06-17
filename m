@@ -1,31 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] buildbotPackages.buildbot-pkg: fix version in setup.py
-Date: Wed, 17 Jun 2026 20:51:44 +0000
-Message-ID: <532778.patch.51adff44f676@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.diskcache-stubs: fix version in pyproject.toml
+Date: Wed, 17 Jun 2026 20:51:45 +0000
+Message-ID: <532778.patch.38911fbe61b3@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/51adff44f676b5b6a38fc57bacd69877def2e271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/38911fbe61b33cb8fb57a36355550cc10251a6a8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/continuous-integration/buildbot/pkg.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/diskcache-stubs/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/pkg.nix b/pkgs/development/tools/continuous-integration/buildbot/pkg.nix
-index 71a79c8132e3..da9e088cefcf 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/pkg.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/pkg.nix
-@@ -18,6 +18,8 @@ buildPythonPackage {
-     substituteInPlace buildbot_pkg.py --replace "os.listdir = listdir" ""
-   '';
+diff --git a/pkgs/development/python-modules/diskcache-stubs/default.nix b/pkgs/development/python-modules/diskcache-stubs/default.nix
+index c4d07ea702e1..b976d1c39bc6 100644
+--- a/pkgs/development/python-modules/diskcache-stubs/default.nix
++++ b/pkgs/development/python-modules/diskcache-stubs/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
++  pyprojectVersionPatchHook,
+   typing-extensions,
+ }:
  
-+  env.BUILDBOT_VERSION = buildbot.version;
+@@ -20,6 +21,10 @@ buildPythonPackage rec {
+ 
+   build-system = [ hatchling ];
+ 
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
 +
-   build-system = [ setuptools ];
+   dependencies = [ typing-extensions ];
  
-   # No tests
+   pythonImportsCheck = [ "diskcache-stubs" ];
