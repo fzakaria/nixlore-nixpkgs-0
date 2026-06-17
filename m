@@ -1,17 +1,24 @@
-From: "bct" <bct@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lubelogger: add listenAddress option
-Date: Wed, 17 Jun 2026 11:56:37 +0000
-Message-ID: <532599.r4515276821@nixpkgs.nixlore.dev>
-In-Reply-To: <532599@nixpkgs.nixlore.dev>
-References: <532599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] dotnet: june 2026 releases
+Date: Wed, 17 Jun 2026 11:56:53 +0000
+Message-ID: <532641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532599#pullrequestreview-4515276821
-X-GitHub-Login: bct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #530349.
 
-Reviewed-by: bct <bct@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532641
+base-commit: 3992368733ea39985c8c68951d81501d6d4fabb6
