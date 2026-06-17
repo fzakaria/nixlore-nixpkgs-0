@@ -1,32 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.sure: fix version in setup.py
-Date: Wed, 17 Jun 2026 20:51:36 +0000
-Message-ID: <532778.patch.4087f5d72de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.libvalkey: align pname with attribute name
+Date: Wed, 17 Jun 2026 20:51:37 +0000
+Message-ID: <532778.patch.52573cc0e719@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/4087f5d72de69ea0f1509553c0870049e5039cff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/52573cc0e719302a84d24676770f9e89f783a318
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sure/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/libvalkey/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
-index f7e5ea7382bd..83bd386e7034 100644
---- a/pkgs/development/python-modules/sure/default.nix
-+++ b/pkgs/development/python-modules/sure/default.nix
-@@ -21,6 +21,9 @@ buildPythonPackage (finalAttrs: {
-   };
+diff --git a/pkgs/development/python-modules/libvalkey/default.nix b/pkgs/development/python-modules/libvalkey/default.nix
+index 0119e61608f2..06a80ff2db52 100644
+--- a/pkgs/development/python-modules/libvalkey/default.nix
++++ b/pkgs/development/python-modules/libvalkey/default.nix
+@@ -7,7 +7,7 @@
+ }:
  
-   postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail version=version 'version="${finalAttrs.version}"'
-+
-     substituteInPlace setup.cfg \
-       --replace "rednose = 1" ""
-   '';
+ buildPythonPackage (finalAttrs: {
+-  pname = "libvalkey-py";
++  pname = "libvalkey";
+   version = "4.0.1";
+   pyproject = true;
+ 
