@@ -1,30 +1,29 @@
 From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlparams: init at 6.2.0
-Date: Wed, 17 Jun 2026 19:49:31 +0000
-Message-ID: <532393.rc3431019937@nixpkgs.nixlore.dev>
-In-Reply-To: <532393.patch.1baaebca9486@nixpkgs.nixlore.dev>
-References: <532393@nixpkgs.nixlore.dev> <532393.patch.1baaebca9486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netlist2svg: init at 1.1.5
+Date: Wed, 17 Jun 2026 19:51:37 +0000
+Message-ID: <532190.rc3431031207@nixpkgs.nixlore.dev>
+In-Reply-To: <532190.patch.c87c50b426ee@nixpkgs.nixlore.dev>
+References: <532190@nixpkgs.nixlore.dev> <532190.patch.c87c50b426ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532393#discussion_r3431019937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532190#discussion_r3431031207
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlparams/default.nix b/pkgs/development/python-modules/sqlparams/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/ne/netlist2svg/package.nix b/pkgs/by-name/ne/netlist2svg/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +  runCommandLocal,
+> +  netlist2svg,
+> +  yosys,
+> +}:
 > +
-> +  pythonImportsCheck = [ "sqlparams" ];
-> +
-> +  meta = {
-> +    description = "Convert DB API 2.0 named/numeric parameter styles to the style a driver supports";
-> +    homepage = "https://github.com/cpburnz/python-sql-parameters";
-> +    changelog = "https://github.com/cpburnz/python-sql-parameters/blob/v${version}/CHANGES.rst";
+> +buildNpmPackage rec {
 
 ```suggestion
-    changelog = "https://github.com/cpburnz/python-sql-parameters/blob/${finalAttrs.src.tag}/CHANGES.rst";
+buildNpmPackage (finalAttrs: {
 ```
-if you use src from github
