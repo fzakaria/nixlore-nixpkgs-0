@@ -1,105 +1,39 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dotnetCorePackages.sdk_10_0: 10.0.300 -> 10.0.301
-Date: Wed, 17 Jun 2026 11:56:56 +0000
-Message-ID: <532641.patch.17a96a9cf6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dotnetCorePackages.sdk_11_0: 11.0.100-preview.4.26230.115 -> 11.0.100-preview.5.26302.115
+Date: Wed, 17 Jun 2026 11:56:57 +0000
+Message-ID: <532641.patch.8e3187a2b431@nixpkgs.nixlore.dev>
 In-Reply-To: <532641@nixpkgs.nixlore.dev>
 References: <532641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532641/commits/17a96a9cf6fef7531d8388f695af0d34053cf252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532641/commits/8e3187a2b4312c8ffd6f5f2964e09090041c91e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 381da955cb03aaa991c7ce15961d3fe50351f895)
+(cherry picked from commit 7affa3ebd17f3fbb8491706fc1ca084e23b4f29b)
 ---
- .../dotnet/10.0/2xx/release-info.json         |   5 -
- .../compilers/dotnet/10.0/2xx/release.json    |  11 -
- .../dotnet/10.0/3xx/release-info.json         |   2 +-
- .../compilers/dotnet/10.0/3xx/release.json    |  14 +-
- .../compilers/dotnet/10.0/bootstrap-sdk.nix   | 156 +++---
- .../compilers/dotnet/10.0/release-info.json   |   6 +-
- .../compilers/dotnet/10.0/release.json        |  14 +-
- .../compilers/dotnet/10.0/releases.nix        | 499 ++++++++----------
- 8 files changed, 325 insertions(+), 382 deletions(-)
- delete mode 100644 pkgs/development/compilers/dotnet/10.0/2xx/release-info.json
- delete mode 100644 pkgs/development/compilers/dotnet/10.0/2xx/release.json
+ .../compilers/dotnet/11.0/bootstrap-sdk.nix   | 156 +++---
+ .../compilers/dotnet/11.0/deps.json           |  48 +-
+ .../compilers/dotnet/11.0/release-info.json   |   6 +-
+ .../compilers/dotnet/11.0/release.json        |  14 +-
+ .../compilers/dotnet/11.0/releases.nix        | 460 +++++++++---------
+ .../compilers/dotnet/source/vmr.nix           |  12 +-
+ 6 files changed, 352 insertions(+), 344 deletions(-)
 
-diff --git a/pkgs/development/compilers/dotnet/10.0/2xx/release-info.json b/pkgs/development/compilers/dotnet/10.0/2xx/release-info.json
-deleted file mode 100644
-index 9890e8d3bc44..000000000000
---- a/pkgs/development/compilers/dotnet/10.0/2xx/release-info.json
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  "tarballHash": "sha256-Uz7Ld4EU3m5FLDYi6rdRub++9Rixqt8s+7e/XtGQblY=",
--  "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.203-servicing.26219.105.centos.10-x64.tar.gz",
--  "artifactsHash": "sha256-5dhuh1n9Xy20m8b7Xn/xs992414ZcliLe7xyx+O/uGY="
--}
-diff --git a/pkgs/development/compilers/dotnet/10.0/2xx/release.json b/pkgs/development/compilers/dotnet/10.0/2xx/release.json
-deleted file mode 100644
-index 37d0c00b66f5..000000000000
---- a/pkgs/development/compilers/dotnet/10.0/2xx/release.json
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{
--  "release": "10.0.8",
--  "channel": "10.0",
--  "tag": "v10.0.204",
--  "sdkVersion": "10.0.204",
--  "runtimeVersion": "10.0.8",
--  "aspNetCoreVersion": "10.0.8",
--  "sourceRepository": "https://github.com/dotnet/dotnet",
--  "sourceVersion": "e7aa4b537d95ae955b5c98c25fa9b9220e7eb71e",
--  "officialBuildId": "20260430.14"
--}
-diff --git a/pkgs/development/compilers/dotnet/10.0/3xx/release-info.json b/pkgs/development/compilers/dotnet/10.0/3xx/release-info.json
-index 7cf813e17a5c..8ea192b08dae 100644
---- a/pkgs/development/compilers/dotnet/10.0/3xx/release-info.json
-+++ b/pkgs/development/compilers/dotnet/10.0/3xx/release-info.json
-@@ -1,5 +1,5 @@
- {
--  "tarballHash": "sha256-VFAFwmzD71NjH7P/NzSfEcse6E/qV7Ebf/0Yast2CIk=",
-+  "tarballHash": "sha256-PhEzD155/lhBDBAvJlGptu/YuIWcoovaBww7YMEZVoE=",
-   "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.203-servicing.26219.105.centos.10-x64.tar.gz",
-   "artifactsHash": "sha256-5dhuh1n9Xy20m8b7Xn/xs992414ZcliLe7xyx+O/uGY="
- }
-diff --git a/pkgs/development/compilers/dotnet/10.0/3xx/release.json b/pkgs/development/compilers/dotnet/10.0/3xx/release.json
-index 19e760083772..d3f6a9e37528 100644
---- a/pkgs/development/compilers/dotnet/10.0/3xx/release.json
-+++ b/pkgs/development/compilers/dotnet/10.0/3xx/release.json
-@@ -1,11 +1,11 @@
- {
--  "release": "10.0.8",
-+  "release": "10.0.9",
-   "channel": "10.0",
--  "tag": "v10.0.300",
--  "sdkVersion": "10.0.300",
--  "runtimeVersion": "10.0.8",
--  "aspNetCoreVersion": "10.0.8",
-+  "tag": "v10.0.301",
-+  "sdkVersion": "10.0.301",
-+  "runtimeVersion": "10.0.9",
-+  "aspNetCoreVersion": "10.0.9",
-   "sourceRepository": "https://github.com/dotnet/dotnet",
--  "sourceVersion": "caa81fa4971f74880cdab61990cb1b11420939ec",
--  "officialBuildId": "20260430.2"
-+  "sourceVersion": "96856fd726ffd058fb3dfef0851dbafc7ef3b011",
-+  "officialBuildId": "20260520.33"
- }
-diff --git a/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix
-index 7cfdf9960dff..1ee364799914 100644
---- a/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix
-+++ b/pkgs/development/compilers/dotnet/10.0/bootstrap-sdk.nix
+diff --git a/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix b/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix
+index e7bba6ecd868..6b179b44a522 100644
+--- a/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix
++++ b/pkgs/development/compilers/dotnet/11.0/bootstrap-sdk.nix
 @@ -11,8 +11,8 @@ let
    commonPackages = [
      (fetchNupkg {
        pname = "Microsoft.NET.ILLink.Tasks";
--      version = "10.0.7";
--      hash = "sha512-eqf4OnhoDCh9ecBVgRjfbLtx8gFU2Am8YFn4vG9fJS+bwtmDgH0/o2q5KjDYhnCcODoHtDGFDz+rjx+6wKgf+w==";
-+      version = "10.0.8";
-+      hash = "sha512-yNuRbIgHulQY/OjXMGK9UNW15MZ+geDD4J4s/djt03c5UIOdf8LDtxBhjKS3cOHl9PGqm+G1P8zunBbRtEDOfQ==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-meGNYQOi8jBpQMo6v49GEUXlmItNKS7Gs/O1NgNkvHXgC7GEARL4R2fQANRB68aDUmv/YJYIsoNe0vEJtpm71Q==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-QhvtL8dNIZ8AdqPaAtu/nKWSYIK+6H9A4/W1Ga5kw9T8qx7I+DtGfeNZtFBqos7m1Lub3s0k6Wrg/ZwV05sRaQ==";
      })
    ];
  
@@ -107,121 +41,121 @@ index 7cfdf9960dff..1ee364799914 100644
      linux-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-arm64";
--        version = "10.0.7";
--        hash = "sha512-V+7DGnggco8KCXGdsNsBk6FXpKrumk6P9gg3U4Bq/NCMXRQnw1lK1P/CRVGxnhSpU4ZPRAPiwJ19wYZUpfoSqQ==";
-+        version = "10.0.8";
-+        hash = "sha512-wzbnex0a71Y4uGa0QoggaKKe5mZhOxw8a1cBMipGi+Aq9cgh3uPa446aFGtoxfB/vkPoSEBZIjuvXoIR3ftYOA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-XGjNNdP0RYZnULe5XUwjy+xAcy6xJTRbYac+BGVtQgHcSQqMa3aEmjHhdrm5zmrk5viDmNkeVXgFdGbFyrLj4w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-QN3pGDNWhfBszzDgoXtYiN2hvr6+/Orjdm9xcurMMSdqXkopIhFLYxMpfQYUZfh9wlP1YvNpahAMICTbu5HmvQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm64.Microsoft.NETCore.ILAsm";
--        version = "10.0.7";
--        hash = "sha512-5hEJzxoaGfmMLEDP34Utk8nw+TkQwdZxvRvKhCzLqUkSzSy97zYL+r8m0odYJQfYQlzo/a7XQC8kbytBTR7zog==";
-+        version = "10.0.8";
-+        hash = "sha512-4WWfqI5r9a5ijk/ujZA8fH+DyHHj5iOFl+Eid6BIBMwFZxAqNbg5P9KFhotW8JEaXWKmb21YBgAXNPSRJqp6jg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-dVF+cNdSNW3MUwbaOG1wItkku3TC1NdZ8UAVWXFLpdYjnXsJxa8jKYRWXNKkrhX1vSXTg9WXfVa37chiXnV2zg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-snlURZrRW/mC91Qy8tm0sFaIgVD++NueoA7fjREDcKjR0n8LHOq/oK5U1jskiqIp3gMXdihYP+bxcosq72T0Iw==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm64.Microsoft.NETCore.ILDAsm";
--        version = "10.0.7";
--        hash = "sha512-aW/H2xNs94aCu2tjPzBRb1UTDfa7MYtzVZTGoUcGnIZA04BGK5k/uglZotkjbNzT3NhRoSqOACJ6S3tuo0GwpQ==";
-+        version = "10.0.8";
-+        hash = "sha512-w+llPO6UZQGlZTRJRrDPCeFaotGB9c+ReZcQwRMyGVyCiHSU2LxGF7YF34RCsscSitIOECHGoeXgF2qyee8x9Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-WWV0uLwFZ7VKvyPExKN/1zyNn2sZcCW2SDLRrBjm4SOzFKTun0Ry5/h3lsKhJV3W4MIfg0jzz4MkvJCoWUw6SQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-vjaA0BwfcMyiusm+1HbwftBGO6SmnIAUbq/cYf+yxoksl41MYZ0J2VWzAH8S5zHDvP2NpANZmA1mtyjiGjMPhQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.7";
--        hash = "sha512-w2KQmyqmJPhv2ad7D3zVMOEv4Tp4WvDOGpUYHRSiLLidxdLmG1FMxmST46FkctOCczVropUBoYLJ1aZ8AKyHJw==";
-+        version = "10.0.8";
-+        hash = "sha512-DQ+pQjHBX4uPuuqdy3tb0ZxF4oCGkvWEeheOC6sOs1s4omuKhACSLYuE+GFQmgpthXxhEWQR0R5iguoulbGA5Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-vZJuvUHupp9sQn/elRNlJV48eOnn/ipI/i9Es0iX8/K5G0gwFZM8x23RKCGguD3SixQa920iG9PIILO5vi83uA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-fAV0nf7UM1PEDkt17gk8x7Wkn6PekhbFWHL0RM0HyHFU9dkttI7X5jk0eOLtFWnSuJ6J3Bnw3eRicea/BH0rUQ==";
        })
      ];
      linux-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-x64";
--        version = "10.0.7";
--        hash = "sha512-f94tNt9buVP9R1WSdiip3knUTPhRDnF/PcMsvCO+31vKp0zRza31Z6zz0HhgEsqZWUq5+7rF4FiQHo1h4osNbA==";
-+        version = "10.0.8";
-+        hash = "sha512-Tn9DnzBshk6gHp/PPe5EH+gGCOM1LjJUYXQSIXzr2II9k5m8JDSU8nNdU0JaPxbc3/e91/zakCdV4oAf6qfwPA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-GPz+T9ekHDU6Cz77cZAb3j6oTWX6x7MWpQcZODG3oyYIUQDxnZDA4TyHa4oPP1M752AD/04YjDgIbc251UvfFA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-T7uv0WCDDV/TbgoXAGs7ISO8C4XY1W4UUVQHeafncwWYS3UXI45sDQJ1CtTH9iu6dip3laTQP7ulTse4I2hbWQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-x64.Microsoft.NETCore.ILAsm";
--        version = "10.0.7";
--        hash = "sha512-tjscPAetp1S5dRh0rYWvbgVlpDV5eRp/KnMedtpZPINVj0XJ8a89nubuM47CmjdMUVPbIhBcfHIimTu23TfO4Q==";
-+        version = "10.0.8";
-+        hash = "sha512-t4NtwtyXFNxyKK1MTCafIEiFE6lZ9n4+6IZHi7gsEzoBxYD/UxZBPZF9EXRmEwVrCt3XPzUAmEQyjqTpzbXjCA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-ClgjzA3FARuAGy2QzH2W+6piH1ZzTvcNu381tMJ3uG8jtXtDi0xUOUDQspe23cQfLCqN+Qsq/c6y7KKjSIOUTQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-J968HBEwpqUReo6tPY2gFZmbP3QZmh4MjE3YuBG7BOkNlHEooQfK6xFXvGtcCrzNLdXnEoIIJraoFZ6Q5pDYhg==";
        })
        (fetchNupkg {
          pname = "runtime.linux-x64.Microsoft.NETCore.ILDAsm";
--        version = "10.0.7";
--        hash = "sha512-hQtF3X7a0UiM6rIdxAGWc4zPxxtv0m7sPd5lcb2Zsdv1Jgr9OR5058Ik9gPB87p/rNIQQul7gwk5UG1LnWv7iQ==";
-+        version = "10.0.8";
-+        hash = "sha512-rJO20OD0sWn4AjLQE3gheIo+h9LOqQszlbuNymGj2opwLfRbRC7rFwjpxFCnCFnt4gGqrAcrLdpGF+Lhp3xHyg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-RWBchG2utMkAYKoensBbDoLWjeOBt3V6d62UAv9SQMlw8AA/SxhITMnYivfhz7+amsl1Fkyno50qMF3Cgdhx8w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-YgboB9ugdS+mgA4ROUGWb3fs8LtksvwJ33YUV8ncVCLgKmP9WLVvshl95XAVNAbPSUmpLaFW01dG6ipAKM6Qlw==";
        })
        (fetchNupkg {
          pname = "runtime.linux-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.7";
--        hash = "sha512-iEOqzzRNCCpMGkj86R21xl5DerN6sJV0OGht/u6KYK3/jjhxNh5hBkS1xW0Ot7ePG0Q59sNuYTrpeLvj149YMQ==";
-+        version = "10.0.8";
-+        hash = "sha512-q3H3uZ7wb3KjCDxkJaUfE5jzlaYRGEIVBGU1v3lUnH7qGna/a5Ore/bVMEshn+9xEFEYWt+hH520zQkNdjuVvw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-hB544iGw687/lyH7Eef5yG+s6AOkKYct2/tkYKiigyKYCyf+c3PpNEPVDqdSvrUl9dMFZcNF82f1Cd0K5iL0Pg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-M0AMDxwNGXl56MCQJcz+AYlCffC/n5TuFkePhJ6Ku1v4JMQZi6FHPEcOYCbCLiiopPRFurWLYTgViivb9FJaHA==";
        })
      ];
      osx-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.osx-arm64";
--        version = "10.0.7";
--        hash = "sha512-Udp1ZVPMueL98kMWR/G8jA2ZZMtuwyiHJs3LSqEuM90SsT0zbo7khwWGpCDmzKpZEnjVmNGmP7wkk4fDySieIQ==";
-+        version = "10.0.8";
-+        hash = "sha512-G+Y46Q/NoVkCjZKTJ37lWmdhOQP1/hPSTm/Pi9dDS2F3oUlh09R2NDIn5kVJXbeI9rZHsM7nXWa3wgrJadOzWw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-dG9xTx/svwU/510X5muBgOpnRiE9MseuVW5b6pOOKbFVMFkbBPyFJiE6OA/G5D8wFmLmhWJx7fbwIhx62S03oA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-vxS7OGgyQqbhg2UMM7+SeonVfbciQVO7lwZDjhXEFWs4dp17gR/qtMUFSaZ25Pxp0jEcjrv36fKuHUuwsF/yJQ==";
        })
        (fetchNupkg {
          pname = "runtime.osx-arm64.Microsoft.NETCore.ILAsm";
--        version = "10.0.7";
--        hash = "sha512-t8kKvjnQcudWAFAbRypHRamgKebtRAOal4xRWI7e9BVfJMvAblSuU0BQGIrX+zL+UUXsdWvU8M0SwX2ZHNpWxw==";
-+        version = "10.0.8";
-+        hash = "sha512-GuuCuFlrFBkmqUCVGTODkqwsZef67rv/IErY1CiqqRlBi36j/wlH3RwkP7KlLG/5aDz5Q+Q19qKb4IGLFNmU9Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-6wKUT6orpI8OxuATEeY/w7MUlJjpOD5auqDiQBOnw3Nt7Gp8PogS8w+7KkbuGPPvGXDpv57uKKYb8QvhVS1Mew==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-prq974j2au5K/5wgVTkwPsiycr9hbdP/Lu8exkE041yVpDh3rXiRRkQFzYIE0znuhdKn8ACRauW4+Qc0Vz3P4g==";
        })
        (fetchNupkg {
          pname = "runtime.osx-arm64.Microsoft.NETCore.ILDAsm";
--        version = "10.0.7";
--        hash = "sha512-jdoshphp3Y30JBsARnrLJ7KYgBNnc3+hXFUjMIn0f8e6/E6S5dQn6Kdwyw+BnKs1uGj3PhmUxyueYP258ili6Q==";
-+        version = "10.0.8";
-+        hash = "sha512-FM/UnU3Wiu5/gpdqmNLBxukQXEMUaZkLr1baQepV81dIYnDCyfJwIR3/h2/kXtYmzLuN3pz9Az+yWg5Xxudb+g==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-KdMP3kQ1v4QY88/NUoViZ3FRhFlZ70J/a47CWQNlcO+JbtJbGaDeQHDaN1UuYzlRoiRMNnrAkP4AeiczXawZ4Q==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-i8LhWYzY4m5VHAGBtticCasPtuEFmSltxE3dA2IFNE0LtAwF8B2KOs6KSjuxBk4ZO4V3//Jz14IuQRP4T+FlZw==";
        })
        (fetchNupkg {
          pname = "runtime.osx-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.7";
--        hash = "sha512-6GgEcFXNkY88K/ns7rXVfOoKg8IlesaUKpM69Rw5yFqFoSRqg16oyy51b0jXhJzPGTT608KCKD/UBaofpa9sNw==";
-+        version = "10.0.8";
-+        hash = "sha512-YJWvYJpKboO8jkqvivxiZkdNrQeBykOolr7u5YeZ08Tb5Vzk8eV8GP+s3iMC+DoNzLQpIHi3fq5oWskl09+xFQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-pFT+Pl8REeUeb6k/R6M88ymFnOgT7wyXOm/Xv8NbhEbf+6a3zKujJ4unxHTMaxxOuGg951AuIDL7EJjZSnqmXg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-7Qvf/Oi7eidbLPTaFPZ9QxG3uFylfwrg5IBj2f2IdqWMcLZTMu4yV/VwFuvm8SYcQ3vCvjgtyq84GB+ZPsBQ0g==";
        })
      ];
      osx-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.osx-x64";
--        version = "10.0.7";
--        hash = "sha512-ShMydyfpyAraILh3iCfCe7MUJoaAjxjYxEvNcMkKfnl+0YrjdZv0msq97k30q2XOpyhlvI4wx1UEmp0Ca6YVuw==";
-+        version = "10.0.8";
-+        hash = "sha512-ocrG/YxQowewfoofXv50h2iWj4va7hmGrsnUGIO/2cnJjxtOI97/oPfh4O35DBRthkxfJ748gxXqjDzF648Qmg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-QXceP/hL/OmI996pgqkzK7ewK9F1JpoE50j/TXCMdFeZ9+UIclXPXmReGVVeiaF0vQn98ojHQ/T3Ek52VSXTpw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-E0cyuRwIE/c9NAvye3jEE/6zX99AhRnVI3Rfo2ESP26bLEtk5+rcFj5ExQ0dM9XWxfVmJZadi5iUWfu28z4KqA==";
        })
        (fetchNupkg {
          pname = "runtime.osx-x64.Microsoft.NETCore.ILAsm";
--        version = "10.0.7";
--        hash = "sha512-CraRb5zHtNgUtRhsUvpX5oHFEmLPVjWI1i6VSGDxn941t7byq/Mu09YCndhPnWwpAugl/6hNYdB720aDbqP+Og==";
-+        version = "10.0.8";
-+        hash = "sha512-vHBmMM2mk7Jg68kEslJML8dyQkFqZoJSp5L1Og+aL/fmdJDl8F9qDPQ6ZNayKdIxl4sVlkUfJRFEFVGoCg+jvw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-TNvd7Vtnk2Sa8nGBm43Jpo2OUBI5AUAgxLErUhr0Jx0AjfygLyZXcA+DmQvaV/W21uK5i7gOfPpKjF1ly6VKTw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-SwNidGs5xMNfyl5MZgnP0ZDigKik7c3RlqM/mkDpDUu4uRSU7IWjL21E8hz97tiWCNb2vdyxEjSmZBT3dgH3Ow==";
        })
        (fetchNupkg {
          pname = "runtime.osx-x64.Microsoft.NETCore.ILDAsm";
--        version = "10.0.7";
--        hash = "sha512-eFkm8cQ6BeAXeGDWQZXh0Y9B/oLI72dQx2hY3rvrd0LMEQiW9yb8iPoAeHBumRfsxhF6SO6vBYPI5QuwTsvsFg==";
-+        version = "10.0.8";
-+        hash = "sha512-8xJHgbtLbrZCCyLWJOW+ML6zIx+aIkhmhjh9Qjrf6mH074W3xl5z0UhzI1wtd7YaH5SkrNlzQSJK1Ip9HRrdLQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-oFkAx21lC4syl2Om26OXM+M+FSqUtVoN5xct6dV+3Y4XfB4i1wfPlvlgXP4qE2jXnIFKntr6F6xCmmT1N9itVQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-30mHuR2oQoVaX/tK/Emn4fm8BpypjhUGEwwK31P0HB7Maw2HlUytkDY5wVD8XL0BPGMqXvrm6W1z8+u0tC3yRQ==";
        })
        (fetchNupkg {
          pname = "runtime.osx-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.7";
--        hash = "sha512-v4fNH3zO6mJs4o7hhggzsmkRdlgQIjOM6dctVs++2wdeBI62R9jm7+NL4Mvv+5tlBPxHBNA+rgRXVei41P9PtQ==";
-+        version = "10.0.8";
-+        hash = "sha512-IEorwLEXLyw3Coxw+ivFw0Oq13NEESMtCHnT773wHt9hLHhNMQkLKekLywVI/l0F6rtDoxtz3vWlhIX0EMztow==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-r6mLNLoAxWjp4N2/wnTY8ACedn8AdYX8gY+KcadYqp23lHChy9Av8RD5+dExiMKOrrshr8RcjdnljkqLXq6URw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-arbobGEm7VrH9NcSsBEYrlBBLjU6DWwj7eRJZ+R555uhhQLl2QFMvC2Ml+ZHAZEhGikiZDsnAQv+lBE0OZS2JQ==";
        })
      ];
    };
@@ -229,249 +163,328 @@ index 7cfdf9960dff..1ee364799914 100644
      linux-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-arm64";
--        version = "10.0.7";
--        hash = "sha512-yvySI2llwH3C5SJu7nMPXdiMt9I8mE6yYe2o7uGRmLioYdavL8IWJTe0z+eHqUHBJNGTOecu4iXyewFyBnXRUQ==";
-+        version = "10.0.8";
-+        hash = "sha512-hzgUJpe8qMrTjLAjq+Yzuzb+xzYkZHdj1dE4Q/lML1+LUNnZEG/sKsZ4/Kznd9oSrwIlM35vjQYX4ZBI1dRagw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-ojhvqeG+B2wdOPhDonifLvcPUs1Qqs4RvAkWHB8W+FSEHbEeujpsZPM4stdWhyYfSYgwS4Tdhag31yCKsaGOQg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-Dr+Q6HaY17FkgE+d7pUH32Qg9kTwgQxmkOIJtvGPbW5f2YEJo9fympPpuDle6J2Ugc3FXE50Ps8/mtJWKLEA8w==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-arm64";
--        version = "10.0.7";
--        hash = "sha512-l/M0JFy+BqVl0Vmh/7XW/uStC5kcJxs20RQXrB9gty1/1+jeMPtNjPMxQhX4l8IpnvxJKxHrQwS4fmGxeVLckw==";
-+        version = "10.0.8";
-+        hash = "sha512-yHie172TlKeihK19ZAWZXtu011zxETdrkHaHzzM4O7l5sguMzneLVz4Vzdw6aU8XaS9zLaJlL0OZ9oJdz4MBng==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-gjHdQG7gLRo3dm0CmTGoLsYRuKY3g8Yo1xhGVrvrm3eFaEuBL9mHxt0/qHKY6Qe9glPqa8yI6i495ohmD9+Y4w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-cY83JPcamX+C63hP3JI7ZC2+zCT4Gl/qBSUb7ORrdkmKaTKwf0B+0OLOqrv8lZBZRJNizE6We98qAny3wmHBKA==";
        })
      ];
      linux-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-x64";
--        version = "10.0.7";
--        hash = "sha512-AYjtoZuLypZi04ufOeo3Enf4auCuTh/O+tf3lYAcf9d5aK85eIHXteObsgf3+bzRgVV9Q8ZrNZqGzmo4ET6RrA==";
-+        version = "10.0.8";
-+        hash = "sha512-p4HjGhEhYP3A7Bm4YWYUWbrMsZIJwr5MzprNkRiYs23nMI3AVNoWSkvPA6HbVFcjYLHRNcfVT1kPwfrQye8BvA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-h73OQVRs+Ay9kWrhAYpTRn4yMyC8nfA70aZ8/PwFXp9O1/DWZJ1MlTCBmVjx+Sj2LAxxgsd/G/TeyAoXPkIubQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-6AFRIb+J354hGOarw6VQ1pnXS+YT0lW4MHKFsOV/GdBQUqbIuv9YLADWMtICNk18kqjzrwOKimG/Dkn14KSiEA==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-x64";
--        version = "10.0.7";
--        hash = "sha512-6M5WLHEgbkwRgIrVTNCiyKRZEXG6NdSpMHE6a3Eyta9dfnwORtTug/qFc/i0lHzKo7kcD/qSa0n8bIwvVi8alA==";
-+        version = "10.0.8";
-+        hash = "sha512-DAbtdRyMCku5H8sO0rV7Fx+K49LXzlkmdcmi5WcD/taznl9OEcHKLy15WXJAQkbx57ibbJ35A8D800sOAhvqwQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-rONsf1CL1LudPVWGETZGgpj24qCwk2EAWnqWz/7j0O8See6scf8qIq6UW7l8GbDite7Tk/lxdviasIc0uGgf/A==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-kKd/sxnzRZuFFR1a/dmUzJ499/u3LcJL5tZJKMuqPAZ5XZyCoHyscNYvIFL7R8PA2v4DKLI8wZM7Obbe7qMoLQ==";
        })
      ];
      osx-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.osx-arm64";
--        version = "10.0.7";
--        hash = "sha512-qIDf88Gn7X3DyHFa8aoBvKjCyzS1DjIUbcYkTUTkNiOm0Wjbx4y1LWIhkQBbLIRyZYXtRllnVef2lp6lXC1DcQ==";
-+        version = "10.0.8";
-+        hash = "sha512-J67/wX1yjJYGUXHGCO7zKLAWB9NtTVkysSWExDeGsXp2ytsKi32AxSafayDAGp2NmDvB2UJ7Un9TOtbQ5GWrUQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-rTyL3lw2ZL1vpbsSzptP4qLDiIJtolSB3oszZKkAcVSxTvP0Bq9a0tgod+TUkmX23TiB3mL1VyqyXVF8NR1KRg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-7WM98tSzleNfsYOdLvpc2rfGoa84zMBkniev7OZj8ncLtiBoil5Qx94CUJbRxbQFZW8j3SJBSg9s8mOhpHYg1A==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.osx-arm64";
--        version = "10.0.7";
--        hash = "sha512-fG6yfTwqumXfgFem0ohTTMhaR4wu8GF/ZAQFxoPJckD254ybGLTrBM8F+/SXjjvZD+fezVIippCtU7vbIucztw==";
-+        version = "10.0.8";
-+        hash = "sha512-StuqQKnYTVCKlxGc/wRiTmDWIPKFdkR/m5L31RKmw7NoUS2ueTWvBGcIxbSJ2MG6VKWB5wqpAD+yqJCaaNhsMA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-sT0KbIvmMRU0RaAKq44xzTIbva+egNuCzau5YfYY3Pliu1amV1RHnzO91zKQuAMTmSw2IwQyhZBCOmF8R9ABBA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-gx+7kVwc8ss60jqk/z1t1YEbyCgjejVy+f4CX5uZLbOCYgqTuY2Yhyp+A3kSvlzXT9dYgRGQsR09tmldG16LYg==";
        })
      ];
      osx-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.osx-x64";
--        version = "10.0.7";
--        hash = "sha512-X+dsme3aKiRQA4ZlmtziV0N/bjUZ/XNThRbHmfNy1eMQ+fhZX9nyh2qzgJlAFL8PajK/HdLDgT8kJgyGBla/Ow==";
-+        version = "10.0.8";
-+        hash = "sha512-CaZbXCxBP1vRSvXxiDC06ioZNLii+1qmDvAcw9x3o3MctJaTw29HFR3dcOh34HQDE7WcxIF601JD+6ECiP/wYw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-dQjz4BoZVg0FgRIJlASPN+xFYNFEQgMOyZBCfy3WnQQ25sWvO3EY/0ghcrz63NGOOf4pZzhv+ORmfNHOZf9/CQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-CpGRxZBZl/LNFIe11nzjykXJSGIbLWoZGCOn65IC0NhjvfmrTxk+TzfqkeodBNf+kJvqW2hTL1lTreqQbOvKrw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.osx-x64";
--        version = "10.0.7";
--        hash = "sha512-TLSsnX75VsuNe/RSqRU4bk6vUVUXaVAxv7gV/qld13TUkHpsIe/6sOtke1mQDe6wW4IlQil9se5XbSxL6D3k9A==";
-+        version = "10.0.8";
-+        hash = "sha512-pyDnS9j4ibCSSYmqRGIYPZ0YC+btqRB/MloOZW2oWM7m1Tc3nz226FZObkVdVez9YTwcVcCh7o6VfNJD7ps1mQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-+R4FLjcOxf6eLSu63UZE3HmUjIW7CH06cvmKzGcQJqq5OGCNK8JvUsFE8/3e+Hkc2kh0xE9tseS+OMJgYtoYOw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-QDozJWDVUn7rVBDvivPwTdFdhxEKNVhJzZaz4HSJyemWznHnn748eBLmix3+oBB2/PCz/IOs65NjNHmxDskEzg==";
        })
      ];
    };
  
  in
  rec {
--  release_10_0 = "10.0.7";
-+  release_10_0 = "10.0.8";
+-  release_11_0 = "11.0.0-preview.4";
++  release_11_0 = "11.0.0-preview.5";
  
-   aspnetcore_10_0 = buildAspNetCore {
--    version = "10.0.7";
-+    version = "10.0.8";
+   aspnetcore_11_0 = buildAspNetCore {
+-    version = "11.0.0-preview.4.26230.115";
++    version = "11.0.0-preview.5.26302.115";
      srcs = {
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.7/aspnetcore-runtime-10.0.7-linux-arm64.tar.gz";
--        hash = "sha512-56F1ZBvs7i5t76l925YmHVMTfu1IXGL142eWC90LAS9xhVHSd+q+YG78/CJ1YB+6S0mekLpxu6sjxQ7/aI+fbw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-arm64.tar.gz";
-+        hash = "sha512-S73AWGsbGS2kNgYGm5KYkn0GUnzcXWG/T8QBv9Xgv0MDYH3LCdgi35Tcx/lEdIbrs5kFk8Lly+3sw1/i3jdFfQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-Xnv3UDshBlV7bia+agcdU+kXvwQJckJsnJIk0DGSTCRMC8ssqPZ9AZTxsJnmUsKjWEoNk4rBlZi9pVjbpOOwOw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-KytVBb87U7MoAXDwzMBaXrcywnhXw1C2r1dxWr9UQu53sGvzGdbQTlki8VCovlJTr1r073koMDuGWit6MQwzTQ==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.7/aspnetcore-runtime-10.0.7-linux-x64.tar.gz";
--        hash = "sha512-N4ok+0MnJ14KRgOb03GbAtLWsce/Sw68q8TdbGWoGMiXeQuKC3+hcSsCHE3QqX+ZX+YDf6krLpCeQyZlAdbPGg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-x64.tar.gz";
-+        hash = "sha512-45f+hSKveUs3yzEwR/t4bAYIUKEZHQ7Aoa4kiUOzz1FbJWUKrwcXmB2s2nhR5Bjz/ZDEwoJ7e2SV09tL6/HXVg==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-9lntUC6iwjKd65xK5eM3k/e3O/1ZqkdGH4taGAhI3nWX4LFXpKqNBiebMWPVksY1lC56CYgMiyjKN26CPaFwnQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-caC4T47bdh6oE1hx5fZHaFdmI0l663Fkky3AaKbpsa+pvLXHY2If2/B9np9rggIzIWDCXSuXtL//PH4zzISNwg==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.7/aspnetcore-runtime-10.0.7-osx-arm64.tar.gz";
--        hash = "sha512-LUUxf6ATVowrhTTJE/qh+vLBcQBfMLGi73YjOVsL1B1jo6Y4V4cq9YnZLKq0dFl8vAelqTIOSi/9VD0zvMX67g==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-osx-arm64.tar.gz";
-+        hash = "sha512-xkvXPP9oJecZIRRQuLrbDTRSSXBn8GKfiYwl2yZcEci9GVvZPhfw48G2v+iayj3OQw65sNuWWNPiqw/g9lwAAA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-bkBhBnRoQrgJDgVuTui0T22iR4J/PlxaEHz1ztWEUJrTHGP9c0f691Ymwix6fI2D/oAbHX4VDbc12WJnOD6iwg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-3AgtDYs8vbWlQy75/6RU6EOmdU9P2zxCe96PXfr5KojHwjVYMwGKA0m25qcfWcCLdQzOtDqhRiYGXxT2EqVW4g==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.7/aspnetcore-runtime-10.0.7-osx-x64.tar.gz";
--        hash = "sha512-QnAqJb5KWNoL3WRAa4GH82IqYmPpR46n0nGlK+GzUdyq0yG7s+2l5h/h6plA5bwq0CtKEM4ByR41O8H60g/cLg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-osx-x64.tar.gz";
-+        hash = "sha512-1fnXiQZhmqbJqTIPjAXqD0X0eT3EPCx5iq6OBl82GnZjzoSzmajtDntB5Oz6GRuFRcG70hQsb0CH8F7PZEN49A==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-miv7b6QfPXfXnG6DR48Va31ca5cUATA6LrGBu8nVCLCtpRa7aHu4jFDvZbk/XDfYc1AGizl3jY2JZRUvtzxKVw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-R5KG27s8O0+D+NHxOwy3s82Ibi18YoZnKtbCwRquAvZlwHSoo8ltAhf4by5TBIxwrk7FZeuy5dx8RpT1HPY0kQ==";
        };
      };
    };
  
-   runtime_10_0 = buildNetRuntime {
--    version = "10.0.7";
-+    version = "10.0.8";
+   runtime_11_0 = buildNetRuntime {
+-    version = "11.0.0-preview.4.26230.115";
++    version = "11.0.0-preview.5.26302.115";
      srcs = {
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.7/dotnet-runtime-10.0.7-linux-arm64.tar.gz";
--        hash = "sha512-f0ttF0ZTnhlBXKmoCOROHyaXx3ox88XmaH7T/E2ddMTJNnsfJoE9Xbg0dEP3wrA92yUQGtzfzNItgOJ5bxMb6Q==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-arm64.tar.gz";
-+        hash = "sha512-FrItoZpunhtzG/FNHYKtvE7vFtPOBoIulEWWSQXzjoIrym/UEGquMcloi/emCbuF86Iphe4emb2qVtVPqom1wg==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-NUJukm6vqRHEWXepKakXMhjAeeKiPORE1d+/mzZtVcgOwoXmO0nnG3cdG6CVoPBNDMdn7fu1vKi6LHdiF9dPww==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-YFcHwqNOvDnL47hXQs2MOdcAhAHkJ7Iz9zRJcOM8EpC1Xds871HpiTKjnhb+frMBMtDO4tDGvJLujrhfrmo31w==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.7/dotnet-runtime-10.0.7-linux-x64.tar.gz";
--        hash = "sha512-cCOum1gDIlZsG+HcdxHMoNwY58iSGp3+RG3yeOX70S+F+c93rZd/rAoHKT2r0IeIFpNP0C2DFUWvn/XgeGpagw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-x64.tar.gz";
-+        hash = "sha512-5e0v8jJs6DMmnsqPNcKwURxJ+Vhb018rLDNUhL7sg0j/TvX7SwEzW3jwDR0XrZz9dWkJ2Efsbq7w33ids2Ggrg==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-r0Fq6t+HE8bbEsLQSB9BY9IQRhaQB8lvLJHjtJ0FtgLPXmI5FpbnKpWdkWt/R7loZngjFiLiytd+R57aYawyJg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-34Rag66ck4knFYNkK4N0eZDJWOv/n4yAj3oZX7eK8M3y5vmNVeG0K1dmQ+OjpULm99mKI0JQbyFraWBCLz+ZUQ==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.7/dotnet-runtime-10.0.7-osx-arm64.tar.gz";
--        hash = "sha512-zyoEOAsTjQuLBXSbWTWM9Si/i+3XseoxRFfatdjlPfzxTraRXk8z/r0pSj+A7+t+jKh5Q/S8LDMSfChZuyn9fw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-osx-arm64.tar.gz";
-+        hash = "sha512-4aKouMqo+2THxpkqhZdrq4jiBTRIOw93eFaoTC/uKnPBHfqhwr37GJGIbj9h6fQYdAPd111c9jP9yCRdSiaXdw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-nYNE06waXEZk4RLBloKg3w76cAZLNSolUiwLkqDZJ674S4GYcGnouys+9a7E2Cu2wNEzFl+J4mIuDL2BKRnM4A==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-llr/5a1kNM9FtraO26ceGqiWB/+Ji+chATkyK4nEIHFyRhyn9tDWMuxPywpU9tXUVBfo9ztemk2dYPsawpR2OA==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.7/dotnet-runtime-10.0.7-osx-x64.tar.gz";
--        hash = "sha512-+hjhBy3r1VnMqd+347dTim5QZ0XLKPOwmotwrA9Mo0PorEc5wPnOShg5bfxEo1T6FcsDnvwcjtqS+l1jZoARQA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-osx-x64.tar.gz";
-+        hash = "sha512-afEKBNW9FOCj5La3+5CWkxVplwemxQz5yUXrq0aPhRydQKNACo71deEGA7ZD+Qf5RscXgcEwHrmHt8n9QTnmdA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-w84K19aT5Ve+wuDnOUl2YmET0xyIpilbeV3sHKkqvNlxGdhT2luU5FqZh1msPDYWRTQt1cfCQuezemsVz/UUgQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-eZpF5julkFJoc+TQ5dZ7gXb+2wTXcT55B4YGj66WdP8PC1oUWmRqo1aHvkII+5UJ+a/CqLsbph+RUucZ4DzO4Q==";
        };
      };
    };
  
-   sdk_10_0_1xx = buildNetSdk {
--    version = "10.0.107";
-+    version = "10.0.108";
+   sdk_11_0_1xx = buildNetSdk {
+-    version = "11.0.100-preview.4.26230.115";
++    version = "11.0.100-preview.5.26302.115";
      srcs = {
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.107/dotnet-sdk-10.0.107-linux-arm64.tar.gz";
--        hash = "sha512-z17K1AeKJdO7cAa25J0ehhxx0l9hG2CaLR0yba6frnPfqgApC8BWJ2ltA7OVJjsSBSB99AAIIZ1I1WejUJK03g==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-arm64.tar.gz";
-+        hash = "sha512-bEhUby10OOxnMwtUFLtlzTPbNiPWQA+Nl9LEc6EcOdQJCUOwfL75LLrd+HO4behy5dsHbEFUCFM5BFHsQ9fyhQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-8EiL/RfMnbtTz0OQUF/95Y79KGr42VmfU7bGUpkMcm3Pe7oEmZgqqeLZ/iII9DFm0UXsgKwmOXBHrhePKNDi8w==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-f8cw3FmSZRfsxKp2hm58YvUPxzMfCxJ8nXeJOnFpHb5XYmXfX4Qgikz3jmxtF3XNCS2+BcnpxQrwF7s9yUct0A==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.107/dotnet-sdk-10.0.107-linux-x64.tar.gz";
--        hash = "sha512-qS7ZucgZAsVLXgX6EO/80yWXa6srCzq0EoiXIwVunIuDcUtOlWsA+NLuMWQxKHt0rzmIF6ZyXEBsYSFG0KwRag==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-x64.tar.gz";
-+        hash = "sha512-4y92t2gBdxiqWjpR/KxLYXq0QoxfLRCxsw8H3X8eo9rU35F99I2FXXijR9Y15Izg7DCXh4mcU6MsTBDdIWtrGQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-9MdFGLyci5Kxj7rimceRaxbY/60PPhdo+3b4w7e0rTh1u4cYriMRCDMk+o1Y1q3PzD5K7Rd/JpQyty57Op3Yrg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-nIk0A5iFjm41vbE3eg9cTYgUGp2tNzA2g8d/b9BJi2pLQ1o0h1r6oCEpg2IuyTeyO4sX41OEAfvb8jTSL4npFw==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.107/dotnet-sdk-10.0.107-osx-arm64.tar.gz";
--        hash = "sha512-2votp+d9cf0n+v+/dGJwK4fa+N/Zsxe6KKpljm8r6en9dpJRsUYisSEAV18ZUz/ld5BH4U21JYR2NlVmGyx/Ag==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-osx-arm64.tar.gz";
-+        hash = "sha512-0rEYmA7UCGAJEF39VegPC//ms1HYKxHcvRi3mCEZwcO8MyWusgwunLOrVVF9MIpkCAAtKHB7zw9tQD1Xfakybw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-ZWgtu/rg941V6lJZhJOeDoAv1sDXINM6G1HQ30gIi94fuHCbU7VCFeZ87yYVmBQNjWD2pwZM8NfopaY5QWp+MA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-eftGDRYp9Rb0y19Yu/TV4u1pkLfeXz8Ru8dfKHEkWzmyxLlthjRkbDADX+vailEF4QCHgHi6L3R1/+sLCCOvGw==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.107/dotnet-sdk-10.0.107-osx-x64.tar.gz";
--        hash = "sha512-d4ZRhVsewSjPbTB88l95nxPenws1cYJPBojkqrIbgZLM4vLd2AsgPZQHEuNeVs306HNHjr9O/2qn2OE5V7dddw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-osx-x64.tar.gz";
-+        hash = "sha512-1Fds2X/lBZnlFZEY92rNLtFXI+YZKBZ3P6+ETyX2Gp3pVlNbwbzRAnfMTCxlB7LatShQUvn5b9twzk2+WRTsfw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-jDZnR7tmeLCGE7ACYI1fK+5dE+yRdziy855ClUfeoXsHP+iQVNYzos8l1y01r0uv6Tqiel9xBuZ1RsgXfViBew==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-/4QQgBRJ0nRhFzNV4W9BcGhLbJcGgjRfVwB8/qQ9Ze/VodliuYgW3hmqExn+DKLOdvMLKczi5N367bsxaQSbSg==";
        };
      };
      inherit commonPackages hostPackages targetPackages;
-diff --git a/pkgs/development/compilers/dotnet/10.0/release-info.json b/pkgs/development/compilers/dotnet/10.0/release-info.json
-index 9a1c3161e817..5011985d32d9 100644
---- a/pkgs/development/compilers/dotnet/10.0/release-info.json
-+++ b/pkgs/development/compilers/dotnet/10.0/release-info.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/deps.json b/pkgs/development/compilers/dotnet/11.0/deps.json
+index a048ce608ef0..fd9d4ff7c528 100644
+--- a/pkgs/development/compilers/dotnet/11.0/deps.json
++++ b/pkgs/development/compilers/dotnet/11.0/deps.json
+@@ -1,50 +1,50 @@
+ [
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "4530f00e587c4c3b8b3eec16d3ba219e87f971991a9ac7ecce5976d7b0a2ef82",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/11.0.0-preview.4.26210.111/runtime.linux-arm64.microsoft.netcore.ilasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "fbb753965a4295e2f4540e3e29924acd22570e45ebf64f31602ba05e6b5644f1",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ilasm/11.0.0-preview.5.26227.104/runtime.linux-arm64.microsoft.netcore.ilasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+     "pname": "runtime.linux-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "743e8399b07c29ba7f8aae340ffa5f006b5d7cb0f569caaefc786dd4c11528c3",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/11.0.0-preview.4.26210.111/runtime.linux-arm64.microsoft.netcore.ildasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "d75832524f11d1d967cbe8703b6d5a0c75627d5c1c2417c3fc1678e7d537b4b8",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-arm64.microsoft.netcore.ildasm/11.0.0-preview.5.26227.104/runtime.linux-arm64.microsoft.netcore.ildasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+-    "hash": "sha256-iOP9XU4XSaQTgQq5AD4+gaewej/U/8/OVa3Y6Htb0aA=",
++    "hash": "sha256-Gbd/DjrbLyAQqkpYjId3ZtV0TaDI1mSrj8vRux8PMfM=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/11.0.0-preview.4.26210.111/runtime.linux-x64.microsoft.netcore.ilasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ilasm/11.0.0-preview.5.26227.104/runtime.linux-x64.microsoft.netcore.ilasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+-    "hash": "sha256-y/r2HSAmJDYunkj8wNOqcL98spCZT8nnawQPy7aNGhk=",
++    "hash": "sha256-MlgBlhpxvH2sa1+7e3KBkZAi49K01F03TodIaSYSoW0=",
+     "pname": "runtime.linux-x64.Microsoft.NETCore.ILDAsm",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/11.0.0-preview.4.26210.111/runtime.linux-x64.microsoft.netcore.ildasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.linux-x64.microsoft.netcore.ildasm/11.0.0-preview.5.26227.104/runtime.linux-x64.microsoft.netcore.ildasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILAsm",
+-    "sha256": "7129d5f82fbac3afae597037d528008adb5b4bf5a8e3afe439a9b9bf53faedd9",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/11.0.0-preview.4.26210.111/runtime.osx-arm64.microsoft.netcore.ilasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "2cc49ef0d83e7421172cb4ffce6d1d99a0e3f3ae78dd92cb3a2213c384050277",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ilasm/11.0.0-preview.5.26227.104/runtime.osx-arm64.microsoft.netcore.ilasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+     "pname": "runtime.osx-arm64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "15b152fca2277530ce7d4d9d5e87527baf6963a278c6404d4ecf2227b416cc4b",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/11.0.0-preview.4.26210.111/runtime.osx-arm64.microsoft.netcore.ildasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "634586b4f35536da5b85517ba6f52021b910ffae2bb3a7a7af6106ce0aaaf777",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-arm64.microsoft.netcore.ildasm/11.0.0-preview.5.26227.104/runtime.osx-arm64.microsoft.netcore.ildasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILAsm",
+-    "sha256": "319db4a348cfa15e00637302a4046f61f18aaeb3a475bf6bd1729a8b3761cbeb",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/11.0.0-preview.4.26210.111/runtime.osx-x64.microsoft.netcore.ilasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "0b5d16ef4aa06aa509214e8d7fead36fe4aba4e9e39998b2afeac1e227843f86",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ilasm/11.0.0-preview.5.26227.104/runtime.osx-x64.microsoft.netcore.ilasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   },
+   {
+     "pname": "runtime.osx-x64.Microsoft.NETCore.ILDAsm",
+-    "sha256": "b9fae7b4a46ffb37f941a2ac64ca1c6ec5fcaa2bb9049c0d3f0defe9cadef777",
+-    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/11.0.0-preview.4.26210.111/runtime.osx-x64.microsoft.netcore.ildasm.11.0.0-preview.4.26210.111.nupkg",
+-    "version": "11.0.0-preview.4.26210.111"
++    "sha256": "963cc88a210ac1eb8bc0d109c0701b54d8199dac6ee4669774a108531248ae56",
++    "url": "https://pkgs.dev.azure.com/dnceng/9ee6d478-d288-47f7-aacc-f6e6d082ae6d/_packaging/2303eb2b-8177-4b47-977a-e7278e3abf72/nuget/v3/flat2/runtime.osx-x64.microsoft.netcore.ildasm/11.0.0-preview.5.26227.104/runtime.osx-x64.microsoft.netcore.ildasm.11.0.0-preview.5.26227.104.nupkg",
++    "version": "11.0.0-preview.5.26227.104"
+   }
+ ]
+diff --git a/pkgs/development/compilers/dotnet/11.0/release-info.json b/pkgs/development/compilers/dotnet/11.0/release-info.json
+index cab015291ae6..364e0ebfd0d2 100644
+--- a/pkgs/development/compilers/dotnet/11.0/release-info.json
++++ b/pkgs/development/compilers/dotnet/11.0/release-info.json
 @@ -1,5 +1,5 @@
  {
--  "tarballHash": "sha256-E2+toOilGXK8O6hnbfLFzBDg917fvznsr6LdwMfpQm0=",
--  "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.107-servicing.26217.108.centos.10-x64.tar.gz",
--  "artifactsHash": "sha256-dyrMM4lZ0HOGwG/WG7j0mfN0FNeIzwg9w/FZMLIa/UI="
-+  "tarballHash": "sha256-ZfioqJdB6+n1tdJ69wA6ao4RhU4R0tFzqMCHR/QBHCs=",
-+  "artifactsUrl": "https://builds.dotnet.microsoft.com/dotnet/source-build/Private.SourceBuilt.Artifacts.10.0.108-servicing.26229.119.centos.10-x64.tar.gz",
-+  "artifactsHash": "sha256-HAInXpdRFMBeU5Omw8basTR2i+n2NsalaAGv/jBs7+I="
+-  "tarballHash": "sha256-I8HwZN/nXizlwlfK5foKAy1pfz2LdnW7n3RUDSe8CT0=",
+-  "artifactsUrl": "https://ci.dot.net/public/source-build/Private.SourceBuilt.Artifacts.11.0.100-preview.4.26210.111.centos.10-x64.tar.gz",
+-  "artifactsHash": "sha256-OGY/fR5XPv9mPCAN1N7a8ahGLwLV2RWfWgKbEzgzNfA="
++  "tarballHash": "sha256-naM2GWECWn03MCypuY+P9NC1kdmCCi8vgvGD9ckLlRs=",
++  "artifactsUrl": "https://ci.dot.net/public/source-build/Private.SourceBuilt.Artifacts.11.0.100-preview.5.26227.104.centos.10-x64.tar.gz",
++  "artifactsHash": "sha256-njjwLoRJv1AGHQCkRtD58KyvNSLQJdHxudtkfFP21VM="
  }
-diff --git a/pkgs/development/compilers/dotnet/10.0/release.json b/pkgs/development/compilers/dotnet/10.0/release.json
-index 0251f1b285a8..da8491621ec1 100644
---- a/pkgs/development/compilers/dotnet/10.0/release.json
-+++ b/pkgs/development/compilers/dotnet/10.0/release.json
+diff --git a/pkgs/development/compilers/dotnet/11.0/release.json b/pkgs/development/compilers/dotnet/11.0/release.json
+index c94dd3dae5f9..da3be28e748f 100644
+--- a/pkgs/development/compilers/dotnet/11.0/release.json
++++ b/pkgs/development/compilers/dotnet/11.0/release.json
 @@ -1,11 +1,11 @@
  {
--  "release": "10.0.8",
-+  "release": "10.0.9",
-   "channel": "10.0",
--  "tag": "v10.0.108",
--  "sdkVersion": "10.0.108",
--  "runtimeVersion": "10.0.8",
--  "aspNetCoreVersion": "10.0.8",
-+  "tag": "v10.0.109",
-+  "sdkVersion": "10.0.109",
-+  "runtimeVersion": "10.0.9",
-+  "aspNetCoreVersion": "10.0.9",
+-  "release": "11.0.0-preview.4",
++  "release": "11.0.0-preview.5",
+   "channel": "11.0",
+-  "tag": "v11.0.100-preview.4.26230.115",
+-  "sdkVersion": "11.0.100-preview.4.26230.115",
+-  "runtimeVersion": "11.0.0-preview.4.26230.115",
+-  "aspNetCoreVersion": "11.0.0-preview.4.26230.115",
++  "tag": "v11.0.100-preview.5.26302.115",
++  "sdkVersion": "11.0.100-preview.5.26302.115",
++  "runtimeVersion": "11.0.0-preview.5.26302.115",
++  "aspNetCoreVersion": "11.0.0-preview.5.26302.115",
    "sourceRepository": "https://github.com/dotnet/dotnet",
--  "sourceVersion": "94ea82652cdd4e0f8046b5bd5becbd11461482ca",
--  "officialBuildId": "20260429.19"
-+  "sourceVersion": "901ca941248413c79832d2fdbd709da0c4386353",
-+  "officialBuildId": "20260520.13"
+-  "sourceVersion": "4370ea16341331f045fa9b89cc46e03aed27195c",
+-  "officialBuildId": "20260430.15"
++  "sourceVersion": "f7b4c5716faaee8fb8a289aed29118cad955c45f",
++  "officialBuildId": "20260602.15"
  }
-diff --git a/pkgs/development/compilers/dotnet/10.0/releases.nix b/pkgs/development/compilers/dotnet/10.0/releases.nix
-index 6347d02a3aef..8e95791bbda7 100644
---- a/pkgs/development/compilers/dotnet/10.0/releases.nix
-+++ b/pkgs/development/compilers/dotnet/10.0/releases.nix
+diff --git a/pkgs/development/compilers/dotnet/11.0/releases.nix b/pkgs/development/compilers/dotnet/11.0/releases.nix
+index 4f22e021ba72..f526b2ead21e 100644
+--- a/pkgs/development/compilers/dotnet/11.0/releases.nix
++++ b/pkgs/development/compilers/dotnet/11.0/releases.nix
 @@ -11,33 +11,33 @@ let
    commonPackages = [
      (fetchNupkg {
        pname = "Microsoft.AspNetCore.App.Ref";
--      version = "10.0.8";
--      hash = "sha512-vNyn/JHVXGhyYeBhw7pqz6QvWGzZo9gzcqzVeDQAT+jtmpPs7JWwSoReFuEyqgOimZHgqUe183WTRy3EVgMBpQ==";
-+      version = "10.0.9";
-+      hash = "sha512-9rIxm1MISHBD5kKPYpgiVjGSA6nY6/lDtJ+q6Z2U+4uKPN+mx0Q3xuDQiGz6TWCfU/rv13gH78V6WEqyHjKKfw==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-sOvB52dgtuR3sLYyb3Cg+B4FpmP1vCMrB0cxHjzkzPF8GsHlM0hBKPUIMTx5xAWLzPTIPU4xZJPaC9cxjBJw/Q==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-LkRNU1kmkd6i1FNom4LfNnYhW08c898zFi3orZq8YDXLs4XXXChu+7GMWpB3tq4MKSOaPia7Li6QY12NhhS+ag==";
      })
      (fetchNupkg {
        pname = "Microsoft.AspNetCore.App.Internal.Assets";
--      version = "10.0.8";
--      hash = "sha512-q6HoPU3tp/n68u54V3aBhLtkgGxGuICYAU+LHRdPlJia4NaYhL5HU/XeU9vcxuDNjuMdHwSbczmAnU40Tyh29A==";
-+      version = "10.0.9";
-+      hash = "sha512-XpxODbU9n0VVbMS6o/U/rxKD1YepusjNv6vanR9fil1/GMnK7TlReVUu8v2pX6ZRFAUeCnR2vzs8eZrzQrYjXg==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-67Ggrr60W8GnuJxQ4MYUF5nDObgervVRN1+A7sqecLiT33U2HdttI8yIgiGJz+odecPfNkqs8ZTPWCibG7UDHg==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-YSSBuR4vqWMxf4IFoRaKKjzCJMAd91QX+QEOSDxcA7wP+5HMsvxy/T1OxDPG4vpUbm3JeDYMPqGtM3ugnX0JfA==";
      })
      (fetchNupkg {
        pname = "Microsoft.NETCore.DotNetAppHost";
--      version = "10.0.8";
--      hash = "sha512-Wq3nnkJ8rzTmxMx5rVSX0+pKpkRkaDAn2lxSVwSN79KJqtYChizsGvgPiOedv3aeOd2Ee2jAGdl96dQpB99cyA==";
-+      version = "10.0.9";
-+      hash = "sha512-Zu724iO3KztioczUaVIkIf1fYeuyG/YOtuhc23koVT+A7mDYjOlwtF1R24MjGht6YVIW6CcbrC2zB2zsnmu01w==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-YFqrYZgZPiCPFX8ShZgkUCaZRZRFpYQ1s2nW5viVgP4oC79/L375dGneVzZjyocUXaG/7njL76xQSGfTXvbwIw==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-KsSEt7ULQEaUMTVt5JclATUwElnlTnm4GUFMHwW62QgmVic14HLPY9q/MozQfD6dOeXNoHTMm9IGs4gzR0b0xg==";
      })
      (fetchNupkg {
        pname = "Microsoft.NETCore.App.Ref";
--      version = "10.0.8";
--      hash = "sha512-EhxzvB+paGDySmChYU9rXnZi38Z4Cspdc/yyLMQ78x+BxpuBrtrZIKgAVjRciCw6MLQDcIUctPYwWKX3OGjLgA==";
-+      version = "10.0.9";
-+      hash = "sha512-rWQyRVuTET24XM2aUdxbWPmhRgd5mIypan61IN8BOCfZoQbqP5VX5EjRDcxLwF3RzzIkxTyeh0SbVuGLt93xGw==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-XM1tVxzTTHMdrcbgFitjppxsnwz8rtxsEfPa/cqwr31GJAqYv2cdjIr601wFqza7C9MJ6j/MG/hMSKDDZPqQ7g==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-16anh5wbcRpV0Dm2nZHURKka5JSL1VjMIlG4xD2NwYfXaI4ZSUknKttRhjH1TE1V70+d/XbwgbAfmCI7GNLK6A==";
      })
      (fetchNupkg {
        pname = "Microsoft.DotNet.ILCompiler";
--      version = "10.0.8";
--      hash = "sha512-YjZC7Ns/gRh8wbk790Wx6uFXLazo0jmpD7K/UJXe7i2ZdvmfQckEkVwmpcQlBofnt7WfILXW8L5s1o664mqyHg==";
-+      version = "10.0.9";
-+      hash = "sha512-FZgt8D+8jUrwmj8+9dffPifGBs5OklPd7ReCQcXLQAfEAyABjQe+xWQtQU8tbZwLfWOrzDISsKQXuJ7VUbagLg==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-jejVFlJnx0gE8UxlyHQ0qwwyAcbM4IfFIWUvFNUWoBiY7AOsShBGY21PSZE48zPcbH3Bs2ZouDKPqvv8+T3Anw==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-m/2/rJ+WvjDz6HkvZ68YnM0dyPJxlZ6uQ633a8hZE2e8zJB3xmDPcqLNmXFSfJ5xxLp9auDJM/t50OTxaJvAeA==";
      })
      (fetchNupkg {
        pname = "Microsoft.NET.ILLink.Tasks";
--      version = "10.0.8";
--      hash = "sha512-yNuRbIgHulQY/OjXMGK9UNW15MZ+geDD4J4s/djt03c5UIOdf8LDtxBhjKS3cOHl9PGqm+G1P8zunBbRtEDOfQ==";
-+      version = "10.0.9";
-+      hash = "sha512-FeXZfSx/RVXiooaWdkmd9g8TGAKC+MeC5IBByPf2FgTgR+NAXLMTgfHgimM6T4iV40+s2tzFXM/7RKYLZKZjHA==";
+-      version = "11.0.0-preview.4.26230.115";
+-      hash = "sha512-meGNYQOi8jBpQMo6v49GEUXlmItNKS7Gs/O1NgNkvHXgC7GEARL4R2fQANRB68aDUmv/YJYIsoNe0vEJtpm71Q==";
++      version = "11.0.0-preview.5.26302.115";
++      hash = "sha512-QhvtL8dNIZ8AdqPaAtu/nKWSYIK+6H9A4/W1Ga5kw9T8qx7I+DtGfeNZtFBqos7m1Lub3s0k6Wrg/ZwV05sRaQ==";
      })
    ];
  
@@ -479,833 +492,819 @@ index 6347d02a3aef..8e95791bbda7 100644
      linux-arm = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-arm";
--        version = "10.0.8";
--        hash = "sha512-23Eq50tK9QdrDLuCkYCguN5Hy7S6YgK1WQTpeE2QBvchR2E2j0/Mje8ihJ0akIv1rNZJc5Pz1jwI7Z+OZrc35Q==";
-+        version = "10.0.9";
-+        hash = "sha512-3Kq1DLXmlncPEZL1Hb/BIFsOg74l97v7MmoArkJH2dVzvkzIxwXkiqe6XDo6QAdIShUx+LZ7sbJ30hop3DI4sA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-GnW/iB7yW2FucToowyrsEKsAocgYcrF0WJ9kve/zqGN+Ale6BRssGYB2QcdNnEGJgnDNZjaiZZiDKuu84C9Fxg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-dcsOs6D/588d9HAjKTyuQ0Fh73Za+NhstgALb9gT2Jw1xMK8Di74NzEp7tA10oEEMnI/UpoH9yxY/jLGw4+BCg==";
        })
      ];
      linux-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-arm64";
--        version = "10.0.8";
--        hash = "sha512-wzbnex0a71Y4uGa0QoggaKKe5mZhOxw8a1cBMipGi+Aq9cgh3uPa446aFGtoxfB/vkPoSEBZIjuvXoIR3ftYOA==";
-+        version = "10.0.9";
-+        hash = "sha512-eAjWxz37AwAM+IymkxgtQbYRHNCK88jbwXcQUhJoOYQy080h/lHyH+A2O+gu2Wb4+foZqmXcThlsWPrQrk+THg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-XGjNNdP0RYZnULe5XUwjy+xAcy6xJTRbYac+BGVtQgHcSQqMa3aEmjHhdrm5zmrk5viDmNkeVXgFdGbFyrLj4w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-QN3pGDNWhfBszzDgoXtYiN2hvr6+/Orjdm9xcurMMSdqXkopIhFLYxMpfQYUZfh9wlP1YvNpahAMICTbu5HmvQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-DQ+pQjHBX4uPuuqdy3tb0ZxF4oCGkvWEeheOC6sOs1s4omuKhACSLYuE+GFQmgpthXxhEWQR0R5iguoulbGA5Q==";
-+        version = "10.0.9";
-+        hash = "sha512-29MiMOG0miPFyEbQm9EHeOWamADuOeMoFEItX+xT45xpmY/A1PiO6NwDqPofmM68C02AT85afa7K6V1SU2bgBw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-vZJuvUHupp9sQn/elRNlJV48eOnn/ipI/i9Es0iX8/K5G0gwFZM8x23RKCGguD3SixQa920iG9PIILO5vi83uA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-fAV0nf7UM1PEDkt17gk8x7Wkn6PekhbFWHL0RM0HyHFU9dkttI7X5jk0eOLtFWnSuJ6J3Bnw3eRicea/BH0rUQ==";
        })
      ];
      linux-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-x64";
--        version = "10.0.8";
--        hash = "sha512-Tn9DnzBshk6gHp/PPe5EH+gGCOM1LjJUYXQSIXzr2II9k5m8JDSU8nNdU0JaPxbc3/e91/zakCdV4oAf6qfwPA==";
-+        version = "10.0.9";
-+        hash = "sha512-fNUUigQviEk7mhhouQiyAtUBYHJ9UVZlZCIi78JLOQKoIih5QLmgJqja6oKljm3i1f+Z/y7luIkMSluXYrICnQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-GPz+T9ekHDU6Cz77cZAb3j6oTWX6x7MWpQcZODG3oyYIUQDxnZDA4TyHa4oPP1M752AD/04YjDgIbc251UvfFA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-T7uv0WCDDV/TbgoXAGs7ISO8C4XY1W4UUVQHeafncwWYS3UXI45sDQJ1CtTH9iu6dip3laTQP7ulTse4I2hbWQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-q3H3uZ7wb3KjCDxkJaUfE5jzlaYRGEIVBGU1v3lUnH7qGna/a5Ore/bVMEshn+9xEFEYWt+hH520zQkNdjuVvw==";
-+        version = "10.0.9";
-+        hash = "sha512-Pzm4bl66t2VJJaWCnAnOuVM5pO2fYo5xNIKiW/XAbaR1iU2VY92LaxmQz9cQvJi5qbJqlklWpVskITiZ9vPcnw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-hB544iGw687/lyH7Eef5yG+s6AOkKYct2/tkYKiigyKYCyf+c3PpNEPVDqdSvrUl9dMFZcNF82f1Cd0K5iL0Pg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-M0AMDxwNGXl56MCQJcz+AYlCffC/n5TuFkePhJ6Ku1v4JMQZi6FHPEcOYCbCLiiopPRFurWLYTgViivb9FJaHA==";
        })
      ];
      linux-musl-arm = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-musl-arm";
--        version = "10.0.8";
--        hash = "sha512-6Shf05CQug8BLvV3KpLpecO9bqoT0OxdgUKM8AKiD1uyQ95+Cf6cDLKKcIAhNVHWrXMxRBVukoD5T2BB/a3R8w==";
-+        version = "10.0.9";
-+        hash = "sha512-15ha5nFP74LI0yC3Ok4DqZdDBNGt9YZhkF3yEQeZ0nVLcKEtrmT8KG3ytfdYkJEiPd4Jf0g0M73eFpnSbESMgg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-QAIBcV6Pdw2C5aRfzdEFlqhtSOhYZEWfI7Kc50luQxyoc7AlFXvVR+emuhfG0FZb48IJK4k6AUuZegZn5jVnzg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-JrNbcJtQxqX61ymadWhFiifKJjzaHJmkCLZxGSXvn0nSLYHlQvoQ0U/s/oQJVZkj7mvCGEu5dMt7aYGrIxW4Xw==";
        })
      ];
      linux-musl-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-musl-arm64";
--        version = "10.0.8";
--        hash = "sha512-GsF47cZc2I+HsafD1XZDqh4YX5VjCbo3EWNYabpaGoFLuUfhJDZxZET7XDaoN+gpGsqz5cAPgNhPhxdXHsutog==";
-+        version = "10.0.9";
-+        hash = "sha512-L8xZFeFa2M0cgqcaaPnI7YwxMDRZQ1GUZGAnnhhVNnjZ84MW2wOhmuk5+mi52hwKt31I6d7c6D/hPbjnTr3wMQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-RBN5UyUj/R9+yDfLa9z80yzFkJdaOAczFbHtJfyvbc6qSTiNb7IWnxh0atAdy5EIw1XNpv9X/yNQvPCyjjR9tw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-OQo8B4KDnpOti5f6gPve358oJ8t2vJu6nvuaMfQKAel3xN+Iw3qq7YTpxQR94H4wU24UjzAQUMZYNcnTTifoyQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-musl-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-Dbi8k/zNM3OKXRBiO71rvOESXL8eJLZ17N7SQyC63Y23YlPqKyT3xGh6f/3kDErhR6+oJ+8Lh7B9ly8ZB/vlOA==";
-+        version = "10.0.9";
-+        hash = "sha512-f8uUgL+ni9FvyQ9otg3UTn3wX3LDy55HKDXzEVaxERu6+CvuCQIHDe+Hs0u0CjfOKhbkGifL+mfele8mPTDHjg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-7Qp2BYtuMoqy6KCvpoqzBQKbJqury4bcmhZ5XTD97tsgfq4rlImaqc1FpGP7YwCDiEJ/uTYyP0kPtQ6yRy1UqQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-WtcOQwXszVhXI3T6QBtNzUJXCFPxA3vVrdpoCwteuFnPBtJpB0+o7EwJ9qnqBH1lJ5HumjGMHPaQFX9a7XL6Lg==";
        })
      ];
      linux-musl-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.linux-musl-x64";
--        version = "10.0.8";
--        hash = "sha512-EsCW496/3MzNcGam9Ezql7vuM8axMTbwu42SZaEd2iLVnXcN99VCjWolEYn5kCR8XFkNaeOr72S8bZcf/uvq9g==";
-+        version = "10.0.9";
-+        hash = "sha512-VP9wmJdKxOngnQ3LHajl9MU6JjHB3aGJOazSvTxNRveJ7TfSh3+GiX6ddS3I4sifnGRdz8+kuGt5a/9NP+EDIQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-6xK9SCyRm9XfrITszhNNemAVhED/PqiYLJQ8Dj0MNdWGt0mfOiMCeyQzxYjYymI7QZFXtOs5HUBqIdH8d6Tdtw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-vjdFZLJMKJCH8sowcrHuhzctfoFECZVy/R+A6tL6O8vRwCAu0mOU9TU5vlNORsz4PP0gdlY8/DySILLUGZPSGg==";
        })
        (fetchNupkg {
          pname = "runtime.linux-musl-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-jxZ0ByIbNlqWrzkBm2LVfHybSYUcSWxHf090Rxafnvy8Zys2NotBo1kbgWMP5bv/jl251eXGZhGTHjHhwC1WuQ==";
-+        version = "10.0.9";
-+        hash = "sha512-3KwnacJWiN8tptsGtKA/W31pvv1caxEUcMB9oss7o3272VSCFvIEYFWfGbW8XZR79q3r0CE45J2xISNpPjYNfQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-wE2OCXdw9GzYMK3YKEwwfonKATspPbQ3uTvxIqOxZRNa7x8irEJE7mtFU18NmgbIqWDkUGlwTjS9Ery4pJZL6A==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-hfRqLXy/WiqYsBZ93E1oqKB2WQHbntY1ldMf15nEpVCQGNHcVtcQj16VEwBZioBKkiudBlOHenkHIAVLXLFGpA==";
        })
      ];
      osx-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.osx-arm64";
--        version = "10.0.8";
--        hash = "sha512-G+Y46Q/NoVkCjZKTJ37lWmdhOQP1/hPSTm/Pi9dDS2F3oUlh09R2NDIn5kVJXbeI9rZHsM7nXWa3wgrJadOzWw==";
-+        version = "10.0.9";
-+        hash = "sha512-jDdX9SxVfU/96Xn9YXXWIBKkOBFYzkToLF6s81PxXP5oqQgkAbT7tvN4sQPBgfM3Vn8+z5oOSYmnGijlBAQHwQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-dG9xTx/svwU/510X5muBgOpnRiE9MseuVW5b6pOOKbFVMFkbBPyFJiE6OA/G5D8wFmLmhWJx7fbwIhx62S03oA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-vxS7OGgyQqbhg2UMM7+SeonVfbciQVO7lwZDjhXEFWs4dp17gR/qtMUFSaZ25Pxp0jEcjrv36fKuHUuwsF/yJQ==";
        })
        (fetchNupkg {
          pname = "runtime.osx-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-YJWvYJpKboO8jkqvivxiZkdNrQeBykOolr7u5YeZ08Tb5Vzk8eV8GP+s3iMC+DoNzLQpIHi3fq5oWskl09+xFQ==";
-+        version = "10.0.9";
-+        hash = "sha512-O/lQAy5vxO1I5DForGqGneP+taWU1BQNEQw/xE8sAVHdSUJTIeYH3Cj4198Bh0eKHvpHpaySoLYJT3lIEvgi3Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-pFT+Pl8REeUeb6k/R6M88ymFnOgT7wyXOm/Xv8NbhEbf+6a3zKujJ4unxHTMaxxOuGg951AuIDL7EJjZSnqmXg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-7Qvf/Oi7eidbLPTaFPZ9QxG3uFylfwrg5IBj2f2IdqWMcLZTMu4yV/VwFuvm8SYcQ3vCvjgtyq84GB+ZPsBQ0g==";
        })
      ];
      osx-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.osx-x64";
--        version = "10.0.8";
--        hash = "sha512-ocrG/YxQowewfoofXv50h2iWj4va7hmGrsnUGIO/2cnJjxtOI97/oPfh4O35DBRthkxfJ748gxXqjDzF648Qmg==";
-+        version = "10.0.9";
-+        hash = "sha512-IhxLam7sHBOfcfC9ewSV6nEwn4IxZeUQ2CeTkRgMvKlSR7XyNTe2QPgQ6n/XFnJoaM/kTDI34XWAlp99KgoEOA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-QXceP/hL/OmI996pgqkzK7ewK9F1JpoE50j/TXCMdFeZ9+UIclXPXmReGVVeiaF0vQn98ojHQ/T3Ek52VSXTpw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-E0cyuRwIE/c9NAvye3jEE/6zX99AhRnVI3Rfo2ESP26bLEtk5+rcFj5ExQ0dM9XWxfVmJZadi5iUWfu28z4KqA==";
        })
        (fetchNupkg {
          pname = "runtime.osx-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-IEorwLEXLyw3Coxw+ivFw0Oq13NEESMtCHnT773wHt9hLHhNMQkLKekLywVI/l0F6rtDoxtz3vWlhIX0EMztow==";
-+        version = "10.0.9";
-+        hash = "sha512-SX39Owpp/L/kKsNkKLkU/V5ylnocuqGLxOpfKKtMj8pybKfrIb6ZZyXcw5hK9b9RXPpvneA5M+d1A0NSiuovhw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-r6mLNLoAxWjp4N2/wnTY8ACedn8AdYX8gY+KcadYqp23lHChy9Av8RD5+dExiMKOrrshr8RcjdnljkqLXq6URw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-arbobGEm7VrH9NcSsBEYrlBBLjU6DWwj7eRJZ+R555uhhQLl2QFMvC2Ml+ZHAZEhGikiZDsnAQv+lBE0OZS2JQ==";
        })
      ];
      win-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.win-arm64";
--        version = "10.0.8";
--        hash = "sha512-c+mezC2xc56VUv0+ay+706cIYqlAWn2xCT5PSGatxxijEL93VO3ZXCiPUi2TevVxA2qzAjb0LYFBCGXMlEfQNw==";
-+        version = "10.0.9";
-+        hash = "sha512-t4JnuHeXkPXb8CXycJ/JTmM0718OzBTgNi/DOlNMM79I8nihMsf600w69vFsYd5Hp9/Ww3bmXoUvIDGfCyxNPA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-KkHwIjKHdnFALQkRT3Tx7jC682rR7u4btTVExc4aTy1kQnMIgu5spw/OrOMtkJBJagIK8RY33AvI8vQyWa3tIA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-Xr+z+RxQsWtjMzXbDPKVugBOUzLjMBI5oBR4by7og5A9Cq1AMbdyLRwBZbDaNq/MCyJoY5Udt6I3ysd6xtysWA==";
        })
        (fetchNupkg {
          pname = "runtime.win-arm64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-8dKaW07zipCN/afTNbJqHV9cALiN1xj36fHb1wkAFlqN8Euh/41odyuZVc9CtUFYzPIdnxkxBAU3STVQuDuvLw==";
-+        version = "10.0.9";
-+        hash = "sha512-1yUVD2vRUUkj779wDxgeQjXl+1PqgWp85Q0mAYzrS1ew0a9EmFGNufJiJRgJtidgh4I4wAnuu9SfAeGdpr3Dnw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-YLf0gAaQe3CTcFXbvGVo3Q/ycg9XLBfJawq4sr4sH9rMOhB+ffqfD7uRpltwUW3Pmnj4ATmrvDiGIk4rwAevDQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-i0ez+ApppwM+d7Uivo8qrsM9yEuAeqY5LkzSGObQ1JlkTKpt4CUAurJ4tDXaC9sh1NvCSFaHihn5H3sMrnWdYQ==";
        })
      ];
      win-x64 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.win-x64";
--        version = "10.0.8";
--        hash = "sha512-imyB1A1l8k/zBEfnNHUmDsFsbXn/OB/UgJFFipaRLIuJDxoHo9vWs1Qqykff+5B0FCzYDWA5VgKGQ1krXdZ5sA==";
-+        version = "10.0.9";
-+        hash = "sha512-0xGXyM78+EEfXFOVwNfSiN38wj+jHAqdCwGV+2/vKTU2pUZcsOMSxw6UNqRgX152qHshfTcqFmzYfFeulFWV4A==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-2/mVvnQZSbDH8gU6RJsLvoaznvJ6bGowIp+e7Z5RTHANbXvimkUjNGDE40XxqzdNOi41yLcbkNXBI3mpTsVF7Q==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-65dRr1sz42wZhAZq2/ksspndEiefcWlh+52ofZgjnsaBPOWmN1JaiNsqTqDOT+UxqErGdD902TNUxYIs0kvNKA==";
        })
        (fetchNupkg {
          pname = "runtime.win-x64.Microsoft.DotNet.ILCompiler";
--        version = "10.0.8";
--        hash = "sha512-5JjdiUzqvvMpIucy5v2VrXEymndrB7744HFCbDsRG2N0tSrqyd5wjqgJWWMWrU5QOla3yHI6uxnckTnwIkHMDg==";
-+        version = "10.0.9";
-+        hash = "sha512-+1dzYiP2FfMxBPWJOYgyKzggthCyEHF25aOElEmvY52nWigrfOGETvenuB39SNbr6A+Ng9l23ndU7L5EnqCLJQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-liFPUkGA9K7bBR8aux92w5OeccS0ugLWQEAyImL/1aMNvDm8omiWrWB5aktSsPao6HBf+lEasH9ZpO6gxH9yNA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-kZdCpYdvpTNFdaTjWCz5Lk1GIX3l7xR95MSJXsPiHvqXz1lo9EIo38hft/+dtXnmVa8SFeeEOAV3Y6fkY9IIzg==";
        })
      ];
      win-x86 = [
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Crossgen2.win-x86";
--        version = "10.0.8";
--        hash = "sha512-zNHVnCG/iFiPj1B5c+Un/+PLdr1pi/UZ6BeSkOs6OnwuCngK6nqJ57r4RMe6zGnBafwz3yl9XXxQZ/AGFOThrg==";
-+        version = "10.0.9";
-+        hash = "sha512-6ejTRfg0TJilbm2EZUopngMFb5ddLN1jxtf55qEd4idDyRJEHt7Bj47XxUZgNGEheHVZOZx2kCRUMfncdKoFdg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-igBz1OJcF0CQiRWyaOIftIcfCvveuUKtx5erFFTGItdfXVszXxb0/UQRgyXsVVMHLKC+6fJeJ1ClTr6GNzKiqw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-kAOGTUlXJ1BYYjk6Sa7t/5u7NCT73BRFQIXPqZu2Cf4xoHmFJWwDa3XUqDotk/HiIAeUBevEeFb7n1L1rAN79Q==";
        })
      ];
    };
-@@ -165,457 +165,416 @@ let
+@@ -165,452 +165,452 @@ let
      linux-arm = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-arm";
--        version = "10.0.8";
--        hash = "sha512-IUV+7MOJJDRr80trN+Sv8m1mD+c3YyDxu/jNxhMwssQYD88wj6QhPsOhMBxWnQ4nkok1lPa3dZCI0Z1giSAzJg==";
-+        version = "10.0.9";
-+        hash = "sha512-I6Qy9ay9FzFz+iPpoU8ec4SEh/qUBsgVQnkXb7YwPNYKLpsf73wox/EUXMC2jCwqNyCwVsm9HQfjsXYWjVTWSw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-Lmv5+83ANACntwvRW15mTPxiPdVK5TMUFR3iKqWCsMKHr1JdPA5JB01zU1NPzsCzO9rDR3XKFtP5lAHseu/jNg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-47xQznxIkU+o7NTX7mrMBeHKx1PX0M0zaGaA6nMAMWlyMsMupblv549gr0ar177OuREAIFbiAZ12f/PicbSihw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-arm";
--        version = "10.0.8";
--        hash = "sha512-VJ3vPHXkIaBi2UtnqeoP5DsbNYArIObhZVRYbUqhg3tZuV0AzxamTe6fIHg/XKfIgo5/cQmWxAdEe4AQCjCnfA==";
-+        version = "10.0.9";
-+        hash = "sha512-JbbOGMymd1uRUoaO9RNqNDNxcO/wfiOG6QwDn8fMtpWI2xd+Oe1b4dNZAci0l6iivjiS+G0n/Q56iBhDC3D/fA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-BJxyXvEZouZveaWlMFoKg3kG8kDQ3evWkV4Mhzgvz9M+JEwviL0qofWvcprIfTbiUNt6OBexOe0LqVL1DoaQSg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-XxClKbq2h9n0o2pnLI2pbcMWmHbYfml7hFNdYnjFxZEiSEm9MTMqRU8ECX48tHkG1Dzg/cQ/PWKorzoc+/ZCfg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-arm";
--        version = "10.0.8";
--        hash = "sha512-YFMVdsOtApNUykNADb5W8/U/KjLz56zDdyADtlZl05ZBKS8k0WOGup6eIsauMwUPZBWKna0V+Kee60XpARYs2w==";
-+        version = "10.0.9";
-+        hash = "sha512-88zk5JjDJCPyoSLelE3SDUq3IvdzWQWJw21WQxnypIaXuQHEFuMDZ1Ore6i7RMouY9MWuJCEcS03lk0JL1Ah/w==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-CeKSyD+qYscT9uOuPJeXzsQqO8wdOKPjsr6TRI0uD3OXeKfZ++QBywKJfzYMIn5qNNbrKIxoc1+lhVZqMCpdaw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-UU81g4YFW2Q6MLv4DXFV0C1zhAc1cqttqAtFGvFvtZKwlYYw4SZ2VKdOp8ySPHvNOUGUMqDEFa3XRl6dXew6RA==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-KNMxffTuibRTba1jslw6bvUQqRvSm/ePuJoiHfbYlTvQZIckbKeI2GabRPnOtNlwa9a2xQW66V0xaLGv7vGmKQ==";
-+        version = "10.0.9";
-+        hash = "sha512-4CZmtTz42fN9U0q/iqbVA1FvUY5beQobCuK9miMaLpnHD9YacWxWhYvAcYhM1XLR6kuCMVLz/TrhlEpKnvPF1A==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-It0pLBD0rzrGlgf4BsweinDCNnZCsu1KKtmN2cbaZVqA3JB6i/m2SCnrww/plwR7GqZrUPoE7fpBXAoVM1/2YA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-niEn2TTTgyK2ubSdGIFkRCmE0Lb0I7jQY9Baxwomyfq/vwyCUZAzY0QoLrEodIBP+O6aBDazREl376hlpJDJww==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm";
--        version = "10.0.8";
--        hash = "sha512-jsjb/MyXdTCb2B3qql8TTotUmAz8nsnsU1Lb8NpLa9f1lBfb+f7ZYYvv6/nkr2LllW6hoea+UijHSI5Zy8fo6Q==";
-+        version = "10.0.9";
-+        hash = "sha512-QQH/dX5LYmrbLcLynAvC0H7MvsWAR1ay5yjtAI5M/PUPsPiTyC60I/tVCdyQYXjPKgM4FJWWRsdvgo1gp/kBYw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-6qfPYTR9CQpK/6o9+e8Kv8lfnVFYTY7x+PAnvU00+nfSTPnBLjmqZaWwP5O6DIqPj6F8U/651w9lnN1uitISaQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-frShD1p4WRxFM4n9Deo56CxxJcRTu4qX1GIQsqdYn+xGZGOV/lNEzYESwD+CklVMVQEmxwGJunguZMDjz0qvUg==";
        })
      ];
      linux-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-arm64";
--        version = "10.0.8";
--        hash = "sha512-hzgUJpe8qMrTjLAjq+Yzuzb+xzYkZHdj1dE4Q/lML1+LUNnZEG/sKsZ4/Kznd9oSrwIlM35vjQYX4ZBI1dRagw==";
-+        version = "10.0.9";
-+        hash = "sha512-kJiXbxRjkAjazH+ctmkM4WysXgpMR99Ps2hN2oI8WOJ9kkA700BLmNS2mAlNoAVrRGFOfgkrQ7m/XeCj3Xx4ew==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-ojhvqeG+B2wdOPhDonifLvcPUs1Qqs4RvAkWHB8W+FSEHbEeujpsZPM4stdWhyYfSYgwS4Tdhag31yCKsaGOQg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-Dr+Q6HaY17FkgE+d7pUH32Qg9kTwgQxmkOIJtvGPbW5f2YEJo9fympPpuDle6J2Ugc3FXE50Ps8/mtJWKLEA8w==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-arm64";
--        version = "10.0.8";
--        hash = "sha512-riS+tmHmvr1Eq4srbAIPS4t+PmuQV9vV0G808Q3xDsAhHA2XygpvHuv3NJRZTquDyDrB5Ecga4NI6+Sk/4bCGQ==";
-+        version = "10.0.9";
-+        hash = "sha512-euGxy2l/aSt5wbImQKDgUJDjSko+4+oJPKa3oQkXfw4q2TF5BA1lFU7f8zNSFb1XMUU4oXJ44JkPR0+pH8WZdA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-YbzTyrcsd3hAuKfnzJWpshM0aafXYVMYYoWMLzD0OKXFHurQL1beIRCdzn3QWJFc7PYu5opN8KKcBWuYiroNdg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-Ew9Q+zX9icR30U4YemTwv232VgSIWgOCef9UstQMK0e5DM4MdxtWqms4Tl3zgLGUBJ09ODCsjk08ZuSR3cd4gQ==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-arm64";
--        version = "10.0.8";
--        hash = "sha512-yHie172TlKeihK19ZAWZXtu011zxETdrkHaHzzM4O7l5sguMzneLVz4Vzdw6aU8XaS9zLaJlL0OZ9oJdz4MBng==";
-+        version = "10.0.9";
-+        hash = "sha512-KKHaaWDeoezXsj1BeLwxM69GZKE6aFwv81N966STiG2RjkCKb1EMevUk77k0inrgtUDEWYZGdEiZyeS7mK68Tg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-gjHdQG7gLRo3dm0CmTGoLsYRuKY3g8Yo1xhGVrvrm3eFaEuBL9mHxt0/qHKY6Qe9glPqa8yI6i495ohmD9+Y4w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-cY83JPcamX+C63hP3JI7ZC2+zCT4Gl/qBSUb7ORrdkmKaTKwf0B+0OLOqrv8lZBZRJNizE6We98qAny3wmHBKA==";
        })
        (fetchNupkg {
          pname = "runtime.linux-arm64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-5qgBKif3Zc5KIqNULoIl50gaDusoDJSRzrd8DOTEGdog2t/cJMgTXNj4w0fXerPzuW9usM9axFI9Y+Yd/fcxOA==";
-+        version = "10.0.9";
-+        hash = "sha512-kD14znP6p0rGZ7q0/2lHwyAHoWXQtxUc1hDVpixrV9fSIEkJYcn8LvsXNNlGbGZAq0a+nTegFLXBJSTTMw5+Gg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-22zDOId553j1wLn1C6+WYM9NYOpsnhd3t4TAf9PmvjVXrue6UF/epzSR29AYQSFHUHcYXu36lskCxIcWxZ7diw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-TNHJdgdKyQKZm5wg08b42hzDLsVDKRXV/gADPUQROtlp8ZQw6qCZixVkWSq9J50XmgN1dX4qU2cIsQzLZ9nQfA==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm64";
--        version = "10.0.8";
--        hash = "sha512-5MITdny43Jw4izO5MF1s8m9d+Ro4/dVnP5uYnqYwGEQscyaGELMlOkZ6gt9jwq9BvqM/8pBsMgJL/xWDJbP8YQ==";
-+        version = "10.0.9";
-+        hash = "sha512-+ejx2iYt0FngjKQMSkowwAyuO5F2ucim+VL75/oHuuU2Q4XZDWoyBvx566XXbctUF76eNFAWWu8CefYFw+LXKA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-LG+VKRVjQ7iZlR3ho7/1eZVZ2qiJYoE0HdR2EApvPHY34ppK27+mAUsRqcADzvmRSutGEKzVqAbZh9b5WY/8KQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-wzJQfYVF85C3PWtUegOKOe3HVE87LlcX0rN/7y2n/G5iixxC0SmuUij1ea2b9M2au2VuI7lTrOShkMlraUvgXA==";
        })
      ];
      linux-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-x64";
--        version = "10.0.8";
--        hash = "sha512-p4HjGhEhYP3A7Bm4YWYUWbrMsZIJwr5MzprNkRiYs23nMI3AVNoWSkvPA6HbVFcjYLHRNcfVT1kPwfrQye8BvA==";
-+        version = "10.0.9";
-+        hash = "sha512-o7SZ4gPlt0o+A4RnNRCjWM1zonHw5fJDr9wHT0qHyUD+56vkztBh9WG3+Sv3Xexrq7lzNquNcQutQgICPM8Z7Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-h73OQVRs+Ay9kWrhAYpTRn4yMyC8nfA70aZ8/PwFXp9O1/DWZJ1MlTCBmVjx+Sj2LAxxgsd/G/TeyAoXPkIubQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-6AFRIb+J354hGOarw6VQ1pnXS+YT0lW4MHKFsOV/GdBQUqbIuv9YLADWMtICNk18kqjzrwOKimG/Dkn14KSiEA==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-x64";
--        version = "10.0.8";
--        hash = "sha512-TNvc5kidsZI73fHP5dByJI8Es4/xFIxjUgSS1Yui75H3q2QaBJg27pu7YYwCHom3o7I0FSKwWwN8HLH6+kumFg==";
-+        version = "10.0.9";
-+        hash = "sha512-K5gN4yG7bbUoebzQGotEaGydacr7SSb9djCKQa7Z5tWjfssAv7cV4+MLB/zNKDwRXHP35QeNBAYd13/5O5xLig==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-4xPcgSqKvOTxIdDI13lLD1VRLx0NmkLypyo5D/JiwE+2kAeHQ8UkePaUl7DvKY/lBfUPZe1kTXfg3SAGixa05A==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-YH6nWs2t/qmUttuKG6vs+AD1Zi9tvbaMtSAspA3LGb1ss1tNkNSX9BZ8GQcHi8yK33L1ErULxujezE+Jlq6F8w==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-x64";
--        version = "10.0.8";
--        hash = "sha512-DAbtdRyMCku5H8sO0rV7Fx+K49LXzlkmdcmi5WcD/taznl9OEcHKLy15WXJAQkbx57ibbJ35A8D800sOAhvqwQ==";
-+        version = "10.0.9";
-+        hash = "sha512-mp5LNTyV+/6HhOF/TpLSb80GT1QXSjTcJGopjdDnpVHEwg6Y1jrNpO4ql1qWTI5GdqajHpFH1JkKNrhsrf5VeA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-rONsf1CL1LudPVWGETZGgpj24qCwk2EAWnqWz/7j0O8See6scf8qIq6UW7l8GbDite7Tk/lxdviasIc0uGgf/A==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-kKd/sxnzRZuFFR1a/dmUzJ499/u3LcJL5tZJKMuqPAZ5XZyCoHyscNYvIFL7R8PA2v4DKLI8wZM7Obbe7qMoLQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-x64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-Q1FX7O7NG1nrLZRtqwTnFy/DQ2a4GRvi/KX2qjo7ScOt5lT47zx4cDlp+RZI/9BGWKjPNI6iC8ucRml5JdmX3Q==";
-+        version = "10.0.9";
-+        hash = "sha512-vXYfxVENbn9MM2LtGHIIbFA94DMX5bLEjPJS4+9qeIkOVoela1+v9u0/29FYxJOiSyJJqhNX/oViL9WK27n4xQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-d0F3uDzq3Ryg/aHBa1nQ77YgW685Z02u225+r4LIROdY1jxU7WGNu21XnWGEkqmweIfPesmY0ID8M8JJM+iiRg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-QPDQRCpjJCpYLzndx+9MzWEYHxQm2ZB6CQOb6LO+//bOKgMg7SuAUiGdl5xyhuX/Luq+UeleFLvyetc6aFcqdw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64";
--        version = "10.0.8";
--        hash = "sha512-airwSV6GYTr1CCbm0ckrA7Tw/mPFaikpkIjQsQ2lHSBZkxDYQapVbZUSy2HW28idWMczY/6DNBpukZ+4aM+3JA==";
-+        version = "10.0.9";
-+        hash = "sha512-h8iJgGNLWVypldVPa6IPweKvdoryehrwJjW0Iu2OiqmySUuUqn4/m0/oDJFDuC2x+NkwfOlVUEArhuU2baoBhg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-q72+P/5K/etIJ7i44gfUlVZ8HdDLQmZM3jpUB4g99j//go9aoCG8SoejTvK4+ADG+K5yIUTKokQxHgpQ6GnZLQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-b5Npf6yAU6RHtAlY4voHkqaCsrDHifFpca359TA2Y79aYZmblPZwR24XQreurUsQi0Avy93ovXwdEk60C5ZSdg==";
        })
      ];
      linux-musl-arm = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-arm";
--        version = "10.0.8";
--        hash = "sha512-f456nLQPCZdank1hFJ9Ms2PjCTHrb2P3ujP3KoIPEB+UomqgbZmoNMcIcaPuWunOuAinJI7Z+2V4EZqo32poFQ==";
-+        version = "10.0.9";
-+        hash = "sha512-Eyakl7XlhRG3JV1Qtvhtz/PvdEYTaNTaoyMTRCOZ4kFEjgGJfPGIuocbyN8c7LdXvkW+ByQMRt1Zrv9BPqIr4w==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-P2++Mp5MRKsbdEz0ASwZBTgNxGIkpqw4ZUtkLmtrgYBssE3k9zAXmWym7Cxxh/tNMLjts0pW4GmAlUOF88Fezw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-842ypnFU2jDI+5E4jc5fE7Nocleh27X7POVOW8NVAGJFxHZPIkaRmyOV1bc7Pjb29fxeXvBDSlVYjRMvQFB4qw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-musl-arm";
--        version = "10.0.8";
--        hash = "sha512-NV8n8/HhgYcyEVxrGoJp4Zr06nVReMeRP7/813A8oLQzJ2/VMqTk3FlFIEnAYaGcMQ59u7NnsvPmXL3M5hFdTg==";
-+        version = "10.0.9";
-+        hash = "sha512-PFzdcirYlGtt8PF1P+llv30AEyM3UiVZs78HGwk15UFdSFWvzmzgDBb22x+453Jm/jZblZ0xBx6Ad9ooc/o/bw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-/DENzVfc/S4AQR3uzbfjOaKlCnFuc6VSfJ+6gn6gOvLBaJUZkY8AFk23wy3EG+pWoRG3vOw5JTcSmdfy4wLZlg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-/QJQLd+YM0whp6moD75Ka6YKbmq3o78xU2d3jfGoyKOqfNvlxoyQPqWIoXonhm5JwxBvaYJgNOsaM64JXeytpg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-musl-arm";
--        version = "10.0.8";
--        hash = "sha512-uH/Tz9QQu+nfsYCpI9C0/eMUrY27j2NBAVOXgCXXYzHVnlimlsSa1LCS3I+ICSJ0u4h4VGnRBXvL/7pLXE4AcQ==";
-+        version = "10.0.9";
-+        hash = "sha512-T7xrIGgBeF3dTKf3hnDgYBchs3A3h9BYaGqiRsFqqPWC4O67zL0xZALcc22nrqpSCIt2t20Yp6U/m/GOQOkOjg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-ffSHBDXQWHJgdwVr/RXGN14oWzi8/X3SHBInJ3R7manAbvYIZci/4I/27AgKgClpeeEbVhvQLLGGsg3gwwUw9g==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-F7A1NW1qoZbAjDZXvEzP8zWUPpIAu4+Pq+5p7cyP5QpRj1vc9nc1N3tRlrUQF7QnwiIxzLWEl8IXycmvGrt3XQ==";
        })
        (fetchNupkg {
          pname = "runtime.linux-musl-arm.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-2ao34NfylyQTAsK8t3rnAC8gcs4mPxyZm95Ilke0uMU74nio2YHqp9HOdccJIoS4YOhb43mly9nUH7+0PORNCw==";
-+        version = "10.0.9";
-+        hash = "sha512-C+mWSHEig6fc93QZvEOyyVNJAwRff8Hab1aa/FPXk7UPDTu1Aa607Q+L00q7KBMjSzyT9wS/3EPHpNWf/lKLKQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-MApSYkGqzNYA5S52PAqJ+ZHy2re/aXG40VILlRDHR+iPW2dsbkIYnU+lr9yNJzHR5R5QWabkGFayMv6S1/3G9Q==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-7XlpOW9w8z5uJDlydfXWXSfCpbd3QDxYU6fqGbjPHIOWlD+xM5k8NW7NSIQhrMt1yERK0lFynn1euaigmYOBhQ==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-arm";
--        version = "10.0.8";
--        hash = "sha512-psq+56x4fcdSiVDrOSguvyo2Ho36tff+XT2w3NOQ/nhHrvLINSBOp9DzybXTBpn9iTbFyqHuWQ7kWh/0i/G/5w==";
-+        version = "10.0.9";
-+        hash = "sha512-EKV16pqUBpqbCeSd19tUzZYKBRp07b12C4rGOzxDj5vpva5+0o4oI6gpQ4PNrPStxAvLkCn+lW4V5t2dNRRPSw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-3g+TIZdlRu0q8LysEyMfysFgwdl64/7PlJm4sJtpPTeuj/H9p/5jjNv2ZWSC6aeS1GvLkNiTx1uvi8goegnIHA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-CMCcK/N4kq3KH5k/XeVzk6Hp38WvTFtKo6/pxmbihbOz2GiWe5jxAgHqsT5GC31nd83nFKUNyFIERFuMs0ZvXw==";
        })
      ];
      linux-musl-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-arm64";
--        version = "10.0.8";
--        hash = "sha512-IC6Cvafvq3lY1og8QjrCk8gjggrmYzqGyDMxwZP1xpcfg7jQJoSWPP5kmJJfW8NsbyXwCY10Gr/vmbQSdI1Yzw==";
-+        version = "10.0.9";
-+        hash = "sha512-YY+OakLhZvbVDKZbkRPQghLjCO8CYk++BMmaUkQDBuQKA1YVX0rs2Ku7ywGkDjlSnaJ0y72YlN+oKbl1BFrD9Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-lq9MTTn6lEggJ8mDssvdPHv+ucCoiIRWsHnG08vd3awZRz7hYDGR316ErjMNuMR4zHXZbV/RGaR43piBuL2YGA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-kfOT+cK+Bn/NI3gg2n6osjWCzyANfbkqSty2jqjPRE2nwvAi2qECZwPEIwQzORVZpUZwPALiI+J2me2Ka+EIWg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-musl-arm64";
--        version = "10.0.8";
--        hash = "sha512-1b3lfJzLH3atQrh2/P5ADd9u29dOt3tiuzfwGAydHJ0mCbfOG5fElC5WD3/iiwkrxKJebx8ilgfzSwM6OM/e9g==";
-+        version = "10.0.9";
-+        hash = "sha512-/ceVrpSp17DdHQSE+uQOJsptb2ffZhKRecc1xzr30TtCAsp/BQme6gch52wgJzZQYOVHvnIf9YntJCCJz+Dg7Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-9/vesepyIPjLIY0LbP8DLAt1S/UKFPEihEIj22IRRPIRw61uHqtPXDloV/q5Hkq+JzEvM0NEdC2+K7mhWv5NCw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-BlinsBWGXyaf/N96derK9RJ2qeu4F/GdNlpOc+csxMAzYKPXLbiXI3gIPQH/Rx6u7JDGzqIySCuorySTSLA4Cg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-musl-arm64";
--        version = "10.0.8";
--        hash = "sha512-yR1lfM0ZeSOmI80HRySy+8Wa0X/79TZ/9gqvjMjibxdhf+pjijn7yPCW7/IRtimGHcjYm4qFmsCMKoMa+RYFoA==";
-+        version = "10.0.9";
-+        hash = "sha512-kmCiv1PQSwbIZSrTzBDTr7qoDLZkwUEaIwKh6Rr1MBv73jK84K10LXZzFeh30oG/Hs8oS2Ei0sV/z6XYQNkFMQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-9Uq4uGjV5JxSB8VxQq5gxCGkUpcxPb1o/Aj8m3RYj4xbUIh/aDSor31rzeUj55CoVcn/Kf7ohEjdEHJ5ql05MA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-pT9M9Dfi5ZMUkfw/dLvJKgpFljvC/HJt6t/tsK9PCpZNaTYJ2IAVW3lZeZjC1GCmgYC1yljsfRwgrykGk72Gmw==";
        })
        (fetchNupkg {
          pname = "runtime.linux-musl-arm64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-uqwoRJflVDwj1Z4bMJ1gfzFqxC6WWvKII75EKyAoAWhrzvzZpE0ERmeYIhneQIUs72XgxxV2nLjELUthVwTQcw==";
-+        version = "10.0.9";
-+        hash = "sha512-/Hb7qBv5SYSt/sSCv3hrZOz2Lk3mPhbNrm53A2Xceog86Kv6Mb8G3tg5zjMse/L5XT0hjMzzdMe5zfLslv804g==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-HmujtEOwQ8rUdz5IA6lKobfdkeTQk4NBpH3WF4JmCzQiJ7q+FbOntqK3TMp0jofm0ARbH1k0N9NKj1tOIPfs/g==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-l2WkyuvhPAOycC03QAxY1LiLuPXQ0+AXDFaIdqyaXCB3JZ3T6+0v2Tk339zMj+xesvrK/IALrusTusCI8hbVEA==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-arm64";
--        version = "10.0.8";
--        hash = "sha512-VFqimfrmSsdkD9iY8SZ4+6kLj/jwSDpdrPL5/s//zvEWQ0oxYPu64fOBJMXCyh8ZPiu2rlnlSCSzHqod9SYEgw==";
-+        version = "10.0.9";
-+        hash = "sha512-rwSCK2qACEhONejs/902VAbGK3nDbsRruTFqcBU2dWHQNBdwRDestEmUNBhXNHhmIVHcD0Z4T1QfmkbWb4fsIg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-4XTkXjSpxSmfsAq4bDHhSR7M1njC1ue7f+wcOlS3VXMtA1flkIFgy5Sm90TvmTqcA9HP/a/1mKKFcavqgWsadA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-+o5ZCDbyvrFCF9XQGFMMEXtFZszAsggpq1l26+OKt9k4A4Js0dORW0MEs23aBx+yWCbADTM0df1e3qGuIY53jg==";
        })
      ];
      linux-musl-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.linux-musl-x64";
--        version = "10.0.8";
--        hash = "sha512-DdEVs4sQUmirRPTzMVxF4Stg8JpaDIoAI9i9CJo53DiCbSH2/WymjA3uK03AjUwzkbNsOSnNXeN/fmuEWXKggQ==";
-+        version = "10.0.9";
-+        hash = "sha512-APNXdyFweOEB/Tv2NOnOOaqz+vxaBzvJxbc7/P1zThc6n5PLHERu7caLTD34Wqt056d/Vq0BK4+GiP7ByCSKNw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-0nnJLR+cYzOEufvCsbvVWS5THmeto3QSVRLsqT9acjWqSOsVSME9igsX+rfMTtHwe3AkMAI/hv1KA5ibVX7f3Q==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-juedEPxXqrLoppfMScKFHG9YAm9R1ieCtIndfXXqfi4qdSNGaeh9jRh4cGeCyDTfZmQfZqcOLB3RfYQzVSOCNA==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.linux-musl-x64";
--        version = "10.0.8";
--        hash = "sha512-tixfgcS67cNHzitWskw7Zoq34yXIDjYkqbtogXI+uDarCyNmKcOtUUIoEnQgvFPaIQIT3S6bddUGAuXC+0nxGQ==";
-+        version = "10.0.9";
-+        hash = "sha512-XM4yHVQAzj+DM/sZ2u96O4joEEmImVb0ikGAKiS+MDjvzxOIp6yG6tu285AOsfBFJQWK9ZcsF0aW/lx5cXFNTQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-fpPf42QaeHZvxz/UUKK9qxh/+X5aa+t2T1nLQ/BauV/oLIB/SFGJBMjATI1W1eWny42ecTSc7Gv9/kf9jA00zg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-NwLRLw0JQYLsk4oCdb2vg7mwP4VETZZ1nlPqHkLWTweJc6ARaGsVQLFq/HVyY6T53+VgjcQhsL8T4af5CSAyQw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.linux-musl-x64";
--        version = "10.0.8";
--        hash = "sha512-x+ccA8ooQZMnSgkfyuMvKq9fMw8HlLtS0DFQpKswLpb8CNvwy3TXRQkbnryqE2JE3lmCBFnIzyjWnhiRiMrSfA==";
-+        version = "10.0.9";
-+        hash = "sha512-Jf7D/khHnHxvcq+TbDFQL2iHtZCxO2NqPi9/tFX8WV7pPa4ApUqvyHR+ivRKlPniK1tFa0x1azkbPq8TUfdIRw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-7evuz2vNT26QtSOrb6cQox0Wt0flHz2Wh5gM184coNP5jSO6QovK+DndSubspM16rV4HwCwC3QF7J+zaZoIIGg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-dhiwitI6LdiQzgT6Pvw8xPqWKvBntOlO3pdegptEUnvuRvZ1U6ozMjfqYhFouHPHI4TGvjrEfXI9EW0VL4KQbA==";
        })
        (fetchNupkg {
          pname = "runtime.linux-musl-x64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-t8Eq4jUPg4iamRRpfd9sYFiOFwGdEkCRiKUZ4CJNpiiB/rJ1kqyLQJC6MoEyNYM+bzmq67izn45w8eZQxmJ0/g==";
-+        version = "10.0.9";
-+        hash = "sha512-Z/dN+QsM4JhM2gZpNim7v1T32mLOJ8Ao6Mo9V58rrpnLGTVwRGDCmGkyg184qg+A254/Y+3FwdjP64gMX++HzQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-h0tHbJU0x63+AnO9cCbqhNSTlOMk3dLiFAHphyDtkNftCvWgeET2rMX1zXQBWQwz5FntPmG7dSIEWg4Ut8rGYw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-6t0FIDuT+z1lN+odmKMz9PUnXewSIu1yTrO58D/fAHLMWYcYJAVkFhckB7XignlJJMO1glX5Cx8e+VeK4KGw+A==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.linux-musl-x64";
--        version = "10.0.8";
--        hash = "sha512-042DX+ETG7KS+su9jOnm6HsTnblHPK7NQDL9UEbY088wo9DUkLdUaIz8FUkFrGVCmg8piRQ5hf+CynVm0sPCSw==";
-+        version = "10.0.9";
-+        hash = "sha512-Y7B1SSEHJrfUQ8KtMwFrJfiL24ptFE7SbBy42sM++Z7MG2C8lw3gH3G+tvUAvfUXyOiW8pqeJes66OAdgVYBIA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-sTsPSr842hTtq2C/MKQS042QOBcGIqK/PwNiFxjtaqSOfTRL19wkJSVs/EU5t58vzvlbKMd8AF6a5k99eZUaIw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-BJegJPSYpQI0aGB9OpiKxNnYXR014Sfet7pH4UTS67wBKm6n7905vZglO2Ywa9mwUSssvYPSX5b5+XqmbL4tcw==";
        })
      ];
      osx-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.osx-arm64";
--        version = "10.0.8";
--        hash = "sha512-J67/wX1yjJYGUXHGCO7zKLAWB9NtTVkysSWExDeGsXp2ytsKi32AxSafayDAGp2NmDvB2UJ7Un9TOtbQ5GWrUQ==";
-+        version = "10.0.9";
-+        hash = "sha512-uJTCSZo0796fS55rgWDj9iU8t3qaFC1JGi8W4PpegDogbfiOLafh86UFqbsimo+TeMJvhS2qRB6H5HI83TQV7Q==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-rTyL3lw2ZL1vpbsSzptP4qLDiIJtolSB3oszZKkAcVSxTvP0Bq9a0tgod+TUkmX23TiB3mL1VyqyXVF8NR1KRg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-7WM98tSzleNfsYOdLvpc2rfGoa84zMBkniev7OZj8ncLtiBoil5Qx94CUJbRxbQFZW8j3SJBSg9s8mOhpHYg1A==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.osx-arm64";
--        version = "10.0.8";
--        hash = "sha512-3S3pcCTbdRqXbNusHcOGoXTRe9U9oAEuICKxyCUV6GSVGxwWaS/DiDD/H/NH4qNe7FXuqZM7acx96wzgg19uKA==";
-+        version = "10.0.9";
-+        hash = "sha512-Mcnbuj713Fbbhq7oq9ZiEZA72SkgMPMNRHXbmoUXGEVcD9XTRwDtmVncxVS1J724/sNfbUaJGha3I1qHn6+QEQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-jL9lrxKrSgjqNxETbwOW6hsTqdaRA5o5qkekAtHL6L9u3QeEJpjGJC+c0nUhnYG/eAwZ2WxvQmD67RlIio9dbw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-dDUuS+2sJc9tmVv7N4nNlhVYEOJEWa55UObVQf8WyW4eOZAX45yGbPadUPfHR2TKak4Uc/QX/cgMYlmp4cg9LQ==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.osx-arm64";
--        version = "10.0.8";
--        hash = "sha512-StuqQKnYTVCKlxGc/wRiTmDWIPKFdkR/m5L31RKmw7NoUS2ueTWvBGcIxbSJ2MG6VKWB5wqpAD+yqJCaaNhsMA==";
-+        version = "10.0.9";
-+        hash = "sha512-MAiK8UM5rnWWls1js5dFtuGfCg8BYjq0wn+954v0tiub3SoBAhSVF778JOFCXeSqAAyNxABHIVcQO4k64WxUWg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-sT0KbIvmMRU0RaAKq44xzTIbva+egNuCzau5YfYY3Pliu1amV1RHnzO91zKQuAMTmSw2IwQyhZBCOmF8R9ABBA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-gx+7kVwc8ss60jqk/z1t1YEbyCgjejVy+f4CX5uZLbOCYgqTuY2Yhyp+A3kSvlzXT9dYgRGQsR09tmldG16LYg==";
        })
        (fetchNupkg {
          pname = "runtime.osx-arm64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-Sgrh/Ud52Xbh1Uxu6bWVmgu1qrQzyQMWE8/nYamjiJEvwO/PGiLxARtORyhMFTSrzgTN1l5EqibdNh1Cr4+74A==";
-+        version = "10.0.9";
-+        hash = "sha512-PEq4RRyAotxO87nL93vLgliuwC8ujcaG6wN3AT2CjiH55iNYCrBoDE97gAsMz4E/pU1wsB6NEv2iT+UGftid+g==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-mMy4VK39Aa1d5vjyRcB+rjOF3KmtYSbGVqHp2HjaU1ILtyUFPACNbL2wxhh4EeJwsYR3bqO/SjqYoPTTztJpZg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-1w0TVsCXHYh7F1/gw+kKLtCiIMe4UaqG+z/LHZ/BfbduTdfObvduPrCpVdPVxBX3hqVc+fu6P+HSoE1sFkkyDw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64";
--        version = "10.0.8";
--        hash = "sha512-dOrEDACkshAh3lnF8CgWzkqk636eX5PAv2JBhnfmqHZJiaOsAI1KxmAs8toVShTFxxmJYmW+XeANKqdyQBtkSg==";
-+        version = "10.0.9";
-+        hash = "sha512-h1v7FDuCvpwKkf8K+dBYAoVfH23bQFZ+ZGYSQ1FtjpgUT+I72zhAa4BSCLKPKRrO5XyyLQYwXrJ5Pl4j2qlaCw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-6fAXC5Ei5R7V5vzWTzYldfMSe7vdleh9zjN4SzlY1gFn7DyV93RBHYNtxTK/nK+UsyT0pqNEYuLDrayIxtDnYA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-HzNyLAng3UKdxZQYWRWSl8soP6eEKV/qgsFY1kopm360+a+9o1x4p45DLywWK/VyoIYx1vI/SmwTtJzLD1EhzA==";
        })
      ];
      osx-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.osx-x64";
--        version = "10.0.8";
--        hash = "sha512-CaZbXCxBP1vRSvXxiDC06ioZNLii+1qmDvAcw9x3o3MctJaTw29HFR3dcOh34HQDE7WcxIF601JD+6ECiP/wYw==";
-+        version = "10.0.9";
-+        hash = "sha512-4xi/0rYDHw7BTTNG5qFG1t+j0yJgKapNAnqVU6CITNSntp9YSmowpbHCEDt3R2SQKwv+13UiLTEqa9oXY1iUeg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-dQjz4BoZVg0FgRIJlASPN+xFYNFEQgMOyZBCfy3WnQQ25sWvO3EY/0ghcrz63NGOOf4pZzhv+ORmfNHOZf9/CQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-CpGRxZBZl/LNFIe11nzjykXJSGIbLWoZGCOn65IC0NhjvfmrTxk+TzfqkeodBNf+kJvqW2hTL1lTreqQbOvKrw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.osx-x64";
--        version = "10.0.8";
--        hash = "sha512-XXpeRZIy+BF8VawZvXva/Vr5RyFsxHu02NABrsDb26TUmjHbAvwegir76EHJc5+PE8yOs9lbTc25EMzvy2G2Ag==";
-+        version = "10.0.9";
-+        hash = "sha512-d5M6A+y8F/Wr2ygrz6UeSuk6iHLTcjWmtV/dKhBu9nwX6BpSRVmOBxF1Gm11BeDljfBbWgrC6mJ9RNDHweQUNA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-X1OVu+khvi00Q5MhUnXtdK0c2qogQh/Z8b823gIqWdnaK07bldBN4OzVnbzIqujBde0zfobtb1UN08lPXympUA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-WZidOMO34FwcS7xhA011/0IM18ogz0S0XJ1GYtdCY/MPV2uoOQYYyNQvovG8ZtB53Pj6uJu+kB50MaHQMTeyDw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.osx-x64";
--        version = "10.0.8";
--        hash = "sha512-pyDnS9j4ibCSSYmqRGIYPZ0YC+btqRB/MloOZW2oWM7m1Tc3nz226FZObkVdVez9YTwcVcCh7o6VfNJD7ps1mQ==";
-+        version = "10.0.9";
-+        hash = "sha512-lgsdY20SoOhAg6cMvoT5jArQ1ojaTxbbglhoMkvlcs9iF9OD/4WQ5pFD5IU22AHF2L1VOHvEqFpMDaXe2sdoBA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-+R4FLjcOxf6eLSu63UZE3HmUjIW7CH06cvmKzGcQJqq5OGCNK8JvUsFE8/3e+Hkc2kh0xE9tseS+OMJgYtoYOw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-QDozJWDVUn7rVBDvivPwTdFdhxEKNVhJzZaz4HSJyemWznHnn748eBLmix3+oBB2/PCz/IOs65NjNHmxDskEzg==";
        })
        (fetchNupkg {
          pname = "runtime.osx-x64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-Aaotx7E7JvD727QOqpvzNDgyrZ5hGJKmIWjJ8Mxezm8aQbNZbSqcMgy4qYaud4dHwR20gi2QleBWJbDR2dPkuw==";
-+        version = "10.0.9";
-+        hash = "sha512-MN4etKupFdMvsyv/uhuNoqRtsXo2Usx6J620K7/BjuFBNa6zgvIU8Twtdca/T+nXv4UHekuxnAWPfi/qDrmeXw==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-RrFHAtC7aMzZfsR9yplzGghvWgdiWwSe2Z6cYW1eRSH1eaI8IgnTfFhImh/g0WPRSN7NO9jAbculHUD4oN6CLQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-ShfUL3M0QNa/BmXlibiUWFYcPX3PhZ+Ge3647pCwDVbPk7gcg0DWhTiFoU1+Xk92XATYBQdJu0n4r0B7J6vr5g==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.osx-x64";
--        version = "10.0.8";
--        hash = "sha512-s4E1DoGP+x+Ec80VoG1rqY89Uyf9E9kGS/lV86TRfGqzPLGVBCslBkL2KKwK5lIg5tJ8OKC9HjRZnj8BiGwe1g==";
-+        version = "10.0.9";
-+        hash = "sha512-DkugBPA3r3XZ5ZckKBTyJbHinyq2aSGEIYwbrzV/5QchAblS01QuRwp1Ti2V3nkxeHRi91nznbEUsYLgEJ2CgQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-55D8bJbUr4+6XaFTAJwxGuXlSEhfWacs9XcTkC62G281Uow/G4vck0fxV7SfiQkBBGHoCojdsnWrYSvlCBJNJQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-ZgyxosAXTjkgsdoHgDbTIiwgQ/7wgsHdIzxKryFRHZfMU40gsCdlpWoRQWPOaRvHhnPpuRxOaQh3PdXBIcp1Bg==";
        })
      ];
      win-arm64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.win-arm64";
--        version = "10.0.8";
--        hash = "sha512-2PGJJE/fLUlRRzpBtKoDtOFKhscJr3keit1Gx68UbpzFxMA03vwyMGBO97rTMr5tfrGDLOhNVWeYPvGhOgi9fQ==";
-+        version = "10.0.9";
-+        hash = "sha512-7yOxx9oua8sQI9tU1UpxesK743Ed0K64G5kCDuxzXpApc10OxyrzcZjMqqSIhNQ+9n0x1dg7bnYR1Th9DbgBeA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-d8wsGl6/ky+iPXXbt5PI+1G8JX7Bz5ZAcIElHlhiMsM5hzCwnEjGWfgLooRc8TaMPpSB1n+tnqLrvkkiidgOqA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-C7DeoYqRuQHwm//bDKdC4CT7pUStvaKihawt2Or59TANdp52d1fMC+yYOeJQ0mE+6dyJTqHlrBFd1IGl1SanLg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.win-arm64";
--        version = "10.0.8";
--        hash = "sha512-dXQ+rq6SWqojHAHqHswlkF57A5+dobsSFID6/K60s3S4BP2SlEc14Lcbu4xR4Kc3o+PnlKUVYw5n75BTYtekfg==";
-+        version = "10.0.9";
-+        hash = "sha512-YGePjui42vW7XS4WYM1yBsSJO7Y4kpiAO/See1/N/khhSbJE0LNOCgBq/+bVCQe/maFrPAsE8Cr12/a0k2vgSA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-k8idppU/2PjuWd2tu1XSdu8+LVHh51wvcmoBkfNsi9S25GUc3IDdqbSA1xYujo06i1PKxuZuFc3rereRP6SuHg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-O3pcp2+maNxlf3VblTTdR2NhgTwt+hzzxkE5tZD6DzH/wldYUsCtkDM3SGYG5Ntjg/erSa8XK5KCg/oDA7QOKg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.win-arm64";
--        version = "10.0.8";
--        hash = "sha512-kKN9O6ouUivXmUZqSGX+oRNWNXyptu/OVBtIL55M2DMaI0Nx2cyjk5stWgzLMKc7QAXESU9XWcgNuSe63Qoxtw==";
-+        version = "10.0.9";
-+        hash = "sha512-T67jAZdMxlud1Jnvqtqtivw9b9nBsxGFH7nK2pMyvtsIzY30GRuXtcmefNlhcy5tgbpbIQZvB6OFLtXELxZGFA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-vrYBDLGltQrZMJWtbvAFQBeYujFs/Brpp+xDZItgOVagbwx05jUefqJrg30PcxjPt098q+pEWk7aLtA/Ty258A==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-D56CcQ4l+iRDxXiwX1D0+2iZQenG16YWN+hU5BXL7GnGnYHX+5kG4ltMAWoegiGmesuFsthopnTQ5UTmtjlTbQ==";
        })
        (fetchNupkg {
          pname = "runtime.win-arm64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-/QfYtqQjMbrfFUhkAyyDXtWW6POUtDt3pzOMz3L2ELTTwBDsB069ZGwjNDE4Pj4BIPmXwTJ4xE8zLVLut6fS/A==";
-+        version = "10.0.9";
-+        hash = "sha512-aorMP1CaVKXlgURfCLUozhrkZZLnqtZcnyqcUCFDJMd2zl/kqjs0UlwNBLVrHLOU6HysLzXT/+ZNXAQTy6sIng==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-53kUyhDQiE9I8ZDbtpVxLc6lDUQ6SqMkSUn++jeneKeLdR0Xhx7TnzB+NwLdjOVcWEeBVJViLunqp6Ij4HwsYw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-pn0AyLXyv24JZTnUA2L7Ccmtb0kI2NxINp5pAWP9VseJ3wL5l5KO2uHOwnqsDs0vt1sb67BvMpXcLXvwkgDAAQ==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-arm64";
--        version = "10.0.8";
--        hash = "sha512-/mNnecl1zw75L+RR4U6vZ1aKXpNjk09UfWlq9FT770VMimtVLhXlHyf9P1G5kTuLQayxhWPG+6KlPfaxv3jbAg==";
-+        version = "10.0.9";
-+        hash = "sha512-G6Xqdu0+JdYnNIz8CzAq6SNqt0Ux5rixZ6DJb8J/FjKXlmznkpB0YkP4lWWuv6bHWzuoHLt5ouJS59pPzjGnpg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-uJ7PTAL7HBslM0w+JvoIRZcVsCDHTEder6FaYchvyhmmU1ilGCbRDZjHMWgHdTt8txG0Pa5bCst39S5nAe6RMw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-XWbZ6W6b5uMxZc6pDphJhyx/YeweP916btxXq3HMFbPh/XFN5ag47p2KBIv2hKtKggknV74tVUtCcwBFIjm1gQ==";
        })
      ];
      win-x64 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.win-x64";
--        version = "10.0.8";
--        hash = "sha512-o/gqEv5laFihSLfRgruIdyzAAKViqSmYKozJK7YzGEzfkbRGDbm5cCI0k//B27O4om3EX7pY2P9EpVw1CPrfpw==";
-+        version = "10.0.9";
-+        hash = "sha512-OXojsmDfMeUljicGWrc0IPGebgFoOYlSf7P2h18Zj5yX5iV6+YhxQLayXaAb1UqMPGm1XQYG4FwG00G9wt6LBg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-CNtglGAP/SKABSb4xfF6E0NCIcRyiYcQHcrTcEqTQUwMhBAKQAE6VKI0cSBDxK4KZ4q6kdSMi+U9VqbtEN8A5w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-b0NTYEelY4q6cOzChDhPvX1Y9OeqB4WPDzY4HDmz5PhiBK0hYxFFbhSn1UbM8TRXe9inC28C9wSBf8cj7kGLRw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.win-x64";
--        version = "10.0.8";
--        hash = "sha512-sOaoHQfZUtOcLpjskzwdX5d9Lf293K8wdIqFbO1gsTm4+bkFNmOm6Az2HVVw31rxqjswhlIcmhmrJaSbWafiBg==";
-+        version = "10.0.9";
-+        hash = "sha512-TLv+2vBDVPZt9DKVz041hBwvfZdxgAfoR1yVQNK4nU1W0V6lfA+WZFeoDwHQB+PzWvug5TtnOHH8SMbQhUbmIQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-D16SlkHg+PLAlOas6xJY+AgrwTtNXZUiiQ63oRhHcpSML1rZy1qhQ48QFxL4JxIIIEKwuEkjdM4sR713v00tng==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-CJ7Ugk1EjhHFGiMSkMv0y1k+GDxUcNG+cC3nT3Lz8Pc1jqajTS2r2uigkFqcAwef45/iUZ4iVEcHbgA8oYYVrw==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.win-x64";
--        version = "10.0.8";
--        hash = "sha512-IJsdsMngU8E367VanwCLLjNxRg88VuYMs4S2HAtZQaltPm+M2OJTgZ308M1Le6H8Fn572usNLCGdqHphUFs0bg==";
-+        version = "10.0.9";
-+        hash = "sha512-7+eRiwAdwezqdMUai0mepMBWRYwGVodYb6Dve6tk5kY9s5pOk1giPurPvRKn7jjpczUPayeruGakZN2bFd2byQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-glZLNFOtJCPTyF0Eh7U7Sn+cbwvKJMZVmGWTHKaUcjdIYWE78E2GJ4G4n3EewhG/ReOtSesgQqfOn6rrgBldvw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-pVJPfHRe/QYZBI2L7KOjdVaYMVrJITc55/cxxN500Rv9ODM+s4nAm7XITDPmU8Cv/nseJUPG4uIGd/ugD6fN+Q==";
        })
        (fetchNupkg {
          pname = "runtime.win-x64.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-5j+Bpqqpo0mnqclZBw8ZtKcKecucvIuQuNeytYToi8nf6oFVsdGv4uyDBZyYvgnyTu0+SaCt2LxZ7rOflqt1jA==";
-+        version = "10.0.9";
-+        hash = "sha512-A40fewboaNJYVc9risXgyEd43buI1tTNBh22ltEiasBgvZpFepOsA69+k/GqgBvEHkm9MZTUcEvNYDv+tHXzDQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-2NQXwyay1NP0sXzaaK+UJZZg7VVLAWuWXyp1hzl1WirnbKnUKsAkdxDPJ3JuJvqVs1qlBJY0yVpSvUvr/B7H1w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-c5efK4VIdy5FjfTunql0x3fYzS2iXtVlfKVh2nKbadzJS86LPKs3P7CIv73EJZNR3a7RmYBJ5kUxGmx70zg00w==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64";
--        version = "10.0.8";
--        hash = "sha512-wHp4ZcdbeRyeXQkGSqdoXWFNf3FktUPysWvY6lJAqaL58BhhFirrE1yKHCfdqb+m6lJ4+vJRf7MR2rrjFyvo+g==";
-+        version = "10.0.9";
-+        hash = "sha512-sBmrd/ZclsVv7pHC72Io/WbJjxYuXrFFJViGgxvCCi6PvUKOAyk+D2d716Rxpb5H/mqBGmPBxPv5Z8mZteALxA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-wtUMMCC+J+ztAqRTjsz35BoogZ2HLVsnJNMlEl/iPCpTo6CeEV+g0kHipGX1JE88y7hx9EsvEymqoQHarHESlw==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-C9Bipbj9a87/5Td+9GpEe/157VzSDtdQ1JdFhkNqmUipnt5lnK9O+UZ2UcAEFDdddb7qKAYkw9TGSs2oBDSbOA==";
        })
      ];
      win-x86 = [
        (fetchNupkg {
          pname = "Microsoft.AspNetCore.App.Runtime.win-x86";
--        version = "10.0.8";
--        hash = "sha512-u6tJT5sTRpwQhehJnvHdqFuxdPGR5jkVdargHs01DARtx+xlURoGcnr3DVbhnZT+1tXyL/3wGSdFHk8gNN9JOw==";
-+        version = "10.0.9";
-+        hash = "sha512-01Vaix7bT4s+hNGGdesbA2PJgt/ZNh6EK0lJkXx9WuQ2nVI8NxmPVYldhPyg8BSmW8c4nctnE5BiKpXrGkDU7w==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-4YFeWbR8+q3t+CwVd5JNWwElyxTtpGt4ZBQBURm0jb7oyp6kTrNPBAa5Z8L6SqbSF911KPPyUZI1KZokgdszbA==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-u5nL7y8OqScUX+owhXvpFZOwPerakdd+QRiMutOEx22iIUxZ+PFsrTll3OXK3A6tqujQitO+J0dxrxld1muZhg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Host.win-x86";
--        version = "10.0.8";
--        hash = "sha512-f86+/NdR1ZXT/fp+GiQqAS4sW5XusFp3ILXl4fQBGTvuzoJp4bYB15NTG+pOXu89nSjunSd+lJ23Y9cpfvhaOw==";
-+        version = "10.0.9";
-+        hash = "sha512-JdypSBN6UvEz3idb/+fCa1TYgkxxrGqLr0H9K2lmiAP9+PafKY8DbNXR6KdkbVbEEsgptdHerBQuHiNwQ9qqDQ==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-9JX+dN1fTOZ23/xixAFq118j1vJdEKOgdkDUbQkD4wa2mVsD6DlzkwNJtbXuTOUS8GS/JzFizjtk6ZyQgd+s+w==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-tTv6dH8igXDMVf1buSfrr8ws5IMGffSfDf6e9l9xR3VY+a51/MZBYFbYEevNq6+3yyI2emUMP8VzfffHzIAbLg==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.win-x86";
--        version = "10.0.8";
--        hash = "sha512-hA60zCyy+9Widq0zDJmhvMwbuE42Fsv05X0gLSd8ur5ukQFZHnNDq9ewCsYsEc2SxCEhKQiVnD5amRmYXXQ+4g==";
-+        version = "10.0.9";
-+        hash = "sha512-HwFK+0VCsZeix9kXJeaozQ3zpMIQQSEyJXtm78a/gF+m5KQVOYjnXLt7SdqgwjDjSEGSDQqO4oWsdLb4BFrnow==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-0vDJk7pmOVh7iDxUqThgOzPWgtm0v4YIMJ+WH83YzO+8a90UQzIMjgNZ4//XcxpSCLw3jjeVYUkeV015RpsZKQ==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-sGq/FIKKrNBrEVPJakDgCAj23WFduqj2jixK2TbjSbv4CyhWZLlPw1m3f0tsM6xL+KshtJ7bO6bWcDPhkxM+NQ==";
        })
        (fetchNupkg {
          pname = "runtime.win-x86.Microsoft.NETCore.DotNetAppHost";
--        version = "10.0.8";
--        hash = "sha512-LJZV2OR+8yINbALSkvFM2eUTotC+nAAVH+EtXaAxh9zXcbFIEKPSrjpzVTu/VKovNxysuCjcB20DAohi4QQ8jw==";
-+        version = "10.0.9";
-+        hash = "sha512-vobQxamTAn5mGFIu/ytkgmqKfEOQEUeOSCTBnE1TIkgy4pqesUb3j8PNfExPwU0HX0K69hweFBI7WESYEn1GEg==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-eekHcrEWDUQavHB6rJGt08F7F7Pxe88tdAemk8z/Hjxa9Tv5D4xX9rNcu0yWqZaz0Mxie/x+DwzxZlmtejqGMg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-icMaYqi+X84N/PfRDAvk3Ksr6xESB5W+O37UwiKjX4MNKNjOpT+INmw1wePlp7pUeA5o9Naqiu48sFv0zPnXCQ==";
        })
        (fetchNupkg {
          pname = "Microsoft.NETCore.App.Runtime.NativeAOT.win-x86";
--        version = "10.0.8";
--        hash = "sha512-ZN9K6mWVXEwudiMRxdOTJIym3lkn3Tr6dDg/PFYskKAMtzye0TPmG77HJYo0kyrarBc1HhtaK3rEJpwEl6x6oQ==";
-+        version = "10.0.9";
-+        hash = "sha512-T/N1mlIzeYm86qUs2fIoHCZZRWcBD8ig+rnFkFSitPyxP+Q7rU7VzsaI2EVL8udmNXP3WmGRP366YNEV0gpMeA==";
+-        version = "11.0.0-preview.4.26230.115";
+-        hash = "sha512-Ac0bFspfSo7zUxqHTDxeWufwcl+1DeYF1VGHQxc8wFqm0/0tEoOqxKbahD30WM0dm44Rd+u7vwavHdPbJLTmXg==";
++        version = "11.0.0-preview.5.26302.115";
++        hash = "sha512-1XJKQNuBjrQO+if0LZ1MRVD1rqRuWJcnWEL4FOCfcgED9pfK8agt+hx2BjfuI0U2oYEVIZUR+og+VhsqlfheDw==";
        })
      ];
    };
  
  in
  rec {
--  release_10_0 = "10.0.8";
-+  release_10_0 = "10.0.9";
+-  release_11_0 = "11.0.0-preview.4";
++  release_11_0 = "11.0.0-preview.5";
  
-   aspnetcore_10_0 = buildAspNetCore {
--    version = "10.0.8";
-+    version = "10.0.9";
+   aspnetcore_11_0 = buildAspNetCore {
+-    version = "11.0.0-preview.4.26230.115";
++    version = "11.0.0-preview.5.26302.115";
      srcs = {
        linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-arm.tar.gz";
--        hash = "sha512-g1b/9oR2OKh4aTsfe9ffICneex1H0FwV2PV5ReBINeH8ltko/nJ/3xF/KWjg3ALSlHX5IPCpnzrTJ9Up0zvN8Q==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-arm.tar.gz";
-+        hash = "sha512-eogmiUklBGLDWcGGZbuUcmMUt+MRgoZPp/0l9AjnC9YBvpFHu1ZrAJn3lmDLbe7vNU40SyR07j/iElqgP/iPlA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-arm.tar.gz";
+-        hash = "sha512-AwbmOVy021z4qo1OqQFpmN59n7goC8wBis75AMDiKvDbfpR12Na2HXHxdBh1RsvwiSV6XySgU27T0fwE1bOGQw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-arm.tar.gz";
++        hash = "sha512-xYkLYTLeLMaJ2zBDwc1/nzL+TgSF0zEmw5xjK9T1RB0DN9eP0LQsdQbnphFI4gz6QCi3nTJyNnaMFHpgKVX37g==";
        };
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-arm64.tar.gz";
--        hash = "sha512-S73AWGsbGS2kNgYGm5KYkn0GUnzcXWG/T8QBv9Xgv0MDYH3LCdgi35Tcx/lEdIbrs5kFk8Lly+3sw1/i3jdFfQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-arm64.tar.gz";
-+        hash = "sha512-Ezd+ymPVKoW35xJvCtawF/+9UgttldsLoF62wVJkXvQjj4o3RNKwSsQY2YVu59tzK+knqr3oSHFALDVI4f/O4g==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-Xnv3UDshBlV7bia+agcdU+kXvwQJckJsnJIk0DGSTCRMC8ssqPZ9AZTxsJnmUsKjWEoNk4rBlZi9pVjbpOOwOw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-KytVBb87U7MoAXDwzMBaXrcywnhXw1C2r1dxWr9UQu53sGvzGdbQTlki8VCovlJTr1r073koMDuGWit6MQwzTQ==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-x64.tar.gz";
--        hash = "sha512-45f+hSKveUs3yzEwR/t4bAYIUKEZHQ7Aoa4kiUOzz1FbJWUKrwcXmB2s2nhR5Bjz/ZDEwoJ7e2SV09tL6/HXVg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-x64.tar.gz";
-+        hash = "sha512-o9H8VCrfwlMumorERE+wU5787DPPcz3mDNX2+P4+mloyNrmGlLJs9z2c110uG8oMaR6D1BEH3rxM+HpaspmoLQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-9lntUC6iwjKd65xK5eM3k/e3O/1ZqkdGH4taGAhI3nWX4LFXpKqNBiebMWPVksY1lC56CYgMiyjKN26CPaFwnQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-caC4T47bdh6oE1hx5fZHaFdmI0l663Fkky3AaKbpsa+pvLXHY2If2/B9np9rggIzIWDCXSuXtL//PH4zzISNwg==";
        };
        linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-musl-arm.tar.gz";
--        hash = "sha512-FdT9/h1zM0bu9jtlDRfloG2tqGDfpJfwTYxka99+L+nT1T5wAmZ0X/68sPA3yCTIu0LZqft9f+0VPgp2lxVwCg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-musl-arm.tar.gz";
-+        hash = "sha512-35q2UCA3Y6i7Fp3HPKNMASIfUPm8HEyZMwecSE57W5vfBLs13ltZrPBDIMMLkvDJu/uUsfi0Yd8RIBi2uIJdIw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-musl-arm.tar.gz";
+-        hash = "sha512-StejwLqKnKPEzUfwyluifNSZTxMUGRhxdL5ONghbFEZEIhdegWEYE+oYkF66OYVBHs6+5pICpXOpvZ5WYs5GCQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-musl-arm.tar.gz";
++        hash = "sha512-ANWpZrcB/qBrIOIyv+0BwWaeJR4Nr/PxUxbAhT8cuzW01MnnoCb92QzOUFZ+/EEzoT2VUFTbxE75a6pOtNkjJg==";
        };
        linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-musl-arm64.tar.gz";
--        hash = "sha512-jv8BTE8AFx3IX2EFaDE0KxV42IpS+sBXcPyFXhEgUd5x89TYn1/WAbwblYTB3YPDiofWx3D3e5cYuyvCWCE5IQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-musl-arm64.tar.gz";
-+        hash = "sha512-eg6XyvTepdrA3KH/UpcaUBKS2uVcrDhEFCmMOY7MT+lI8i9L9FxaWQGIdp1H/EK7xfTna2obh1/AyJUZSw5VMQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-musl-arm64.tar.gz";
+-        hash = "sha512-Y3omOM6wsS5ioOOcdeQK83LSHRSaC1J1iMmflMesSvhmLzjvb9vC3L7JILnF6oiBoAUh6AQxmdyqKP+LFBBn8A==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-musl-arm64.tar.gz";
++        hash = "sha512-SP0OfdJ3SwAh2EXcsyumRf5SfXV6seE3PhT5PGljMkzqZ3q+zDzc40ce+aX+Mtqxw6DYZ0yx6Smtus9KjPxmZA==";
        };
        linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-linux-musl-x64.tar.gz";
--        hash = "sha512-Jl3wHFdk8OnaLeyNVbmBS7IwzhtAQBaqDcVs2xVtWZn8T2e4srQ5sBRMu9KP8+ubEqPEL6imoDITIK59NVnmfw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-linux-musl-x64.tar.gz";
-+        hash = "sha512-eLgnl/3fO/RLvchMeVcjbWDGpySbg4IGA+hIIxa44U3OHooq1xyT2PlKCi5bgcFN9lrJ1t7BN/XbZ0li/KDp8A==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-linux-musl-x64.tar.gz";
+-        hash = "sha512-JXjaQaZuDwiEwHUTl4CgPcaWc4yVNT7suq+bx9/kuKt1iYrAr++3XgPKktJL8aLsq+ie/4UWHIm984qBUd3iVg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-linux-musl-x64.tar.gz";
++        hash = "sha512-GuwC36WrjFrKOnO4g9P0IFBLSP46xQQT/d1SGRjLixGQdPWqk+5P9f485ghn8QKlI7kHLnwZggrNH1xGI4Hm1A==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-osx-arm64.tar.gz";
--        hash = "sha512-xkvXPP9oJecZIRRQuLrbDTRSSXBn8GKfiYwl2yZcEci9GVvZPhfw48G2v+iayj3OQw65sNuWWNPiqw/g9lwAAA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-osx-arm64.tar.gz";
-+        hash = "sha512-zNJDbv7nVohCQV6+QlJepAxB6iXUiopV88UmtuOJMJqcfAfkfHKrTtko0z25RhUGOVJ8jGrLwTz9/PjG2rEZYA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-bkBhBnRoQrgJDgVuTui0T22iR4J/PlxaEHz1ztWEUJrTHGP9c0f691Ymwix6fI2D/oAbHX4VDbc12WJnOD6iwg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-3AgtDYs8vbWlQy75/6RU6EOmdU9P2zxCe96PXfr5KojHwjVYMwGKA0m25qcfWcCLdQzOtDqhRiYGXxT2EqVW4g==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.8/aspnetcore-runtime-10.0.8-osx-x64.tar.gz";
--        hash = "sha512-1fnXiQZhmqbJqTIPjAXqD0X0eT3EPCx5iq6OBl82GnZjzoSzmajtDntB5Oz6GRuFRcG70hQsb0CH8F7PZEN49A==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/10.0.9/aspnetcore-runtime-10.0.9-osx-x64.tar.gz";
-+        hash = "sha512-rEqeh018sSq2qZ+QqUqIljHaKKtfWxF7nJ6pE2k85uTwjlmInmc8Edm6Ne31NiOsnRgfAavr8YZCPkxK7A0ZtA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-miv7b6QfPXfXnG6DR48Va31ca5cUATA6LrGBu8nVCLCtpRa7aHu4jFDvZbk/XDfYc1AGizl3jY2JZRUvtzxKVw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-R5KG27s8O0+D+NHxOwy3s82Ibi18YoZnKtbCwRquAvZlwHSoo8ltAhf4by5TBIxwrk7FZeuy5dx8RpT1HPY0kQ==";
+       };
+       win-arm64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-win-arm64.tar.gz";
+-        hash = "sha512-XPMSKNGlU8MaGgRrPpEdHwpZP9jq+iPahqJyo6YIuURgFPAaNHcsofJcIx0yUwFiPtNwBU6NnUk620kbQ3fhFQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-win-arm64.tar.gz";
++        hash = "sha512-0UPyy9B1UKRhHMH+iLFJR8eLkHe2+E5d4CxQVwl6eyjMs9k5+YiXFoU/BVuLum28V9SkNQtFuTz2K4uEaS70kQ==";
+       };
+       win-x64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-win-x64.tar.gz";
+-        hash = "sha512-qwHFvhJ09E8yTi1j3FBzCrD+t4HqXfQoK4MeffyeWJHomm+nuSLncPPhP6nFruOe5j0eYX/kWGIFTC6J9sQgkA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-win-x64.tar.gz";
++        hash = "sha512-929R51lUUfTxTTWUUDES96ZbNU/Dmlks03wKeMwJyyMcFX13h1jeO+dJXzLAhHSElUPjS3dsRTetnBb6a+OTTQ==";
+       };
+       win-x86 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.4.26230.115/aspnetcore-runtime-11.0.0-preview.4.26230.115-win-x86.tar.gz";
+-        hash = "sha512-Vdz2QyEfuYFBCS1N1vS4ekux+6p7anKhhEH+lGhS6IqAGwu39exqfd78tYyN5nMkI5TihCKN5qHUS5aICQDoaw==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/11.0.0-preview.5.26302.115/aspnetcore-runtime-11.0.0-preview.5.26302.115-win-x86.tar.gz";
++        hash = "sha512-RhPjydJnI+Qb+qp1M09cXYI5n5vWj3vkwE+VZp2Cde7pTzYhbQmk598XZTdTsDZT9GAVUf/0VhF+Gn8WTj2C+w==";
        };
      };
    };
  
-   runtime_10_0 = buildNetRuntime {
--    version = "10.0.8";
-+    version = "10.0.9";
+   runtime_11_0 = buildNetRuntime {
+-    version = "11.0.0-preview.4.26230.115";
++    version = "11.0.0-preview.5.26302.115";
      srcs = {
        linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-arm.tar.gz";
--        hash = "sha512-IcNl5MCKedSKObRDfL0gN05gjNxPHeLeNfdrcn1aOdaGYFgQ7EeIytesj1ZBc0XrJlyvOxWTNaffHAhVB+OYmA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-arm.tar.gz";
-+        hash = "sha512-1xQT/lIJb3y4ukQQHjog7tNYnMGpajty1Fxccpk8DFn1KqUyquXFe0JPArFTjzfb4hhAk7NbojryR15nAJ8S3w==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-arm.tar.gz";
+-        hash = "sha512-CJpVqPWz1HwCkw2rvzIS8GosfmMSIlYNactfnlNkLiGKQnmj4EJvQtYMv1xROqh1CFF71OF6r2pbc+yZ4W1r4g==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-arm.tar.gz";
++        hash = "sha512-APeEHdQPkyvWmN+RCGabsXchfGcwrNi6olcPY01CkAWJ4TxZNM+gEzv9hxG2ahYnBWiDh2D4WkR8CIFq6a8b7Q==";
        };
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-arm64.tar.gz";
--        hash = "sha512-FrItoZpunhtzG/FNHYKtvE7vFtPOBoIulEWWSQXzjoIrym/UEGquMcloi/emCbuF86Iphe4emb2qVtVPqom1wg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-arm64.tar.gz";
-+        hash = "sha512-UPUQe0jIoJic/8o2omg0w5iKE4wVjdBiJSiXpszQmLTmYFnZC83Am6DpLRJrKA9oZobTYjMJ+ZTr9EvDgD38rA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-NUJukm6vqRHEWXepKakXMhjAeeKiPORE1d+/mzZtVcgOwoXmO0nnG3cdG6CVoPBNDMdn7fu1vKi6LHdiF9dPww==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-YFcHwqNOvDnL47hXQs2MOdcAhAHkJ7Iz9zRJcOM8EpC1Xds871HpiTKjnhb+frMBMtDO4tDGvJLujrhfrmo31w==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-x64.tar.gz";
--        hash = "sha512-5e0v8jJs6DMmnsqPNcKwURxJ+Vhb018rLDNUhL7sg0j/TvX7SwEzW3jwDR0XrZz9dWkJ2Efsbq7w33ids2Ggrg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-x64.tar.gz";
-+        hash = "sha512-5BP0kU55EeHNmUqgHEM8sww/UFs2n/VcbGHRMNzUMF4OB42+ncBbJ9EFFM86/OCPx3l7xk9/oNmUU4GoBfhcuQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-r0Fq6t+HE8bbEsLQSB9BY9IQRhaQB8lvLJHjtJ0FtgLPXmI5FpbnKpWdkWt/R7loZngjFiLiytd+R57aYawyJg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-34Rag66ck4knFYNkK4N0eZDJWOv/n4yAj3oZX7eK8M3y5vmNVeG0K1dmQ+OjpULm99mKI0JQbyFraWBCLz+ZUQ==";
        };
        linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-musl-arm.tar.gz";
--        hash = "sha512-oS5gHgVwYNh1ELBT0GtYRIZ5y9X1BNnkQsF9znvc6k9ZrRJZk1507Tvfr9dCYK8p6px1/08na5bXio2ahnpxmQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-musl-arm.tar.gz";
-+        hash = "sha512-UWSwbvatCk7hPk5v6wpT7rzk1P6/S1cs/oyQhP5l9UZYvpvFrAjuhPz60/iKAmoJ+Hi/gTYtZWD8GOKbHsf2aw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-musl-arm.tar.gz";
+-        hash = "sha512-LgM9A5TbtG5Al9RgWkWoFprbJAOpoL+1c6b2kullre7+OOs0QoDYirnHhBtjFkECSVoIQK3Kval87yIRe447mQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-musl-arm.tar.gz";
++        hash = "sha512-+z+A/3vPzAtKwxx4CKLwiZRFILq3i7d1IhXcdoc5I7bNSm6Muoj+hhAxJOCxSJRx8m4IlYYGsg2sVX6tG+FgVQ==";
        };
        linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-musl-arm64.tar.gz";
--        hash = "sha512-sENNus55F36i6b5mnooEryPiQ8gdr4z6dKkFeTqhftkepyXyPfUHJlRqXz3wi18G2Nv2KfCPMsdD2XnhtA7Okg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-musl-arm64.tar.gz";
-+        hash = "sha512-HKNrpkdXQhLYoPzkdq+72ZYZY53UMt3S8lsQjdbKQp9ng6lFYWq7J+cKyLVa5Izdu5V8KwA7LWEl4qD28v9bGA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-musl-arm64.tar.gz";
+-        hash = "sha512-jpaqfXQwdkl+dJjq1o+oeZ419587i0S4Ay8C859cETTxZFkCa4iLyJmsnb9sSJEzq9AlrRhmyE9uw6LUW4f5CA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-musl-arm64.tar.gz";
++        hash = "sha512-4DJrJ38g6xF94omMyT0wasjOoOuHHpEC79Wx5QFDlL2ilFD7JhJWWiuWn7lOZ0Mc0PgxQO6Q+myqLT3P1qbDTg==";
        };
        linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-linux-musl-x64.tar.gz";
--        hash = "sha512-A54AMtJQj66R8ILfe06JIRJ+I70BwP1NVBvKPWEux1LkexXbwvOiMAohwS4sdVz1xLE0UX92tMJNe1aq2U8u3w==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-linux-musl-x64.tar.gz";
-+        hash = "sha512-R6HoBR1v9zNDYEO81u7E4rC1fWCZyjd2vJeXmYnRZKDCTTJ8n7zkemU4luxLxCQpud/zC6UAhtSNl+4tdRB5GQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-linux-musl-x64.tar.gz";
+-        hash = "sha512-RE+lD0i3w4u9ZYkkV17xQMH0xhB2Ck2TR31kTVSAVDlTbjwxcQAuFSwzNB6BCFz7nMQzK/RFNPkDNb8D9NHNXA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-linux-musl-x64.tar.gz";
++        hash = "sha512-tpxriicKcpgiEFNX1rgVx0P+maxDgaUMJPOsCv1uu8VJ37AsR0uYi2ma6XlujbEBP/8CEX1Svcig2Oy3cZH6UA==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-osx-arm64.tar.gz";
--        hash = "sha512-4aKouMqo+2THxpkqhZdrq4jiBTRIOw93eFaoTC/uKnPBHfqhwr37GJGIbj9h6fQYdAPd111c9jP9yCRdSiaXdw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-osx-arm64.tar.gz";
-+        hash = "sha512-6KrIxX0gFa+Lo/Camoh71GktoXJfsVw1UoBxIWnLm1BFAsq03N2vLRO+lzKdxVJ4E7zupl+/vOWJIVvk8Vl86w==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-nYNE06waXEZk4RLBloKg3w76cAZLNSolUiwLkqDZJ674S4GYcGnouys+9a7E2Cu2wNEzFl+J4mIuDL2BKRnM4A==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-llr/5a1kNM9FtraO26ceGqiWB/+Ji+chATkyK4nEIHFyRhyn9tDWMuxPywpU9tXUVBfo9ztemk2dYPsawpR2OA==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.8/dotnet-runtime-10.0.8-osx-x64.tar.gz";
--        hash = "sha512-afEKBNW9FOCj5La3+5CWkxVplwemxQz5yUXrq0aPhRydQKNACo71deEGA7ZD+Qf5RscXgcEwHrmHt8n9QTnmdA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.9/dotnet-runtime-10.0.9-osx-x64.tar.gz";
-+        hash = "sha512-0VCAEhVBsB2r/GVnz6Pq/M8nxwH3MORlr1YCl5FugDRRdb1e78m42MMkJNx2IGIoLIqY5FSJ6s5ntRDbbYGaug==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-w84K19aT5Ve+wuDnOUl2YmET0xyIpilbeV3sHKkqvNlxGdhT2luU5FqZh1msPDYWRTQt1cfCQuezemsVz/UUgQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-eZpF5julkFJoc+TQ5dZ7gXb+2wTXcT55B4YGj66WdP8PC1oUWmRqo1aHvkII+5UJ+a/CqLsbph+RUucZ4DzO4Q==";
+       };
+       win-arm64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-win-arm64.tar.gz";
+-        hash = "sha512-nnVLAX7GLlWDxFIPLSYAbRA9tKUO3+JsgVyAZdlVyYB5RWr2BFPK9AzZAczf5dsdnTWHqRiidGLPZ5ZwyjFY3w==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-win-arm64.tar.gz";
++        hash = "sha512-thTay5LUKP8jdTsfnvpvtDu4t2vI4aC5Wz8NcvKP+mLVeiNQDRR0SVefVS4BbvA/iUNw39jmxMrE+0Mkvfu2xQ==";
+       };
+       win-x64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-win-x64.tar.gz";
+-        hash = "sha512-g3iXAfdbENSLG8Up0XA7hlyCysiPzjbQH7TZRs5RJ23fyXmiG60tDx+9E+VcrwRmUDA8oUbNB2ViKRwL/aovXQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-win-x64.tar.gz";
++        hash = "sha512-eSQS1AASCxOtsjDwRHER8bMxdjra+d7wme1Bi6gcc23lTbID2ha/YRrmAitCM1MGY/cjUjpmGHCHdd+KmR08nw==";
+       };
+       win-x86 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.4.26230.115/dotnet-runtime-11.0.0-preview.4.26230.115-win-x86.tar.gz";
+-        hash = "sha512-8bneJ1qPZNm4Stf/3d0dtzyddN2JrwZm1UjEiOzJZc5P6Ir2CwpaqmlDxxnay1Tb3vUAPWkKLkFwZRcKpx7q1w==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Runtime/11.0.0-preview.5.26302.115/dotnet-runtime-11.0.0-preview.5.26302.115-win-x86.tar.gz";
++        hash = "sha512-5OUAhvISV1bBoMVUrcOayk6kx5KpsdV7/zhkFU33unIjS1PwHcpjHRhnbOn3c3Zk5xd/m26R+RLAgTSacoanzg==";
        };
      };
    };
  
-   sdk_10_0_3xx = buildNetSdk {
--    version = "10.0.300";
-+    version = "10.0.301";
+   sdk_11_0_1xx = buildNetSdk {
+-    version = "11.0.100-preview.4.26230.115";
++    version = "11.0.100-preview.5.26302.115";
      srcs = {
        linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-arm.tar.gz";
--        hash = "sha512-JBHfZmClYCn5mVrvoLK7ZsXkkoInti6frP6OIy7+qUTEJPowD21fBWM+sqpSpxazF2xC+byJ809NKln6SoC4vA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-arm.tar.gz";
-+        hash = "sha512-D3VCsMeAqT99xtA8GgnxzDWHgcmreNc2dRqObmLjkDfm+gb+lTOwn9jLIbdWtgqA/YgHIBcSUUSGB2jw0t9tSw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-arm.tar.gz";
+-        hash = "sha512-AF6shOPhaq7rQ3fjuIKrnOOvB2c1ylqucjDE9hwYU2VDjQXk8FlFyNXDHO7TVuGEtV6P6wRrAdytZR6F/gkTyA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-arm.tar.gz";
++        hash = "sha512-DMBxgr/NWconeCKJy/VvnC7fAaDZpcV6J1A0J4QCkOwrNVShoXfjFOxo7xup4DPTtnSREJrdvHmEYMw9qYrm/A==";
        };
        linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-arm64.tar.gz";
--        hash = "sha512-tQP+DKyPh0jRrmevQLyRV0VswPk8gmTjvFLMUqEvu7w6FukF2FKCFPKTN9c0mFm7CN6ZseFAbaknI7Bxs/Rc5Q==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-arm64.tar.gz";
-+        hash = "sha512-TuQ4s2PLhGiTDVC2vcc4o3Xi8zslv9DI3LVYU92n8PsYdpPg9J38MVVuaDILlhpQ3PO3TB8lq+OlvZFttgfbmQ==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-arm64.tar.gz";
+-        hash = "sha512-8EiL/RfMnbtTz0OQUF/95Y79KGr42VmfU7bGUpkMcm3Pe7oEmZgqqeLZ/iII9DFm0UXsgKwmOXBHrhePKNDi8w==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-arm64.tar.gz";
++        hash = "sha512-f8cw3FmSZRfsxKp2hm58YvUPxzMfCxJ8nXeJOnFpHb5XYmXfX4Qgikz3jmxtF3XNCS2+BcnpxQrwF7s9yUct0A==";
        };
        linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-x64.tar.gz";
--        hash = "sha512-oMQEwaL4XXDjI5LOKX6ziMAxDFGVIbU4oDGolUaURMZ/NH1PnKH4RB9SWWeonJt14s0WdtpIb5URjPQCXDjZBA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-x64.tar.gz";
-+        hash = "sha512-z77sOjodOtPhaON6d8TMJsIxJazYSobQFAR9o+z/zkw2iprKxNfJUKBH+j2YmJzorqafjlhCy20zDokR4cM1pw==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-x64.tar.gz";
+-        hash = "sha512-9MdFGLyci5Kxj7rimceRaxbY/60PPhdo+3b4w7e0rTh1u4cYriMRCDMk+o1Y1q3PzD5K7Rd/JpQyty57Op3Yrg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-x64.tar.gz";
++        hash = "sha512-nIk0A5iFjm41vbE3eg9cTYgUGp2tNzA2g8d/b9BJi2pLQ1o0h1r6oCEpg2IuyTeyO4sX41OEAfvb8jTSL4npFw==";
        };
        linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-musl-arm.tar.gz";
--        hash = "sha512-4zF9GB39Tg+jdPVtn/MQytMR4/ONmW285LI1T3jHAKb0C2MJogTaSHBTCzwU26UTOyVJRGFQpQO3Vt2ULly+0A==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-musl-arm.tar.gz";
-+        hash = "sha512-FEX+3x7tD+2OA4vw+5L+zRhoSIx4nwhoeNr1KFM20jl80JgLGY7nWUEsMiEFBDpWrbAj0Et/OMG0KFxbWPRO7A==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-musl-arm.tar.gz";
+-        hash = "sha512-4zJLycLGfvLhCFDJ91LxLTKrJUi6tqSRRX+WXRigTQ0gskj4rGUzBy8m8qmH5vrQp8y+NwM3QbE9scTnE/bTXQ==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-musl-arm.tar.gz";
++        hash = "sha512-qcEJiu1lkfCsVcNLQg7ncGuxxUSkhrZ4xb4OzMS6M5z3nWkwBvO7JrVigs4qk68paf7UdC5uT7P1dNDqT00XRw==";
        };
        linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-musl-arm64.tar.gz";
--        hash = "sha512-DKcqTxtn9CIulwYv4aXNcrGT+hUjYDJNx+4No04NPicPnZ2yp2+ev2PbMegs2Cpg22m/YYLeEY8bDqDy0YDUwQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-musl-arm64.tar.gz";
-+        hash = "sha512-2WBAlAVd3cj4fSdet5KZGRRRGfLNMlK1qOrEqBoHZMgKgj6oPEVIu8BCKIKc8g3ElGYKDWnSAKS8wwWIJk3KrA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-musl-arm64.tar.gz";
+-        hash = "sha512-6bsTBQBxbOpEpfvTASsYf/hNkClHrd0Y9FP+zYOdhGh5zvq4lFvL6PDTPwcJL7GmVmBoUqdl5iDF2KHd2ssjOg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-musl-arm64.tar.gz";
++        hash = "sha512-BKsPhx2ymMhiPWzqx3ycrSY7ArxwtYcmJd26+LXevR+lxknfuBjEfrbX2r6fKKyf0QNNHHdJxDwelDCHwC6JVw==";
        };
        linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-linux-musl-x64.tar.gz";
--        hash = "sha512-s80bxWST7ho6X+q9gw+BfGRDNuzogj5iR3rmsBJK+LzTb3UX5Qq+NmusqbFOl0+JosBxzEpUrj1NOTUa8z1BGA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-linux-musl-x64.tar.gz";
-+        hash = "sha512-uEzRDc8TtTcDjaFvPpxkJftPQrxxAJYsts9nk/z2UCOAXaSW4lHf//Qq6x3d+8l1k70K45n4gebir7lU9LUB/A==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-linux-musl-x64.tar.gz";
+-        hash = "sha512-jeruEzw8hobVyT9yGbiPJT05X3ZxfFa4cwEXU94/QE18jSmID7RVERUb335rfxJzJE+/G6EyaS/qwDg9rymLTA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-linux-musl-x64.tar.gz";
++        hash = "sha512-+Tc0LM8vmYaKsEUTgG/tvmnL77hhbhm+NwFk4uFke2I7MjG5pimbtFdR688T3gQQJr86dxK+pqMbZKQtt5RxyQ==";
        };
        osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-osx-arm64.tar.gz";
--        hash = "sha512-azuGrxfoM/kAaUYeRj118ZI8xi9Ov3nNYFCXsVXc/qIlejIcGunSD3X3WSDFvrgjK2jOWymTrtwzMStB/wmr9Q==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-osx-arm64.tar.gz";
-+        hash = "sha512-eXhzc3hwRDW8tG0aq/SCT0usTHK1WbDFeW+tzxWqKsfhj9PlyYPAvLSMYHk71VS8+wyqmXITLPiZyXzNdGXZOA==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-osx-arm64.tar.gz";
+-        hash = "sha512-ZWgtu/rg941V6lJZhJOeDoAv1sDXINM6G1HQ30gIi94fuHCbU7VCFeZ87yYVmBQNjWD2pwZM8NfopaY5QWp+MA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-osx-arm64.tar.gz";
++        hash = "sha512-eftGDRYp9Rb0y19Yu/TV4u1pkLfeXz8Ru8dfKHEkWzmyxLlthjRkbDADX+vailEF4QCHgHi6L3R1/+sLCCOvGw==";
        };
        osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.300/dotnet-sdk-10.0.300-osx-x64.tar.gz";
--        hash = "sha512-1KXNaKldA7s4dtQEkqTVOvBZWy18ewB75U5JgZjr4mkqvefv0a2FabLsW7oalzyRKmhRCzJZb1fLbsT129YDew==";
--      };
--    };
--    inherit commonPackages hostPackages targetPackages;
--    runtime = runtime_10_0;
--    aspnetcore = aspnetcore_10_0;
--  };
--
--  sdk_10_0_2xx = buildNetSdk {
--    version = "10.0.204";
--    srcs = {
--      linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-arm.tar.gz";
--        hash = "sha512-sjcjuc0H0opxuCBcPAgp0DIcukoP59QWCHOlWrAfaD815rqHTG0tA84R9bWYO3ONkDGPyCvEIWBctZ6O2MA8gw==";
--      };
--      linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-arm64.tar.gz";
--        hash = "sha512-QCMoTp/lpKBlON0kS7r5bM/DwwpLLwwQgSn1IO68Icsu1fkefBwEqqJ9X0RcziiAMhmdLs233nrhVwJI3gN2IQ==";
--      };
--      linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-x64.tar.gz";
--        hash = "sha512-VIIrFduTw+plSqSFOXEmsZdTQU2zjbqskC1EZnMHfFZ6TX7jSItetu7wdH6bVX+I3P3JzOVXhMQ5MOjggQ9YxA==";
--      };
--      linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-musl-arm.tar.gz";
--        hash = "sha512-CMRgi2f8FQE3EX2sFGd1lL5WFABOWnNQ89Qw+WEi1ww/NCjhrKzy28Ye7pnqnVZMGwpzxQFhsTA5cC6PX6Awgg==";
--      };
--      linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-musl-arm64.tar.gz";
--        hash = "sha512-tfyLQtIvkECUt3s3Q+7EEN14FazJIQ4j6oByDhbPhgR2kmYz/18FDNGgJ1Yxai3+dFMiFzdol49/otgYlox26g==";
--      };
--      linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-linux-musl-x64.tar.gz";
--        hash = "sha512-9n8YgREZpdD+47Ag5TtaFoVx2RSDDxkZ+g9mQh8OrMIzwPP2zWR3hm774o92XoBWD/2ScZuD1GLTI4qkpYBulA==";
--      };
--      osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-osx-arm64.tar.gz";
--        hash = "sha512-9Kua3ojSjwXz+J8GS8Lgt9nqDFefl0zuUUBZcQz8qzkeHMGRNDIKqHgaWhpRLUuQGMWwziPgat+S1MgNZ/pTXA==";
--      };
--      osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.204/dotnet-sdk-10.0.204-osx-x64.tar.gz";
--        hash = "sha512-htg086NtW27haMXMgxMN6qD+YWG4z21jHBaCO0yvLolEBt6Frlb8KhLv2iXXVb2s75kLonvK7EAjZbdq98RvDg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.301/dotnet-sdk-10.0.301-osx-x64.tar.gz";
-+        hash = "sha512-oOszPf9u14leayRp0B0BS8OnToYytXBOT6tVJHspweF98MUuhX3t9VCS6+ZQxj2nSdiwmvcHvCjMJaEnlrS+Eg==";
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-osx-x64.tar.gz";
+-        hash = "sha512-jDZnR7tmeLCGE7ACYI1fK+5dE+yRdziy855ClUfeoXsHP+iQVNYzos8l1y01r0uv6Tqiel9xBuZ1RsgXfViBew==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-osx-x64.tar.gz";
++        hash = "sha512-/4QQgBRJ0nRhFzNV4W9BcGhLbJcGgjRfVwB8/qQ9Ze/VodliuYgW3hmqExn+DKLOdvMLKczi5N367bsxaQSbSg==";
+       };
+       win-arm64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-win-arm64.tar.gz";
+-        hash = "sha512-/zVuRoMtC44Aw+bTm1QKtoNptLjJgiIX0TRiUMvWPwN4ekjMWrnBKBDGnPLtRhU9kaJG2ExqIi9kRfczlaHX+A==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-win-arm64.tar.gz";
++        hash = "sha512-gkAhLWUnQEQ5KSz9XPviVPB82ekAn8ZA9E43d/LlDxc2njOZ9nm2hGOx/4X0REhGT8301RkfGTY1y4W6OgGz+g==";
+       };
+       win-x64 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-win-x64.tar.gz";
+-        hash = "sha512-M6qjPSbC/Run5JKiWOAi6S5pP4QyZ0PSgs2en/ERpKO/5p7xxuzSnVPxgrmT1YwSArwTcPKDy1dMXf/DAY7Cvg==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-win-x64.tar.gz";
++        hash = "sha512-7TG78UwES7xwiZmNxnBhBOvwxqKQ9UOhwjk5Loz4uXowGHtQMP6jKITNHc0C34F1JiBr3cmZZTRGCoSijoRGbg==";
+       };
+       win-x86 = {
+-        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.4.26230.115/dotnet-sdk-11.0.100-preview.4.26230.115-win-x86.tar.gz";
+-        hash = "sha512-EkuqB2Rk2XXJ2u2YSzbsjJ/BDuRGwAVTs0WRQIdOWl8rbKeICvtqxnfvR7/un7Ya/VoS8vAKa57SnXEozTv1eA==";
++        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100-preview.5.26302.115/dotnet-sdk-11.0.100-preview.5.26302.115-win-x86.tar.gz";
++        hash = "sha512-gXhe7UQ3A1pBxskCaBZ7vbbrmQttkVlhdl+uEzdqh2rNg0a9sRvJSWf66sMEmOxtGtKTwb3f8+bwlDyVFZXBCA==";
        };
      };
      inherit commonPackages hostPackages targetPackages;
-@@ -624,39 +583,39 @@ rec {
-   };
+diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
+index 5f7ceb2d7a15..d18695163353 100644
+--- a/pkgs/development/compilers/dotnet/source/vmr.nix
++++ b/pkgs/development/compilers/dotnet/source/vmr.nix
+@@ -2,7 +2,7 @@
+   llvmPackages_20,
+   lib,
+   fetchurl,
+-  fetchpatch,
++  fetchpatch2,
+   dotnetCorePackages,
+   jq,
+   curl,
+@@ -153,7 +153,15 @@ stdenv.mkDerivation {
+     ++ lib.optional (
+       lib.versionAtLeast version "10" && lib.versionOlder version "11"
+     ) ./Prefer-DOTNET_ROOT-over-directory-traversal-when-fin.patch
+-    ++ lib.optional (lib.versionAtLeast version "11") ./Prefer-DOTNET_ROOT-over-directory-traversal-when-fin.2.patch
++    ++ lib.optionals (lib.versionAtLeast version "11") [
++      ./Prefer-DOTNET_ROOT-over-directory-traversal-when-fin.2.patch
++      (fetchpatch2 {
++        url = "https://github.com/dotnet/roslyn/commit/0efb81ea44ddf262eb50d71c9d0f1728e2ad7ac6.patch";
++        hash = "sha256-ZZZGMtO1cuvywhPpmwF8PFAGnuidD3yht2TVGCMjVZ0=";
++        stripLen = 1;
++        extraPrefix = "src/roslyn/";
++      })
++    ]
+     ++ lib.optional (lib.versionAtLeast version "11" && isDarwin) ./fix-cmake-darwin.patch;
  
-   sdk_10_0_1xx = buildNetSdk {
--    version = "10.0.108";
-+    version = "10.0.109";
-     srcs = {
-       linux-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-arm.tar.gz";
--        hash = "sha512-89FWOUu5vhmO21bLSNe0qVi8hS/YvUu12HJHptDyqqOHylGXmXYY+vNyJXVswBl3dODA+v8W/ZXVkzVKKXLaBg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-arm.tar.gz";
-+        hash = "sha512-Knhc+kT4IIKhxk5dW/+9UPD8rA10o+eb3Gtv2ykY5Sskoll0m2Lz9mPct99JSOLR+18M+MOae380Da5LQRfnpA==";
-       };
-       linux-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-arm64.tar.gz";
--        hash = "sha512-bEhUby10OOxnMwtUFLtlzTPbNiPWQA+Nl9LEc6EcOdQJCUOwfL75LLrd+HO4behy5dsHbEFUCFM5BFHsQ9fyhQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-arm64.tar.gz";
-+        hash = "sha512-ue9VTcNGUhSvxh2Oz7Ky6cUbrwjwfMOG7zyHqmc/OPhkdDEeS+HRtGYhL4zBMIs9oBOY+MSAA8S784ByO6lQpA==";
-       };
-       linux-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-x64.tar.gz";
--        hash = "sha512-4y92t2gBdxiqWjpR/KxLYXq0QoxfLRCxsw8H3X8eo9rU35F99I2FXXijR9Y15Izg7DCXh4mcU6MsTBDdIWtrGQ==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-x64.tar.gz";
-+        hash = "sha512-Vkjo7b3YEnRSgolkyovmMboZt1qkAgvDNS86uGG4tZgtgj/Wo7s7dB7E4/3GwN6eyKUujc7azM+eh1QlBXncLQ==";
-       };
-       linux-musl-arm = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-musl-arm.tar.gz";
--        hash = "sha512-NFthHiGF40ZMruPrKFb/IQSyVr+qw0DgQiL2G0js5HUFom5O3dSy/Jx9gBJqxJ8tvlKffhRpwu5rJv7WWilzAw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-musl-arm.tar.gz";
-+        hash = "sha512-zIBWuArYGbUd/w+KROtZSVKzvaLo9uOAxc/MGqsWoxPy2GjawpShFL2iAG4u8RPOaIuJZXn15HcQAR4GVL7qpA==";
-       };
-       linux-musl-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-musl-arm64.tar.gz";
--        hash = "sha512-XeqyACfcovuxYjxPVA6BG4KBUKHR0oOeQEBLtdHrlXHDIEJy7FblZuYXCtBMGAz0gmhT7ZhhrHf3mIfM3yGGKA==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-musl-arm64.tar.gz";
-+        hash = "sha512-W3Rpmf+ZKCnKi7VOTgNpNmohxpS7OxaasygwHM888Lkf9xOYIx/qGA2fVjy3E3vOYk/+JumOPrpZ7i/ISvSqNQ==";
-       };
-       linux-musl-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-linux-musl-x64.tar.gz";
--        hash = "sha512-eIBLEbeVQ/HhK38ZPyF1bl0Fm571tkpz4Fg2eI2R8FSBJgpqp7zW81hNexhPMmZ3ccVoYAccqm0iajdTMliccg==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-linux-musl-x64.tar.gz";
-+        hash = "sha512-G/9knewkHzA38Qk1yJY0FW9r1YTtOPS5uMshozH+wM42MeQkGvq/+c3QMtE/GfRAFTMT3SGxyFgU/J/D3wJMew==";
-       };
-       osx-arm64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-osx-arm64.tar.gz";
--        hash = "sha512-0rEYmA7UCGAJEF39VegPC//ms1HYKxHcvRi3mCEZwcO8MyWusgwunLOrVVF9MIpkCAAtKHB7zw9tQD1Xfakybw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-osx-arm64.tar.gz";
-+        hash = "sha512-PtUTT6o28EhRF0wgP8Ynj0PvMw+AytE18YOYZWlf5tCCLJGMVxQgCz8z6IZShw0ptLBF4FYx4VcjolNTDaFDCQ==";
-       };
-       osx-x64 = {
--        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.108/dotnet-sdk-10.0.108-osx-x64.tar.gz";
--        hash = "sha512-1Fds2X/lBZnlFZEY92rNLtFXI+YZKBZ3P6+ETyX2Gp3pVlNbwbzRAnfMTCxlB7LatShQUvn5b9twzk2+WRTsfw==";
-+        url = "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.109/dotnet-sdk-10.0.109-osx-x64.tar.gz";
-+        hash = "sha512-yfVfTCJiLAsyY9X1gYMFAvpT+hMhtPNHgmbRtX45s3jKLti3SEflgnRBJKFLWjsHODcu0a9v+UcKpM/UntbIeA==";
-       };
-     };
-     inherit commonPackages hostPackages targetPackages;
+   postPatch = ''
