@@ -1,15 +1,15 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amnezia-vpn: fix missing system tray and window icons
-Date: Tue, 16 Jun 2026 10:26:41 +0000
-Message-ID: <501219.c4717615250@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 14:16:38 +0000
+Message-ID: <501219.c4731301488@nixpkgs.nixlore.dev>
 In-Reply-To: <501219@nixpkgs.nixlore.dev>
 References: <501219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501219#issuecomment-4717615250
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501219#issuecomment-4731301488
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  @sund3RRR The upstream PR has been sitting stale for 3 months. Should this be merged?
+Seems like they really don't want to fix the icon issue
