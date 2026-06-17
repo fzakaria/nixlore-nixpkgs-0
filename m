@@ -1,15 +1,24 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli: 0.48.0 -> 0.49.0
-Date: Wed, 17 Jun 2026 11:29:24 +0000
-Message-ID: <532591.merged.1781695764@nixpkgs.nixlore.dev>
-In-Reply-To: <532591@nixpkgs.nixlore.dev>
-References: <532591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] croaring: 4.7.0 -> 4.7.1
+Date: Wed, 17 Jun 2026 11:31:09 +0000
+Message-ID: <532634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532591
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 547f38f20a54502c6bff2b59a44e9f832b8403ae.
+Bot-based backport to `release-26.05`, triggered by a label in #532547.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532634
+base-commit: ca1a54639ad6f37ede4dac56b8627171c5d39abd
