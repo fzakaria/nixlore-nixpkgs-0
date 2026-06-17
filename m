@@ -1,17 +1,27 @@
-From: "erics118" <erics118@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docker-sbx: init at 0.34.0
-Date: Wed, 17 Jun 2026 18:44:37 +0000
-Message-ID: <524195.c4734069871@nixpkgs.nixlore.dev>
-In-Reply-To: <524195@nixpkgs.nixlore.dev>
-References: <524195@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 19:03:00 +0000
+Message-ID: <524195.rc3430761272@nixpkgs.nixlore.dev>
+In-Reply-To: <524195.rc3430318617@nixpkgs.nixlore.dev>
+References: <524195@nixpkgs.nixlore.dev> <524195.rc3430318617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#issuecomment-4734069871
-X-GitHub-Login: erics118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3430761272
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, thanks! My PR is #532744
+> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +        hash = "sha256-wAfMhHlUDQlSQBxVbne0JT0JSR1Fzkp4gSjYVG4jrEM=";
+> +      }
+> +    else
+> +      throw "Unsupported host platform ${stdenv.hostPlatform.system}";
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
 
-I also added my email to my GitHub, and it's on LinkedIn
+In that case then yeah, seems like the only solution. Updated.
