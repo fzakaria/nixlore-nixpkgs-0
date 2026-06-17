@@ -1,41 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.meteo-lt-pkg: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:52:45 +0000
-Message-ID: <532778.patch.694bc89ebc86@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.london-tube-status: fix version in setup.py
+Date: Wed, 17 Jun 2026 20:52:46 +0000
+Message-ID: <532778.patch.7991a7309964@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/694bc89ebc86b2e3a170ec1e9a8494a4b7bda87a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/7991a730996469fe3960d705dc111ce3c4bd71b6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/meteo-lt-pkg/default.nix | 5 +++++
+ .../python-modules/london-tube-status/default.nix            | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/meteo-lt-pkg/default.nix b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-index dd1639485fce..8b9cc97c733f 100644
---- a/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-+++ b/pkgs/development/python-modules/meteo-lt-pkg/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   lib,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
-@@ -22,6 +23,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/london-tube-status/default.nix b/pkgs/development/python-modules/london-tube-status/default.nix
+index 9f47872987fd..656ff7b39003 100644
+--- a/pkgs/development/python-modules/london-tube-status/default.nix
++++ b/pkgs/development/python-modules/london-tube-status/default.nix
+@@ -20,6 +20,11 @@ buildPythonPackage rec {
+     hash = "sha256-0uDCrF3abx94X47LQxgALirSF/spJPVD91G2WqXaDVs=";
+   };
  
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'VERSION = "0.6.1"' 'VERSION = "${version}"'
++  '';
 +
-   dependencies = [
-     aiohttp
+   build-system = [
+     setuptools
    ];
