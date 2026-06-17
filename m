@@ -1,19 +1,18 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiscamera: migrate to pcre2
-Date: Wed, 17 Jun 2026 11:54:53 +0000
-Message-ID: <532594.r4515264332@nixpkgs.nixlore.dev>
-In-Reply-To: <532594@nixpkgs.nixlore.dev>
-References: <532594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lubelogger: add listenAddress option
+Date: Wed, 17 Jun 2026 11:55:55 +0000
+Message-ID: <532599.c4729676547@nixpkgs.nixlore.dev>
+In-Reply-To: <532599@nixpkgs.nixlore.dev>
+References: <532599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532594#pullrequestreview-4515264332
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532599#issuecomment-4729676547
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Documentation for this environment variable is here: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-10.0#configure-endpoints
 
-LGTM. Can't test proper runtime tough  as no longer has any camera from TIS.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+This is a little surprising:
+> Anything not recognized as a valid IP address or localhost is treated as a wildcard that binds to all IPv4 and IPv6 addresses.
