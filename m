@@ -1,43 +1,16 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbao: 2.5.4 -> 2.5.5
-Date: Wed, 17 Jun 2026 22:58:13 +0000
-Message-ID: <532807.patch.5db9883ba55e@nixpkgs.nixlore.dev>
-In-Reply-To: <532807@nixpkgs.nixlore.dev>
-References: <532807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.5.4 -> 2.5.5
+Date: Wed, 17 Jun 2026 22:58:14 +0000
+Message-ID: <532660.c4736259663@nixpkgs.nixlore.dev>
+In-Reply-To: <532660@nixpkgs.nixlore.dev>
+References: <532660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532807/commits/5db9883ba55e73c4180400d971faaaf77bad062a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532660#issuecomment-4736259663
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7cb3cc5e0d7cddca58ee2e0cb380154ede91a682)
----
- pkgs/by-name/op/openbao/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index a5db49b0d11d..12de4c65780f 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -14,16 +14,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "openbao";
--  version = "2.5.4";
-+  version = "2.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "openbao";
-     repo = "openbao";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gf/2/3XLzCnmU8hJfctUra6mamBsH/4QEiC89FolKQ4=";
-+    hash = "sha256-75Rm9EGkvUKJ05d55bboPAE+Nm/GLLgH1TqDrExkJO0=";
-   };
- 
--  vendorHash = "sha256-TPBKqIa9ZkxqXbMXSY4tuVne4ed19tzZp7+LvH0to9M=";
-+  vendorHash = "sha256-3d3g6f0O7X+aedYCfLbqLNuITKNQuxZkApWTTKSk7lA=";
- 
-   proxyVendor = true;
- 
+Successfully created backport PR for `release-25.11`:
+- #532807
