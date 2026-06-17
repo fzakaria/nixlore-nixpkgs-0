@@ -1,41 +1,38 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.diskcache-stubs: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:51:45 +0000
-Message-ID: <532778.patch.38911fbe61b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.asyncclick: remove version suffix
+Date: Wed, 17 Jun 2026 20:51:46 +0000
+Message-ID: <532778.patch.a1c6e43548cf@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/38911fbe61b33cb8fb57a36355550cc10251a6a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/a1c6e43548cf9fa17723754149e12e7d30b5a9fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/diskcache-stubs/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/asyncclick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diskcache-stubs/default.nix b/pkgs/development/python-modules/diskcache-stubs/default.nix
-index c4d07ea702e1..b976d1c39bc6 100644
---- a/pkgs/development/python-modules/diskcache-stubs/default.nix
-+++ b/pkgs/development/python-modules/diskcache-stubs/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  pyprojectVersionPatchHook,
-   typing-extensions,
- }:
+diff --git a/pkgs/development/python-modules/asyncclick/default.nix b/pkgs/development/python-modules/asyncclick/default.nix
+index 11508f2eedf9..823c921260ab 100644
+--- a/pkgs/development/python-modules/asyncclick/default.nix
++++ b/pkgs/development/python-modules/asyncclick/default.nix
+@@ -10,13 +10,13 @@
  
-@@ -20,6 +21,10 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "asyncclick";
+-  version = "8.3.0.5+async";
++  version = "8.3.0.5";
+   pyproject = true;
  
-   build-system = [ hatchling ];
+   src = fetchFromGitHub {
+     owner = "python-trio";
+     repo = "asyncclick";
+-    tag = version;
++    tag = "${version}+async";
+     hash = "sha256-gKtxwI/vDB2pDrhiA+e1TClwW5nXvBRCMF3oCNoLaDo=";
+   };
  
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   dependencies = [ typing-extensions ];
- 
-   pythonImportsCheck = [ "diskcache-stubs" ];
