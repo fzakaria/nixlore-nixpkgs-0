@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TimvHerpen" <TimvHerpen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.57.4 -> 0.57.5
-Date: Wed, 17 Jun 2026 09:58:48 +0000
-Message-ID: <532601.patch.b87b256c0490@nixpkgs.nixlore.dev>
-In-Reply-To: <532601@nixpkgs.nixlore.dev>
-References: <532601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/maddy: allow string paths for secrets to support optional EnvironmentFiles
+Date: Wed, 17 Jun 2026 09:59:08 +0000
+Message-ID: <532602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532601/commits/b87b256c0490fea11a5b7bdaac0380da42606d82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532602
+X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index a4ff74d7697c..acfcfb089d3d 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proto";
--  version = "0.57.4";
-+  version = "0.57.5";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "proto";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-U0KI8g1qeHOE2mUXs0HKb0mkqNL6LmIIXsptWLiBfsQ=";
-+    hash = "sha256-NvJbkngOrfEdjca10rFYGrQ7soYznfDwjPJ0J7XhfRo=";
-   };
- 
--  cargoHash = "sha256-R5HNiaFnjm+QSgmzcb23yfaRyyc5E1CcmYEVbX0xTdc=";
-+  cargoHash = "sha256-+46HIpKDnRc99oEYARCzM+meL4MG8NA84cO2mA87y+M=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     libiconv
+Changes the `secrets` option type to `listOf (either str path)` to allow string paths, enabling the `-` prefix for optional systemd `EnvironmentFile`s.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+cc @NickCao
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532602
+base-commit: 2aec23fef25b13362c86f9ebae168779f961b864
