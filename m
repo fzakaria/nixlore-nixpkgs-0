@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-doctor: 8.3.1 -> 8.3.2
-Date: Wed, 17 Jun 2026 20:45:41 +0000
-Message-ID: <532731.r4519488821@nixpkgs.nixlore.dev>
-In-Reply-To: <532731@nixpkgs.nixlore.dev>
-References: <532731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-socketio: 5.16.2 -> 5.16.3
+Date: Wed, 17 Jun 2026 20:46:09 +0000
+Message-ID: <532732.r4519491804@nixpkgs.nixlore.dev>
+In-Reply-To: <532732@nixpkgs.nixlore.dev>
+References: <532732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532731#pullrequestreview-4519488821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532732#pullrequestreview-4519491804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
