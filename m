@@ -1,41 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.accuweather: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:52:23 +0000
-Message-ID: <532778.patch.d8f24a5dd02a@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.aioazuredevops: remove .dev0 suffix from version
+Date: Wed, 17 Jun 2026 20:52:24 +0000
+Message-ID: <532778.patch.34f55ec38cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/d8f24a5dd02ab1a565aefeace68cd5d2d03a7ec8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/34f55ec38cf54f883df37865c86c043ff6fbf3c4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/accuweather/default.nix | 5 +++++
+ pkgs/development/python-modules/aioazuredevops/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/accuweather/default.nix b/pkgs/development/python-modules/accuweather/default.nix
-index 91318f108b18..7cb2d9b93d81 100644
---- a/pkgs/development/python-modules/accuweather/default.nix
-+++ b/pkgs/development/python-modules/accuweather/default.nix
-@@ -5,6 +5,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   orjson,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-error-for-skips,
-   pytestCheckHook,
-@@ -27,6 +28,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
+index 3573c5ab088f..0d3afa5d7746 100644
+--- a/pkgs/development/python-modules/aioazuredevops/default.nix
++++ b/pkgs/development/python-modules/aioazuredevops/default.nix
+@@ -34,6 +34,11 @@ buildPythonPackage rec {
+     hash = "sha256-0KQHL9DmNeRvEs51XPcncxNzXb+SqYM5xPDvOdKSQMI=";
+   };
  
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail .dev0 ""
++  '';
 +
-   dependencies = [
-     aiohttp
-     orjson
+   build-system = [
+     incremental
+     setuptools
