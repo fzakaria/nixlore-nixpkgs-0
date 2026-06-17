@@ -1,31 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.obsws-python: fix version
-Date: Wed, 17 Jun 2026 20:51:55 +0000
-Message-ID: <532778.patch.f121b630ae8c@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.dreo: 1.9.13 -> 1.9.14
+Date: Wed, 17 Jun 2026 20:51:56 +0000
+Message-ID: <532762.merged.1781729516@nixpkgs.nixlore.dev>
+In-Reply-To: <532762@nixpkgs.nixlore.dev>
+References: <532762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/f121b630ae8ccdaf3a273349425ef8a3ee381919
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532762
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/obsws-python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/obsws-python/default.nix b/pkgs/development/python-modules/obsws-python/default.nix
-index f5beeab35a55..f66746bbbb14 100644
---- a/pkgs/development/python-modules/obsws-python/default.nix
-+++ b/pkgs/development/python-modules/obsws-python/default.nix
-@@ -8,7 +8,7 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "obsws-python";
--  version = "5.5";
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+Merged into master as d843c7384a8197344ab4d4663eac18c5ed2ea9e7.
