@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterleaks: 1.4.1 -> 1.5.0
-Date: Wed, 17 Jun 2026 11:44:35 +0000
-Message-ID: <532636.patch.32d7d3663136@nixpkgs.nixlore.dev>
-In-Reply-To: <532636@nixpkgs.nixlore.dev>
-References: <532636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rocqPackages.parseque: release v0.3.1
+Date: Wed, 17 Jun 2026 11:47:13 +0000
+Message-ID: <532623.merged.1781696833@nixpkgs.nixlore.dev>
+In-Reply-To: <532623@nixpkgs.nixlore.dev>
+References: <532623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532636/commits/32d7d366313675be94ab24e32860fa4dc1c742b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532623
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/betterleaks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/be/betterleaks/package.nix b/pkgs/by-name/be/betterleaks/package.nix
-index 77fc4f3db840..c112872d0d2b 100644
---- a/pkgs/by-name/be/betterleaks/package.nix
-+++ b/pkgs/by-name/be/betterleaks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "betterleaks";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "betterleaks";
-     repo = "betterleaks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Eq0U4KiL91NW2lxizQ0tZuXxkNnTuSb/pvNSY/+3DZQ=";
-+    hash = "sha256-7Oa6mtFhkHqgd4/FH85W7Bc/KSMwPCeHRhIFk2KVkik=";
-   };
- 
--  vendorHash = "sha256-zlZNay6srObMfm4iweCezsr/EImCN9rl03DH8qJU/rc=";
-+  vendorHash = "sha256-KAZfl2t8LUsgQBKsrgXsh/1ziX0FZvDhnSUAv7D/hSA=";
- 
-   ldflags = [
-     "-s"
+Merged into release-26.05 as 3992368733ea39985c8c68951d81501d6d4fabb6.
