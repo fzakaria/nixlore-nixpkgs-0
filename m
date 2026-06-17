@@ -1,33 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.coder.coder-remote: 1.14.6 -> 1.15.0
-Date: Wed, 17 Jun 2026 10:54:38 +0000
-Message-ID: <532617.patch.53d30c4ff6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <532617@nixpkgs.nixlore.dev>
-References: <532617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xjadeo: add darwin platform
+Date: Wed, 17 Jun 2026 10:54:52 +0000
+Message-ID: <532588.c4729154359@nixpkgs.nixlore.dev>
+In-Reply-To: <532588@nixpkgs.nixlore.dev>
+References: <532588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532617/commits/53d30c4ff6ff3319d8cb3b4a432c01b686013a9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532588#issuecomment-4729154359
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d9d36f05055d..c3f1034b2b27 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1007,8 +1007,8 @@ let
-         mktplcRef = {
-           name = "coder-remote";
-           publisher = "coder";
--          version = "1.14.6";
--          hash = "sha256-dABM44pSD0srzNl6J+1OsqugWb++soVFmtEIzliByDs=";
-+          version = "1.15.0";
-+          hash = "sha256-Nw1aXRIJI6kBJl3yp2hripZLf+wIecb8gmIjT5zVBjk=";
-         };
-         meta = {
-           description = "Extension for Visual Studio Code to open any Coder workspace in VS Code with a single click";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 532588`
+Commit: [`c5950741d467aa9cc21822f0d5e0cd48785f0ed0`](https://github.com/NixOS/nixpkgs/commit/c5950741d467aa9cc21822f0d5e0cd48785f0ed0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5950741d467aa9cc21822f0d5e0cd48785f0ed0..pull/532588/head))
+Merge: [`9aae577e42931a2b22544dac317b53d6e496f9f1`](https://github.com/NixOS/nixpkgs/commit/9aae577e42931a2b22544dac317b53d6e496f9f1)
+
+Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/27679464285/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ardour
+- ardour_8
+- xjadeo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ardour
+- ardour_8
+- xjadeo
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xjadeo
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- xjadeo
