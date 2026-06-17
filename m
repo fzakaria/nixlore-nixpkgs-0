@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jonstacks" <jonstacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.317.0 -> 0.318.0
-Date: Wed, 17 Jun 2026 14:10:17 +0000
-Message-ID: <532350.merged.1781705417@nixpkgs.nixlore.dev>
-In-Reply-To: <532350@nixpkgs.nixlore.dev>
-References: <532350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sprite: 0.0.1-rc43 -> 0.0.1-rc44
+Date: Wed, 17 Jun 2026 14:14:12 +0000
+Message-ID: <532217.c4731261947@nixpkgs.nixlore.dev>
+In-Reply-To: <532217@nixpkgs.nixlore.dev>
+References: <532217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532217#issuecomment-4731261947
+X-GitHub-Login: jonstacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbfbf958e005170792385404c2570312f5bb9ee1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532217`
+Commit: `f564452693ccbd1e3a0116d5cfa3155c60568ec7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sprite
