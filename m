@@ -1,47 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] process-compose: 1.110.0 -> 1.116.0
-Date: Wed, 17 Jun 2026 00:49:18 +0000
-Message-ID: <532514.patch.b29a5a202c92@nixpkgs.nixlore.dev>
-In-Reply-To: <532514@nixpkgs.nixlore.dev>
-References: <532514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Wed, 17 Jun 2026 00:53:33 +0000
+Message-ID: <532397.c4724923841@nixpkgs.nixlore.dev>
+In-Reply-To: <532397@nixpkgs.nixlore.dev>
+References: <532397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532514/commits/b29a5a202c92b57c136a9ea2ed2c1c2cdd9479d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532397#issuecomment-4724923841
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/process-compose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It appears that the fake flexible array problem with `sockaddr` is [well known](https://lwn.net/Articles/997094/).
+My thought was that just because there aren't _currently_ crashes on Linux, glibc could change the behavior of `-D_FORTIFY_SOURCE=2` in such a way that causes a crash, but given the compiler developers are well aware of problematic structs like `sockaddr` I think that's very unlikely (`sockaddr` is properly [annotated](https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/sys/socket.h#L447-L452) in Apple's libc... maybe the false buffer overrun crash is caused by a mismatch between Apple's version of Clang and LLVM Clang? That would also explain why there are no reports in XQuartz upstream describing the issue I have, but I was able to repro it on two different machines, one of which was a fresh install).
+Agreed that `hardeningDisable` should be gated to Darwin as this is a (Darwin) libc implementation-specific issue.
 
-diff --git a/pkgs/by-name/pr/process-compose/package.nix b/pkgs/by-name/pr/process-compose/package.nix
-index 2f6c07932d32..5aed652d8cbc 100644
---- a/pkgs/by-name/pr/process-compose/package.nix
-+++ b/pkgs/by-name/pr/process-compose/package.nix
-@@ -10,13 +10,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "process-compose";
--  version = "1.110.0";
-+  version = "1.116.0";
- 
-   src = fetchFromGitHub {
-     owner = "F1bonacc1";
-     repo = "process-compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kKb7CFjjvgmRTVgYKXM/EP/ti8OFhlFGcATqZcYHxOI=";
-+    hash = "sha256-f+XH4L+yFnPTGmbbsKrXjPMVMzkaR56XQmTtekVCMcQ=";
- 
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
-     installShellFiles
-   ];
- 
--  vendorHash = "sha256-dNSf2CJQRJAZiIimriYqlqwcaD1NQg7a1qFPMzEsrgw=";
-+  vendorHash = "sha256-50N4IsSnUh3qmqqw+WACx2j0fMhLZKZdYK+7HAszxAY=";
- 
-   doCheck = false;
- 
+I don't know what you meant when you suggested patching, but we can't patch libSystem so I think the only resolution is to turn off the `strictflexarrays1` mitigation (we could technically patch the [call to `strlcpy`](https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/blob/master/Xtranssock.c?ref_type=heads#L538) in xtrans with a non-libc version, but I think that approach is fraught with peril and generally a bad idea).
+
+Also cc @booxter for XQuartz review
