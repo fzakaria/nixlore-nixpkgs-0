@@ -1,48 +1,49 @@
 From: "SchweGELBin" <schwegelbin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsignal-ffi: 0.93.2 -> 0.94.4
-Date: Wed, 17 Jun 2026 13:34:18 +0000
-Message-ID: <532673.patch.e1c1557c2e8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mautrix-signal: 26.05 -> 26.06
+Date: Wed, 17 Jun 2026 13:34:19 +0000
+Message-ID: <532673.patch.0ba105ac2e2b@nixpkgs.nixlore.dev>
 In-Reply-To: <532673@nixpkgs.nixlore.dev>
 References: <532673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532673/commits/e1c1557c2e8c2560b1b61e9a824138db9af99e32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532673/commits/0ba105ac2e2baaf7f9657cd4883c651a6e6bc3c4
 X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libsignal-ffi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index 0cb074ba6fc0..c221dd578486 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -13,14 +13,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "libsignal-ffi";
-   # must match the version used in mautrix-signal
-   # see https://github.com/mautrix/signal/issues/401
--  version = "0.93.2";
-+  version = "0.94.4";
+diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
+index c0c7e9978038..a5aa11b57755 100644
+--- a/pkgs/by-name/ma/mautrix-signal/package.nix
++++ b/pkgs/by-name/ma/mautrix-signal/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ buildGoModule rec {
+   pname = "mautrix-signal";
+-  version = "26.05";
+-  tag = "v0.2605.0";
++  version = "26.06";
++  tag = "v0.2606.0";
  
    src = fetchFromGitHub {
-     fetchSubmodules = true;
-     owner = "signalapp";
-     repo = "libsignal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-U32vd5TzgA1LwlFgLUJU30gUeQoYnKI7kYnhy+d8eQk=";
-+    hash = "sha256-Uh/j8cXUWgWgSo9UBfYOFuC8i+2YdMwGHcXf55PkGgU=";
+     owner = "mautrix";
+     repo = "signal";
+     inherit tag;
+-    hash = "sha256-IGDVfauU+zRbwEN6FdI9t5TjnKAm22NsuxiUiDPhK2Q=";
++    hash = "sha256-DSOf6kyNcsknwKM77vUQs6pWX8hMo4mU9dOGai62QR0=";
    };
  
-   postPatch =
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     NIX_LDFLAGS = if stdenv.hostPlatform.isDarwin then "-lc++" else "-lstdc++";
+   buildInputs =
+@@ -46,7 +46,7 @@ buildGoModule rec {
+     CGO_LDFLAGS = toString [ cppStdLib ];
    };
  
--  cargoHash = "sha256-5thq1MXL792u87fv6M5E1oi8gq6S8dnTsy3k26T7pgM=";
-+  cargoHash = "sha256-st6zTKvxSsyMce22E8nFsJMGjQkk9sEAzSCmyZP8x20=";
+-  vendorHash = "sha256-Njl4kwhx+vlqQI8CeA8gfanEKClvMefoM3Sy3UUYllc=";
++  vendorHash = "sha256-e9Et97QEn12kkiqrQTaDtwECLhwvxwDUF6IcWoL/+Mg=";
  
-   cargoBuildFlags = [
-     "-p"
+   ldflags = [
+     "-X"
