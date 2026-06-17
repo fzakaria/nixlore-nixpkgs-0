@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update whatsapp-for-mac to an available version
-Date: Sat, 06 Jun 2026 17:39:10 +0000
-Message-ID: <445181.closed.1780767550@nixpkgs.nixlore.dev>
-In-Reply-To: <445181@nixpkgs.nixlore.dev>
-References: <445181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
+Date: Wed, 17 Jun 2026 09:13:09 +0000
+Message-ID: <445238.c4728017823@nixpkgs.nixlore.dev>
+In-Reply-To: <445238@nixpkgs.nixlore.dev>
+References: <445238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445181
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-4728017823
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated 0.18.5 -> 0.19.2, would appreciate any reviews.
