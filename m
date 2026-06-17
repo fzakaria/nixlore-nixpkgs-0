@@ -1,35 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.pytest-kafka: drop
-Date: Wed, 17 Jun 2026 18:50:05 +0000
-Message-ID: <532742.c4734112012@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 18:50:48 +0000
+Message-ID: <532742.r4518689994@nixpkgs.nixlore.dev>
 In-Reply-To: <532742@nixpkgs.nixlore.dev>
 References: <532742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532742#issuecomment-4734112012
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532742#pullrequestreview-4518689994
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for doing this !
 
-Command: `nixpkgs-review pr 532742`
-Commit: `c349981774ef06cc814a96ac9abe8d0043719d07`
+I'll try to have a look at the issue with `swh-export` these days.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- luigi (python313Packages.luigi)
-- parsedmarc (python313Packages.parsedmarc)
-- python313Packages.kafka-python
-- python313Packages.swh-export
-- python314Packages.kafka-python
-- python314Packages.luigi
-- python314Packages.parsedmarc
-- python314Packages.swh-export
-- swh
+Reviewed-by: drupol <drupol@users.noreply.github.com>
