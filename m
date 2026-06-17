@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] navidrome: 0.61.2 -> 0.62.0
-Date: Wed, 17 Jun 2026 22:50:27 +0000
-Message-ID: <529720.merged.1781736627@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 22:51:50 +0000
+Message-ID: <529720.c4736220288@nixpkgs.nixlore.dev>
 In-Reply-To: <529720@nixpkgs.nixlore.dev>
 References: <529720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529720
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529720#issuecomment-4736220288
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2790a1c9e8fb37cf915f3c5dec46cf1433e063d.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-529720-to-release-25.11 origin/release-25.11
+cd .worktree/backport-529720-to-release-25.11
+git switch --create backport-529720-to-release-25.11
+git cherry-pick -x b1659c01d5d3f375f2e7c2a1e00f54892eaa12a9
+```
