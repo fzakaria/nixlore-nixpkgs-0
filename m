@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zapzap: 6.5.1 -> 6.5.2.1
-Date: Wed, 17 Jun 2026 23:57:12 +0000
-Message-ID: <532728.c4736553646@nixpkgs.nixlore.dev>
-In-Reply-To: <532728@nixpkgs.nixlore.dev>
-References: <532728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.yandex-cloud_yandex: 0.206.0 -> 0.209.0
+Date: Wed, 17 Jun 2026 23:58:39 +0000
+Message-ID: <532815.merged.1781740719@nixpkgs.nixlore.dev>
+In-Reply-To: <532815@nixpkgs.nixlore.dev>
+References: <532815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532728#issuecomment-4736553646
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532815
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 609bf258fbb0495dc5a3d24f21a88902e6374106.
