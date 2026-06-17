@@ -1,15 +1,17 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimpc: drop
-Date: Wed, 17 Jun 2026 08:00:31 +0000
-Message-ID: <528812.merged.1781683231@nixpkgs.nixlore.dev>
-In-Reply-To: <528812@nixpkgs.nixlore.dev>
-References: <528812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.93rel2 -> 2.93
+Date: Wed, 17 Jun 2026 08:39:13 +0000
+Message-ID: <528905.c4727756695@nixpkgs.nixlore.dev>
+In-Reply-To: <528905@nixpkgs.nixlore.dev>
+References: <528905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528812
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528905#issuecomment-4727756695
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccea6699659c17215a37d7ce4d06dd043fbbdc13.
+Sorry guys :(
+
+I've been busy with work.
