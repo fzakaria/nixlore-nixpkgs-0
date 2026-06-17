@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {libsForQt5,qt6Packages}.accounts-qt: Adopt, modernise
-Date: Wed, 17 Jun 2026 21:42:19 +0000
-Message-ID: <514768.c4735801046@nixpkgs.nixlore.dev>
-In-Reply-To: <514768@nixpkgs.nixlore.dev>
-References: <514768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.accounts-qml-module: init at 0.7-unstable-2023-10-28
+Date: Wed, 17 Jun 2026 21:42:20 +0000
+Message-ID: <514783.c4735801224@nixpkgs.nixlore.dev>
+In-Reply-To: <514783@nixpkgs.nixlore.dev>
+References: <514783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514768#issuecomment-4735801046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514783#issuecomment-4735801224
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
