@@ -1,13 +1,13 @@
-From: "corpix" <corpix@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] systemd: drop most patches
-Date: Tue, 16 Jun 2026 23:10:06 +0000
-Message-ID: <488508.rc3424548795@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 06:59:15 +0000
+Message-ID: <488508.rc3426188768@nixpkgs.nixlore.dev>
 In-Reply-To: <488508.rc3315729151@nixpkgs.nixlore.dev>
 References: <488508@nixpkgs.nixlore.dev> <488508.rc3315729151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r3424548795
-X-GitHub-Login: corpix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488508#discussion_r3426188768
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > --# we are probably still calling mke2fs or mkswap on it.
 > --SUBSYSTEM=="block", ENV{DM_UUID}=="CRYPT-*", ENV{ID_PART_TABLE_TYPE}=="", ENV{ID_FS_USAGE}=="", ENV{SYSTEMD_READY}="0"
 
-Another one here. Took some head scratching for me and I ended up with similar solution mentioned in previous comment. Lovely
+https://ipetkov.dev/blog/correcting-my-nixos-luks-mistakes/
