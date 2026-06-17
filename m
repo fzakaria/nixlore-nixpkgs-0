@@ -1,59 +1,25 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rocqPackages.mathcomp-analysis: now depends on real-closed
-Date: Wed, 17 Jun 2026 06:04:37 +0000
-Message-ID: <532543.patch.36d1ce50a783@nixpkgs.nixlore.dev>
-In-Reply-To: <532543@nixpkgs.nixlore.dev>
-References: <532543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Wed, 17 Jun 2026 06:05:09 +0000
+Message-ID: <532397.rc3425929132@nixpkgs.nixlore.dev>
+In-Reply-To: <532397.patch.e53453bc1bb2@nixpkgs.nixlore.dev>
+References: <532397@nixpkgs.nixlore.dev> <532397.patch.e53453bc1bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532543/commits/36d1ce50a7839820c005c4d4e79dc5581bd52c1e
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532397#discussion_r3425929132
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp-analysis/default.nix  | 2 --
- pkgs/development/rocq-modules/mathcomp-analysis/default.nix | 2 ++
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xq/xquartz/package.nix b/pkgs/by-name/xq/xquartz/package.nix
+> @@ -245,6 +245,8 @@ stdenv.mkDerivation {
+>        --replace "${xinit}" "$out" \
+>        --replace "${xorg-server}" "$out" \
+>        --replace "eval xinit" "eval $out/bin/xinit" \
+> +      --replace '"xauth"' "${lib.getExe xauth}" \
+> +      --replace "xauth " '"$xauth" ' \
 
-diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-index be83ed4778a9..0df390b8a9ee 100644
---- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
-@@ -4,7 +4,6 @@
-   mathcomp,
-   mathcomp-finmap,
-   mathcomp-bigenough,
--  mathcomp-real-closed,
-   hierarchy-builder,
-   stdlib,
-   single ? false,
-@@ -105,7 +104,6 @@ let
-       analysis-deps = [
-         mathcomp.field
-         mathcomp-bigenough
--        mathcomp-real-closed
-       ];
-       intra-deps = lib.optionals (package != "single") (map mathcomp_ packages.${package});
-       pkgpath = lib.switch package [
-diff --git a/pkgs/development/rocq-modules/mathcomp-analysis/default.nix b/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
-index 1a77e673e4f7..c40340feeb35 100644
---- a/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
-+++ b/pkgs/development/rocq-modules/mathcomp-analysis/default.nix
-@@ -4,6 +4,7 @@
-   mathcomp,
-   mathcomp-finmap,
-   mathcomp-bigenough,
-+  mathcomp-real-closed,
-   stdlib,
-   single ? false,
-   rocq-core,
-@@ -58,6 +59,7 @@ let
-       analysis-deps = [
-         mathcomp.field
-         mathcomp-bigenough
-+        mathcomp-real-closed
-       ];
-       intra-deps = lib.optionals (package != "single") (map mathcomp_ packages.${package});
-       pkgpath =
+```suggestion
+      --replace-fail "xauth " '"$xauth" ' \
+```
