@@ -1,31 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.cx-logging: fix version in VERSION
-Date: Wed, 17 Jun 2026 20:52:09 +0000
-Message-ID: <532778.patch.a55f8f39bf17@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.minimock: fix version in minimock.py
+Date: Wed, 17 Jun 2026 20:52:10 +0000
+Message-ID: <532778.patch.f0c9c59635b0@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/a55f8f39bf1744187cf77fdfe26231e165a1b990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/f0c9c59635b042337af205cfe1ac0911768fe4e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cx-logging/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/minimock/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cx-logging/default.nix b/pkgs/development/python-modules/cx-logging/default.nix
-index cda1235ed4d3..b8809fde80dc 100644
---- a/pkgs/development/python-modules/cx-logging/default.nix
-+++ b/pkgs/development/python-modules/cx-logging/default.nix
-@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "setuptools>=70.1,<75" "setuptools"
+diff --git a/pkgs/development/python-modules/minimock/default.nix b/pkgs/development/python-modules/minimock/default.nix
+index fa45081db6a1..45800dd802ef 100644
+--- a/pkgs/development/python-modules/minimock/default.nix
++++ b/pkgs/development/python-modules/minimock/default.nix
+@@ -17,6 +17,11 @@ buildPythonPackage rec {
+     hash = "sha256-Ut3iKc7Sr28uGgWCV3K3CS+gBta2icvbUPMjjo4fflU=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace minimock.py \
++      --replace-fail "__version__ = '1.2.10.dev0'" "__version__ = '${version}'"
++  '';
 +
-+    echo '${finalAttrs.version}' > VERSION
-   ''
-   # The flag -soname isn't recognized by the linker on darwin. Only -install_name is valid.
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
+   nativeBuildInputs = [ setuptools ];
+ 
+   # Module has no tests
