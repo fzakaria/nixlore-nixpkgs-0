@@ -1,32 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.pyequihash: don't check metadata
-Date: Wed, 17 Jun 2026 20:52:19 +0000
-Message-ID: <532778.patch.0763df0110d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] python3Packages.sphinxfeed-lsaffre: fix version in sphinxfeed.py
+Date: Wed, 17 Jun 2026 20:52:20 +0000
+Message-ID: <532778.patch.388a73241ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/0763df0110d4bd8fece56b1757ec72874b756ead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/388a73241ce513a0f5ae3a81164d65f1e33d7c39
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyequihash/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../python-modules/sphinxfeed-lsaffre/default.nix            | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyequihash/default.nix b/pkgs/development/python-modules/pyequihash/default.nix
-index 54b033d2b89e..18d8e4a38e3f 100644
---- a/pkgs/development/python-modules/pyequihash/default.nix
-+++ b/pkgs/development/python-modules/pyequihash/default.nix
-@@ -31,6 +31,9 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
+index 1bddcab744a7..0d829173438c 100644
+--- a/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
++++ b/pkgs/development/python-modules/sphinxfeed-lsaffre/default.nix
+@@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-2hS8EzaUlxAqBT0R5NMYAuj3ZMPq+x5nqJnidQOAGfM=";
+   };
  
-   pythonImportsCheck = [ "equihash" ];
- 
-+  # The Python bindings' version isn't updated in tandem with equihash
-+  dontCheckPythonMetadata = true;
++  postPatch = ''
++    substituteInPlace sphinxfeed.py \
++      --replace-fail "__version__ = '0.3.5'" "__version__ = '${finalAttrs.version}'"
++  '';
 +
-   checkPhase = ''
-     runHook preCheck
- 
+   build-system = [
+     hatchling
+   ];
