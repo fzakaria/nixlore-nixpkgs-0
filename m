@@ -1,52 +1,57 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] ceph: 20.2.1 -> 20.2.2
-Date: Wed, 17 Jun 2026 01:25:23 +0000
-Message-ID: <532516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ceph.tests.ceph-multi-node-deprecated-filestore: Fix lack-of-fsync flakiness
+Date: Wed, 17 Jun 2026 01:25:24 +0000
+Message-ID: <532516.patch.8f8d2796bae3@nixpkgs.nixlore.dev>
+In-Reply-To: <532516@nixpkgs.nixlore.dev>
+References: <532516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516/commits/8f8d2796bae36c40ad65ff1f8e9bbe8171da045c
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also includes the test from
-
-* https://github.com/NixOS/nixpkgs/pull/531023
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+With 20.2.2, this flakiness will be more evident (I could only
+make it happen with that version).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532516
-base-commit: 63275d309e82d1aeb6e7c447c59306eff3eb11ea
+ nixos/tests/ceph-multi-node.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/ceph-multi-node.nix b/nixos/tests/ceph-multi-node.nix
+index 7aaf31c14d3e..35e6cb73c1c4 100644
+--- a/nixos/tests/ceph-multi-node.nix
++++ b/nixos/tests/ceph-multi-node.nix
+@@ -159,6 +159,7 @@ let
+       # Start the ceph-mgr daemon, it has no deps and hardly any setup
+       monA.succeed(
+           "ceph auth get-or-create mgr.${cfg.monA.name} mon 'allow profile mgr' osd 'allow *' mds 'allow *' > /var/lib/ceph/mgr/ceph-${cfg.monA.name}/keyring",
++          "sync",  # to ensure shell redirection above is durable
+           "systemctl start ceph-mgr-${cfg.monA.name}",
+       )
+       monA.wait_for_unit("ceph-mgr-a")
+@@ -194,20 +195,23 @@ let
+           'echo \'{"cephx_secret": "${cfg.osd2.key}"}\' | ceph osd new ${cfg.osd2.uuid} -i -',
+       )
+ 
+-      # Initialize the OSDs with regular filestore
++      # We `sync` so that the config survives the forced crashes below.
+       osd0.succeed(
+           "ceph-osd -i ${cfg.osd0.name} --mkfs --osd-uuid ${cfg.osd0.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd0.name}",
+       )
+       osd1.succeed(
+           "ceph-osd -i ${cfg.osd1.name} --mkfs --osd-uuid ${cfg.osd1.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd1.name}",
+       )
+       osd2.succeed(
+           "ceph-osd -i ${cfg.osd2.name} --mkfs --osd-uuid ${cfg.osd2.uuid}",
+           "chown -R ceph:ceph /var/lib/ceph/osd",
++          "sync",
+           "systemctl start ceph-osd-${cfg.osd2.name}",
+       )
+       monA.wait_until_succeeds("ceph osd stat | grep -e '3 osds: 3 up[^,]*, 3 in'")
