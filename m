@@ -1,37 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TimvHerpen" <TimvHerpen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.parseque: 0.3.0 -> 0.3.1
-Date: Wed, 17 Jun 2026 10:02:01 +0000
-Message-ID: <532603.patch.d09e24d5dd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <532603@nixpkgs.nixlore.dev>
-References: <532603@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] turnstone: init at 1.7.4, add nixos module
+Date: Wed, 17 Jun 2026 10:04:12 +0000
+Message-ID: <532604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532603/commits/d09e24d5dd3ae2773d450326ba04b43a504ecf0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532604
+X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/parseque/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/rocq-modules/parseque/default.nix b/pkgs/development/rocq-modules/parseque/default.nix
-index 1c300cf17e22..5de388d32a89 100644
---- a/pkgs/development/rocq-modules/parseque/default.nix
-+++ b/pkgs/development/rocq-modules/parseque/default.nix
-@@ -18,12 +18,12 @@ mkRocqDerivation {
-       [
-         {
-           cases = [ (lib.versions.range "9.0" "9.2") ];
--          out = "0.3.0";
-+          out = "0.3.1";
-         }
-       ]
-       null;
- 
--  release."0.3.0".sha256 = "sha256-W2eenv5Q421eVn2ubbninFmmdT875f3w/Zs7yGHUKP4=";
-+  release."0.3.1".sha256 = "sha256-t7nHpHl6E3iXkhMO0A53URmKVpWENjf/VODVXjD9Y1A=";
- 
-   propagatedBuildInputs = [ stdlib ];
- 
+Adds the Turnstone package and NixOS module. Extracted `lacme` into its own package.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532604
+base-commit: 59682e0069f0ed0a452e2179a7f4c1f247027b9e
