@@ -1,38 +1,36 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nixos/ceph: Create /var/log/ceph to enable logging
-Date: Wed, 17 Jun 2026 01:25:25 +0000
-Message-ID: <532516.patch.2797ddb1f3c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ceph: 20.2.1 -> 20.2.2
+Date: Wed, 17 Jun 2026 01:25:26 +0000
+Message-ID: <532516.patch.1c167cd5b4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <532516@nixpkgs.nixlore.dev>
 References: <532516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516/commits/2797ddb1f3c2ae1d40267eb454907a2242f5e6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516/commits/1c167cd5b4b5f29df57b8c53cc24b72c89438e98
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/ceph.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ce/ceph/src.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-index c5d7e365fe67..328b33ee7d70 100644
---- a/nixos/modules/services/network-filesystems/ceph.nix
-+++ b/nixos/modules/services/network-filesystems/ceph.nix
-@@ -481,6 +481,15 @@ in
-         "/run/ceph".d = defaultConfig // {
-           mode = "0770";
-         };
-+        # Ceph daemons log to files under `/var/log/ceph` by default
-+        # (`log_to_file = true`, `log_file = /var/log/ceph/$cluster-$name.log`).
-+        # The daemons run as the unprivileged `ceph` user under
-+        # `ProtectSystem=full` and cannot create this directory themselves, and
-+        # Ceph silently discards its logs if the directory is missing; it does
-+        # not even warn; the `::open()` failure in `Log::reopen_log_file()` is
-+        # ignored, see https://github.com/ceph/ceph/blob/v20.2.1/src/log/Log.cc#L165-L174.
-+        # Create the directory so logging works out of the box.
-+        "/var/log/ceph".d = defaultConfig;
-         "/var/lib/ceph".d = defaultConfig;
-         "/var/lib/ceph/mgr".d = lib.mkIf (cfg.mgr.enable) defaultConfig;
-         "/var/lib/ceph/mon".d = lib.mkIf (cfg.mon.enable) defaultConfig;
+diff --git a/pkgs/by-name/ce/ceph/src.nix b/pkgs/by-name/ce/ceph/src.nix
+index da49dc1f4ae7..f5280271b250 100644
+--- a/pkgs/by-name/ce/ceph/src.nix
++++ b/pkgs/by-name/ce/ceph/src.nix
+@@ -6,11 +6,11 @@
+ 
+ applyPatches (final: {
+   pname = "ceph-src";
+-  version = "20.2.1";
++  version = "20.2.2";
+ 
+   src = fetchurl {
+     url = "https://download.ceph.com/tarballs/ceph-${final.version}.tar.gz";
+-    hash = "sha256-3neaoBQYOTiLsgHgqdYiuEM5guHE17/DrGEXt2OXJUI=";
++    hash = "sha256-G76ZcCdadt4KP7Ry0yzqPrbi1ydZlrcZb2IhGd2Fd1M=";
+   };
+ 
+   patches = [
