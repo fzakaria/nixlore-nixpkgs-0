@@ -1,143 +1,118 @@
 From: "Tim van Herpen" <tim@timvherpen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] nixos/turnstone: fix console encryption key, SQLite paths, and docs
-Date: Wed, 17 Jun 2026 10:04:28 +0000
-Message-ID: <532604.patch.9526afe5cdb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] nixos/tests/turnstone: remove unused mock-llm and verify secret substitution
+Date: Wed, 17 Jun 2026 10:04:29 +0000
+Message-ID: <532604.patch.95557be3095c@nixpkgs.nixlore.dev>
 In-Reply-To: <532604@nixpkgs.nixlore.dev>
 References: <532604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532604/commits/9526afe5cdb5f5b24ad520559d3b53bb90b5db11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532604/commits/95557be3095cde28ff2c6ef8e7eefa24975ad281
 X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/turnstone.md  | 20 ++++++++++++++-
- nixos/modules/services/misc/turnstone.nix | 31 +++++++++++++++++------
- 2 files changed, 42 insertions(+), 9 deletions(-)
+ nixos/tests/turnstone.nix | 70 +++++----------------------------------
+ 1 file changed, 8 insertions(+), 62 deletions(-)
 
-diff --git a/nixos/modules/services/misc/turnstone.md b/nixos/modules/services/misc/turnstone.md
-index 6648cc620909..7219e0f67f3c 100644
---- a/nixos/modules/services/misc/turnstone.md
-+++ b/nixos/modules/services/misc/turnstone.md
-@@ -20,7 +20,6 @@ A minimal single-node server using SQLite:
- ```nix
- {
-   services.turnstone = {
--    enable = true;
-     database.backend = "sqlite";
-     server.enable = true;
-   };
-@@ -122,3 +121,22 @@ External tool servers implementing the Model Context Protocol can be declared un
- ## Reverse Proxy {#module-services-turnstone-proxy}
+diff --git a/nixos/tests/turnstone.nix b/nixos/tests/turnstone.nix
+index 8aa7fbd65ecc..9b2d8e4c7bed 100644
+--- a/nixos/tests/turnstone.nix
++++ b/nixos/tests/turnstone.nix
+@@ -26,72 +26,13 @@
  
- The server and console bind to `127.0.0.1` by default. Expose them publicly by configuring a reverse proxy such as Nginx or Caddy with TLS termination.
-+
-+## OIDC Authentication {#module-services-turnstone-oidc}
-+
-+Bootstrap OIDC settings can be configured via `extraBootstrapSettings.oidc` (or `TURNSTONE_OIDC_*` environment variables) together with `services.turnstone.oidcClientSecretFile`:
-+
-+```nix
-+{
-+  services.turnstone = {
-+    oidcClientSecretFile = "/run/secrets/turnstone-oidc.secret";
-+
-+    server.extraBootstrapSettings.oidc = {
-+      enabled = true;
-+      issuer = "https://auth.example.com";
-+      client_id = "turnstone";
-+      redirect_base = "https://turnstone.example.com";
-+    };
-+  };
-+}
-+```
-diff --git a/nixos/modules/services/misc/turnstone.nix b/nixos/modules/services/misc/turnstone.nix
-index b2daf0634688..14c6cd30964b 100644
---- a/nixos/modules/services/misc/turnstone.nix
-+++ b/nixos/modules/services/misc/turnstone.nix
-@@ -415,15 +415,23 @@ in
-               && cfg.database.url != null
-               && cfg.database.createLocally
-             )
--            "services.turnstone: a custom database.url is set but database.createLocally is also true. The locally provisioned database will be created but not used.";
-+            "services.turnstone: a custom database.url is set but database.createLocally is also true. The locally provisioned database will be created but not used."
-+        ++
-+          lib.optional
-+            (
-+              cfg.database.backend == "sqlite"
-+              && cfg.server.enable
-+              && cfg.console.enable
-+            )
-+            "services.turnstone: running both server and console with SQLite is not recommended for production; consider using the PostgreSQL backend for shared storage.";
-     })
+   nodes.postgresql =
+     { pkgs, ... }:
+-    let
+-      # A deterministic, lightweight fake LLM backend answering OpenAI chat completion requests
+-      mockLlmServer = pkgs.writeScript "mock-llm.py" ''
+-        #!${pkgs.python3}/bin/python3
+-        import http.server
+-        import json
+-
+-        class Handler(http.server.BaseHTTPRequestHandler):
+-            def do_GET(self):
+-                if self.path == "/health":
+-                    self.send_response(200)
+-                    self.end_headers()
+-                    self.wfile.write(b'{"status":"ok"}')
+-                else:
+-                    self.send_response(404)
+-                    self.end_headers()
+-
+-            def do_POST(self):
+-                if "/chat/completions" in self.path:
+-                    self.send_response(200)
+-                    self.send_header("Content-Type", "application/json")
+-                    self.end_headers()
+-                    response = {
+-                        "id": "chatcmpl-mock",
+-                        "object": "chat.completion",
+-                        "created": 1700000000,
+-                        "model": "mock-model",
+-                        "choices": [{
+-                            "index": 0,
+-                            "message": {
+-                                "role": "assistant",
+-                                "content": "Hello from mock LLM!"
+-                            },
+-                            "finish_reason": "stop"
+-                        }],
+-                        "usage": {"prompt_tokens": 5, "completion_tokens": 5, "total_tokens": 10}
+-                    }
+-                    self.wfile.write(json.dumps(response).encode())
+-                else:
+-                    self.send_response(200)
+-                    self.send_header("Content-Type", "application/json")
+-                    self.end_headers()
+-                    self.wfile.write(b'{"data":[]}')
+-
+-            def log_message(self, format, *args):
+-                pass
+-
+-        server = http.server.HTTPServer(("127.0.0.1", 9000), Handler)
+-        server.serve_forever()
+-      '';
+-    in
+     {
+       virtualisation.cores = 4;
+       virtualisation.memorySize = 4096;
  
-     # ── PostgreSQL auto-provisioning ───────────────────────────────
-     (lib.mkIf (cfg.database.createLocally && cfg.database.backend == "postgresql" && (cfg.server.enable || cfg.console.enable)) {
-       assertions = [
-         {
--          assertion = cfg.database.user == cfg.database.name;
--          message = "services.turnstone.database.user must equal database.name when database.createLocally is true for peer authentication.";
-+          assertion = cfg.database.user == "turnstone";
-+          message = "services.turnstone.database.user must be \"turnstone\" when database.createLocally is true for Unix socket peer authentication.";
-         }
-       ];
-       services.postgresql = {
-@@ -508,13 +516,13 @@ in
-           script = ''
-             set -euo pipefail
-             ${lib.optionalString (cfg.jwtSecretFile != null) ''
--              export TURNSTONE_JWT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/jwt-secret")"
-+              export TURNSTONE_JWT_SECRET="$(< "$CREDENTIALS_DIRECTORY/jwt-secret")"
-             ''}
-             ${lib.optionalString (cfg.oidcClientSecretFile != null) ''
--              export TURNSTONE_OIDC_CLIENT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
-+              export TURNSTONE_OIDC_CLIENT_SECRET="$(< "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
-             ''}
-             ${lib.optionalString (cfg.server.openrouterKeyFile != null) ''
--              export OPENROUTER_API_KEY="$(cat "$CREDENTIALS_DIRECTORY/openrouter-key")"
-+              export OPENROUTER_API_KEY="$(< "$CREDENTIALS_DIRECTORY/openrouter-key")"
-             ''}
-             exec ${lib.getExe' cfg.package "turnstone-server"} ${
-               lib.escapeShellArgs (
-@@ -545,6 +553,9 @@ in
-               inherit (cfg.console) host port;
-             };
-             database = databaseSettings;
-+            security = lib.optionalAttrs (cfg.mcpEncryptionKeyFile != null) {
-+              mcp_token_encryption_key = "@MCP_ENCRYPTION_KEY@";
-+            };
-           } cfg.console.extraBootstrapSettings;
+-      systemd.services.mock-llm = {
+-        description = "Mock OpenAI HTTP endpoint for VM testing";
+-        wantedBy = [ "multi-user.target" ];
+-        serviceConfig = {
+-          ExecStart = "${mockLlmServer}";
+-          Restart = "always";
+-        };
+-      };
+-
+       services.turnstone = {
+         jwtSecretFile = "${pkgs.writeText "jwt-secret" "0000000000000000000000000000000000000000000000000000000000000000"}";
++        mcpEncryptionKeyFile = "${pkgs.writeText "mcp-key" "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="}";
  
-           consoleConfigFile = settingsFormat.generate "turnstone-console-config.toml" consoleSettings;
-@@ -552,6 +563,7 @@ in
-           setupScript = pkgs.writeShellScript "turnstone-console-setup" ''
-             set -euo pipefail
-             install -m 0600 ${consoleConfigFile} ${consoleStateDir}/console-config.toml
-+            ${mkReplaceSecretLines { target = "${consoleStateDir}/console-config.toml"; }}
-           '';
-         in
-         {
-@@ -571,6 +583,9 @@ in
-             User = "turnstone";
-             Group = "turnstone";
-             StateDirectory = "turnstone-console";
-+            ReadWritePaths = lib.optional (
-+              cfg.database.backend == "sqlite" && cfg.database.path != null
-+            ) (builtins.dirOf cfg.database.path);
-             WorkingDirectory = consoleStateDir;
-             LoadCredential = mkLoadCredentials { isServer = false; };
-             ExecStartPre = [ "${setupScript}" ];
-@@ -580,10 +595,10 @@ in
-           script = ''
-             set -euo pipefail
-             ${lib.optionalString (cfg.jwtSecretFile != null) ''
--              export TURNSTONE_JWT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/jwt-secret")"
-+              export TURNSTONE_JWT_SECRET="$(< "$CREDENTIALS_DIRECTORY/jwt-secret")"
-             ''}
-             ${lib.optionalString (cfg.oidcClientSecretFile != null) ''
--              export TURNSTONE_OIDC_CLIENT_SECRET="$(cat "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
-+              export TURNSTONE_OIDC_CLIENT_SECRET="$(< "$CREDENTIALS_DIRECTORY/oidc-client-secret")"
-             ''}
-             exec ${lib.getExe' cfg.package "turnstone-console"} ${
-               lib.escapeShellArgs [
+         database = {
+           backend = "postgresql";
+@@ -133,14 +74,19 @@
+     # --- PostgreSQL Shared Storage Node ---
+ 
+     with subtest("postgresql: wait for core services"):
+-        postgresql.wait_for_unit("mock-llm.service")
+-        postgresql.wait_for_open_port(9000)
+         postgresql.wait_for_unit("postgresql.service")
+         postgresql.wait_for_unit("turnstone-server.service")
+         postgresql.wait_for_open_port(8080)
+         postgresql.wait_for_unit("turnstone-console.service")
+         postgresql.wait_for_open_port(8090)
+ 
++    with subtest("postgresql: verify config permissions and secret substitution"):
++        postgresql.succeed("stat -c '%a' /var/lib/turnstone/config.toml | grep -q '600'")
++        postgresql.succeed("stat -c '%a' /var/lib/turnstone-console/console-config.toml | grep -q '600'")
++        postgresql.fail("grep -q '@MCP_ENCRYPTION_KEY@' /var/lib/turnstone/config.toml")
++        postgresql.fail("grep -q '@MCP_ENCRYPTION_KEY@' /var/lib/turnstone-console/console-config.toml")
++        postgresql.succeed("grep -q 'mcp_token_encryption_key' /var/lib/turnstone-console/console-config.toml")
++
+     with subtest("postgresql: verify endpoints respond"):
+         postgresql.succeed("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080 | grep -E '^(200|401|403|404)$'")
+         postgresql.succeed("curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8090 | grep -E '^(200|401|403|404)$'")
