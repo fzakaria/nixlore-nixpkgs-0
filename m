@@ -1,34 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-t32: 9.0.0 -> 9.0.1
-Date: Wed, 17 Jun 2026 09:36:36 +0000
-Message-ID: <532598.patch.80bfdc159a13@nixpkgs.nixlore.dev>
-In-Reply-To: <532598@nixpkgs.nixlore.dev>
-References: <532598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kopia: 0.23.0 -> 0.23.1
+Date: Wed, 17 Jun 2026 09:37:10 +0000
+Message-ID: <532592.c4728244541@nixpkgs.nixlore.dev>
+In-Reply-To: <532592@nixpkgs.nixlore.dev>
+References: <532592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532598/commits/80bfdc159a1383cac8f9f29cd451e6c429ae3708
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532592#issuecomment-4728244541
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index b6f4ce09d851..135819dd5dc5 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2608,9 +2608,9 @@
-   };
- 
-   t32 = {
--    version = "9.0.0";
-+    version = "9.0.1";
-     url = "github:xasc/tree-sitter-t32";
--    hash = "sha256-IL+wPbopaiX+pG/9yvkXx0VVPVCSgG05uObw/wsQGAw=";
-+    hash = "sha256-7qWKy5ZcAB2VptlVHIGf3qTPmDI7mRdvB8weRvH9mi0=";
-     meta = {
-       maintainers = with lib.maintainers; [
-         aciceri
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+
+Command: `nixpkgs-review pr 532592`
+Commit: [`11800819ff6db353a019663d565e7ac7f1779e98`](https://github.com/NixOS/nixpkgs/commit/11800819ff6db353a019663d565e7ac7f1779e98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11800819ff6db353a019663d565e7ac7f1779e98..pull/532592/head))
+Merge: [`01556695d7ca0d9b4c0b86ba3ec269c8c315e296`](https://github.com/NixOS/nixpkgs/commit/01556695d7ca0d9b4c0b86ba3ec269c8c315e296)
+
+Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/27679164791/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kopia
+- kopia-ui
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kopia
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kopia
