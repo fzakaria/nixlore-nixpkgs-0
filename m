@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: 0-unstable-2026-06-07 -> 0-unstable-2026-06-17
-Date: Wed, 17 Jun 2026 12:42:06 +0000
-Message-ID: <532625.c4730247520@nixpkgs.nixlore.dev>
-In-Reply-To: <532625@nixpkgs.nixlore.dev>
-References: <532625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterleaks: 1.4.1 -> 1.5.0
+Date: Wed, 17 Jun 2026 12:42:12 +0000
+Message-ID: <532636.c4730248777@nixpkgs.nixlore.dev>
+In-Reply-To: <532636@nixpkgs.nixlore.dev>
+References: <532636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532625#issuecomment-4730247520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532636#issuecomment-4730248777
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
