@@ -1,23 +1,24 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sure: init nixos module
-Date: Wed, 17 Jun 2026 22:20:14 +0000
-Message-ID: <532586.r4520027823@nixpkgs.nixlore.dev>
-In-Reply-To: <532586@nixpkgs.nixlore.dev>
-References: <532586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] viddy: 1.3.0 -> 1.3.1
+Date: Wed, 17 Jun 2026 22:21:02 +0000
+Message-ID: <532800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#pullrequestreview-4520027823
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532800
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.05`, triggered by a label in #532454.
 
-I've quickly set up Sure locally and hit an error after completing onboarding. The signup/onboarding flow works, but the dashboard crashes:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-```
-ActionView::Template::Error (Malformed version number string n/a: unknown)
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Sure looks for a `.sure-version` file that doesn't exist in the nix package yet.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532800
+base-commit: 82566a34ef859d170291a4819292401fc7f73ca5
