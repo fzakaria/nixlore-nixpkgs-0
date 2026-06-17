@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: 4.8.0 -> 4.9.0
-Date: Wed, 17 Jun 2026 21:03:15 +0000
-Message-ID: <532659.merged.1781730195@nixpkgs.nixlore.dev>
-In-Reply-To: <532659@nixpkgs.nixlore.dev>
-References: <532659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add darwin platform
+Date: Wed, 17 Jun 2026 21:06:44 +0000
+Message-ID: <532747.c4735460416@nixpkgs.nixlore.dev>
+In-Reply-To: <532747@nixpkgs.nixlore.dev>
+References: <532747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532659
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532747#issuecomment-4735460416
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a47f7e42cb96a135df2d5f11796d967fc45c66eb.
+I don't have a mac, so I can't test this, other than the above build.
