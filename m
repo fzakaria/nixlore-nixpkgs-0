@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] croaring: 4.7.0 -> 4.7.1
-Date: Wed, 17 Jun 2026 13:30:04 +0000
-Message-ID: <532634.closed.1781703004@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 13:30:07 +0000
+Message-ID: <532634.reopened.1781703007@nixpkgs.nixlore.dev>
 In-Reply-To: <532634@nixpkgs.nixlore.dev>
 References: <532634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
