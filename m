@@ -1,19 +1,27 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xquartz: Fix (nontrusted) X forwarding and crashloop
-Date: Wed, 17 Jun 2026 19:17:44 +0000
-Message-ID: <532397.r4518873634@nixpkgs.nixlore.dev>
-In-Reply-To: <532397@nixpkgs.nixlore.dev>
-References: <532397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rh: init at 0.2.1
+Date: Wed, 17 Jun 2026 19:38:35 +0000
+Message-ID: <532525.rc3430959838@nixpkgs.nixlore.dev>
+In-Reply-To: <532525.patch.24bb25318272@nixpkgs.nixlore.dev>
+References: <532525@nixpkgs.nixlore.dev> <532525.patch.24bb25318272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532397#pullrequestreview-4518873634
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525#discussion_r3430959838
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rh/rh/package.nix b/pkgs/by-name/rh/rh/package.nix
+> @@ -0,0 +1,55 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-Okay now we've got this whipped right into shape. Thank You for the work on this one
-
-Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
