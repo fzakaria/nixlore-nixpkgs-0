@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pubnub: 10.7.0 -> 10.7.1
-Date: Wed, 17 Jun 2026 18:49:32 +0000
-Message-ID: <532748.patch.a553bb2ee0ee@nixpkgs.nixlore.dev>
-In-Reply-To: <532748@nixpkgs.nixlore.dev>
-References: <532748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytest-kafka: drop
+Date: Wed, 17 Jun 2026 18:50:05 +0000
+Message-ID: <532742.c4734112012@nixpkgs.nixlore.dev>
+In-Reply-To: <532742@nixpkgs.nixlore.dev>
+References: <532742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532748/commits/a553bb2ee0ee96f710a69f68f8c5df74ec4d0a06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532742#issuecomment-4734112012
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pubnub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index 64b8354bb5c3..44f4c1d85cf4 100644
---- a/pkgs/development/python-modules/pubnub/default.nix
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pubnub";
--  version = "10.7.0";
-+  version = "10.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pubnub";
-     repo = "python";
-     tag = finalAttrs.version;
--    hash = "sha256-gmih6CQdJa065U7lud7tZdRiGaH1SbD+/poTRDI4G+I=";
-+    hash = "sha256-AbWTzaWjX9n3wjs785LxAYbHswMJbTer4bGghFAA1V8=";
-   };
- 
-   pythonRelaxDeps = [ "httpx" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532742`
+Commit: `c349981774ef06cc814a96ac9abe8d0043719d07`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- luigi (python313Packages.luigi)
+- parsedmarc (python313Packages.parsedmarc)
+- python313Packages.kafka-python
+- python313Packages.swh-export
+- python314Packages.kafka-python
+- python314Packages.luigi
+- python314Packages.parsedmarc
+- python314Packages.swh-export
+- swh
