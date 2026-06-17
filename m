@@ -1,34 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.aioazuredevops: remove .dev0 suffix from version
-Date: Wed, 17 Jun 2026 20:52:24 +0000
-Message-ID: <532778.patch.34f55ec38cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.aioecowitt: fix version in pyproject.toml
+Date: Wed, 17 Jun 2026 20:52:25 +0000
+Message-ID: <532778.patch.40abd3e2cbd4@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/34f55ec38cf54f883df37865c86c043ff6fbf3c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/40abd3e2cbd43c6a289177c8a3ddd11460b52e1b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioazuredevops/default.nix | 5 +++++
+ pkgs/development/python-modules/aioecowitt/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
-index 3573c5ab088f..0d3afa5d7746 100644
---- a/pkgs/development/python-modules/aioazuredevops/default.nix
-+++ b/pkgs/development/python-modules/aioazuredevops/default.nix
-@@ -34,6 +34,11 @@ buildPythonPackage rec {
-     hash = "sha256-0KQHL9DmNeRvEs51XPcncxNzXb+SqYM5xPDvOdKSQMI=";
-   };
+diff --git a/pkgs/development/python-modules/aioecowitt/default.nix b/pkgs/development/python-modules/aioecowitt/default.nix
+index 81f42e2bc72e..5478e356a3ba 100644
+--- a/pkgs/development/python-modules/aioecowitt/default.nix
++++ b/pkgs/development/python-modules/aioecowitt/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   meteocalc,
++  pyprojectVersionPatchHook,
+   pytest-aiohttp,
+   pytestCheckHook,
+   setuptools,
+@@ -23,6 +24,10 @@ buildPythonPackage rec {
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail .dev0 ""
-+  '';
+   build-system = [ setuptools ];
+ 
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
 +
-   build-system = [
-     incremental
-     setuptools
+   dependencies = [
+     aiohttp
+     meteocalc
