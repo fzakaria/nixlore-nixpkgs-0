@@ -1,25 +1,50 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libayatana-common: 0.9.11 -> 0.9.13
-Date: Wed, 17 Jun 2026 00:04:20 +0000
-Message-ID: <532139.c4724698169@nixpkgs.nixlore.dev>
-In-Reply-To: <532139@nixpkgs.nixlore.dev>
-References: <532139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flent: 2.2.0 -> 2.3.0, qt5 -> qt6, add binaries
+Date: Wed, 17 Jun 2026 00:13:36 +0000
+Message-ID: <532505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532139#issuecomment-4724698169
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532505
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A question to @NixOS/gnome maybe:
+Upgraded flent 2.2.0 -> 2.3.0 and upgraded from qt5 to qt6. See [changelog](https://github.com/tohojo/flent/releases/tag/v2.3.0)
 
-The main change in this bump is https://github.com/AyatanaIndicators/libayatana-common/commit/793ca2b2bfe58cd1e23f67a3ffe3e50952614b5c, a move of the GI files from `gir-1.0` and `girepository-1.0` to `gir-1.2` and `girepository-1.2` respectively.
+## Things done
 
-It looks to me like our setup hook for `gobject-introspection` that sets up envvars for `wrapGAppsHook*` only considers `*-1.0` directories though: https://github.com/NixOS/nixpkgs/blob/b40e1db3adfd29b71e8eab71ac82e80bffc77a60/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Building i.e. `ayatana-indicator-sound` with this bump and looking at `libexec/ayatana-indicator-sound/ayatana-indicator-sound-service` no longer shows `libayatana-common` in the `--prefix 'GI_TYPELIB_PATH' ':'` line.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Does this require a change to the setup hook / GI things in general, or is the setup hook only required for 1.0 things?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Edit: Kay, upstream reverted that and tagged a new release. Guess that was an error on their part.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532505
+base-commit: 0a58c228c623d9402c78ff1d9006db290aa1759e
