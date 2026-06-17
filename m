@@ -1,39 +1,57 @@
-From: "codevogel" <codevogel@users.noreply.github.com>
+From: "sebaszv" <sebaszv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vhs: recording failed (ttyd: navigation failed)
-Date: Wed, 17 Jun 2026 21:54:27 +0000
-Message-ID: <532638.c4735876907@nixpkgs.nixlore.dev>
-In-Reply-To: <532638@nixpkgs.nixlore.dev>
-References: <532638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] perlPackages.DBDCSV: backport fix for build on latest DBI; 0.60 -> 0.62
+Date: Wed, 17 Jun 2026 21:55:57 +0000
+Message-ID: <532793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532638#issuecomment-4735876907
-X-GitHub-Login: codevogel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532793
+X-GitHub-Login: sebaszv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- **perlPackages.DBDCSV: backport fix for build on latest DBI**
+- **perlPackages.DBDCSV: 0.60 -> 0.62**
 
-> More investigation is needed to find the commit, which broke `nixpkgs` + `vhs` between 2026-06-06 - 2026-06-16.
+The package is currently failing to build for `nixos-26.05` and I could not find a backport PR for this. The build also fails for `nixos-unstable`, but I take it that will eventually make its way there after staging.
 
-That seems a bit odd to me. Bear with me here, as I've been only using nix for a year, but the last commit on the vhs package specifically was the linked commit made 3 months ago.
-And `ttyd` hasn't been altered for 5 months (see https://github.com/NixOS/nixpkgs/tree/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs/by-name/tt/ttyd ).
+I cherry-picked both commits from <https://github.com/NixOS/nixpkgs/pull/531173> since the contribution docs seem to indicate that backports should be done for the entire PR, rather than individual commits.
 
-A clue might be this error about the `libuv` library not loading; 
+This is my first time creating a manual backport, so if this should be done in a different manner, please do say.
 
-```console
-[codevogel@home-nest:~/demo/cwd]$ ttyd -p 7681 bash 
-[2026/06/17 13:10:13:4107] N: ttyd 1.7.7 (libwebsockets 4.4.5-no_hash) 
-[2026/06/17 13:10:13:4108] N: tty configuration: 
-[2026/06/17 13:10:13:4108] N: start command: bash 
-[2026/06/17 13:10:13:4108] N: close signal: SIGHUP (1) 
-[2026/06/17 13:10:13:4108] N: terminal type: xterm-256color 
-[2026/06/17 13:10:13:4108] N: The --writable option is not set, will start in readonly mode 
-[2026/06/17 13:10:13:4108] E: lws_create_context: failed to load evlib_uv 
-[2026/06/17 13:10:13:4108] E: libwebsockets context creation failed
-```
+## Things done
 
-I do see a commit made this month in `libuv` but that seems to just add a maintainer to the list and change nothing else: https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/by-name/li/libuv/package.nix
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-So I'm not sure where to look.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@thoughtpolice (maintainer of ttyd) and @MiniHarinn (maintainer of libuv) would you mind taking a look and seeing if you have any pointers on what might be the issue here? Pleaee forgive me for the pings if you don't have anything to add to the topic.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532793
+base-commit: c40cbbb636b1edd6c8bccb4813e059d90422c8d6
