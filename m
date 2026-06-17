@@ -1,30 +1,34 @@
 From: "superherointj" <sergiomarcelo@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] fluxcd: remove superherointj from maintainers
-Date: Wed, 17 Jun 2026 15:41:24 +0000
-Message-ID: <532708.patch.3ce0672e05be@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] etcd_3_6: remove superherointj from maintainers
+Date: Wed, 17 Jun 2026 15:41:25 +0000
+Message-ID: <532708.patch.828fcd258f04@nixpkgs.nixlore.dev>
 In-Reply-To: <532708@nixpkgs.nixlore.dev>
 References: <532708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532708/commits/3ce0672e05be882db5b4b35435467d93f82e621a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532708/commits/828fcd258f040b362a3b31f57ae45063088dbe33
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/fluxcd/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/et/etcd_3_6/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
-index 79f2cf5543d5..91a5b01408c4 100644
---- a/pkgs/by-name/fl/fluxcd/package.nix
-+++ b/pkgs/by-name/fl/fluxcd/package.nix
-@@ -85,7 +85,6 @@ buildGoModule rec {
-       ryan4yin
-       SchahinRohani
-       stealthybox
+diff --git a/pkgs/by-name/et/etcd_3_6/package.nix b/pkgs/by-name/et/etcd_3_6/package.nix
+index 47aa69616fa4..7101639e6079 100644
+--- a/pkgs/by-name/et/etcd_3_6/package.nix
++++ b/pkgs/by-name/et/etcd_3_6/package.nix
+@@ -31,10 +31,7 @@ let
+     downloadPage = "https://github.com/etcd-io/etcd";
+     license = lib.licenses.asl20;
+     homepage = "https://etcd.io/";
+-    maintainers = with lib.maintainers; [
+-      dtomvan
 -      superherointj
-     ];
-     mainProgram = "flux";
+-    ];
++    maintainers = with lib.maintainers; [ dtomvan ];
+     platforms = lib.platforms.darwin ++ lib.platforms.linux;
    };
+ 
