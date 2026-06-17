@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: 4.8.0 -> 4.9.0
-Date: Wed, 17 Jun 2026 20:55:43 +0000
-Message-ID: <532659.r4519555871@nixpkgs.nixlore.dev>
-In-Reply-To: <532659@nixpkgs.nixlore.dev>
-References: <532659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.244.0 -> 3.246.0
+Date: Wed, 17 Jun 2026 20:55:52 +0000
+Message-ID: <532727.merged.1781729752@nixpkgs.nixlore.dev>
+In-Reply-To: <532727@nixpkgs.nixlore.dev>
+References: <532727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532659#pullrequestreview-4519555871
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532727
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built on x86_64-linux and tested a call.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 0d3507bd4249629ad7a2efcea32a04428d4758e3.
