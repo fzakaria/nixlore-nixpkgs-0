@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sabnzbd: 5.0.3 -> 5.0.4
-Date: Wed, 17 Jun 2026 17:21:47 +0000
-Message-ID: <532734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sabnzbd: 5.0.3 -> 5.0.4
+Date: Wed, 17 Jun 2026 17:21:48 +0000
+Message-ID: <532734.patch.db0a8f4d83b7@nixpkgs.nixlore.dev>
+In-Reply-To: <532734@nixpkgs.nixlore.dev>
+References: <532734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532734/commits/db0a8f4d83b71b04dbaaae74c3195c28b41c7fec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532724.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 55d7545a2b011738a2eb57c59d210a36d5fe48bc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532734
-base-commit: 3e8beba38bb2a6c815a466ff24a7607a5f36d2be
+ pkgs/by-name/sa/sabnzbd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/sa/sabnzbd/package.nix b/pkgs/by-name/sa/sabnzbd/package.nix
+index d9bca070a823..0ffa4d855104 100644
+--- a/pkgs/by-name/sa/sabnzbd/package.nix
++++ b/pkgs/by-name/sa/sabnzbd/package.nix
+@@ -73,14 +73,14 @@ let
+   ];
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.0.3";
++  version = "5.0.4";
+   pname = "sabnzbd";
+ 
+   src = fetchFromGitHub {
+     owner = "sabnzbd";
+     repo = "sabnzbd";
+     rev = version;
+-    hash = "sha256-UTzdBM64fCbyY8+h94G8XbTIdoXk0mDZjlnGPywRB4Q=";
++    hash = "sha256-Fi42ctRVNv3fJwNF/5CW/EJjdrjgotJS5sD2jHoc7/I=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
