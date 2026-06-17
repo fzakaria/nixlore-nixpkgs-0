@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: s6: s6-log: fatal: unable to iopause: Invalid argument (macOS)
-Date: Wed, 17 Jun 2026 17:00:31 +0000
-Message-ID: <529958.c4733129204@nixpkgs.nixlore.dev>
-In-Reply-To: <529958@nixpkgs.nixlore.dev>
-References: <529958@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Proxmox-LXC container fails to activate
+Date: Wed, 17 Jun 2026 19:13:04 +0000
+Message-ID: <529888.c4734284139@nixpkgs.nixlore.dev>
+In-Reply-To: <529888@nixpkgs.nixlore.dev>
+References: <529888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529958#issuecomment-4733129204
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529888#issuecomment-4734284139
+X-GitHub-Login: Sciencentistguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You said an update broke this, so you can bisect s6 *built with Nix* between the version that worked, and the version that doesn't.
+All those files are empty. My last system configuration used nixpkgs rev 73c703c22422b8951895a960959dbbaca7296492, and if i build that one then e.g. `/etc/pam.d/login` has contents.
+
+specific examples:
+```sh
+nix build github:Sciencentistguy/nixfiles/458ac2e#nixosConfigurations.hercules.config.system.build.toplevel
+# result/etc/pam.d/login has contents
+```
+whereas
+```sh
+nix build github:Sciencentistguy/nixfiles/9289cb1#nixosConfigurations.hercules.config.system.build.toplevel
+# result/etc/pam.d/login has no contents
+```
+
+I have tried to bisect nixpkgs, but I can't get it working properly unfortunately.
