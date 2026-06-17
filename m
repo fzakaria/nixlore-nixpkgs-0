@@ -1,52 +1,127 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] minimal-bootstrap: Add supporting packages for gcc-ng refactor
-Date: Wed, 17 Jun 2026 10:54:11 +0000
-Message-ID: <532616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] minimal-bootstrap.libgmp: init at 6.3.0
+Date: Wed, 17 Jun 2026 10:54:12 +0000
+Message-ID: <532616.patch.945300a3251a@nixpkgs.nixlore.dev>
+In-Reply-To: <532616@nixpkgs.nixlore.dev>
+References: <532616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/945300a3251ade9b117a2a412f3d0ee759c80aa7
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add supporting packages for splitting gcc into gcc-ng in minimal-bootstrap, to consume less build time once cross-compilation within minimal-bootstrap is setup.
-
-These packages are not yet used, but will be used in #532618
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532616
-base-commit: 8d960b9abbd985dd97ad04cc8c9c0ed3e68af10b
+ .../linux/minimal-bootstrap/default.nix       |  7 ++
+ .../linux/minimal-bootstrap/gcc/gmp.nix       | 83 +++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+index ac31f89dfa66..6e0ff3eb8551 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
+@@ -274,6 +274,13 @@ lib.makeScope
+ 
+         heirloom-devtools = callPackage ./heirloom-devtools { tinycc = tinycc-mes; };
+ 
++        libgmp = callPackage ./gcc/gmp.nix {
++          gcc-buildbuild = gcc-latest;
++          gcc = gcc-latest;
++          gnumake = gnumake-musl;
++          gnutar = gnutar-latest;
++        };
++
+         linux-headers = callPackage ./linux-headers {
+           gcc = gcc-latest;
+           gnumake = gnumake-musl;
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
+new file mode 100644
+index 000000000000..87f205ebe9af
+--- /dev/null
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  buildPlatform,
++  hostPlatform,
++  fetchurl,
++  bash,
++  coreutils,
++  gcc-buildbuild,
++  gcc,
++  binutils,
++  gnumake,
++  gnused,
++  gnugrep,
++  gawk,
++  diffutils,
++  findutils,
++  gnutar,
++  gzip,
++  bzip2,
++  xz,
++}:
++let
++  pname = "gmp";
++  version = "6.3.0";
++
++  src = fetchurl {
++    url = "mirror://gnu/gmp/gmp-${version}.tar.xz";
++    hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
++  };
++in
++bash.runCommand "${pname}-${version}"
++  {
++    inherit pname version;
++
++    nativeBuildInputs = [
++      gcc
++      gcc-buildbuild
++      binutils
++      gnumake
++      gnused
++      gnugrep
++      gawk
++      diffutils
++      findutils
++      gnutar
++      gzip
++      bzip2
++      xz
++    ];
++
++    meta = {
++      description = "The GNU Multiple Precision Arithmetic Library, version ${version}";
++      homepage = "https://gmplib.org/";
++      license = with lib.licenses; [
++        lgpl3Only
++        gpl2Only
++      ];
++      teams = [ lib.teams.minimal-bootstrap ];
++      platforms = lib.platforms.unix;
++    };
++  }
++  ''
++    # Unpack
++    tar xf ${src}
++    cd gmp-${version}
++
++    # Configure
++    bash ./configure \
++      --prefix=$out \
++      --build=${buildPlatform.config} \
++      --host=${hostPlatform.config} \
++      --disable-dependency-tracking \
++      --with-pic \
++      --disable-assembly \
++      CFLAGS=-std=c99 \
++      M4=false
++
++    # Build
++    make -j $NIX_BUILD_CORES
++
++    # Install
++    make -j $NIX_BUILD_CORES install-strip
++  ''
