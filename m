@@ -1,31 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python3Packages.cgal: fix version in setup.py
-Date: Wed, 17 Jun 2026 20:51:57 +0000
-Message-ID: <532778.patch.fd360c442964@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python3Packages.kgb: don't add a .dev0 suffix to version
+Date: Wed, 17 Jun 2026 20:51:58 +0000
+Message-ID: <532778.patch.f4b20637d7a4@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/fd360c4429648db133f7c0a13c6182d1a6aaebce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/f4b20637d7a4586dae431a2014ce88c9cd770db3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cgal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/kgb/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
-index aedab3c3c09f..900acd45ed52 100644
---- a/pkgs/development/python-modules/cgal/default.nix
-+++ b/pkgs/development/python-modules/cgal/default.nix
-@@ -42,6 +42,8 @@ buildPythonPackage rec {
-     hash = "sha256-MnUsl4ozMamKcQ13TV6mtoG7VKq8BuiDSIVq1RPn2rs=";
+diff --git a/pkgs/development/python-modules/kgb/default.nix b/pkgs/development/python-modules/kgb/default.nix
+index 4b1a565fe73b..569e6e8583f4 100644
+--- a/pkgs/development/python-modules/kgb/default.nix
++++ b/pkgs/development/python-modules/kgb/default.nix
+@@ -18,6 +18,11 @@ buildPythonPackage rec {
+     hash = "sha256-hNJXoUIyrCB9PCWLCmN81F6pBRwZApDR6JWA0adyklw=";
    };
  
-+  env.CGAL_PYTHON_MODULE_VERSION = version;
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace-fail "tag_build = .dev" ""
++  '';
 +
-   dontUseCmakeConfigure = true;
+   build-system = [ setuptools ];
  
-   build-system = [
+   pythonImportsCheck = [ "kgb" ];
