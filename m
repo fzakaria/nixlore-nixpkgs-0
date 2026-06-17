@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.glean-parser: 19.2.0 -> 20.0.1
-Date: Wed, 17 Jun 2026 15:09:28 +0000
-Message-ID: <532700.patch.d6fd925cb64a@nixpkgs.nixlore.dev>
-In-Reply-To: <532700@nixpkgs.nixlore.dev>
-References: <532700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser: 15.0.15 -> 15.0.16, mullvad-browser: 15.0.14 -> 15.0.16
+Date: Wed, 17 Jun 2026 15:10:05 +0000
+Message-ID: <532642.r4516956459@nixpkgs.nixlore.dev>
+In-Reply-To: <532642@nixpkgs.nixlore.dev>
+References: <532642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532700/commits/d6fd925cb64a30e1440c6c04c13ba0e75a981ae0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532642#pullrequestreview-4516956459
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/glean-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
-index 920a7f412a6b..a0ab401a3321 100644
---- a/pkgs/development/python-modules/glean-parser/default.nix
-+++ b/pkgs/development/python-modules/glean-parser/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "glean-parser";
--  version = "19.2.0";
-+  version = "20.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "glean_parser";
-     inherit version;
--    hash = "sha256-oL2vnZWvaoZUPJb1IML0egeTU/ND/TsJqzC4fLnWyDY=";
-+    hash = "sha256-e6d4QMqOR8/7F/Tstk7cH/aj1s4AZyI+BS5AnewePKk=";
-   };
- 
-   build-system = [
+Works, sha256 of result dir of tor-browser (repro check):
+`sha256-w/Gu/2RsUmTcjP38W9GNSp4v46jSeW1S0Hj1KZYzXig=`
+
+mullvad:
+`sha256-ywEYe0eZnDGh9x/MnU0u8EtIpcVZ8iAM6haNLMF/7Yo=`
+
+Works
+https://github.com/user-attachments/assets/bbcf3254-9355-48ac-a058-7a865d5e3b98
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
