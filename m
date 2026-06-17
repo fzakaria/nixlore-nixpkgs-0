@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.facetimehd: 0.7.0.1 -> 0.7.0.2
-Date: Wed, 17 Jun 2026 20:27:28 +0000
-Message-ID: <532688.merged.1781728048@nixpkgs.nixlore.dev>
-In-Reply-To: <532688@nixpkgs.nixlore.dev>
-References: <532688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sort-derives: 0.12.0 -> 0.13.0
+Date: Wed, 17 Jun 2026 20:27:32 +0000
+Message-ID: <532712.r4519364683@nixpkgs.nixlore.dev>
+In-Reply-To: <532712@nixpkgs.nixlore.dev>
+References: <532712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532712#pullrequestreview-4519364683
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f80527d8d847389cb8b4abd1174e1269e49fdae.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
