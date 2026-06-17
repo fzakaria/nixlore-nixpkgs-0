@@ -1,41 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.apischema: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:51:38 +0000
-Message-ID: <532778.patch.2bb7a68648d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.pproxy: use setuptools-scm to get correct version
+Date: Wed, 17 Jun 2026 20:51:39 +0000
+Message-ID: <532778.patch.1995f3e0bbdc@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/2bb7a68648d997a82f7be3f598fa9d42f1247cc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/1995f3e0bbdc172a15ef7be807c849dbe012f805
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apischema/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/pproxy/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/apischema/default.nix b/pkgs/development/python-modules/apischema/default.nix
-index e3c2c235c596..54cd670036b3 100644
---- a/pkgs/development/python-modules/apischema/default.nix
-+++ b/pkgs/development/python-modules/apischema/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   graphql-core,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest8_3CheckHook,
-   pythonAtLeast,
-@@ -32,6 +33,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pproxy/default.nix b/pkgs/development/python-modules/pproxy/default.nix
+index 39b9f9f582ea..3816183ec7fe 100644
+--- a/pkgs/development/python-modules/pproxy/default.nix
++++ b/pkgs/development/python-modules/pproxy/default.nix
+@@ -8,6 +8,7 @@
+   aioquic,
+   python-daemon,
+   setuptools,
++  setuptools-scm,
+ }:
  
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   optional-dependencies = {
-     graphql = [ graphql-core ];
+ buildPythonPackage rec {
+@@ -22,7 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-DWxbU2LtXzec1T175cMVJuWuhnxWYhe0FH67stMyOTM=";
    };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   optional-dependencies = {
+     accelerated = [
