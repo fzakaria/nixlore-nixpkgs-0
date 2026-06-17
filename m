@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FileBrowser Quantum: Path Traversal in public share PATCH allows file ops outside shared directory
-Date: Wed, 17 Jun 2026 07:50:54 +0000
-Message-ID: <532551.closed.1781682654@nixpkgs.nixlore.dev>
-In-Reply-To: <532551@nixpkgs.nixlore.dev>
-References: <532551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clive: fix doInstallCheck attribute
+Date: Wed, 17 Jun 2026 07:51:44 +0000
+Message-ID: <532405.r4513513094@nixpkgs.nixlore.dev>
+In-Reply-To: <532405@nixpkgs.nixlore.dev>
+References: <532405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532551
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532405#pullrequestreview-4513513094
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: MisileLab <MisileLab@users.noreply.github.com>
