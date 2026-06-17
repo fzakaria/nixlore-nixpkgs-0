@@ -1,52 +1,40 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] taler-wallet-core: update pnpm & fetcher versions
-Date: Wed, 17 Jun 2026 02:20:13 +0000
-Message-ID: <532521.patch.7f2b551da8a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] sdl_gamecontrollerdb: 0-unstable-2026-05-28 -> 0-unstable-2026-06-07
+Date: Wed, 17 Jun 2026 02:20:14 +0000
+Message-ID: <532521.patch.616e6b56ebd2@nixpkgs.nixlore.dev>
 In-Reply-To: <532521@nixpkgs.nixlore.dev>
 References: <532521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/7f2b551da8a43110b20315a8baa4deab649b5cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/616e6b56ebd266ade56085271847d88f9493371b
 X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5059c32b6c014e9d03c12121768942f2641af28)
+(cherry picked from commit 604b1b069d783bb4a64ede971a0e6df6a9174b2a)
 ---
- pkgs/by-name/ta/taler-wallet-core/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-index 57e39c2b9e0a..a50d2cb354b1 100644
---- a/pkgs/by-name/ta/taler-wallet-core/package.nix
-+++ b/pkgs/by-name/ta/taler-wallet-core/package.nix
-@@ -8,7 +8,7 @@
-   srcOnly,
-   removeReferencesTo,
-   nodejs_24,
--  pnpm_9,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   python3,
-@@ -18,7 +18,7 @@
- }:
- let
-   nodeSources = srcOnly nodejs_24;
--  pnpm' = pnpm_9.override { nodejs = nodejs_24; };
-+  pnpm' = pnpm_11.override { nodejs = nodejs_24; };
-   esbuild' = esbuild.override {
-     buildGoModule =
-       args:
-@@ -55,8 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm';
--    fetcherVersion = 3;
--    hash = "sha256-W5C2JVFbEccf4b+ppeEJ68au/2Tqfsry7ri6Qi1M50k=";
-+    fetcherVersion = 4;
-+    hash = "sha256-ZoxAZ5f3Szz2goGOE5yn/aCZ5fuhDt1owZ/o1kvX7d0=";
+diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
+index 9b0be766898d..815d1f762ff6 100644
+--- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
++++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sdl_gamecontrollerdb";
+-  version = "0-unstable-2026-05-28";
++  version = "0-unstable-2026-06-07";
+ 
+   src = fetchFromGitHub {
+     owner = "mdqinc";
+     repo = "SDL_GameControllerDB";
+-    rev = "cbdb3678270cf5bf14a127934fd7ab332ecd3cbc";
+-    hash = "sha256-bjsss+ifkCqJKzirqbBS5PtD80fG9JPY6yPiHsf9DO8=";
++    rev = "0499a01224c056cb915e9fcc1bac37aedbf2253c";
++    hash = "sha256-DQUg/53TVECZFHEFDfJSI8c3kKQdpNS6ivjzStMuUcc=";
    };
  
-   nativeBuildInputs = [
+   dontBuild = true;
