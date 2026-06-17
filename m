@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dtvillafana" <dtvillafana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle-completion: 9.4.1 -> 9.5.0
-Date: Wed, 17 Jun 2026 15:26:54 +0000
-Message-ID: <517591.merged.1781710014@nixpkgs.nixlore.dev>
-In-Reply-To: <517591@nixpkgs.nixlore.dev>
-References: <517591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-language-server: 1.2.4 -> 26.6.0
+Date: Wed, 17 Jun 2026 21:50:50 +0000
+Message-ID: <517789.r4519880334@nixpkgs.nixlore.dev>
+In-Reply-To: <517789@nixpkgs.nixlore.dev>
+References: <517789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517591
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517789#pullrequestreview-4519880334
+X-GitHub-Login: dtvillafana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74c0a0f6fa9efa5c314fd99702afd80bff0c0a41.
+Changes requested.
+
+after rebasing and updating the version, this should be fine
