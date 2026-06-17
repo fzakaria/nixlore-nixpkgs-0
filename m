@@ -1,17 +1,22 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "drawbu" <drawbu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.3_?= =?utf-8?q?=E2=86=92_4.14.4?=
-Date: Wed, 17 Jun 2026 13:48:44 +0000
-Message-ID: <532295.r4516231328@nixpkgs.nixlore.dev>
-In-Reply-To: <532295@nixpkgs.nixlore.dev>
-References: <532295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sprite: 0.0.1-rc43 -> 0.0.1-rc44
+Date: Wed, 17 Jun 2026 13:49:13 +0000
+Message-ID: <532217.c4730950674@nixpkgs.nixlore.dev>
+In-Reply-To: <532217@nixpkgs.nixlore.dev>
+References: <532217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532295#pullrequestreview-4516231328
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532217#issuecomment-4730950674
+X-GitHub-Login: drawbu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for your work! Just a nit, but could you actually split your change into two commits?
+- `sprite: 0.0.1-rc43 to 0.0.1-rc44`
+- `sprite: disable upgrade check warning`
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+---
+
+*Also, I am a bit confused, you have checked that you ran `nixpkgs-review`, but did not published the result; 
+Anyway I'll run it again just to make sure it builds on other systems that I cannot test.*
