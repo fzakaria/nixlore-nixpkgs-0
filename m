@@ -1,31 +1,24 @@
-From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: Raise memory limit for Node.js build
-Date: Wed, 17 Jun 2026 05:55:21 +0000
-Message-ID: <532541.patch.0fcb265f914f@nixpkgs.nixlore.dev>
-In-Reply-To: <532541@nixpkgs.nixlore.dev>
-References: <532541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Wed, 17 Jun 2026 05:56:02 +0000
+Message-ID: <532397.rc3425887618@nixpkgs.nixlore.dev>
+In-Reply-To: <532397.patch.44f293318432@nixpkgs.nixlore.dev>
+References: <532397@nixpkgs.nixlore.dev> <532397.patch.44f293318432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532541/commits/0fcb265f914f557ee8cf08a5d6b069cd5e84b9cd
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532397#discussion_r3425887618
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anytype/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+> @@ -177,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
+>    '';
+>  
+> +  hardeningDisable = lib.optionals stdenv.hostPlatform.isDarwin [ "strictflexarrays1" ];
 
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index 5a5739564494..e6f428405645 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -93,6 +93,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    # used upstream for builds: https://github.com/anyproto/anytype-ts/blob/5d66657f764c0649410e37c9e9c06e3ff18487ee/.github/workflows/build.yml#L192.
-+    NODE_OPTIONS = "--max-old-space-size=8192";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  ${if stdenv.hostPlatform.isDarwin then "hardeningDisable" else null} = [ "strictflexarrays1" ];
+```
