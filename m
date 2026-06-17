@@ -1,48 +1,72 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rnmon: init at 0.3.4
-Date: Wed, 17 Jun 2026 10:56:46 +0000
-Message-ID: <532619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rnmon: init at 0.3.4
+Date: Wed, 17 Jun 2026 10:56:47 +0000
+Message-ID: <532619.patch.339fd8041102@nixpkgs.nixlore.dev>
+In-Reply-To: <532619@nixpkgs.nixlore.dev>
+References: <532619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532619/commits/339fd804110234f34ea4561a11fd6f5481076347
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532619
-base-commit: 6fea4f15a8d0678f6902123bceb136b00f412edb
+ pkgs/by-name/rn/rnmon/package.nix | 47 +++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/rn/rnmon/package.nix
+
+diff --git a/pkgs/by-name/rn/rnmon/package.nix b/pkgs/by-name/rn/rnmon/package.nix
+new file mode 100644
+index 000000000000..b14cb478278c
+--- /dev/null
++++ b/pkgs/by-name/rn/rnmon/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "rnmon";
++  version = "0.3.4";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "lbatalha";
++    repo = "rnmon";
++    tag = finalAttrs.version;
++    hash = "sha256-3ou2F8ePKzh6g63X0l9iX1fTSVe9misGBkPlCUEWpiU=";
++  };
++
++  build-system = [
++    python3Packages.hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    pyyaml
++    requests
++    rns
++  ];
++
++  pythonImportsCheck = [
++    "rnmon"
++  ];
++
++  # No tests in the repository
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "RNS Monitoring Agent";
++    homepage = "https://github.com/lbatalha/rnmon";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++    mainProgram = "rnmon";
++  };
++})
