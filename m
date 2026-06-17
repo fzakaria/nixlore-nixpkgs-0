@@ -1,52 +1,78 @@
-From: "ap-1" <ap-1@users.noreply.github.com>
+From: "Anish Pallati" <i@anish.land>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cliproxyapi: init at 7.2.146
-Date: Wed, 17 Jun 2026 05:52:34 +0000
-Message-ID: <532540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cliproxyapi: init at 7.2.146
+Date: Wed, 17 Jun 2026 05:52:35 +0000
+Message-ID: <532540.patch.764b86297198@nixpkgs.nixlore.dev>
+In-Reply-To: <532540@nixpkgs.nixlore.dev>
+References: <532540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532540/commits/764b862971987b70b880f3f798226153bdac2ed3
 X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) exposes OAuth-based subscription CLIs (Claude Code, Codex, Gemini, Qwen, Grok, Antigravity) behind OpenAI/Gemini/Anthropic-compatible HTTP APIs.
-
-This PR includes a package, for the upstream Go binary, `services.cliproxyapi`, and a VM test for startup and API-key auth.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anish Pallati <i@anish.land>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532540
-base-commit: 387a70fc1c090d08d5f75a4a6d3f6dfde56c2b94
+ pkgs/by-name/cl/cliproxyapi/package.nix | 52 +++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cliproxyapi/package.nix
+
+diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
+new file mode 100644
+index 000000000000..b91f67173786
+--- /dev/null
++++ b/pkgs/by-name/cl/cliproxyapi/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "cliproxyapi";
++  version = "7.2.146";
++
++  src = fetchFromGitHub {
++    owner = "router-for-me";
++    repo = "CLIProxyAPI";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6A01jfwnydP5ww+Kr47TS6KHAt05enOiaHc9rYQEswU=";
++  };
++
++  vendorHash = "sha256-CrDp7MOr+AwJUhTovklXx3F1yaktQlvD7VYhYSY6VvY=";
++
++  subPackages = [ "cmd/server" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++    "-X main.Commit=v${finalAttrs.version}"
++    "-X main.BuildDate=1970-01-01"
++  ];
++
++  postInstall = ''
++    mv $out/bin/server $out/bin/cliproxyapi
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Proxy that provides OpenAI/Gemini/Claude/Codex/Grok compatible API interfaces";
++    homepage = "https://github.com/router-for-me/CLIProxyAPI";
++    changelog = "https://github.com/router-for-me/CLIProxyAPI/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ anish ];
++    mainProgram = "cliproxyapi";
++  };
++})
