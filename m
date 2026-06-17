@@ -1,50 +1,52 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
-Date: Wed, 17 Jun 2026 17:29:35 +0000
-Message-ID: <532737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Wed, 17 Jun 2026 17:29:36 +0000
+Message-ID: <532737.patch.88605c7d38ae@nixpkgs.nixlore.dev>
+In-Reply-To: <532737@nixpkgs.nixlore.dev>
+References: <532737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737/commits/88605c7d38ae5fa4daeca8e3ad3ea92bf2478ec0
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move python3Env and rubyEnv from derivation attrs to passthru. This prevents them from being built as dependencies of the wrapped neovim derivation even when withPython or withRuby are set to false.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This prevents them from being built as dependencies of the wrapped
+neovim derivation even when withPython or withRuby are set to false.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532737
-base-commit: 6ed5030a9c0785f5172f8d16b866a9dbc52a7d4b
+ pkgs/applications/editors/neovim/wrapper.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 71b7066367de..2dab96538176 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -302,7 +302,7 @@ let
+           lib.concatStringsSep ";" [
+             (genProviderCommand "node" finalAttrs.withNodeJs "${neovim-node-client}/bin/neovim-node-host")
+             (genProviderCommand "perl" finalAttrs.withPerl "${perlEnv}/bin/perl")
+-            (genProviderCommand "ruby" finalAttrs.withRuby "${finalAttrs.rubyEnv}/bin/neovim-ruby-host")
++            (genProviderCommand "ruby" finalAttrs.withRuby "${rubyEnv}/bin/neovim-ruby-host")
+             (genProviderCommand "python3" finalAttrs.withPython3 "${hostPython3}/bin/nvim-python3")
+           ];
+ 
+@@ -361,7 +361,6 @@ let
+           providerLuaRc
+           packpathDirs
+           ;
+-        inherit python3Env rubyEnv;
+         inherit wrapperArgs generatedWrapperArgs;
+ 
+         runtimeDeps =
+@@ -463,7 +462,9 @@ let
+           initRc = neovimRcContent';
+ 
+           tests = callPackage ./tests { };
+-        };
++        }
++        // (lib.optionalAttrs finalAttrs.withPython3 { inherit python3Env; })
++        // (lib.optionalAttrs finalAttrs.withRuby { inherit rubyEnv; });
+ 
+         meta = {
+           inherit (neovim-unwrapped.meta)
