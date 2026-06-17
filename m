@@ -1,17 +1,15 @@
-From: "geekiot-hub" <geekiot-hub@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergohaven-entropy: init at 0.3.1
-Date: Wed, 17 Jun 2026 20:42:26 +0000
-Message-ID: <531390.c4735166996@nixpkgs.nixlore.dev>
-In-Reply-To: <531390@nixpkgs.nixlore.dev>
-References: <531390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acme-redirect: init at 0.8.1
+Date: Wed, 17 Jun 2026 21:34:20 +0000
+Message-ID: <531236.c4735749116@nixpkgs.nixlore.dev>
+In-Reply-To: <531236@nixpkgs.nixlore.dev>
+References: <531236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531390#issuecomment-4735166996
-X-GitHub-Login: geekiot-hub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531236#issuecomment-4735749116
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On an unrelated note.. Apologies if I've read this wrong, but I get the impression you might be using some level of AI in your messages. Is this the case? If so, please make sure you've read our AI policy (linked in the PR template you filled out.), especially if you've used it for code.
-
-I don't use AI for software packaging (but I do use it extensively to translate text into English). The Entropy developers took my advice, and now their project has git tags and a Cargo.toml file. I still think it's important to add this software to nixpkgs.
+@felbinger Squashed and rebased. I also added systemd files to the package, could you tell me if this is the correct way to package them?
