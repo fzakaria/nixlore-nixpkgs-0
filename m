@@ -1,17 +1,15 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Wed, 17 Jun 2026 15:04:00 +0000
-Message-ID: <524127.c4731981736@nixpkgs.nixlore.dev>
-In-Reply-To: <524127@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-actions-runner: 1.0.3 -> 1.0.6
+Date: Wed, 17 Jun 2026 15:11:35 +0000
+Message-ID: <524219.c4732071803@nixpkgs.nixlore.dev>
+In-Reply-To: <524219@nixpkgs.nixlore.dev>
+References: <524219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#issuecomment-4731981736
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524219#issuecomment-4732071803
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj No problem. Can you recommend other reviewers to take a look at this PR? 
-
-(if so, you might have to add them yourself because I can't add them manually since I am a first-time contributor)
+https://gitea.com/gitea/runner/releases/tag/v1.0.8
