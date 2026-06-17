@@ -1,17 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch-unwrapped: migrate from fastfetch.minimal
-Date: Wed, 17 Jun 2026 18:02:01 +0000
-Message-ID: <531869.r4518347420@nixpkgs.nixlore.dev>
-In-Reply-To: <531869@nixpkgs.nixlore.dev>
-References: <531869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diswall: 0.6.1 -> 0.7.2
+Date: Wed, 17 Jun 2026 18:34:01 +0000
+Message-ID: <531908.r4518580248@nixpkgs.nixlore.dev>
+In-Reply-To: <531908@nixpkgs.nixlore.dev>
+References: <531908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531869#pullrequestreview-4518347420
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531908#pullrequestreview-4518580248
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Defelo <Defelo@users.noreply.github.com>
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
