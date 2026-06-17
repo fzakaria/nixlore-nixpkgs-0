@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [25.11] clamav: 1.4.3 -> 1.4.4
-Date: Wed, 17 Jun 2026 11:35:04 +0000
-Message-ID: <532631.closed.1781696104@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 11:35:07 +0000
+Message-ID: <532631.reopened.1781696107@nixpkgs.nixlore.dev>
 In-Reply-To: <532631@nixpkgs.nixlore.dev>
 References: <532631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
