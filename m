@@ -1,34 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.tlsh: fix version in py_ext/setup.py
-Date: Wed, 17 Jun 2026 20:52:13 +0000
-Message-ID: <532778.patch.94d27db0150a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.riden: fix version in pyproject.toml
+Date: Wed, 17 Jun 2026 20:52:14 +0000
+Message-ID: <532778.patch.66086b79bac2@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/94d27db0150acace1735f4a934039a5ffe1ec7de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/66086b79bac26db5a0ca59bb61eaf98f7650242d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tlsh/default.nix | 5 +++++
+ pkgs/development/python-modules/riden/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
-index 1c2c8aa8532a..b71daa2736d9 100644
---- a/pkgs/development/python-modules/tlsh/default.nix
-+++ b/pkgs/development/python-modules/tlsh/default.nix
-@@ -18,6 +18,11 @@ buildPythonPackage rec {
-     hash = "sha256-cYvXZrd+8ZC5LfucguFFNlEX8FR+AkchmCFButYoiMg=";
-   };
+diff --git a/pkgs/development/python-modules/riden/default.nix b/pkgs/development/python-modules/riden/default.nix
+index 2fa2f095aead..c0f35bfc1927 100644
+--- a/pkgs/development/python-modules/riden/default.nix
++++ b/pkgs/development/python-modules/riden/default.nix
+@@ -5,6 +5,7 @@
+   fetchFromGitHub,
+   modbus-tk,
+   poetry-core,
++  pyprojectVersionPatchHook,
+   pyserial,
+   setuptools,
+ }:
+@@ -26,6 +27,10 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-+  postPatch = ''
-+    substituteInPlace py_ext/setup.py \
-+      --replace-fail "version = '4.5.0'" "version = '${version}'"
-+  '';
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
 +
-   patches = [
-     # https://github.com/trendmicro/tlsh/pull/152
-     ./cmake-4-compat.patch
+   dependencies = [
+     click
+     modbus-tk
