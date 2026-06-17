@@ -1,32 +1,27 @@
-From: "Moraxyc" <i@qaq.li>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nezha-theme-user: correct license
-Date: Wed, 17 Jun 2026 13:28:18 +0000
-Message-ID: <532669.patch.20b9600aae5f@nixpkgs.nixlore.dev>
-In-Reply-To: <532669@nixpkgs.nixlore.dev>
-References: <532669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.4.0 -> 4.6.0
+Date: Wed, 17 Jun 2026 13:28:57 +0000
+Message-ID: <532637.c4730754826@nixpkgs.nixlore.dev>
+In-Reply-To: <532637@nixpkgs.nixlore.dev>
+References: <532637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532669/commits/20b9600aae5febb9fdba8f1338b5f64a306c5f1a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532637#issuecomment-4730754826
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f61925601a92f0112fa3c1f6de202bc37f3a599)
----
- pkgs/by-name/ne/nezha-theme-user/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nezha-theme-user/package.nix b/pkgs/by-name/ne/nezha-theme-user/package.nix
-index 561fee4b36ba..476c9229c04d 100644
---- a/pkgs/by-name/ne/nezha-theme-user/package.nix
-+++ b/pkgs/by-name/ne/nezha-theme-user/package.nix
-@@ -56,7 +56,7 @@ buildNpmPackage (finalAttrs: {
-     description = "Nezha monitoring user frontend based on next.js";
-     changelog = "https://github.com/hamster1963/nezha-dash-v2/releases/tag/v${finalAttrs.version}";
-     homepage = "https://github.com/hamster1963/nezha-dash-v2";
--    license = lib.licenses.apsl20;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ moraxyc ];
-   };
- })
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532637`
+Commit: `b270f0c4f8b14b7aaabe4ae5685492634667a5d1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ledger-live-desktop
