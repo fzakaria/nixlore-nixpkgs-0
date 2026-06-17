@@ -1,34 +1,50 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mangowc: add yvnth as maintainer
-Date: Wed, 17 Jun 2026 07:54:56 +0000
-Message-ID: <532569.patch.c73972677f86@nixpkgs.nixlore.dev>
-In-Reply-To: <532569@nixpkgs.nixlore.dev>
-References: <532569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/ngi: drop wegank
+Date: Wed, 17 Jun 2026 07:57:32 +0000
+Message-ID: <532570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532569/commits/c73972677f86f4cdf0f8be1381fdc51729a0b9bf
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532570
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangowc/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+My contract ended in 2024, and in any case, I haven't been actively maintaining these packages lately...
 
-diff --git a/pkgs/by-name/ma/mangowc/package.nix b/pkgs/by-name/ma/mangowc/package.nix
-index 7fcc302c637f..b691f96d8ed0 100644
---- a/pkgs/by-name/ma/mangowc/package.nix
-+++ b/pkgs/by-name/ma/mangowc/package.nix
-@@ -74,7 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Lightweight and feature-rich Wayland compositor based on dwl";
-     homepage = "https://mangowm.github.io";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ hustlerone ];
-+    maintainers = with lib.maintainers; [
-+      hustlerone
-+      yvnth
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532570
+base-commit: 043f20bf0cad73339bce19db83041fb0e6f9e5fd
