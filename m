@@ -1,48 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.ha_mcp_tools: inherit src & version from ha-mcp
-Date: Wed, 17 Jun 2026 23:32:09 +0000
-Message-ID: <532816.patch.42528d4e364e@nixpkgs.nixlore.dev>
-In-Reply-To: <532816@nixpkgs.nixlore.dev>
-References: <532816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "texlive: add historic TeX mirrors to mirrors.nix"
+Date: Wed, 17 Jun 2026 23:32:19 +0000
+Message-ID: <532817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532816/commits/42528d4e364ee4c7a52e98b150da25fa91096edc
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532817
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/ha_mcp_tools/package.nix      | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Reverts NixOS/nixpkgs#518480
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-index d7978dc91180..493d480c4d8a 100644
---- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-@@ -1,22 +1,15 @@
- {
-   lib,
-   buildHomeAssistantComponent,
--  fetchFromGitHub,
-+  ha-mcp,
-   nix-update-script,
-   ruamel-yaml,
- }:
- 
- buildHomeAssistantComponent rec {
--  owner = "homeassistant-ai";
-   domain = "ha_mcp_tools";
--  version = "7.7.0";
--
--  src = fetchFromGitHub {
--    owner = "homeassistant-ai";
--    repo = "ha-mcp";
--    tag = "v${version}";
--    hash = "sha256-Gp4C3SRNkgv9GfLkVx/VCMp4/kCORHsp87IHcCaCPKk=";
--  };
-+  inherit (ha-mcp) version src;
-+  inherit (ha-mcp.src) owner;
- 
-   dependencies = [
-     ruamel-yaml
+Touching the mirror list for fetchurl causes a world rebuild.
+
+```
+$ git checkout 77456b834919be3e6e8ed00bd26eebd32046dc8e
+$ nix-instantiate -A hello
+/nix/store/rkpd5n618zqd8q5f4d0qxgjr64i4z586-hello-2.12.3.drv
+$ git checkout HEAD~1
+$ nix-instantiate -A hello
+/nix/store/rd86bi6mw84brmj6yxdf4ihd1x7qhri6-hello-2.12.3.drv
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532817
+base-commit: 89ccddc4c5565410c9c5c81eef193c93e6eda92a
