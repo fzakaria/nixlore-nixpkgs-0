@@ -1,15 +1,20 @@
-From: "crop2000" <crop2000@users.noreply.github.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kr106: init to 2.5.13
-Date: Wed, 17 Jun 2026 20:28:19 +0000
-Message-ID: <532108.c4735003087@nixpkgs.nixlore.dev>
-In-Reply-To: <532108@nixpkgs.nixlore.dev>
-References: <532108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.50.0 -> 0.52.0
+Date: Wed, 17 Jun 2026 20:30:03 +0000
+Message-ID: <532296.r4519381348@nixpkgs.nixlore.dev>
+In-Reply-To: <532296@nixpkgs.nixlore.dev>
+References: <532296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532108#issuecomment-4735003087
-X-GitHub-Login: crop2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532296#pullrequestreview-4519381348
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage i applied your suggestions and squashed the change. should be ready now.
+Approved.
+
+tested
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: stealthybox <stealthybox@users.noreply.github.com>
