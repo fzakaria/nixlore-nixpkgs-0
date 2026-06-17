@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mprisence: 1.6.0 -> 1.7.0
-Date: Wed, 17 Jun 2026 22:15:05 +0000
-Message-ID: <532774.merged.1781734505@nixpkgs.nixlore.dev>
-In-Reply-To: <532774@nixpkgs.nixlore.dev>
-References: <532774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sngrep: migrate to pcre2
+Date: Wed, 17 Jun 2026 22:17:00 +0000
+Message-ID: <532644.merged.1781734620@nixpkgs.nixlore.dev>
+In-Reply-To: <532644@nixpkgs.nixlore.dev>
+References: <532644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532774
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532644
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 82566a34ef859d170291a4819292401fc7f73ca5.
+Merged into master as 2dc483599d8f75e2576fd038a27b7931a642e4d3.
