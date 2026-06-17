@@ -1,12 +1,12 @@
 From: "TheCodedKid" <samuel.raumin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.pyaaf2: init at 1.7.1
-Date: Wed, 17 Jun 2026 22:51:52 +0000
-Message-ID: <532805.patch.074328c8cf00@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.atopile-kicad-python: init at 0.5.1
+Date: Wed, 17 Jun 2026 22:51:53 +0000
+Message-ID: <532805.patch.e1d50d38a853@nixpkgs.nixlore.dev>
 In-Reply-To: <532805@nixpkgs.nixlore.dev>
 References: <532805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532805/commits/074328c8cf00faa222b749f05e2d0e23197d4ae9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532805/commits/e1d50d38a853a2c3eaec6962193fd4aadd58c938
 X-GitHub-Login: TheCodedKid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,74 +14,112 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/pyaaf2/default.nix         | 47 +++++++++++++++++++
+ .../atopile-kicad-python/default.nix          | 85 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyaaf2/default.nix
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/python-modules/atopile-kicad-python/default.nix
 
-diff --git a/pkgs/development/python-modules/pyaaf2/default.nix b/pkgs/development/python-modules/pyaaf2/default.nix
+diff --git a/pkgs/development/python-modules/atopile-kicad-python/default.nix b/pkgs/development/python-modules/atopile-kicad-python/default.nix
 new file mode 100644
-index 000000000000..acbc9f69ef6f
+index 000000000000..d074d6850d31
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyaaf2/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/atopile-kicad-python/default.nix
+@@ -0,0 +1,85 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pkgs,
 +
 +  # build-system
-+  setuptools,
++  mypy-protobuf_3_6,
++  poetry-core,
++  protoletariat,
++
++  # dependencies
++  protobuf,
++  pynng,
++  pythonOlder,
++  typing-extensions,
 +
 +  # tests
-+  ffmpeg-headless,
-+  unittestCheckHook,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyaaf2";
-+  version = "1.7.1";
++  pname = "atopile-kicad-python";
++  version = "0.5.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "markreidvfx";
-+    repo = "pyaaf2";
++    owner = "atopile";
++    repo = "kicad-python";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QCieEWVMvObn3kXbXD6B7DSu+yhRXT7/yZBNwPIMZOE=";
++    fetchSubmodules = true;
++    hash = "sha256-Qs0xnq+dcgm6U4i2vvyC05Am76/njwgk8P7zeXoawqg=";
 +  };
 +
-+  build-system = [ setuptools ];
++  # The repo declares itself as "kicad-python" 0.6.0.dev0; atopile only renames
++  # it to atopile-kicad-python at PyPI publish time. Match that for dependents.
++  # Disabling the build script fixes: FileExistsError: File already exists .../kipy/__init__.py
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        'name = "kicad-python"' \
++        'name = "atopile-kicad-python"' \
++      --replace-fail \
++        'version = "0.6.0.dev0"' \
++        'version = "${finalAttrs.version}"' \
++      --replace-fail \
++        'script =' \
++        "#"
++  '';
 +
-+  pythonImportsCheck = [ "aaf2" ];
-+
-+  nativeCheckInputs = [
-+    ffmpeg-headless
-+    unittestCheckHook
++  build-system = [
++    poetry-core
++    protoletariat
 +  ];
 +
-+  unittestFlags = [
-+    "-s"
-+    "tests"
++  nativeBuildInputs = [
++    mypy-protobuf_3_6
++    pkgs.protobuf
 +  ];
++
++  # Generate the protobuf bindings
++  preBuild = ''
++    python build.py
++  '';
++
++  pythonRelaxDeps = [ "protobuf" ];
++  dependencies = [
++    protobuf
++    pynng
++  ]
++  ++ lib.optionals (pythonOlder "3.13") [
++    typing-extensions
++  ];
++
++  pythonImportsCheck = [ "kipy" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Module for reading and writing Advanced Authoring Format (AAF) files";
-+    homepage = "https://github.com/markreidvfx/pyaaf2";
-+    changelog = "https://github.com/markreidvfx/pyaaf2/releases/tag/${finalAttrs.src.tag}";
++    description = "KiCad API Python Bindings (atopile fork)";
++    homepage = "https://github.com/atopile/kicad-python";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ thecodedkid ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 43ae58a8945a..96cab5ede9fd 100644
+index 96cab5ede9fd..32a107046d60 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14633,6 +14633,8 @@ self: super: with self; {
+@@ -1571,6 +1571,8 @@ self: super: with self; {
  
-   py7zr = callPackage ../development/python-modules/py7zr { };
+   atopile-easyeda2kicad = callPackage ../development/python-modules/atopile-easyeda2kicad { };
  
-+  pyaaf2 = callPackage ../development/python-modules/pyaaf2 { };
++  atopile-kicad-python = callPackage ../development/python-modules/atopile-kicad-python { };
 +
-   pyabpoa = toPythonModule (
-     pkgs.abpoa.override {
-       enablePython = true;
+   atproto = callPackage ../development/python-modules/atproto { };
+ 
+   atpublic = callPackage ../development/python-modules/atpublic { };
