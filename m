@@ -1,74 +1,75 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] minimal-bootstrap.libmpc: init at 1.3.1
-Date: Wed, 17 Jun 2026 10:54:14 +0000
-Message-ID: <532616.patch.da19a96b0979@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] minimal-bootstrap.glibc-headers: init at 2.42
+Date: Wed, 17 Jun 2026 10:54:15 +0000
+Message-ID: <532616.patch.12f89dcfe5da@nixpkgs.nixlore.dev>
 In-Reply-To: <532616@nixpkgs.nixlore.dev>
 References: <532616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/da19a96b09793c6cce046dee4da939f2f519c889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/12f89dcfe5da7c99d3859f8592b6ada42e81581a
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  6 ++
- .../linux/minimal-bootstrap/gcc/mpc.nix       | 77 +++++++++++++++++++
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/mpc.nix
+ .../linux/minimal-bootstrap/default.nix       |  7 ++
+ .../linux/minimal-bootstrap/glibc/headers.nix | 82 +++++++++++++++++++
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 7f11a5add96f..60242ac986c8 100644
+index 60242ac986c8..dfb48ddf3578 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -281,6 +281,12 @@ lib.makeScope
+@@ -490,6 +490,13 @@ lib.makeScope
            gnutar = gnutar-latest;
+           gnugrep = gnugrep-static;
          };
- 
-+        libmpc = callPackage ./gcc/mpc.nix {
++
++        glibc-headers = callPackage ./glibc/headers.nix {
 +          gcc = gcc-latest;
++          binutils-build = binutils;
 +          gnumake = gnumake-musl;
 +          gnutar = gnutar-latest;
 +        };
-+
-         libmpfr = callPackage ./gcc/mpfr.nix {
-           gcc = gcc-latest;
-           gnumake = gnumake-musl;
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpc.nix
+       }
+     )
+   )
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
 new file mode 100644
-index 000000000000..0bba4f4498f3
+index 000000000000..2a4676231f2f
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpc.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  buildPlatform,
 +  hostPlatform,
 +  fetchurl,
 +  bash,
-+  coreutils,
 +  gcc,
 +  binutils,
++  binutils-build,
++  linux-headers,
 +  gnumake,
 +  gnused,
 +  gnugrep,
 +  gawk,
 +  diffutils,
 +  findutils,
++  python,
++  bison,
 +  gnutar,
-+  gzip,
-+  bzip2,
 +  xz,
-+  libgmp,
-+  libmpfr,
 +}:
 +let
-+  pname = "mpc";
-+  version = "1.3.1";
++  pname = "glibc-headers";
++  version = "2.42";
++
 +  src = fetchurl {
-+    url = "mirror://gnu/mpc/mpc-${version}.tar.gz";
-+    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
++    url = "mirror://gnu/libc/glibc-${version}.tar.xz";
++    hash = "sha256-0XdeMuRijmTvkw9DW2e7Y691may2viszW58Z8WUJ8X8=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
@@ -78,43 +79,48 @@ index 000000000000..0bba4f4498f3
 +    nativeBuildInputs = [
 +      gcc
 +      binutils
++      binutils-build
 +      gnumake
 +      gnused
 +      gnugrep
 +      gawk
 +      diffutils
 +      findutils
++      python
++      bison
 +      gnutar
-+      gzip
-+      bzip2
 +      xz
 +    ];
 +
 +    meta = {
-+      description = "GNU Multiple Precision Complex Library, version ${version}";
-+      homepage = "https://www.multiprecision.org/";
-+      license = lib.licenses.lgpl3Plus;
++      description = "The GNU C Library";
++      homepage = "https://www.gnu.org/software/libc/";
++      license = lib.licenses.lgpl2Plus;
++      platforms = lib.platforms.linux;
 +      teams = [ lib.teams.minimal-bootstrap ];
-+      platforms = lib.platforms.unix;
 +    };
 +  }
 +  ''
 +    # Unpack
 +    tar xf ${src}
-+    cd mpc-${version}
++    cd glibc-${version}
 +
 +    # Configure
-+    bash ./configure \
++    mkdir build
++    cd build
++    # libstdc++.so is built against musl and fails to link
++    export CXX=false
++    bash ../configure \
 +      --prefix=$out \
 +      --build=${buildPlatform.config} \
 +      --host=${hostPlatform.config} \
-+      --disable-dependency-tracking \
-+      --with-gmp=${libgmp} \
-+      --with-mpfr=${libmpfr}
-+
-+    # Build
-+    make -j $NIX_BUILD_CORES
++      --with-headers=${linux-headers}/include \
++      --disable-dependency-tracking
 +
 +    # Install
-+    make -j $NIX_BUILD_CORES install-strip
++    make -j $NIX_BUILD_CORES INSTALL_UNCOMPRESSED=yes install-headers install-bootstrap-headers=yes
++    ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
++
++    # https://sources.debian.org/patches/glibc/2.43-1/any/local-bootstrap-headers.diff/
++    touch $out/include/gnu/stubs.h
 +  ''
