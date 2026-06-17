@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bkaney" <bkaney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha: 2.2.2 -> 2.2.3
-Date: Wed, 17 Jun 2026 04:05:26 +0000
-Message-ID: <532529.patch.4d69faf1a966@nixpkgs.nixlore.dev>
-In-Reply-To: <532529@nixpkgs.nixlore.dev>
-References: <532529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rh: init at 0.2.1
+Date: Wed, 17 Jun 2026 04:07:24 +0000
+Message-ID: <532525.c4725822523@nixpkgs.nixlore.dev>
+In-Reply-To: <532525@nixpkgs.nixlore.dev>
+References: <532525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532529/commits/4d69faf1a9667b72c6a82c2830c42d3ad224b14c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525#issuecomment-4725822523
+X-GitHub-Login: bkaney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 886ac64c2c496bfaf5e7fc72fe2664cdcd415e46)
----
- pkgs/by-name/ne/nezha/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+✓ **Fixed nixpkgs-vet issue!**
 
-diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
-index eefd6b8f17ff..64b675fc5db4 100644
---- a/pkgs/by-name/ne/nezha/package.nix
-+++ b/pkgs/by-name/ne/nezha/package.nix
-@@ -48,13 +48,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "nezha";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "nezha";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-40GirWaa03sX5UNL0ZI8qcFqYV2ZuRniWofKluKeW+0=";
-+    hash = "sha256-Vj9vgLT38HbdF4mWQkv3Yrshdv/kQpWk51teyl9qzF0=";
-   };
- 
-   proxyVendor = true;
+Added `__structuredAttrs = true;` to the package definition. This is required by nixpkgs-vet for new packages in the `pkgs/by-name/` structure.
+
+Changes now include:
+- ✓ Code formatted properly (treefmt)
+- ✓ Commit message fixed (nixpkgs conventions)
+- ✓ __structuredAttrs enabled
+
+CI should now pass all checks. Latest commit: 3280f6f2c7f57ee9246096b2b176bbfc3cfed25e
