@@ -1,19 +1,31 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: avoid linux-headers in closure
-Date: Wed, 17 Jun 2026 09:01:00 +0000
-Message-ID: <532581.rc3426860840@nixpkgs.nixlore.dev>
-In-Reply-To: <532581.patch.3f7ceac10f9c@nixpkgs.nixlore.dev>
-References: <532581@nixpkgs.nixlore.dev> <532581.patch.3f7ceac10f9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sure: init nixos module
+Date: Wed, 17 Jun 2026 09:03:05 +0000
+Message-ID: <532586.c4727939075@nixpkgs.nixlore.dev>
+In-Reply-To: <532586@nixpkgs.nixlore.dev>
+References: <532586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532581#discussion_r3426860840
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-4727939075
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
+## :white_check_mark: `nixpkgs-review` result
 
-This also outdated now as `unsecvars` is not implicitly passed through `callPackage`, which (along with the final generated wrappers not being exposed anywhere in the module) made this very hard to debug...
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
 
-Might be nice to follow up by either putting some `mkWrapperPrograms` output in an internal option that can be read back, or just making the `unsecvars` that are constantly passed from the module a default in the expression itself
+Command: `nixpkgs-review pr 532586`
+Commit: [`ce98f622b477f350ad8e9236025efe65790926d6`](https://github.com/NixOS/nixpkgs/commit/ce98f622b477f350ad8e9236025efe65790926d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce98f622b477f350ad8e9236025efe65790926d6..pull/532586/head))
+Merge: [`6991eb5d0c1eca8586faee6f9140bf82b7beff79`](https://github.com/NixOS/nixpkgs/commit/6991eb5d0c1eca8586faee6f9140bf82b7beff79)
+
+Triggered by @pjrm (4622652)
+Logs: https://github.com/pjrm/nixpkgs-review-gha/actions/runs/27677600229/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
