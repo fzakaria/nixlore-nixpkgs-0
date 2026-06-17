@@ -1,96 +1,72 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] jasterix: init at 0.1.4
-Date: Wed, 17 Jun 2026 02:19:43 +0000
-Message-ID: <532521.patch.705edb330512@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] dateutils: fix build errors
+Date: Wed, 17 Jun 2026 02:19:44 +0000
+Message-ID: <532521.patch.1c4f53010b16@nixpkgs.nixlore.dev>
 In-Reply-To: <532521@nixpkgs.nixlore.dev>
 References: <532521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/705edb330512cd9ad8a55a8a084049940ba1a491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/1c4f53010b1652065094a4b0661467f9b50194a6
 X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10ea2a71e20c9aea08c2e2c332a0eabcdf3d8c75)
+(cherry picked from commit eaa3b1d4d5095a8821a0969981c4f029c52435fe)
 ---
- pkgs/by-name/ja/jasterix/package.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/ja/jasterix/package.nix
+ pkgs/by-name/da/dateutils/package.nix | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ja/jasterix/package.nix b/pkgs/by-name/ja/jasterix/package.nix
-new file mode 100644
-index 000000000000..77dfdaf99f07
---- /dev/null
-+++ b/pkgs/by-name/ja/jasterix/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  applyPatches,
-+  boost,
-+  catch2_3,
-+  cmake,
-+  fetchFromGitHub,
-+  lib,
-+  libarchive,
-+  libpcap,
-+  log4cpp,
-+  onetbb,
-+  openssl,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jasterix";
-+  version = "0.1.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenATSGmbH";
-+    repo = "jASTERIX";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-df5tByZwtQLdV0UlSo1WkgyoF3hReU/mN74V2WL6zoI=";
-+  };
-+
-+  # Disable boost-stacktrace_backtrace, which is an optional dependency and not yet available in Nix.
-+  postPatch = ''
-+    sed -i 's/\(find_package .*\) stacktrace_backtrace/\1/' CMakeLists.txt
-+    sed -i 's/BOOST_STACKTRACE_USE_BACKTRACE/#BOOST_STACKTRACE_USE_BACKTRACE/' CMakeLists.txt
-+    sed -i 's/BOOST_STACKTRACE_LINK/#BOOST_STACKTRACE_LINK/' CMakeLists.txt
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
+diff --git a/pkgs/by-name/da/dateutils/package.nix b/pkgs/by-name/da/dateutils/package.nix
+index 41fac34b3d23..a73c984fe2e1 100644
+--- a/pkgs/by-name/da/dateutils/package.nix
++++ b/pkgs/by-name/da/dateutils/package.nix
+@@ -2,8 +2,11 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   autoreconfHook,
+   tzdata,
++  bison,
++  flex,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -12,20 +15,33 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://bitbucket.org/hroptatyr/dateutils/downloads/dateutils-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
++    hash = "sha256-uP6gsJcUu63yArmzQ0zOa1nCgueGkmjQwIuFiA/btEY=";
+   };
+ 
++  patches = [
++    # TODO: Remove when updating to the next release.
++    (fetchpatch {
++      url = "https://github.com/hroptatyr/dateutils/commit/b30902c2f46288b570c7fa8de06e17cc7dfd6a37.patch";
++      hash = "sha256-38LBUv4FLpK3TTIXXvIGr0qE0CSqF2IqCbZY5RGyi6Q=";
++    })
 +  ];
 +
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "BUILD_STATIC" stdenv.hostPlatform.isStatic)
-+    (lib.cmakeBool "WITH_UNIT_TESTS" finalAttrs.doCheck)
+   # https://github.com/hroptatyr/dateutils/issues/148
+   postPatch = "rm test/dzone.008.ctst";
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [
++    autoreconfHook
++    flex
++    bison
 +  ];
+   buildInputs = [ tzdata ]; # needed for datezone
 +
-+  buildInputs = [
-+    boost.dev
-+    catch2_3
-+    libarchive.dev
-+    libpcap
-+    log4cpp
-+    onetbb.dev
-+    openssl.dev
-+  ];
-+
-+  doCheck = false; # The tests require ASTERIX files that are not publicly provided
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "C++ Library for EUROCONTROL's ASTERIX to JSON conversion";
-+    homepage = "https://github.com/OpenATSGmbH/jASTERIX";
-+    changelog = "https://github.com/OpenATSGmbH/jASTERIX/releases/tag/v${finalAttrs.src.tag}";
-+    maintainers = [ lib.maintainers.vog ];
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.all;
-+  };
-+})
+   enableParallelBuilding = true;
+ 
+   doCheck = true;
+ 
+   meta = {
+-    description = "Bunch of tools that revolve around fiddling with dates and times in the command line";
++    description = "Command-line utilities for date and time calculations and conversions";
+     homepage = "http://www.fresse.org/dateutils/";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.unix;
