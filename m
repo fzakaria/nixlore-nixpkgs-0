@@ -1,10 +1,12 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-remote-build: permit non-integer speed factors
-Date: Wed, 17 Jun 2026 19:39:16 +0000
-Message-ID: <532764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-remote-build: permit non-integer speed factors
+Date: Wed, 17 Jun 2026 19:39:17 +0000
+Message-ID: <532764.patch.751e776f6c37@nixpkgs.nixlore.dev>
+In-Reply-To: <532764@nixpkgs.nixlore.dev>
+References: <532764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532764/commits/751e776f6c37f5aa1ba540e3d4f8caa39ff9ca0f
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,40 +17,28 @@ integer, so NixOS shouldn't either.
 
 See also NixOS/nix#16034, which is the corresponding pull request for
 Nix's own documentation.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532764
-base-commit: cf532b804c402bb65aa3ad92e4ec4c8975e63d59
+ nixos/modules/config/nix-remote-build.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
+index 630c0f096ec1..7bb5d9e295d8 100644
+--- a/nixos/modules/config/nix-remote-build.nix
++++ b/nixos/modules/config/nix-remote-build.nix
+@@ -159,12 +159,12 @@ in
+                 '';
+               };
+               speedFactor = mkOption {
+-                type = types.int;
++                type = types.numbers.nonnegative;
+                 default = 1;
+                 description = ''
+-                  The relative speed of this builder. This is an arbitrary integer
+-                  that indicates the speed of this builder, relative to other
+-                  builders. Higher is faster.
++                  The relative speed of this builder. This is an arbitrary
++                  positive number that indicates the speed of this builder,
++                  relative to other builders. Higher is faster.
+                 '';
+               };
+               mandatoryFeatures = mkOption {
