@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.flask-cors: actually use the current version value
-Date: Wed, 17 Jun 2026 12:40:44 +0000
-Message-ID: <532654.closed.1781700044@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 12:40:46 +0000
+Message-ID: <532654.reopened.1781700046@nixpkgs.nixlore.dev>
 In-Reply-To: <532654@nixpkgs.nixlore.dev>
 References: <532654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
