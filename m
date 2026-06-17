@@ -1,27 +1,27 @@
-From: "darkone-linux" <darkone-linux@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Crash report
-Date: Wed, 17 Jun 2026 12:38:53 +0000
-Message-ID: <532348.c4730210783@nixpkgs.nixlore.dev>
-In-Reply-To: <532348@nixpkgs.nixlore.dev>
-References: <532348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kr106: init to 2.5.13
+Date: Wed, 17 Jun 2026 12:39:02 +0000
+Message-ID: <532108.rc3428150599@nixpkgs.nixlore.dev>
+In-Reply-To: <532108.patch.61bfac53212a@nixpkgs.nixlore.dev>
+References: <532108@nixpkgs.nixlore.dev> <532108.patch.61bfac53212a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532348#issuecomment-4730210783
-X-GitHub-Login: darkone-linux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532108#discussion_r3428150599
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also I assume this is a duplicate of [#531558](https://github.com/NixOS/nixpkgs/issues/531558)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2,15 +2,15 @@
+> [...]
+> -     # Required
+> -     name = "Your name";
+> -     github = "GithubUsername";
+> -     githubId = your-github-id;
+> +   # Required
+> +   name = "Your name";
+> +   github = "GithubUsername";
+> +   githubId = your-github-id;
 
-Probably. I updated the summary of this issue.
-
-> I noticed a crash of Gimp prior to updating today, so this issue might have already been fixed with the update.
-> 
-> For me, the crash was limited to instances in which I opened files with Gimp directly. Opening Gimp without a file worked fine. Also opening a file after having started Gimp did not cause a crash either.
-
-On my system, the program only crashes when I open it using GNOME. From the terminal, even with a file, it works. 
-
-> [@darkone-linux](https://github.com/darkone-linux) I would recommend you to update the title of this issue to at least reflect what package/application this issue belongs to and it would help with readability, if you could wrap the outputs in collapsible markdown details. Otherwise this issue is more likely to get overlooked.
-
-👍
+Please, get rid of these unrelated changes.
