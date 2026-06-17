@@ -1,22 +1,65 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-web: remove libheif patches
-Date: Wed, 17 Jun 2026 08:25:19 +0000
-Message-ID: <532578.r4513733383@nixpkgs.nixlore.dev>
-In-Reply-To: <532578@nixpkgs.nixlore.dev>
-References: <532578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.{camlpdf,cpdf}: 2.9 -> 2.9.1; add ngi team
+Date: Wed, 17 Jun 2026 08:36:01 +0000
+Message-ID: <532567.c4727734197@nixpkgs.nixlore.dev>
+In-Reply-To: <532567@nixpkgs.nixlore.dev>
+References: <532567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532578#pullrequestreview-4513733383
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532567#issuecomment-4727734197
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 1227 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 330f74ba33698c9cee101ab8ed262000c58cecd4 0556978c7b5d04184a768bb2f4271e3979de1e9c
-  git push --force-with-lease
-  ```
+## `nixpkgs-review` result for [#532567](https://github.com/NixOS/nixpkgs/pull/532567)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532567`
+Commit: [`25c1ae0ad91b05504bb3de7fcea27750d3eebaf4`](https://github.com/NixOS/nixpkgs/commit/25c1ae0ad91b05504bb3de7fcea27750d3eebaf4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c1ae0ad91b05504bb3de7fcea27750d3eebaf4..pull/532567/head))
+Merge: [`6c204f9785669a0bd76f205e99f81e8e87d86fd5`](https://github.com/NixOS/nixpkgs/commit/6c204f9785669a0bd76f205e99f81e8e87d86fd5)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27674769277
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ocamlPackages.camlpdf (ocamlPackages_latest.camlpdf)
+- ocamlPackages.cpdf (ocamlPackages_latest.cpdf)
+- satysfi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ocamlPackages.camlpdf (ocamlPackages_latest.camlpdf)
+- ocamlPackages.cpdf (ocamlPackages_latest.cpdf)
+- satysfi
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- satysfi
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.camlpdf (ocamlPackages_latest.camlpdf)
+- ocamlPackages.cpdf (ocamlPackages_latest.cpdf)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- satysfi
+
+  :white_check_mark: 2 packages built:
+
+- ocamlPackages.camlpdf (ocamlPackages_latest.camlpdf)
+- ocamlPackages.cpdf (ocamlPackages_latest.cpdf)
