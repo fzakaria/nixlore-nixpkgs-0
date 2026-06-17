@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] nezha-theme-user: 2.0.1 -> 2.2.1; switch to pnpm
-Date: Wed, 17 Jun 2026 14:11:24 +0000
-Message-ID: <532669.merged.1781705484@nixpkgs.nixlore.dev>
-In-Reply-To: <532669@nixpkgs.nixlore.dev>
-References: <532669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 2603 -> 2603-3
+Date: Wed, 17 Jun 2026 14:12:49 +0000
+Message-ID: <532683.c4731242900@nixpkgs.nixlore.dev>
+In-Reply-To: <532683@nixpkgs.nixlore.dev>
+References: <532683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532683#issuecomment-4731242900
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0fe7e6816c91796e7b937212fc1dc043beedf8dc.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532683`
+Commit: `d4333ce9a3a485430137a2a6a26e2c0c850d67bc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- polkadot
