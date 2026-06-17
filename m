@@ -1,15 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "erics118" <erics118@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 1.0.3 -> 1.0.6
-Date: Wed, 17 Jun 2026 15:24:25 +0000
-Message-ID: <524219.closed.1781709865@nixpkgs.nixlore.dev>
-In-Reply-To: <524219@nixpkgs.nixlore.dev>
-References: <524219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-sbx: init at 0.34.0
+Date: Wed, 17 Jun 2026 17:12:04 +0000
+Message-ID: <524195.rc3430115128@nixpkgs.nixlore.dev>
+In-Reply-To: <524195.patch.d8dbd33a5ef0@nixpkgs.nixlore.dev>
+References: <524195@nixpkgs.nixlore.dev> <524195.patch.d8dbd33a5ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524219
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3430115128
+X-GitHub-Login: erics118
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = docker-sbx;
+> +    command = "sbx version";
+
+```suggestion
+    command = "HOME=$(mktemp -d) sbx version";
+```
+
+sbx writes to $HOME on start, so we need a tmp home
