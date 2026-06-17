@@ -1,50 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pytest-kafka: drop
-Date: Wed, 17 Jun 2026 18:14:45 +0000
-Message-ID: <532742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.swh-export: don't depend on pytest-kafka
+Date: Wed, 17 Jun 2026 18:14:46 +0000
+Message-ID: <532742.patch.e69cbaeb03c5@nixpkgs.nixlore.dev>
+In-Reply-To: <532742@nixpkgs.nixlore.dev>
+References: <532742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532742/commits/e69cbaeb03c5f9be79105f6dd633480b91ed646c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c.f. https://github.com/NixOS/nixpkgs/pull/441688
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532742
-base-commit: 73fff57558b343d68fcae518e147a61df2765365
+ pkgs/development/python-modules/swh-export/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/swh-export/default.nix b/pkgs/development/python-modules/swh-export/default.nix
+index 0b6890e4447f..398394752106 100644
+--- a/pkgs/development/python-modules/swh-export/default.nix
++++ b/pkgs/development/python-modules/swh-export/default.nix
+@@ -18,7 +18,6 @@
+   swh-storage,
+   pytestCheckHook,
+   pytest-click,
+-  pytest-kafka,
+   pytest-mock,
+   tzdata,
+   pkgs,
+@@ -67,7 +66,6 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-click
+-    pytest-kafka
+     pytest-mock
+     pkgs.zstd
+     pkgs.pv
