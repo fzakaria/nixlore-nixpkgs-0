@@ -1,13 +1,13 @@
-From: "erics118" <erics118@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docker-sbx: init at 0.34.0
-Date: Wed, 17 Jun 2026 17:45:15 +0000
-Message-ID: <524195.rc3430318617@nixpkgs.nixlore.dev>
-In-Reply-To: <524195.patch.d8dbd33a5ef0@nixpkgs.nixlore.dev>
-References: <524195@nixpkgs.nixlore.dev> <524195.patch.d8dbd33a5ef0@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 17:45:43 +0000
+Message-ID: <524195.rc3430321736@nixpkgs.nixlore.dev>
+In-Reply-To: <524195.rc3430115128@nixpkgs.nixlore.dev>
+References: <524195@nixpkgs.nixlore.dev> <524195.rc3430115128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3430318617
-X-GitHub-Login: erics118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3430321736
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,19 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +        hash = "sha256-wAfMhHlUDQlSQBxVbne0JT0JSR1Fzkp4gSjYVG4jrEM=";
-> +      }
-> +    else
-> +      throw "Unsupported host platform ${stdenv.hostPlatform.system}";
+> +    runHook postInstall
+> +  '';
 > +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
+> +  passthru.updateScript = nix-update-script { };
 > +
+> +  passthru.tests.version = testers.testVersion {
+> +    package = docker-sbx;
+> +    command = "sbx version";
 
-We also need to add this line, because extracts to top level rather than the docker-sbx/ directory
-
-
-```suggestion
-
-sourceRoot = if stdenv.hostPlatform.isDarwin then "." else "docker-sbx";
-```
+I think I can actually change this passthru test into a checkPhase test to make things easier on Hydra.
+That also lets us re-use the `HOME=$TMPDIR` setting
