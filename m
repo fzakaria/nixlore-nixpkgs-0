@@ -1,15 +1,17 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kopia: 0.23.0 -> 0.23.1
-Date: Wed, 17 Jun 2026 09:37:50 +0000
-Message-ID: <532592.c4728250985@nixpkgs.nixlore.dev>
-In-Reply-To: <532592@nixpkgs.nixlore.dev>
-References: <532592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: remove pulseaudio warning
+Date: Wed, 17 Jun 2026 09:43:40 +0000
+Message-ID: <532584.r4514300796@nixpkgs.nixlore.dev>
+In-Reply-To: <532584@nixpkgs.nixlore.dev>
+References: <532584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532592#issuecomment-4728250985
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532584#pullrequestreview-4514300796
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
