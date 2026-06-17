@@ -1,20 +1,15 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.50.0 -> 0.52.0
-Date: Wed, 17 Jun 2026 20:30:03 +0000
-Message-ID: <532296.r4519381348@nixpkgs.nixlore.dev>
-In-Reply-To: <532296@nixpkgs.nixlore.dev>
-References: <532296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rh: init at 0.2.1
+Date: Wed, 17 Jun 2026 20:35:17 +0000
+Message-ID: <532525.c4735085126@nixpkgs.nixlore.dev>
+In-Reply-To: <532525@nixpkgs.nixlore.dev>
+References: <532525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532296#pullrequestreview-4519381348
-X-GitHub-Login: stealthybox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525#issuecomment-4735085126
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: stealthybox <stealthybox@users.noreply.github.com>
+I'm not sure that this package currently meets the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR), at least until it grows some more?
