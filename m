@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Wed, 17 Jun 2026 10:00:04 +0000
-Message-ID: <453557.c4728487285@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 10:15:07 +0000
+Message-ID: <453557.c4728660949@nixpkgs.nixlore.dev>
 In-Reply-To: <453557@nixpkgs.nixlore.dev>
 References: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#issuecomment-4728487285
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#issuecomment-4728660949
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld you think this is good enough to be merged so that more people can try it out, and we iterate on it in follow-up PRs, or you prefer that we hold-off still?
+This has been usable for a while now and mostly blocked because not enough reviews. I'd be happy to get a merge. I haven't been confident enough to self-merge it yet.
