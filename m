@@ -1,19 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "bkaney" <bkaney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.low-index: 1.2.1 -> 1.3
-Date: Wed, 17 Jun 2026 03:34:14 +0000
-Message-ID: <532367.r4512041930@nixpkgs.nixlore.dev>
-In-Reply-To: <532367@nixpkgs.nixlore.dev>
-References: <532367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rh: init at 0.2.1
+Date: Wed, 17 Jun 2026 03:36:58 +0000
+Message-ID: <532525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532367#pullrequestreview-4512041930
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525
+X-GitHub-Login: bkaney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description
 
-Approved automatically on behalf of @alejo7797 (17302493) following the successful run of `nixpkgs-review` ([Logs](https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/27663786202/attempts/1))
+Add `rh` (Rust Health), a high-performance FHIR toolkit and CLI written in Rust.
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+## Package Info
+- **Homepage**: https://github.com/reason-healthcare/rh
+- **Crates.io**: https://crates.io/crates/rh-cli
+- **License**: MIT OR Apache-2.0
+- **MSRV**: Rust 1.91+
+
+## Details
+
+Rust Health (rh) is a modern, high-performance toolkit for working with HL7® FHIR®, purpose-built in Rust. Ships as a cross-platform CLI, Rust library crates, and WebAssembly-backed npm packages.
+
+### Features
+- **FHIR resource validation** — Validate FHIR resources against specifications
+- **FHIRPath evaluation** — Query FHIR resources using FHIRPath expressions
+- **FHIR Shorthand (FSH)** — Compile FSH source files to FHIR JSON profiles
+- **CQL support** — Translate Clinical Quality Language to ELM format
+- **FHIR package management** — Download and manage FHIR packages
+- **VCL support** — Value Set Composition Language expressions
+
+### Build Notes
+- This package builds the rh-cli crate from a Cargo workspace monorepo
+- Only the CLI binary is included; Rust library crates are separate
+- WebAssembly packages are npm packages (separate PR)
+
+### Testing
+The package was tested locally with verification of hashes against the GitHub repository.
+
+## Checklist
+- [x] Package builds successfully
+- [x] Binary executes and outputs expected help
+- [x] Hashes verified against GitHub releases
+- [x] License field correct
+- [x] Meta fields populated
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532525
+base-commit: 14410cc1ff88addca5063a1410f2af69ea705bf6
