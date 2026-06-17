@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apko: 1.2.16 -> 1.2.17
-Date: Wed, 17 Jun 2026 20:27:05 +0000
-Message-ID: <532709.r4519361749@nixpkgs.nixlore.dev>
-In-Reply-To: <532709@nixpkgs.nixlore.dev>
-References: <532709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.facetimehd: 0.7.0.1 -> 0.7.0.2
+Date: Wed, 17 Jun 2026 20:27:28 +0000
+Message-ID: <532688.merged.1781728048@nixpkgs.nixlore.dev>
+In-Reply-To: <532688@nixpkgs.nixlore.dev>
+References: <532688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532709#pullrequestreview-4519361749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532688
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7f80527d8d847389cb8b4abd1174e1269e49fdae.
