@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openvino: 2026.2.0 -> 2026.2.1
-Date: Wed, 17 Jun 2026 16:22:22 +0000
-Message-ID: <532720.patch.c05218b5718d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openvino-genai: 2026.2.0.0 -> 2026.2.1.0
+Date: Wed, 17 Jun 2026 16:22:23 +0000
+Message-ID: <532720.patch.d9075d48e0e2@nixpkgs.nixlore.dev>
 In-Reply-To: <532720@nixpkgs.nixlore.dev>
 References: <532720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532720/commits/c05218b5718d494852dfd06732f5bb1993b6df4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532720/commits/d9075d48e0e26149370a89935bfb3eabde2ab1a6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino/releases/tag/2026.2.1
+https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.2.1.0
 ---
- pkgs/by-name/op/openvino/package.nix | 4 ++--
+ pkgs/by-name/op/openvino-genai/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-index 70cf64898fde..908cb813d653 100644
---- a/pkgs/by-name/op/openvino/package.nix
-+++ b/pkgs/by-name/op/openvino/package.nix
-@@ -56,14 +56,14 @@ in
+diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
+index 0606317d2164..86a2286f6ee4 100644
+--- a/pkgs/by-name/op/openvino-genai/package.nix
++++ b/pkgs/by-name/op/openvino-genai/package.nix
+@@ -46,7 +46,7 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino";
--  version = "2026.2.0";
-+  version = "2026.2.1";
+   pname = "openvino-genai";
+-  version = "2026.2.0.0";
++  version = "2026.2.1.0";
  
-   src = fetchFromGitHub {
-     owner = "openvinotoolkit";
-     repo = "openvino";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-/JbaWeW4MgIylhEhA///febE9OCooONKgz1zTn0tb90=";
-+    hash = "sha256-66g+v+L0BPNW6HvmWMHAHoNEFn9SUPrmZDyDjES6K1I=";
-   };
+   __structuredAttrs = true;
+ 
+@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+       owner = "openvinotoolkit";
+       repo = "openvino.genai";
+       tag = finalAttrs.version;
+-      hash = "sha256-C60e4F+NuUPA4pQ/o2+EekOmp47QH1fTGDyXYqPJ57s=";
++      hash = "sha256-M8xxOsNvtIYIKvkrmOUnKv6gL/RAGuBfTBu3OPm3zRk=";
+     };
  
    outputs = [
