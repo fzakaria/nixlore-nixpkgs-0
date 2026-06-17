@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.2.2 -> 2.2.3
-Date: Wed, 17 Jun 2026 05:59:06 +0000
-Message-ID: <532529.merged.1781675946@nixpkgs.nixlore.dev>
-In-Reply-To: <532529@nixpkgs.nixlore.dev>
-References: <532529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xquartz: Fix (nontrusted) X forwarding and crashloop
+Date: Wed, 17 Jun 2026 06:00:21 +0000
+Message-ID: <532397.rc3425907651@nixpkgs.nixlore.dev>
+In-Reply-To: <532397.patch.e53453bc1bb2@nixpkgs.nixlore.dev>
+References: <532397@nixpkgs.nixlore.dev> <532397.patch.e53453bc1bb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532529
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532397#discussion_r3425907651
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e71e8531cdf0ee72bf46d9e1ebb06a0d4b78145d.
+> diff --git a/pkgs/by-name/xq/xquartz/package.nix b/pkgs/by-name/xq/xquartz/package.nix
+
+```suggestion
+      --replace-fail "bindir=${xinit}/bin" "bindir=$out/bin" \
+```
