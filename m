@@ -1,27 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dealers-choice: init at 0.0.15
-Date: Mon, 15 Jun 2026 14:01:18 +0000
-Message-ID: <509887.c4708709521@nixpkgs.nixlore.dev>
-In-Reply-To: <509887@nixpkgs.nixlore.dev>
-References: <509887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxmlb: 0.3.25 -> 0.3.27
+Date: Wed, 17 Jun 2026 15:27:57 +0000
+Message-ID: <510010.merged.1781710077@nixpkgs.nixlore.dev>
+In-Reply-To: <510010@nixpkgs.nixlore.dev>
+References: <510010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509887#issuecomment-4708709521
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510010
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 509887`
-Commit: `3ffd8194916395350d8b6665b9560c430a1f934c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dealers-choice
+Merged into staging as 340a1a8134e42d9c282a368c89ef81cd9063208b.
