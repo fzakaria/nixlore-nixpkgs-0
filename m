@@ -1,51 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.git-versioner: fix version in pyproject.toml
+Subject: [PATCH 1/1] lttng-ust: 2.15.0 -> 2.15.1
 Date: Wed, 17 Jun 2026 20:52:31 +0000
-Message-ID: <532778.patch.a3d322766889@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Message-ID: <532779.patch.3d7e51d3f629@nixpkgs.nixlore.dev>
+In-Reply-To: <532779@nixpkgs.nixlore.dev>
+References: <532779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/a3d32276688924001dfcfc18cfbabe619deb98ad
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532779/commits/3d7e51d3f6291dd409a474661ca56025f68ed2f2
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://lore.kernel.org/lkml/e5fe9c15-f9b0-4d00-8fa7-3562759b4ca6@efficios.com/
 ---
- .../python-modules/git-versioner/default.nix          | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/lt/lttng-ust/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/git-versioner/default.nix b/pkgs/development/python-modules/git-versioner/default.nix
-index e05d20dad3d4..46e9e6f5747e 100644
---- a/pkgs/development/python-modules/git-versioner/default.nix
-+++ b/pkgs/development/python-modules/git-versioner/default.nix
-@@ -1,8 +1,9 @@
- {
-   lib,
-   buildPythonPackage,
--  setuptools-scm,
-+  setuptools,
-   fetchFromGitLab,
-+  pyprojectVersionPatchHook,
- }:
+diff --git a/pkgs/by-name/lt/lttng-ust/package.nix b/pkgs/by-name/lt/lttng-ust/package.nix
+index 164510c209ce..9749f6c938e1 100644
+--- a/pkgs/by-name/lt/lttng-ust/package.nix
++++ b/pkgs/by-name/lt/lttng-ust/package.nix
+@@ -26,13 +26,13 @@
  
- buildPythonPackage rec {
-@@ -13,11 +14,15 @@ buildPythonPackage rec {
-   src = fetchFromGitLab {
-     owner = "alelec";
-     repo = "__version__";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-bnpuFJSd4nBXJA75V61kiB+nU5pUzdEAIScfKx7aaGU=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lttng-ust";
+-  version = "2.15.0";
++  version = "2.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lttng";
+     repo = "lttng-ust";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LOZo/sVb9eG39Gg1PBs2FoLHTeOD5us9wW4kUwNo8o0=";
++    hash = "sha256-AWo205IPGKpEyz5RlscHfdfCTV0zOWPHOGk4ImAJbcQ=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools ];
-+
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
- 
-   pythonImportsCheck = [ "__version__" ];
- 
+   outputs = [
