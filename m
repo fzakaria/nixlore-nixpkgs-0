@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] piped: refactor
-Date: Wed, 17 Jun 2026 16:58:16 +0000
-Message-ID: <457929.rc3430023686@nixpkgs.nixlore.dev>
-In-Reply-To: <457929.patch.906e8e6fee91@nixpkgs.nixlore.dev>
-References: <457929@nixpkgs.nixlore.dev> <457929.patch.906e8e6fee91@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 18:10:17 +0000
+Message-ID: <457929.rc3430469657@nixpkgs.nixlore.dev>
+In-Reply-To: <457929.rc3430023686@nixpkgs.nixlore.dev>
+References: <457929@nixpkgs.nixlore.dev> <457929.rc3430023686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929#discussion_r3430023686
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929#discussion_r3430469657
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    pnpm build
 
-Isn't there a hook for this already?
+Do you mean `pnpmBuildScript = "build";`?
+This results into: "no Makefile or custom buildPhase, doing nothing"
