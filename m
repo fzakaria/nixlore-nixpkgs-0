@@ -1,48 +1,44 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "DerGrumpf" <phil.keier@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gs1200-exporter: 2.11.12 -> 2.11.13
-Date: Wed, 17 Jun 2026 19:35:30 +0000
-Message-ID: <532759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gs1200-exporter: 2.11.12 -> 2.11.13
+Date: Wed, 17 Jun 2026 19:35:31 +0000
+Message-ID: <532759.patch.b345162d154b@nixpkgs.nixlore.dev>
+In-Reply-To: <532759@nixpkgs.nixlore.dev>
+References: <532759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532759/commits/b345162d154b432eb6c7c813590e9fcae01396bc
 X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532759
-base-commit: 4369771332991f79652521e04aa68f09bee4c244
+ pkgs/by-name/gs/gs1200-exporter/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gs/gs1200-exporter/package.nix b/pkgs/by-name/gs/gs1200-exporter/package.nix
+index bbbec26d705a..25d6bdf1ac7f 100644
+--- a/pkgs/by-name/gs/gs1200-exporter/package.nix
++++ b/pkgs/by-name/gs/gs1200-exporter/package.nix
+@@ -6,15 +6,18 @@
+ }:
+ buildGoModule rec {
+   pname = "gs1200-exporter";
+-  version = "2.11.12";
++  version = "2.11.13";
+   __structuredAttrs = true;
+   src = fetchFromGitHub {
+     owner = "robinelfrink";
+     repo = "gs1200-exporter";
+     tag = "v${version}";
+-    hash = "sha256-8s2VgaqYXp9PN2oNU/sWpjQjDPSWolbWEVSZcx9Lh3M=";
++    hash = "sha256-s+CdJBa9k4DBYBiwEAtWJz1r6DvDQtZR+dEB3FBSu3g=";
+   };
+-  vendorHash = "sha256-204bFaywOolKVNoeH/w72Ba1PYAVgQawEmlaEXgRaRY=";
++  vendorHash = "sha256-R8is2TM2npCY1eOTRsL1spTJWf/KiBqHpjr4EjraLeU=";
++  postPatch = ''
++    substituteInPlace go.mod --replace-fail "go 1.26.4" "go 1.26.3"
++  '';
+   passthru.tests = {
+     inherit (nixosTests) gs1200-exporter;
+   };
