@@ -1,52 +1,50 @@
-From: "Denperidge" <cat@denperidge.com>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leftwm-theme: unstable-2024-03-05 -> 0.1.3
-Date: Wed, 17 Jun 2026 17:26:48 +0000
-Message-ID: <532736.patch.c1d09ef787e9@nixpkgs.nixlore.dev>
-In-Reply-To: <532736@nixpkgs.nixlore.dev>
-References: <532736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Wed, 17 Jun 2026 17:29:35 +0000
+Message-ID: <532737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532736/commits/c1d09ef787e975d65e24a8c01f8a9a50072aae6e
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leftwm-theme/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Move python3Env and rubyEnv from derivation attrs to passthru. This prevents them from being built as dependencies of the wrapped neovim derivation even when withPython or withRuby are set to false.
 
-diff --git a/pkgs/by-name/le/leftwm-theme/package.nix b/pkgs/by-name/le/leftwm-theme/package.nix
-index 6746dbc44c73..ce20b8c0696f 100644
---- a/pkgs/by-name/le/leftwm-theme/package.nix
-+++ b/pkgs/by-name/le/leftwm-theme/package.nix
-@@ -6,18 +6,18 @@
-   pkg-config,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "leftwm-theme";
--  version = "unstable-2024-03-05";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "leftwm";
-     repo = "leftwm-theme";
--    rev = "b394824ff874b269a90c29e2d45b0cacc4d209f5";
--    hash = "sha256-cV4tY1qKNluSSGf+WwKFK3iVE7cMevafl6qQvhy1flE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-TPzmopH9RBM/BBrEL9/NWO3qjVa6SSWCp34tHxjLtBI=";
-   };
- 
--  cargoHash = "sha256-v3PHMaXJCEBiCd+78b/BXRooZC4Py82gDcvA/efNJ7w=";
-+  cargoHash = "sha256-ZfNVpepTm6/JgJJB+qDVI2gVz36PRBpUL8/ba20xQhk=";
- 
-   checkFlags = [
-     # direct writing /tmp
-@@ -40,4 +40,4 @@ rustPlatform.buildRustPackage {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ denperidge ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532737
+base-commit: 6ed5030a9c0785f5172f8d16b866a9dbc52a7d4b
