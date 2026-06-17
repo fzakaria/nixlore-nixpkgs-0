@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.junitparser: 4.0.2 -> 5.0.0
-Date: Mon, 15 Jun 2026 00:03:08 +0000
-Message-ID: <506491.merged.1781481788@nixpkgs.nixlore.dev>
-In-Reply-To: <506491@nixpkgs.nixlore.dev>
-References: <506491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add Krisp patcher
+Date: Wed, 17 Jun 2026 16:01:17 +0000
+Message-ID: <506089.c4732578157@nixpkgs.nixlore.dev>
+In-Reply-To: <506089@nixpkgs.nixlore.dev>
+References: <506089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506491
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506089#issuecomment-4732578157
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 135dd8bb47e5bbf1f502efc320ceea7bb0e2d173.
+Is moving to fhsenv an option for the discord package?
+Not having krisp is incredibly frustrating and I switched to the flatpak because of this.
+Maybe even completely aligning discord to work like steam does in nixpkgs.
