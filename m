@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pfetch: 1.10.0 -> 1.11.0
-Date: Wed, 17 Jun 2026 02:19:25 +0000
-Message-ID: <532521.patch.e31d52447efb@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] anytype: automatically update bun node_modules
+Date: Wed, 17 Jun 2026 02:19:26 +0000
+Message-ID: <532521.patch.5ea0b093bffb@nixpkgs.nixlore.dev>
 In-Reply-To: <532521@nixpkgs.nixlore.dev>
 References: <532521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/e31d52447efb26a14974e7eda4ffba8c86e595e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521/commits/5ea0b093bffbf7b8d46707bb03a3b507a93fb49a
 X-GitHub-Login: lebensterben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 23490a11705fb74a4b0f49a6dba091bc87efaa8e)
+(cherry picked from commit 87450e1f172d539844f01a2f0b16296d7e7fab0e)
 ---
- pkgs/by-name/pf/pfetch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/anytype/package.nix | 1 -
+ pkgs/by-name/an/anytype/update.sh   | 3 ++-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pf/pfetch/package.nix b/pkgs/by-name/pf/pfetch/package.nix
-index 08c0d263e878..9be219f4eb87 100644
---- a/pkgs/by-name/pf/pfetch/package.nix
-+++ b/pkgs/by-name/pf/pfetch/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index c51ad8832da4..5a5739564494 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -87,7 +87,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
- stdenvNoCC.mkDerivation rec {
-   pname = "pfetch";
--  version = "1.10.0";
-+  version = "1.11.0";
+     dontFixup = true;
  
-   src = fetchFromGitHub {
-     owner = "Un1q32";
-     repo = "pfetch";
-     tag = version;
--    hash = "sha256-0EI5D33lVm/lJ0m47wDBE5fGmx/7tDRAC/AE58nJ2ao=";
-+    hash = "sha256-QxHbk27A45awUqLGS/HZmOLOi0sQ1DVfwCFhyOlSCKk=";
+-    #TODO: update it in update script
+     outputHash = "sha256-6IHFidjVDDzUOCRXVwjvzcLGKV6dWWS7k2jwrOuJ748=";
+     outputHashMode = "recursive";
    };
+diff --git a/pkgs/by-name/an/anytype/update.sh b/pkgs/by-name/an/anytype/update.sh
+index de3617cb7223..c46478d044a4 100755
+--- a/pkgs/by-name/an/anytype/update.sh
++++ b/pkgs/by-name/an/anytype/update.sh
+@@ -57,5 +57,6 @@ tantivy_go_version=${tantivy_go_version//v}
  
-   dontBuild = true;
+ nix-update tantivy-go --version "$tantivy_go_version" --generate-lockfile
+ nix-update anytype-heart --version "$middleware_version"
+-update-source-version anytype --ignore-same-version --source-key=locales --rev="$locales_rev"
++update-source-version anytype --source-key=locales --rev="$locales_rev" --ignore-same-version
+ nix-update anytype --version "$anytype_version"
++update-source-version anytype --source-key=node_modules --ignore-same-version --ignore-same-hash
