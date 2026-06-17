@@ -1,16 +1,17 @@
-From: "fboundp" <fboundp@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: s6: s6-log: fatal: unable to iopause: Invalid argument (macOS)
-Date: Wed, 17 Jun 2026 13:55:21 +0000
-Message-ID: <529958.c4731016096@nixpkgs.nixlore.dev>
-In-Reply-To: <529958@nixpkgs.nixlore.dev>
-References: <529958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams/redis: init
+Date: Wed, 17 Jun 2026 14:39:54 +0000
+Message-ID: <529607.r4516681391@nixpkgs.nixlore.dev>
+In-Reply-To: <529607@nixpkgs.nixlore.dev>
+References: <529607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529958#issuecomment-4731016096
-X-GitHub-Login: fboundp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529607#pullrequestreview-4516681391
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what you mean. Top of tree skalibs+s6 does not repro the error, so there’s nothing to bisect in s6.
-(When I wrote “locally-built”, I meant I checked out and build skalibs and s6 from upstream independently of nixpkgs.)
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
