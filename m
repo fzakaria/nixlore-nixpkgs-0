@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.facetimehd: 0.7.0.1 -> 0.7.0.2
-Date: Wed, 17 Jun 2026 14:40:53 +0000
-Message-ID: <532688.patch.3ab81841c0fb@nixpkgs.nixlore.dev>
-In-Reply-To: <532688@nixpkgs.nixlore.dev>
-References: <532688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] rocqPackages.mathcomp-analysis: now depends on real-closed
+Date: Wed, 17 Jun 2026 14:42:05 +0000
+Message-ID: <532689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532688/commits/3ab81841c0fbeb1c17c1e5e2246f80a5c8b5dd05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532689
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/facetimehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532543.
 
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index cc0233dd523f..e84b686fbddd 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -9,7 +9,7 @@
- stdenv.mkDerivation rec {
-   name = "${pname}-${version}-${kernel.version}";
-   pname = "facetimehd";
--  version = "0.7.0.1";
-+  version = "0.7.0.2";
- 
-   # Note: When updating this revision:
-   # 1. Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     owner = "patjak";
-     repo = "facetimehd";
-     rev = version;
--    sha256 = "sha256-VDEG0EsmkNLxXoQDGQV1HMX8Yg8YjoGLJ8NSerGms0I=";
-+    sha256 = "sha256-6Z0mOmp+/IXx2pkcan85rvm5grxq+kGNayj9YDChdp4=";
-   };
- 
-   preConfigure = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532689
+base-commit: 0fe7e6816c91796e7b937212fc1dc043beedf8dc
