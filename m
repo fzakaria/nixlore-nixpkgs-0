@@ -1,29 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netlist2svg: init at 1.1.5
-Date: Wed, 17 Jun 2026 19:52:18 +0000
-Message-ID: <532190.rc3431035221@nixpkgs.nixlore.dev>
-In-Reply-To: <532190.patch.c87c50b426ee@nixpkgs.nixlore.dev>
-References: <532190@nixpkgs.nixlore.dev> <532190.patch.c87c50b426ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcc15: 15.2.0 -> 15.3.0
+Date: Wed, 17 Jun 2026 19:52:22 +0000
+Message-ID: <532074.r4519133481@nixpkgs.nixlore.dev>
+In-Reply-To: <532074@nixpkgs.nixlore.dev>
+References: <532074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532190#discussion_r3431035221
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532074#pullrequestreview-4519133481
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netlist2svg/package.nix b/pkgs/by-name/ne/netlist2svg/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Draw SVG digital circuits schematics from yosys JSON netlists";
-> +    homepage = "https://github.com/ajsb85/netlist2svg";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ ];
-> +  };
-> +}
+Approved.
 
-```suggestion
-})
-```
+Reviewed-by: trofi <trofi@users.noreply.github.com>
