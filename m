@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Thomasdezeeuw" <Thomasdezeeuw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghostunnel: 1.8.4 -> 1.10.0
-Date: Wed, 17 Jun 2026 18:59:50 +0000
-Message-ID: <528177.merged.1781722790@nixpkgs.nixlore.dev>
-In-Reply-To: <528177@nixpkgs.nixlore.dev>
-References: <528177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Handle dbus errors
+Date: Wed, 17 Jun 2026 19:06:16 +0000
+Message-ID: <528308.c4734234886@nixpkgs.nixlore.dev>
+In-Reply-To: <528308@nixpkgs.nixlore.dev>
+References: <528308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528177
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528308#issuecomment-4734234886
+X-GitHub-Login: Thomasdezeeuw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e096545465b135b1cb340692d0f68c41ce853c64.
+@r-vdp are you able to review this? It's still an issue for me and preventing me from updating to 26.05.
