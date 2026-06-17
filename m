@@ -1,50 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] openvino-genai: fix aarch64-linux build
-Date: Wed, 17 Jun 2026 16:22:26 +0000
-Message-ID: <532720.patch.45fa9e9cb02d@nixpkgs.nixlore.dev>
-In-Reply-To: <532720@nixpkgs.nixlore.dev>
-References: <532720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: migrate to finalAttrs
+Date: Wed, 17 Jun 2026 16:23:37 +0000
+Message-ID: <532721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532720/commits/45fa9e9cb02db1d4d1f50024f2ab69e0b69318ea
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532721
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvino-genai/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+Anyone overlaying Mesa probably knows it's their own problem.
 
-diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
-index ab98ab043c5a..0dff96c9a89f 100644
---- a/pkgs/by-name/op/openvino-genai/package.nix
-+++ b/pkgs/by-name/op/openvino-genai/package.nix
-@@ -42,6 +42,14 @@ let
-   };
- 
-   python = python3Packages.python.withPackages (ps: [ ps.pybind11 ]);
-+
-+  # How the build system calls the different platforms
-+  archName =
-+    {
-+      "aarch64-linux" = "aarch64";
-+      "x86_64-linux" = "intel64";
-+    }
-+    .${stdenv.hostPlatform.system};
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -147,7 +155,11 @@ stdenv.mkDerivation (finalAttrs: {
-         "\''${_IMPORT_PREFIX}/runtime/include" "$dev/include"
-     substituteInPlace $dev/lib/cmake/OpenVINOGenAITargets-release.cmake \
-       --replace-fail \
--        "\''${_IMPORT_PREFIX}/runtime/lib/intel64/" "$out/lib/"
-+        "\''${_IMPORT_PREFIX}/runtime/lib/${archName}/" "$out/lib/"
-+  '';
-+
-+  preFixup = ''
-+    addAutoPatchelfSearchPath ${lib.getLib openvino}/runtime/lib/${archName}
-   '';
- 
-   postFixup = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532721
+base-commit: ebd2015681b28d37188c88906622adfe3e3e6532
