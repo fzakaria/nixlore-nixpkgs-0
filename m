@@ -1,51 +1,27 @@
-From: "drawbu" <drawbu@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sprite: 0.0.1-rc43 -> 0.0.1-rc44
-Date: Wed, 17 Jun 2026 13:56:17 +0000
-Message-ID: <532217.c4731028115@nixpkgs.nixlore.dev>
-In-Reply-To: <532217@nixpkgs.nixlore.dev>
-References: <532217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.0.8 -> 1.0.12
+Date: Wed, 17 Jun 2026 13:57:18 +0000
+Message-ID: <532344.c4731038840@nixpkgs.nixlore.dev>
+In-Reply-To: <532344@nixpkgs.nixlore.dev>
+References: <532344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532217#issuecomment-4731028115
-X-GitHub-Login: drawbu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532344#issuecomment-4731038840
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532217`
-Commit: [`0be2dcb75141289a568becaea38859ffd4fe59cc`](https://github.com/NixOS/nixpkgs/commit/0be2dcb75141289a568becaea38859ffd4fe59cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0be2dcb75141289a568becaea38859ffd4fe59cc..pull/532217/head))
-Merge: [`baac8664b11b28b5c3794253640e33049d06626f`](https://github.com/NixOS/nixpkgs/commit/baac8664b11b28b5c3794253640e33049d06626f)
-
-Logs: https://github.com/drawbu/nixpkgs-review-gha/actions/runs/27693864266
+Command: `nixpkgs-review pr 532344 --extra-nixpkgs-config '{ allowUnfree = true; }' --package antigravity-cli`
+Commit: `73cc44f080f07a43fe0c83cd0c816f92e2eb58fd`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- sprite
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sprite
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sprite
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- sprite
+- antigravity-cli
