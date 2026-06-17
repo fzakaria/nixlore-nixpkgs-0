@@ -1,12 +1,12 @@
 From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sqlparams: init at 6.2.0
-Date: Wed, 17 Jun 2026 21:24:47 +0000
-Message-ID: <532393.rc3431561927@nixpkgs.nixlore.dev>
-In-Reply-To: <532393.rc3431019937@nixpkgs.nixlore.dev>
-References: <532393@nixpkgs.nixlore.dev> <532393.rc3431019937@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 21:25:40 +0000
+Message-ID: <532393.rc3431566100@nixpkgs.nixlore.dev>
+In-Reply-To: <532393.rc3431016599@nixpkgs.nixlore.dev>
+References: <532393@nixpkgs.nixlore.dev> <532393.rc3431016599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532393#discussion_r3431561927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532393#discussion_r3431566100
 X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/sqlparams/default.nix b/pkgs/development/python-modules/sqlparams/default.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +  nativeCheckInputs = [ pytestCheckHook ];
+> +}:
 > +
-> +  pythonImportsCheck = [ "sqlparams" ];
+> +buildPythonPackage rec {
+> +  pname = "sqlparams";
+> +  version = "6.2.0";
+> +  pyproject = true;
 > +
-> +  meta = {
-> +    description = "Convert DB API 2.0 named/numeric parameter styles to the style a driver supports";
-> +    homepage = "https://github.com/cpburnz/python-sql-parameters";
-> +    changelog = "https://github.com/cpburnz/python-sql-parameters/blob/v${version}/CHANGES.rst";
+> +  src = fetchPypi {
 
-done
+Done — now using `fetchFromGitHub`
