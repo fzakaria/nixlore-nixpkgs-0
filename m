@@ -1,33 +1,32 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] minimal-bootstrap.libgmp: init at 6.3.0
-Date: Wed, 17 Jun 2026 10:54:12 +0000
-Message-ID: <532616.patch.945300a3251a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] minimal-bootstrap.libmpfr: init at 4.2.2
+Date: Wed, 17 Jun 2026 10:54:13 +0000
+Message-ID: <532616.patch.ab3dec4efda1@nixpkgs.nixlore.dev>
 In-Reply-To: <532616@nixpkgs.nixlore.dev>
 References: <532616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/945300a3251ade9b117a2a412f3d0ee759c80aa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/ab3dec4efda1008c8a09e264d0fcd949aa245b04
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../linux/minimal-bootstrap/gcc/gmp.nix       | 83 +++++++++++++++++++
- 2 files changed, 90 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
+ .../linux/minimal-bootstrap/default.nix       |  6 ++
+ .../linux/minimal-bootstrap/gcc/mpfr.nix      | 71 +++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/gcc/mpfr.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index ac31f89dfa66..6e0ff3eb8551 100644
+index 6e0ff3eb8551..7f11a5add96f 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -274,6 +274,13 @@ lib.makeScope
+@@ -281,6 +281,12 @@ lib.makeScope
+           gnutar = gnutar-latest;
+         };
  
-         heirloom-devtools = callPackage ./heirloom-devtools { tinycc = tinycc-mes; };
- 
-+        libgmp = callPackage ./gcc/gmp.nix {
-+          gcc-buildbuild = gcc-latest;
++        libmpfr = callPackage ./gcc/mpfr.nix {
 +          gcc = gcc-latest;
 +          gnumake = gnumake-musl;
 +          gnutar = gnutar-latest;
@@ -36,20 +35,18 @@ index ac31f89dfa66..6e0ff3eb8551 100644
          linux-headers = callPackage ./linux-headers {
            gcc = gcc-latest;
            gnumake = gnumake-musl;
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpfr.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpfr.nix
 new file mode 100644
-index 000000000000..87f205ebe9af
+index 000000000000..11807a44350f
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/gmp.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/mpfr.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
 +  buildPlatform,
 +  hostPlatform,
 +  fetchurl,
 +  bash,
-+  coreutils,
-+  gcc-buildbuild,
 +  gcc,
 +  binutils,
 +  gnumake,
@@ -59,17 +56,16 @@ index 000000000000..87f205ebe9af
 +  diffutils,
 +  findutils,
 +  gnutar,
-+  gzip,
-+  bzip2,
 +  xz,
++  libgmp,
 +}:
 +let
-+  pname = "gmp";
-+  version = "6.3.0";
++  pname = "mpfr";
++  version = "4.2.2";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/gmp/gmp-${version}.tar.xz";
-+    hash = "sha256-o8K4AgG4nmhhb0rTC8Zq7kknw85Q4zkpyoGdXENTiJg=";
++    url = "mirror://gnu/mpfr/mpfr-${version}.tar.xz";
++    hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
@@ -78,7 +74,6 @@ index 000000000000..87f205ebe9af
 +
 +    nativeBuildInputs = [
 +      gcc
-+      gcc-buildbuild
 +      binutils
 +      gnumake
 +      gnused
@@ -87,18 +82,13 @@ index 000000000000..87f205ebe9af
 +      diffutils
 +      findutils
 +      gnutar
-+      gzip
-+      bzip2
 +      xz
 +    ];
 +
 +    meta = {
-+      description = "The GNU Multiple Precision Arithmetic Library, version ${version}";
-+      homepage = "https://gmplib.org/";
-+      license = with lib.licenses; [
-+        lgpl3Only
-+        gpl2Only
-+      ];
++      description = "The GNU Multiple Precision Floating-Point Reliable Library, version ${version}";
++      homepage = "https://www.mpfr.org/";
++      license = lib.licenses.lgpl3Plus;
 +      teams = [ lib.teams.minimal-bootstrap ];
 +      platforms = lib.platforms.unix;
 +    };
@@ -106,7 +96,7 @@ index 000000000000..87f205ebe9af
 +  ''
 +    # Unpack
 +    tar xf ${src}
-+    cd gmp-${version}
++    cd mpfr-${version}
 +
 +    # Configure
 +    bash ./configure \
@@ -114,10 +104,7 @@ index 000000000000..87f205ebe9af
 +      --build=${buildPlatform.config} \
 +      --host=${hostPlatform.config} \
 +      --disable-dependency-tracking \
-+      --with-pic \
-+      --disable-assembly \
-+      CFLAGS=-std=c99 \
-+      M4=false
++      --with-gmp=${libgmp}
 +
 +    # Build
 +    make -j $NIX_BUILD_CORES
