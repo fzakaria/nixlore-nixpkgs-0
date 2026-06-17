@@ -1,13 +1,13 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] leetsolve: init at 1.2.0
-Date: Wed, 17 Jun 2026 20:21:49 +0000
-Message-ID: <529659.rc3431199301@nixpkgs.nixlore.dev>
-In-Reply-To: <529659.patch.96ddb72fc7fc@nixpkgs.nixlore.dev>
-References: <529659@nixpkgs.nixlore.dev> <529659.patch.96ddb72fc7fc@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 20:23:22 +0000
+Message-ID: <529659.rc3431208465@nixpkgs.nixlore.dev>
+In-Reply-To: <529659.rc3431199301@nixpkgs.nixlore.dev>
+References: <529659@nixpkgs.nixlore.dev> <529659.rc3431199301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529659#discussion_r3431199301
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529659#discussion_r3431208465
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/eannchen/leetsolv";
 > +    changelog = "https://github.com/eannchen/leetsolv/releases/tag/v${finalAttrs.version}";
 
-```suggestion
-    changelog = "https://github.com/eannchen/leetsolv/releases/tag/${finalAttrs.src.tag}";
-```
+No. This breaks when you override src. This is not the correct fix.
