@@ -1,17 +1,37 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "TimvHerpen" <TimvHerpen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: remove pulseaudio warning
-Date: Wed, 17 Jun 2026 09:43:40 +0000
-Message-ID: <532584.r4514300796@nixpkgs.nixlore.dev>
-In-Reply-To: <532584@nixpkgs.nixlore.dev>
-References: <532584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lubelogger: add listenAddress option
+Date: Wed, 17 Jun 2026 09:48:59 +0000
+Message-ID: <532599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532584#pullrequestreview-4514300796
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532599
+X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
+Allows binding LubeLogger to addresses other than localhost.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+cc @Lyndeno
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532599
+base-commit: be07e799858ac2a84b70bfbc7c3649d6351823dd
