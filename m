@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: migrate to finalAttrs
-Date: Wed, 17 Jun 2026 16:39:23 +0000
-Message-ID: <532721.merged.1781714363@nixpkgs.nixlore.dev>
-In-Reply-To: <532721@nixpkgs.nixlore.dev>
-References: <532721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1116.0 -> 2.1127.0
+Date: Wed, 17 Jun 2026 16:41:25 +0000
+Message-ID: <532706.c4732952934@nixpkgs.nixlore.dev>
+In-Reply-To: <532706@nixpkgs.nixlore.dev>
+References: <532706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532721
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532706#issuecomment-4732952934
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 274217825d05f21736f6fe9abba1ecd4853bb309.
+I'm not the maintainer, why did you request a review from me?
