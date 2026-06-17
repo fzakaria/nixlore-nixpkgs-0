@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wetrustinprize" <wetrustinprize@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli-extensions.ssh: 2.0.8 -> 2.0.9
-Date: Wed, 17 Jun 2026 04:24:36 +0000
-Message-ID: <532491.merged.1781670276@nixpkgs.nixlore.dev>
-In-Reply-To: <532491@nixpkgs.nixlore.dev>
-References: <532491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-bin: init at 2.3.0
+Date: Wed, 17 Jun 2026 04:26:26 +0000
+Message-ID: <532419.c4725943019@nixpkgs.nixlore.dev>
+In-Reply-To: <532419@nixpkgs.nixlore.dev>
+References: <532419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532491
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532419#issuecomment-4725943019
+X-GitHub-Login: wetrustinprize
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77bd43a9bfb0e21a8900f458e67247fef90a99d0.
+acutally not - i've tried first to build it from source code but I was getting kinda lost on how to build electron apps
+
+so then I've decided to make the "-bin` version of the package
