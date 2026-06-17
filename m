@@ -1,19 +1,15 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sing-box: support naive outbound
-Date: Mon, 15 Jun 2026 13:06:06 +0000
-Message-ID: <495515.r4497622088@nixpkgs.nixlore.dev>
-In-Reply-To: <495515@nixpkgs.nixlore.dev>
-References: <495515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] keyguard: 2.3.4 -> 3.2.0
+Date: Wed, 17 Jun 2026 08:54:36 +0000
+Message-ID: <495316.c4727870035@nixpkgs.nixlore.dev>
+In-Reply-To: <495316@nixpkgs.nixlore.dev>
+References: <495316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495515#pullrequestreview-4497622088
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495316#issuecomment-4727870035
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've been using sing-box with naive outbound patches from this PR for a week on several x86_64 machines (both QUIC/H2) with no issues so far.
-
-Reviewed-by: jys1670 <jys1670@users.noreply.github.com>
+ℹ️ Version [2.14.2](https://github.com/AChep/keyguard-app/releases/tag/r20260616) has been released. Mind updating this PR accordingly, @ilkecan?
