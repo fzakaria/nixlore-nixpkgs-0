@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Meier" <womeier@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rocqPackages.parseque: release v0.3.1
-Date: Wed, 17 Jun 2026 11:08:13 +0000
-Message-ID: <532623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.parseque: release v0.3.1
+Date: Wed, 17 Jun 2026 11:08:14 +0000
+Message-ID: <532623.patch.bb3c343b2c32@nixpkgs.nixlore.dev>
+In-Reply-To: <532623@nixpkgs.nixlore.dev>
+References: <532623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532623/commits/bb3c343b2c3281684ba16f329ea560588e54a714
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532583.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c8d505b86e4e3a857c2b46956ae8236fe24b7d18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532623
-base-commit: 0a50e046a33e1fbb0261585b2ca336a8d52dbda8
+ pkgs/development/rocq-modules/parseque/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/parseque/default.nix b/pkgs/development/rocq-modules/parseque/default.nix
+index 1c300cf17e22..12bf940b16a2 100644
+--- a/pkgs/development/rocq-modules/parseque/default.nix
++++ b/pkgs/development/rocq-modules/parseque/default.nix
+@@ -18,12 +18,13 @@ mkRocqDerivation {
+       [
+         {
+           cases = [ (lib.versions.range "9.0" "9.2") ];
+-          out = "0.3.0";
++          out = "0.3.1";
+         }
+       ]
+       null;
+ 
+   release."0.3.0".sha256 = "sha256-W2eenv5Q421eVn2ubbninFmmdT875f3w/Zs7yGHUKP4=";
++  release."0.3.1".sha256 = "sha256-t7nHpHl6E3iXkhMO0A53URmKVpWENjf/VODVXjD9Y1A=";
+ 
+   propagatedBuildInputs = [ stdlib ];
+ 
