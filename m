@@ -1,76 +1,24 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.{camlpdf,cpdf}: add ngi team, update script & changelog
-Date: Wed, 17 Jun 2026 07:51:00 +0000
-Message-ID: <532567.patch.25c1ae0ad91b@nixpkgs.nixlore.dev>
-In-Reply-To: <532567@nixpkgs.nixlore.dev>
-References: <532567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] filebrowser-quantum: 1.2.2-stable -> 1.3.3-stable
+Date: Wed, 17 Jun 2026 07:52:30 +0000
+Message-ID: <532568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532567/commits/25c1ae0ad91b05504bb3de7fcea27750d3eebaf4
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532568
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/camlpdf/default.nix | 5 +++++
- pkgs/development/ocaml-modules/cpdf/default.nix    | 7 ++++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529626.
 
-diff --git a/pkgs/development/ocaml-modules/camlpdf/default.nix b/pkgs/development/ocaml-modules/camlpdf/default.nix
-index abd7e5714e06..3c7bc709e3ce 100644
---- a/pkgs/development/ocaml-modules/camlpdf/default.nix
-+++ b/pkgs/development/ocaml-modules/camlpdf/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   ocaml,
-   findlib,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,11 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "OCaml library for reading, writing and modifying PDF files";
-     homepage = "https://github.com/johnwhitington/camlpdf";
-+    changelog = "https://github.com/johnwhitington/camlpdf/blob/${finalAttrs.src.rev}/Changes.txt";
-     license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ vbgl ];
-+    teams = with lib.teams; [ ngi ];
-     broken = lib.versionOlder ocaml.version "4.10";
-   };
- })
-diff --git a/pkgs/development/ocaml-modules/cpdf/default.nix b/pkgs/development/ocaml-modules/cpdf/default.nix
-index 53f483414091..7a311fe05718 100644
---- a/pkgs/development/ocaml-modules/cpdf/default.nix
-+++ b/pkgs/development/ocaml-modules/cpdf/default.nix
-@@ -5,6 +5,7 @@
-   ocaml,
-   findlib,
-   camlpdf,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -35,11 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
-     cp cpdfmanual.pdf $out/share/doc/cpdf/
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "PDF Command Line Tools";
-     homepage = "https://www.coherentpdf.com/";
-+    changelog = "https://github.com/johnwhitington/cpdf-source/blob/${finalAttrs.src.rev}/Changes.txt";
-     license = lib.licenses.agpl3Only;
--    maintainers = [ lib.maintainers.vbgl ];
-+    maintainers = with lib.maintainers; [ vbgl ];
-+    teams = with lib.teams; [ ngi ];
-     mainProgram = "cpdf";
-     inherit (ocaml.meta) platforms;
-     broken = lib.versionOlder ocaml.version "4.10";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532568
+base-commit: 965c1382d1f649379ab5d6453cfab543264518ea
