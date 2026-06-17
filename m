@@ -1,15 +1,15 @@
-From: "Duckii92" <Duckii92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evilginx2: init at 3.3.0
-Date: Wed, 17 Jun 2026 12:55:35 +0000
-Message-ID: <532607.closed.1781700935@nixpkgs.nixlore.dev>
-In-Reply-To: <532607@nixpkgs.nixlore.dev>
-References: <532607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.65.1 -> 0.66.1
+Date: Wed, 17 Jun 2026 12:59:20 +0000
+Message-ID: <532614.merged.1781701160@nixpkgs.nixlore.dev>
+In-Reply-To: <532614@nixpkgs.nixlore.dev>
+References: <532614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532607
-X-GitHub-Login: Duckii92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532614
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f472813924af526c049312e0152ba6ea9109ca07.
