@@ -1,15 +1,15 @@
-From: "DeimElias" <DeimElias@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.26.0 -> 3.27.1
-Date: Wed, 17 Jun 2026 21:25:11 +0000
-Message-ID: <532756.c4735687871@nixpkgs.nixlore.dev>
-In-Reply-To: <532756@nixpkgs.nixlore.dev>
-References: <532756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: 2.1.0 -> 2.1.1
+Date: Wed, 17 Jun 2026 21:26:44 +0000
+Message-ID: <532782.merged.1781731604@nixpkgs.nixlore.dev>
+In-Reply-To: <532782@nixpkgs.nixlore.dev>
+References: <532782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532756#issuecomment-4735687871
-X-GitHub-Login: DeimElias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 90f064e8500ffd3aba4c6d0742c92a8a09374934.
