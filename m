@@ -1,55 +1,53 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powershell: 7.6.2 -> 7.6.3
-Date: Wed, 17 Jun 2026 08:10:35 +0000
-Message-ID: <532576.patch.0d748024dc43@nixpkgs.nixlore.dev>
-In-Reply-To: <532576@nixpkgs.nixlore.dev>
-References: <532576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: add 74k1
+Date: Wed, 17 Jun 2026 08:20:40 +0000
+Message-ID: <532577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532576/commits/0d748024dc43669be5385dbc8422e4bcb0392585
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532577
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/powershell/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Adding myself as a Maintainer to packages I'd like to support in nixpkgs. Been using & learning Nix for over 3 Years now and would love to start contributing. (Thanks to @reo101)
+Notably [`sure`](https://github.com/NixOS/nixpkgs/pull/506299) where I am in contact with @pjrm.
 
-diff --git a/pkgs/by-name/po/powershell/package.nix b/pkgs/by-name/po/powershell/package.nix
-index 5cdd39e4d8e3..b7c267790d9e 100644
---- a/pkgs/by-name/po/powershell/package.nix
-+++ b/pkgs/by-name/po/powershell/package.nix
-@@ -31,7 +31,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "powershell";
--  version = "7.6.2";
-+  version = "7.6.3";
- 
-   src =
-     passthru.sources.${stdenv.hostPlatform.system}
-@@ -96,19 +96,19 @@ stdenv.mkDerivation rec {
-     sources = {
-       aarch64-darwin = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-osx-arm64.tar.gz";
--        hash = "sha256-SxDoqOPboGfPaMCb2S7hN8ysALfAXtMaCuE2MJ7xB7Y=";
-+        hash = "sha256-8CY8IHL+fQlTeBxgSXpXS+qZs3I38lVKWc5LrQfejTY=";
-       };
-       aarch64-linux = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-linux-arm64.tar.gz";
--        hash = "sha256-qNTjht+v2jhdBgQEXu0Dzm86hD1F/I8LlYi4NsoXzbg=";
-+        hash = "sha256-ehSjheyn3FvtwciqPYt2X0Sa2jCqvleFqf0zEmbrBi0=";
-       };
-       x86_64-darwin = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-osx-x64.tar.gz";
--        hash = "sha256-POUbo5/TyBYhKGbqRh1YLWnFycPTWh/WzXidI4A3WKI=";
-+        hash = "sha256-8CBzpEJRWHeqWo82H1WGaAAQDEG2Zc+2SIO3fbuglBI=";
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/PowerShell/PowerShell/releases/download/v${version}/powershell-${version}-linux-x64.tar.gz";
--        hash = "sha256-bLz78g43aqYv/ZHJc0k8QaelLd/Vpds/+bwS8ND+kpI=";
-+        hash = "sha256-hW0HZdIzI3f516Sup279/eTeUURudzjd4t/aQdup4qc=";
-       };
-     };
-     tests.version = testers.testVersion {
+Other notable Nix related work: My own [multi-host configuration flake](https://github.com/74k1/tix) and own [package repository](https://github.com/74k1/tixpkgs) for packages / modules that I've started on but don't deem ready for nixpkgs yet. I plan on moving a few packages to nixpkgs once I have a feel for nixpkgs PRs.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532577
+base-commit: 3c7c695b00728364597fad99f329a1bf8bc73372
