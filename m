@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-ssm-agent: 3.3.3598.0 -> 3.3.4515.0
-Date: Wed, 17 Jun 2026 08:54:49 +0000
-Message-ID: <532585.patch.214e71daa48c@nixpkgs.nixlore.dev>
-In-Reply-To: <532585@nixpkgs.nixlore.dev>
-References: <532585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sure: init nixos module
+Date: Wed, 17 Jun 2026 08:56:22 +0000
+Message-ID: <532586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532585/commits/214e71daa48c88166e71440c796223fab592d3ad
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586
+X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2ba3868420065a512b97e48f7f007641fa2f2c11)
----
- pkgs/by-name/am/amazon-ssm-agent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+New package/module: sure
 
-diff --git a/pkgs/by-name/am/amazon-ssm-agent/package.nix b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-index 2f0306c72c98..83d21882e3b8 100644
---- a/pkgs/by-name/am/amazon-ssm-agent/package.nix
-+++ b/pkgs/by-name/am/amazon-ssm-agent/package.nix
-@@ -43,13 +43,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "amazon-ssm-agent";
--  version = "3.3.3598.0";
-+  version = "3.3.4515.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "amazon-ssm-agent";
-     tag = finalAttrs.version;
--    hash = "sha256-keagFjifd3Ok3mgheDAb9OSGHmd3HBOo5I0WaBHWJzE=";
-+    hash = "sha256-FEYziTgYIzX8tm/zgVDi2Tvbxn+lBnXAAqqO+LhlQYM=";
-   };
- 
-   vendorHash = null;
+Homepage URL: https://sure.am/
+source URL: https://github.com/we-promise/sure
+license: AGPL-3.0
+plataforms: linux
+description: The personal finance app for everyone.
+
+I've taken inspiration from Gitlab/Dawarich package.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532586
+base-commit: f90fe9c8e5f774238c31a0241d3b2d84273e9d76
