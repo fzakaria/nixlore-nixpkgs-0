@@ -1,40 +1,19 @@
-From: "Tim van Herpen" <tim@timvherpen.nl>
+From: "asmundo" <asmundo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/outline: allow DATABASE_URL override from environment
-Date: Wed, 17 Jun 2026 09:54:05 +0000
-Message-ID: <532600.patch.a635d4cbae32@nixpkgs.nixlore.dev>
-In-Reply-To: <532600@nixpkgs.nixlore.dev>
-References: <532600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 12.0.0 -> 12.8.1
+Date: Wed, 17 Jun 2026 09:55:13 +0000
+Message-ID: <532587.c4728433529@nixpkgs.nixlore.dev>
+In-Reply-To: <532587@nixpkgs.nixlore.dev>
+References: <532587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532600/commits/a635d4cbae322b10fe3b81d336bb159be95f1a51
-X-GitHub-Login: TimvHerpen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532587#issuecomment-4728433529
+X-GitHub-Login: asmundo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/outline.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+hi @CMCDragonkai
 
-diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-index 3617aeff7272..2187f7a6ccd7 100644
---- a/nixos/modules/services/web-apps/outline.nix
-+++ b/nixos/modules/services/web-apps/outline.nix
-@@ -836,14 +836,12 @@ in
-           ${
-             if (cfg.databaseUrl == "local") then
-               ''
--                DATABASE_URL=${lib.escapeShellArg localPostgresqlUrl}
--                export DATABASE_URL
--                export PGSSLMODE=disable
-+                export DATABASE_URL="''${DATABASE_URL:-${lib.escapeShellArg localPostgresqlUrl}}"
-+                export PGSSLMODE="''${PGSSLMODE:-disable}"
-               ''
-             else
-               ''
--                DATABASE_URL=${lib.escapeShellArg cfg.databaseUrl}
--                export DATABASE_URL
-+                export DATABASE_URL="''${DATABASE_URL:-${lib.escapeShellArg cfg.databaseUrl}}"
-               ''
-           }
- 
+As you can see the change was done by Claude. I admit I do not know that much about flyway. So if you need me to do more or testing let me know!
+
+It did pass the use we have in our testing.
