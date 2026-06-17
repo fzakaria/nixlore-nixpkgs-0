@@ -1,34 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.dlms-cosem: fix version in setup.py
-Date: Wed, 17 Jun 2026 20:52:40 +0000
-Message-ID: <532778.patch.8ca5e47471b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.python-apt: fix pname
+Date: Wed, 17 Jun 2026 20:52:41 +0000
+Message-ID: <532778.patch.691f9d4a8a24@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/8ca5e47471b3bf9d1b3973874dd22fa09dda6c4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/691f9d4a8a24afd771501e580c76eb0548b5fca4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dlms-cosem/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/python-apt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dlms-cosem/default.nix b/pkgs/development/python-modules/dlms-cosem/default.nix
-index 43a2da0ef092..1f7e5bee54bb 100644
---- a/pkgs/development/python-modules/dlms-cosem/default.nix
-+++ b/pkgs/development/python-modules/dlms-cosem/default.nix
-@@ -25,6 +25,11 @@ buildPythonPackage rec {
-     hash = "sha256-ZsF+GUVG9bZNZE5daROQJIZZgqpjAkB/bFyre2oGu+E=";
-   };
+diff --git a/pkgs/development/python-modules/python-apt/default.nix b/pkgs/development/python-modules/python-apt/default.nix
+index 9df487e14ac0..0c0056888e6e 100644
+--- a/pkgs/development/python-modules/python-apt/default.nix
++++ b/pkgs/development/python-modules/python-apt/default.nix
+@@ -7,7 +7,7 @@
+ }:
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'VERSION = "24.1.0"' 'VERSION = "${version}"'
-+  '';
-+
-   build-system = [ setuptools ];
+ buildPythonPackage rec {
+-  pname = "apt";
++  pname = "python-apt";
+   version = "3.1.0";
  
-   dependencies = [
+   pyproject = true;
