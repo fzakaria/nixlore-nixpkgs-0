@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolt: 2.1.4 -> 2.1.7
-Date: Wed, 17 Jun 2026 17:36:18 +0000
-Message-ID: <532684.c4733501088@nixpkgs.nixlore.dev>
-In-Reply-To: <532684@nixpkgs.nixlore.dev>
-References: <532684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sabnzbd: 5.0.3 -> 5.0.4
+Date: Wed, 17 Jun 2026 17:37:10 +0000
+Message-ID: <532734.merged.1781717830@nixpkgs.nixlore.dev>
+In-Reply-To: <532734@nixpkgs.nixlore.dev>
+References: <532734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532684#issuecomment-4733501088
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532734
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 19ca346fdeda75e015edb760fdc0fe9d12159b66.
