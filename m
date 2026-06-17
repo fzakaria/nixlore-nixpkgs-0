@@ -1,15 +1,19 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2026-05-04 -> 0-unstable-2026-06-05, chromium-hsts-preload-list: init at 151.0.7891.2
-Date: Wed, 17 Jun 2026 16:25:17 +0000
-Message-ID: <528042.c4732817399@nixpkgs.nixlore.dev>
-In-Reply-To: <528042@nixpkgs.nixlore.dev>
-References: <528042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Wed, 17 Jun 2026 17:11:18 +0000
+Message-ID: <527571.r4517969377@nixpkgs.nixlore.dev>
+In-Reply-To: <527571@nixpkgs.nixlore.dev>
+References: <527571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528042#issuecomment-4732817399
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527571#pullrequestreview-4517969377
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 changes have been made, let me know what you think of them :)
+Approved.
+
+https://github.com/user-attachments/assets/903eda9f-2a13-4e16-a527-11ec19476d25
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
