@@ -1,15 +1,15 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] filebrowser-quantum: 1.2.2-stable -> 1.3.3-stable
-Date: Wed, 17 Jun 2026 13:45:53 +0000
-Message-ID: <532568.c4730917459@nixpkgs.nixlore.dev>
-In-Reply-To: <532568@nixpkgs.nixlore.dev>
-References: <532568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nezha-theme-user: 2.0.1 -> 2.2.1; switch to pnpm
+Date: Wed, 17 Jun 2026 13:48:14 +0000
+Message-ID: <532669.c4730940877@nixpkgs.nixlore.dev>
+In-Reply-To: <532669@nixpkgs.nixlore.dev>
+References: <532669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532568#issuecomment-4730917459
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532669#issuecomment-4730940877
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+pnpm v11 stil failed on GHA darwin
