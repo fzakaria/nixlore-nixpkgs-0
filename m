@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
-Date: Wed, 17 Jun 2026 04:34:46 +0000
-Message-ID: <514587.c4725983337@nixpkgs.nixlore.dev>
-In-Reply-To: <514587@nixpkgs.nixlore.dev>
-References: <514587@nixpkgs.nixlore.dev>
+Subject: Re: limine: autoGenerateKeys won't work with hosts using impermanence
+Date: Wed, 17 Jun 2026 05:03:11 +0000
+Message-ID: <514756.closed.1781672591@nixpkgs.nixlore.dev>
+In-Reply-To: <514756@nixpkgs.nixlore.dev>
+References: <514756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4725983337
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/514756
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/call-to-ban-ai-commits/78262/36
+Closed.
