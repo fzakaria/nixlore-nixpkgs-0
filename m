@@ -1,45 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uuid-utils: 0.16.0 -> 0.16.1
-Date: Wed, 17 Jun 2026 22:30:44 +0000
-Message-ID: <532801.patch.70928df9d2c9@nixpkgs.nixlore.dev>
-In-Reply-To: <532801@nixpkgs.nixlore.dev>
-References: <532801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.visualjj.visualjj: 0.29.0 -> 0.30.0
+Date: Wed, 17 Jun 2026 22:39:32 +0000
+Message-ID: <532802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532801/commits/70928df9d2c9cd65b4c345eb27781271ebedf91d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532802
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uuid-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://marketplace.visualstudio.com/items/visualjj.visualjj/changelog
 
-diff --git a/pkgs/development/python-modules/uuid-utils/default.nix b/pkgs/development/python-modules/uuid-utils/default.nix
-index c999d0cd959e..0e76ff406aa3 100644
---- a/pkgs/development/python-modules/uuid-utils/default.nix
-+++ b/pkgs/development/python-modules/uuid-utils/default.nix
-@@ -9,19 +9,19 @@
- 
- buildPythonPackage rec {
-   pname = "uuid-utils";
--  version = "0.16.0";
-+  version = "0.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aminalaee";
-     repo = "uuid-utils";
-     tag = version;
--    hash = "sha256-vHezizqhVS6vHowX7231ZJtmEDOp8PG4KtJgSwevqWM=";
-+    hash = "sha256-5pGBc1+2Vx0nIwhLFBy/Mx5GLLzA7Oj4eWPPCfBV1v4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname src version;
--    hash = "sha256-MG2IonqvB+G8Vz+fHls/F8sUEGhXO2nA4a027yhfrCk=";
-+    hash = "sha256-o9fmecoYGu+UR0/Km6sGq5buVo8qHKnBSuvvfogmkx0=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532802
+base-commit: 88477b477c44ede06979fda946a65324eeb10cd9
