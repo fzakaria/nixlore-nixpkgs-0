@@ -1,49 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: WordPress ProfilePress plugin <= 4.16.13 - Cross Site Scripting (XSS) vulnerability
-Date: Wed, 17 Jun 2026 07:13:37 +0000
-Message-ID: <532556@nixpkgs.nixlore.dev>
+Subject: LangGraph Checkpoint: Unsafe JSON deserialization in checkpoint loading
+Date: Wed, 17 Jun 2026 07:13:39 +0000
+Message-ID: <532557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532557
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1934)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1935)
 
-## [CVE-2026-41556](https://nvd.nist.gov/vuln/detail/CVE-2026-41556)
+## [CVE-2026-48775](https://nvd.nist.gov/vuln/detail/CVE-2026-48775)
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L
+**6.8 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
-- Confidentiality (C): Low (L)
-- Integrity (I): Low (L)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Network (N)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): Low (L)
-- Modified Availability (MA): Low (L)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
 
-**WordPress ProfilePress plugin <= 4.16.13 - Cross Site Scripting (XSS) vulnerability**
-Subscriber Cross Site Scripting (XSS) in ProfilePress <= 4.16.13 versions.
+**LangGraph Checkpoint: Unsafe JSON deserialization in checkpoint loading**
+LangGraph SQLite Checkpoint is an implementation of LangGraph CheckpointSaver that uses SQLite DB (both sync and async, via aiosqlite). In versions 4.1.0 and prior, the JsonPlusSerializer can reconstruct Python objects from JSON checkpoint payloads. Under conditions where someone could modify checkpoint bytes at rest in the backing store, the deserialization path could reconstruct objects beyond what the application expects, which could in turn result in code execution at checkpoint load time. This is a defense-in-depth issue. The affected behavior is reachable only when checkpoint bytes at rest in the backing store can be modified by an unauthorized party. In most deployments that prerequisite already implies a serious incident; the additional concern is turning "checkpoint-store write access" into code execution in the application runtime. This issue has been fixed in version 4.1.1.
 
 ### References
 
-- https://patchstack.com/database/wordpress/plugin/wp-user-avatar/vulnerability/wordpress-profilepress-plugin-4-16-13-cross-site-scripting-xss-vulnerability?_s_id=cve (`vdb-entry`)
+- [https://github.com/langchain-ai/langgraph/security/advisories/GHSA-fjqc-hq36-qh5p](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-fjqc-hq36-qh5p) (`x_refsource_CONFIRM`)
 
 ### Affected packages
 
-- `wordpressPackages.plugins.wp-user-avatars` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpressPackages.plugins.wp-user-avatars+in%3Atitle+-%3E+in%3Atitle))
-  - 1.4.1@nixos-unstable
+- `python313Packages.langgraph-checkpoint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.langgraph-checkpoint+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.3@nixos-unstable
+- `python314Packages.langgraph-checkpoint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.langgraph-checkpoint+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.3@nixos-unstable
+Affected package maintainers: cc @sarahec
 
 # Next steps
 
@@ -51,4 +54,4 @@ Subscriber Cross Site Scripting (XSS) in ProfilePress <= 4.16.13 versions.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/532556
+GitHub: https://github.com/NixOS/nixpkgs/issues/532557
