@@ -1,17 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.git: 2.35pre20260504 -> 2.35pre20260618
-Date: Wed, 17 Jun 2026 11:47:19 +0000
-Message-ID: <532575.rc3427840689@nixpkgs.nixlore.dev>
-In-Reply-To: <532575.patch.40b1d13a2129@nixpkgs.nixlore.dev>
-References: <532575@nixpkgs.nixlore.dev> <532575.patch.40b1d13a2129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.4.0 -> 4.6.0
+Date: Wed, 17 Jun 2026 11:48:55 +0000
+Message-ID: <532637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532575#discussion_r3427840689
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532637
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+Bot-based backport to `release-26.05`, triggered by a label in #525806.
 
-nixd reports this patch is unused
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532637
+base-commit: 3992368733ea39985c8c68951d81501d6d4fabb6
