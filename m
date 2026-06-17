@@ -1,42 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.pproxy: use setuptools-scm to get correct version
-Date: Wed, 17 Jun 2026 20:51:39 +0000
-Message-ID: <532778.patch.1995f3e0bbdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.psycopg-pool: don't check metadata
+Date: Wed, 17 Jun 2026 20:51:40 +0000
+Message-ID: <532778.patch.bb997bc7d765@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/1995f3e0bbdc172a15ef7be807c849dbe012f805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/bb997bc7d765012361fc0be17943ce39323f5a73
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pproxy/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/psycopg/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pproxy/default.nix b/pkgs/development/python-modules/pproxy/default.nix
-index 39b9f9f582ea..3816183ec7fe 100644
---- a/pkgs/development/python-modules/pproxy/default.nix
-+++ b/pkgs/development/python-modules/pproxy/default.nix
-@@ -8,6 +8,7 @@
-   aioquic,
-   python-daemon,
-   setuptools,
-+  setuptools-scm,
- }:
+diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
+index cd9a4d7d6c05..724a8287ea09 100644
+--- a/pkgs/development/python-modules/psycopg/default.nix
++++ b/pkgs/development/python-modules/psycopg/default.nix
+@@ -108,6 +108,9 @@ let
  
- buildPythonPackage rec {
-@@ -22,7 +23,10 @@ buildPythonPackage rec {
-     hash = "sha256-DWxbU2LtXzec1T175cMVJuWuhnxWYhe0FH67stMyOTM=";
-   };
+     dependencies = [ typing-extensions ];
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++    # the psycopg-pool version isn't updated in tandem with psycopg
++    dontCheckPythonMetadata = true;
++
+     # tested in psycopg
+     doCheck = false;
  
-   optional-dependencies = {
-     accelerated = [
