@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.openplantbook: 1.5.0 -> 1.6.0
-Date: Wed, 17 Jun 2026 21:58:26 +0000
-Message-ID: <532633.merged.1781733506@nixpkgs.nixlore.dev>
-In-Reply-To: <532633@nixpkgs.nixlore.dev>
-References: <532633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: 4.5.11 -> 4.6.0
+Date: Wed, 17 Jun 2026 22:04:59 +0000
+Message-ID: <532787.r4519955048@nixpkgs.nixlore.dev>
+In-Reply-To: <532787@nixpkgs.nixlore.dev>
+References: <532787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532633
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532787#pullrequestreview-4519955048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f404f2caadfa524d52347dbf11c1b7ff6c42272d.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
