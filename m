@@ -1,39 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: 1.4.7 -> 1.4.8
-Date: Wed, 17 Jun 2026 19:48:28 +0000
-Message-ID: <532768.patch.96e9b2f0f193@nixpkgs.nixlore.dev>
-In-Reply-To: <532768@nixpkgs.nixlore.dev>
-References: <532768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 3.26.0 -> 3.27.1
+Date: Wed, 17 Jun 2026 19:48:34 +0000
+Message-ID: <532756.c4734578782@nixpkgs.nixlore.dev>
+In-Reply-To: <532756@nixpkgs.nixlore.dev>
+References: <532756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532768/commits/96e9b2f0f19305901534f9cbadb954fdcb2128d5
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532756#issuecomment-4734578782
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5287b701a378aa6235490d8f9e374a5e4b19baf3)
----
- pkgs/by-name/bu/buildbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-index 9104f34136e7..2a45605a0fcf 100644
---- a/pkgs/by-name/bu/buildbox/package.nix
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildbox";
--  version = "1.4.6";
-+  version = "1.4.8";
- 
-   src = fetchFromGitLab {
-     owner = "BuildGrid";
-     repo = "buildbox/buildbox";
-     tag = finalAttrs.version;
--    hash = "sha256-zNZMk9C/KsiqqGZOzc6B1WjL4wemWmdrr0a+CMA2BlQ=";
-+    hash = "sha256-P7CFgK5CkHAf5gddmm0SBGIkC/AAdCO5pkya/XNuby0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`fddef5a`](https://github.com/Defelo/nixpkgs-review-gha/commit/fddef5ad9089a24fa40c36d034fb8796588969b7))
+
+Command: `nixpkgs-review pr 532756`
+Commit: [`9acf60d40757a21a51d945673acd067de7786120`](https://github.com/NixOS/nixpkgs/commit/9acf60d40757a21a51d945673acd067de7786120) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9acf60d40757a21a51d945673acd067de7786120..pull/532756/head))
+Merge: [`1487d67ad203201bd9d64a3e1e835bfaf9a059ec`](https://github.com/NixOS/nixpkgs/commit/1487d67ad203201bd9d64a3e1e835bfaf9a059ec)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27714668510
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- brutespray
+- crowbar
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdp
+- medusa
+- phosh
+- phosh-mobile-settings
+- remmina
+- weston
+- winboat
+- x11docker
+- xwayland-run
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- brutespray
+- crowbar
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-remote-desktop
+- gtk-frdp
+- kdePackages.krdc
+- kdePackages.krdp
+- medusa
+- phosh
+- phosh-mobile-settings
+- remmina
+- weston
+- x11docker
+- xwayland-run
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- brutespray
+- gtk-frdp
+
+  :white_check_mark: 3 packages built:
+
+- freerdp
+- medusa
+- remmina
