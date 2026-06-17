@@ -1,15 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Include delta in Catppuccin package
-Date: Wed, 17 Jun 2026 02:27:25 +0000
-Message-ID: <532521.reopened.1781663245@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jun 2026 02:28:29 +0000
+Message-ID: <532521.r4511820148@nixpkgs.nixlore.dev>
 In-Reply-To: <532521@nixpkgs.nixlore.dev>
 References: <532521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532521#pullrequestreview-4511820148
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Changes requested.
+
+The PR's base branch is set to `master`, but 1947 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.05 HEAD)
+  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 a0374025a863d007d98e3297f6aa46cc3141c2f0
+  git push --force-with-lease
+  ```
