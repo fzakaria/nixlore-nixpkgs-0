@@ -1,47 +1,46 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] minimal-bootstrap.glibc-headers: init at 2.42
-Date: Wed, 17 Jun 2026 10:54:15 +0000
-Message-ID: <532616.patch.12f89dcfe5da@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] minimal-bootstrap.musl-headers: init at 1.2.6
+Date: Wed, 17 Jun 2026 10:54:16 +0000
+Message-ID: <532616.patch.d48885dee82b@nixpkgs.nixlore.dev>
 In-Reply-To: <532616@nixpkgs.nixlore.dev>
 References: <532616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/12f89dcfe5da7c99d3859f8592b6ada42e81581a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616/commits/d48885dee82b8c4935d5307374142964724cdecb
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/minimal-bootstrap/default.nix       |  7 ++
- .../linux/minimal-bootstrap/glibc/headers.nix | 82 +++++++++++++++++++
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
+ .../linux/minimal-bootstrap/default.nix       |  6 ++
+ .../linux/minimal-bootstrap/musl/headers.nix  | 60 +++++++++++++++++++
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/minimal-bootstrap/musl/headers.nix
 
 diff --git a/pkgs/os-specific/linux/minimal-bootstrap/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-index 60242ac986c8..dfb48ddf3578 100644
+index dfb48ddf3578..b0fad7145a70 100644
 --- a/pkgs/os-specific/linux/minimal-bootstrap/default.nix
 +++ b/pkgs/os-specific/linux/minimal-bootstrap/default.nix
-@@ -490,6 +490,13 @@ lib.makeScope
-           gnutar = gnutar-latest;
-           gnugrep = gnugrep-static;
+@@ -322,6 +322,12 @@ lib.makeScope
+           gnumake = gnumake-musl;
          };
-+
-+        glibc-headers = callPackage ./glibc/headers.nix {
-+          gcc = gcc-latest;
-+          binutils-build = binutils;
+ 
++        musl-headers = callPackage ./musl/headers.nix {
++          gcc = gcc46;
 +          gnumake = gnumake-musl;
 +          gnutar = gnutar-latest;
 +        };
-       }
-     )
-   )
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix b/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
++
+         musl-static = callPackage ./musl/static.nix {
+           libgcc = gcc-latest-unwrapped;
+           gcc = gcc-latest;
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/musl/headers.nix b/pkgs/os-specific/linux/minimal-bootstrap/musl/headers.nix
 new file mode 100644
-index 000000000000..2a4676231f2f
+index 000000000000..f356c3842508
 --- /dev/null
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/glibc/headers.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/os-specific/linux/minimal-bootstrap/musl/headers.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPlatform,
@@ -50,77 +49,55 @@ index 000000000000..2a4676231f2f
 +  bash,
 +  gcc,
 +  binutils,
-+  binutils-build,
-+  linux-headers,
 +  gnumake,
-+  gnused,
 +  gnugrep,
-+  gawk,
-+  diffutils,
-+  findutils,
-+  python,
-+  bison,
++  gnused,
 +  gnutar,
-+  xz,
++  gzip,
 +}:
 +let
-+  pname = "glibc-headers";
-+  version = "2.42";
++  inherit (import ./common.nix { inherit lib; }) pname meta;
++  version = "1.2.6";
 +
 +  src = fetchurl {
-+    url = "mirror://gnu/libc/glibc-${version}.tar.xz";
-+    hash = "sha256-0XdeMuRijmTvkw9DW2e7Y691may2viszW58Z8WUJ8X8=";
++    url = "https://musl.libc.org/releases/musl-${version}.tar.gz";
++    hash = "sha256-1YX9O2E8ZhUfwySejtRPdwIMtebB5jWmFtP5+CRgUSo=";
 +  };
 +in
 +bash.runCommand "${pname}-${version}"
 +  {
-+    inherit pname version;
++    inherit pname version meta;
 +
 +    nativeBuildInputs = [
 +      gcc
 +      binutils
-+      binutils-build
 +      gnumake
 +      gnused
 +      gnugrep
-+      gawk
-+      diffutils
-+      findutils
-+      python
-+      bison
 +      gnutar
-+      xz
++      gzip
 +    ];
-+
-+    meta = {
-+      description = "The GNU C Library";
-+      homepage = "https://www.gnu.org/software/libc/";
-+      license = lib.licenses.lgpl2Plus;
-+      platforms = lib.platforms.linux;
-+      teams = [ lib.teams.minimal-bootstrap ];
-+    };
 +  }
 +  ''
 +    # Unpack
-+    tar xf ${src}
-+    cd glibc-${version}
++    tar xzf ${src}
++    cd musl-${version}
++
++    # Patch
++    # https://github.com/ZilchOS/bootstrap-from-tcc/blob/2e0c68c36b3437386f786d619bc9a16177f2e149/using-nix/2a3-intermediate-musl.nix
++    sed -i 's|/bin/sh|${bash}/bin/bash|' \
++      tools/*.sh
 +
 +    # Configure
-+    mkdir build
-+    cd build
-+    # libstdc++.so is built against musl and fails to link
-+    export CXX=false
-+    bash ../configure \
++    # Use build-gcc, since we won't be compiling anything
++    bash ./configure \
 +      --prefix=$out \
 +      --build=${buildPlatform.config} \
 +      --host=${hostPlatform.config} \
-+      --with-headers=${linux-headers}/include \
-+      --disable-dependency-tracking
++      --syslibdir=$out/lib \
++      --enable-wrapper \
++      CC=gcc
 +
 +    # Install
-+    make -j $NIX_BUILD_CORES INSTALL_UNCOMPRESSED=yes install-headers install-bootstrap-headers=yes
-+    ln -s $(ls -d ${linux-headers}/include/* | grep -v scsi\$) $out/include/
-+
-+    # https://sources.debian.org/patches/glibc/2.43-1/any/local-bootstrap-headers.diff/
-+    touch $out/include/gnu/stubs.h
++    make -j $NIX_BUILD_CORES install-headers
 +  ''
