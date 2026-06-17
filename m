@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] openbao: 2.5.4 -> 2.5.5
-Date: Wed, 17 Jun 2026 23:26:41 +0000
-Message-ID: <532807.merged.1781738801@nixpkgs.nixlore.dev>
-In-Reply-To: <532807@nixpkgs.nixlore.dev>
-References: <532807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Wed, 17 Jun 2026 23:26:50 +0000
+Message-ID: <532778.rc3432048491@nixpkgs.nixlore.dev>
+In-Reply-To: <532778.rc3431398727@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev> <532778.rc3431398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532807
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#discussion_r3432048491
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c79a49a1e70949330405bcfaed1b1b629b0f56c1.
+> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+> @@ -343,6 +343,16 @@ in
+> [...]
+> +  pythonMetadataCheckHook = callPackage (
+> +    { makePythonHook }:
+> +    makePythonHook {
+> +      name = "python-metadata-check-hook.sh";
+> +      substitutions = {
+> +        inherit pythonCheckInterpreter pythonSitePackages;
+> +      };
+> +    } ./python-metadata-check-hook.sh
+
+Isn't the license obvious given Nixpkgs' license?
