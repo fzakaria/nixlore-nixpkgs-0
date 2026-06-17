@@ -1,34 +1,15 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalld: remove -gui only files
-Date: Wed, 17 Jun 2026 12:29:58 +0000
-Message-ID: <532655.patch.31cd69e9e282@nixpkgs.nixlore.dev>
-In-Reply-To: <532655@nixpkgs.nixlore.dev>
-References: <532655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.65.1 -> 0.66.1
+Date: Wed, 17 Jun 2026 12:30:31 +0000
+Message-ID: <532614.c4730092629@nixpkgs.nixlore.dev>
+In-Reply-To: <532614@nixpkgs.nixlore.dev>
+References: <532614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532655/commits/31cd69e9e28204ce03a7e7b5692bdf43065169da
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532614#issuecomment-4730092629
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These files refer to firewall-{applet,config} which are only present in
-firewalld-gui.
----
- pkgs/by-name/fi/firewalld/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
-index 0d7e5ea21f23..6e3e18fcb0d2 100644
---- a/pkgs/by-name/fi/firewalld/package.nix
-+++ b/pkgs/by-name/fi/firewalld/package.nix
-@@ -132,6 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString (!withGui) ''
-     rm $out/bin/firewall-{applet,config}
-+    rm $out/etc/xdg/autostart/firewall-applet.desktop
-+    rm $out/share/applications/firewall-config.desktop
-+    rm $out/share/metainfo/org.firewalld.firewall-config.metainfo.xml
-   '';
- 
-   dontWrapGApps = true;
+@NixOS/nixpkgs-merge-bot merge
