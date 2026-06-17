@@ -1,17 +1,22 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termrec: init at 0.19-unstable-2025-09-30
-Date: Wed, 17 Jun 2026 15:46:45 +0000
-Message-ID: <532356.c4732439247@nixpkgs.nixlore.dev>
-In-Reply-To: <532356@nixpkgs.nixlore.dev>
-References: <532356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plymouth: add bash to buildInputs
+Date: Wed, 17 Jun 2026 16:28:33 +0000
+Message-ID: <532372.rc3429836767@nixpkgs.nixlore.dev>
+In-Reply-To: <532372.rc3426365567@nixpkgs.nixlore.dev>
+References: <532372@nixpkgs.nixlore.dev> <532372.rc3426365567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532356#issuecomment-4732439247
-X-GitHub-Login: yet-another-npc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532372#discussion_r3429836767
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream is super dead. Any real reason to add this over just using ttyrec? https://search.nixos.org/packages?channel=26.05&query=ttyrec#show=ovh-ttyrec
+> diff --git a/pkgs/by-name/pl/plymouth/package.nix b/pkgs/by-name/pl/plymouth/package.nix
+> @@ -20,6 +20,7 @@
+>    systemd,
+>    xkeyboard-config,
+>    fontconfig,
+> +  bash,
 
-It has asciicast support, can convert ttyrec to different formats and also combine several ttyrec together.
+Thanks for the review, I wasn't aware of `bashNonInteractive`.
