@@ -1,41 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.pytest-lazy-fixtures: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:51:28 +0000
-Message-ID: <532778.patch.a4c7bb7c2d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tuxedo: 2026.6.2 -> 2026.6.3
+Date: Wed, 17 Jun 2026 20:51:29 +0000
+Message-ID: <532749.c4735273551@nixpkgs.nixlore.dev>
+In-Reply-To: <532749@nixpkgs.nixlore.dev>
+References: <532749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/a4c7bb7c2d7a22a8e02d80cf28ae94330d4225ba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532749#issuecomment-4735273551
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-lazy-fixtures/default.nix          | 5 +++++
- 1 file changed, 5 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pytest-lazy-fixtures/default.nix b/pkgs/development/python-modules/pytest-lazy-fixtures/default.nix
-index 2a9c5ef6ae7e..e28df32aca72 100644
---- a/pkgs/development/python-modules/pytest-lazy-fixtures/default.nix
-+++ b/pkgs/development/python-modules/pytest-lazy-fixtures/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-+  pyprojectVersionPatchHook,
-   pytest,
-   pytest-fixture-classes,
-   pytestCheckHook,
-@@ -29,6 +30,10 @@ buildPythonPackage rec {
- 
-   build-system = [ hatchling ];
- 
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-   dependencies = [ pytest ];
- 
-   nativeCheckInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+
+Command: `nixpkgs-review pr 532749`
+Commit: [`5ae2c040e230ed3ddb6464b5741e8cf475104fe6`](https://github.com/NixOS/nixpkgs/commit/5ae2c040e230ed3ddb6464b5741e8cf475104fe6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ae2c040e230ed3ddb6464b5741e8cf475104fe6..pull/532749/head))
+Merge: [`7349ab2dfeda7f181d1d4eeddc693c4ef625cb2e`](https://github.com/NixOS/nixpkgs/commit/7349ab2dfeda7f181d1d4eeddc693c4ef625cb2e)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27718509079/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuxedo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tuxedo
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tuxedo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- tuxedo
