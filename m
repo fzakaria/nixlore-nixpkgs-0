@@ -1,15 +1,38 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 13.2.0 -> 13.2.1
-Date: Wed, 17 Jun 2026 14:01:04 +0000
-Message-ID: <532608.c4731080818@nixpkgs.nixlore.dev>
-In-Reply-To: <532608@nixpkgs.nixlore.dev>
-References: <532608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nezha-theme-user: 2.0.1 -> 2.2.1; switch to pnpm
+Date: Wed, 17 Jun 2026 14:01:45 +0000
+Message-ID: <532669.c4731089855@nixpkgs.nixlore.dev>
+In-Reply-To: <532669@nixpkgs.nixlore.dev>
+References: <532669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532608#issuecomment-4731080818
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532669#issuecomment-4731089855
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+
+Command: `nixpkgs-review pr 532669`
+Commit: [`20b9600aae5febb9fdba8f1338b5f64a306c5f1a`](https://github.com/NixOS/nixpkgs/commit/20b9600aae5febb9fdba8f1338b5f64a306c5f1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/20b9600aae5febb9fdba8f1338b5f64a306c5f1a..pull/532669/head))
+Merge: [`711357b3da6cb3b8a7586c575b21a794c520f489`](https://github.com/NixOS/nixpkgs/commit/711357b3da6cb3b8a7586c575b21a794c520f489)
+
+Triggered by @Moraxyc (69713071)
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/27693712313/attempts/4
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- nezha
+- nezha-theme-user
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- nezha
+- nezha-theme-user
