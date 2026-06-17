@@ -1,48 +1,37 @@
-From: "womeier" <womeier@users.noreply.github.com>
+From: "Wolfgang Meier" <womeier@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocqPackages.parseque: release v0.3.1
-Date: Wed, 17 Jun 2026 08:49:25 +0000
-Message-ID: <532583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocqPackages.parseque: release v0.3.1
+Date: Wed, 17 Jun 2026 08:49:26 +0000
+Message-ID: <532583.patch.c8d505b86e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <532583@nixpkgs.nixlore.dev>
+References: <532583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532583/commits/c8d505b86e4e3a857c2b46956ae8236fe24b7d18
 X-GitHub-Login: womeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532583
-base-commit: 21291569b82686b5820bd087216156d7f4ebd0ad
+ pkgs/development/rocq-modules/parseque/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/rocq-modules/parseque/default.nix b/pkgs/development/rocq-modules/parseque/default.nix
+index 1c300cf17e22..12bf940b16a2 100644
+--- a/pkgs/development/rocq-modules/parseque/default.nix
++++ b/pkgs/development/rocq-modules/parseque/default.nix
+@@ -18,12 +18,13 @@ mkRocqDerivation {
+       [
+         {
+           cases = [ (lib.versions.range "9.0" "9.2") ];
+-          out = "0.3.0";
++          out = "0.3.1";
+         }
+       ]
+       null;
+ 
+   release."0.3.0".sha256 = "sha256-W2eenv5Q421eVn2ubbninFmmdT875f3w/Zs7yGHUKP4=";
++  release."0.3.1".sha256 = "sha256-t7nHpHl6E3iXkhMO0A53URmKVpWENjf/VODVXjD9Y1A=";
+ 
+   propagatedBuildInputs = [ stdlib ];
+ 
