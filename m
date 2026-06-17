@@ -1,22 +1,29 @@
-From: "bkaney" <bkaney@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rh: init at 0.2.1
-Date: Wed, 17 Jun 2026 03:55:22 +0000
-Message-ID: <532525.c4725743489@nixpkgs.nixlore.dev>
-In-Reply-To: <532525@nixpkgs.nixlore.dev>
-References: <532525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha: 2.2.2 -> 2.2.3
+Date: Wed, 17 Jun 2026 03:59:07 +0000
+Message-ID: <532415.c4725768125@nixpkgs.nixlore.dev>
+In-Reply-To: <532415@nixpkgs.nixlore.dev>
+References: <532415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532525#issuecomment-4725743489
-X-GitHub-Login: bkaney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532415#issuecomment-4725768125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✓ I've pushed formatting fixes to the PR branch:
+@Moraxyc wants to merge this PR.
 
-- **Commit**: dcc27a3733277b9844f8aee06e83b9da96bea075
-- **Changes**:
-  1. Formatted `cargoBuildFlags` and `cargoTestFlags` as multi-line arrays (nixfmt style)
-  2. Changed `maintainers = with maintainers; [ ];` to `maintainers = [ ];`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
-These changes should resolve the treefmt and nixpkgs-vet check failures. The CI should automatically re-run the checks now.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
