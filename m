@@ -1,15 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fboundp" <fboundp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] citrix_workspace: 26.01.0.150 -> 26.04.0.73
-Date: Wed, 17 Jun 2026 13:44:56 +0000
-Message-ID: <529980.c4730907891@nixpkgs.nixlore.dev>
-In-Reply-To: <529980@nixpkgs.nixlore.dev>
-References: <529980@nixpkgs.nixlore.dev>
+Subject: Re: s6: s6-log: fatal: unable to iopause: Invalid argument (macOS)
+Date: Wed, 17 Jun 2026 13:55:21 +0000
+Message-ID: <529958.c4731016096@nixpkgs.nixlore.dev>
+In-Reply-To: <529958@nixpkgs.nixlore.dev>
+References: <529958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529980#issuecomment-4730907891
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529958#issuecomment-4731016096
+X-GitHub-Login: fboundp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, other PR got merged and user's can't even use wfica atm without this. Currently the `selfservice` application has a webkitgtk bug that makes regular blue hyperlinks not detected / clickable... but I was able to use the web auth login route in my browser and launch a wfica connection from browser.
+Not sure what you mean. Top of tree skalibs+s6 does not repro the error, so there’s nothing to bisect in s6.
+(When I wrote “locally-built”, I meant I checked out and build skalibs and s6 from upstream independently of nixpkgs.)
