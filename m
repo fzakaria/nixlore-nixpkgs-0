@@ -1,31 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sure: init nixos module
-Date: Wed, 17 Jun 2026 09:03:05 +0000
-Message-ID: <532586.c4727939075@nixpkgs.nixlore.dev>
-In-Reply-To: <532586@nixpkgs.nixlore.dev>
-References: <532586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fluent-bit: 5.0.6 -> 5.0.7
+Date: Wed, 17 Jun 2026 09:06:40 +0000
+Message-ID: <532590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-4727939075
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532590
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #531071.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 532586`
-Commit: [`ce98f622b477f350ad8e9236025efe65790926d6`](https://github.com/NixOS/nixpkgs/commit/ce98f622b477f350ad8e9236025efe65790926d6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce98f622b477f350ad8e9236025efe65790926d6..pull/532586/head))
-Merge: [`6991eb5d0c1eca8586faee6f9140bf82b7beff79`](https://github.com/NixOS/nixpkgs/commit/6991eb5d0c1eca8586faee6f9140bf82b7beff79)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @pjrm (4622652)
-Logs: https://github.com/pjrm/nixpkgs-review-gha/actions/runs/27677600229/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+GitHub: https://github.com/NixOS/nixpkgs/pull/532590
+base-commit: 74aee9c5d9e9baafbf5f24af42348423bea16626
