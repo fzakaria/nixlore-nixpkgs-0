@@ -1,17 +1,17 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scalib: make portable and add nix-update-script
-Date: Wed, 17 Jun 2026 08:07:27 +0000
-Message-ID: <529070.c4727529897@nixpkgs.nixlore.dev>
-In-Reply-To: <529070@nixpkgs.nixlore.dev>
-References: <529070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-poral: remove broken NIX_XDG_DESKTOP_PORTAL_DIR patch
+Date: Wed, 17 Jun 2026 08:24:44 +0000
+Message-ID: <529088.c4727654651@nixpkgs.nixlore.dev>
+In-Reply-To: <529088@nixpkgs.nixlore.dev>
+References: <529088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529070#issuecomment-4727529897
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529088#issuecomment-4727654651
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All python packages already have a default update script but oh well...
+@marienz, when I look at the xdg-portal module I already see `environment.pathsToLink = [ "share/xdg-desktop-portal/portals" ]`
 
-Oh I missed that :sweat_smile:! Thanks!
+https://github.com/NixOS/nixpkgs/blob/3c7c695b00728364597fad99f329a1bf8bc73372/nixos/modules/config/xdg/portal.nix#L146
