@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.scalib: make portable and add nix-update-script
-Date: Wed, 17 Jun 2026 22:28:47 +0000
-Message-ID: <531446.merged.1781735327@nixpkgs.nixlore.dev>
-In-Reply-To: <531446@nixpkgs.nixlore.dev>
-References: <531446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Wed, 17 Jun 2026 22:32:36 +0000
+Message-ID: <531455.c4736105221@nixpkgs.nixlore.dev>
+In-Reply-To: <531455@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531446
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#issuecomment-4736105221
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e3bbf8d6183752c0925d54de73113fdd6fc7d988.
+@jfly @kmein Any idea about why the container test can fail like that?
