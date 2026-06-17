@@ -1,17 +1,25 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 26.05 mate desktop fails to render .webp and .avif files in eye-of-mate
-Date: Wed, 17 Jun 2026 21:34:02 +0000
-Message-ID: <532493.c4735747303@nixpkgs.nixlore.dev>
-In-Reply-To: <532493@nixpkgs.nixlore.dev>
-References: <532493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CloudReverb: init to v0.5
+Date: Wed, 17 Jun 2026 21:39:49 +0000
+Message-ID: <532413.c4735784951@nixpkgs.nixlore.dev>
+In-Reply-To: <532413@nixpkgs.nixlore.dev>
+References: <532413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532493#issuecomment-4735747303
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532413#issuecomment-4735784951
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on my system i only need `libavif` for avif and usually `webp-pixbuf-loader` is suggested for webp if your file manager doesn't already handle it. Is the issue specific to eye-of-mate? do other file managers have the same issue?
+Thanks for the PR.
+The standalone and the lv2 work for me, but the vst3 does not:
+```
+carla-single vst3 results/cloud_reverb-x86_64-linux/lib/vst/CloudReverb.vst3/
+['/nix/store/2yhqn4f9hyyjg5gg3kxzlb5qai5xws18-carla-2.5.10/lib/carla/carla-bridge-native', 'vst3', 'results/cloud_reverb-x86_64-linux/lib/vst/CloudReverb.vst3/', '(none)', '0']
+libjack.so.0 loaded successfully!
+Segmentation fault         (core dumped) carla-single vst3 results/cloud_reverb-x86_64-linux/lib/vst/CloudReverb.vst3/
+```
 
-you can also look at `/run/current-system/sw/share/thumbnailers` to make sure that the thumbnailer files were placed correctly
+The vst3 should be in ``$out/lib/vst3`` not ``$out/lib/vst``, though I can't imagine that is what causes the crash.
+How did you test the vst3?
