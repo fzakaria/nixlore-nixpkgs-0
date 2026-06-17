@@ -1,50 +1,62 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spotify: (linux) 1.2.86.502.g8cd7fb22 -> 1.2.90.451.gb094aab0
-Date: Wed, 17 Jun 2026 06:07:26 +0000
-Message-ID: <532544.patch.707c96be3743@nixpkgs.nixlore.dev>
-In-Reply-To: <532544@nixpkgs.nixlore.dev>
-References: <532544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: Raise memory limit for Node.js build
+Date: Wed, 17 Jun 2026 06:07:39 +0000
+Message-ID: <532541.c4726588743@nixpkgs.nixlore.dev>
+In-Reply-To: <532541@nixpkgs.nixlore.dev>
+References: <532541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532544/commits/707c96be37434c12d913dc38c9fc4cae5266bddb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532541#issuecomment-4726588743
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52e0aab108a4b971391fdc04b1c31d35d4963736)
----
- pkgs/by-name/sp/spotify/linux.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index fbb4336d19ea..692f3b8a7fcf 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # If an update breaks things, one of those might have valuable info:
-   # https://aur.archlinux.org/packages/spotify/
-   # https://community.spotify.com/t5/Desktop-Linux
--  version = "1.2.86.502.g8cd7fb22";
-+  version = "1.2.90.451.gb094aab0";
- 
-   # To get the latest stable revision:
-   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
-@@ -131,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
-   # More examples of api usage:
-   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
--  rev = "94";
-+  rev = "96";
- 
-   # fetch from snapcraft instead of the debian repository most repos fetch from.
-   # That is a bit more cumbersome. But the debian repository only keeps the last
-@@ -144,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchurl {
-     name = "spotify-${finalAttrs.version}-${finalAttrs.rev}.snap";
-     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${finalAttrs.rev}.snap";
--    hash = "sha512-wp+DHLFJM1yWhp2WNCnvUrLJUhdWqB7OvkIuljLNmmlDm0T+0Vt+/zYyx/pGCVqhv5zzMl6e+32hPD/elHMADA==";
-+    hash = "sha512-rdffEwzlUf/kmxcO79+TzF0OKszWQhTdJgqQp/zhy+O5Ov+JhhjW2hXoltkhJbpQ2pJD9l4nuVDpTjQAc3VzAA==";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+
+Command: `nixpkgs-review pr 532541`
+Commit: [`0fcb265f914f557ee8cf08a5d6b069cd5e84b9cd`](https://github.com/NixOS/nixpkgs/commit/0fcb265f914f557ee8cf08a5d6b069cd5e84b9cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0fcb265f914f557ee8cf08a5d6b069cd5e84b9cd..pull/532541/head))
+Merge: [`98a5070f35e069a1cb72a7b4dfa98824679ce74b`](https://github.com/NixOS/nixpkgs/commit/98a5070f35e069a1cb72a7b4dfa98824679ce74b)
+
+Triggered by @Adda0 (52529234)
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/27669008870/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/nwbhlvkr0g5xkxg0a4rjjq1awn9pmij9-anytype-0.55.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/sgnvw3m3gr9r660395i2v5a95mpsba56-anytype-0.55.5
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- anytype
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- anytype
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
