@@ -1,44 +1,37 @@
-From: "Tim van Herpen" <tim@timvherpen.nl>
+From: "TimvHerpen" <TimvHerpen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lubelogger: add listenAddress option
-Date: Wed, 17 Jun 2026 09:49:00 +0000
-Message-ID: <532599.patch.b081c557b4c9@nixpkgs.nixlore.dev>
-In-Reply-To: <532599@nixpkgs.nixlore.dev>
-References: <532599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/outline: allow DATABASE_URL override from environment
+Date: Wed, 17 Jun 2026 09:54:04 +0000
+Message-ID: <532600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532599/commits/b081c557b4c92e1ca4e1fc269ce5585619ad3aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532600
 X-GitHub-Login: TimvHerpen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/lubelogger.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/lubelogger.nix b/nixos/modules/services/web-apps/lubelogger.nix
-index 7bb7bad2cd98..12b4b68ef637 100644
---- a/nixos/modules/services/web-apps/lubelogger.nix
-+++ b/nixos/modules/services/web-apps/lubelogger.nix
-@@ -32,6 +32,12 @@ in
-         type = lib.types.port;
-       };
- 
-+      listenAddress = lib.mkOption {
-+        description = "The address LubeLogger will listen on.";
-+        default = "localhost";
-+        type = lib.types.str;
-+      };
-+
-       user = lib.mkOption {
-         description = "User account under which LubeLogger runs.";
-         default = "lubelogger";
-@@ -91,7 +97,7 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       environment = {
--        Kestrel__Endpoints__Http__Url = "http://localhost:${toString cfg.port}";
-+        Kestrel__Endpoints__Http__Url = "http://${cfg.listenAddress}:${toString cfg.port}";
-       }
-       // cfg.settings;
- 
+Uses parameter expansion for `DATABASE_URL` to allow systemd `EnvironmentFile` to securely provide the connection string.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests.
+  - [ ] Package tests at passthru.tests.
+  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+
+cc @cab404 @e1mo @xanderio @yrd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532600
+base-commit: be07e799858ac2a84b70bfbc7c3649d6351823dd
