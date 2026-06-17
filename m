@@ -1,15 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flux9s: track upstream from GitHub
-Date: Wed, 17 Jun 2026 02:01:36 +0000
-Message-ID: <532483.c4725226017@nixpkgs.nixlore.dev>
-In-Reply-To: <532483@nixpkgs.nixlore.dev>
-References: <532483@nixpkgs.nixlore.dev>
+Subject: Re: Typos in derivation attribute names
+Date: Wed, 17 Jun 2026 02:05:47 +0000
+Message-ID: <532401.c4725247029@nixpkgs.nixlore.dev>
+In-Reply-To: <532401@nixpkgs.nixlore.dev>
+References: <532401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532483#issuecomment-4725226017
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532401#issuecomment-4725247029
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To a nixpkgs admin: you can check that I got the GitHub repo correct by clicking "View on GitHub" on https://flux9s.ca/
+Well that is by design: the API does not know the difference between eval-time parameters, and realization time parameters.
