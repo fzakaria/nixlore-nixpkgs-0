@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.244.0 -> 3.246.0
-Date: Wed, 17 Jun 2026 20:55:52 +0000
-Message-ID: <532727.merged.1781729752@nixpkgs.nixlore.dev>
-In-Reply-To: <532727@nixpkgs.nixlore.dev>
-References: <532727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Wed, 17 Jun 2026 20:56:15 +0000
+Message-ID: <532778.r4519559432@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532727
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#pullrequestreview-4519559432
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d3507bd4249629ad7a2efcea32a04428d4758e3.
+i did not know this could be checked. interesting!
