@@ -1,15 +1,54 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] playit: init at 2.1.0, nixos/playit: init module
-Date: Thu, 10 Dec 2026 14:48:33 +0000
-Message-ID: <587981.merged.1796914113@nixpkgs.nixlore.dev>
-In-Reply-To: <587981@nixpkgs.nixlore.dev>
-References: <587981@nixpkgs.nixlore.dev>
+Subject: WordPress ProfilePress plugin <= 4.16.13 - Cross Site Scripting (XSS) vulnerability
+Date: Wed, 17 Jun 2026 07:13:37 +0000
+Message-ID: <532556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/587981
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532556
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2de007887b7ccb55e97e4e0e94555e74f0dd14a6.
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1934)
+
+## [CVE-2026-41556](https://nvd.nist.gov/vuln/detail/CVE-2026-41556)
+
+**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
+
+**WordPress ProfilePress plugin <= 4.16.13 - Cross Site Scripting (XSS) vulnerability**
+Subscriber Cross Site Scripting (XSS) in ProfilePress <= 4.16.13 versions.
+
+### References
+
+- https://patchstack.com/database/wordpress/plugin/wp-user-avatar/vulnerability/wordpress-profilepress-plugin-4-16-13-cross-site-scripting-xss-vulnerability?_s_id=cve (`vdb-entry`)
+
+### Affected packages
+
+- `wordpressPackages.plugins.wp-user-avatars` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+wordpressPackages.plugins.wp-user-avatars+in%3Atitle+-%3E+in%3Atitle))
+  - 1.4.1@nixos-unstable
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/532556
