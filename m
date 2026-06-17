@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typescript-go: 0-unstable-2026-06-07 -> 0-unstable-2026-06-17
-Date: Wed, 17 Jun 2026 11:11:20 +0000
-Message-ID: <532625.patch.2bb41072a353@nixpkgs.nixlore.dev>
-In-Reply-To: <532625@nixpkgs.nixlore.dev>
-References: <532625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xan: 0.58.0 -> 0.59.0
+Date: Wed, 17 Jun 2026 11:11:55 +0000
+Message-ID: <532605.r4514957618@nixpkgs.nixlore.dev>
+In-Reply-To: <532605@nixpkgs.nixlore.dev>
+References: <532605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532625/commits/2bb41072a353e199fd97fdb372cf86b5a1c60fc5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532605#pullrequestreview-4514957618
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typescript-go/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-index 451d1adafe25..6021101f6a9d 100644
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ b/pkgs/by-name/ty/typescript-go/package.nix
-@@ -15,17 +15,17 @@ let
- in
- buildGoModule {
-   pname = "typescript-go";
--  version = "0-unstable-2026-06-07";
-+  version = "0-unstable-2026-06-17";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "typescript-go";
--    rev = "254e9a5331fe7e08a8303deecc45521f98e1e5f9";
--    hash = "sha256-a6G86TTxxjWWB3pVM1B5EdRcpwaFQW5RKoi+wWizMdY=";
-+    rev = "2fb5d4ce13935aef1f3c2896fad76d0ab4d43604";
-+    hash = "sha256-PkMX++B5qsHAib/VHc8QS0WAo9d/jXatlF6sUPymBN4=";
-     fetchSubmodules = false;
-   };
- 
--  vendorHash = "sha256-9eu1850py6hn0m93ofJ3k7cjFcSaVxpaUStzAE/EtgA=";
-+  vendorHash = "sha256-EDaok/vDi7r9L3HGiUN8+Xg39cACihHxBn3BQayDs2M=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
