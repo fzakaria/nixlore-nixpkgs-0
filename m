@@ -1,17 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-bin: init at 2.3.0
-Date: Wed, 17 Jun 2026 17:22:01 +0000
-Message-ID: <532419.c4733360535@nixpkgs.nixlore.dev>
-In-Reply-To: <532419@nixpkgs.nixlore.dev>
-References: <532419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edk2: 202602 -> 202605
+Date: Wed, 17 Jun 2026 17:22:45 +0000
+Message-ID: <532363.rc3430183486@nixpkgs.nixlore.dev>
+In-Reply-To: <532363.rc3422292142@nixpkgs.nixlore.dev>
+References: <532363@nixpkgs.nixlore.dev> <532363.rc3422292142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532419#issuecomment-4733360535
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532363#discussion_r3430183486
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there anything stopping you from building it from source?
+> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+> @@ -33,27 +32,22 @@ in
+> [...]
+> -      # pass targetPrefix as an env var
+> -      (fetchpatch {
+> -        url = "https://src.fedoraproject.org/rpms/edk2/raw/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/0021-Tweak-the-tools_def-to-support-cross-compiling.patch";
+> -        hash = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
+> -      })
+> -
+> +      ./Tweak-the-tools_def-to-support-cross-compiling.patch
+>        ./fix-cross-compilation-antlr-dlg.patch
 
-@RossSmyth FWIW, this package is pretty tricky to build from source.  I was trying to look into it yesterday for [#53134](https://github.com/NixOS/nixpkgs/pull/531304).  Most of it is an NPM package but the server component builds with Go.  The part that is an NPM package has some dependencies that try to ping outside sources during the build, and also uses tons of packages with versions that are marked as "no longer supported" or "contain widely publicized security vulnerabilities, which have been fixed in the current version".  I'm not that familiar with the NPM ecosystem and how common things like that are.  That's not to say it can't be build from source, I just wanted to give some input.
+Perfect, thanks.
