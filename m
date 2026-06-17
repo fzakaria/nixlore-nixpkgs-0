@@ -1,33 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.aiomusiccast: fix version in aiomusiccast/__init__.py
-Date: Wed, 17 Jun 2026 20:51:59 +0000
-Message-ID: <532778.patch.528e62cee44c@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.aiofile: unpin caio
+Date: Wed, 17 Jun 2026 20:52:00 +0000
+Message-ID: <532778.patch.72dcf41a6f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/528e62cee44c9dff7db510b66a072cdefe5345be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/72dcf41a6f5b56f15a08bf033ae9766e247cf0f0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomusiccast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiofile/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiomusiccast/default.nix b/pkgs/development/python-modules/aiomusiccast/default.nix
-index 5e6d1f494344..9aba589e9abe 100644
---- a/pkgs/development/python-modules/aiomusiccast/default.nix
-+++ b/pkgs/development/python-modules/aiomusiccast/default.nix
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/aiofile/default.nix b/pkgs/development/python-modules/aiofile/default.nix
+index 8122aa00c218..cab97b24e166 100644
+--- a/pkgs/development/python-modules/aiofile/default.nix
++++ b/pkgs/development/python-modules/aiofile/default.nix
+@@ -23,6 +23,10 @@ buildPythonPackage rec {
  
-   postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"'
-+    substituteInPlace aiomusiccast/__init__.py \
-+      --replace-fail '__version__ = "0.0.0"' '__version__ = "${version}"'
-   '';
+   build-system = [ setuptools ];
  
-   build-system = [ hatchling ];
++  pythonRelaxDeps = [
++    "caio"
++  ];
++
+   dependencies = [ caio ];
+ 
+   nativeCheckInputs = [
