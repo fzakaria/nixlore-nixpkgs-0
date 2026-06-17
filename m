@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed-odyssey-materials-helper: 3.6.6 -> 3.7.0
-Date: Tue, 16 Jun 2026 19:57:47 +0000
-Message-ID: <518618.c4722894803@nixpkgs.nixlore.dev>
-In-Reply-To: <518618@nixpkgs.nixlore.dev>
-References: <518618@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_Anytype_0.54.11_=E2=86=92_0.55.4?=
+Date: Wed, 17 Jun 2026 05:41:01 +0000
+Message-ID: <518740.c4726434550@nixpkgs.nixlore.dev>
+In-Reply-To: <518740@nixpkgs.nixlore.dev>
+References: <518740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518618#issuecomment-4722894803
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518740#issuecomment-4726434550
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532438
+The same issue now appears for someone else: https://github.com/NixOS/nixpkgs/issues/532530. Both look like Node.js ran out of memory.
+Could you try adding the following to the `anytype` derivation?
+```nix
+  env = {
+    NODE_OPTIONS = "--max-old-space-size=8192";
+  };
+```
+
+Or run the build from the PR below:
+```sh
+nix build github:nixos/nixpkgs/pull/532541/head#anytype --impure
+```
