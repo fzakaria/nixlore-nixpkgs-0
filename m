@@ -1,48 +1,47 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polkadot: 2603 -> 2603-3
-Date: Wed, 17 Jun 2026 14:07:18 +0000
-Message-ID: <532683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polkadot: 2603 -> 2603-3
+Date: Wed, 17 Jun 2026 14:07:19 +0000
+Message-ID: <532683.patch.d4333ce9a3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <532683@nixpkgs.nixlore.dev>
+References: <532683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532683/commits/d4333ce9a3a485430137a2a6a26e2c0c850d67bc
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532683
-base-commit: a0e7211cbac5b24a768bb3795a2ddf41b90af40e
+ pkgs/by-name/po/polkadot/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/po/polkadot/package.nix b/pkgs/by-name/po/polkadot/package.nix
+index 61d21a165368..ee742b3f016c 100644
+--- a/pkgs/by-name/po/polkadot/package.nix
++++ b/pkgs/by-name/po/polkadot/package.nix
+@@ -14,13 +14,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "polkadot";
+-  version = "2603";
++  version = "2603-3";
+ 
+   src = fetchFromGitHub {
+     owner = "paritytech";
+     repo = "polkadot-sdk";
+     rev = "polkadot-stable${finalAttrs.version}";
+-    hash = "sha256-vm8WUeIkgulCq9nwqQZsA5VHVv3vMEo66UNdHEhtmHY=";
++    hash = "sha256-uNyB7N9M4wQTKQOSFMMOzqhRVwxCJfS+YYE04D3OACQ=";
+ 
+     # the build process of polkadot requires a .git folder in order to determine
+     # the git commit hash that is being built and add it to the version string.
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ./picosimd-0.9.3.patch
+   ];
+ 
+-  cargoHash = "sha256-Da18rlsU8s045AzI3dZ6EhYm+CCAQFygrvVCZhudVaY=";
++  cargoHash = "sha256-Y0D7M01fAgDrXKOXsyi4qsyb/2cLRWUcuo0Za01yD8k=";
+ 
+   buildType = "production";
+   buildAndTestSubdir = "polkadot";
