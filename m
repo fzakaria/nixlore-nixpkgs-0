@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga: 1.16.1 -> 1.17.1
-Date: Wed, 17 Jun 2026 09:31:04 +0000
-Message-ID: <530081.merged.1781688664@nixpkgs.nixlore.dev>
-In-Reply-To: <530081@nixpkgs.nixlore.dev>
-References: <530081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.12.2 -> 6.13.2
+Date: Wed, 17 Jun 2026 09:32:36 +0000
+Message-ID: <530465.merged.1781688756@nixpkgs.nixlore.dev>
+In-Reply-To: <530465@nixpkgs.nixlore.dev>
+References: <530465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530465
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baaba0d370ed8b37f6d4074edeed365c354da336.
+Merged into release-25.11 as d41920bf36837294883a66116127294381a6be5d.
