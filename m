@@ -1,27 +1,23 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-revise: 0.7.0-unstable-2025-01-28 -> 0.8.0
-Date: Wed, 17 Jun 2026 06:37:33 +0000
-Message-ID: <522830.rc3426075737@nixpkgs.nixlore.dev>
-In-Reply-To: <522830.rc3422859474@nixpkgs.nixlore.dev>
-References: <522830@nixpkgs.nixlore.dev> <522830.rc3422859474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adbfs-rootless: drop
+Date: Wed, 17 Jun 2026 11:05:59 +0000
+Message-ID: <523025.rc3427607346@nixpkgs.nixlore.dev>
+In-Reply-To: <523025.rc3292537284@nixpkgs.nixlore.dev>
+References: <523025@nixpkgs.nixlore.dev> <523025.rc3292537284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522830#discussion_r3426075737
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523025#discussion_r3427607346
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/git-revise/default.nix b/pkgs/development/python-modules/git-revise/default.nix
-> @@ -2,27 +2,32 @@
-> [...]
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "git-revise";
-> -  version = "0.7.0-unstable-2025-01-28";
-> -  format = "setuptools";
-> +  version = "0.8.0-unstable-2026-03-02";
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -272,6 +272,8 @@ mapAliases {
+>    abseil-cpp_202301 = throw "abseil-cpp_202301 has been removed as it was unused in tree"; # Added 2025-08-09
+>    abseil-cpp_202501 = throw "abseil-cpp_202501 has been removed as it was unused in tree"; # Added 2025-09-15
+>    acd-cli = throw "adc-cli has been removed as it was unmaintained"; # Added 2026-05-02
+> +  adb-sync = throw "'adb-sync' has been removed, as it depends on fuse2"; # Added 2026-05-22
+> +  adbfs-rootless = throw "'adbfs-rootless' has been removed, as it depends on fuse2"; # Added 2026-05-22
 
-Switched to the latest release
+I'm looking into packaging a replacement for this in https://github.com/conan-io/conan/issues/20068. Can we drop this for now to not stall progress on the tracking issue? I will amend the message if/when I package `madbfs`
