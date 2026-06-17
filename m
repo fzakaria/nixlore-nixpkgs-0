@@ -1,116 +1,89 @@
-From: "Nikhil Singh" <nikhil@semi.sh>
+From: "Kisakay" <Kisakay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: rename niksingh710 to semi710
-Date: Wed, 17 Jun 2026 07:28:05 +0000
-Message-ID: <532562.patch.37705ced9d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <532562@nixpkgs.nixlore.dev>
-References: <532562@nixpkgs.nixlore.dev>
+Subject: github-desktop: git: 'remote-https' is not a git command.
+Date: Wed, 17 Jun 2026 07:28:54 +0000
+Message-ID: <532563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532562/commits/37705ced9d9fdfdd84f4e8fa60e7dd6078768f68
-X-GitHub-Login: semi710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532563
+X-GitHub-Login: Kisakay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix         | 12 ++++++------
- pkgs/by-name/ch/choose-gui/package.nix  |  2 +-
- pkgs/by-name/fz/fzf-preview/package.nix |  6 +++---
- pkgs/misc/tmux-plugins/default.nix      |  6 +++---
- 4 files changed, 13 insertions(+), 13 deletions(-)
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 61211f99f36c..454cb3da93aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19830,12 +19830,6 @@
-     githubId = 70602908;
-     github = "nikolaizombie1";
-   };
--  niksingh710 = {
--    email = "nik.singh710@gmail.com";
--    name = "Nikhil Singh";
--    github = "niksingh710";
--    githubId = 60490474;
--  };
-   nikstur = {
-     email = "nikstur@outlook.com";
-     name = "nikstur";
-@@ -25008,6 +25002,12 @@
-     githubId = 33031;
-     name = "Greg Pfeil";
-   };
-+  semi710 = {
-+    email = "nik.singh710@gmail.com";
-+    name = "Nikhil Singh";
-+    github = "semi710";
-+    githubId = 60490474;
-+  };
-   sempiternal-aurora = {
-     email = "myrialsarvay@gmail.com";
-     github = "sempiternal-aurora";
-diff --git a/pkgs/by-name/ch/choose-gui/package.nix b/pkgs/by-name/ch/choose-gui/package.nix
-index 7a36bdfd60f8..63bb12ed9baa 100644
---- a/pkgs/by-name/ch/choose-gui/package.nix
-+++ b/pkgs/by-name/ch/choose-gui/package.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/chipsenkbeil/choose/blob/${version}/CHANGELOG.md";
-     maintainers = with lib.maintainers; [
-       heywoodlh
--      niksingh710
-+      semi710
-     ];
-     mainProgram = "choose";
-   };
-diff --git a/pkgs/by-name/fz/fzf-preview/package.nix b/pkgs/by-name/fz/fzf-preview/package.nix
-index a055104b3779..fd874ef3e364 100644
---- a/pkgs/by-name/fz/fzf-preview/package.nix
-+++ b/pkgs/by-name/fz/fzf-preview/package.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
-   version = "0-unstable-2026-02-22";
- 
-   src = fetchFromGitHub {
--    owner = "niksingh710";
-+    owner = "semi710";
-     repo = "fzf-preview";
-     rev = "5e5a5a5c4258fa86300cb56224e31416ff7401b5";
-     hash = "sha256-ZjBoTsZ2ymfhmUbMpMWT1MB20kLf0BILnCDu75F6WEQ=";
-@@ -79,10 +79,10 @@ stdenv.mkDerivation {
-       be simple, fast, and highly compatible, making it a useful tool for anyone
-       leveraging fzf for file navigation or search.
-     '';
--    homepage = "https://github.com/niksingh710/fzf-preview";
-+    homepage = "https://github.com/semi710/fzf-preview";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
--      niksingh710
-+      semi710
-     ];
-     mainProgram = "fzf-preview";
-     platforms = lib.platforms.unix;
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index a597cea10f5d..53d45a00b92c 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -521,7 +521,7 @@ in
-     rtpFilePath = "minimal.tmux";
-     version = "0-unstable-2025-06-04";
-     src = fetchFromGitHub {
--      owner = "niksingh710";
-+      owner = "semi710";
-       repo = "minimal-tmux-status";
-       rev = "de2bb049a743e0f05c08531a0461f7f81da0fc72";
-       hash = "sha256-0gXtFVan+Urb79AjFOjHdjl3Q73m8M3wFSo3ZhjxcBA=";
-@@ -534,10 +534,10 @@ in
-         quickly identify the prefix state. Designed to be minimal in appearance and dependencies, it is ideal for users
-         who want essential information without clutter.
-       '';
--      homepage = "https://github.com/niksingh710/minimal-tmux-status.git";
-+      homepage = "https://github.com/semi710/minimal-tmux-status.git";
-       license = lib.licenses.mit;
-       maintainers = with lib.maintainers; [
--        niksingh710
-+        semi710
-       ];
-       platforms = lib.platforms.unix;
-     };
+- Stable (26.05)
+
+### Describe the bug
+
+Hello, i'm using NixOS 26.05 stable, i cannot use correctly github-desktop:
+
+https://github.com/user-attachments/assets/b16bd35f-9734-44c5-857d-5b6e70d9fe3e
+
+# My actual config
+https://github.com/Kisakay/nixos-config
+
+### Steps to reproduce
+
+- Install GitHub-Desktop using the correct package.
+- Git Clone a repositories from your user / orgs
+- Commiting
+- Pushing (ERROR APPEAR THERE)
+
+### Expected behaviour
+
+Pushing the changes to the GitHub.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+[kisakay@computer:~]$ github-desktop
+Gtk-Message: 09:27:20.075: Failed to load module "colorreload-gtk-module"
+error: [ui] `git push origin main:main --progress` exited with an unexpected code: 128.
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+
+error: [ui] `git fetch --progress --prune --recurse-submodules=on-demand origin` exited with an unexpected code: 128.
+git: 'remote-https' is not a git command. See 'git --help'.
+fatal: remote helper 'https' aborted session
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```nix
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33, NixOS, 26.11 (Zokor), 26.11.20260531.331800d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/3a2vdn5i7vd2wl654xs8nb52jf1v6cbh-source`
+```
+### Notify maintainers
+
+@dtomvan
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/532563
