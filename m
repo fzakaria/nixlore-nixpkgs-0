@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-cairo: 0-unstable-2025-09-14 -> 0-unstable-2026-06-14
-Date: Wed, 17 Jun 2026 20:22:45 +0000
-Message-ID: <532553.merged.1781727765@nixpkgs.nixlore.dev>
-In-Reply-To: <532553@nixpkgs.nixlore.dev>
-References: <532553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wargus: provide interface for supplying game assets
+Date: Wed, 17 Jun 2026 20:23:14 +0000
+Message-ID: <532473.c4734946539@nixpkgs.nixlore.dev>
+In-Reply-To: <532473@nixpkgs.nixlore.dev>
+References: <532473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532553
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532473#issuecomment-4734946539
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e56749d2ecf3e5c952aaa2e4f60692411660e78.
+Fixed CI! We can't use an assert for this without errors, so I've just used a `requireFile` to transmit the message for us in a way that behaves. Based on #521042, the assets were already not going to work, so I think this is acceptable, albeit sort of a weird way to write this.
