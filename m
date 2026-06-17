@@ -1,50 +1,35 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildDartApplication: fix passAsFile
-Date: Wed, 17 Jun 2026 19:36:09 +0000
-Message-ID: <532760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildDartApplication: fix passAsFile
+Date: Wed, 17 Jun 2026 19:36:10 +0000
+Message-ID: <532760.patch.aa4e493e6f97@nixpkgs.nixlore.dev>
+In-Reply-To: <532760@nixpkgs.nixlore.dev>
+References: <532760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532760/commits/aa4e493e6f977b6a10475b760a4181bd07bca163
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-It appears the `passAsFile` in `buildDartApplication` may be broken. This fixes it by having a fallback and using `yq` to create the `pubspec.lock`
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532760
-base-commit: 4369771332991f79652521e04aa68f09bee4c244
+ pkgs/build-support/dart/build-dart-application/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index a1233007414c..be4924511c16 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -194,7 +194,11 @@ lib.extendMkDerivation {
+           builtins.attrValues pubspecLockData.dependencySources;
+ 
+       preConfigure = args.preConfigure or "" + ''
+-        ln -sf "$pubspecLockFilePath" pubspec.lock
++        if [ -z "$pubspecLockFilePath" ]; then
++          echo "$pubspecLockFile" | yq -o yaml . > pubspec.lock
++        else
++          ln -sf "$pubspecLockFilePath" pubspec.lock
++        fi
+       '';
+ 
+       # When stripping, it seems some ELF information is lost and the dart VM cli
