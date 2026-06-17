@@ -1,19 +1,93 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.162.1 -> 0.163.2
-Date: Wed, 17 Jun 2026 19:07:39 +0000
-Message-ID: <532746.r4518805123@nixpkgs.nixlore.dev>
-In-Reply-To: <532746@nixpkgs.nixlore.dev>
-References: <532746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Wed, 17 Jun 2026 19:08:41 +0000
+Message-ID: <532737.c4734253103@nixpkgs.nixlore.dev>
+In-Reply-To: <532737@nixpkgs.nixlore.dev>
+References: <532737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532746#pullrequestreview-4518805123
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#issuecomment-4734253103
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-👍🚀
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Command: `nixpkgs-review pr 532737`
+Commit: `1deedc95d3d14d6e30821dea6ab7c38c75ca13de`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gnvim
+- neovide
+- neovim-qt
+- neovim-remote
+- nvimpager
+- vim-startuptime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gnvim
+- neovide
+- neovim-qt
+- neovim-remote
+- nvimpager
+- vim-startuptime
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- nvimpager
+
+  :white_check_mark: 4 packages built:
+
+- gnvim
+- neovide
+- neovim-qt
+- vim-startuptime
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- gnvim
+- neovide
+- neovim-qt
+- nvimpager
+- vim-startuptime
+
+---
+
+nvimpager
+<pre>ok 101 - lua functions detect_man_page_helper detects lines with each char overwritten by itself
+ok 102 - lua functions detect_man_page_helper works with leading whitespace
+ok 103 - lua functions detect_man_page_helper works for non capital letters
+ok 104 - lua functions detect_man_page_helper fails if some chars are not overwritten
+ok 105 - lua functions detect_man_page_helper detects lines with underscores overwritten by anything
+ok 106 - lua functions detect_man_page_helper does not accept an empty line
+ok 107 - lua functions detect_man_page_helper does not accept a line with only spaces
+ok 108 - lua functions check_escape_sequences only checks files with filetype &#x27;text&#x27;
+ok 109 - lua functions check_escape_sequences finds ansi escape sequences
+ok 110 - lua functions detect_process parses python3.11 as pydoc
+ok 111 - lua functions detect_process parses ruby as ri
+ok 112 - lua functions detect_process parses man as man
+ok 113 - lua functions detect_process parses pydoc as pydoc
+ok 114 - lua functions detect_process parses perldoc as perldoc
+ok 115 - lua functions detect_process parses git as git
+ok 116 - lua functions detect_process parses python27 as pydoc
+ok 117 - lua functions detect_process parses perl as perldoc
+ok 118 - lua functions detect_process returns nil for unknown parents
+1..118
+make: *** [makefile:38: test] Error 1</pre>
