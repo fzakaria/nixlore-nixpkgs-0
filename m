@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Phantomwise" <Phantomwise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] joplin-desktop: fix WMClass to match icon with open window
-Date: Wed, 17 Jun 2026 14:38:02 +0000
-Message-ID: <528659.c4731619707@nixpkgs.nixlore.dev>
-In-Reply-To: <528659@nixpkgs.nixlore.dev>
-References: <528659@nixpkgs.nixlore.dev>
+Subject: Re: Regression in 26.05: Serious visual corruption in multiple apps (Intel Sandy Bridge integrated GPU)
+Date: Wed, 17 Jun 2026 15:02:54 +0000
+Message-ID: <528561.c4731964982@nixpkgs.nixlore.dev>
+In-Reply-To: <528561@nixpkgs.nixlore.dev>
+References: <528561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528659#issuecomment-4731619707
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528561#issuecomment-4731964982
+X-GitHub-Login: Phantomwise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Can you switch to the most recent generation that does not have the problem, and compare its mesa version with the one after your update? It'd help identify if the same upgrade caused your problem than ours. If so, maybe the fix they released was incomplete, and it could be worth reporting upstream?
