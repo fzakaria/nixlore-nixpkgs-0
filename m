@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.expect: 5.45.4 -> 6.0a1
-Date: Tue, 16 Jun 2026 09:55:00 +0000
-Message-ID: <514653.c4717219152@nixpkgs.nixlore.dev>
-In-Reply-To: <514653@nixpkgs.nixlore.dev>
-References: <514653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: establish initial automation/AI/LLM policy
+Date: Wed, 17 Jun 2026 04:34:46 +0000
+Message-ID: <514587.c4725983337@nixpkgs.nixlore.dev>
+In-Reply-To: <514587@nixpkgs.nixlore.dev>
+References: <514587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514653#issuecomment-4717219152
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514587#issuecomment-4725983337
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cant really comment on tclPackages, give @SuperSandro2000 some time to respond
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/call-to-ban-ai-commits/78262/36
