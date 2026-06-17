@@ -1,41 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.victron-mqtt: fix version in pyproject.toml
-Date: Wed, 17 Jun 2026 20:51:56 +0000
-Message-ID: <532778.patch.701ebd45f1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.cgal: fix version in setup.py
+Date: Wed, 17 Jun 2026 20:51:57 +0000
+Message-ID: <532778.patch.fd360c442964@nixpkgs.nixlore.dev>
 In-Reply-To: <532778@nixpkgs.nixlore.dev>
 References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/701ebd45f1f8f2eeefae45d4aa064b6e219b7848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778/commits/fd360c4429648db133f7c0a13c6182d1a6aaebce
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/victron-mqtt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/cgal/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/victron-mqtt/default.nix b/pkgs/development/python-modules/victron-mqtt/default.nix
-index 501f55142150..5cd21356615a 100644
---- a/pkgs/development/python-modules/victron-mqtt/default.nix
-+++ b/pkgs/development/python-modules/victron-mqtt/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   hatchling,
-   paho-mqtt,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
-@@ -26,6 +27,10 @@ buildPythonPackage (finalAttrs: {
-     hatchling
-   ];
+diff --git a/pkgs/development/python-modules/cgal/default.nix b/pkgs/development/python-modules/cgal/default.nix
+index aedab3c3c09f..900acd45ed52 100644
+--- a/pkgs/development/python-modules/cgal/default.nix
++++ b/pkgs/development/python-modules/cgal/default.nix
+@@ -42,6 +42,8 @@ buildPythonPackage rec {
+     hash = "sha256-MnUsl4ozMamKcQ13TV6mtoG7VKq8BuiDSIVq1RPn2rs=";
+   };
  
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
++  env.CGAL_PYTHON_MODULE_VERSION = version;
 +
-   dependencies = [
-     paho-mqtt
-   ];
+   dontUseCmakeConfigure = true;
+ 
+   build-system = [
