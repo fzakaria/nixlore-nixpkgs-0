@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] markdownlint-cli: 0.48.0 -> 0.49.0
-Date: Wed, 17 Jun 2026 09:21:34 +0000
-Message-ID: <532591.patch.0cc470662935@nixpkgs.nixlore.dev>
-In-Reply-To: <532591@nixpkgs.nixlore.dev>
-References: <532591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kopia: 0.23.0 -> 0.23.1
+Date: Wed, 17 Jun 2026 09:22:32 +0000
+Message-ID: <532592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532591/commits/0cc4706629355ff89a2ce7eedd6e98653184a00f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/markdownlint-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532510.
 
-diff --git a/pkgs/by-name/ma/markdownlint-cli/package.nix b/pkgs/by-name/ma/markdownlint-cli/package.nix
-index a4c129326726..12d9eb3175d7 100644
---- a/pkgs/by-name/ma/markdownlint-cli/package.nix
-+++ b/pkgs/by-name/ma/markdownlint-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "markdownlint-cli";
--  version = "0.48.0";
-+  version = "0.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "igorshubovych";
-     repo = "markdownlint-cli";
-     rev = "v${version}";
--    hash = "sha256-sepA0XUAXzhjKiHrOwtoXN9rJ3t6ge9vA5xYNzIHyDs=";
-+    hash = "sha256-Se8Dw3pFGUiAMchbX4gH56aIMtvSg6wxGYecqRK1UAA=";
-   };
- 
--  npmDepsHash = "sha256-pFJKEntmpO8CskQiSEqTwDxVZbdZDa/Uk2HcnMctiz4=";
-+  npmDepsHash = "sha256-CrffManYnidN0XgRmTBaBpu4skCMXubbfz91Q4sGh80=";
- 
-   dontNpmBuild = true;
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532592
+base-commit: 1b20edb1d3a2fca7c55e76491b1abea618640d38
