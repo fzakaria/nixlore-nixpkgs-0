@@ -1,24 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Brisingr05" <Brisingr05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gdm: update `gdm-greeter` user homes, add warning for pulseaudio
-Date: Wed, 17 Jun 2026 08:51:50 +0000
-Message-ID: <521789.rc3426808667@nixpkgs.nixlore.dev>
-In-Reply-To: <521789.rc3348132651@nixpkgs.nixlore.dev>
-References: <521789@nixpkgs.nixlore.dev> <521789.rc3348132651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-cachyos-slr-bin: init at cachyos-11.0-20260602-slr
+Date: Wed, 17 Jun 2026 15:30:11 +0000
+Message-ID: <521722.c4732275561@nixpkgs.nixlore.dev>
+In-Reply-To: <521722@nixpkgs.nixlore.dev>
+References: <521722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521789#discussion_r3426808667
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521722#issuecomment-4732275561
+X-GitHub-Login: Brisingr05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/display-managers/gdm.nix b/nixos/modules/services/display-managers/gdm.nix
-> @@ -200,6 +200,8 @@ in
->  
->    config = lib.mkIf cfg.enable {
->  
-> +    warnings = lib.optional config.services.pulseaudio.enable "Support for Pulseaudio + gdm will be removed in NixOS 26.11";
-
-Suggested for removal in:
-
-- https://github.com/NixOS/nixpkgs/pull/532584
+`cachyos-11.0-20260601-slr` has been released.
