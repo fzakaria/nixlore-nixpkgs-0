@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib/systems: move kernel configuration out of the platform structure"
-Date: Wed, 17 Jun 2026 11:49:51 +0000
-Message-ID: <532148.closed.1781696991@nixpkgs.nixlore.dev>
-In-Reply-To: <532148@nixpkgs.nixlore.dev>
-References: <532148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] dotnet: june 2026 releases
+Date: Wed, 17 Jun 2026 11:50:04 +0000
+Message-ID: <532057.merged.1781697004@nixpkgs.nixlore.dev>
+In-Reply-To: <532057@nixpkgs.nixlore.dev>
+References: <532057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532148
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532057
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-25.11 as 6f086fd935f54baf4369426fc0bf200440b2ff46.
