@@ -1,61 +1,19 @@
-From: "Luca Ruperto" <lukelr2000@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octave.pkgs.optim: 1.6.2 -> 1.6.3, unbreak
-Date: Wed, 17 Jun 2026 09:00:20 +0000
-Message-ID: <532589.patch.cbbc21f9f840@nixpkgs.nixlore.dev>
-In-Reply-To: <532589@nixpkgs.nixlore.dev>
-References: <532589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security/wrappers: avoid linux-headers in closure
+Date: Wed, 17 Jun 2026 09:01:00 +0000
+Message-ID: <532581.rc3426860840@nixpkgs.nixlore.dev>
+In-Reply-To: <532581.patch.3f7ceac10f9c@nixpkgs.nixlore.dev>
+References: <532581@nixpkgs.nixlore.dev> <532581.patch.3f7ceac10f9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532589/commits/cbbc21f9f84099f5c00b4e1e67a64ade87ec7083
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532581#discussion_r3426860840
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked broken in 1dc27975d1c106ccefcce2b9d7f3f75f16c3970f (May
-2025).
-But the bug was fixed in October 2025 with:
-https://sourceforge.net/p/octave/optim/ci/d8c28ab3f3f37d439bc2d961d79f4a8caa9830d1/
+> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
 
-Since there were new commits, but no release. I asked the upstream
-maintainer to push the 1.6.3 tag.
+This also outdated now as `unsecvars` is not implicitly passed through `callPackage`, which (along with the final generated wrappers not being exposed anywhere in the module) made this very hard to debug...
 
-I tested it works by importing the library:
-nix-shell -p "octave.withPackages (ps: [ ps.optim ])" --run 'octave
---eval "pkg load optim; disp(\"Success!\")"'
----
- pkgs/development/octave-modules/optim/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/octave-modules/optim/default.nix b/pkgs/development/octave-modules/optim/default.nix
-index e0f9c98db2d9..f9f587df1a75 100644
---- a/pkgs/development/octave-modules/optim/default.nix
-+++ b/pkgs/development/octave-modules/optim/default.nix
-@@ -10,11 +10,11 @@
- 
- buildOctavePackage rec {
-   pname = "optim";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-VUqOGLtxla6GH1BZwU8aVXhEJlwa3bW/vzq5iFUkeH4=";
-+    sha256 = "sha256-Wfs3caLSojE0R1MsWaLgAKanu3pnfz74GD+6qrVJOhQ=";
-   };
- 
-   buildInputs = [
-@@ -34,9 +34,10 @@ buildOctavePackage rec {
-       publicDomain
-     ];
-     # Modified BSD code seems removed
--    maintainers = with lib.maintainers; [ ravenjoad ];
-+    maintainers = with lib.maintainers; [
-+      ravenjoad
-+      lnk3
-+    ];
-     description = "Non-linear optimization toolkit";
--    # Hasn't been updated since 2022, and fails to build with octave >= 10.1.0
--    broken = true;
-   };
- }
+Might be nice to follow up by either putting some `mkWrapperPrograms` output in an internal option that can be read back, or just making the `unsecvars` that are constantly passed from the module a default in the expression itself
