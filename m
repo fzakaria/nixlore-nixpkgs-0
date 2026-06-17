@@ -1,33 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-26.05 iteration 1 - 2026-06-06
-Date: Wed, 17 Jun 2026 01:58:39 +0000
-Message-ID: <528906.c4725212840@nixpkgs.nixlore.dev>
-In-Reply-To: <528906@nixpkgs.nixlore.dev>
-References: <528906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-cpp: switch to RFC42-style settings
+Date: Wed, 17 Jun 2026 06:13:57 +0000
+Message-ID: <528626.rc3425965916@nixpkgs.nixlore.dev>
+In-Reply-To: <528626.rc3413545282@nixpkgs.nixlore.dev>
+References: <528626@nixpkgs.nixlore.dev> <528626.rc3413545282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528906#issuecomment-4725212840
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528626#discussion_r3425965916
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [x]  `python3Packages.cfn-lint` fails some tests
->       [hydra.nixos.org/build/331245006/nixlog/2/tail](https://hydra.nixos.org/build/331245006/nixlog/2/tail)
->       (all platforms, both Python versions)
->       It blocks hundreds of jobs, maybe something like a thousand.
->       There's no .meta.maintainers.
->       Updating (even a bit) seems hard, as it starts to require high versions of various dependencies which we do not have ([upstream](https://github.com/aws-cloudformation/cfn-lint/releases) is running dependabot).
-```
-252225814ab5f11143a02e8aad9459c2d9f498cd is the first bad commit
-commit 252225814ab5f11143a02e8aad9459c2d9f498cd (HEAD)
-Author: Antoine du Hamel <duhamelantoine1995@gmail.com>
-Date:   Thu May 21 15:20:19 2026 +0200
+> diff --git a/nixos/modules/services/misc/llama-cpp.nix b/nixos/modules/services/misc/llama-cpp.nix
+> @@ -2,188 +2,173 @@
+> [...]
+> +      [ "services" "llama-cpp" "settings" "models-dir" ]
+> +    )
+> +    (lib.mkRemovedOptionModule [ "services" "llama-cpp" "modelsPreset" ] ''
+> +      Using a Nix attribute set for configuring model presets is no longer
+> +      supported. However, it's possible to use
+> +      `services.llama-cpp.settings.models-preset` to provide a path to an INI
+> +      file with desired options.
+> +    '')
 
-    nodejs_24: 24.15.0 -> 24.16.0
-    
-    (cherry picked from commit e9b7cf21331391509ae684ab5530fd43373dbd0c)
 
- pkgs/development/web/nodejs/v24.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
-```
+
+> I can copy the mkRemovedOptionModule error string to the release notes if needed.
+
+That would be better I think.
+
+> so it makes sense to expose it as a generic settings.
+
+indeed, I was just thinking of just exposing modelsPreset though, so we could keep the previous behaviour and maintenance work minimal.
