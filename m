@@ -1,15 +1,16 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "fabiancholewinski1234" <fabiancholewinski1234@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nodejs 20 EOL
-Date: Wed, 17 Jun 2026 13:45:58 +0000
-Message-ID: <515284.c4730918257@nixpkgs.nixlore.dev>
-In-Reply-To: <515284@nixpkgs.nixlore.dev>
-References: <515284@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/system/boot/systemd.nix: `systemd.mounts`: Unit names not properly derived
+Date: Wed, 17 Jun 2026 17:14:04 +0000
+Message-ID: <515270.c4733277589@nixpkgs.nixlore.dev>
+In-Reply-To: <515270@nixpkgs.nixlore.dev>
+References: <515270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515284#issuecomment-4730918257
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515270#issuecomment-4733277589
+X-GitHub-Login: fabiancholewinski1234
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its fine, breaking changes shouldn't be backported anyway
+Thanks for fixing this in master.
+@flokli, @Kranzes  Can you backport this fix also to nixos-26.05 please? Thanks.
