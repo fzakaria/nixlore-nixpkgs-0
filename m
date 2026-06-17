@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.61.2 -> 0.62.0
-Date: Wed, 17 Jun 2026 22:52:26 +0000
-Message-ID: <529720.c4736223920@nixpkgs.nixlore.dev>
-In-Reply-To: <529720@nixpkgs.nixlore.dev>
-References: <529720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] citrix_workspace: 26.01.0.150 -> 26.04.0.73
+Date: Wed, 17 Jun 2026 23:38:27 +0000
+Message-ID: <529980.rc3432083365@nixpkgs.nixlore.dev>
+In-Reply-To: <529980.rc3431594121@nixpkgs.nixlore.dev>
+References: <529980@nixpkgs.nixlore.dev> <529980.rc3431594121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529720#issuecomment-4736223920
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529980#discussion_r3432083365
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #532806
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1758,10 +1758,9 @@ with pkgs;
+> [...]
+>  
+>    inherit (callPackage ../applications/networking/remote/citrix-workspace { })
+> -    citrix_workspace_26_01_0
+> -    citrix_workspace_25_08_10
+> +    citrix_workspace_26_04_0
+>      ;
+> -  citrix_workspace = citrix_workspace_26_01_0;
+> +  citrix_workspace = citrix_workspace_26_04_0;
+
+Yeah, i'd be for that. I personally would always use latest and the legacy app support isn't really probable anymore with the pace of dependency cleanup in nixpkgs.
