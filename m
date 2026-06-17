@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyscale: 0.4.0 -> 0.5.0
-Date: Wed, 17 Jun 2026 15:24:24 +0000
-Message-ID: <532704.patch.27305cdc8a27@nixpkgs.nixlore.dev>
-In-Reply-To: <532704@nixpkgs.nixlore.dev>
-References: <532704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta17 -> 4.0.0.beta18
+Date: Wed, 17 Jun 2026 15:25:11 +0000
+Message-ID: <532705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532704/commits/27305cdc8a27e552a621f104b58745dc5b3329f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532705
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cyscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/cyscale/default.nix b/pkgs/development/python-modules/cyscale/default.nix
-index 61b0c62a7d45..b47e6c501615 100644
---- a/pkgs/development/python-modules/cyscale/default.nix
-+++ b/pkgs/development/python-modules/cyscale/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyscale";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "latent-to";
-     repo = "cyscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QkIyb00/KIVicdX/k3UhjGSvcwQ+yxcSAkMlC7tVpLM=";
-+    hash = "sha256-/Jhg7n28rjiNyuthX9cCbOtpyfPp0xgBaUpiZ1pBxRA=";
-   };
- 
-   build-system = [ setuptools ];
+Changelog: https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta18
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532705
+base-commit: 47d383b101001c9a0a324074b315cad09f5837dd
