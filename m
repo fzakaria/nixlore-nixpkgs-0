@@ -1,15 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers: remove tcbravo
-Date: Wed, 17 Jun 2026 09:17:34 +0000
-Message-ID: <529812.merged.1781687854@nixpkgs.nixlore.dev>
-In-Reply-To: <529812@nixpkgs.nixlore.dev>
-References: <529812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msedit: 1.2.1 -> 2.0.0
+Date: Wed, 17 Jun 2026 11:00:26 +0000
+Message-ID: <529863.rc3427577167@nixpkgs.nixlore.dev>
+In-Reply-To: <529863.rc3388916939@nixpkgs.nixlore.dev>
+References: <529863@nixpkgs.nixlore.dev> <529863.rc3388916939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529812
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529863#discussion_r3427577167
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ca005b3529e3c3364610017e9a79a6eb75fcea8.
+> diff --git a/pkgs/by-name/ms/msedit/package.nix b/pkgs/by-name/ms/msedit/package.nix
+> @@ -30,6 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>          "-headerpad_max_install_names"
+>        ]
+>      );
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isLinux {
+> +    # https://github.com/microsoft/edit/releases/tag/v2.0.0
+> +    # see section 'Additonal notes to Building & Packaging
+> +    EDIT_CFG_ICUUC_SONAME = "${lib.getLib icu}/lib/libicuuc.so.76";
+
+sure, `icu` was already used but it's better to pin it yea
