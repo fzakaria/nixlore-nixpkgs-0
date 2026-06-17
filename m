@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FileBrowser Quantum: Unauthenticated Path Traversal in Public Share Delete Allows Arbitrary File Deletion
-Date: Wed, 17 Jun 2026 07:50:53 +0000
-Message-ID: <520508.closed.1781682653@nixpkgs.nixlore.dev>
-In-Reply-To: <520508@nixpkgs.nixlore.dev>
-References: <520508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker2: 2.260323.0 -> 2.260609.0
+Date: Wed, 17 Jun 2026 12:18:33 +0000
+Message-ID: <520372.r4515436446@nixpkgs.nixlore.dev>
+In-Reply-To: <520372@nixpkgs.nixlore.dev>
+References: <520372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520508
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520372#pullrequestreview-4515436446
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
