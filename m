@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ardour: 9.5 -> 9.7
-Date: Wed, 17 Jun 2026 07:40:04 +0000
-Message-ID: <532564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ardour: 9.5 -> 9.7
+Date: Wed, 17 Jun 2026 07:40:05 +0000
+Message-ID: <532564.patch.9342639a4a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <532564@nixpkgs.nixlore.dev>
+References: <532564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532564/commits/9342639a4a6d5de6c8654f13e60ecbf13cd2f010
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528613.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d4889183d92afa7e34c7a0231125470e2e25777a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532564
-base-commit: 965c1382d1f649379ab5d6453cfab543264518ea
+ pkgs/by-name/ar/ardour/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/ardour/package.nix b/pkgs/by-name/ar/ardour/package.nix
+index 465a96fd882d..43de40a561a9 100644
+--- a/pkgs/by-name/ar/ardour/package.nix
++++ b/pkgs/by-name/ar/ardour/package.nix
+@@ -73,14 +73,14 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "ardour";
+-    version = "9.5";
++    version = "9.7";
+ 
+     # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
+     # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
+     src = fetchgit {
+       url = "git://git.ardour.org/ardour/ardour.git";
+       tag = finalAttrs.version;
+-      hash = "sha256-Jaq1jgiGMmLeIw66RIXfZJxc+HCho2eGl5uEqAlNk6w=";
++      hash = "sha256-6gtlnk/oPXWJcN5tcb1r7dXyLpHPTSJwd8VfOjjFnWQ=";
+     };
+ 
+     bundledContent = fetchzip {
