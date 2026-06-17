@@ -1,15 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mprisence: 1.6.0 -> 1.7.0
-Date: Wed, 17 Jun 2026 21:40:27 +0000
-Message-ID: <532774.c4735788795@nixpkgs.nixlore.dev>
-In-Reply-To: <532774@nixpkgs.nixlore.dev>
-References: <532774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.5.4 -> 2.5.5
+Date: Wed, 17 Jun 2026 21:48:59 +0000
+Message-ID: <532660.r4519870741@nixpkgs.nixlore.dev>
+In-Reply-To: <532660@nixpkgs.nixlore.dev>
+References: <532660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532774#issuecomment-4735788795
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532660#pullrequestreview-4519870741
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
