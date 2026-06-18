@@ -1,43 +1,50 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
-Date: Thu, 18 Jun 2026 17:38:54 +0000
-Message-ID: <533045.patch.a7f7d78e7dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <533045@nixpkgs.nixlore.dev>
-References: <533045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] librewolf-unwrapped,librewolf-bin-unwrapped: add azahi to maintainers
+Date: Thu, 18 Jun 2026 17:40:19 +0000
+Message-ID: <533046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533045/commits/a7f7d78e7dcc6e9e083496589f61142d88666427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533046
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit acb15a98da393809378bab05c8084608831a7630)
----
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This package [needs](https://github.com/NixOS/nixpkgs/pull/532101#issuecomment-4732995550) a comitter. I have a commit bit. Let's do this.
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 396111b43ddf..8ba4536b6953 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -36,7 +36,7 @@ let
- 
-   pname = "librewolf-bin-unwrapped";
- 
--  version = "151.0.1-2";
-+  version = "152.0-1";
- in
- 
- stdenv.mkDerivation {
-@@ -46,8 +46,8 @@ stdenv.mkDerivation {
-     url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
-     hash =
-       {
--        x86_64-linux = "sha256-YqFUKUK4GoP2JAIa3aJqz/iAAmD8hh5UqVzbm4jjvm8=";
--        aarch64-linux = "sha256-TIJEiffEa7X51RGmntCAR7NLP51qcJ08aTvKxVAYNsY=";
-+        x86_64-linux = "sha256-sIpyCpfo9igZ0PMd1Y7sdIoui88dC9DjlwjN5M5HLsQ=";
-+        aarch64-linux = "sha256-H1HtyZPcE8RpJTuqTnCOMC5gb+s1Dp80OE66KCdRM4g=";
-       }
-       .${stdenv.hostPlatform.system} or throwSystem;
-   };
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533046
+base-commit: 3fec6ae5a8f0ca8fd1b7b5c502d561f3d6b58c82
