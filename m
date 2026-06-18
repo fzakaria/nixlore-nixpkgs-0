@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.homematicip: 2.12.0 -> 2.13.0
-Date: Thu, 18 Jun 2026 15:30:31 +0000
-Message-ID: <532916.merged.1781796631@nixpkgs.nixlore.dev>
-In-Reply-To: <532916@nixpkgs.nixlore.dev>
-References: <532916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Thu, 18 Jun 2026 15:32:34 +0000
+Message-ID: <532737.c4743567201@nixpkgs.nixlore.dev>
+In-Reply-To: <532737@nixpkgs.nixlore.dev>
+References: <532737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#issuecomment-4743567201
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fed72c257b7947936e41fe0fba76a7a4a688ce9.
+so if you build from source, nix builds all input derivations so I can see why this is indeed an issue.
+
+I believe it can be useful to keep references to the python env  python3Env since the env is not passed by the user but created by the wrapper and some neovim users may want to access it at eval time.
+
+Current interface allows to chain configs `neovim.overrideAttrs({ withPython3 = true; }).overrideAttrs({ withRuby = true; })`.
+
+Maybe the interpreters could be null instead when disabled, aka:
+
+```
+python3Env = optionalDrvAttr finalAttrs.withPython3 ...
+```
