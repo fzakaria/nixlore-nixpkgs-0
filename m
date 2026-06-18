@@ -1,28 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inputplumber: fix config files not linked by default
-Date: Wed, 17 Jun 2026 23:28:09 +0000
-Message-ID: <522249.c4736411484@nixpkgs.nixlore.dev>
-In-Reply-To: <522249@nixpkgs.nixlore.dev>
-References: <522249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/systemd-xdg-autostart: init
+Date: Thu, 18 Jun 2026 00:34:27 +0000
+Message-ID: <522341.c4736750973@nixpkgs.nixlore.dev>
+In-Reply-To: <522341@nixpkgs.nixlore.dev>
+References: <522341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522249#issuecomment-4736411484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522341#issuecomment-4736750973
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShadowApex wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: ShadowApex is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+Couldn't we just simply either wait for the generated autostart unit in the positive test case and simply verify that the autostart unit does not exist in the negative one?
