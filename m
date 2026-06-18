@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fittrackee: 0.11.2 -> 1.3.3
-Date: Wed, 10 Jun 2026 21:29:56 +0000
-Message-ID: <444673.c4674732866@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 11:48:34 +0000
+Message-ID: <444673.c4741631981@nixpkgs.nixlore.dev>
 In-Reply-To: <444673@nixpkgs.nixlore.dev>
 References: <444673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#issuecomment-4674732866
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#issuecomment-4741631981
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
