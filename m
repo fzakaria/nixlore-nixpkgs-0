@@ -1,69 +1,53 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pysptk: migrate to pyproject
-Date: Thu, 18 Jun 2026 13:41:03 +0000
-Message-ID: <532986.patch.34f9858ab34b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.pysptk: enable tests
+Date: Thu, 18 Jun 2026 13:41:04 +0000
+Message-ID: <532986.patch.aae4bb317db0@nixpkgs.nixlore.dev>
 In-Reply-To: <532986@nixpkgs.nixlore.dev>
 References: <532986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986/commits/34f9858ab34b0e79622f939465e7a6a0c4a70be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986/commits/aae4bb317db09e6b61416f488f64c2273c919809
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysptk/default.nix         | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../python-modules/pysptk/default.nix           | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
-index c8d0b410e822..eca95a85c866 100644
+index eca95a85c866..0fe0152f8b8e 100644
 --- a/pkgs/development/python-modules/pysptk/default.nix
 +++ b/pkgs/development/python-modules/pysptk/default.nix
-@@ -1,19 +1,19 @@
- {
-   lib,
+@@ -3,6 +3,7 @@
    buildPythonPackage,
-+  fetchPypi,
+   fetchPypi,
    cython,
-+  setuptools,
++  pytestCheckHook,
+   setuptools,
    decorator,
--  fetchPypi,
    numpy,
-   scipy,
--  setuptools,
--  six,
-+  standard-pkg-resources,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysptk";
-   version = "1.0.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -23,16 +23,16 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-eLHJM4v3laQc3D/wP81GmcQBwyP1RjC7caGXEAeNCz8=";
-   };
- 
--  env.PYSPTK_BUILD_VERSION = 0;
--
--  nativeBuildInputs = [ cython ];
-+  build-system = [
-+    cython
-+    setuptools
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     decorator
-     numpy
-     scipy
--    setuptools
--    six
-+    standard-pkg-resources
+@@ -35,8 +36,20 @@ buildPythonPackage (finalAttrs: {
+     standard-pkg-resources
    ];
  
-   # Tests are not part of the PyPI releases
+-  # Tests are not part of the PyPI releases
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Remove source to prevent the tests from trying to import it
++  preCheck = ''
++    rm -r pysptk
++  '';
++
++  disabledTests = [
++    # These tests rely on test data not present in the pypi release
++    "test_rapt_regression"
++    "test_swipe_regression"
++  ];
+ 
+   pythonImportsCheck = [ "pysptk" ];
+ 
