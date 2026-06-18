@@ -1,15 +1,32 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] gitte: 0.7.1 -> 0.7.2 (#532810)
-Date: Thu, 18 Jun 2026 08:20:12 +0000
-Message-ID: <532922.patch.f8c4691e9297@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nixos/davis: fix typo in option description
+Date: Thu, 18 Jun 2026 08:20:13 +0000
+Message-ID: <532922.patch.2aaeb5b4dc17@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/f8c4691e9297c819a6cf5b073f604f58fb2b59f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/2aaeb5b4dc175b7b9ac86e0bf0d8c4a327b5d28e
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f8c4691e9297c819a6cf5b073f604f58fb2b59f4 is a merge and has no patch of its own.]
+to trigger a manual rebuild on 26.05
+---
+ nixos/modules/services/web-apps/davis.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/davis.nix b/nixos/modules/services/web-apps/davis.nix
+index feb13b8bf87c..6a596f56d1b5 100644
+--- a/nixos/modules/services/web-apps/davis.nix
++++ b/nixos/modules/services/web-apps/davis.nix
+@@ -189,7 +189,7 @@ in
+       name = lib.mkOption {
+         type = lib.types.nullOr lib.types.str;
+         default = "davis";
+-        description = "Database name, only used when the databse is created locally.";
++        description = "Database name, only used when the database is created locally.";
+       };
+       createLocally = lib.mkOption {
+         type = lib.types.bool;
