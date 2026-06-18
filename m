@@ -1,53 +1,24 @@
-From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecdsautils: adopt and modernize
-Date: Thu, 18 Jun 2026 17:37:23 +0000
-Message-ID: <533040.patch.4ffeb5ca5093@nixpkgs.nixlore.dev>
-In-Reply-To: <533040@nixpkgs.nixlore.dev>
-References: <533040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Thu, 18 Jun 2026 17:37:51 +0000
+Message-ID: <533041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533040/commits/4ffeb5ca50937d635f935ccc2f624e6e564f9837
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecdsautils/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Bot-based backport to `release-25.11`, triggered by a label in #527571.
 
-diff --git a/pkgs/by-name/ec/ecdsautils/package.nix b/pkgs/by-name/ec/ecdsautils/package.nix
-index 58c1056bcf59..c57be5fc6fa5 100644
---- a/pkgs/by-name/ec/ecdsautils/package.nix
-+++ b/pkgs/by-name/ec/ecdsautils/package.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   doxygen,
-   libuecc,
-+  versionCheckHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -34,6 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   buildInputs = [ libuecc ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   meta = {
-     description = "Tiny collection of programs used for ECDSA (keygen, sign, verify)";
-     homepage = "https://github.com/freifunk-gluon/ecdsautils/";
-@@ -41,7 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-       bsd2
-     ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ aiyion ];
-+    mainProgram = "ecdsautil";
-     platforms = lib.platforms.unix;
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533041
+base-commit: 731e461805e70b586923f5b9a5116c5a770f3cf9
