@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.livekit-protocol: 1.1.2 -> 1.1.17
-Date: Tue, 09 Jun 2026 10:56:51 +0000
-Message-ID: <469074.c4659046702@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 21:27:03 +0000
+Message-ID: <469074.c4746266288@nixpkgs.nixlore.dev>
 In-Reply-To: <469074@nixpkgs.nixlore.dev>
 References: <469074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469074#issuecomment-4659046702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469074#issuecomment-4746266288
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for python3Packages.livekit-protocol is: https://github.com/liveki
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.1.14 with grep in /nix/store/hmbkggkmnpaqpd3k9x40q5vjr1yixn04-python3.13-livekit-protocol-1.1.14
-- found 1.1.14 in filename of file in /nix/store/hmbkggkmnpaqpd3k9x40q5vjr1yixn04-python3.13-livekit-protocol-1.1.14
+- found 1.1.17 with grep in /nix/store/vrv6i3d0435zqdd8451clbi1h1jmv2la-python3.13-livekit-protocol-1.1.17
+- found 1.1.17 in filename of file in /nix/store/vrv6i3d0435zqdd8451clbi1h1jmv2la-python3.13-livekit-protocol-1.1.17
 
 ---
 
@@ -56,7 +56,7 @@ python314Packages.livekit-protocol
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/hmbkggkmnpaqpd3k9x40q5vjr1yixn04-python3.13-livekit-protocol-1.1.14 \
+nix-store -r /nix/store/vrv6i3d0435zqdd8451clbi1h1jmv2la-python3.13-livekit-protocol-1.1.17 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -68,16 +68,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.livekit-protocol https://github.com/r-ryantm/nixpkgs/archive/ac689dc6606fb42146bf8f225d2b115a35a5fd90.tar.gz
+nix-build -A python3Packages.livekit-protocol https://github.com/r-ryantm/nixpkgs/archive/0c6ed3edff1b6e8f1c0a20f3778897272045f310.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/ac689dc6606fb42146bf8f225d2b115a35a5fd90#python3Packages.livekit-protocol
+nix build github:r-ryantm/nixpkgs/0c6ed3edff1b6e8f1c0a20f3778897272045f310#python3Packages.livekit-protocol
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/hmbkggkmnpaqpd3k9x40q5vjr1yixn04-python3.13-livekit-protocol-1.1.14
-ls -la /nix/store/hmbkggkmnpaqpd3k9x40q5vjr1yixn04-python3.13-livekit-protocol-1.1.14/bin
+ls -la /nix/store/vrv6i3d0435zqdd8451clbi1h1jmv2la-python3.13-livekit-protocol-1.1.17
+ls -la /nix/store/vrv6i3d0435zqdd8451clbi1h1jmv2la-python3.13-livekit-protocol-1.1.17/bin
 ```
 ---
 
@@ -95,7 +95,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `ac689dc6606fb42146bf8f225d2b115a35a5fd90`
+Commit: `0c6ed3edff1b6e8f1c0a20f3778897272045f310`
 
 ---
 ### `x86_64-linux`
