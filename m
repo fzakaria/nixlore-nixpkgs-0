@@ -1,33 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add darwin platform
-Date: Thu, 18 Jun 2026 19:25:20 +0000
-Message-ID: <532747.r4527936716@nixpkgs.nixlore.dev>
-In-Reply-To: <532747@nixpkgs.nixlore.dev>
-References: <532747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
+Date: Thu, 18 Jun 2026 19:28:15 +0000
+Message-ID: <533045.merged.1781810895@nixpkgs.nixlore.dev>
+In-Reply-To: <533045@nixpkgs.nixlore.dev>
+References: <533045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532747#pullrequestreview-4527936716
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533045
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532747`
-Commit: `612c94e183edf974bc9c8cd2f8a9afb94f40d63b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ardour
-
-Works fine!
-
-Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
+Merged into release-26.05 as 1ff683c0daa8eee67562ddc6ea2dee6a3f4cf46c.
