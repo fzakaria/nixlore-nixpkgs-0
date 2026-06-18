@@ -1,40 +1,67 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
-Date: Thu, 18 Jun 2026 14:55:54 +0000
-Message-ID: <532737.rc3436779901@nixpkgs.nixlore.dev>
-In-Reply-To: <532737.patch.88605c7d38ae@nixpkgs.nixlore.dev>
-References: <532737@nixpkgs.nixlore.dev> <532737.patch.88605c7d38ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xmind: migrate to pyproject
+Date: Thu, 18 Jun 2026 14:58:47 +0000
+Message-ID: <533003.c4743252051@nixpkgs.nixlore.dev>
+In-Reply-To: <533003@nixpkgs.nixlore.dev>
+References: <533003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#discussion_r3436779901
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533003#issuecomment-4743252051
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -265,7 +265,6 @@ let
->            providerLuaRc
->            packpathDirs
->            ;
+## `nixpkgs-review` result
 
-suggestion: maybe keep these available through `passthru`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-One more thought from @teto's compatibility concern: this removes `python3Env` / `rubyEnv` as public package attrs entirely, not only from the default disabled-provider case. If anyone is using those as an escape hatch, moving them to `passthru` should preserve that without putting them back into the derivation attrs.
+Command: `nixpkgs-review pr 533003`
+Commit: [`cc1f64d94dd2814b3abab0d78d5df5a884e91e4f`](https://github.com/NixOS/nixpkgs/commit/cc1f64d94dd2814b3abab0d78d5df5a884e91e4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc1f64d94dd2814b3abab0d78d5df5a884e91e4f..pull/533003/head))
+Merge: [`c0451a094ec12248e476bb0f21292cce10f75ea8`](https://github.com/NixOS/nixpkgs/commit/c0451a094ec12248e476bb0f21292cce10f75ea8)
 
-I checked this shape locally earlier and default `.#neovim` still had no python/ruby env drvs in `nix derivation show`, while `neovim.python3Env` / `neovim.rubyEnv` remained available.
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27768070405
 
-```diff
-diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-@@
-         passthru = {
--          inherit providerLuaRc packpathDirs;
-+          inherit
-+            providerLuaRc
-+            packpathDirs
-+            python3Env
-+            rubyEnv
-+            ;
-           unwrapped = neovim-unwrapped;
-           initRc = neovimRcContent';
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- maigret
+- maigret.dist
+- python313Packages.xmind
+- python313Packages.xmind.dist
+- python314Packages.xmind
+- python314Packages.xmind.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- maigret
+- maigret.dist
+- python313Packages.xmind
+- python313Packages.xmind.dist
+- python314Packages.xmind
+- python314Packages.xmind.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.xmind
+- python313Packages.xmind.dist
+- python314Packages.xmind
+- python314Packages.xmind.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.xmind
+- python313Packages.xmind.dist
+- python314Packages.xmind
+- python314Packages.xmind.dist
