@@ -1,17 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterjs-server: 1.0.0 -> 1.1.0
-Date: Thu, 18 Jun 2026 07:57:38 +0000
-Message-ID: <532903.r4522887147@nixpkgs.nixlore.dev>
-In-Reply-To: <532903@nixpkgs.nixlore.dev>
-References: <532903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sure: init nixos module
+Date: Thu, 18 Jun 2026 08:00:11 +0000
+Message-ID: <532586.rc3434131229@nixpkgs.nixlore.dev>
+In-Reply-To: <532586.rc3431796386@nixpkgs.nixlore.dev>
+References: <532586@nixpkgs.nixlore.dev> <532586.rc3431796386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532903#pullrequestreview-4522887147
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#discussion_r3434131229
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/su/sure/package.nix b/pkgs/by-name/su/sure/package.nix
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+edit: `.sure-version` expects the version without the `v`. I've just tested this and it seems to work. :+1: (I can access the dashboard and every setting). I'll extensively test this later today to see if I can find anything else that needs patching.
