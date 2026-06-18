@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] python3Packages.mypy-boto3-*: adjust update script
-Date: Thu, 18 Jun 2026 07:46:14 +0000
-Message-ID: <532912.patch.de1534b9d1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <532912@nixpkgs.nixlore.dev>
-References: <532912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.git: 2.35pre20260504 -> 2.35pre20260618
+Date: Thu, 18 Jun 2026 07:46:18 +0000
+Message-ID: <532575.reopened.1781768778@nixpkgs.nixlore.dev>
+In-Reply-To: <532575@nixpkgs.nixlore.dev>
+References: <532575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/de1534b9d1e0792a334a99a2af19a614cbd60c3f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532575
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/update.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy-boto3/update.sh b/pkgs/development/python-modules/mypy-boto3/update.sh
-index c1e929e2d2a9..78a5d6ba59d6 100755
---- a/pkgs/development/python-modules/mypy-boto3/update.sh
-+++ b/pkgs/development/python-modules/mypy-boto3/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq nixpkgs-fmt nix-update xmlstarlet
-+#!nix-shell -i bash -p curl jq nixfmt-tree nix-update xmlstarlet
- 
- set -eu -o pipefail
- 
-@@ -383,7 +383,7 @@ for package in "${packages[@]}"; do
-       { print }
-     ' ${source_file}
- 
--    nixfmt ${source_file}
-+    treefmt ${source_file}
- 
-     git commit ${source_file} -m "python3Packages.${package}: ${old_version} -> ${version}"
-   fi
+Reopened.
