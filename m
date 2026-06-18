@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aardvark-dns: 1.17.1 -> 2.0.0
-Date: Thu, 18 Jun 2026 10:37:15 +0000
-Message-ID: <530439.c4741102188@nixpkgs.nixlore.dev>
-In-Reply-To: <530439@nixpkgs.nixlore.dev>
-References: <530439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netavark: 1.17.2 -> 2.0.0
+Date: Thu, 18 Jun 2026 10:37:17 +0000
+Message-ID: <530501.c4741102418@nixpkgs.nixlore.dev>
+In-Reply-To: <530501@nixpkgs.nixlore.dev>
+References: <530501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530439#issuecomment-4741102188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530501#issuecomment-4741102418
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
