@@ -1,13 +1,13 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] piped: refactor
-Date: Thu, 18 Jun 2026 17:21:19 +0000
-Message-ID: <457929.rc3437715003@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 18:46:22 +0000
+Message-ID: <457929.rc3438166388@nixpkgs.nixlore.dev>
 In-Reply-To: <457929.rc3430023686@nixpkgs.nixlore.dev>
 References: <457929@nixpkgs.nixlore.dev> <457929.rc3430023686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929#discussion_r3437715003
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457929#discussion_r3438166388
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    pnpm build
 
-He means pnpmBuildHook
+That may be it
