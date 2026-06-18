@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/maddy: allow string paths for secrets to support optional EnvironmentFiles
-Date: Thu, 18 Jun 2026 18:11:57 +0000
-Message-ID: <532602.merged.1781806317@nixpkgs.nixlore.dev>
-In-Reply-To: <532602@nixpkgs.nixlore.dev>
-References: <532602@nixpkgs.nixlore.dev>
+Subject: Re: LangGraph Checkpoint: Unsafe JSON deserialization in checkpoint loading
+Date: Thu, 18 Jun 2026 18:12:13 +0000
+Message-ID: <532557.c4744855176@nixpkgs.nixlore.dev>
+In-Reply-To: <532557@nixpkgs.nixlore.dev>
+References: <532557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532602
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532557#issuecomment-4744855176
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9c52daaf46583b15c41fcf89d91833efb7bab1.
+Fixed in #516832
+
+Backport in #533057
