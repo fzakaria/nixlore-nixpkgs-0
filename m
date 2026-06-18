@@ -1,27 +1,17 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Thu, 18 Jun 2026 15:00:38 +0000
-Message-ID: <524127.rc3436813781@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3436277697@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3436277697@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 15:01:17 +0000
+Message-ID: <524127.c4743274885@nixpkgs.nixlore.dev>
+In-Reply-To: <524127@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3436813781
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#issuecomment-4743274885
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-> @@ -41,7 +41,77 @@ let
-> [...]
-> +  mkArg = k: v: { inherit k v; };
-> +  mkArgs =
-> +    args:
-> +    lib.pipe args [
-> +      (lib.lists.filter ({ k, v }: k != null && v != null))
-> +      (map ({ k, v }: "-${k} \"${v}\""))
-> +      (lib.concatStringsSep " ")
-> +    ];
+> @l0b0 should I add the option to add cups options (`-o x=y`) to classes?
 
-Fix has been pushed.
+I'm not familiar enough with CUPS to tell whether this would be useful. In very general terms, unless you already need this, or someone points out that they would need this for the feature to be useful, I'd rather start with the current, simpler, solution.
