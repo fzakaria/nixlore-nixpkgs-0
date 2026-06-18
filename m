@@ -1,85 +1,97 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] perlPackages: bulk security updates
-Date: Thu, 18 Jun 2026 15:55:56 +0000
-Message-ID: <533010@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] perlPackages.CpanelJSONXS: 4.37 -> 4.42
+Date: Thu, 18 Jun 2026 15:55:57 +0000
+Message-ID: <533010.patch.66e7adfa8f25@nixpkgs.nixlore.dev>
+In-Reply-To: <533010@nixpkgs.nixlore.dev>
+References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/66e7adfa8f255bff2e1ec8c12b888a8514aad48c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR bumps a couple of perlPackages that have been updated with security patches.
+Fixes CVE-2026-9334, CVE-2026-9516. Supersedes the in-tree CVE-2025-40929 patch.
 
-- perlPackages.libwwwperl: 6.72 -> 6.83 — CVE-2026-8368
-- perlPackages.Mojolicious: 9.39 -> 9.46 — CVE-2024-58135
-- perlPackages.CryptCBC: 2.33 -> 3.07 — CVE-2025-2814
-- perlPackages.YAMLLibYAML: 0.89 -> 0.907.0 — CVE-2025-40908
-- perlPackages.PlackMiddlewareSession: 0.33 -> 0.36 — CVE-2025-40923, CVE-2013-10031
-- perlPackages.ConfigIniFiles: 3.000003 -> 3.002000 — CVE-2026-11527
-- perlPackages.GD: 2.78 -> 2.86 — CVE-2026-11526
-- perlPackages.Starlet: 0.31 -> 0.32 — CVE-2026-40561
-- perlPackages.CryptScryptKDF: 0.010 -> 0.011 — CVE-2026-8647
-- perlPackages.CryptPasswdMD5: 1.42 -> 1.43 — CVE-2026-6659
-- perlPackages.XMLLibXML: 2.0210 -> 2.0213 — CVE-2026-8177
-- perlPackages.Sereal: 5.004 -> 5.006 — CVE-2026-8796
-- perlPackages.CryptDSA: 1.17 -> 1.21 — CVE-2026-8700, CVE-2026-8704, CVE-2026-12205
-- perlPackages.CryptArgon2: 0.019 -> 0.031 — CVE-2026-8463
-- perlPackages.CryptPBKDF2: 0.161520 -> 0.261630 — CVE-2017-20240, CVE-2026-9638, CVE-2026-9641
-- perlPackages.ProtocolHTTP2: 1.11 -> 1.13 — CVE-2026-10725
-- perlPackages.NetStatsd: 0.12 -> 0.13 — CVE-2026-46739
-- perlPackages.HTMLParser: 3.81 -> 3.85 — CVE-2026-8829
-- perlPackages.CpanelJSONXS: 4.37 -> 4.42 — CVE-2026-9334, CVE-2026-9516
-
-Dependencies:
-
-- perlPackages.HTTPMessage: 6.45 -> 7.02
-- perlPackages.CookieBaker: 0.11 -> 0.12
-- perlPackages.ConvertPEM: init at 0.13
-- perlPackages.CryptDESEDE3: init at 0.03
-- perlPackages.ClassErrorHandler: init at 0.04
-- perlPackages.DistBuild: init at 0.028
-- perlPackages.ExtUtilsBuilderCompiler: init at 0.037
-- perlPackages.ExtUtilsBuilder: init at 0.020
-- perlPackages.ExtUtilsConfig: 0.008 -> 0.010
-- perlPackages.ExtUtilsHelpers: 0.026 -> 0.028
-
-Extra:
-
-- perlPackages.IOCompress: 2.220 -> 2.221
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 4.8)
+Signed-off-by: Stig Palmquist <git@stig.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533010
-base-commit: d451ff2f675dae06520a80532e2f03544d2a2890
+ .../Cpanel-JSON-XS-CVE-2025-40929.patch       | 47 -------------------
+ pkgs/top-level/perl-packages.nix              |  7 ++-
+ 2 files changed, 3 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
+
+diff --git a/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch b/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
+deleted file mode 100644
+index 0f76f7313fde..000000000000
+--- a/pkgs/development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch
++++ /dev/null
+@@ -1,47 +0,0 @@
+-From 5592bfb58eb8d1c8a644e67c9bba795d1384a995 Mon Sep 17 00:00:00 2001
+-From: Marc Lehmann <schmorp@schmorp.de>
+-Date: Sat, 6 Sep 2025 11:31:36 +0200
+-Subject: [PATCH 1/2] fix json_atof_scan1 overflows
+-
+-with fuzzed overlong numbers. CVE-2025-40928
+-Really the comparisons were wrong.
+----
+- XS.xs | 8 ++++----
+- 1 file changed, 4 insertions(+), 4 deletions(-)
+-
+-diff --git a/XS.xs b/XS.xs
+-index 9b1ce2b..94ab0d6 100755
+---- a/XS.xs
+-+++ b/XS.xs
+-@@ -710,16 +710,16 @@ json_atof_scan1 (const char *s, NV *accum, int *expo, int postdp, int maxdepth)
+-   /* if we recurse too deep, skip all remaining digits */
+-   /* to avoid a stack overflow attack */
+-   if (UNLIKELY(--maxdepth <= 0))
+--    while (((U8)*s - '0') < 10)
+-+    while ((U8)(*s - '0') < 10)
+-       ++s;
+- 
+-   for (;;)
+-     {
+--      U8 dig = (U8)*s - '0';
+-+      U8 dig = (U8)(*s - '0');
+- 
+-       if (UNLIKELY(dig >= 10))
+-         {
+--          if (dig == (U8)((U8)'.' - (U8)'0'))
+-+          if (dig == (U8)('.' - '0'))
+-             {
+-               ++s;
+-               json_atof_scan1 (s, accum, expo, 1, maxdepth);
+-@@ -739,7 +739,7 @@ json_atof_scan1 (const char *s, NV *accum, int *expo, int postdp, int maxdepth)
+-               else if (*s == '+')
+-                 ++s;
+- 
+--              while ((dig = (U8)*s - '0') < 10)
+-+              while ((dig = (U8)(*s - '0')) < 10)
+-                 exp2 = exp2 * 10 + *s++ - '0';
+- 
+-               *expo += neg ? -exp2 : exp2;
+--- 
+-2.50.1
+-
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 3cf8a274f583..e464b0b489fc 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -6673,12 +6673,11 @@ with self;
+ 
+   CpanelJSONXS = buildPerlPackage {
+     pname = "Cpanel-JSON-XS";
+-    version = "4.37";
++    version = "4.42";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.37.tar.gz";
+-      hash = "sha256-wkFhWg4X/3Raqoa79Gam4pzSQFFeZfBqegUBe2GebUs=";
++      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.42.tar.gz";
++      hash = "sha256-4awvqx46bS2ZjTRAxgAGc2W9x9vwyPKyBZy85LTIMXM=";
+     };
+-    patches = [ ../development/perl-modules/Cpanel-JSON-XS-CVE-2025-40929.patch ];
+     meta = {
+       description = "CPanel fork of JSON::XS, fast and correct serializing";
+       license = with lib.licenses; [
