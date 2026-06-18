@@ -1,8 +1,8 @@
 From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Thu, 18 Jun 2026 12:12:08 +0000
-Message-ID: <487497.closed.1781784728@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 12:12:15 +0000
+Message-ID: <487497.reopened.1781784735@nixpkgs.nixlore.dev>
 In-Reply-To: <487497@nixpkgs.nixlore.dev>
 References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
