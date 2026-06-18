@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dcp: 0.25.0 -> 0.25.1
-Date: Thu, 18 Jun 2026 19:38:55 +0000
-Message-ID: <533078.patch.06f566e05031@nixpkgs.nixlore.dev>
-In-Reply-To: <533078@nixpkgs.nixlore.dev>
-References: <533078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: add mBornand as maintainer
+Date: Thu, 18 Jun 2026 19:39:16 +0000
+Message-ID: <533079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533078/commits/06f566e0503150e0ecd3a20279378ea23c7c66ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533079
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dc/dcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532101.
 
-diff --git a/pkgs/by-name/dc/dcp/package.nix b/pkgs/by-name/dc/dcp/package.nix
-index a6bae8b8afc9..616d7c9002de 100644
---- a/pkgs/by-name/dc/dcp/package.nix
-+++ b/pkgs/by-name/dc/dcp/package.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dcp";
--  version = "0.25.0";
-+  version = "0.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "dcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9+z+umhxnu4X9Yk76qk5Li/6ltT9qR3IVgkKgFrLf2c=";
-+    hash = "sha256-mWTGwM1y5zGd610N6Mg3Q3o2Lqf4ANdCWTjNNG/3dBg=";
-   };
- 
-   vendorHash = "sha256-hcuVUUr3kr3iBmSEhHy365LIWGGLFTYnBRa5jnt7kPw=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533079
+base-commit: 8d524bc7ddbca8f60a27ff55daa3b9e0fc3e6c20
