@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-06-07 -> 0-unstable-2026-06-12
-Date: Thu, 18 Jun 2026 22:20:34 +0000
-Message-ID: <533122.patch.97bbf5d76ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <533122@nixpkgs.nixlore.dev>
-References: <533122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update patchance 1.1.0 to 1.4.0
+Date: Thu, 18 Jun 2026 22:21:14 +0000
+Message-ID: <533120.c4746590676@nixpkgs.nixlore.dev>
+In-Reply-To: <533120@nixpkgs.nixlore.dev>
+References: <533120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533122/commits/97bbf5d76ec54cb2bd494e62ba3216be84998c1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120#issuecomment-4746590676
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+1.4.0:
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index 815d1f762ff6..a0e88a3b31dd 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-06-07";
-+  version = "0-unstable-2026-06-12";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "0499a01224c056cb915e9fcc1bac37aedbf2253c";
--    hash = "sha256-DQUg/53TVECZFHEFDfJSI8c3kKQdpNS6ivjzStMuUcc=";
-+    rev = "998d5b08b5b33bdf3a63b2ef8f2ac4ccc664e2f6";
-+    hash = "sha256-OdamCeHnPH0zc5Uac6KMpltIIEQMAfQwcopzg5ytUy8=";
-   };
- 
-   dontBuild = true;
+https://github.com/user-attachments/assets/53e31c6a-60d9-442e-b26d-c61f4b4e9b4c
