@@ -1,52 +1,34 @@
-From: "30350n" <30350n@users.noreply.github.com>
+From: "Bobbe" <maxschlecht@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] camera-streamer: init at 0.4.2
-Date: Thu, 18 Jun 2026 23:12:23 +0000
-Message-ID: <533137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add 30350n
+Date: Thu, 18 Jun 2026 23:12:24 +0000
+Message-ID: <533137.patch.0f9a116cf5e6@nixpkgs.nixlore.dev>
+In-Reply-To: <533137@nixpkgs.nixlore.dev>
+References: <533137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533137/commits/0f9a116cf5e69a03b94ec396cc86b26c13dc24b4
 X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [camera-streamer](https://github.com/ayufan/camera-streamer/tree/main), an alternative to ustreamer that directly supports webrtc streaming.
-
-I'm running this on my 3D Printer.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533137
-base-commit: b99f3b368fe257025178ee5608ab6a2e8957c460
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 42c0657a8c62..799408a70077 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -208,6 +208,11 @@
+     github = "2hexed";
+     githubId = 54501296;
+   };
++  _30350n = {
++    name = "Max Schlecht";
++    github = "30350n";
++    githubId = 34186858;
++  };
+   _360ied = {
+     name = "Brian Zhu";
+     email = "therealbarryplayer@gmail.com";
