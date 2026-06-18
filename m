@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] python3Packages.mypy-boto3-route53resolver: 1.43.18 -> 1.43.31
-Date: Thu, 18 Jun 2026 07:46:04 +0000
-Message-ID: <532912.patch.75207bcce34e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] python3Packages.mypy-boto3-s3: 1.43.14 -> 1.43.31
+Date: Thu, 18 Jun 2026 07:46:05 +0000
+Message-ID: <532912.patch.62bee53df550@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/75207bcce34eabd2cc844f3f9a7191b29b5ea75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/62bee53df55061f988103b67222b95624d844288
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index fe7efdbd3fb4..296e5a8e47d5 100644
+index 296e5a8e47d5..2b9d7c6ede75 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1150,8 +1150,8 @@ in
-       "sha256-F1xhitFa4Eac9VlCpfqjCObUH+YvLz7TYDYfI/bPYbc=";
+@@ -1158,8 +1158,8 @@ in
+       "sha256-8or7NMBfeq9jZRzAu0Q1ShoTXTm8GCXR4kov0kaJCcE=";
  
-   mypy-boto3-route53resolver =
--    buildMypyBoto3Package "route53resolver" "1.43.18"
--      "sha256-IoIpgRY94hxtu0keb2KrqrL/mUmY4Cun0JPNpdEVwF0=";
-+    buildMypyBoto3Package "route53resolver" "1.43.31"
-+      "sha256-MXTtc6xvYB6K8S4XSt916G5jjv5y7Zzjp6HnxdfIdZ0=";
+   mypy-boto3-s3 =
+-    buildMypyBoto3Package "s3" "1.43.14"
+-      "sha256-c9VMHQmZxzxAPcmpo9pKlyJxWroRZZWvCMDUZ1+LxnA=";
++    buildMypyBoto3Package "s3" "1.43.31"
++      "sha256-+4Z0Bj86SR8TZMAlNxwxVQd814C9BBdkl/izG1qN008=";
  
-   mypy-boto3-rum =
-     buildMypyBoto3Package "rum" "1.43.0"
+   mypy-boto3-s3control =
+     buildMypyBoto3Package "s3control" "1.43.17"
