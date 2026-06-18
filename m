@@ -1,19 +1,51 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome-control-center
-Date: Thu, 18 Jun 2026 10:38:38 +0000
-Message-ID: <532819.c4741112146@nixpkgs.nixlore.dev>
-In-Reply-To: <532819@nixpkgs.nixlore.dev>
-References: <532819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] worktrunk: copy skills
+Date: Thu, 18 Jun 2026 10:41:29 +0000
+Message-ID: <532939.c4741133893@nixpkgs.nixlore.dev>
+In-Reply-To: <532939@nixpkgs.nixlore.dev>
+References: <532939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4741112146
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532939#issuecomment-4741133893
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Builds fine locally on commit [7890ba0](https://github.com/NixOS/nixpkgs/commit/7890ba0a99c064446fe2178ef2f8e3abdf6ec42a), let's see if the next hydra cycle build works.
+## `nixpkgs-review` result
 
-Build still fails on my system, with the latest of `nixos-unstable-small` as of the time of writing this. The next build (ID 331650742) is scheduled to be built soon, so, let us indeed wait and see. I sure hope this is not one of those "broken only on my system" kind of deal…
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Edit: I built https://hydra.nixos.org/build/331650742 on a few machines, the error does indeed occur. We should see it happen or be resolved in Hydra within the coming cycle.
+Command: `nixpkgs-review pr 532939`
+Commit: [`efd67509ee7a81f6bae6a5c604d6e6525ce1bd2f`](https://github.com/NixOS/nixpkgs/commit/efd67509ee7a81f6bae6a5c604d6e6525ce1bd2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efd67509ee7a81f6bae6a5c604d6e6525ce1bd2f..pull/532939/head))
+Merge: [`403284f46e3e4939248a354fb8aa73248d0b55f4`](https://github.com/NixOS/nixpkgs/commit/403284f46e3e4939248a354fb8aa73248d0b55f4)
+
+Logs: https://github.com/yzx9/nixpkgs-review-gha/actions/runs/27752783169
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- worktrunk
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- worktrunk
