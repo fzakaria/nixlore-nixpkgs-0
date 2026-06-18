@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bryce-hoehn" <bryce-hoehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: 0.3.25 -> 0.3.27
-Date: Wed, 17 Jun 2026 15:27:57 +0000
-Message-ID: <510010.merged.1781710077@nixpkgs.nixlore.dev>
-In-Reply-To: <510010@nixpkgs.nixlore.dev>
-References: <510010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/plasma6-mobile: add module
+Date: Thu, 18 Jun 2026 03:10:52 +0000
+Message-ID: <510025.c4737459536@nixpkgs.nixlore.dev>
+In-Reply-To: <510025@nixpkgs.nixlore.dev>
+References: <510025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510010
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510025#issuecomment-4737459536
+X-GitHub-Login: bryce-hoehn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 340a1a8134e42d9c282a368c89ef81cd9063208b.
+I'd love to use this for my Lenovo Duet. How would I go about testing this module?
