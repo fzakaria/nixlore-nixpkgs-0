@@ -1,27 +1,26 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ceph: 20.2.1 -> 20.2.2
-Date: Thu, 18 Jun 2026 10:27:04 +0000
-Message-ID: <532516.rc3435053446@nixpkgs.nixlore.dev>
-In-Reply-To: <532516.rc3432366169@nixpkgs.nixlore.dev>
-References: <532516@nixpkgs.nixlore.dev> <532516.rc3432366169@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 10:28:11 +0000
+Message-ID: <532516.c4741025724@nixpkgs.nixlore.dev>
+In-Reply-To: <532516@nixpkgs.nixlore.dev>
+References: <532516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#discussion_r3435053446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#issuecomment-4741025724
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-> @@ -481,6 +481,15 @@ in
-> [...]
-> +        # (`log_to_file = true`, `log_file = /var/log/ceph/$cluster-$name.log`).
-> +        # The daemons run as the unprivileged `ceph` user under
-> +        # `ProtectSystem=full` and cannot create this directory themselves, and
-> +        # Ceph silently discards its logs if the directory is missing; it does
-> +        # not even warn; the `::open()` failure in `Log::reopen_log_file()` is
-> +        # ignored, see https://github.com/ceph/ceph/blob/v20.2.1/src/log/Log.cc#L165-L174.
-> +        # Create the directory so logging works out of the box.
-> +        "/var/log/ceph".d = defaultConfig;
+> You can either wait until then
 
-I also extracted it into separate commit `nixos/ceph: Create /var/log/ceph to enable logging` so that we can NOT backport this change to 26.05.
+It passed.
+
+> Before backporting this I'd like to have at least one of my clusters upgraded first.
+
+@benaryorg Makes sense, I will let you create/merge the backport then; we should remove from that then these two commits though:
+
+```
+nixos/ceph: Create /var/log/ceph to enable logging
+doc/rl-2611: Mention Ceph logs generation
+```
