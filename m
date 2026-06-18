@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
-Date: Thu, 18 Jun 2026 17:59:31 +0000
-Message-ID: <533043.c4744753529@nixpkgs.nixlore.dev>
-In-Reply-To: <533043@nixpkgs.nixlore.dev>
-References: <533043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyads: 3.5.2 -> 3.6.0
+Date: Thu, 18 Jun 2026 17:59:49 +0000
+Message-ID: <532765.merged.1781805589@nixpkgs.nixlore.dev>
+In-Reply-To: <532765@nixpkgs.nixlore.dev>
+References: <532765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533043#issuecomment-4744753529
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532765
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0f3979332c6638ffa0f248c7a29be5f86fade396.
