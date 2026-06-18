@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.pagerduty_pagerduty: 3.32.4 -> 3.33.0
-Date: Thu, 18 Jun 2026 18:36:47 +0000
-Message-ID: <533039.r4527616905@nixpkgs.nixlore.dev>
-In-Reply-To: <533039@nixpkgs.nixlore.dev>
-References: <533039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 3.2.1 -> 3.2.3
+Date: Thu, 18 Jun 2026 18:36:52 +0000
+Message-ID: <532855.merged.1781807812@nixpkgs.nixlore.dev>
+In-Reply-To: <532855@nixpkgs.nixlore.dev>
+References: <532855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533039#pullrequestreview-4527616905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532855
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 8ff65a86e7140b2d8609db6b81804e15cb800994.
