@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LangGraph Checkpoint: Unsafe JSON deserialization in checkpoint loading
-Date: Thu, 18 Jun 2026 18:12:13 +0000
-Message-ID: <532557.c4744855176@nixpkgs.nixlore.dev>
-In-Reply-To: <532557@nixpkgs.nixlore.dev>
-References: <532557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.1.2 -> 1.1.3
+Date: Thu, 18 Jun 2026 18:12:40 +0000
+Message-ID: <532865.r4527475411@nixpkgs.nixlore.dev>
+In-Reply-To: <532865@nixpkgs.nixlore.dev>
+References: <532865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532557#issuecomment-4744855176
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532865#pullrequestreview-4527475411
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #516832
+Approved.
 
-Backport in #533057
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
