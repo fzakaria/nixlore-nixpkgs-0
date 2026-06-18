@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.3.0 -> 26.3.1
-Date: Thu, 18 Jun 2026 05:30:10 +0000
-Message-ID: <532887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_26: 26.3.0 -> 26.3.1
+Date: Thu, 18 Jun 2026 05:30:11 +0000
+Message-ID: <532887.patch.fa456545874a@nixpkgs.nixlore.dev>
+In-Reply-To: <532887@nixpkgs.nixlore.dev>
+References: <532887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532887/commits/fa456545874ac41e51d09b7f87ff9892adfb045d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532876.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ebb7487289e46118b3b630c05e61af254ce12ca2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532887
-base-commit: 2eb732b024a163b26110c08d25cf1e2ce26d4e63
+ pkgs/development/web/nodejs/v26.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
+index 930d8a474aa4..500d00eaaef0 100644
+--- a/pkgs/development/web/nodejs/v26.nix
++++ b/pkgs/development/web/nodejs/v26.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "26.3.0";
+-  sha256 = "319ad5d7d20cc622e55eb75b9f1a2546b77a08bd462b67030d0c89316c2c2349";
++  version = "26.3.1";
++  sha256 = "979b9b8308a8d2d4a27c662ed50448c85f970c0fd4f5ce8b98e8da78c441f2bc";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
