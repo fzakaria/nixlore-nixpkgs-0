@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
-Date: Thu, 18 Jun 2026 18:12:56 +0000
-Message-ID: <533041.c4744861748@nixpkgs.nixlore.dev>
-In-Reply-To: <533041@nixpkgs.nixlore.dev>
-References: <533041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Thu, 18 Jun 2026 18:12:57 +0000
+Message-ID: <533043.c4744861868@nixpkgs.nixlore.dev>
+In-Reply-To: <533043@nixpkgs.nixlore.dev>
+References: <533043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533041#issuecomment-4744861748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533043#issuecomment-4744861868
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
