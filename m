@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] python3Packages.mypy-boto3-wafv2: 1.43.0 -> 1.43.30
-Date: Thu, 18 Jun 2026 07:46:07 +0000
-Message-ID: <532912.patch.994e87c2e899@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] python3Packages.mypy-boto3-workspaces: 1.43.23 -> 1.43.30
+Date: Thu, 18 Jun 2026 07:46:08 +0000
+Message-ID: <532912.patch.152fe02d9300@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/994e87c2e8998223796c29bf8fa97f5c05daac1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/152fe02d93001e855019d72480bc08e25f356a9d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index aa722f35d9a6..a4748b4a79db 100644
+index a4748b4a79db..730e9a676a88 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1394,8 +1394,8 @@ in
-       "sha256-zwxwpve6uEpXNyMQzaFPIEqDI/JoP5ks2wmO5gqLf7c=";
+@@ -1422,8 +1422,8 @@ in
+       "sha256-2glzIKBlui8YPvzI74bT4ADqEZ0lH9CuZqHtwz64Z3k=";
  
-   mypy-boto3-wafv2 =
--    buildMypyBoto3Package "wafv2" "1.43.0"
--      "sha256-aaKxHvrUbUJfJyVAhohJNqOp5fpGPuR5x/11z2dGKz0=";
-+    buildMypyBoto3Package "wafv2" "1.43.30"
-+      "sha256-Jcj10R0SolupyI7VQNYpH3P6U7mM6mT4Zia/RH7Gtxc=";
+   mypy-boto3-workspaces =
+-    buildMypyBoto3Package "workspaces" "1.43.23"
+-      "sha256-0BG0twdq8/ghYauhcpGvUSs4FeQidWuIFbYqNG0di7E=";
++    buildMypyBoto3Package "workspaces" "1.43.30"
++      "sha256-1OsfLVGw+V5J8nV343HEp8JOHpk81UawKRmAoE/eBNc=";
  
-   mypy-boto3-wellarchitected =
-     buildMypyBoto3Package "wellarchitected" "1.43.0"
+   mypy-boto3-workspaces-web =
+     buildMypyBoto3Package "workspaces-web" "1.43.0"
