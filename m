@@ -1,97 +1,35 @@
 From: "demic" <59309595+demic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] proton-authenticator: renamed to 'proton-authenticator-bin'
-Date: Thu, 18 Jun 2026 13:29:03 +0000
-Message-ID: <532981.patch.2da4cf880f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] proton-authenticator: init at 1.1.6 source-compiled package
+Date: Thu, 18 Jun 2026 13:29:04 +0000
+Message-ID: <532981.patch.3b4f7595b9b8@nixpkgs.nixlore.dev>
 In-Reply-To: <532981@nixpkgs.nixlore.dev>
 References: <532981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532981/commits/2da4cf880f35425fc358021c131937a4c6a22b41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532981/commits/3b4f7595b9b85357656b3f5c40f1c133ab26d64d
 X-GitHub-Login: demic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/proton-authenticator-bin/package.nix   | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/pr/proton-authenticator-bin/package.nix
+ .../disable-scripts.patch                     |    13 +
+ .../proton-authenticator/missing-hashes.json  |   149 +
+ .../proton-authenticator/package.json.patch   |    15 +
+ .../pr/proton-authenticator/package.nix       |   103 +-
+ .../by-name/pr/proton-authenticator/yarn.lock | 24762 ++++++++++++++++
+ 5 files changed, 25012 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/by-name/pr/proton-authenticator/disable-scripts.patch
+ create mode 100644 pkgs/by-name/pr/proton-authenticator/missing-hashes.json
+ create mode 100644 pkgs/by-name/pr/proton-authenticator/package.json.patch
+ create mode 100644 pkgs/by-name/pr/proton-authenticator/yarn.lock
 
-diff --git a/pkgs/by-name/pr/proton-authenticator-bin/package.nix b/pkgs/by-name/pr/proton-authenticator-bin/package.nix
-new file mode 100644
-index 000000000000..0c003b6aa4fb
---- /dev/null
-+++ b/pkgs/by-name/pr/proton-authenticator-bin/package.nix
-@@ -0,0 +1,72 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  autoPatchelfHook,
-+  dpkg,
-+  glib-networking,
-+  wrapGAppsHook4,
-+  webkitgtk_4_1,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  pname = "proton-authenticator";
-+  version = "1.1.6";
-+
-+  src = fetchurl {
-+    url = "https://proton.me/download/authenticator/linux/ProtonAuthenticator_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-jHtqBdGE9+Kz5sjPMrCDnHKX0NLscO5Dp4pYYE8L2iU=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    webkitgtk_4_1
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 usr/bin/proton-authenticator $out/bin/${finalAttrs.meta.mainProgram}
-+    cp -r usr/share $out
-+
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
-+      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
-+    )
-+  '';
-+
-+  meta = {
-+    description = "Two-factor authentication manager with optional sync";
-+    longDescription = ''
-+      This package provides proton-authenticator as a pre-built binary.
-+
-+      Changed: proton-authenticator is now source-compiled by default.
-+      Use this package (proton-authenticator-bin) if you prefer the pre-built binary
-+      instead of building from source.
-+    '';
-+    homepage = "https://proton.me/authenticator";
-+    license = lib.licenses.unfree; # source not yet published
-+    maintainers = with lib.maintainers; [
-+      felschr
-+      pbek
-+    ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "proton-authenticator";
-+  };
-+})
+[nixlore: this patch is 950685 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/pr/proton-authenticator/disable-scripts.patch b/pkgs/by-name/pr/proton-authenticator/disable-scripts.patch
+diff --git a/pkgs/by-name/pr/proton-authenticator/missing-hashes.json b/pkgs/by-name/pr/proton-authenticator/missing-hashes.json
+diff --git a/pkgs/by-name/pr/proton-authenticator/package.json.patch b/pkgs/by-name/pr/proton-authenticator/package.json.patch
+diff --git a/pkgs/by-name/pr/proton-authenticator/package.nix b/pkgs/by-name/pr/proton-authenticator/package.nix
+diff --git a/pkgs/by-name/pr/proton-authenticator/yarn.lock b/pkgs/by-name/pr/proton-authenticator/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3b4f7595b9b85357656b3f5c40f1c133ab26d64d.patch
