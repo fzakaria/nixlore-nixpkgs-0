@@ -1,58 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] dnsrecon: 1.6.0 -> 1.6.1
-Date: Thu, 18 Jun 2026 08:19:05 +0000
-Message-ID: <532922.patch.da96be4e45e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nerva: 1.18.1 -> 1.19.1
+Date: Thu, 18 Jun 2026 08:19:06 +0000
+Message-ID: <532922.patch.1ca7897661f5@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/da96be4e45e55cc5c4ef0297e0ff7292e234ecd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/1ca7897661f56a6aeecdc9bdaa1106fe159c9c0b
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/darkoperator/dnsrecon/releases/tag/1.6.1
----
- pkgs/by-name/dn/dnsrecon/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Diff: https://github.com/praetorian-inc/nerva/compare/v1.18.1...v1.19.1
 
-diff --git a/pkgs/by-name/dn/dnsrecon/package.nix b/pkgs/by-name/dn/dnsrecon/package.nix
-index ea2a83998760..420d93f5c357 100644
---- a/pkgs/by-name/dn/dnsrecon/package.nix
-+++ b/pkgs/by-name/dn/dnsrecon/package.nix
-@@ -6,16 +6,21 @@
+Changelog: https://github.com/praetorian-inc/nerva/blob/v1.19.1/CHANGELOG.md
+---
+ pkgs/by-name/ne/nerva/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
+index a05d6d016e77..8e72f20e2df3 100644
+--- a/pkgs/by-name/ne/nerva/package.nix
++++ b/pkgs/by-name/ne/nerva/package.nix
+@@ -6,13 +6,13 @@
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "dnsrecon";
--  version = "1.6.0";
-+  version = "1.6.1";
-   pyproject = true;
+ buildGoModule (finalAttrs: {
+   pname = "nerva";
+-  version = "1.18.1";
++  version = "1.19.1";
  
    src = fetchFromGitHub {
-     owner = "darkoperator";
-     repo = "dnsrecon";
-     tag = finalAttrs.version;
--    hash = "sha256-3o3UOEvaUVtfqZNAXzos7mtsAeUxJXtwNDw1MCKZ0YM=";
-+    hash = "sha256-l10U8lRTSxT0ciZxLy+ZZBWhssUP9kSvVnPinzJ1SdQ=";
+     owner = "praetorian-inc";
+     repo = "nerva";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bsa4dZZbxm3MzHhyqTLuxzsK7nQoTxY0Qeoa2TsdqHg=";
++    hash = "sha256-qz689RHDBoCJ8NsOooXtkkHQ2G1T1oL4+D3rgpqHZDE=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=82.0.1" "setuptools"
-+  '';
-+
-   pythonRelaxDeps = true;
- 
-   build-system = with python3.pkgs; [ setuptools ];
-@@ -45,9 +50,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     homepage = "https://github.com/darkoperator/dnsrecon";
-     changelog = "https://github.com/darkoperator/dnsrecon/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [
--      fab
--    ];
-+    maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "dnsrecon";
-   };
- })
+   vendorHash = "sha256-j+8KZxHnYrtxwdBxpAXZ+Q5Sm1REluUEmD69tKYTCag=";
