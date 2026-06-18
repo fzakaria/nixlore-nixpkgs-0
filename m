@@ -1,15 +1,16 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.9.0 -> 14.10.2
-Date: Thu, 18 Jun 2026 12:15:09 +0000
-Message-ID: <532718.c4741827494@nixpkgs.nixlore.dev>
-In-Reply-To: <532718@nixpkgs.nixlore.dev>
-References: <532718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Thu, 18 Jun 2026 12:16:48 +0000
+Message-ID: <532737.c4741839550@nixpkgs.nixlore.dev>
+In-Reply-To: <532737@nixpkgs.nixlore.dev>
+References: <532737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532718#issuecomment-4741827494
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#issuecomment-4741839550
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+is this true ? `nix path-info --recursive --size --closure-size --human-readable .#neovim | grep python` returns nothing even on master . Also this might break users relying on this to retreive the python provider (which can be useful).
+With structured attrs on, I believe this might be lazily evaluated ?
