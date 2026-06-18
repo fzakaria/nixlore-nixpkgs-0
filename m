@@ -1,44 +1,15 @@
-From: "Alex Galvin" <alex.v.galvin@gmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.38.5 -> 1.38.6
-Date: Thu, 18 Jun 2026 09:11:27 +0000
-Message-ID: <532937.patch.2188a95e4058@nixpkgs.nixlore.dev>
-In-Reply-To: <532937@nixpkgs.nixlore.dev>
-References: <532937@nixpkgs.nixlore.dev>
+Subject: Re: vhs: recording failed (ttyd: navigation failed)
+Date: Thu, 18 Jun 2026 09:11:35 +0000
+Message-ID: <532638.c4740132881@nixpkgs.nixlore.dev>
+In-Reply-To: <532638@nixpkgs.nixlore.dev>
+References: <532638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532937/commits/2188a95e4058bc5d979121e05c1dee77b8c4b593
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532638#issuecomment-4740132881
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 0687bcbf00c9..e1c2935d906d 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -30,18 +30,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.38.5";
-+  version = "1.38.6";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EXd+BOTAFUddK/4Vwi7GqRqndi2x4bb5gs7IIkMX6HU=";
-+    hash = "sha256-VNY9kURuXky504utCZ0Ye76mDG2TFAdzrgYI2iup/PI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-6uwvwOVPYtegXTPwz2SEeQPC6OrKoFWZrH4Nx+ZVa5A=";
-+    hash = "sha256-rajYbfE98j/YqniUoV66LHh22PwEc6sWWJ/7bgGgGtA=";
-   };
- 
-   postPatch = ''
+Fixed in https://github.com/NixOS/nixpkgs/pull/532936
