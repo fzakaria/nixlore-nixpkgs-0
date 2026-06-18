@@ -1,50 +1,41 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireplumber: 0.5.14 -> 0.5.15
-Date: Thu, 18 Jun 2026 13:59:35 +0000
-Message-ID: <532992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireplumber: 0.5.14 -> 0.5.15
+Date: Thu, 18 Jun 2026 13:59:36 +0000
+Message-ID: <532992.patch.5920f555679a@nixpkgs.nixlore.dev>
+In-Reply-To: <532992@nixpkgs.nixlore.dev>
+References: <532992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532992/commits/5920f555679a3c64005793ff1c2b16a10c935af4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.5.14...0.5.15
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532992
-base-commit: 7139c17ef86025f035afea6acf2518f045d586db
+ pkgs/by-name/wi/wireplumber/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wireplumber/package.nix b/pkgs/by-name/wi/wireplumber/package.nix
+index 3eadcd1f53fc..3cf1eb7c3881 100644
+--- a/pkgs/by-name/wi/wireplumber/package.nix
++++ b/pkgs/by-name/wi/wireplumber/package.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wireplumber";
+-  version = "0.5.14";
++  version = "0.5.15";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "pipewire";
+     repo = "wireplumber";
+     tag = finalAttrs.version;
+-    hash = "sha256-Ap7vrkSxVQFzAJoBN8wWer4gOFc8iknN1A9KyRfdImc=";
++    hash = "sha256-28JrX8V23VpTe6GPI6g/JlN7412yJLMcwEre2Jv77qg=";
+   };
+ 
+   strictDeps = true;
