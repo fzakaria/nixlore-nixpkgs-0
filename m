@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] librewolf-unwrapped,librewolf-bin-unwrapped: add azahi to maintainers
-Date: Thu, 18 Jun 2026 17:41:14 +0000
-Message-ID: <533046.c4744615068@nixpkgs.nixlore.dev>
-In-Reply-To: <533046@nixpkgs.nixlore.dev>
-References: <533046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Thu, 18 Jun 2026 17:41:28 +0000
+Message-ID: <532778.c4744616656@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533046#issuecomment-4744615068
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-4744616656
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Could you also remove the warning then :)
+Should the hook be skipped if `unstable-` is found in the version?
