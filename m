@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: 4.31 -> 4.34
-Date: Thu, 18 Jun 2026 01:50:27 +0000
-Message-ID: <532850.patch.82eeb1316d27@nixpkgs.nixlore.dev>
-In-Reply-To: <532850@nixpkgs.nixlore.dev>
-References: <532850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-unused-workspace-deps: init at 0.1.0
+Date: Thu, 18 Jun 2026 01:52:20 +0000
+Message-ID: <532843.c4737126730@nixpkgs.nixlore.dev>
+In-Reply-To: <532843@nixpkgs.nixlore.dev>
+References: <532843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532850/commits/82eeb1316d27f1188a36ce1366c88e49eb7596f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532843#issuecomment-4737126730
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seaweedfs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index ee8bc2b23fd5..86a1e9121b4e 100644
---- a/pkgs/by-name/se/seaweedfs/package.nix
-+++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -9,7 +9,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "seaweedfs";
--  version = "4.31";
-+  version = "4.34";
- 
-   src = fetchFromGitHub {
-     owner = "seaweedfs";
-@@ -22,10 +22,10 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-       popd
-     '';
--    hash = "sha256-jhhLOjA+CXhtNyVHePT7dN3T5u5K3dHJj1gmxOh+RJU=";
-+    hash = "sha256-lKpNBdiynDEnqCujgDRFUXvyVops4Q5l6n9P/7pm8hc=";
-   };
- 
--  vendorHash = "sha256-eB5fkFDGOqw4q2iHe4acLfIx2/a1Ys1EmARGX/vIN84=";
-+  vendorHash = "sha256-MF8aLFKUFq0io7CL1EGZp+TUB2co/Hf0fwK2wZybx8Y=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 532843`
+Commit: [`133b31f132687d719fe36fbcb4392308991d03cb`](https://github.com/NixOS/nixpkgs/commit/133b31f132687d719fe36fbcb4392308991d03cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/133b31f132687d719fe36fbcb4392308991d03cb..pull/532843/head))
+Merge: [`33ba39c3e8607d03aa70c7e1e762c50d9e6cacf6`](https://github.com/NixOS/nixpkgs/commit/33ba39c3e8607d03aa70c7e1e762c50d9e6cacf6)
+
+Logs: https://github.com/ARizzo35/nixpkgs-review-gha/actions/runs/27731278766
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-unused-workspace-deps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-unused-workspace-deps
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- cargo-unused-workspace-deps
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- cargo-unused-workspace-deps
