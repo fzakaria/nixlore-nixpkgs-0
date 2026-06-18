@@ -1,37 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] geant4: 11.4.1 -> 11.4.2
-Date: Thu, 18 Jun 2026 08:19:13 +0000
-Message-ID: <532922.patch.adebb8c76981@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] gsoap: 2.8.142 -> 2.8.143
+Date: Thu, 18 Jun 2026 08:19:14 +0000
+Message-ID: <532922.patch.062f1780750b@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/adebb8c76981a1e6a03f2b52a9d19cc359b84369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/062f1780750ba5447ca4b57f3aac2317876b5bff
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/geant4/package.nix | 4 ++--
+ pkgs/by-name/gs/gsoap/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ge/geant4/package.nix b/pkgs/by-name/ge/geant4/package.nix
-index 7db3e4f88ccf..c710d89bdd19 100644
---- a/pkgs/by-name/ge/geant4/package.nix
-+++ b/pkgs/by-name/ge/geant4/package.nix
-@@ -38,12 +38,12 @@ let
+diff --git a/pkgs/by-name/gs/gsoap/package.nix b/pkgs/by-name/gs/gsoap/package.nix
+index 04aa2185bb39..5dc54e63a8d3 100644
+--- a/pkgs/by-name/gs/gsoap/package.nix
++++ b/pkgs/by-name/gs/gsoap/package.nix
+@@ -18,11 +18,11 @@ let
  in
- 
  stdenv.mkDerivation (finalAttrs: {
--  version = "11.4.1";
-+  version = "11.4.2";
-   pname = "geant4";
+   pname = "gsoap";
+-  version = "2.8.142";
++  version = "2.8.143";
  
    src = fetchurl {
-     url = "https://cern.ch/geant4-data/releases/geant4-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-HG3ymOw5hFlDgP/jRJ48I80jKZsX4QZz5pI7jmuNIBc=";
-+    hash = "sha256-VyDyu6aSECfiBq1PCgb5vMNIras2JA6LJ3EPIM4+lxo=";
+     url = "mirror://sourceforge/gsoap2/gsoap_${finalAttrs.version}.zip";
+-    hash = "sha256-bXGWvWWR7Cl3R0xoHjUbSjPrXC1kyeLmcnsATzMLN1I=";
++    hash = "sha256-tTgVhMvIWRB4szmtoVn7BgWGwOHkZmtotKOVjvLisek=";
    };
  
-   # Fix broken paths in a .pc
+   buildInputs = [
