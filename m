@@ -1,15 +1,15 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hedgedoc: 1.10.8 -> 1.11.0
-Date: Thu, 18 Jun 2026 23:55:56 +0000
-Message-ID: <533136.c4747079576@nixpkgs.nixlore.dev>
-In-Reply-To: <533136@nixpkgs.nixlore.dev>
-References: <533136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] qdl: 2.6 -> 2.7
+Date: Thu, 18 Jun 2026 23:59:06 +0000
+Message-ID: <533104.merged.1781827146@nixpkgs.nixlore.dev>
+In-Reply-To: <533104@nixpkgs.nixlore.dev>
+References: <533104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533136#issuecomment-4747079576
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533104
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deployed it already on multiple 26.05 systems and testes basic functionality.
+Merged into release-26.05 as 365854ec089d6498c50500ed585ca7afa8906433.
