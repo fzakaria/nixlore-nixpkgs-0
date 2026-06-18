@@ -1,51 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.pylamarzocco: migrate to finalAttrs
-Date: Thu, 18 Jun 2026 08:19:22 +0000
-Message-ID: <532922.patch.e7a1feb8bbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] monocypher: 4.0.2 -> 4.0.3
+Date: Thu, 18 Jun 2026 08:19:23 +0000
+Message-ID: <532922.patch.014c0541d627@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/e7a1feb8bbdee6df3b8e691011ba8fa16f930ebc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/014c0541d6273da314f7a8e4569438c9e147755e
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pylamarzocco/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/mo/monocypher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
-index 35baa445357e..8b437d940b47 100644
---- a/pkgs/development/python-modules/pylamarzocco/default.nix
-+++ b/pkgs/development/python-modules/pylamarzocco/default.nix
-@@ -14,7 +14,7 @@
-   syrupy,
- }:
+diff --git a/pkgs/by-name/mo/monocypher/package.nix b/pkgs/by-name/mo/monocypher/package.nix
+index f2df4a3d8770..c5b559f60aaf 100644
+--- a/pkgs/by-name/mo/monocypher/package.nix
++++ b/pkgs/by-name/mo/monocypher/package.nix
+@@ -6,11 +6,11 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pylamarzocco";
-   version = "2.3.0";
-   pyproject = true;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "zweckj";
-     repo = "pylamarzocco";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-DNlUdnJjaYUfz8X8UmzqjHwj+WGmRQZQGDkHUjrAJ7E=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "monocypher";
+-  version = "4.0.2";
++  version = "4.0.3";
+ 
+   src = fetchurl {
+     url = "https://monocypher.org/download/monocypher-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-ONBxeXOMDJBnfbo863p7hJa8/qdYuhpT6AP+0wrgh5w=";
++    hash = "sha256-jMm8NBpmJJAW25vXDpFC2NCu+ZRZc3RLGsBdvFXY7mY=";
    };
  
-@@ -48,8 +48,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library to interface with La Marzocco's cloud";
-     homepage = "https://github.com/zweckj/pylamarzocco";
--    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/${src.tag}";
-+    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   installFlags = [ "PREFIX=$(out)" ];
