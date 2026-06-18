@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] songrec: 0.7.3 -> 0.7.4
-Date: Thu, 18 Jun 2026 16:00:37 +0000
-Message-ID: <533000.merged.1781798437@nixpkgs.nixlore.dev>
-In-Reply-To: <533000@nixpkgs.nixlore.dev>
-References: <533000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] navidrome: 0.61.2 -> 0.62.0
+Date: Thu, 18 Jun 2026 16:00:56 +0000
+Message-ID: <532806.merged.1781798456@nixpkgs.nixlore.dev>
+In-Reply-To: <532806@nixpkgs.nixlore.dev>
+References: <532806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532806
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90c47aa5af7345c85d6b3e5b9069def04f427372.
+Merged into release-26.05 as a7c2f7c478c3e89cf3de193eb6594900ef699377.
