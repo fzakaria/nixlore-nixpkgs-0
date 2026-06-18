@@ -1,27 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
-Date: Thu, 18 Jun 2026 00:45:59 +0000
-Message-ID: <532778.rc3432322937@nixpkgs.nixlore.dev>
-In-Reply-To: <532778.rc3432088735@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev> <532778.rc3432088735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] tor-browser: 15.0.15 -> 15.0.16, mullvad-browser: 15.0.14 -> 15.0.16
+Date: Thu, 18 Jun 2026 00:46:38 +0000
+Message-ID: <532834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#discussion_r3432322937
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532834
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh b/pkgs/development/interpreters/python/hooks/python-metadata-check-hook.sh
-> @@ -0,0 +1,22 @@
-> [...]
-> +  # shellcheck disable=SC2154
-> +  pythonMetadataCheckOutput="$out"
-> +  if [[ -n "${python-}" ]]; then
-> +    echo "Using python specific output \$python for metadata check"
-> +    pythonMetadataCheckOutput=$python
-> +  fi
-> +  PYTHONPATH="$pythonMetadataCheckOutput/@pythonSitePackages@:$PYTHONPATH" \
-> +    @pythonInterpreter@ -c 'import sys; from importlib.metadata import version; assert version(sys.argv[1]) == sys.argv[2]' "$pname" "$version"
+Bot-based backport to `release-25.11`, triggered by a label in #532642.
 
-Using packaging wouldn't be super bad, since we already use it in python package set bootstrap.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532834
+base-commit: c79a49a1e70949330405bcfaed1b1b629b0f56c1
