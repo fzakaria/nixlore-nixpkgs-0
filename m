@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nfs-ganesha: 9.14 -> 9.16
-Date: Thu, 18 Jun 2026 12:13:37 +0000
-Message-ID: <532950.c4741816208@nixpkgs.nixlore.dev>
-In-Reply-To: <532950@nixpkgs.nixlore.dev>
-References: <532950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frida-tools: 14.9.0 -> 14.10.2
+Date: Thu, 18 Jun 2026 12:15:09 +0000
+Message-ID: <532718.c4741827494@nixpkgs.nixlore.dev>
+In-Reply-To: <532718@nixpkgs.nixlore.dev>
+References: <532718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532950#issuecomment-4741816208
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532718#issuecomment-4741827494
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseedes https://github.com/NixOS/nixpkgs/pull/529658
+@NixOS/nixpkgs-merge-bot merge
