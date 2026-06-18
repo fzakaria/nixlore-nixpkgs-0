@@ -1,36 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] gsoap: 2.8.142 -> 2.8.143
-Date: Thu, 18 Jun 2026 08:19:14 +0000
-Message-ID: <532922.patch.062f1780750b@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] seaweedfs: 4.31 -> 4.34
+Date: Thu, 18 Jun 2026 08:19:15 +0000
+Message-ID: <532922.patch.82eeb1316d27@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/062f1780750ba5447ca4b57f3aac2317876b5bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/82eeb1316d27f1188a36ce1366c88e49eb7596f4
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gs/gsoap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/seaweedfs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gsoap/package.nix b/pkgs/by-name/gs/gsoap/package.nix
-index 04aa2185bb39..5dc54e63a8d3 100644
---- a/pkgs/by-name/gs/gsoap/package.nix
-+++ b/pkgs/by-name/gs/gsoap/package.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gsoap";
--  version = "2.8.142";
-+  version = "2.8.143";
+diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
+index ee8bc2b23fd5..86a1e9121b4e 100644
+--- a/pkgs/by-name/se/seaweedfs/package.nix
++++ b/pkgs/by-name/se/seaweedfs/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "seaweedfs";
+-  version = "4.31";
++  version = "4.34";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/gsoap2/gsoap_${finalAttrs.version}.zip";
--    hash = "sha256-bXGWvWWR7Cl3R0xoHjUbSjPrXC1kyeLmcnsATzMLN1I=";
-+    hash = "sha256-tTgVhMvIWRB4szmtoVn7BgWGwOHkZmtotKOVjvLisek=";
+   src = fetchFromGitHub {
+     owner = "seaweedfs";
+@@ -22,10 +22,10 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+       popd
+     '';
+-    hash = "sha256-jhhLOjA+CXhtNyVHePT7dN3T5u5K3dHJj1gmxOh+RJU=";
++    hash = "sha256-lKpNBdiynDEnqCujgDRFUXvyVops4Q5l6n9P/7pm8hc=";
    };
  
-   buildInputs = [
+-  vendorHash = "sha256-eB5fkFDGOqw4q2iHe4acLfIx2/a1Ys1EmARGX/vIN84=";
++  vendorHash = "sha256-MF8aLFKUFq0io7CL1EGZp+TUB2co/Hf0fwK2wZybx8Y=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
