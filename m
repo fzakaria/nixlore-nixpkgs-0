@@ -1,23 +1,21 @@
-From: "CameronCandau" <CameronCandau@users.noreply.github.com>
+From: "smaeul" <smaeul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Thu, 18 Jun 2026 00:57:39 +0000
-Message-ID: <530138.c4736855178@nixpkgs.nixlore.dev>
-In-Reply-To: <530138@nixpkgs.nixlore.dev>
-References: <530138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: trigger device readiness
+Date: Thu, 18 Jun 2026 02:56:14 +0000
+Message-ID: <530286.rc3432691714@nixpkgs.nixlore.dev>
+In-Reply-To: <530286.patch.a8f871c14831@nixpkgs.nixlore.dev>
+References: <530286@nixpkgs.nixlore.dev> <530286.patch.a8f871c14831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#issuecomment-4736855178
-X-GitHub-Login: CameronCandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530286#discussion_r3432691714
+X-GitHub-Login: smaeul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PhiliPdB 
-> Unfortunately running `nixpkgs-review` runs into the following error for me:
-> ...
-> So I cannot build the package?!
-> Ran it multiple times and the output hash does not seem stable for me for some reason :/
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -329,6 +334,7 @@ in
+>                    )
+>                  } ${sw.device} ${sw.deviceName}
+>                  mkswap ${sw.realDevice}
 
-Thanks for flagging this -- I tried to reproduce this again locally both via nixpkgs-review and by directly rebuilding the old proton-drive-cli.node_modules fixed-output derivation from the 0.4.2 revision. 
-
-Both succeeded on my end with the earlier 0.4.2 commit, as well as with the most recent commit. If you're able to share the exact command or any other details around how it failed, I'm happy to keep investigating.
+We should probably also change this to `${config.boot.systemd.package}/lib/systemd/systemd-makefs swap ${sw.realDevice}` for correctneess, as done in https://github.com/systemd/systemd/pull/15836, even if this alone doesn't fix the issue.
