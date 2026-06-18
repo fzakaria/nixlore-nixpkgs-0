@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yaramod: 4.7.1 -> 4.8.0
+Subject: Re: [PATCH 0/1] python3Packages.xmpppy: 0.7.3 -> 0.7.4
 Date: Thu, 18 Jun 2026 18:29:29 +0000
-Message-ID: <532884.merged.1781807369@nixpkgs.nixlore.dev>
-In-Reply-To: <532884@nixpkgs.nixlore.dev>
-References: <532884@nixpkgs.nixlore.dev>
+Message-ID: <532890.merged.1781807369@nixpkgs.nixlore.dev>
+In-Reply-To: <532890@nixpkgs.nixlore.dev>
+References: <532890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0faba19f9b9b5650da12466ff44038bfc0845292.
+Merged into master as f1ea7007358b0408255f3865467f90efd89ed361.
