@@ -1,29 +1,26 @@
 From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ceph: 20.2.1 -> 20.2.2
-Date: Thu, 18 Jun 2026 01:01:59 +0000
-Message-ID: <532516.rc3432366169@nixpkgs.nixlore.dev>
-In-Reply-To: <532516.patch.2797ddb1f3c2@nixpkgs.nixlore.dev>
-References: <532516@nixpkgs.nixlore.dev> <532516.patch.2797ddb1f3c2@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 01:21:07 +0000
+Message-ID: <532516.r4520733641@nixpkgs.nixlore.dev>
+In-Reply-To: <532516@nixpkgs.nixlore.dev>
+References: <532516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#discussion_r3432366169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#pullrequestreview-4520733641
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-> @@ -481,6 +481,15 @@ in
-> [...]
-> +        # (`log_to_file = true`, `log_file = /var/log/ceph/$cluster-$name.log`).
-> +        # The daemons run as the unprivileged `ceph` user under
-> +        # `ProtectSystem=full` and cannot create this directory themselves, and
-> +        # Ceph silently discards its logs if the directory is missing; it does
-> +        # not even warn; the `::open()` failure in `Log::reopen_log_file()` is
-> +        # ignored, see https://github.com/ceph/ceph/blob/v20.2.1/src/log/Log.cc#L165-L174.
-> +        # Create the directory so logging works out of the box.
-> +        "/var/log/ceph".d = defaultConfig;
+Approved.
 
-I always get a weird feeling whenever something might be logging without logrotate or friends being around.
-Not a blocker by all means.
-However, if we have a way of making everything log to *journald* in some way we should probably do that.
+Eyeballing it; LGTM.
+I didn't check the tests yet as I don't have the capacity to do so rn, but in the end those are tests, if I have any issues with them I can always bring it up later.
+Either way, thank you very much for those (and the other changes)!
+
+I did kick off [an eval of my current fleet with this PR](https://hydra.cloud.bsocat.net/eval/1137803), and will see if I get to rolling this out on at least some of my hosts tomorrow-ish.
+You can either wait until then, or merge early at your discretion [if the package builds succeed in that eval](https://hydra.cloud.bsocat.net/build/1138482).
+I did build *ceph.src* locally, so at the very least the tarball hash should be alright, plus it's first going to unstable anyway.
+Before backporting this I'd like to have at least one of my clusters upgraded first.
+
+Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>
