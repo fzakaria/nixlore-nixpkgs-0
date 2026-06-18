@@ -1,30 +1,15 @@
-From: "Moraxyc" <i@qaq.li>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] roadrunner: add myself as maintainer
-Date: Thu, 18 Jun 2026 16:39:18 +0000
-Message-ID: <533021.patch.728a0645abef@nixpkgs.nixlore.dev>
-In-Reply-To: <533021@nixpkgs.nixlore.dev>
-References: <533021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update daskladas email
+Date: Thu, 18 Jun 2026 16:39:25 +0000
+Message-ID: <533011.merged.1781800765@nixpkgs.nixlore.dev>
+In-Reply-To: <533011@nixpkgs.nixlore.dev>
+References: <533011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533021/commits/728a0645abef307ced95a452d9ffd96d80a98035
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533011
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roadrunner/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ro/roadrunner/package.nix b/pkgs/by-name/ro/roadrunner/package.nix
-index 9df0b8e6c3fd..bd387347db8f 100644
---- a/pkgs/by-name/ro/roadrunner/package.nix
-+++ b/pkgs/by-name/ro/roadrunner/package.nix
-@@ -53,6 +53,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://roadrunner.dev";
-     license = lib.licenses.mit;
-     mainProgram = "rr";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ moraxyc ];
-   };
- })
+Merged into master as b4fd8389c8341198d594b80b647b85114fc059dd.
