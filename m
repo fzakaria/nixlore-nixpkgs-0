@@ -1,38 +1,19 @@
-From: "Nikita Shyrei" <nikitas2209@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] - bump
-Date: Thu, 18 Jun 2026 11:39:48 +0000
-Message-ID: <532951.patch.ec817a621ef0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump shaders-slang to a newer version
+Date: Thu, 18 Jun 2026 11:40:23 +0000
+Message-ID: <532951.r4524512505@nixpkgs.nixlore.dev>
 In-Reply-To: <532951@nixpkgs.nixlore.dev>
 References: <532951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532951/commits/ec817a621ef0f8535e1befad0f379c5ae1df5bca
-X-GitHub-Login: nshyrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532951#pullrequestreview-4524512505
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shader-slang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-index 88aaebb9c168..155bca576695 100644
---- a/pkgs/by-name/sh/shader-slang/package.nix
-+++ b/pkgs/by-name/sh/shader-slang/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shader-slang";
--  version = "2026.5.2";
-+  version = "2026.11";
- 
-   src = fetchFromGitHub {
-     owner = "shader-slang";
-     repo = "slang";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kx1g7GrUX8ZPg/HGS6SpRYat/YLTJejxCM2UgcUkDgo=";
-+    hash = "sha256-PnqnTd6ccOK6WWCEdan0l6NFy/0Iv0nIbfk3oywTQZU=";
-     fetchSubmodules = true;
-   };
- 
+The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
+
+Please target `master` instead.
