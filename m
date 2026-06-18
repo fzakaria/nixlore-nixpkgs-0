@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cesarandreu" <cesarandreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-containerregistry: 0.21.6 -> 0.21.9
-Date: Thu, 18 Jun 2026 01:37:49 +0000
-Message-ID: <532848.patch.5e780a7986aa@nixpkgs.nixlore.dev>
-In-Reply-To: <532848@nixpkgs.nixlore.dev>
-References: <532848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacreader: use libarchive decompression backend for RAR5 support
+Date: Thu, 18 Jun 2026 01:38:37 +0000
+Message-ID: <532829.c4737068225@nixpkgs.nixlore.dev>
+In-Reply-To: <532829@nixpkgs.nixlore.dev>
+References: <532829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532848/commits/5e780a7986aa40745eff29a1eb29e2e0ff6966c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532829#issuecomment-4737068225
+X-GitHub-Login: cesarandreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-containerregistry/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I ran the following commands and verified that it still works with the RAR 5 compressed .cbr comic file I used to test.
 
-diff --git a/pkgs/by-name/go/go-containerregistry/package.nix b/pkgs/by-name/go/go-containerregistry/package.nix
-index 6180f3daf5ee..f4044e149338 100644
---- a/pkgs/by-name/go/go-containerregistry/package.nix
-+++ b/pkgs/by-name/go/go-containerregistry/package.nix
-@@ -15,13 +15,13 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "go-containerregistry";
--  version = "0.21.6";
-+  version = "0.21.9";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "go-containerregistry";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-qqtcvpxqvOG+zVGse5vCdxaA8tgH3WrKjfLUTRLxA7s=";
-+    sha256 = "sha256-D4N8ONuhoajYwb0SOtvwbrxI/st86KI4YXd9X1moKKQ=";
-   };
-   vendorHash = null;
- 
+```sh
+$ nix-shell -p nixpkgs-review --run 'nixpkgs-review pr 532829'
+$ ./results/yacreader-x86_64-linux/bin/YACReader ~/Downloads/comic.cbr
+```
+
+With this I think I've completed everything that I'm able to do.
