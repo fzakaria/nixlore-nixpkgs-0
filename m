@@ -1,32 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.6.0 -> 4.6.1
-Date: Thu, 18 Jun 2026 10:38:32 +0000
-Message-ID: <532931.c4741111514@nixpkgs.nixlore.dev>
-In-Reply-To: <532931@nixpkgs.nixlore.dev>
-References: <532931@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnome-control-center
+Date: Thu, 18 Jun 2026 10:38:38 +0000
+Message-ID: <532819.c4741112146@nixpkgs.nixlore.dev>
+In-Reply-To: <532819@nixpkgs.nixlore.dev>
+References: <532819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532931#issuecomment-4741111514
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4741112146
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+> Builds fine locally on commit [7890ba0](https://github.com/NixOS/nixpkgs/commit/7890ba0a99c064446fe2178ef2f8e3abdf6ec42a), let's see if the next hydra cycle build works.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
+Build still fails on my system, with the latest of `nixos-unstable-small` as of the time of writing this. The next build (ID 331650742) is scheduled to be built soon, so, let us indeed wait and see. I sure hope this is not one of those "broken only on my system" kind of deal…
 
-:heavy_check_mark: Enabled Auto Merge (#306934)
-
-> [!TIP]
-> Sometimes GitHub gets stuck after enabling Auto Merge. In this case, leaving another approval should trigger the merge.
+Edit: I built https://hydra.nixos.org/build/331650742 on a few machines, the error does indeed occur. We should see it happen or be resolved in Hydra within the coming cycle.
