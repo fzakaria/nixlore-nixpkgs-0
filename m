@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.6.6 -> 1.6.7
-Date: Thu, 18 Jun 2026 13:30:40 +0000
-Message-ID: <532976.merged.1781789440@nixpkgs.nixlore.dev>
-In-Reply-To: <532976@nixpkgs.nixlore.dev>
-References: <532976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llhttp: 9.4.1 -> 9.4.2
+Date: Thu, 18 Jun 2026 13:32:17 +0000
+Message-ID: <532974.merged.1781789537@nixpkgs.nixlore.dev>
+In-Reply-To: <532974@nixpkgs.nixlore.dev>
+References: <532974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532976
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532974
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as efb9f67eab9e83a90068741c3c48c248a3229c74.
+Merged into staging as b9e6ddf021aaf96d1889baea775590e568ec689c.
