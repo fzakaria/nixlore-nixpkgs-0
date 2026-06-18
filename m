@@ -1,15 +1,15 @@
-From: "galderz" <galderz@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus-spawn: init at 0.2.7
-Date: Thu, 18 Jun 2026 12:10:37 +0000
-Message-ID: <532955.c4741794092@nixpkgs.nixlore.dev>
-In-Reply-To: <532955@nixpkgs.nixlore.dev>
-References: <532955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: 9.14 -> 9.16
+Date: Thu, 18 Jun 2026 12:13:37 +0000
+Message-ID: <532950.c4741816208@nixpkgs.nixlore.dev>
+In-Reply-To: <532950@nixpkgs.nixlore.dev>
+References: <532950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532955#issuecomment-4741794092
-X-GitHub-Login: galderz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532950#issuecomment-4741816208
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm looking at the nixpkgs-vet and treefmt failures.
+Superseedes https://github.com/NixOS/nixpkgs/pull/529658
