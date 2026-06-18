@@ -1,33 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vala_0_56: 0.56.18 -> 0.56.19
-Date: Thu, 18 Jun 2026 12:32:20 +0000
-Message-ID: <532962.patch.4695fb122c48@nixpkgs.nixlore.dev>
-In-Reply-To: <532962@nixpkgs.nixlore.dev>
-References: <532962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.5.2 -> 2026.11
+Date: Thu, 18 Jun 2026 12:35:20 +0000
+Message-ID: <532953.c4741978878@nixpkgs.nixlore.dev>
+In-Reply-To: <532953@nixpkgs.nixlore.dev>
+References: <532953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532962/commits/4695fb122c48d7e30fa52cc5bcb7a6fcc5444ded
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532953#issuecomment-4741978878
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+According to Claude:
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 47d32565ac18..17847cb1ae04 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -127,8 +127,8 @@ let
- in
- rec {
-   vala_0_56 = generic {
--    version = "0.56.18";
--    hash = "sha256-8q/+fUCrY9uOe57MP2vcnC/H4xNMhP8teV9IL+kmo4I=";
-+    version = "0.56.19";
-+    hash = "sha256-WtfLv8wN5htAPWeXye9gRVv769jhYq7DO1sLCXrfudU=";
-   };
- 
-   vala = vala_0_56;
+- The update failures are because v2026.7 started fetching DXC in the build, initially only for Windows and `x86_64-linux`: shader-slang/slang#10684
+
+- The reason this particular PR gets a different failure message is because v2026.11 started trying to build DXC from source instead of just fetching a prebuilt binary: shader-slang/slang#10935
+
+- The reason Darwin builds fail too is because v2026.11 also enabled DXC source builds for macOS: shader-slang/slang#11461
+
+- And so the `aarch64-linux` build still succeeds because those three changes were gated to not apply to it.
