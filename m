@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switchfin: 0.9.0 -> 0.9.1
-Date: Thu, 18 Jun 2026 13:05:58 +0000
-Message-ID: <532938.merged.1781787958@nixpkgs.nixlore.dev>
-In-Reply-To: <532938@nixpkgs.nixlore.dev>
-References: <532938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pretalx: exclude SC1091 for pretalx-manage
+Date: Thu, 18 Jun 2026 13:07:31 +0000
+Message-ID: <532970.merged.1781788051@nixpkgs.nixlore.dev>
+In-Reply-To: <532970@nixpkgs.nixlore.dev>
+References: <532970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532938
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532970
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c071621be586f74324b807848856db30ee114ee.
+Merged into master as e92fe04c4768b3bbafdc6a8a01194c90e323b5d5.
