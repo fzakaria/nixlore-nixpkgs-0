@@ -1,56 +1,48 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] perlPackages.ConvertPEM: init at 0.13
-Date: Thu, 18 Jun 2026 15:56:10 +0000
-Message-ID: <533010.patch.f098e09528a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] perlPackages.CryptDSA: 1.17 -> 1.21
+Date: Thu, 18 Jun 2026 15:56:11 +0000
+Message-ID: <533010.patch.e86a4b4e4485@nixpkgs.nixlore.dev>
 In-Reply-To: <533010@nixpkgs.nixlore.dev>
 References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/f098e09528a436b2119e1bdee879d12079b8567f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/e86a4b4e44855be1d7c7ba081f2d057c98ebb928
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency of Crypt::DSA.
+Fixes CVE-2026-8700, CVE-2026-8704, CVE-2026-12205.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ pkgs/top-level/perl-packages.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index cd6006e5ae3e..fd990d8864f3 100644
+index fd990d8864f3..e5e0a4bd728c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6395,6 +6395,29 @@ with self;
-     };
-   };
+@@ -7098,14 +7098,17 @@ with self;
  
-+  ConvertPEM = buildPerlPackage {
-+    pname = "Convert-PEM";
-+    version = "0.13";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Convert-PEM-0.13.tar.gz";
-+      hash = "sha256-eZ+jLCcAgfTmKSsN31GAlScQqKS+Ey6Qe9oxdqe9HCM=";
-+    };
-+    buildInputs = [ TestException ];
-+    propagatedBuildInputs = [
-+      ClassErrorHandler
+   CryptDSA = buildPerlPackage {
+     pname = "Crypt-DSA";
+-    version = "1.17";
++    version = "1.21";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/A/AD/ADAMK/Crypt-DSA-1.17.tar.gz";
+-      hash = "sha256-0bhYX2v3RvduXcXaNkHTJe1la8Ll80S1RRS1XDEAmgM=";
++      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-DSA-1.21.tar.gz";
++      hash = "sha256-pGIB6DkOi6O75RER12SJ8x2v2g9qYLCrkxndUr0rMrA=";
+     };
+     propagatedBuildInputs = [
 +      ConvertASN1
-+      CryptDESEDE3
-+      CryptX
-+    ];
-+    meta = {
-+      description = "Read/write encrypted ASN.1 PEM files";
-+      license = with lib.licenses; [
-+        artistic1
-+        gpl1Plus
-+      ];
-+    };
-+  };
-+
-   ConvertUU = buildPerlPackage {
-     pname = "Convert-UU";
-     version = "0.5201";
++      ConvertPEM
++      CryptSysRandom
++      CryptURandom
+       DataBuffer
+-      DigestSHA1
+       FileWhich
+     ];
+     meta = {
