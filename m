@@ -1,33 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.gitlab.gitlab-workflow: 6.81.0 -> 6.83.2
-Date: Thu, 18 Jun 2026 21:55:50 +0000
-Message-ID: <533117.patch.45bafeb4eae3@nixpkgs.nixlore.dev>
-In-Reply-To: <533117@nixpkgs.nixlore.dev>
-References: <533117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 3.3.6 -> 3.4.4
+Date: Thu, 18 Jun 2026 21:59:35 +0000
+Message-ID: <533109.c4746463836@nixpkgs.nixlore.dev>
+In-Reply-To: <533109@nixpkgs.nixlore.dev>
+References: <533109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533117/commits/45bafeb4eae3e442dcc209cbeeb48bd33782b491
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533109#issuecomment-4746463836
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6c2dd8cac9d9..86d623c969d8 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2015,8 +2015,8 @@ let
-         mktplcRef = {
-           name = "gitlab-workflow";
-           publisher = "gitlab";
--          version = "6.81.0";
--          hash = "sha256-0IN00IpgON/2nNl5/eQn+KABNtmG2ymVULOBPvi2dYA=";
-+          version = "6.83.2";
-+          hash = "sha256-IsiK3A+aVlYKnTSkgeTz4ZZc1rXiYCKDXPVrJsnSFRk=";
-         };
-         meta = {
-           description = "GitLab extension for Visual Studio Code";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533109`
+Commit: [`7a5c73cbd046a3e81bb00bebd979eee540af7d2b`](https://github.com/NixOS/nixpkgs/commit/7a5c73cbd046a3e81bb00bebd979eee540af7d2b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a5c73cbd046a3e81bb00bebd979eee540af7d2b..pull/533109/head))
+Merge: [`a2a80f09af806560903da87321564940e102d64d`](https://github.com/NixOS/nixpkgs/commit/a2a80f09af806560903da87321564940e102d64d)
+
+Triggered by @FKouhai (24593008)
+Logs: https://github.com/FKouhai/nixpkgs-review-gha/actions/runs/27790978586/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- argocd
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- argocd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- argocd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- argocd
