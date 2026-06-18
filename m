@@ -1,51 +1,40 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] perlPackages.CryptPBKDF2: 0.161520 -> 0.261630
-Date: Thu, 18 Jun 2026 15:56:01 +0000
-Message-ID: <533010.patch.f1ec9089c393@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] perlPackages.ExtUtilsHelpers: 0.026 -> 0.028
+Date: Thu, 18 Jun 2026 15:56:02 +0000
+Message-ID: <533010.patch.32536524aff1@nixpkgs.nixlore.dev>
 In-Reply-To: <533010@nixpkgs.nixlore.dev>
 References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/f1ec9089c3939acbba18a7e3c1650eff87cdf9c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/32536524aff1b490a54ec6d4e60c89f6f2252423
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2017-20240, CVE-2026-9638, CVE-2026-9641.
+Required by ExtUtils::Builder.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 68c949be39ae..0f46b4433bae 100644
+index 0f46b4433bae..c61855502a35 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7725,15 +7725,19 @@ with self;
-     };
-   };
+@@ -12662,10 +12662,10 @@ with self;
  
--  CryptPBKDF2 = buildPerlPackage {
-+  CryptPBKDF2 = buildPerlModule {
-     pname = "Crypt-PBKDF2";
--    version = "0.161520";
-+    version = "0.261630";
+   ExtUtilsHelpers = buildPerlPackage {
+     pname = "ExtUtils-Helpers";
+-    version = "0.026";
++    version = "0.028";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AR/ARODLAND/Crypt-PBKDF2-0.161520.tar.gz";
--      hash = "sha256-l9+nmjCaCG4YSk5hBH+KEP+z2wUQJefSIqJfGRMLpBc=";
-+      url = "mirror://cpan/authors/id/A/AR/ARODLAND/Crypt-PBKDF2-0.261630.tar.gz";
-+      hash = "sha256-GHVxiWOJMrMJs0xFu4EKo+SFbj7VgBAAF9reZXk/RsA=";
+-      url = "mirror://cpan/authors/id/L/LE/LEONT/ExtUtils-Helpers-0.026.tar.gz";
+-      hash = "sha256-3pAbZ5CkVXz07JCBSeA1eDsSW/EV65ZA/rG8HCTDNBY=";
++      url = "mirror://cpan/authors/id/L/LE/LEONT/ExtUtils-Helpers-0.028.tar.gz";
++      hash = "sha256-yFdIdczgc+fcU0WnsG1QLlIETWiJT5FgID/KqzeVFP4=";
      };
--    buildInputs = [ TestFatal ];
-+    buildInputs = [
-+      ModuleBuildTiny
-+      TestFatal
-+    ];
-     propagatedBuildInputs = [
-+      CryptURandom
-       DigestHMAC
-       DigestSHA3
-       Moo
+     meta = {
+       description = "Various portability utilities for module builders";
