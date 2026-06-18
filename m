@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_24: 24.16.0 -> 24.17.0
-Date: Thu, 18 Jun 2026 06:49:18 +0000
-Message-ID: <532877.merged.1781765358@nixpkgs.nixlore.dev>
-In-Reply-To: <532877@nixpkgs.nixlore.dev>
-References: <532877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gs1200-exporter: 2.11.12 -> 2.11.13
+Date: Thu, 18 Jun 2026 06:50:21 +0000
+Message-ID: <532759.r4522365046@nixpkgs.nixlore.dev>
+In-Reply-To: <532759@nixpkgs.nixlore.dev>
+References: <532759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532877
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532759#pullrequestreview-4522365046
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a50aff47abc9ad31089c3fbc4e7ac2ce3e69a560.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
