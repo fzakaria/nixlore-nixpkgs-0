@@ -1,15 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.39.3 -> 0.39.4
-Date: Thu, 18 Jun 2026 22:44:10 +0000
-Message-ID: <533124.c4746733329@nixpkgs.nixlore.dev>
-In-Reply-To: <533124@nixpkgs.nixlore.dev>
-References: <533124@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_skim:_4.0.0_=E2=86=92_?= =?utf-8?q?4.7.0?=
+Date: Thu, 18 Jun 2026 22:45:13 +0000
+Message-ID: <533129.r4528982893@nixpkgs.nixlore.dev>
+In-Reply-To: <533129@nixpkgs.nixlore.dev>
+References: <533129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533124#issuecomment-4746733329
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533129#pullrequestreview-4528982893
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: unclechu <unclechu@users.noreply.github.com>
