@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lilv: 0.26.4 -> 0.28.0
-Date: Thu, 18 Jun 2026 16:58:16 +0000
-Message-ID: <530621.merged.1781801896@nixpkgs.nixlore.dev>
-In-Reply-To: <530621@nixpkgs.nixlore.dev>
-References: <530621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
+Date: Thu, 18 Jun 2026 17:37:02 +0000
+Message-ID: <531055.merged.1781804222@nixpkgs.nixlore.dev>
+In-Reply-To: <531055@nixpkgs.nixlore.dev>
+References: <531055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530621
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531055
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 38c07a6a26f3ec22315b4e675cd6f587d70fee7d.
+Merged into master as 3fec6ae5a8f0ca8fd1b7b5c502d561f3d6b58c82.
