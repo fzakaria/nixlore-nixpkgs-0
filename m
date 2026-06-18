@@ -1,17 +1,15 @@
-From: "Ocramius" <Ocramius@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] huenicorn: init at 1.0.11
-Date: Thu, 11 Jun 2026 08:50:01 +0000
-Message-ID: <432136.c4678819714@nixpkgs.nixlore.dev>
-In-Reply-To: <432136@nixpkgs.nixlore.dev>
-References: <432136@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.pam.services: fprintd fingerprint authentication fails after suspend/resume due to stale PAM sessions in screen locker
+Date: Thu, 18 Jun 2026 13:10:18 +0000
+Message-ID: <432276.c4742252764@nixpkgs.nixlore.dev>
+In-Reply-To: <432276@nixpkgs.nixlore.dev>
+References: <432276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/432136#issuecomment-4678819714
-X-GitHub-Login: Ocramius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/432276#issuecomment-4742252764
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heads up: `1.0.12` was released, but won't build without internet connection.
-
-Tracking this here: https://gitlab.com/openjowelsofts/huenicorn/-/work_items/48
+@wvhulle thank you for the fork! I vibe stole the patch. https://github.com/mio-19/config-public/blob/93cba7bf3a732e8b808984537f06cf9d4a8c3ec6/nixos/fprint-fix.patch
