@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
-Date: Thu, 18 Jun 2026 17:38:55 +0000
-Message-ID: <531055.c4744597203@nixpkgs.nixlore.dev>
-In-Reply-To: <531055@nixpkgs.nixlore.dev>
-References: <531055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove cmars
+Date: Thu, 18 Jun 2026 18:14:19 +0000
+Message-ID: <530735.r4527485618@nixpkgs.nixlore.dev>
+In-Reply-To: <530735@nixpkgs.nixlore.dev>
+References: <530735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531055#issuecomment-4744597203
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530735#pullrequestreview-4527485618
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533045
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
