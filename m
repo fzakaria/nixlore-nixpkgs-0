@@ -1,30 +1,60 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] folly: disable flaky AsyncFileWriter.discard test
-Date: Thu, 18 Jun 2026 08:18:53 +0000
-Message-ID: <532922.patch.47856f732338@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] renovate: 43.150.1 -> 43.214.1
+Date: Thu, 18 Jun 2026 08:18:54 +0000
+Message-ID: <532922.patch.db1d26e69338@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/47856f732338aef177fe58b9487ed7d4c54ce2e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/db1d26e6933855eb536fd07767524b43fce586c3
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fo/folly/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/re/renovate/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 9a956c41eeb0..61654fc99c7b 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -174,6 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "singleton_thread_local_test.SingletonThreadLocalDeathTest.Overload"
+diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
+index 8c2dd9008831..9f41bfb92f9c 100644
+--- a/pkgs/by-name/re/renovate/package.nix
++++ b/pkgs/by-name/re/renovate/package.nix
+@@ -20,13 +20,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "renovate";
+-  version = "43.150.1";
++  version = "43.214.1";
  
-     # very strict timing constraints, will fail under load
-+    "logging_async_file_writer_test.AsyncFileWriter.discard"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.CancelTimeout"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DefaultTimeout"
-     "io_async_hh_wheel_timer_test.HHWheelTimerTest.DeleteWheelInTimeout"
+   src = fetchFromGitHub {
+     owner = "renovatebot";
+     repo = "renovate";
+     tag = finalAttrs.version;
+-    hash = "sha256-yCkwlPf6jLM906U7BdY1h5IcaOSe6aureYIKXQk+re0=";
++    hash = "sha256-S5ixP4Dp/YDv23kE5lvmp/Px6GrF9B6/wwSiKUwVWhA=";
+   };
+ 
+   postPatch = ''
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-ldxhP+I455PEfBrkJIlHudNvAsI4EN34ZkQXMBciOo4=";
++    hash = "sha256-A8aL5ZF0tFKi0uCXxOQMzxByAIVyt76wnLvolFVYKuI=";
+   };
+ 
+   env.COREPACK_ENABLE_STRICT = 0;
+@@ -81,12 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     popd
+ 
+-    pushd node_modules/.pnpm/better-sqlite3*/node_modules/better-sqlite3
+-    npm run build-release
+-    rm -rf build/Release/{obj.target,sqlite3.a,.deps} deps
+-
+-    popd
+-
+     runHook postBuild
+   '';
+ 
