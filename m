@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] {python3Packages.,}sphinx-gallery: init at 0.21.0
-Date: Thu, 18 Jun 2026 11:16:30 +0000
-Message-ID: <532949.patch.0555d189a32e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.sigima: init at 1.1.4
+Date: Thu, 18 Jun 2026 11:16:31 +0000
+Message-ID: <532949.patch.57d8b012ec5e@nixpkgs.nixlore.dev>
 In-Reply-To: <532949@nixpkgs.nixlore.dev>
 References: <532949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/0555d189a32eac7f86121bfd06ac64be1e81dc87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/57d8b012ec5e0ee08afba125258768fe9ee484d9
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,17 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- pkgs/by-name/sp/sphinx-gallery/package.nix    |   3 +
- .../python-modules/sphinx-gallery/default.nix | 134 ++++++++++++++++++
+ .../python-modules/sigima/default.nix         | 137 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 139 insertions(+)
- create mode 100644 pkgs/by-name/sp/sphinx-gallery/package.nix
- create mode 100644 pkgs/development/python-modules/sphinx-gallery/default.nix
+ 2 files changed, 139 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sigima/default.nix
 
-diff --git a/pkgs/by-name/sp/sphinx-gallery/package.nix b/pkgs/by-name/sp/sphinx-gallery/package.nix
+diff --git a/pkgs/development/python-modules/sigima/default.nix b/pkgs/development/python-modules/sigima/default.nix
 new file mode 100644
-index 000000000000..1558af239da3
+index 000000000000..234d3967c616
 --- /dev/null
-+++ b/pkgs/by-name/sp/sphinx-gallery/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.sphinx-gallery
-diff --git a/pkgs/development/python-modules/sphinx-gallery/default.nix b/pkgs/development/python-modules/sphinx-gallery/default.nix
-new file mode 100644
-index 000000000000..67dcad4afd97
---- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-gallery/default.nix
-@@ -0,0 +1,134 @@
++++ b/pkgs/development/python-modules/sigima/default.nix
+@@ -0,0 +1,137 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -43,143 +32,146 @@ index 000000000000..67dcad4afd97
 +
 +  # build-system
 +  setuptools,
-+  setuptools-scm,
 +
 +  # dependencies
-+  pillow,
-+  sphinx,
-+
-+  # optional-dependencies
-+  absl-py,
-+  graphviz,
-+  intersphinx-registry,
-+  ipython,
-+  joblib,
-+  jupyterlite-sphinx,
-+  lxml,
-+  matplotlib,
-+  mypy,
++  guidata,
++  makefun,
 +  numpy,
 +  packaging,
-+  plotly,
++  pandas,
++  pywavelets,
++  scikit-image,
++  scipy,
++  typing-extensions,
++
++  # optional-dependencies
++  babel,
++  build,
++  coverage,
++  pre-commit,
++  pylint,
++  ruff,
++  wheel,
++  matplotlib,
++  myst-nb,
++  myst-parser,
++  opencv-python-headless,
++  plotpy,
 +  pydata-sphinx-theme,
-+  pytest,
-+  pytest-cov,
-+  seaborn,
++  pyqt5,
++  qtpy,
++  sphinx,
++  sphinx-copybutton,
 +  sphinx-design,
-+  statsmodels,
-+  types-docutils,
-+  types-pillow,
-+  memory-profiler,
++  sphinx-gallery,
++  sphinx-intl,
++  pytest,
++  pytest-xvfb,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sphinx-gallery";
-+  version = "0.21.0";
++  pname = "sigima";
++  version = "1.1.4";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sphinx-gallery";
-+    repo = "sphinx-gallery";
++    owner = "DataLab-Platform";
++    repo = "Sigima";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eWU2xNnguyXi2AZ/PpBp0Pv3IsgL9wQMyPuQpNbn9cY=";
++    hash = "sha256-AQrUn/WgWZ5W9Lrg4TJjerEZvGDH1wKL2WbeP3sGjrE=";
 +  };
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
 +  ];
 +
 +  dependencies = [
-+    pillow
-+    sphinx
++    guidata
++    makefun
++    numpy
++    packaging
++    pandas
++    pywavelets
++    scikit-image
++    scipy
++    typing-extensions
 +  ];
 +
 +  optional-dependencies = {
-+    animations = [
-+      #sphinxcontrib-video
-+    ];
 +    dev = [
-+      absl-py
-+      graphviz
-+      intersphinx-registry
-+      ipython
-+      joblib
-+      jupyterlite-sphinx
-+      lxml
++      babel
++      build
++      coverage
++      pre-commit
++      pylint
++      ruff
++      setuptools
++      wheel
++    ];
++    doc = [
 +      matplotlib
-+      mypy
-+      numpy
-+      packaging
-+      plotly
++      myst-nb
++      myst-parser
++      opencv-python-headless
++      plotpy
 +      pydata-sphinx-theme
-+      pytest
-+      pytest-cov
-+      seaborn
++      pyqt5
++      qtpy
++      sphinx
++      sphinx-copybutton
 +      sphinx-design
-+      #sphinxcontrib-video
-+      statsmodels
-+      types-docutils
-+      types-pillow
-+      #types-pygments
++      sphinx-gallery
++      sphinx-intl
 +    ];
-+    jupyterlite = [
-+      jupyterlite-sphinx
++    opencv = [
++      opencv-python-headless
 +    ];
-+    parallel = [
-+      joblib
++    qt = [
++      plotpy
++      pyqt5
++      qtpy
 +    ];
-+    recommender = [
-+      numpy
-+    ];
-+    show-api-usage = [
-+      graphviz
-+    ];
-+    show-memory = [
-+      memory-profiler
++    test = [
++      pytest
++      pytest-xvfb
 +    ];
 +  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.dev;
++  ];
 +
-+  # TODO:
-+  disabledTests = [
-+    # requires the sphinxcontrib.video package
-+    "test_dummy_image"
-+    # urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
-+    "test_embed_code_links_get_data"
++  pythonRelaxDeps = [
++    "scipy"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sphinx_gallery"
++    "sigima"
 +  ];
 +
 +  meta = {
-+    description = "Sphinx extension for automatic generation of an example gallery";
-+    homepage = "https://github.com/sphinx-gallery/sphinx-gallery";
-+    changelog = "https://github.com/sphinx-gallery/sphinx-gallery/blob/${finalAttrs.src.rev}/CHANGES.rst";
-+    mainProgram = "sphinx_gallery_py2jupyter";
++    description = "Scientific computing engine for 1D signals and 2D images";
++    homepage = "https://github.com/DataLab-Platform/Sigima";
++    changelog = "https://github.com/DataLab-Platform/Sigima/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aaf723e57e5..9bff7c953aa8 100644
+index 9bff7c953aa8..9545d4bf6c7a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18593,6 +18593,8 @@ self: super: with self; {
+@@ -18033,6 +18033,8 @@ self: super: with self; {
  
-   sphinx-fortran = callPackage ../development/python-modules/sphinx-fortran { };
+   sievelib = callPackage ../development/python-modules/sievelib { };
  
-+  sphinx-gallery = callPackage ../development/python-modules/sphinx-gallery { };
++  sigima = callPackage ../development/python-modules/sigima { };
 +
-   sphinx-inline-tabs = callPackage ../development/python-modules/sphinx-inline-tabs { };
+   signalrcore = callPackage ../development/python-modules/signalrcore { };
  
-   sphinx-intl = callPackage ../development/python-modules/sphinx-intl { };
+   signalslot = callPackage ../development/python-modules/signalslot { };
