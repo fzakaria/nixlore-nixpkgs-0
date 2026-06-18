@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igv: 2.19.7 -> 2.19.8
-Date: Thu, 18 Jun 2026 12:15:46 +0000
-Message-ID: <531626.merged.1781784946@nixpkgs.nixlore.dev>
-In-Reply-To: <531626@nixpkgs.nixlore.dev>
-References: <531626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.123 -> 3.125
+Date: Thu, 18 Jun 2026 13:21:24 +0000
+Message-ID: <532006.merged.1781788884@nixpkgs.nixlore.dev>
+In-Reply-To: <532006@nixpkgs.nixlore.dev>
+References: <532006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532006
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 949c0636d7f37b91ca4d91f5adcb02c4af2960c3.
+Merged into staging as 4eff1123bf5f5c693dd47d1f0530c497c6f2b097.
