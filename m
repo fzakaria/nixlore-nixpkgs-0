@@ -1,42 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 5.1.0 -> 5.2.1
-Date: Thu, 18 Jun 2026 18:31:54 +0000
-Message-ID: <533063.patch.79a8e945864b@nixpkgs.nixlore.dev>
-In-Reply-To: <533063@nixpkgs.nixlore.dev>
-References: <533063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.langgraph-checkpoint: 4.0.3 -> 4.1.1
+Date: Thu, 18 Jun 2026 18:36:10 +0000
+Message-ID: <533057.c4745046996@nixpkgs.nixlore.dev>
+In-Reply-To: <533057@nixpkgs.nixlore.dev>
+References: <533057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533063/commits/79a8e945864be8980ab4cbd9e11c77dee09d91b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533057#issuecomment-4745046996
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index e50d1c4c2630..ca52815c8e05 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -18,16 +18,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "5.1.0";
-+  version = "5.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-OgWf4xhgYsk9vQSbwrLdjbDElXrhI7r+4CaxZ7yRs7E=";
-+    hash = "sha256-LWdJPweZ0BFIjdXHUZvJuk8oZb8JtuGo3LIJtdwdG70=";
-   };
- 
--  npmDepsHash = "sha256-r/1ImMfTFuRHvcH3713sDFNq7LJvgjt8a1rE8JtuaUk=";
-+  npmDepsHash = "sha256-bRZlaRnPY8k2Xahb994GUYlROmR9ZQj2neEPVKDwv4g=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533057`
+Commit: `860069d15bf19bffd9ae647fdb77148360275923`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 56 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-experimental
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.torchtune
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-experimental
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
