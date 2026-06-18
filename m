@@ -1,13 +1,13 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vcv-rack: fix 404 on fix-segfault-on-linux.patch
-Date: Thu, 18 Jun 2026 14:51:22 +0000
-Message-ID: <526617.rc3436746843@nixpkgs.nixlore.dev>
-In-Reply-To: <526617.patch.ac1552512583@nixpkgs.nixlore.dev>
-References: <526617@nixpkgs.nixlore.dev> <526617.patch.ac1552512583@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 15:10:40 +0000
+Message-ID: <526617.rc3436892563@nixpkgs.nixlore.dev>
+In-Reply-To: <526617.rc3436746843@nixpkgs.nixlore.dev>
+References: <526617@nixpkgs.nixlore.dev> <526617.rc3436746843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526617#discussion_r3436746843
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526617#discussion_r3436892563
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -      url = "https://github.com/VCVRack/Rack/pull/1944.patch";
 > +      url = "https://github.com/VCVRack/Rack/commit/9f0eb9a0da8e9d6f1729f823555fdac2135214f0.patch";
 
-Thanks for the fix, but while we're at it, can we also vendor this patch? In other words, just put the patch file in Nixpkgs. A PR commit is not trustworthy enough:
+Attaching the patch here in case it gets gc'd
 
-- It can be garbage collected and go away later. This hasn't happened now, but GitHub *is* known to remove unreferenced commits.
-- It's from a fork, and only usable on the upstream repo by a quirk of how GitHub manages forks. So the source is wrong.
-
-In other words, the new source for this patch also isn't reliable, and vendoring is probably required.
+[9f0eb9a0da8e9d6f1729f823555fdac2135214f0.patch](https://github.com/user-attachments/files/29100132/9f0eb9a0da8e9d6f1729f823555fdac2135214f0.patch)
