@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ginkogruen" <ginkogruen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.junit2html: 31.1.3 -> 31.1.4
-Date: Thu, 18 Jun 2026 20:12:40 +0000
-Message-ID: <533088.patch.bb7ea6fc0a9f@nixpkgs.nixlore.dev>
-In-Reply-To: <533088@nixpkgs.nixlore.dev>
-References: <533088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cook-cli: 0.31.0 -> 0.32.0
+Date: Thu, 18 Jun 2026 20:12:45 +0000
+Message-ID: <533089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533088/commits/bb7ea6fc0a9f7a3fa448c3b23c1b5bd2a5ef1305
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533089
+X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/junit2html/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updated `cook-cli` to newest version using `nix-update`.
+Changelog: https://github.com/cooklang/cookcli/releases/tag/v0.32.0
 
-diff --git a/pkgs/development/python-modules/junit2html/default.nix b/pkgs/development/python-modules/junit2html/default.nix
-index d5074293dfb6..2471fac4c284 100644
---- a/pkgs/development/python-modules/junit2html/default.nix
-+++ b/pkgs/development/python-modules/junit2html/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "junit2html";
--  version = "31.1.3";
-+  version = "31.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "inorton";
-     repo = "junit2html";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TF+ifAFPn3PQwYQFruP++bWo6/6J8LEmDJYXDYSwcq0=";
-+    hash = "sha256-GUlRGv4+tRslrvSWvb3Fe5DcMFeYgL7HCyAHzrksJeQ=";
-   };
- 
-   build-system = [ setuptools ];
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533089`
+Commit: `7748880dfb82fe34fa75378752d370b123546c71`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cook-cli
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533089
+base-commit: a8b84c9511153d64fec98b0014a8bcfa79a930fa
