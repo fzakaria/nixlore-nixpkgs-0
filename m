@@ -1,41 +1,17 @@
-From: "K900" <me@0upti.me>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireplumber: 0.5.14 -> 0.5.15
-Date: Thu, 18 Jun 2026 13:59:36 +0000
-Message-ID: <532992.patch.5920f555679a@nixpkgs.nixlore.dev>
-In-Reply-To: <532992@nixpkgs.nixlore.dev>
-References: <532992@nixpkgs.nixlore.dev>
+Subject: Re: nerd-fonts.open-dyslexic: only one font variant available via fontconfig
+Date: Thu, 18 Jun 2026 13:59:40 +0000
+Message-ID: <532991.c4742702298@nixpkgs.nixlore.dev>
+In-Reply-To: <532991@nixpkgs.nixlore.dev>
+References: <532991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532992/commits/5920f555679a3c64005793ff1c2b16a10c935af4
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532991#issuecomment-4742702298
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.5.14...0.5.15
----
- pkgs/by-name/wi/wireplumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/wi/wireplumber/package.nix b/pkgs/by-name/wi/wireplumber/package.nix
-index 3eadcd1f53fc..3cf1eb7c3881 100644
---- a/pkgs/by-name/wi/wireplumber/package.nix
-+++ b/pkgs/by-name/wi/wireplumber/package.nix
-@@ -25,7 +25,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wireplumber";
--  version = "0.5.14";
-+  version = "0.5.15";
- 
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pipewire";
-     repo = "wireplumber";
-     tag = finalAttrs.version;
--    hash = "sha256-Ap7vrkSxVQFzAJoBN8wWer4gOFc8iknN1A9KyRfdImc=";
-+    hash = "sha256-28JrX8V23VpTe6GPI6g/JlN7412yJLMcwEre2Jv77qg=";
-   };
- 
-   strictDeps = true;
+https://discourse.nixos.org/t/only-one-opendyslexic-font-variant-available-via-fontconfig/78223/3
