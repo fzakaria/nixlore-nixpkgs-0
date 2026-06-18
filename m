@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ubiquiti-community_unifi: 0.49.0 -> 0.52.4
-Date: Thu, 18 Jun 2026 22:04:21 +0000
-Message-ID: <533019.merged.1781820261@nixpkgs.nixlore.dev>
-In-Reply-To: <533019@nixpkgs.nixlore.dev>
-References: <533019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patchance: Fix startup failure
+Date: Thu, 18 Jun 2026 22:14:53 +0000
+Message-ID: <532833.c4746554704@nixpkgs.nixlore.dev>
+In-Reply-To: <532833@nixpkgs.nixlore.dev>
+References: <532833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533019
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532833#issuecomment-4746554704
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755a18121eb4faa481cf58f13effa6587d000e97.
+@applePrincess Okay, now I did the update to 1.4.0:
+
+- https://github.com/NixOS/nixpkgs/pull/533120
+- And added a dependency for it https://github.com/NixOS/nixpkgs/pull/533115
+
+Closing this one as replaced by https://github.com/NixOS/nixpkgs/pull/533120
