@@ -1,15 +1,31 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "daskladas" <mail@daskladas.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] songrec: 0.7.3 -> 0.7.4 (#533000)
-Date: Thu, 18 Jun 2026 08:20:28 +0000
-Message-ID: <532922.patch.90c47aa5af73@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] maintainers: update daskladas email
+Date: Thu, 18 Jun 2026 08:20:29 +0000
+Message-ID: <532922.patch.c35015525f40@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/90c47aa5af7345c85d6b3e5b9069def04f427372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/c35015525f403c0860804f24d09b4456a6eec3cf
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 90c47aa5af7345c85d6b3e5b9069def04f427372 is a merge and has no patch of its own.]
+---
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 037d762a9343..3b04afddecf5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6205,7 +6205,7 @@
+     name = "Daniel Șerbănescu";
+   };
+   daskladas = {
+-    email = "xvzrsm@tutanota.de";
++    email = "mail@daskladas.de";
+     github = "daskladas";
+     githubId = 155686186;
+     name = "Eric Heinemann";
