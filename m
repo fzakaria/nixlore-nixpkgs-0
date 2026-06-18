@@ -1,40 +1,48 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/30] perlPackages.Starlet: 0.31 -> 0.32
-Date: Thu, 18 Jun 2026 15:56:16 +0000
-Message-ID: <533010.patch.d22c1175af2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/30] perlPackages.GD: 2.78 -> 2.86
+Date: Thu, 18 Jun 2026 15:56:17 +0000
+Message-ID: <533010.patch.55c68fd7a072@nixpkgs.nixlore.dev>
 In-Reply-To: <533010@nixpkgs.nixlore.dev>
 References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/d22c1175af2ad1614c19f547a34677bc9250618d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/55c68fd7a07225921f12f09c3fca242c5335dd53
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-40561.
+Fixes CVE-2026-11526.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b4366c504dad..358f2bcc0a74 100644
+index 358f2bcc0a74..2953ec4b86e0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -31505,10 +31505,10 @@ with self;
+@@ -14767,10 +14767,10 @@ with self;
  
-   Starlet = buildPerlPackage {
-     pname = "Starlet";
--    version = "0.31";
-+    version = "0.32";
+   GD = buildPerlPackage {
+     pname = "GD";
+-    version = "2.78";
++    version = "2.86";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/K/KA/KAZUHO/Starlet-0.31.tar.gz";
--      hash = "sha256-uWA7jmKIDLRYL2p5Oer+xl5u/T2QDyx900Ll9MaNYtg=";
-+      url = "mirror://cpan/authors/id/K/KA/KAZUHO/Starlet-0.32.tar.gz";
-+      hash = "sha256-gZI9OmCX3YHH4Og9SBvuof89ZejgHY0f59yziFV1vY8=";
+-      url = "mirror://cpan/authors/id/R/RU/RURBAN/GD-2.78.tar.gz";
+-      hash = "sha256-aDEFS/VCS09cI9NifT0UhEgPb5wsZmMiIpFfKFG+buQ=";
++      url = "mirror://cpan/authors/id/R/RU/RURBAN/GD-2.86.tar.gz";
++      hash = "sha256-bWTTvhQpzB606IqPICL+yRDqPgeS2k/ljT7fdpXEbKI=";
      };
-     buildInputs = [
-       LWP
+ 
+     nativeBuildInputs = [
+@@ -14785,6 +14785,7 @@ with self;
+       pkgs.fontconfig
+       pkgs.libxpm
+       ExtUtilsPkgConfig
++      FileWhich
+       TestFork
+       TestNoWarnings
+     ];
