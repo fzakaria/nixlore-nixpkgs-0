@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oscar: empty icon in gnome menu
-Date: Thu, 18 Jun 2026 05:02:06 +0000
-Message-ID: <515313.c4738193507@nixpkgs.nixlore.dev>
-In-Reply-To: <515313@nixpkgs.nixlore.dev>
-References: <515313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.exrex: 0.11.0 -> 0.12.0
+Date: Thu, 18 Jun 2026 20:02:48 +0000
+Message-ID: <515155.c4745697434@nixpkgs.nixlore.dev>
+In-Reply-To: <515155@nixpkgs.nixlore.dev>
+References: <515155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515313#issuecomment-4738193507
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515155#issuecomment-4745697434
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this can be fixed by placing OSCAR.png in `$out/share/icons/hicolor/48x48/apps`. I can PR soon if the maintainers still don't get to it!
+Duplicate of #493838
