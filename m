@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jsoncons: 1.8.0 -> 1.8.1
-Date: Thu, 18 Jun 2026 13:26:04 +0000
-Message-ID: <532979.patch.7a1ebc574272@nixpkgs.nixlore.dev>
-In-Reply-To: <532979@nixpkgs.nixlore.dev>
-References: <532979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
+Date: Thu, 18 Jun 2026 13:26:06 +0000
+Message-ID: <532737.rc3436126922@nixpkgs.nixlore.dev>
+In-Reply-To: <532737.patch.88605c7d38ae@nixpkgs.nixlore.dev>
+References: <532737@nixpkgs.nixlore.dev> <532737.patch.88605c7d38ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532979/commits/7a1ebc5742725c474e24eb4bd56ead9219fbb914
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#discussion_r3436126922
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/js/jsoncons/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -265,7 +265,6 @@ let
+>            providerLuaRc
+>            packpathDirs
+>            ;
 
-diff --git a/pkgs/by-name/js/jsoncons/package.nix b/pkgs/by-name/js/jsoncons/package.nix
-index 0d18c7e9b28a..73bf78ad92a6 100644
---- a/pkgs/by-name/js/jsoncons/package.nix
-+++ b/pkgs/by-name/js/jsoncons/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jsoncons";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "danielaparker";
-     repo = "jsoncons";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QSTT/wpc9EaQOF8aItqqtVQl2TjQA2iiw4vYmSjK7Tk=";
-+    hash = "sha256-+5vglrmmJ6jb33Mlp+VnIMG2yHqzKFHPQUqTBezDNCw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+issue: this still breaks `withRuby = true`
+
+Thanks, that makes sense re: derivation inputs vs runtime closure. One wrinkle: after this line is removed, `providerLuaRc` still uses `${finalAttrs.rubyEnv}/bin/neovim-ruby-host`, so forcing a ruby-enabled wrapper gives `attribute 'rubyEnv' missing`.
+
+Smallest fix is to keep `rubyEnv` in attrs:
+
+```suggestion
+          rubyEnv
+          ;
+```
+
+If the goal is to keep both envs out of derivation attrs, I think this is the proper fix instead:
+
+```diff
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+@@
+-            (genProviderCommand "ruby" finalAttrs.withRuby "${finalAttrs.rubyEnv}/bin/neovim-ruby-host")
++            (genProviderCommand "ruby" finalAttrs.withRuby "${rubyEnv}/bin/neovim-ruby-host")
+```
