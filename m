@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] firewalld: remove -gui only files
-Date: Thu, 18 Jun 2026 14:13:19 +0000
-Message-ID: <532995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firewalld: remove -gui only files
+Date: Thu, 18 Jun 2026 14:13:20 +0000
+Message-ID: <532995.patch.5701c8c01e48@nixpkgs.nixlore.dev>
+In-Reply-To: <532995@nixpkgs.nixlore.dev>
+References: <532995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532995/commits/5701c8c01e4893a17dcef2af0ed9a18cc7868532
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532655.
+These files refer to firewall-{applet,config} which are only present in
+firewalld-gui.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 31cd69e9e28204ce03a7e7b5692bdf43065169da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532995
-base-commit: d42915ca40149af8eabb97c068234c2631547525
+ pkgs/by-name/fi/firewalld/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+index 0d7e5ea21f23..6e3e18fcb0d2 100644
+--- a/pkgs/by-name/fi/firewalld/package.nix
++++ b/pkgs/by-name/fi/firewalld/package.nix
+@@ -132,6 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString (!withGui) ''
+     rm $out/bin/firewall-{applet,config}
++    rm $out/etc/xdg/autostart/firewall-applet.desktop
++    rm $out/share/applications/firewall-config.desktop
++    rm $out/share/metainfo/org.firewalld.firewall-config.metainfo.xml
+   '';
+ 
+   dontWrapGApps = true;
