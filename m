@@ -1,28 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mimir: 3.0.6 -> 3.0.7
-Date: Thu, 18 Jun 2026 20:50:56 +0000
-Message-ID: <533092.c4746023571@nixpkgs.nixlore.dev>
-In-Reply-To: <533092@nixpkgs.nixlore.dev>
-References: <533092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.15 -> 3.4.18
+Date: Thu, 18 Jun 2026 20:58:58 +0000
+Message-ID: <533098.c4746083019@nixpkgs.nixlore.dev>
+In-Reply-To: <533098@nixpkgs.nixlore.dev>
+References: <533098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533092#issuecomment-4746023571
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533098#issuecomment-4746083019
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533092 --additional-package mimir.tests`
-Commit: `8a20fa08bcab8bd1848f657e92875da592aa8f45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- mimir
-- mimir.tests.mimir
+@NixOS/nixpkgs-merge-bot merge
