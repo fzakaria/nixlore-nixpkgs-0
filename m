@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
-Date: Thu, 18 Jun 2026 09:24:53 +0000
-Message-ID: <532778.c4740293363@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ledger-live-desktop: 4.6.0 -> 4.6.1
+Date: Thu, 18 Jun 2026 09:28:51 +0000
+Message-ID: <532931.r4523572630@nixpkgs.nixlore.dev>
+In-Reply-To: <532931@nixpkgs.nixlore.dev>
+References: <532931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-4740293363
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532931#pullrequestreview-4523572630
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this apply to `buildPythonApplication` at all? There we don't really need to care about the METADATA being correct.
+Approved.
 
-Which means `toPythonModule` should add it back, I guess.
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
