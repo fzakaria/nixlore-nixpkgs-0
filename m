@@ -1,15 +1,24 @@
-From: "truita" <truita@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zine-ssg: init at 0.14.1
-Date: Thu, 18 Jun 2026 22:29:39 +0000
-Message-ID: <533116.c4746634558@nixpkgs.nixlore.dev>
-In-Reply-To: <533116@nixpkgs.nixlore.dev>
-References: <533116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] Firefox: 152.0 -> 152.0.1
+Date: Thu, 18 Jun 2026 22:32:07 +0000
+Message-ID: <533126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533116#issuecomment-4746634558
-X-GitHub-Login: truita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533126
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GraysonTinker everything should be fixed now. I've not yet updated to v0.11.3 because zig 0.17-dev is not in nixpkgs for now
+Bot-based backport to `release-25.11`, triggered by a label in #533004.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533126
+base-commit: d0fe7981cddeba20081dff3966ba115c6e30fbec
