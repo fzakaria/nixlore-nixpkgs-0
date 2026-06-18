@@ -1,15 +1,24 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regreet: crashes on launch when using a background image
-Date: Thu, 18 Jun 2026 17:38:02 +0000
-Message-ID: <532825.c4744590385@nixpkgs.nixlore.dev>
-In-Reply-To: <532825@nixpkgs.nixlore.dev>
-References: <532825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
+Date: Thu, 18 Jun 2026 17:38:14 +0000
+Message-ID: <533042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532825#issuecomment-4744590385
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably related to #530302. You'll have to wait for it to [land in unstable](https://nixpk.gs/pr-tracker.html?pr=530302).
+Bot-based backport to `release-25.11`, triggered by a label in #531055.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533042
+base-commit: 731e461805e70b586923f5b9a5116c5a770f3cf9
