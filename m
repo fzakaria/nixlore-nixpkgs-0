@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.countryinfo: 1.0.0 -> 1.0.1
-Date: Tue, 16 Jun 2026 21:27:59 +0000
-Message-ID: <498136.closed.1781645279@nixpkgs.nixlore.dev>
-In-Reply-To: <498136@nixpkgs.nixlore.dev>
-References: <498136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly: 0.5.32 -> 0.5.38
+Date: Thu, 18 Jun 2026 18:57:31 +0000
+Message-ID: <498133.c4745199670@nixpkgs.nixlore.dev>
+In-Reply-To: <498133@nixpkgs.nixlore.dev>
+References: <498133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498136
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498133#issuecomment-4745199670
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+pls merge, is this missing anything?
