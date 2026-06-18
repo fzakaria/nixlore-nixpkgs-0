@@ -1,87 +1,65 @@
 From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] alcom: 1.1.5 -> 1.1.6
-Date: Thu, 18 Jun 2026 12:07:01 +0000
-Message-ID: <532956.patch.0c3ac859aa0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] alcom: migrate to finalAttrs
+Date: Thu, 18 Jun 2026 12:07:02 +0000
+Message-ID: <532956.patch.b83f400a0fce@nixpkgs.nixlore.dev>
 In-Reply-To: <532956@nixpkgs.nixlore.dev>
 References: <532956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532956/commits/0c3ac859aa0bba60d1c2deeb31eac6b62f67be11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532956/commits/b83f400a0fceccdf95877d109370b0dfe12e87d2
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../al/alcom/disable-updater-artifacts.patch        | 13 -------------
- pkgs/by-name/al/alcom/package.nix                   | 13 +++++--------
- 2 files changed, 5 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/by-name/al/alcom/disable-updater-artifacts.patch
+ pkgs/by-name/al/alcom/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/al/alcom/disable-updater-artifacts.patch b/pkgs/by-name/al/alcom/disable-updater-artifacts.patch
-deleted file mode 100644
-index 17e739d312c6..000000000000
---- a/pkgs/by-name/al/alcom/disable-updater-artifacts.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/vrc-get-gui/Tauri.toml b/vrc-get-gui/Tauri.toml
--index cd180da8..66a81aa9 100644
----- a/vrc-get-gui/Tauri.toml
--+++ b/vrc-get-gui/Tauri.toml
--@@ -34,8 +34,6 @@ icon = [
-- resources = []
-- publisher = "anatawa12"
-- 
---createUpdaterArtifacts = "v1Compatible"  # remove if ci # we do not generate updater artifacts in CI
---
-- [[bundle.fileAssociations]]
-- # note: for macOS we directory use info.plist for registering file association.
-- description = "ALCOM Project Template"
 diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index fb58e6d60d59..3a6fb61495a3 100644
+index 3a6fb61495a3..30268c8c0e23 100644
 --- a/pkgs/by-name/al/alcom/package.nix
 +++ b/pkgs/by-name/al/alcom/package.nix
-@@ -18,13 +18,13 @@
+@@ -17,21 +17,18 @@
+   webkitgtk_4_1,
  }:
  let
++  subdir = "vrc-get-gui";
++in
++rustPlatform.buildRustPackage (finalAttrs: {
    pname = "alcom";
--  version = "1.1.5";
-+  version = "1.1.6";
- 
+   version = "1.1.6";
+-
    src = fetchFromGitHub {
      owner = "vrc-get";
      repo = "vrc-get";
-     tag = "gui-v${version}";
--    hash = "sha256-xucU8nXskniHOiuwrtVoZM2FIKNKU45i4DNo6iLjZvM=";
-+    hash = "sha256-TpVHE3e3dMdBOtPVKomKvg5tQf42QWik18k5oVD2Hms=";
+-    tag = "gui-v${version}";
++    tag = "gui-v${finalAttrs.version}";
+     hash = "sha256-TpVHE3e3dMdBOtPVKomKvg5tQf42QWik18k5oVD2Hms=";
    };
  
-   subdir = "vrc-get-gui";
-@@ -32,10 +32,6 @@ in
- rustPlatform.buildRustPackage {
-   inherit pname version src;
- 
--  patches = [
--    ./disable-updater-artifacts.patch
--  ];
+-  subdir = "vrc-get-gui";
+-in
+-rustPlatform.buildRustPackage {
+-  inherit pname version src;
 -
    nativeBuildInputs = [
      cargo-about
      cargo-tauri.hook
-@@ -55,13 +51,14 @@ rustPlatform.buildRustPackage {
-     webkitgtk_4_1
-   ];
- 
--  cargoHash = "sha256-MeCx3BoEXckMZfecyBcwwVE8+6V9Di6ULkIhUvUFZIA=";
-+  cargoHash = "sha256-J8vCr+B4J3ZqxkkNk+x0jr52qNJJYfBJe2oyLf0GLsc=";
-+  buildFeatures = [ "no-self-updater" ];
+@@ -56,8 +53,8 @@ rustPlatform.buildRustPackage {
    buildAndTestSubdir = subdir;
  
    npmDeps = fetchNpmDeps {
-     inherit src;
-     sourceRoot = "${src.name}/${subdir}";
--    hash = "sha256-snXOfAtanLPhQNo0mg/r8UUXJua2X+52t7+7QS1vOkI=";
-+    hash = "sha256-VyA2c2659Kg1DjLmmtvSAivltdraSBNArIu1XGENGmQ=";
+-    inherit src;
+-    sourceRoot = "${src.name}/${subdir}";
++    inherit (finalAttrs) src;
++    sourceRoot = "${finalAttrs.src.name}/${subdir}";
+     hash = "sha256-VyA2c2659Kg1DjLmmtvSAivltdraSBNArIu1XGENGmQ=";
    };
    npmRoot = subdir;
- 
+@@ -70,4 +67,4 @@ rustPlatform.buildRustPackage {
+     broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "ALCOM";
+   };
+-}
++})
