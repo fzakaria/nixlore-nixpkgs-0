@@ -1,164 +1,126 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/nixos-render-docs: introduce sidebar navigation
-Date: Thu, 18 Jun 2026 08:06:17 +0000
-Message-ID: <532914.patch.f51d8dfb4218@nixpkgs.nixlore.dev>
-In-Reply-To: <532914@nixpkgs.nixlore.dev>
-References: <532914@nixpkgs.nixlore.dev>
+Subject: Shaarli: security issues < 0.16.2
+Date: Thu, 18 Jun 2026 08:06:52 +0000
+Message-ID: <532915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532914/commits/f51d8dfb421858b1a689889c8d76c9596cc42130
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532915
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/style.css                                 | 71 ++++++++++++++++++-
- .../src/nixos_render_docs/manual.py           |  8 ++-
- 2 files changed, 73 insertions(+), 6 deletions(-)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1938)
 
-diff --git a/doc/style.css b/doc/style.css
-index 96b6979474db..c3c58e88637d 100644
---- a/doc/style.css
-+++ b/doc/style.css
-@@ -34,7 +34,7 @@ body {
-   }
- }
- 
--.book .list-of-examples {
-+.list-of-examples {
-   display: none;
- }
- 
-@@ -392,8 +392,7 @@ div.appendix .toc dt {
-   margin-top: 0;
- }
- 
--div.book .list-of-examples dt,
--div.appendix .list-of-examples dt {
-+.list-of-examples dt {
-   margin-top: 0;
- }
- 
-@@ -450,6 +449,7 @@ div.appendix .variablelist .term {
- }
- 
- :root {
-+  --sidebar-width: 20rem;
-   --background: #fff;
-   --main-text-color: #000;
-   --link-color: #405d99;
-@@ -496,3 +496,68 @@ div.appendix .variablelist .term {
- .chapter {
-   content-visibility: auto;
- }
-+
-+.navheader {
-+  position: sticky;
-+  top: 0;
-+  z-index: 1;
-+  background-color: var(--background);
-+}
-+
-+nav.toc-sidebar {
-+  height: 100%;
-+  overflow-y: none;
-+  padding: 0 1rem 2rem;
-+  border-bottom: 0.0625rem solid #d8d8d8;
-+}
-+
-+nav.toc-sidebar .toc {
-+  margin-bottom: 0;
-+}
-+
-+nav.toc-sidebar .toc dl {
-+  margin: 0;
-+}
-+
-+nav.toc-sidebar .toc dd {
-+  margin-left: 1em;
-+}
-+
-+@media screen and (min-width: 768px) {
-+  body {
-+    height: 100vh;
-+    min-height: 0;
-+    display: grid;
-+    grid-template-columns: minmax(0, 1fr);
-+    grid-template-rows: auto minmax(0, 1fr);
-+  }
-+
-+  body:has(> nav.toc-sidebar) {
-+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-+  }
-+
-+  .navheader {
-+    grid-column: 1 / -1;
-+    grid-row: 1;
-+  }
-+
-+  nav.toc-sidebar {
-+    grid-column: 1;
-+    grid-row: 2;
-+    max-height: none;
-+    overflow-y: auto;
-+    border-bottom: none;
-+    border-right: 0.0625rem solid #d8d8d8;
-+  }
-+
-+  main.content {
-+    grid-column: 1 / -1;
-+    grid-row: 2;
-+    overflow-y: auto;
-+    padding: 0 1rem;
-+  }
-+
-+  body:has(> nav.toc-sidebar) main.content {
-+    grid-column: 2;
-+  }
-+}
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-index 5b3c30ee1da4..9208148c594b 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -307,7 +307,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
- 
-         toc = TocEntry.of(tokens[0])
-         return "\n".join([
--            self._file_header(toc),
-+            self._file_header(toc, sidebar=self._build_toc(tokens, 0)),
-             ' <div class="book">',
-             '  <div class="titlepage">',
-             '   <div>',
-@@ -316,13 +316,12 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             '   </div>',
-             "   <hr />",
-             '  </div>',
--            self._build_toc(tokens, 0),
-             super(HTMLRenderer, self).render(tokens[6:]),
-             ' </div>',
-             self._file_footer(toc),
-         ])
- 
--    def _file_header(self, toc: TocEntry) -> str:
-+    def _file_header(self, toc: TocEntry, sidebar: str = "") -> str:
-         prev_link, up_link, next_link = "", "", ""
-         prev_a, next_a, parent_title = "", "", "&nbsp;"
-         nav_html = ""
-@@ -384,6 +383,8 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             ' </head>',
-             ' <body>',
-             nav_html,
-+            f'  <nav class="toc-sidebar">{sidebar}</nav>' if sidebar else "",
-+            '  <main class="content">',
-         ])
- 
-     def _file_footer(self, toc: TocEntry) -> str:
-@@ -424,6 +425,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             ])
-         return "\n".join([
-             nav_html,
-+            '  </main>',
-             ' </body>',
-             '</html>',
-         ])
+## [CVE-2026-48821](https://nvd.nist.gov/vuln/detail/CVE-2026-48821)
+
+**5.8 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
+
+**Shaarli: DOM-based Cross-Site Scripting (XSS) in Thumbnail Synchronizer**
+Shaarli is a personal bookmarking service. Versions 0.16.1 and prior contain a DOM-based Cross-Site Scripting (XSS) vulnerability in the Thumbnail Synchronizer feature. When an administrator runs the thumbnail update process, malicious bookmark titles are returned via an AJAX response and inserted into the DOM using innerHTML without proper sanitization. The issue originates from the interaction between the backend thumbnail update endpoint and the frontend JavaScript responsible for rendering update progress. On the backend, the ThumbnailsController::ajaxUpdate method returns bookmark data formatted using the 'raw' formatter. This includes the unescaped bookmark title in the JSON response. On the client side, the script thumbnails-update.js processes this AJAX response and dynamically updates the progress interface. Administrators using the thumbnail synchronization feature are affected and exploitation could lead to session hijacking, privilege escalation, backdoor injection and full compromise. This issue has been fixed in version 0.16.2.
+
+### References
+
+- [https://github.com/shaarli/Shaarli/security/advisories/GHSA-mw63-f9qj-c5h3](https://github.com/shaarli/Shaarli/security/advisories/GHSA-mw63-f9qj-c5h3) (`x_refsource_CONFIRM`)
+- [https://github.com/shaarli/Shaarli/releases/tag/v0.16.2](https://github.com/shaarli/Shaarli/releases/tag/v0.16.2) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `shaarli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shaarli+in%3Atitle+-%3E+in%3Atitle))
+  - 0.16.1@nixos-26.05
+  - 0.16.1@nixos-unstable
+
+## [CVE-2026-48823](https://nvd.nist.gov/vuln/detail/CVE-2026-48823)
+
+**4.8 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:H/I:L/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
+
+**Shaarli has Stored Cross-Site Scripting (XSS) via Tags Search**
+Shaarli is a personal bookmarking service. Versions 0.16.1 and prior contain a stored Cross-Site Scripting (XSS) vulnerability in the tag filtering functionality of Shaarli. An authenticated user can inject arbitrary JavaScript into the tags field when creating a bookmark (Shaare). The malicious payload is stored and later executed when users interact with the "Filter by tag" search feature on the homepage. User-supplied input in the tags field is not properly sanitized or output-escaped before being rendered in the tag filtering interface. When a bookmark is created with a malicious payload inside the tag field, the payload is stored in the database. Later, when a user searches using the "Filter by tag" functionality on the homepage, the application renders matching tags dynamically. If the tag value contains HTML with JavaScript event handlers, it is injected into the DOM. This impacts anyone interacting with the "Filter by tag" search functionality, administrators and privileged users. This issue has been fixed in version 0.16.2.
+
+### References
+
+- [https://github.com/shaarli/Shaarli/security/advisories/GHSA-68qr-fvv8-6mc6](https://github.com/shaarli/Shaarli/security/advisories/GHSA-68qr-fvv8-6mc6) (`x_refsource_CONFIRM`)
+- [https://github.com/shaarli/Shaarli/releases/tag/v0.16.2](https://github.com/shaarli/Shaarli/releases/tag/v0.16.2) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `shaarli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shaarli+in%3Atitle+-%3E+in%3Atitle))
+  - 0.16.1@nixos-26.05
+  - 0.16.1@nixos-unstable
+
+## [CVE-2026-48822](https://nvd.nist.gov/vuln/detail/CVE-2026-48822)
+
+**5.8 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
+
+**Shaarli has Stored Cross-Site Scripting (XSS) via Markdown Reference Links**
+Shaarli is a personal bookmarking service. Versions 0.16.1 and prior contain a stored Cross-Site Scripting (XSS) vulnerability in the Markdown-to-HTML conversion process used in the Bookmark Description field. An authenticated user can inject a malicious javascript: URI inside a Markdown link. The vulnerability originates in the filterProtocols method within BookmarkMarkdownFormatter.php.This method attempts to sanitize Markdown links by filtering dangerous protocols (such as javascript:) before rendering. It uses the following regular expression: (#]\((.*?)\)#is). This regex is designed to detect inline Markdown links, but it fails to detect Markdown reference-style links because reference-style links are resolved by the Markdown parser after preprocessing. The filterProtocols method never inspects the actual URL used in these references and as a result, an attacker can supply a javascript: URI inside a reference definition. This issue has been fixed in version 0.16.2.
+
+### References
+
+- [https://github.com/shaarli/Shaarli/security/advisories/GHSA-2hgr-63wv-x462](https://github.com/shaarli/Shaarli/security/advisories/GHSA-2hgr-63wv-x462) (`x_refsource_CONFIRM`)
+- [https://github.com/shaarli/Shaarli/releases/tag/v0.16.2](https://github.com/shaarli/Shaarli/releases/tag/v0.16.2) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `shaarli` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+shaarli+in%3Atitle+-%3E+in%3Atitle))
+  - 0.16.1@nixos-26.05
+  - 0.16.1@nixos-unstable
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/532915
