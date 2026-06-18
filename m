@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] python3Packages.boto3-stubs: 1.43.31 -> 1.43.32
-Date: Thu, 18 Jun 2026 07:46:13 +0000
-Message-ID: <532912.patch.84c975b7c90e@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] python3Packages.mypy-boto3-*: adjust update script
+Date: Thu, 18 Jun 2026 07:46:14 +0000
+Message-ID: <532912.patch.de1534b9d1e0@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/84c975b7c90e2a6822b30b6cf692139919f1808e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/de1534b9d1e0792a334a99a2af19a614cbd60c3f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/mypy-boto3/update.sh | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 7537965bf7e9..544c2af1ebe0 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3/update.sh b/pkgs/development/python-modules/mypy-boto3/update.sh
+index c1e929e2d2a9..78a5d6ba59d6 100755
+--- a/pkgs/development/python-modules/mypy-boto3/update.sh
++++ b/pkgs/development/python-modules/mypy-boto3/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq nixpkgs-fmt nix-update xmlstarlet
++#!nix-shell -i bash -p curl jq nixfmt-tree nix-update xmlstarlet
  
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.31";
-+  version = "1.43.32";
-   pyproject = true;
+ set -eu -o pipefail
  
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-/b2tYnqU0wMzJ2TK1K4ms12MSWOvJuuqODUOWA2VTxU=";
-+    hash = "sha256-1jpnmxnBJCJpiLHbomnLWCgBdax0NWcyEsEJBPz/rug=";
-   };
+@@ -383,7 +383,7 @@ for package in "${packages[@]}"; do
+       { print }
+     ' ${source_file}
  
-   build-system = [ setuptools ];
+-    nixfmt ${source_file}
++    treefmt ${source_file}
+ 
+     git commit ${source_file} -m "python3Packages.${package}: ${old_version} -> ${version}"
+   fi
