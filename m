@@ -1,34 +1,17 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cataclysm-dda: cleanup and version bump
-Date: Wed, 17 Jun 2026 15:49:20 +0000
-Message-ID: <522092.r4517292195@nixpkgs.nixlore.dev>
-In-Reply-To: <522092@nixpkgs.nixlore.dev>
-References: <522092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] import-npm-lock: fixes to correctly package Git dependencies
+Date: Thu, 18 Jun 2026 15:45:50 +0000
+Message-ID: <522083.c4743693973@nixpkgs.nixlore.dev>
+In-Reply-To: <522083@nixpkgs.nixlore.dev>
+References: <522083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522092#pullrequestreview-4517292195
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522083#issuecomment-4743693973
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@winterqt, gonna bump this (politely, I hope). Did you find the `package.json` file you were looking for?
 
-Diff looks good, and build works. Thanks.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `c1cf55ebe3196a0269e3fe130a42bc65d27f5cc6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
-Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>
+For reference, [the `package.json` I am using and testing with is here](https://codeberg.org/ooble/self/src/branch/main/package.json).
