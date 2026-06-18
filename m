@@ -1,22 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zeekisthename" <zeekisthename@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: {luaPackages, vimPlugins}.tree-sitter-<lang>: automatically convert to plugin
-Date: Thu, 18 Jun 2026 21:19:36 +0000
-Message-ID: <532461.c4746221043@nixpkgs.nixlore.dev>
-In-Reply-To: <532461@nixpkgs.nixlore.dev>
-References: <532461@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 26.05 mate desktop fails to render .webp and .avif files in eye-of-mate
+Date: Thu, 18 Jun 2026 22:14:55 +0000
+Message-ID: <532493.c4746554816@nixpkgs.nixlore.dev>
+In-Reply-To: <532493@nixpkgs.nixlore.dev>
+References: <532493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532461#issuecomment-4746221043
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532493#issuecomment-4746554816
+X-GitHub-Login: zeekisthename
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`buildNeovimPlugin` could do it at eval time but I would vote for improving the plugin generation instead.
-1. it avoids making nixpkgs evaluation even slower 
-2. and also might make reading nixpkgs more explicit if plugins reference `vimPlugins.kulala-http-grammar` instead of a `kulala-http-grammar` translated into a vimPlugin by buildNeovimPlugin
+After numerous reinstalls and rebuilds .webp file format is being rendered in eye-of-mate file viewer.
 
-If we agree to change the generation, I feel like the nixpkgs python updater is the best location to do it.
-luarocks2nix returns a rockspec as a string so we could add a messy regex to retreive the outputs, or find a way to convert a rockspec into a machinereadable format like json. Either by patching luarocks2nix or maybe lux can take a rockspec and output json ?
+However .avif  file format does not render all .avif files.
 
-NB: https://github.com/NixOS/nixpkgs/pull/303927 might solve all issues but at the same time, it didn't feel architecturally elegant to me, but maybe it doesn't matter in the end.
+Note that gthumb does open the .avif that eye-of-mate does not, so it appears that there is a bug that prevents some .avif from being rendered. 
+
+Here is an excerpted portion of an .avif file that renders in eye-of-mate in another distro, but not Nixos:
+
+  Metadata:
+    major_brand     : avif
+    minor_version   : 0
+    compatible_brands: avifmif1
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0[0x1]: Video: av1 (libdav1d) (Main) (av01 / 0x31307661), yuv420p(pc, smpte170m/unknown/unknown), 634x386 [SAR 1:1 DAR 317:193], 1 fps, 1 tbr, 1 tbn (default)
+
+Eye-of-mate in Nixos indicates: BMFF parsing failed, however in several other distros this does not occur and the file renders.
