@@ -1,15 +1,15 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "sectore" <sectore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 1.0.0 -> 1.1.1
-Date: Thu, 18 Jun 2026 10:47:39 +0000
-Message-ID: <532948.c4741182216@nixpkgs.nixlore.dev>
-In-Reply-To: <532948@nixpkgs.nixlore.dev>
-References: <532948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwebsockets: fix plugin search path
+Date: Thu, 18 Jun 2026 10:55:20 +0000
+Message-ID: <532936.c4741242388@nixpkgs.nixlore.dev>
+In-Reply-To: <532936@nixpkgs.nixlore.dev>
+References: <532936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532948#issuecomment-4741182216
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532936#issuecomment-4741242388
+X-GitHub-Login: sectore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-⚠️ I don't understand the CI error, I tried to run both `nix fmt` & `nix develop --command treefmt` from this branch and they both mention that no files needed formatting changes 🤔
+Thanks. It works. Test project to verify https://github.com/sectore/timr-tui/pull/213
