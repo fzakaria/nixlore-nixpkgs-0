@@ -1,73 +1,40 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] v2ray-rules-dat: add updateScript
-Date: Thu, 18 Jun 2026 05:20:03 +0000
-Message-ID: <532885.patch.c2d350a01f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] v2ray-rules-dat: 202606122311 -> 202606172318
+Date: Thu, 18 Jun 2026 05:20:04 +0000
+Message-ID: <532885.patch.2a8479b3e1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <532885@nixpkgs.nixlore.dev>
 References: <532885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532885/commits/c2d350a01f68a4909bddadfed931620d1c1905a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532885/commits/2a8479b3e1eb0cb1cf13fe367ceb17b1b9378b1e
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/v2/v2ray-rules-dat/package.nix |  1 +
- pkgs/by-name/v2/v2ray-rules-dat/update.sh   | 35 +++++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100755 pkgs/by-name/v2/v2ray-rules-dat/update.sh
+ pkgs/by-name/v2/v2ray-rules-dat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index 75d217b13a24..9472f0479ba4 100644
+index 9472f0479ba4..a13f47ee7ead 100644
 --- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
 +++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -31,6 +31,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
-       hash = "sha256-/c/3OjfALveNnHS9NxonTeOiZyud6U/X4WHrGZSOs7Q=";
-     };
-+    updateScript = ./update.sh;
-   };
+@@ -5,7 +5,7 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "v2ray-rules-dat";
+-  version = "202606122311";
++  version = "202606172318";
  
-   meta = {
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/update.sh b/pkgs/by-name/v2/v2ray-rules-dat/update.sh
-new file mode 100755
-index 000000000000..4f1cae24c167
---- /dev/null
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/update.sh
-@@ -0,0 +1,35 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq nix common-updater-scripts
-+
-+set -euo pipefail
-+
-+version="$(
-+  curl -fsSL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/Loyalsoldier/v2ray-rules-dat/releases/latest" \
-+    | jq -r .tag_name
-+)"
-+
-+if [[ "$UPDATE_NIX_OLD_VERSION" == "$version" ]]; then
-+  echo "Already up to date!"
-+  exit 0
-+fi
-+
-+prefetch_hash() {
-+  local name="$1"
-+  nix --extra-experimental-features nix-command \
-+    store prefetch-file \
-+    --json \
-+    --hash-type sha256 \
-+    "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/$version/$name" \
-+    | jq -r .hash
-+}
-+
-+geoip_hash="$(prefetch_hash geoip.dat)"
-+geosite_hash="$(prefetch_hash geosite.dat)"
-+
-+update-source-version "v2ray-rules-dat" "$version" "$geoip_hash" \
-+  --source-key=passthru.geoipDat \
-+  --ignore-same-version --ignore-same-hash
-+
-+update-source-version "v2ray-rules-dat" "$version" "$geosite_hash" \
-+  --source-key=passthru.geositeDat \
-+  --ignore-same-version --ignore-same-hash
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -29,7 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     };
+     geositeDat = fetchurl {
+       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
+-      hash = "sha256-/c/3OjfALveNnHS9NxonTeOiZyud6U/X4WHrGZSOs7Q=";
++      hash = "sha256-DEhEZP7ijNudb6qhIArpRhUqzEzmG0OxJaoBuMFVacM=";
+     };
+     updateScript = ./update.sh;
+   };
