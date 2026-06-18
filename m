@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delly: 2.0.0 -> 2.1.0
-Date: Thu, 18 Jun 2026 17:49:24 +0000
-Message-ID: <533050.patch.567c358dc43f@nixpkgs.nixlore.dev>
-In-Reply-To: <533050@nixpkgs.nixlore.dev>
-References: <533050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] librewolf-unwrapped: add thbemme to maintainers
+Date: Thu, 18 Jun 2026 17:49:58 +0000
+Message-ID: <533051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533050/commits/567c358dc43ff32c1381c41dfc8f9e88cfc83de6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/delly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532067.
 
-diff --git a/pkgs/by-name/de/delly/package.nix b/pkgs/by-name/de/delly/package.nix
-index 5d46510ee21e..6345d6873fb2 100644
---- a/pkgs/by-name/de/delly/package.nix
-+++ b/pkgs/by-name/de/delly/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "delly";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "dellytools";
-     repo = "delly";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-g2brBYSwYQhZ1L1rYCZStWWH76qVSR/NBTEEByr7W5g=";
-+    hash = "sha256-pDylNWYdt7vrQUqaIE2XBopcETAFqHfZP+8mqeoUN+U=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533051
+base-commit: b02988c87f30c60610e6e559b2a0b14ba7c68f3c
