@@ -1,28 +1,37 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Thu, 18 Jun 2026 20:35:16 +0000
-Message-ID: <532123.c4745915536@nixpkgs.nixlore.dev>
-In-Reply-To: <532123@nixpkgs.nixlore.dev>
-References: <532123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] mattermost: 10.11.18 -> 10.11.20; mattermostLatest: 11.7.1 -> 11.8.1
+Date: Thu, 18 Jun 2026 21:09:42 +0000
+Message-ID: <532061.r4528532217@nixpkgs.nixlore.dev>
+In-Reply-To: <532061@nixpkgs.nixlore.dev>
+References: <532061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4745915536
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532061#pullrequestreview-4528532217
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+All tests succeed!
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532123`
-Commit: `00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09`
+Command: `nixpkgs-review pr 532061 --additional-package mattermost.tests`
+Commit: `71ca19c33783b992a4ff57c4a874e4edff0a38d3`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 5 packages built:
 
-- codex
-- t3code
+- mattermost
+- mattermost.tests.mattermost
+- mattermost.tests.mattermostWithTests
+- mattermostLatest
+- mmctl
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
