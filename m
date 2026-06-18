@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ckruse" <ckruse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 1.8.1 -> 1.8.2-0
-Date: Thu, 18 Jun 2026 04:01:22 +0000
-Message-ID: <532867.patch.bafa1bcbaa78@nixpkgs.nixlore.dev>
-In-Reply-To: <532867@nixpkgs.nixlore.dev>
-References: <532867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitte: 0.7.1 -> 0.7.2
+Date: Thu, 18 Jun 2026 04:02:59 +0000
+Message-ID: <532810.r4521393104@nixpkgs.nixlore.dev>
+In-Reply-To: <532810@nixpkgs.nixlore.dev>
+References: <532810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532867/commits/bafa1bcbaa7888d0a0e271f44085c8efbe108c15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532810#pullrequestreview-4521393104
+X-GitHub-Login: ckruse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ou/outline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
-index 468cf3a78012..3e87f8bec84c 100644
---- a/pkgs/by-name/ou/outline/package.nix
-+++ b/pkgs/by-name/ou/outline/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "outline";
--  version = "1.8.1";
-+  version = "1.8.2-0";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jdG1sIJN1UiajsZ86+ztY3uXZgdS5MxjaPaKw/Glepo=";
-+    hash = "sha256-tR3787V4DxyRGztTj+4BqTBgcJrdioB4Ubak53oqWBw=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-     inherit (finalAttrs) src missingHashes patches;
--    hash = "sha256-uSXw/x+4d22ow7QE3nduTUDNlZebCrnW6OIzhSugcXw=";
-+    hash = "sha256-7X5yZpp0yhmo6lG4jMIXjPVuZ7bc+4tRsGvW49CQyYY=";
-   };
- 
-   buildPhase = ''
+Reviewed-by: ckruse <ckruse@users.noreply.github.com>
