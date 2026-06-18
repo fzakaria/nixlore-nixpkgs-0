@@ -1,15 +1,15 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "j-baker" <j-baker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sklearn-compat: 0.1.5 -> 0.1.6
-Date: Thu, 18 Jun 2026 20:24:50 +0000
-Message-ID: <531822.closed.1781814290@nixpkgs.nixlore.dev>
-In-Reply-To: <531822@nixpkgs.nixlore.dev>
-References: <531822@nixpkgs.nixlore.dev>
+Subject: Re: signal-cli: all versions pre 0.14.5 broken
+Date: Thu, 18 Jun 2026 20:55:33 +0000
+Message-ID: <531775.c4746060380@nixpkgs.nixlore.dev>
+In-Reply-To: <531775@nixpkgs.nixlore.dev>
+References: <531775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531822
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531775#issuecomment-4746060380
+X-GitHub-Login: j-baker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately, that other issue does seem a bit stuck right now.
