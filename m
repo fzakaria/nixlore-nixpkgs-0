@@ -1,81 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.booleanoperations: 0.9.0 -> 0.10.0
-Date: Thu, 18 Jun 2026 22:00:30 +0000
-Message-ID: <533118.patch.917e5f65050d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.fontparts: 0.13.1 -> 1.0.0
+Date: Thu, 18 Jun 2026 22:00:31 +0000
+Message-ID: <533118.patch.a95fcb976497@nixpkgs.nixlore.dev>
 In-Reply-To: <533118@nixpkgs.nixlore.dev>
 References: <533118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533118/commits/917e5f65050d6662af05c288c090003c9a1c270c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533118/commits/a95fcb976497422a1df26883b7d3907470c55543
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/typemytype/booleanOperations/compare/0.9.0...0.10.0
+Diff: https://github.com/robotools/fontParts/compare/0.13.1...1.0.0
 
-Changelog: https://github.com/typemytype/booleanOperations/releases/tag/0.10.0
+Changelog: https://github.com/robotools/fontParts/releases/tag/1.0.0
 ---
- .../booleanoperations/default.nix             | 31 ++++++-------------
- 1 file changed, 10 insertions(+), 21 deletions(-)
+ .../python-modules/fontparts/default.nix      | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/booleanoperations/default.nix b/pkgs/development/python-modules/booleanoperations/default.nix
-index f0d01e3756e5..caab5892715f 100644
---- a/pkgs/development/python-modules/booleanoperations/default.nix
-+++ b/pkgs/development/python-modules/booleanoperations/default.nix
+diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
+index b48b195a423c..bc6b8c1e797a 100644
+--- a/pkgs/development/python-modules/fontparts/default.nix
++++ b/pkgs/development/python-modules/fontparts/default.nix
 @@ -1,7 +1,7 @@
  {
    lib,
    buildPythonPackage,
 -  fetchPypi,
 +  fetchFromGitHub,
-   fonttools,
-   pyclipper,
-   defcon,
-@@ -11,16 +11,16 @@
-   pytestCheckHook,
+ 
+   # build-system
+   setuptools,
+@@ -17,17 +17,23 @@
+   python,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "booleanoperations";
--  version = "0.9.0";
-+  version = "0.10.0";
+   pname = "fontparts";
+-  version = "0.13.1";
++  version = "1.0.0";
    pyproject = true;
  
 -  src = fetchPypi {
--    pname = "booleanOperations";
--    inherit version;
--    hash = "sha256-jPqCHDKtN0+hINay4LRE6+rFfJHmYxUoZF+hmsKigbg=";
+-    inherit pname version;
+-    hash = "sha256-+oifxmY7MUkQj3Sy75wjRmoVEPkgZaO3+8/sauMMxYA=";
 -    extension = "zip";
 +  src = fetchFromGitHub {
-+    owner = "typemytype";
-+    repo = "booleanOperations";
++    owner = "robotools";
++    repo = "fontParts";
 +    tag = finalAttrs.version;
-+    hash = "sha256-IJyb6g2xwWj82Vm33Mtkqen1X/w0tSaP+Q/DtFc8Dd4=";
++    hash = "sha256-dBR9Lf8ECLAOAkEkEy4JCgOKmyXzwXaOXdW4cErWQcs=";
    };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail ', "vcs-versioning"' ""
++  '';
++
    build-system = [
-@@ -41,22 +41,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
+     setuptools
+     setuptools-scm
+@@ -44,6 +50,8 @@ buildPythonPackage rec {
+   ++ fonttools.optional-dependencies.lxml
+   ++ fonttools.optional-dependencies.unicode;
  
--  disabledTests = [
--    # started failing with fonttools update from 4.55.3 -> 4.56.0
--    "test_QTail_reversed_difference"
--    "test_QTail_reversed_intersection"
--    "test_QTail_reversed_union"
--    "test_QTail_reversed_xor"
--    "test_Q_difference"
--    "test_Q_intersection"
--    "test_Q_union"
--    "test_Q_xor"
--  ];
--
++  pythonImportsCheck = [ "fontParts" ];
++
+   checkPhase = ''
+     runHook preCheck
+     ${python.interpreter} Lib/fontParts/fontshell/test.py
+@@ -53,8 +61,8 @@ buildPythonPackage rec {
    meta = {
-+    changelog = "https://github.com/typemytype/booleanOperations/releases/tag/${finalAttrs.src.tag}";
-     description = "Boolean operations on paths";
-     homepage = "https://github.com/typemytype/booleanOperations";
+     description = "API for interacting with the parts of fonts during the font development process";
+     homepage = "https://github.com/robotools/fontParts";
+-    changelog = "https://github.com/robotools/fontParts/releases/tag/${version}";
++    changelog = "https://github.com/robotools/fontParts/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = [ lib.maintainers.sternenseemann ];
    };
