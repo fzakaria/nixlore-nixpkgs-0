@@ -1,15 +1,28 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-feature-combinations: 0.0.53 -> 0.0.54
-Date: Thu, 18 Jun 2026 20:49:18 +0000
-Message-ID: <533065.c4746012969@nixpkgs.nixlore.dev>
-In-Reply-To: <533065@nixpkgs.nixlore.dev>
-References: <533065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] mimir: 3.0.6 -> 3.0.7
+Date: Thu, 18 Jun 2026 20:50:56 +0000
+Message-ID: <533092.c4746023571@nixpkgs.nixlore.dev>
+In-Reply-To: <533092@nixpkgs.nixlore.dev>
+References: <533092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533065#issuecomment-4746012969
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533092#issuecomment-4746023571
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533092 --additional-package mimir.tests`
+Commit: `8a20fa08bcab8bd1848f657e92875da592aa8f45`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mimir
+- mimir.tests.mimir
