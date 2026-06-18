@@ -1,27 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docker-sbx: init at 0.34.0
-Date: Wed, 17 Jun 2026 23:31:36 +0000
-Message-ID: <524195.rc3432062706@nixpkgs.nixlore.dev>
-In-Reply-To: <524195.rc3431678844@nixpkgs.nixlore.dev>
-References: <524195@nixpkgs.nixlore.dev> <524195.rc3431678844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
+Date: Thu, 18 Jun 2026 13:40:46 +0000
+Message-ID: <524127.c4742524186@nixpkgs.nixlore.dev>
+In-Reply-To: <524127@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3432062706
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#issuecomment-4742524186
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    lz4
-> +    zlib
-> +    zstd
-> +    xxhash
-> +    gccForLibs
-> +  ];
-> +
-> +  env.HOME = "/build";
-
-Updated to use $TMPDIR, let me know if my latest version works on Darwin.
+I like the premise of this. I will mention it on [Bump](https://fulltimenix.com/search?query=bump). Edit: or maybe Nix Freaks instead.
