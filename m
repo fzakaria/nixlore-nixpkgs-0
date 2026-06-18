@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.homematicip: 2.12.0 -> 2.13.0
-Date: Thu, 18 Jun 2026 08:19:21 +0000
-Message-ID: <532922.patch.5f2693801fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python3Packages.pylamarzocco: migrate to finalAttrs
+Date: Thu, 18 Jun 2026 08:19:22 +0000
+Message-ID: <532922.patch.e7a1feb8bbde@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/5f2693801fa904dc7221bce8a587bd5299936dea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/e7a1feb8bbdee6df3b8e691011ba8fa16f930ebc
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pylamarzocco/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 20158a79f640..2972cd56b18d 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pylamarzocco/default.nix b/pkgs/development/python-modules/pylamarzocco/default.nix
+index 35baa445357e..8b437d940b47 100644
+--- a/pkgs/development/python-modules/pylamarzocco/default.nix
++++ b/pkgs/development/python-modules/pylamarzocco/default.nix
+@@ -14,7 +14,7 @@
+   syrupy,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "homematicip";
--  version = "2.12.0";
-+  version = "2.13.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pylamarzocco";
+   version = "2.3.0";
    pyproject = true;
- 
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     tag = finalAttrs.version;
--    hash = "sha256-bxoEHk4624Wk4rhSDzRaweWp+wgYo4O0cfpLTNAcdCk=";
-+    hash = "sha256-gy9s2w8zbNqED6MXzoMLEERGk3E9Zz/gWC7NzhPRiPw=";
+     owner = "zweckj";
+     repo = "pylamarzocco";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-DNlUdnJjaYUfz8X8UmzqjHwj+WGmRQZQGDkHUjrAJ7E=";
    };
  
-   build-system = [
+@@ -48,8 +48,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to interface with La Marzocco's cloud";
+     homepage = "https://github.com/zweckj/pylamarzocco";
+-    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/${src.tag}";
++    changelog = "https://github.com/zweckj/pylamarzocco/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
