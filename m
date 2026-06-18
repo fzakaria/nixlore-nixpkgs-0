@@ -1,27 +1,17 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.0.8 -> 1.0.12
-Date: Thu, 18 Jun 2026 13:47:22 +0000
-Message-ID: <532344.c4742584827@nixpkgs.nixlore.dev>
-In-Reply-To: <532344@nixpkgs.nixlore.dev>
-References: <532344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liquidsoap: 2.4.4 -> 2.4.5
+Date: Thu, 18 Jun 2026 14:26:17 +0000
+Message-ID: <532095.r4525797674@nixpkgs.nixlore.dev>
+In-Reply-To: <532095@nixpkgs.nixlore.dev>
+References: <532095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532344#issuecomment-4742584827
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532095#pullrequestreview-4525797674
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532344 --extra-nixpkgs-config '{ allowUnfree = true; }' --package antigravity-cli`
-Commit: `31f2a95f5f8c335245aea60b2d5b7764fe61115e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- antigravity-cli
+Reviewed-by: oneingan <oneingan@users.noreply.github.com>
