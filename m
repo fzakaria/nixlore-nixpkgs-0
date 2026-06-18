@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-hls-client: 1.7.0 -> 1.8.0
-Date: Thu, 18 Jun 2026 18:46:44 +0000
-Message-ID: <532908.merged.1781808404@nixpkgs.nixlore.dev>
-In-Reply-To: <532908@nixpkgs.nixlore.dev>
-References: <532908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-backup: 0.62.1 -> 0.63.0
+Date: Thu, 18 Jun 2026 18:47:09 +0000
+Message-ID: <532909.merged.1781808429@nixpkgs.nixlore.dev>
+In-Reply-To: <532909@nixpkgs.nixlore.dev>
+References: <532909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532909
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1684e944f9693fbb56f637040ce88f802c4eeeec.
+Merged into master as 46f1d8c16559067a9800bf6a449ea20be2b128af.
