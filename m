@@ -1,17 +1,24 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.25.0 -> 0.25.1
-Date: Thu, 18 Jun 2026 22:37:41 +0000
-Message-ID: <533121.r4528941550@nixpkgs.nixlore.dev>
-In-Reply-To: <533121@nixpkgs.nixlore.dev>
-References: <533121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librenms: 26.5.1 -> 26.6.1
+Date: Thu, 18 Jun 2026 22:43:26 +0000
+Message-ID: <533130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533121#pullrequestreview-4528941550
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #532812.
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533130
+base-commit: adf9aaad17ce9361ef72b69a9bf53026b334b5fc
