@@ -1,39 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.cloudflare_cloudflare: 5.19.1 -> 5.20.0
-Date: Thu, 18 Jun 2026 18:52:46 +0000
-Message-ID: <533068.patch.167b2c172f32@nixpkgs.nixlore.dev>
-In-Reply-To: <533068@nixpkgs.nixlore.dev>
-References: <533068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.langgraph-checkpoint: 4.0.3 -> 4.1.1
+Date: Thu, 18 Jun 2026 18:53:07 +0000
+Message-ID: <533057.c4745167913@nixpkgs.nixlore.dev>
+In-Reply-To: <533057@nixpkgs.nixlore.dev>
+References: <533057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533068/commits/167b2c172f326e3274494dd86d12ac8ffc5b240d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533057#issuecomment-4745167913
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index acaa84b84b68..45eb547fa934 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -209,13 +209,13 @@
-     "vendorHash": "sha256-59bhibkok4w7dLTf96jZGk2di6TpR6IAqp0i3xmtlyI="
-   },
-   "cloudflare_cloudflare": {
--    "hash": "sha256-1qgPmsk6lSTuESBy/kSrm2f/BnvTcrKqj+IphsKfqEw=",
-+    "hash": "sha256-y3GAU5wLLETSrmYqGZs2I0qg8jnGcu32Xt/UHGS1NTA=",
-     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
-     "owner": "cloudflare",
-     "repo": "terraform-provider-cloudflare",
--    "rev": "v5.19.1",
-+    "rev": "v5.20.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-Gkb493fesB/jOdvnQrwt4MrNKO+YlR3+9Mu5TiaG084="
-+    "vendorHash": "sha256-LGibxg94dOiMfNynQfBoxQ6zR8A7xDfGNTujmEJcu14="
-   },
-   "cloudfoundry-community_cloudfoundry": {
-     "hash": "sha256-1nYncJLVU/f9WD6Quh9IieIXgixPzbPk4zbtI1zmf9g=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533057`
+Commit: `860069d15bf19bffd9ae647fdb77148360275923`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 58 packages built:
+
+- langgraph-cli (python313Packages.langgraph-cli)
+- mlflow-server
+- open-webui
+- python313Packages.databricks-sdk
+- python313Packages.executorch
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-experimental
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.torchtune
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-experimental
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
