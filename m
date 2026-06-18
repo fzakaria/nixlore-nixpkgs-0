@@ -1,24 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-cors: actually use the current version value
-Date: Thu, 18 Jun 2026 21:20:56 +0000
-Message-ID: <532654.r4528589674@nixpkgs.nixlore.dev>
-In-Reply-To: <532654@nixpkgs.nixlore.dev>
-References: <532654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-statemachine: 3.0.0 -> 3.2.0
+Date: Thu, 18 Jun 2026 21:22:16 +0000
+Message-ID: <532940.c4746237653@nixpkgs.nixlore.dev>
+In-Reply-To: <532940@nixpkgs.nixlore.dev>
+References: <532940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532654#pullrequestreview-4528589674
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532940#issuecomment-4746237653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-> we should convince them to use setuptools-scm
-
-They already do:
-* https://github.com/corydolphin/flask-cors/pull/405
-
-Please update flask-cors to 6.0.5 instead.
-
-Btw, in the future this will be caught by the [pythonMetadataCheckHook](https://github.com/NixOS/nixpkgs/pull/532778).
+Successfully created backport PR for `release-26.05`:
+- #533106
