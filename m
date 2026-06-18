@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hplip: 3.25.2 -> 3.26.4
-Date: Thu, 18 Jun 2026 17:54:10 +0000
-Message-ID: <526615.c4744715407@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 17:54:16 +0000
+Message-ID: <526615.c4744716178@nixpkgs.nixlore.dev>
 In-Reply-To: <526615@nixpkgs.nixlore.dev>
 References: <526615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526615#issuecomment-4744715407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526615#issuecomment-4744716178
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533052
+Successfully created backport PR for `staging-nixos-26.05`:
+- #533053
