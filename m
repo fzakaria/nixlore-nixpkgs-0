@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.sigima: init at 1.1.4
-Date: Thu, 18 Jun 2026 11:16:31 +0000
-Message-ID: <532949.patch.57d8b012ec5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] {datalab,python3Packages.datalab-platform}: init at 1.2.1
+Date: Thu, 18 Jun 2026 11:16:32 +0000
+Message-ID: <532949.patch.c9bb7dd511cb@nixpkgs.nixlore.dev>
 In-Reply-To: <532949@nixpkgs.nixlore.dev>
 References: <532949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/57d8b012ec5e0ee08afba125258768fe9ee484d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/c9bb7dd511cb1dc30d44c3b149fd5fe810adb4db
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../python-modules/sigima/default.nix         | 137 ++++++++++++++++++
+ pkgs/by-name/da/datalab/package.nix           |   3 +
+ .../datalab-platform/default.nix              | 174 ++++++++++++++++++
  pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 139 insertions(+)
- create mode 100644 pkgs/development/python-modules/sigima/default.nix
+ 3 files changed, 179 insertions(+)
+ create mode 100644 pkgs/by-name/da/datalab/package.nix
+ create mode 100644 pkgs/development/python-modules/datalab-platform/default.nix
 
-diff --git a/pkgs/development/python-modules/sigima/default.nix b/pkgs/development/python-modules/sigima/default.nix
+diff --git a/pkgs/by-name/da/datalab/package.nix b/pkgs/by-name/da/datalab/package.nix
 new file mode 100644
-index 000000000000..234d3967c616
+index 000000000000..8964dce5bab7
 --- /dev/null
-+++ b/pkgs/development/python-modules/sigima/default.nix
-@@ -0,0 +1,137 @@
++++ b/pkgs/by-name/da/datalab/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
++
++python3Packages.toPythonApplication python3Packages.datalab-platform
+diff --git a/pkgs/development/python-modules/datalab-platform/default.nix b/pkgs/development/python-modules/datalab-platform/default.nix
+new file mode 100644
+index 000000000000..0c71b8aecb1f
+--- /dev/null
++++ b/pkgs/development/python-modules/datalab-platform/default.nix
+@@ -0,0 +1,174 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
++  # build-time
++  qt5,
++
 +  # build-system
 +  setuptools,
 +
 +  # dependencies
++  fastapi,
 +  guidata,
-+  makefun,
 +  numpy,
 +  packaging,
 +  pandas,
++  plotpy,
++  psutil,
++  pydantic,
 +  pywavelets,
 +  scikit-image,
 +  scipy,
-+  typing-extensions,
++  sigima,
++  uvicorn,
 +
 +  # optional-dependencies
 +  babel,
@@ -51,20 +69,18 @@ index 000000000000..234d3967c616
 +  pre-commit,
 +  pylint,
 +  ruff,
-+  wheel,
-+  matplotlib,
-+  myst-nb,
 +  myst-parser,
-+  opencv-python-headless,
-+  plotpy,
 +  pydata-sphinx-theme,
-+  pyqt5,
-+  qtpy,
 +  sphinx,
 +  sphinx-copybutton,
 +  sphinx-design,
-+  sphinx-gallery,
 +  sphinx-intl,
++  sphinx-sitemap,
++  sphinxcontrib-svg2pdfconverter,
++  opencv-python-headless,
++  pyinstaller,
++  pyqt5,
++  httpx,
 +  pytest,
 +  pytest-xvfb,
 +
@@ -73,33 +89,51 @@ index 000000000000..234d3967c616
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sigima";
-+  version = "1.1.4";
++  pname = "datalab-platform";
++  version = "1.2.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "DataLab-Platform";
-+    repo = "Sigima";
++    repo = "DataLab";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AQrUn/WgWZ5W9Lrg4TJjerEZvGDH1wKL2WbeP3sGjrE=";
++    hash = "sha256-rJDA5qYv2LYMyrckxNy63Gqn8HYU62qG0OAioztKGtA=";
 +  };
++
++  # NOTE: DataLab is compatible with qt6, but it's apparently not perfect as
++  # the executable segfaults on startup. For now, let's use qt5 which works and
++  # migrate in the future.
++  nativeBuildInputs = [
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt5.qtbase
++  ];
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
++    fastapi
 +    guidata
-+    makefun
 +    numpy
 +    packaging
 +    pandas
++    plotpy
++    psutil
++    pydantic
 +    pywavelets
 +    scikit-image
 +    scipy
-+    typing-extensions
-+  ];
++    sigima
++    uvicorn
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.qt
++  # required for `bin/datalab-{demo,tests}`
++  ++ finalAttrs.passthru.optional-dependencies.test;
 +
 +  optional-dependencies = {
 +    dev = [
@@ -109,69 +143,83 @@ index 000000000000..234d3967c616
 +      pre-commit
 +      pylint
 +      ruff
-+      setuptools
-+      wheel
 +    ];
 +    doc = [
-+      matplotlib
-+      myst-nb
 +      myst-parser
-+      opencv-python-headless
-+      plotpy
 +      pydata-sphinx-theme
-+      pyqt5
-+      qtpy
 +      sphinx
 +      sphinx-copybutton
 +      sphinx-design
-+      sphinx-gallery
 +      sphinx-intl
++      sphinx-sitemap
++      sphinxcontrib-svg2pdfconverter
++    ];
++    exe = [
++      opencv-python-headless
++      pyinstaller
++      pyqt5
 +    ];
 +    opencv = [
 +      opencv-python-headless
 +    ];
 +    qt = [
-+      plotpy
 +      pyqt5
-+      qtpy
 +    ];
 +    test = [
++      httpx
 +      pytest
 +      pytest-xvfb
 +    ];
 +  };
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
 +  pythonRelaxDeps = [
++    "guidata"
++    "plotpy"
 +    "scipy"
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sigima"
++    "datalab"
 +  ];
 +
++  nativeCheckInputs = [
++    pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.test;
++
++  pytestFlags = [
++    "--collect-only"
++  ];
++
++  dontWrapQtApps = true;
++
++  preFixup = ''
++    # Python scripts need to be manually wrapped
++    for exe in "$out/bin"/datalab*; do
++      wrapQtApp "$exe"
++    done
++  '';
++
 +  meta = {
-+    description = "Scientific computing engine for 1D signals and 2D images";
-+    homepage = "https://github.com/DataLab-Platform/Sigima";
-+    changelog = "https://github.com/DataLab-Platform/Sigima/releases/tag/${finalAttrs.src.tag}";
++    description = "Open-source Platform for Scientific and Technical Data Processing and Visualization";
++    homepage = "https://github.com/DataLab-Platform/DataLab";
++    changelog = "https://github.com/DataLab-Platform/DataLab/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "datalab";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ eljamm ];
 +    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9bff7c953aa8..9545d4bf6c7a 100644
+index 9545d4bf6c7a..737efa0b5724 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18033,6 +18033,8 @@ self: super: with self; {
+@@ -3660,6 +3660,8 @@ self: super: with self; {
+     protoc = pkgs.protobuf;
+   };
  
-   sievelib = callPackage ../development/python-modules/sievelib { };
- 
-+  sigima = callPackage ../development/python-modules/sigima { };
++  datalab-platform = callPackage ../development/python-modules/datalab-platform { };
 +
-   signalrcore = callPackage ../development/python-modules/signalrcore { };
+   datalad = callPackage ../development/python-modules/datalad { };
  
-   signalslot = callPackage ../development/python-modules/signalslot { };
+   datalad-gooey = callPackage ../development/python-modules/datalad-gooey { };
