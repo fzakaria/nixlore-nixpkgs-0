@@ -1,39 +1,48 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llhttp: 9.4.1 -> 9.4.2
-Date: Thu, 18 Jun 2026 13:33:00 +0000
-Message-ID: <532982.patch.4ad93c3a1a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs_24: 24.16.0 -> 24.17.0
+Date: Thu, 18 Jun 2026 13:33:01 +0000
+Message-ID: <532982.patch.f38a8219afed@nixpkgs.nixlore.dev>
 In-Reply-To: <532982@nixpkgs.nixlore.dev>
 References: <532982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532982/commits/4ad93c3a1a74207b0db4320b10e6af1521b69541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532982/commits/f38a8219afed6e74761f580b97868c28e4a1de67
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0728be44a8b34886b0708c6713f37f787927137)
+(cherry picked from commit 70d5331f424b8ac532d312099c9a9246a63455b9)
 ---
- pkgs/by-name/ll/llhttp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v24.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index 6f9115c07dc4..4487a4518360 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llhttp";
--  version = "9.4.1";
-+  version = "9.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
-     tag = "release/v${finalAttrs.version}";
--    hash = "sha256-eQoOsJ3lIIGSIfC4atkbUqCAYzCzs5kzTihYaI4jqz0=";
-+    hash = "sha256-LS8HS8CnXJ3X8WlIvtxBLc0h1wLL/HmTqZWHlvBjTEo=";
-   };
- 
-   outputs = [
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 914ab1479370..ae766cfeb5db 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.16.0";
+-  sha256 = "2ff84a6de70b6165290111b0fc656ded1ad207a799816fe720cc7c31232df30f";
++  version = "24.17.0";
++  sha256 = "a7ab562ed2369a29c68b72fa00e3103bcdfe37063dff799c6acc8e404e275fcd";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+@@ -56,13 +56,6 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
+-
+-      # Patch for nghttp2 1.69 support
+-      (fetchpatch2 {
+-        url = "https://github.com/nodejs/node/commit/4a32c00fb8dbe55c3bcf9ef43343968c9fe449e6.diff?full_index=1";
+-        hash = "sha256-pex8ruwa4b/vWvfGA+nyN3JJP8NOturmwAQe4Rkd6nU=";
+-        excludes = [ "tools/nix/*" ];
+-      })
+     ]
+     ++ gypPatches
+     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
