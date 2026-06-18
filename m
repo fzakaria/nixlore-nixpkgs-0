@@ -1,88 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/hedgedoc: migrate to nspawn containers
-Date: Thu, 18 Jun 2026 23:11:00 +0000
-Message-ID: <533135.patch.017b295d8061@nixpkgs.nixlore.dev>
-In-Reply-To: <533135@nixpkgs.nixlore.dev>
-References: <533135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hedgedoc: 1.10.8 -> 1.11.0
+Date: Thu, 18 Jun 2026 23:11:07 +0000
+Message-ID: <533136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533135/commits/017b295d806114e147b3f6d36f032a4d789e9f2d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533136
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/hedgedoc.nix | 36 ++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533128.
 
-diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
-index 75a81e69b61c..b8701d866bdf 100644
---- a/nixos/tests/hedgedoc.nix
-+++ b/nixos/tests/hedgedoc.nix
-@@ -1,16 +1,16 @@
--{ pkgs, lib, ... }:
-+{ pkgs, ... }:
- {
-   name = "hedgedoc";
- 
-   meta.maintainers = [ ];
--  nodes = {
--    hedgedocSqlite =
-+  containers = {
-+    sqlite =
-       { ... }:
-       {
-         services.hedgedoc.enable = true;
-       };
- 
--    hedgedocPostgresWithTCPSocket =
-+    pgsqltcp =
-       { ... }:
-       {
-         systemd.services.hedgedoc.after = [ "postgresql.target" ];
-@@ -44,7 +44,7 @@
-         };
-       };
- 
--    hedgedocPostgresWithUNIXSocket =
-+    pgsqluds =
-       { ... }:
-       {
-         systemd.services.hedgedoc.after = [ "postgresql.target" ];
-@@ -78,22 +78,22 @@
-     start_all()
- 
-     with subtest("HedgeDoc sqlite"):
--        hedgedocSqlite.wait_for_unit("hedgedoc.service")
--        hedgedocSqlite.wait_for_open_port(3000)
--        hedgedocSqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
-+        sqlite.wait_for_unit("hedgedoc.service")
-+        sqlite.wait_for_open_port(3000)
-+        sqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
- 
-     with subtest("HedgeDoc postgres with TCP socket"):
--        hedgedocPostgresWithTCPSocket.wait_for_unit("postgresql.target")
--        hedgedocPostgresWithTCPSocket.wait_for_unit("hedgedoc.service")
--        hedgedocPostgresWithTCPSocket.wait_for_open_port(5432)
--        hedgedocPostgresWithTCPSocket.wait_for_open_port(3000)
--        hedgedocPostgresWithTCPSocket.wait_until_succeeds("curl -sSf http://localhost:3000/new")
-+        pgsqltcp.wait_for_unit("postgresql.target")
-+        pgsqltcp.wait_for_unit("hedgedoc.service")
-+        pgsqltcp.wait_for_open_port(5432)
-+        pgsqltcp.wait_for_open_port(3000)
-+        pgsqltcp.wait_until_succeeds("curl -sSf http://localhost:3000/new")
- 
-     with subtest("HedgeDoc postgres with UNIX socket"):
--        hedgedocPostgresWithUNIXSocket.wait_for_unit("postgresql.target")
--        hedgedocPostgresWithUNIXSocket.wait_for_unit("hedgedoc.service")
--        hedgedocPostgresWithUNIXSocket.wait_for_open_port(5432)
--        hedgedocPostgresWithUNIXSocket.wait_for_open_port(3000)
--        hedgedocPostgresWithUNIXSocket.wait_until_succeeds("curl -sSf http://localhost:3000/new")
-+        pgsqluds.wait_for_unit("postgresql.target")
-+        pgsqluds.wait_for_unit("hedgedoc.service")
-+        pgsqluds.wait_for_open_port(5432)
-+        pgsqluds.wait_for_open_port(3000)
-+        pgsqluds.wait_until_succeeds("curl -sSf http://localhost:3000/new")
-   '';
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533136
+base-commit: adf9aaad17ce9361ef72b69a9bf53026b334b5fc
