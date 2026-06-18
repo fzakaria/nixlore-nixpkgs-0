@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606171 -> 0.1.202606181
-Date: Thu, 18 Jun 2026 14:05:05 +0000
-Message-ID: <532911.closed.1781791505@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 14:05:08 +0000
+Message-ID: <532911.reopened.1781791508@nixpkgs.nixlore.dev>
 In-Reply-To: <532911@nixpkgs.nixlore.dev>
 References: <532911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
