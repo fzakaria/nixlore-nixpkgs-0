@@ -1,53 +1,29 @@
-From: "Matteo Pacini" <m+github@matteopacini.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: fix x86_64-darwin build
-Date: Thu, 18 Jun 2026 14:34:22 +0000
-Message-ID: <532997.patch.6a2b8031f1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <532997@nixpkgs.nixlore.dev>
-References: <532997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitte: 0.7.1 -> 0.7.2
+Date: Thu, 18 Jun 2026 14:36:09 +0000
+Message-ID: <532810.c4743042675@nixpkgs.nixlore.dev>
+In-Reply-To: <532810@nixpkgs.nixlore.dev>
+References: <532810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532997/commits/6a2b8031f1c64316fcee5efa0e98efd15ca49c64
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532810#issuecomment-4743042675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folly/memset-benchmark-darwin.patch | 11 +++++++++++
- pkgs/by-name/fo/folly/package.nix                   |  5 +++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/by-name/fo/folly/memset-benchmark-darwin.patch
+@orzklv wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/folly/memset-benchmark-darwin.patch b/pkgs/by-name/fo/folly/memset-benchmark-darwin.patch
-new file mode 100644
-index 000000000000..218789a22acb
---- /dev/null
-+++ b/pkgs/by-name/fo/folly/memset-benchmark-darwin.patch
-@@ -0,0 +1,11 @@
-+--- a/folly/test/MemsetBenchmark.cpp
-++++ b/folly/test/MemsetBenchmark.cpp
-+@@ -40,7 +40,7 @@
-+ 
-+ template <void* memset_impl(void*, int, size_t)>
-+ void bmMemset(void* buf, size_t length, size_t iters) {
-+-#if !defined(__aarch64__)
-++#if !defined(__aarch64__) && !defined(__APPLE__)
-+   __asm__ volatile(".align 64\n");
-+ #endif
-+ #pragma unroll(1)
-diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 196179c9e423..379312d79ad4 100644
---- a/pkgs/by-name/fo/folly/package.nix
-+++ b/pkgs/by-name/fo/folly/package.nix
-@@ -144,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/facebook/folly/pull/2561
-     ./memset-memcpy-aarch64.patch
- 
-+    # `.align 64` is invalid on x86_64 Mach-O, where `.align` takes a
-+    # power-of-two exponent (64 means 2^64). The guard only excluded
-+    # aarch64, so add !__APPLE__ to also skip x86_64-darwin.
-+    ./memset-benchmark-darwin.patch
-+
-     # Use feature detection directly instead of private standard library
-     # macros to detect the presence of ASAN and otherwise fallback to
-     # _not_ having ASAN.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: orzklv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: orzklv is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
