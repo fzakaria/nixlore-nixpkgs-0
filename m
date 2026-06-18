@@ -1,52 +1,34 @@
-From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
+From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server: 26.1.2 -> 26.2
-Date: Thu, 18 Jun 2026 00:36:19 +0000
-Message-ID: <532830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server: 26.1.2 -> 26.2
+Date: Thu, 18 Jun 2026 00:36:20 +0000
+Message-ID: <532830.patch.2ed3a18f6276@nixpkgs.nixlore.dev>
+In-Reply-To: <532830@nixpkgs.nixlore.dev>
+References: <532830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532830/commits/2ed3a18f627657504275deb2fbb3549571359ea6
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-
-- [26.2 “Chaos Cubed”](https://feedback.minecraft.net/hc/en-us/articles/46690753273997)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changes: https://feedback.minecraft.net/hc/en-us/articles/46690753273997
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532830
-base-commit: ca6f1bba5321cec7ef411ed81591ce0360d8a470
+ pkgs/by-name/mi/minecraft-server/versions.json | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/mi/minecraft-server/versions.json b/pkgs/by-name/mi/minecraft-server/versions.json
+index ac403058dc95..192cef5383f4 100644
+--- a/pkgs/by-name/mi/minecraft-server/versions.json
++++ b/pkgs/by-name/mi/minecraft-server/versions.json
+@@ -1,4 +1,10 @@
+ {
++  "26.2": {
++    "sha1": "823e2250d24b3ddac457a60c92a6a941943fcd6a",
++    "url": "https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar",
++    "version": "26.2",
++    "javaVersion": 25
++  },
+   "26.1": {
+     "sha1": "97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51",
+     "url": "https://piston-data.mojang.com/v1/objects/97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51/server.jar",
