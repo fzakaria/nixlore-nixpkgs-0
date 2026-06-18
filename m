@@ -1,41 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] openvino-tokenizers: 2026.2.0.0 -> 2026.2.1.0
-Date: Thu, 18 Jun 2026 08:19:02 +0000
-Message-ID: <532922.patch.55fbdb263a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] openvino-genai: disable tests on aarch64
+Date: Thu, 18 Jun 2026 08:19:03 +0000
+Message-ID: <532922.patch.84d2c48275b8@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/55fbdb263a36479bc233462d3f3778c275d544b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/84d2c48275b805e072eb6ae591d9fbb23f147728
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino_tokenizers/releases/tag/2026.2.1.0
 ---
- pkgs/by-name/op/openvino-tokenizers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/openvino-genai/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/openvino-tokenizers/package.nix b/pkgs/by-name/op/openvino-tokenizers/package.nix
-index 74d1d810ad78..2ad405fa36df 100644
---- a/pkgs/by-name/op/openvino-tokenizers/package.nix
-+++ b/pkgs/by-name/op/openvino-tokenizers/package.nix
-@@ -17,7 +17,7 @@ in
+diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
+index 86a2286f6ee4..ab98ab043c5a 100644
+--- a/pkgs/by-name/op/openvino-genai/package.nix
++++ b/pkgs/by-name/op/openvino-genai/package.nix
+@@ -164,7 +164,10 @@ stdenv.mkDerivation (finalAttrs: {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino-tokenizers";
--  version = "2026.2.0.0";
-+  version = "2026.2.1.0";
+   nativeCheckInputs = [ openvino-tokenizers ];
  
-   __structuredAttrs = true;
+-  doCheck = true;
++  # C++ exception with description "Exception from src/inference/src/cpp/core.cpp:272:
++  # Exception from src/inference/src/dev/core_impl.cpp:706:
++  # Device with "CPU" name is not registered in the OpenVINO Runtime
++  doCheck = !stdenv.hostPlatform.isAarch64;
  
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "openvinotoolkit";
-       repo = "openvino_tokenizers";
-       tag = finalAttrs.version;
--      hash = "sha256-J138ungdkkq1qa5/eEQTgKKtGyx9KHCrQwUsIGkf3mI=";
-+      hash = "sha256-K0Zdo9er+s9/PWvBmVJTsWOSgzzZ5De7sRLMNEpxf/U=";
-     };
- 
-   nativeBuildInputs = [
+   preCheck = ''
+     mkdir -p tests/cpp/data
