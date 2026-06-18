@@ -1,75 +1,54 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: marimo < 0.23.9 XSS via file Query Parameter in assets.py
-Date: Thu, 18 Jun 2026 08:25:31 +0000
-Message-ID: <532927@nixpkgs.nixlore.dev>
+Subject: joserfc: b64=false RFC7797 JWS payloads bypass JWSRegistry payload-size limits during deserialization
+Date: Thu, 18 Jun 2026 08:25:33 +0000
+Message-ID: <532928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532928
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1945)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1946)
 
-## [CVE-2026-54386](https://nvd.nist.gov/vuln/detail/CVE-2026-54386)
+## [CVE-2026-48990](https://nvd.nist.gov/vuln/detail/CVE-2026-48990)
 
-**5.1 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N
-- CVSS version (CVSS): 4.0
+**5.3 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): Low (L)
-- Subsequent System Impact Availability (SA): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): Low (L)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Low (L)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): Low (L)
 
-**marimo < 0.23.9 XSS via file Query Parameter in assets.py**
-marimo before 0.23.9 contains a reflected cross-site scripting vulnerability in the notebook page that allows unauthenticated attackers to inject arbitrary JavaScript by exploiting improper escaping of single quotes in the file query parameter reflected into an inline JavaScript string literal. Attackers can craft a malicious link with a payload beginning with __new__ to bypass the 404 check and inject JavaScript into the page, which executes without Content-Security-Policy restrictions in the origin of a victim's marimo server.
+**joserfc: b64=false RFC7797 JWS payloads bypass JWSRegistry payload-size limits during deserialization**
+joserfc is a Python library that provides an implementation of several JSON Object Signing and Encryption (JOSE) standards. In versions 1.3.4 through 1.6.5, joserfc accepts oversized RFC7797 b64=false JWS payloads without applying JWSRegistry.max_payload_length, which can lead to resource exhaustion. The normal JWS compact and flattened JSON paths reject payloads above the configured payload-size limit with ExceededSizeError. The RFC7797 unencoded payload paths do not make the same check. A valid b64=false compact or flattened JSON JWS can therefore deserialize successfully with a payload larger than JWSRegistry.max_payload_length. Applications that accept lower-trust JWS values and rely on joserfc to reject oversized token content during verification have a moderate availability risk. This issue has been fixed in version 1.6.7.
 
 ### References
 
-- https://github.com/marimo-team/marimo/releases/tag/0.23.9 (`release-notes`)
-- https://github.com/marimo-team/marimo/pull/9789 (`issue-tracking`)
-- https://github.com/marimo-team/marimo/commit/fdd55c8cf6260ae23bb411dc9d9269def5cf75d6 (`patch`)
+- [https://github.com/authlib/joserfc/security/advisories/GHSA-wphv-vfrh-23q5](https://github.com/authlib/joserfc/security/advisories/GHSA-wphv-vfrh-23q5) (`x_refsource_CONFIRM`)
+- [https://github.com/authlib/joserfc/releases/tag/1.6.7](https://github.com/authlib/joserfc/releases/tag/1.6.7) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `marimo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+marimo+in%3Atitle+-%3E+in%3Atitle))
-  - 0.23.6@nixos-26.05
-  - 0.23.6@nixos-unstable
-- `python313Packages.marimo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.marimo+in%3Atitle+-%3E+in%3Atitle))
-  - 0.23.6@nixos-26.05
-  - 0.23.6@nixos-unstable
-- `python314Packages.marimo` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.marimo+in%3Atitle+-%3E+in%3Atitle))
-  - 0.23.6@nixos-26.05
-  - 0.23.6@nixos-unstable
-Affected package maintainers: cc @akshayka, @dmadisetti
+- `python313Packages.joserfc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.joserfc+in%3Atitle+-%3E+in%3Atitle))
+  - 1.6.1@nixos-26.05
+  - 1.6.1@nixos-unstable
+- `python314Packages.joserfc` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.joserfc+in%3Atitle+-%3E+in%3Atitle))
+  - 1.6.1@nixos-26.05
+  - 1.6.1@nixos-unstable
 
 # Next steps
 
@@ -77,4 +56,4 @@ Affected package maintainers: cc @akshayka, @dmadisetti
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/532927
+GitHub: https://github.com/NixOS/nixpkgs/issues/532928
