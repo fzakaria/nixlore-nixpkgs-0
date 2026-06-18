@@ -1,15 +1,15 @@
-From: "WheelsForReals" <WheelsForReals@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel-launcher: 9.0.4 -> 9.0.5
-Date: Thu, 18 Jun 2026 04:46:55 +0000
-Message-ID: <532490.c4738115591@nixpkgs.nixlore.dev>
-In-Reply-To: <532490@nixpkgs.nixlore.dev>
-References: <532490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add integration test for verifying that cryptsetup luksSuspend correctly wipes the volume key from memory
+Date: Thu, 18 Jun 2026 05:08:21 +0000
+Message-ID: <532499.c4738224435@nixpkgs.nixlore.dev>
+In-Reply-To: <532499@nixpkgs.nixlore.dev>
+References: <532499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532490#issuecomment-4738115591
-X-GitHub-Login: WheelsForReals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532499#issuecomment-4738224435
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+In the force-push from just a moment ago, I extended the test to not only cover the cryptsetup CLI case, but also the (more common) case where the LUKS volume is opened by systemd.
