@@ -1,43 +1,15 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: 14.3.0 -> 15.0.0
-Date: Thu, 18 Jun 2026 12:10:26 +0000
-Message-ID: <532958.patch.0f67da8a356c@nixpkgs.nixlore.dev>
-In-Reply-To: <532958@nixpkgs.nixlore.dev>
-References: <532958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.30.0 -> 0.31.0
+Date: Thu, 18 Jun 2026 12:10:33 +0000
+Message-ID: <532832.merged.1781784633@nixpkgs.nixlore.dev>
+In-Reply-To: <532832@nixpkgs.nixlore.dev>
+References: <532832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532958/commits/0f67da8a356c3ccacdd302240bd05412c9dc3320
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mathematica/versions.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/by-name/ma/mathematica/versions.nix b/pkgs/by-name/ma/mathematica/versions.nix
-index 67ae0e5d3086..5fbd2ecd61b0 100644
---- a/pkgs/by-name/ma/mathematica/versions.nix
-+++ b/pkgs/by-name/ma/mathematica/versions.nix
-@@ -4,6 +4,20 @@
-     nix --extra-experimental-features nix-command hash file <installer-file>
- */
- [
-+  {
-+    version = "15.0.0";
-+    lang = "en";
-+    language = "English";
-+    hash = "sha256-3xEWSCe4g8utJre7h6pr3uADh0VrDN+gh4Ye7eREyLw=";
-+    installer = "Wolfram_15_LIN.sh";
-+  }
-+  {
-+    version = "15.0.0";
-+    lang = "en";
-+    language = "English";
-+    hash = "sha256-5GulP3FM7p/RBKJskVzywPGJMS90GNATpczcceKmUKo=";
-+    installer = "Wolfram_15.sh";
-+  }
-   {
-     version = "14.3.0";
-     lang = "en";
+Merged into master as f5c82ddba2f334578872edf3297f0935c2050da5.
