@@ -1,95 +1,40 @@
 From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: disable flaky AsyncFileWriter.discard test
-Date: Thu, 18 Jun 2026 11:31:28 +0000
-Message-ID: <512802.c4741500638@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 12:52:47 +0000
+Message-ID: <512802.r4525001249@nixpkgs.nixlore.dev>
 In-Reply-To: <512802@nixpkgs.nixlore.dev>
 References: <512802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512802#issuecomment-4741500638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512802#pullrequestreview-4525001249
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
+@MiniHarinn  The only error I can replicate locally is `x86_64-darwin`, which has been [broken since February](https://hydra.nixos.org/build/321272916) after a version bump. The `aarch64-linux` failures (`wangle` + its dependents) seem related to the GHA runners and [build green on Hydra](https://hydra.nixos.org/build/331456774), so I don't think they're real regressions - [logs from my run](https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/27751510579/job/82102898175).
 
-Command: `nixpkgs-review pr 512802`
-Commit: [`47856f732338aef177fe58b9487ed7d4c54ce2e7`](https://github.com/NixOS/nixpkgs/commit/47856f732338aef177fe58b9487ed7d4c54ce2e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47856f732338aef177fe58b9487ed7d4c54ce2e7..pull/512802/head))
-Merge: [`0ae73c1cb50ce79700dba38e88021e19d25bcb45`](https://github.com/NixOS/nixpkgs/commit/0ae73c1cb50ce79700dba38e88021e19d25bcb45)
+For reference, the dep tree (red = where each platform breaks):
 
-Logs: https://github.com/matteo-pacini/nixpkgs-review-gha/actions/runs/27751510579/attempts/1
+```mermaid
+graph TD
+  folly --> fizz
+  folly --> wdt
+  fizz --> mvfst
+  fizz --> wangle
+  mvfst --> fbthrift
+  wangle --> fbthrift
+  fbthrift --> fb303
+  fb303 --> edencommon
+  edencommon --> watchman
+  watchman --> pywatchman
+  watchman --> rs-git-fsmonitor
+  classDef brk fill:#f88,stroke:#900,color:#000;
+  class folly,wangle brk;
+```
 
----
-### `x86_64-linux`
+It's safe to approve and merge imho, we can fix the `x86_64-darwin` issue separately.
 
-  :white_check_mark: 12 packages built:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- mvfst
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
-- wdt
-
----
-### `aarch64-linux`
-
-  :x: 8 packages failed to build:
-
-- edencommon
-- fb303
-- fbthrift
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
-
-  :white_check_mark: 3 packages built:
-
-- fizz
-- folly
-- mvfst
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :x: 11 packages failed to build:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- mvfst
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 11 packages built:
-
-- edencommon
-- fb303
-- fbthrift
-- fizz
-- folly
-- mvfst
-- python313Packages.pywatchman
-- python314Packages.pywatchman
-- rs-git-fsmonitor
-- wangle
-- watchman
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
