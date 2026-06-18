@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ceph: 20.2.1 -> 20.2.2
-Date: Thu, 18 Jun 2026 10:21:44 +0000
-Message-ID: <532516.rc3435021955@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jun 2026 10:27:04 +0000
+Message-ID: <532516.rc3435053446@nixpkgs.nixlore.dev>
 In-Reply-To: <532516.rc3432366169@nixpkgs.nixlore.dev>
 References: <532516@nixpkgs.nixlore.dev> <532516.rc3432366169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#discussion_r3435021955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516#discussion_r3435053446
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Create the directory so logging works out of the box.
 > +        "/var/log/ceph".d = defaultConfig;
 
-Yes, and Ceph logs can get large after a while.
-
-I have mixed feelings about `journald`, because it is so extremely slow that searching it is a pain compared to normal files, and so often I found that journals have already been cleared and my logs lost.
-
-I think it would make sense though that users could configure that if they want everything in `journald`. I don't know yet if Ceph makes that easy.
-
-I'll also add a release notes entry for this.
+I also extracted it into separate commit `nixos/ceph: Create /var/log/ceph to enable logging` so that we can NOT backport this change to 26.05.
