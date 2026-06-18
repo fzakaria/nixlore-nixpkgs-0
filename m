@@ -1,43 +1,113 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] wasmtime: 44.0.1 -> 45.0.0
-Date: Thu, 18 Jun 2026 11:23:19 +0000
-Message-ID: <532290.c4741442726@nixpkgs.nixlore.dev>
-In-Reply-To: <532290@nixpkgs.nixlore.dev>
-References: <532290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cp2k: 2025.2 -> 2026.1, update tblite, multicharge, dftd4, jonquil
+Date: Thu, 18 Jun 2026 11:39:05 +0000
+Message-ID: <532430.c4741561464@nixpkgs.nixlore.dev>
+In-Reply-To: <532430@nixpkgs.nixlore.dev>
+References: <532430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532290#issuecomment-4741442726
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430#issuecomment-4741561464
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> odd, nixpkgs-review fails for me, but builds in a local nixpkgs@release-26.05 + merged PR work fine.
+## `nixpkgs-review` result
 
-Same here, the `nixpkgs-review` fails as per https://github.com/NixOS/nixpkgs/pull/532290#issuecomment-4736137844, but building them right away works:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-ereslibre in 🌐 hulk in nixpkgs on  pr-532290 took 8s
-❯ nix-build -A python313Packages.itkwasm -A python313Packages.itkwasm-downsample -A python313Packages.itkwasm-downsample-emscripten -A python313Packages.itkwasm-downsample-wasi -A python313Packages.itkwasm-image-io -A python313Packages.itkwasm-image-io-emscripten -A python313Packages.itkwasm-image-io-wasi -A python313Packages.wasmtime -A python314Packages.itkwasm -A python314Packages.itkwasm -A python314Packages.itkwasm-downsample-emscripten -A python314Packages.itkwasm-downsample-wasi -A python314Packages.itkwasm-image-io -A python314Packages.itkwasm-image-io-emscripten -A python314Packages.itkwasm-image-io-wasi -A python314Packages.wasmtime -A python313Packages.multiscale-spatial-image -A python313Packages.ngff-zarr -A python314Packages.multiscale-spatial-image -A python314Packages.ngff-zarr -A wasmtime
-/nix/store/vyi09nzl49b1ab7lm8kqn6yhc3r4jr78-python3.13-itkwasm-1.0b195
-/nix/store/bldqx0bar8lbsj977ywzvmz8ylbkip43-python3.13-itkwasm-downsample-1.8.1
-/nix/store/n7rwaq7j4xypi6l9cklsclwd8r5bqr6l-python3.13-itkwasm-downsample-emscripten-1.8.1
-/nix/store/biyn5r89nvsg5dpf1qiw8zn0zcfhkbpx-python3.13-itkwasm-downsample-wasi-1.8.1
-/nix/store/a3cjf95ws3ndm5qw0gv3lhhcj2s9n1c0-python3.13-itkwasm-image-io-1.6.1
-/nix/store/lisdi83gi4015bf394yjik2hkswwkl7c-python3.13-itkwasm-image-io-emscripten-1.6.1
-/nix/store/dhd8yd1164fq1s2yx58i6i85dn34nq8r-python3.13-itkwasm-image-io-wasi-1.6.1
-/nix/store/bib20gx3f6qs7h1qs404i84gyxd7n9h8-python3.13-wasmtime-45.0.0
-/nix/store/gbzv2s4kc467gfg1912rdk335rbmpq9y-python3.14-itkwasm-1.0b195
-/nix/store/gbzv2s4kc467gfg1912rdk335rbmpq9y-python3.14-itkwasm-1.0b195
-/nix/store/wprjkqm4swhb3rgm8w01kpfdaciyglsc-python3.14-itkwasm-downsample-emscripten-1.8.1
-/nix/store/xq82pzzx18brsvp10hcznz5ypg1glbbj-python3.14-itkwasm-downsample-wasi-1.8.1
-/nix/store/3ymnzcffvy27msmn7462zfiigj3z4cx7-python3.14-itkwasm-image-io-1.6.1
-/nix/store/8rrfmdj55kgc5i6sm16yyidlmd2zxrdr-python3.14-itkwasm-image-io-emscripten-1.6.1
-/nix/store/a9kg5rwbq4llqapy47jw63c4s02xhggb-python3.14-itkwasm-image-io-wasi-1.6.1
-/nix/store/nig633082z7wvzh1zd4hysbfpgxyd78m-python3.14-wasmtime-45.0.0
-/nix/store/w0qp6g5hqyr7kciwkvsq3akanmks6v3w-python3.13-multiscale-spatial-image-2.1.0
-/nix/store/2bfa6kkwmh1pipkva9230fwscjzylq51-python3.13-ngff-zarr-0.34.0
-/nix/store/345gjmbw0zncpflc9b2xsism3x8diqk0-python3.14-multiscale-spatial-image-2.1.0
-/nix/store/jih7jb00cb9qj5b1l60fk7csf53ps6js-python3.14-ngff-zarr-0.34.0
-/nix/store/mdlrx9b36g2igaq1yalw9gvamfcwas3m-wasmtime-45.0.0
-```
+Command: `nixpkgs-review pr 532430`
+Commit: `d0aaafe5cf9086506e20eaa7b064767efd22e1dd`
+
+---
+### `x86_64-linux`
+
+  :x: 9 packages failed to build:
+
+- dftd4
+- python313Packages.dftd4
+- python313Packages.sirius
+- python313Packages.tblite
+- python314Packages.dftd4
+- python314Packages.sirius
+- python314Packages.tblite
+- sirius
+- tblite
+
+  :white_check_mark: 8 packages built:
+
+- cp2k
+- jonquil
+- mctc-lib
+- mstore
+- multicharge
+- python313Packages.simple-dftd3
+- python314Packages.simple-dftd3
+- simple-dftd3
+
+---
+### `aarch64-linux`
+
+  :x: 9 packages failed to build:
+
+- dftd4
+- python313Packages.dftd4
+- python313Packages.sirius
+- python313Packages.tblite
+- python314Packages.dftd4
+- python314Packages.sirius
+- python314Packages.tblite
+- sirius
+- tblite
+
+  :white_check_mark: 5 packages built:
+
+- jonquil
+- mctc-lib
+- mstore
+- multicharge
+- simple-dftd3
+
+---
+
+dftd4
+<pre>Call Stack (most recent call first):
+  /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/ExternalProject.cmake:3080 (_ep_add_download_command)
+  CMakeLists.txt:29 (ExternalProject_Add)
+
+-- Configuring incomplete, errors occurred!
+
+CMake Error at /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1906 (message):
+  CMake step for mctc-lib failed: 1
+Call Stack (most recent call first):
+  /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1609 (__FetchContent_populateSubbuild)
+  /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145:EVAL:2 (__FetchContent_doPopulation)
+  /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145 (cmake_language)
+  /nix/store/r9941n32g4wyvggz2703dlplbdq8a6rd-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2384 (__FetchContent_Populate)
+  config/cmake/dftd4-utils.cmake:94 (FetchContent_MakeAvailable)
+  config/cmake/Findmctc-lib.cmake:33 (dftd4_find_package)
+  CMakeLists.txt:48 (find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
+
+---
+
+dftd4
+<pre>Call Stack (most recent call first):
+  /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/ExternalProject.cmake:3080 (_ep_add_download_command)
+  CMakeLists.txt:29 (ExternalProject_Add)
+
+-- Configuring incomplete, errors occurred!
+
+CMake Error at /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1906 (message):
+  CMake step for mctc-lib failed: 1
+Call Stack (most recent call first):
+  /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:1609 (__FetchContent_populateSubbuild)
+  /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145:EVAL:2 (__FetchContent_doPopulation)
+  /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2145 (cmake_language)
+  /nix/store/nkcpxjifkambzlrwh27a8igvhnbchibg-cmake-4.1.2/share/cmake-4.1/Modules/FetchContent.cmake:2384 (__FetchContent_Populate)
+  config/cmake/dftd4-utils.cmake:94 (FetchContent_MakeAvailable)
+  config/cmake/Findmctc-lib.cmake:33 (dftd4_find_package)
+  CMakeLists.txt:48 (find_package)
+
+-- Configuring incomplete, errors occurred!</pre>
