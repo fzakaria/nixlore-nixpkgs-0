@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] cacert: 3.123 -> 3.125
-Date: Thu, 18 Jun 2026 21:45:03 +0000
-Message-ID: <532978.merged.1781819103@nixpkgs.nixlore.dev>
-In-Reply-To: <532978@nixpkgs.nixlore.dev>
-References: <532978@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnome-control-center
+Date: Thu, 18 Jun 2026 21:58:04 +0000
+Message-ID: <532819.c4746454591@nixpkgs.nixlore.dev>
+In-Reply-To: <532819@nixpkgs.nixlore.dev>
+References: <532819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532978
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4746454591
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 8a09bf5ca46e36179013419d4c849657d3291251.
+Lets wait and see what this next hydra build turns up. You reported this before anyone else reported cache issues, as I understand it.
+
+Edit: I built 331650742 from the provided script and it worked on my machine, so it seems like there may be a reproducibility problem here? Something with your config given it happens on multiple of your machines? Let's just wait and see.
