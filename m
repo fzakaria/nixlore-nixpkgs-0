@@ -1,42 +1,46 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/30] perlPackages.YAMLLibYAML: 0.89 -> 0.907.0
-Date: Thu, 18 Jun 2026 15:56:21 +0000
-Message-ID: <533010.patch.2c79c8f23a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/30] perlPackages.CryptCBC: 2.33 -> 3.07
+Date: Thu, 18 Jun 2026 15:56:22 +0000
+Message-ID: <533010.patch.49ef24302dab@nixpkgs.nixlore.dev>
 In-Reply-To: <533010@nixpkgs.nixlore.dev>
 References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/2c79c8f23a6b7a61195c7f53622ef68ed3a84e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010/commits/49ef24302dabf5edc456c4ed56af2133cac0b48c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2025-40908.
+Fixes CVE-2025-2814.
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 Signed-off-by: Stig Palmquist <git@stig.io>
 ---
- pkgs/top-level/perl-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 641ec4012eed..4a3d55e2e092 100644
+index 4a3d55e2e092..191240106782 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -39503,11 +39503,12 @@ with self;
+@@ -6972,11 +6972,16 @@ with self;
  
-   YAMLLibYAML = buildPerlPackage {
-     pname = "YAML-LibYAML";
--    version = "0.89";
-+    version = "0.907.0";
+   CryptCBC = buildPerlPackage {
+     pname = "Crypt-CBC";
+-    version = "2.33";
++    version = "3.07";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-LibYAML-0.89.tar.gz";
--      hash = "sha256-FVq4NnU0XFCt0DMRrPndkVlVcH+Qmiq9ixfXeShZsuw=";
-+      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-LibYAML-v0.907.0.tar.gz";
-+      hash = "sha256-a6CHIkkROJ52+hmLFJzsg/BlsKx13cUmGPNJCULNlQY=";
+-      url = "mirror://cpan/authors/id/L/LD/LDS/Crypt-CBC-2.33.tar.gz";
+-      hash = "sha256-anDeIbbMfysQAGfo4Yjblm6agAG122+pdufLWylK5kU=";
++      url = "mirror://cpan/authors/id/T/TI/TIMLEGGE/Crypt-CBC-3.07.tar.gz";
++      hash = "sha256-9N37TdasUBPfg0G/pzTZye4PEOLnEhXsj+W/eAt8kSc=";
      };
-+    buildInputs = [ TestWarnings ];
++    propagatedBuildInputs = [
++      CryptPBKDF2
++      CryptURandom
++      CryptX
++    ];
      meta = {
-       description = "Perl YAML Serialization using XS and libyaml";
+       description = "Encrypt Data with Cipher Block Chaining Mode";
        license = with lib.licenses; [
