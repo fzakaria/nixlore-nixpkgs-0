@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] librewolf-unwrapped: add thbemme to maintainers
-Date: Thu, 18 Jun 2026 18:18:42 +0000
-Message-ID: <533051.c4744908541@nixpkgs.nixlore.dev>
-In-Reply-To: <533051@nixpkgs.nixlore.dev>
-References: <533051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.1.2 -> 1.1.3
+Date: Thu, 18 Jun 2026 18:18:45 +0000
+Message-ID: <532865.merged.1781806725@nixpkgs.nixlore.dev>
+In-Reply-To: <532865@nixpkgs.nixlore.dev>
+References: <532865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533051#issuecomment-4744908541
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532865
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @azahi, could you help backporthing this, #533049 and #532101.
+Merged into master as 17ef730f74418705172a696fdbf741fb1ff4e246.
