@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ns1-terraform_ns1: 2.8.2 -> 2.9.0
-Date: Thu, 18 Jun 2026 18:45:47 +0000
-Message-ID: <532973.merged.1781808347@nixpkgs.nixlore.dev>
-In-Reply-To: <532973@nixpkgs.nixlore.dev>
-References: <532973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-hls-client: 1.7.0 -> 1.8.0
+Date: Thu, 18 Jun 2026 18:46:44 +0000
+Message-ID: <532908.merged.1781808404@nixpkgs.nixlore.dev>
+In-Reply-To: <532908@nixpkgs.nixlore.dev>
+References: <532908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532908
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41bc2257e8865407f0aacf34807ec5bd4dffd51c.
+Merged into master as 1684e944f9693fbb56f637040ce88f802c4eeeec.
