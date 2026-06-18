@@ -1,61 +1,52 @@
-From: "Berk D. Demir" <bdd@mindcast.org>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _1password-gui-beta: 8.12.24-24.BETA -> 8.12.26-31.BETA
-Date: Thu, 18 Jun 2026 22:12:34 +0000
-Message-ID: <533119.patch.6a15680cc5e7@nixpkgs.nixlore.dev>
-In-Reply-To: <533119@nixpkgs.nixlore.dev>
-References: <533119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update patchance 1.1.0 to 1.4.0
+Date: Thu, 18 Jun 2026 22:12:57 +0000
+Message-ID: <533120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533119/commits/6a15680cc5e7b8ae51c1a086d1979f9655a17778
-X-GitHub-Login: bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+Replaces https://github.com/NixOS/nixpkgs/pull/532833 following @applePrincess’s suggestion. It also fixes Patchance (instead of that MR that was replaced) which was broken in 25.05 and is also broken in 26.05.
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index d1c782a6c510..bdb05412f5eb 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -29,28 +29,28 @@
-   },
-   "beta": {
-     "linux": {
--      "version": "8.12.24-24.BETA",
-+      "version": "8.12.26-31.BETA",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.24-24.BETA.x64.tar.gz",
--          "hash": "sha256-2pdVY7X2qfSkxhSEIKod9+8zGsJ91r9rY3ODTjA4Bw8="
-+          "url": "https://downloads.1password.com/linux/tar/beta/x86_64/1password-8.12.26-31.BETA.x64.tar.gz",
-+          "hash": "sha256-jlBvt2QEOgoisC1u8WY7cEXuCgk3wKcgQ1owu02rEio="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/beta/aarch64/1password-8.12.24-24.BETA.arm64.tar.gz",
--          "hash": "sha256-HIFlrclzIHZftUtYKyMRX9s1UjS//sibTFyhi0NU4pE="
-+          "url": "https://downloads.1password.com/linux/tar/beta/aarch64/1password-8.12.26-31.BETA.arm64.tar.gz",
-+          "hash": "sha256-jCI5G9xGdXChGW8388BMpMfyYwxzNxYNoV2sYBj8eV4="
-         }
-       }
-     },
-     "darwin": {
--      "version": "8.12.24-24.BETA",
-+      "version": "8.12.26-31.BETA",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.12.24-24.BETA-x86_64.zip",
--          "hash": "sha256-KXgqH7bFCIMdmruqnCel7tCWa8YdwKtajFv/HGxb7AE="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.26-31.BETA-x86_64.zip",
-+          "hash": "sha256-TBNhnCrKVZD1CVeBZ3dZ0TVeldrRotUpXEycFnvPfZo="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.12.24-24.BETA-aarch64.zip",
--          "hash": "sha256-u8uRcR7z65Hs0jq3dXz4HNgI4UH4+AJjtPBH2keUXZI="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.26-31.BETA-aarch64.zip",
-+          "hash": "sha256-8+H9+Z7/uqlnMP2eUm7z493S6ZCEV0a5Sorw3AGTDCc="
-         }
-       }
-     }
+Note that it includes https://github.com/NixOS/nixpkgs/pull/533115
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533120
+base-commit: 27bf2edc037cc57a7aef5ba067b3996d45d7d464
