@@ -1,21 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Thu, 18 Jun 2026 20:16:53 +0000
-Message-ID: <531887.c4745792847@nixpkgs.nixlore.dev>
-In-Reply-To: <531887@nixpkgs.nixlore.dev>
-References: <531887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sklearn-compat: 0.1.5 -> 0.1.6
+Date: Thu, 18 Jun 2026 20:24:48 +0000
+Message-ID: <531822.c4745845116@nixpkgs.nixlore.dev>
+In-Reply-To: <531822@nixpkgs.nixlore.dev>
+References: <531822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#issuecomment-4745792847
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531822#issuecomment-4745845116
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rajil
-
-> Is this ready to be merged ?
-
-I am waiting on `nixpkgs-review` to complete, but it is ready for review. 
-
-As for merge, I would like to say "yes" 😇. But I will leave that up to reviewers.
+addressed failing imbalanced-learn in https://github.com/NixOS/nixpkgs/pull/533094
