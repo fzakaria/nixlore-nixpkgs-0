@@ -1,25 +1,52 @@
-From: "sectore" <sectore@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vhs: recording failed (ttyd: navigation failed)
-Date: Thu, 18 Jun 2026 07:43:54 +0000
-Message-ID: <532638.c4739338056@nixpkgs.nixlore.dev>
-In-Reply-To: <532638@nixpkgs.nixlore.dev>
-References: <532638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.iamdata: 0.1.202606171 -> 0.1.202606181
+Date: Thu, 18 Jun 2026 07:45:23 +0000
+Message-ID: <532911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532638#issuecomment-4739338056
-X-GitHub-Login: sectore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have just done a `git bisect` like search, but for `nixpkgs` by pinning it to my [flake.nix](https://github.com/sectore/timr-tui/blob/main/flake.nix) I mentioned above. 
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202606171...v0.1.202606181
 
-Following commit breaks something: [libwebsockets: 4.4.1 -> 4.4.5](https://github.com/NixOS/nixpkgs/commit/2e8f6f5eab0e64ad837a3cfcad4bff4599ffb5f9) . It seems it breaks `ttyd` for some reason.
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202606181
 
-Everything else before works fine.
+## Things done
 
-You can double check by pinning to [a previous commit](https://github.com/NixOS/nixpkgs/commit/7f1c78be632c): `nixpkgs.url = "github:NixOS/nixpkgs/7f1c78be632c";` , which still works. 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-> i feels like this is related to libwebsocket bump 2e8f6f5eab0e, but im not entirely sure.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@MiniHarinn It seems you are right _(just saw your message afterwards...)_
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532911
+base-commit: 8a0838819070d58db1e46983730615e9f483e344
