@@ -1,15 +1,16 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Tue, 16 Jun 2026 23:04:24 +0000
-Message-ID: <487341.c4724344546@nixpkgs.nixlore.dev>
-In-Reply-To: <487341@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
+Date: Thu, 18 Jun 2026 07:42:36 +0000
+Message-ID: <487497.c4739322930@nixpkgs.nixlore.dev>
+In-Reply-To: <487497@nixpkgs.nixlore.dev>
+References: <487497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-4724344546
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-4739322930
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following a friendly reminder, https://pypi.org/project/pyxdia/0.1.1/ now exists
+This pr caused my VPS disk to fail to be decrypted with systemd-cryptsetup in initrd. This was not the case before this pr was applied. My disk was encrypted with a PKCS#11 token (Yubikey).
+So I think `--disable-external-tokens` should **NOT** be configured in the cryptsetup which acts as a `buildInputs` of systemd.
