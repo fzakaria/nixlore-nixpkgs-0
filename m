@@ -1,40 +1,15 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 152.0-1 -> 152.0.1-2
-Date: Thu, 18 Jun 2026 20:33:35 +0000
-Message-ID: <533097.patch.2a28ec557c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <533097@nixpkgs.nixlore.dev>
-References: <533097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.junit2html: 31.1.3 -> 31.1.4
+Date: Thu, 18 Jun 2026 20:34:01 +0000
+Message-ID: <533088.c4745906800@nixpkgs.nixlore.dev>
+In-Reply-To: <533088@nixpkgs.nixlore.dev>
+References: <533088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533097/commits/2a28ec557c0ae823991362269f1d611aa0e35328
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533088#issuecomment-4745906800
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://codeberg.org/librewolf/source/compare/152.0-1...152.0.1-2
----
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 33556adf0b98..d032717d2235 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "152.0-1",
-+  "packageVersion": "152.0.1-2",
-   "source": {
--    "rev": "152.0-1",
--    "hash": "sha256-T7ZRCmHx3jnFz7zzXS8btEepP9HRtKS8CWTehxdxIlM="
-+    "rev": "152.0.1-2",
-+    "hash": "sha256-qr0eO+ucXguTb2QDhbsI9jjlx9fzfZVAI++87UfXcXE="
-   },
-   "firefox": {
--    "version": "152.0",
--    "hash": "sha512-LHrfNnAEBj7p8zheaS9hLY5cDBBmK/KUmWwRgAHkPewSyoy0/XDmeiWpA9v1rfg9IuSH8Evz+TDaKoFcgDeM6w=="
-+    "version": "152.0.1",
-+    "hash": "sha512-myWVFI7ZdwQOorIefW7OcPDlP6yblrMRWxE76nbq1sBCL26UsVQCg7Qw/tXo6aIndxpjV78W9W1TCn+ufcdVOg=="
-   }
- }
+@NixOS/nixpkgs-merge-bot merge
