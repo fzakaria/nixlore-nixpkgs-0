@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost-complete: 0.16.0 -> 0.18.0
-Date: Thu, 18 Jun 2026 07:14:49 +0000
-Message-ID: <531915.c4739038204@nixpkgs.nixlore.dev>
-In-Reply-To: <531915@nixpkgs.nixlore.dev>
-References: <531915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
+Date: Thu, 18 Jun 2026 07:17:31 +0000
+Message-ID: <531887.rc3433877782@nixpkgs.nixlore.dev>
+In-Reply-To: <531887.rc3412568202@nixpkgs.nixlore.dev>
+References: <531887@nixpkgs.nixlore.dev> <531887.rc3412568202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531915#issuecomment-4739038204
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3433877782
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imcvampire wants to merge this PR.
+> diff --git a/pkgs/by-name/st/stalwart-015x/package.nix b/pkgs/by-name/st/stalwart-015x/package.nix
+> @@ -0,0 +1,220 @@
+> +{
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: imcvampire is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: imcvampire is a maintainer of all touched packages on the master branch.
+@kanashimia 
 
-:x: Pull Request could not be merged (#305350)
+> I wonder if maybe we should just name it as stalwart_0_15 and as stalwart_0_16, and now mark stalwart as an alias to stalwart_0_15 that throws a warning or an error...
+
+Not a bad idea. Current approach was just following previous migration path when versions were incompatible.
+
+If maintainers want to use this new approach with warning, let me know.
+
+@happysalada @oddlama @Pandapip1 @onny
