@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jade Wilk" <p.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sklearn-compat: 0.1.5 -> 0.1.6
-Date: Thu, 18 Jun 2026 20:24:30 +0000
-Message-ID: <533094.patch.a7cb41030236@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.imbalanced-learn: 0.14.1->0.14.2
+Date: Thu, 18 Jun 2026 20:24:31 +0000
+Message-ID: <533094.patch.80693852ef8a@nixpkgs.nixlore.dev>
 In-Reply-To: <533094@nixpkgs.nixlore.dev>
 References: <533094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533094/commits/a7cb41030236a9546c1883f0aa1e671632a51f86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533094/commits/80693852ef8af4a0ac4de6ace89ee252b7c1b70d
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sklearn-compat/default.nix | 4 ++--
+ pkgs/development/python-modules/imbalanced-learn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sklearn-compat/default.nix b/pkgs/development/python-modules/sklearn-compat/default.nix
-index 494a080ce458..4e525bbe19e0 100644
---- a/pkgs/development/python-modules/sklearn-compat/default.nix
-+++ b/pkgs/development/python-modules/sklearn-compat/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/imbalanced-learn/default.nix b/pkgs/development/python-modules/imbalanced-learn/default.nix
+index 65d8e16aec29..f4e92b53fada 100644
+--- a/pkgs/development/python-modules/imbalanced-learn/default.nix
++++ b/pkgs/development/python-modules/imbalanced-learn/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "sklearn-compat";
--  version = "0.1.5";
-+  version = "0.1.6";
+   pname = "imbalanced-learn";
+-  version = "0.14.1";
++  version = "0.14.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sklearn-compat";
-     repo = "sklearn-compat";
+     owner = "scikit-learn-contrib";
+     repo = "imbalanced-learn";
      tag = version;
--    hash = "sha256-7YgNXYm/uMPRRZ1ApHQ8PPyeNBURuwHao5GSXJFCYZ0=";
-+    hash = "sha256-bziweext3Mqq0Wa9KlX1gp5NpVYX8IpcvS1gTjxQa70=";
+-    hash = "sha256-nY8Hn+EsKOXqAQV9TtuZaQY+XnxNNzIaHYM2n0gD5rY=";
++    hash = "sha256-uWln6+r9QsGnH4I4JQm2/y80zTQkAflVPlIN9KQNzy0=";
    };
  
    build-system = [
