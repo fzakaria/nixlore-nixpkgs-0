@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.fontpens: 0.3.0 -> 0.4.0
-Date: Thu, 18 Jun 2026 22:00:28 +0000
-Message-ID: <533118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.fontpens: 0.3.0 -> 0.4.0
+Date: Thu, 18 Jun 2026 22:00:29 +0000
+Message-ID: <533118.patch.bcee192ea526@nixpkgs.nixlore.dev>
+In-Reply-To: <533118@nixpkgs.nixlore.dev>
+References: <533118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533118/commits/bcee192ea5260509d3ca398fdc84ef64dc31354b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/robotools/fontpens/compare/v0.3.0...v0.4.0
 
 Changelog: https://github.com/robotools/fontPens/releases/tag/v0.4.0
-
-relevant for https://github.com/NixOS/nixpkgs/pull/532778
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533118
-base-commit: 04f00933cae72a7bbbdc6cbbc53e0842e48c136b
+ .../python-modules/fontpens/default.nix       | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fontpens/default.nix b/pkgs/development/python-modules/fontpens/default.nix
+index 0ed674c0de5a..480fd2feaca8 100644
+--- a/pkgs/development/python-modules/fontpens/default.nix
++++ b/pkgs/development/python-modules/fontpens/default.nix
+@@ -3,22 +3,26 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fonttools,
+-  setuptools,
++  hatch-vcs,
++  hatchling,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "fontpens";
+-  version = "0.3.0";
++  version = "0.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "robotools";
+     repo = "fontpens";
+-    tag = "v${version}";
+-    sha256 = "13msj0s7mg45klzbnd2w4f4ljb16bp9m0s872s6hczn0j7jmyz11";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-K768vbhacnuSRlmC3QG+7p+y8QiBtvqETvCYOuO1IxM=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    hatch-vcs
++    hatchling
++  ];
+ 
+   dependencies = [ fonttools ];
+ 
+@@ -43,9 +47,10 @@ buildPythonPackage rec {
+   ]);
+ 
+   meta = {
++    changelog = "https://github.com/robotools/fontPens/releases/tag/${finalAttrs.src.tag}";
+     description = "Collection of classes implementing the pen protocol for manipulating glyphs";
+     homepage = "https://github.com/robotools/fontPens";
+     license = lib.licenses.bsd3;
+     maintainers = [ lib.maintainers.sternenseemann ];
+   };
+-}
++})
