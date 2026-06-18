@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
-Date: Thu, 18 Jun 2026 17:38:14 +0000
-Message-ID: <533042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-bin-unwrapped: 151.0.1-2 -> 152.0-1
+Date: Thu, 18 Jun 2026 17:38:15 +0000
+Message-ID: <533042.patch.c54be96397fb@nixpkgs.nixlore.dev>
+In-Reply-To: <533042@nixpkgs.nixlore.dev>
+References: <533042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533042/commits/c54be96397fbc4b091bb90683ea11cf23b99ece4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #531055.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit acb15a98da393809378bab05c8084608831a7630)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533042
-base-commit: 731e461805e70b586923f5b9a5116c5a770f3cf9
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index 58ebc17ce230..abda5fe75c6d 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -36,7 +36,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "151.0.1-2";
++  version = "152.0-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -46,8 +46,8 @@ stdenv.mkDerivation {
+     url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        x86_64-linux = "sha256-YqFUKUK4GoP2JAIa3aJqz/iAAmD8hh5UqVzbm4jjvm8=";
+-        aarch64-linux = "sha256-TIJEiffEa7X51RGmntCAR7NLP51qcJ08aTvKxVAYNsY=";
++        x86_64-linux = "sha256-sIpyCpfo9igZ0PMd1Y7sdIoui88dC9DjlwjN5M5HLsQ=";
++        aarch64-linux = "sha256-H1HtyZPcE8RpJTuqTnCOMC5gb+s1Dp80OE66KCdRM4g=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
