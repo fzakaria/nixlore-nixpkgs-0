@@ -1,15 +1,15 @@
-From: "30350n" <30350n@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper-firmware: build bossac flash binary conditionally
-Date: Thu, 18 Jun 2026 22:41:07 +0000
-Message-ID: <533029.c4746710780@nixpkgs.nixlore.dev>
-In-Reply-To: <533029@nixpkgs.nixlore.dev>
-References: <533029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librenms: 26.5.1 -> 26.6.1
+Date: Thu, 18 Jun 2026 22:42:42 +0000
+Message-ID: <532812.merged.1781822562@nixpkgs.nixlore.dev>
+In-Reply-To: <532812@nixpkgs.nixlore.dev>
+References: <532812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533029#issuecomment-4746710780
-X-GitHub-Login: 30350n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532812
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Merged into master as 1badc423dcb8d573305fb748046a60c3c0fd0323.
