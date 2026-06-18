@@ -1,17 +1,25 @@
-From: "fred441a" <fred441a@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcad: init at version 0.5.0
-Date: Thu, 18 Jun 2026 23:41:21 +0000
-Message-ID: <533059.c4747017844@nixpkgs.nixlore.dev>
-In-Reply-To: <533059@nixpkgs.nixlore.dev>
-References: <533059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update patchance 1.1.0 to 1.4.0
+Date: Thu, 18 Jun 2026 23:41:26 +0000
+Message-ID: <533120.rc3439490803@nixpkgs.nixlore.dev>
+In-Reply-To: <533120.r4529175637@nixpkgs.nixlore.dev>
+References: <533120@nixpkgs.nixlore.dev> <533120.r4529175637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533059#issuecomment-4747017844
-X-GitHub-Login: fred441a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120#discussion_r3439490803
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This does not include microcad-viewr. Are you using an LLM without attribution?
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -280,6 +280,10 @@ mapAliases {
+>    iotawattpy = ha-iotawattpy; # added 2025-07-06
+>    ipython_genutils = throw "'ipython_genutils' has been renamed to/replaced by 'ipython-genutils'"; # Converted to throw 2025-10-29
+>    itanium_demangler = throw "'itanium_demangler' has been renamed to/replaced by 'itanium-demangler'"; # Converted to throw 2025-10-29
+> +  jack = jack-client;
+> +  JACK-Client = jack-client;
+> +  jack_client = jack-client;
+> +  jackclient = jack-client;
 
-Sorry, i have fixed it to include microcad-viewer, that was a mistake on my part, i though it was part of the default workspace, as it is included in the releases on codeberg. The only LLM i am using is the one built into google search and that is mostly because you cant turn it of anyways. Any incompetent errors are all human made.
+Please remove these lines as none of `jack`,`JACK-Client`, `jack_client`, `jackclient` is previously provided by nixpkgs.
