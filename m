@@ -1,30 +1,19 @@
-From: "Adam Thompson-Sharpe" <adamthompsonsharpe@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle: fix update script with structuredAttrs
-Date: Thu, 18 Jun 2026 13:11:04 +0000
-Message-ID: <532975.patch.1edaf9905e46@nixpkgs.nixlore.dev>
-In-Reply-To: <532975@nixpkgs.nixlore.dev>
-References: <532975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.8.4 -> 0.9.0
+Date: Thu, 18 Jun 2026 13:11:17 +0000
+Message-ID: <532924.c4742260656@nixpkgs.nixlore.dev>
+In-Reply-To: <532924@nixpkgs.nixlore.dev>
+References: <532924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532975/commits/1edaf9905e469d102ad3450b8ee0a4a8fe019000
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532924#issuecomment-4742260656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gradle/update-deps.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/build-managers/gradle/update-deps.nix b/pkgs/development/tools/build-managers/gradle/update-deps.nix
-index 814aa888960b..b31a5c755667 100644
---- a/pkgs/development/tools/build-managers/gradle/update-deps.nix
-+++ b/pkgs/development/tools/build-managers/gradle/update-deps.nix
-@@ -37,6 +37,7 @@ lib.makeOverridable (
-     ];
-     gradleScript = writeShellScript "gradle-commands.sh" ''
-       set -eo pipefail
-+      if [ -e "''${NIX_ATTRS_SH_FILE:-}" ]; then . "$NIX_ATTRS_SH_FILE"; fi
-       export http_proxy="$MITM_CACHE_ADDRESS"
-       export https_proxy="$MITM_CACHE_ADDRESS"
-       export SSL_CERT_FILE="$MITM_CACHE_CA"
+cc @EricLBuehler
+```
+Did not find version 0.8.10 in the output of the command /nix/store/5w206xd8vqi0qh8yzhpk3d3j5g6ci4yx-mistral-rs-0.8.10/bin/mistralrs --version
+mistralrs 0.8.9
+```
