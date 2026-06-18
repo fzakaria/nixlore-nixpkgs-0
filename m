@@ -1,50 +1,87 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Sapphire" <imsapphire0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] alcom: 1.1.5 -> 1.1.6, migrate to finalAttrs
-Date: Thu, 18 Jun 2026 12:07:00 +0000
-Message-ID: <532956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] alcom: 1.1.5 -> 1.1.6
+Date: Thu, 18 Jun 2026 12:07:01 +0000
+Message-ID: <532956.patch.0c3ac859aa0b@nixpkgs.nixlore.dev>
+In-Reply-To: <532956@nixpkgs.nixlore.dev>
+References: <532956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532956/commits/0c3ac859aa0bba60d1c2deeb31eac6b62f67be11
 X-GitHub-Login: ImSapphire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vrc-get/vrc-get/releases/tag/gui-v1.1.6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532956
-base-commit: c8255dd96480cfe19fc1fa07a581b9423e67ce82
+ .../al/alcom/disable-updater-artifacts.patch        | 13 -------------
+ pkgs/by-name/al/alcom/package.nix                   | 13 +++++--------
+ 2 files changed, 5 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/by-name/al/alcom/disable-updater-artifacts.patch
+
+diff --git a/pkgs/by-name/al/alcom/disable-updater-artifacts.patch b/pkgs/by-name/al/alcom/disable-updater-artifacts.patch
+deleted file mode 100644
+index 17e739d312c6..000000000000
+--- a/pkgs/by-name/al/alcom/disable-updater-artifacts.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/vrc-get-gui/Tauri.toml b/vrc-get-gui/Tauri.toml
+-index cd180da8..66a81aa9 100644
+---- a/vrc-get-gui/Tauri.toml
+-+++ b/vrc-get-gui/Tauri.toml
+-@@ -34,8 +34,6 @@ icon = [
+- resources = []
+- publisher = "anatawa12"
+- 
+--createUpdaterArtifacts = "v1Compatible"  # remove if ci # we do not generate updater artifacts in CI
+--
+- [[bundle.fileAssociations]]
+- # note: for macOS we directory use info.plist for registering file association.
+- description = "ALCOM Project Template"
+diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
+index fb58e6d60d59..3a6fb61495a3 100644
+--- a/pkgs/by-name/al/alcom/package.nix
++++ b/pkgs/by-name/al/alcom/package.nix
+@@ -18,13 +18,13 @@
+ }:
+ let
+   pname = "alcom";
+-  version = "1.1.5";
++  version = "1.1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "vrc-get";
+     repo = "vrc-get";
+     tag = "gui-v${version}";
+-    hash = "sha256-xucU8nXskniHOiuwrtVoZM2FIKNKU45i4DNo6iLjZvM=";
++    hash = "sha256-TpVHE3e3dMdBOtPVKomKvg5tQf42QWik18k5oVD2Hms=";
+   };
+ 
+   subdir = "vrc-get-gui";
+@@ -32,10 +32,6 @@ in
+ rustPlatform.buildRustPackage {
+   inherit pname version src;
+ 
+-  patches = [
+-    ./disable-updater-artifacts.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cargo-about
+     cargo-tauri.hook
+@@ -55,13 +51,14 @@ rustPlatform.buildRustPackage {
+     webkitgtk_4_1
+   ];
+ 
+-  cargoHash = "sha256-MeCx3BoEXckMZfecyBcwwVE8+6V9Di6ULkIhUvUFZIA=";
++  cargoHash = "sha256-J8vCr+B4J3ZqxkkNk+x0jr52qNJJYfBJe2oyLf0GLsc=";
++  buildFeatures = [ "no-self-updater" ];
+   buildAndTestSubdir = subdir;
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+     sourceRoot = "${src.name}/${subdir}";
+-    hash = "sha256-snXOfAtanLPhQNo0mg/r8UUXJua2X+52t7+7QS1vOkI=";
++    hash = "sha256-VyA2c2659Kg1DjLmmtvSAivltdraSBNArIu1XGENGmQ=";
+   };
+   npmRoot = subdir;
+ 
