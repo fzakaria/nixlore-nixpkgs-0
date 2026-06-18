@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606171 -> 0.1.202606181
-Date: Thu, 18 Jun 2026 14:05:08 +0000
-Message-ID: <532911.reopened.1781791508@nixpkgs.nixlore.dev>
-In-Reply-To: <532911@nixpkgs.nixlore.dev>
-References: <532911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] python3Packages.mypy-boto3-*: updates
+Date: Thu, 18 Jun 2026 14:05:14 +0000
+Message-ID: <532912.closed.1781791514@nixpkgs.nixlore.dev>
+In-Reply-To: <532912@nixpkgs.nixlore.dev>
+References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
