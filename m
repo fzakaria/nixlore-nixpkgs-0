@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.jupyterlite-sphinx: init at 0.22.1
-Date: Thu, 18 Jun 2026 11:16:28 +0000
-Message-ID: <532949.patch.91d3a162a972@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] {python3Packages.,}intersphinx-registry: init at 0.2705.27
+Date: Thu, 18 Jun 2026 11:16:29 +0000
+Message-ID: <532949.patch.7c0363f1ee26@nixpkgs.nixlore.dev>
 In-Reply-To: <532949@nixpkgs.nixlore.dev>
 References: <532949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/91d3a162a972d3b819f0e1890155d8a78272c9e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/7c0363f1ee264d984f0620cdd7f64713200d06b6
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,108 +14,115 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../jupyterlite-sphinx/default.nix            | 81 +++++++++++++++++++
+ .../in/intersphinx-registry/package.nix       |  3 +
+ .../intersphinx-registry/default.nix          | 77 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyterlite-sphinx/default.nix
+ 3 files changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/in/intersphinx-registry/package.nix
+ create mode 100644 pkgs/development/python-modules/intersphinx-registry/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyterlite-sphinx/default.nix b/pkgs/development/python-modules/jupyterlite-sphinx/default.nix
+diff --git a/pkgs/by-name/in/intersphinx-registry/package.nix b/pkgs/by-name/in/intersphinx-registry/package.nix
 new file mode 100644
-index 000000000000..a4a1c68fbe41
+index 000000000000..df03d3e74c17
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyterlite-sphinx/default.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/by-name/in/intersphinx-registry/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
++
++python3Packages.toPythonApplication python3Packages.intersphinx-registry
+diff --git a/pkgs/development/python-modules/intersphinx-registry/default.nix b/pkgs/development/python-modules/intersphinx-registry/default.nix
+new file mode 100644
+index 000000000000..e503a12c5d7d
+--- /dev/null
++++ b/pkgs/development/python-modules/intersphinx-registry/default.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  docutils,
-+  jupyter-server,
-+  jupyterlab-server,
-+  jupyterlite-core,
-+  jupytext,
-+  nbformat,
-+  sphinx,
++  flit-core,
 +
 +  # optional-dependencies
-+  hatch,
-+  myst-parser,
-+  pydata-sphinx-theme,
++  platformdirs,
++  requests,
++  requests-cache,
++  sphinx,
++  mypy,
++  pytest,
++  pytest-xdist,
++  types-requests,
++
++  # tests
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "jupyterlite-sphinx";
-+  version = "0.22.1";
++  pname = "intersphinx-registry";
++  version = "0.2705.27";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "jupyterlite";
-+    repo = "jupyterlite-sphinx";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eww/VyHbAp78Bz2jg43XHmetEDrXEqXK45cnXHElG80=";
++    owner = "Quansight-labs";
++    repo = "intersphinx_registry";
++    tag = finalAttrs.version;
++    hash = "sha256-yFpk3NZO2iCjuJ43WvssbDYxNJ6G6KfY5pcTCilsGQs=";
 +  };
 +
 +  build-system = [
-+    hatchling
++    flit-core
 +  ];
 +
-+  dependencies = [
-+    docutils
-+    jupyter-server
-+    jupyterlab-server
-+    jupyterlite-core
-+    finalAttrs.passthru.deps.jupytext
-+    nbformat
-+    sphinx
-+  ];
++  dependencies = finalAttrs.passthru.optional-dependencies.lookup;
 +
 +  optional-dependencies = {
-+    dev = [
-+      hatch
++    lookup = [
++      platformdirs
++      requests
++      requests-cache
++      sphinx
 +    ];
-+    docs = [
-+      #jupyterlite-xeus # missing, but not important
-+      myst-parser
-+      pydata-sphinx-theme
++    tests = [
++      mypy
++      pytest
++      pytest-xdist
++      types-requests
 +    ];
 +  };
 +
-+  # upstream has no tests
++  nativeCheckInputs = [
++    mypy
++    pytestCheckHook
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.tests;
++
++  # TODO: lots of failing tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "jupyterlite_sphinx"
++    "intersphinx_registry"
 +  ];
 +
-+  passthru.deps.jupytext = jupytext.overridePythonAttrs (oldAttrs: {
-+    # FIX: lots of flaky tests
-+    doCheck = false;
-+  });
-+
 +  meta = {
-+    description = "Sphinx extension that integrates JupyterLite within your Sphinx documentation";
-+    homepage = "https://github.com/jupyterlite/jupyterlite-sphinx";
-+    changelog = "https://github.com/jupyterlite/jupyterlite-sphinx/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
++    description = "Utility package that provides a default intersphinx mapping";
++    homepage = "https://github.com/Quansight-labs/intersphinx_registry";
++    mainProgram = "intersphinx-registry";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ eljamm ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fdcfe266d52..f8190536bd90 100644
+index f8190536bd90..5aaf723e57e5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8313,6 +8313,8 @@ self: super: with self; {
+@@ -7743,6 +7743,8 @@ self: super: with self; {
  
-   jupyterlite-core = callPackage ../development/python-modules/jupyterlite-core { };
+   interruptingcow = callPackage ../development/python-modules/interruptingcow { };
  
-+  jupyterlite-sphinx = callPackage ../development/python-modules/jupyterlite-sphinx { };
++  intersphinx-registry = callPackage ../development/python-modules/intersphinx-registry { };
 +
-   jupytext = callPackage ../development/python-modules/jupytext { };
+   intervals = callPackage ../development/python-modules/intervals { };
  
-   justbackoff = callPackage ../development/python-modules/justbackoff { };
+   intervaltree = callPackage ../development/python-modules/intervaltree { };
