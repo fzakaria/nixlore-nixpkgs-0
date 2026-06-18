@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] python3Packages.mypy-boto3-opensearch: 1.43.16 -> 1.43.32
-Date: Thu, 18 Jun 2026 07:46:12 +0000
-Message-ID: <532912.patch.a05f6a96a2db@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] python3Packages.boto3-stubs: 1.43.31 -> 1.43.32
+Date: Thu, 18 Jun 2026 07:46:13 +0000
+Message-ID: <532912.patch.84c975b7c90e@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/a05f6a96a2db8981cedff7f4882756b3a5de3eb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/84c975b7c90e2a6822b30b6cf692139919f1808e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index ec021547764f..7f1c991a927a 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -966,8 +966,8 @@ in
-       "sha256-dlZYG0M6H1b3SyocmFc+HQYn9MX1fryNJo6cIu6paBA=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index 7537965bf7e9..544c2af1ebe0 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-opensearch =
--    buildMypyBoto3Package "opensearch" "1.43.16"
--      "sha256-vo4FbTnm7vHPgBKlvGl7qZ/H/tuRkzrdzwBI82ewchQ=";
-+    buildMypyBoto3Package "opensearch" "1.43.32"
-+      "sha256-fLNaflt1AOYy8OKGiX+MvnDOgYcnFtTP6/h8zi/Eqy0=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.43.31";
++  version = "1.43.32";
+   pyproject = true;
  
-   mypy-boto3-opensearchserverless =
-     buildMypyBoto3Package "opensearchserverless" "1.43.17"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-/b2tYnqU0wMzJ2TK1K4ms12MSWOvJuuqODUOWA2VTxU=";
++    hash = "sha256-1jpnmxnBJCJpiLHbomnLWCgBdax0NWcyEsEJBPz/rug=";
+   };
+ 
+   build-system = [ setuptools ];
