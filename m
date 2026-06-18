@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
-Date: Thu, 18 Jun 2026 14:04:56 +0000
-Message-ID: <532737.r4525611867@nixpkgs.nixlore.dev>
-In-Reply-To: <532737@nixpkgs.nixlore.dev>
-References: <532737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606171 -> 0.1.202606181
+Date: Thu, 18 Jun 2026 14:05:05 +0000
+Message-ID: <532911.closed.1781791505@nixpkgs.nixlore.dev>
+In-Reply-To: <532911@nixpkgs.nixlore.dev>
+References: <532911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#pullrequestreview-4525611867
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM thanks for adding the test.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Closed without merging.
