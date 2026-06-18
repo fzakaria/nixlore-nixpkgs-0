@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsoncpp: 1.9.7 -> 1.9.7-unstable-2026-04-23
-Date: Wed, 17 Jun 2026 15:10:31 +0000
-Message-ID: <514317.closed.1781709031@nixpkgs.nixlore.dev>
-In-Reply-To: <514317@nixpkgs.nixlore.dev>
-References: <514317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backrest: 1.10.1 -> 1.12.1
+Date: Thu, 18 Jun 2026 14:36:42 +0000
+Message-ID: <514517.c4743047561@nixpkgs.nixlore.dev>
+In-Reply-To: <514517@nixpkgs.nixlore.dev>
+References: <514517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514317
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514517#issuecomment-4743047561
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favour of https://github.com/NixOS/nixpkgs/pull/491229
