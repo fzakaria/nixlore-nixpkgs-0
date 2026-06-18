@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mustang-cli: 2.23.1 -> 2.24.0
-Date: Thu, 18 Jun 2026 07:14:17 +0000
-Message-ID: <532906.patch.88dc1544adba@nixpkgs.nixlore.dev>
-In-Reply-To: <532906@nixpkgs.nixlore.dev>
-References: <532906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 2603 -> 2603-3
+Date: Thu, 18 Jun 2026 07:15:13 +0000
+Message-ID: <532683.c4739043582@nixpkgs.nixlore.dev>
+In-Reply-To: <532683@nixpkgs.nixlore.dev>
+References: <532683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532906/commits/88dc1544adbac7b3c899bddf51aec887f58541f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532683#issuecomment-4739043582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mustang-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@FlorianFranzen wants to merge this PR.
 
-diff --git a/pkgs/by-name/mu/mustang-cli/package.nix b/pkgs/by-name/mu/mustang-cli/package.nix
-index e0a2dfb28658..200649af7879 100644
---- a/pkgs/by-name/mu/mustang-cli/package.nix
-+++ b/pkgs/by-name/mu/mustang-cli/package.nix
-@@ -19,14 +19,14 @@ let
-   };
- in
- maven.buildMavenPackage (finalAttrs: {
--  version = "2.23.1";
-+  version = "2.24.0";
-   pname = "mustang-cli";
- 
-   src = fetchFromGitHub {
-     owner = "ZUGFeRD";
-     repo = "mustangproject";
-     tag = "core-${finalAttrs.version}";
--    hash = "sha256-HhNcmXXwnR2u1hjSeNYfU+j9EdJ+tbXhgWHj1k4eSuw=";
-+    hash = "sha256-hNsVVG0OJlshv0J8l6TYtoFCaPKVQrv6U8HO/I6whBo=";
-   };
- 
-   strictDeps = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: FlorianFranzen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: FlorianFranzen is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
