@@ -1,50 +1,40 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "zspher" <66728045+zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: 1.12.1 -> 1.12.2
-Date: Thu, 18 Jun 2026 02:26:03 +0000
-Message-ID: <532853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.vadimcn.vscode-lldb: 1.12.1 -> 1.12.2
+Date: Thu, 18 Jun 2026 02:26:04 +0000
+Message-ID: <532853.patch.c39e2c50351f@nixpkgs.nixlore.dev>
+In-Reply-To: <532853@nixpkgs.nixlore.dev>
+References: <532853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532853/commits/c39e2c50351fd73b1f4119496f66cd4fe5d1ea8c
 X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vadimcn/codelldb/releases/tag/v1.12.2
-https://github.com/vadimcn/codelldb/blob/v1.12.2/CHANGELOG.md
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532853
-base-commit: d1a55f0c7b921d541c6142994c96fbd7f1fa562e
+ .../editors/vscode/extensions/vadimcn.vscode-lldb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+index b17bc1d76708..b7d085d332b8 100644
+--- a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
+@@ -16,7 +16,7 @@ assert lib.versionAtLeast python3.version "3.5";
+ let
+   publisher = "vadimcn";
+   pname = "vscode-lldb";
+-  version = "1.12.1";
++  version = "1.12.2";
+ 
+   vscodeExtUniqueId = "${publisher}.${pname}";
+   vscodeExtPublisher = publisher;
+@@ -26,7 +26,7 @@ let
+     owner = "vadimcn";
+     repo = "codelldb";
+     rev = "v${version}";
+-    hash = "sha256-B8iCy4NXG7IzJVncbYm5VoAMfhMfxGF+HW7M5sVn5b0=";
++    hash = "sha256-7//+y02rfDloeNADpoM8tist7fPstBZ2Eqt4dM5dCaE=";
+   };
+ 
+   lldb = llvmPackages_19.lldb;
