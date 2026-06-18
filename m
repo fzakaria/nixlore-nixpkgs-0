@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golden-cheetah: fix bluetooth on darwin
-Date: Thu, 18 Jun 2026 14:11:34 +0000
-Message-ID: <530885.c4742821033@nixpkgs.nixlore.dev>
-In-Reply-To: <530885@nixpkgs.nixlore.dev>
-References: <530885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: fix darwin permissions for statically linked plugins
+Date: Thu, 18 Jun 2026 14:11:35 +0000
+Message-ID: <530890.c4742821180@nixpkgs.nixlore.dev>
+In-Reply-To: <530890@nixpkgs.nixlore.dev>
+References: <530890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530885#issuecomment-4742821033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530890#issuecomment-4742821180
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
