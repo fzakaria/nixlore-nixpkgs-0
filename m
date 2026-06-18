@@ -1,34 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] openvino-genai: disable tests on aarch64
-Date: Thu, 18 Jun 2026 08:19:03 +0000
-Message-ID: <532922.patch.84d2c48275b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] frida-tools: 14.9.0 -> 14.10.2
+Date: Thu, 18 Jun 2026 08:19:04 +0000
+Message-ID: <532922.patch.5b51e689670d@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/84d2c48275b805e072eb6ae591d9fbb23f147728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/5b51e689670dac46ec43fbbff55640d3d3a974e0
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvino-genai/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/fr/frida-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
-index 86a2286f6ee4..ab98ab043c5a 100644
---- a/pkgs/by-name/op/openvino-genai/package.nix
-+++ b/pkgs/by-name/op/openvino-genai/package.nix
-@@ -164,7 +164,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/fr/frida-tools/package.nix b/pkgs/by-name/fr/frida-tools/package.nix
+index 288a1ac6202a..c43fa3d32b7f 100644
+--- a/pkgs/by-name/fr/frida-tools/package.nix
++++ b/pkgs/by-name/fr/frida-tools/package.nix
+@@ -6,13 +6,13 @@
  
-   nativeCheckInputs = [ openvino-tokenizers ];
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "frida-tools";
+-  version = "14.9.0";
++  version = "14.10.2";
+   pyproject = true;
  
--  doCheck = true;
-+  # C++ exception with description "Exception from src/inference/src/cpp/core.cpp:272:
-+  # Exception from src/inference/src/dev/core_impl.cpp:706:
-+  # Device with "CPU" name is not registered in the OpenVINO Runtime
-+  doCheck = !stdenv.hostPlatform.isAarch64;
+   src = fetchPypi {
+     inherit (finalAttrs) version;
+     pname = "frida_tools";
+-    hash = "sha256-9S/PtdcyFV/9c3pNrmhpqBg8hXtGkqtUyoX1SzXHxtE=";
++    hash = "sha256-DGv5zyOkxQHXhFFrbcG4zVkNhOosymmEZdX2Aphdh/0=";
+   };
  
-   preCheck = ''
-     mkdir -p tests/cpp/data
+   build-system = with python3Packages; [
