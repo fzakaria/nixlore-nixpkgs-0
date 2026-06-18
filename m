@@ -1,17 +1,27 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcp: 0.25.0 -> 0.25.1
-Date: Thu, 18 Jun 2026 23:32:04 +0000
-Message-ID: <533078.r4529170677@nixpkgs.nixlore.dev>
-In-Reply-To: <533078@nixpkgs.nixlore.dev>
-References: <533078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update patchance 1.1.0 to 1.4.0
+Date: Thu, 18 Jun 2026 23:33:37 +0000
+Message-ID: <533120.rc3439470252@nixpkgs.nixlore.dev>
+In-Reply-To: <533120.patch.db5b29f2e824@nixpkgs.nixlore.dev>
+References: <533120@nixpkgs.nixlore.dev> <533120.patch.db5b29f2e824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533078#pullrequestreview-4529170677
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120#discussion_r3439470252
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/patchance/package.nix b/pkgs/by-name/pa/patchance/package.nix
+> @@ -1,47 +1,85 @@
+> [...]
+>    pname = "patchance";
+> -  version = "1.1.0";
+> +  version = "1.4.0";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/Houston4444/Patchance/releases/download/v${finalAttrs.version}/Patchance-${finalAttrs.version}-source.tar.gz";
+> -    hash = "sha256-wlkEKkPH2C/y7TQicIVycWbtLUdX2hICcUWi7nFN51w=";
+> +    url = "https://github.com/Houston4444/Patchance/releases/download/v${version}/Patchance-${version}-source.tar.gz";
 
-Reviewed-by: schonfinkel <schonfinkel@users.noreply.github.com>
+This should be `finalAttrs.version`
