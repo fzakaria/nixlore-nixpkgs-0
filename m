@@ -1,143 +1,135 @@
 From: "Viacheslav Lotsmanov" <lotsmanov89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jack-client: init at 0.5.5
-Date: Thu, 18 Jun 2026 22:12:58 +0000
-Message-ID: <533120.patch.78cde7e5e28f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_patchance:_1.1.0_=E2=86=92_1.4.0?=
+Date: Thu, 18 Jun 2026 22:12:59 +0000
+Message-ID: <533120.patch.db5b29f2e824@nixpkgs.nixlore.dev>
 In-Reply-To: <533120@nixpkgs.nixlore.dev>
 References: <533120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120/commits/78cde7e5e28fa89be642650c9df966ac8b70d623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120/commits/db5b29f2e8246f31f5c7f919694362e83915f221
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jack-client/default.nix    | 104 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/python-modules/jack-client/default.nix
+ pkgs/by-name/pa/patchance/package.nix | 77 ++++++++++++++++++++-------
+ 1 file changed, 57 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
-new file mode 100644
-index 000000000000..4017a0a4852d
---- /dev/null
-+++ b/pkgs/development/python-modules/jack-client/default.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  cffi,
-+  numpy,
-+  jack2,
-+  jack-example-tools,
-+  libjack2,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "jack-client";
-+  version = "0.5.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "spatialaudio";
-+    repo = "jackclient-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-SqDHFUlAtGbT/UJALykPvdP7+5KUlZkMpwYDjq+rU98=";
+diff --git a/pkgs/by-name/pa/patchance/package.nix b/pkgs/by-name/pa/patchance/package.nix
+index 577d1dfab333..8ef6d5c796d2 100644
+--- a/pkgs/by-name/pa/patchance/package.nix
++++ b/pkgs/by-name/pa/patchance/package.nix
+@@ -1,47 +1,84 @@
+ {
+   lib,
+   fetchurl,
+-  python3Packages,
+-  libjack2,
+-  qt5,
+-  which,
++  python3,
++  qt6,
+   bash,
+ }:
+ 
+-python3Packages.buildPythonApplication (finalAttrs: {
++let
++  # Executable dependencies
++  exe = {
++    bash = lib.getExe bash;
++    python3 = lib.getExe python3;
++    lrelease = lib.getExe' qt6.qttools "lrelease";
++    rcc = "${qt6.qtbase}/libexec/rcc";
 +  };
++in
 +
-+  # jack.py uses cffi to bind to libjack, so cffi is needed at runtime.
-+  # It’s also needed while building the wheel.
-+  build-system = [
-+    setuptools
-+    cffi
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "patchance";
+-  version = "1.1.0";
++  version = "1.4.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/Houston4444/Patchance/releases/download/v${finalAttrs.version}/Patchance-${finalAttrs.version}-source.tar.gz";
+-    hash = "sha256-wlkEKkPH2C/y7TQicIVycWbtLUdX2hICcUWi7nFN51w=";
++    hash = "sha256-U7/l+zz8T1cmEEYwr68N+J6G/K0rbJFmKUOveeVv7kw=";
+   };
+ 
+   pyproject = false;
+ 
+   nativeBuildInputs = [
+-    python3Packages.pyqt5 # pyuic5 and pyrcc5 to build resources.
+-    qt5.qttools # lrelease to build translations.
+-    which # which to find lrelease.
+-    qt5.wrapQtAppsHook
++    python3.pkgs.pyqt6 # “pyuic6” executable
++    qt6.wrapQtAppsHook
+   ];
++
+   buildInputs = [
+-    libjack2
+-    bash
++    qt6.qtsvg
 +  ];
 +
-+  dependencies = [
-+    cffi
-+  ];
++  propagatedBuildInputs = [
++    python3.pkgs.pyqt6
++    python3.pkgs.qtpy
++    python3.pkgs.jack-client
+   ];
+-  propagatedBuildInputs = [ python3Packages.pyqt5 ];
+ 
+   dontWrapQtApps = true; # The program is a python script.
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+-  makeWrapperArgs = [
+-    "--suffix"
+-    "LD_LIBRARY_PATH"
+-    ":"
+-    (lib.makeLibraryPath [ libjack2 ])
++  makeFlags = [
++    "QT_VERSION=6"
++    "QT_API=PyQt6"
++    "PYUIC=pyuic6"
++    "SHELL=${exe.bash}"
++    "RCC=${exe.rcc}"
++    "LRELEASE=${exe.lrelease}"
+   ];
+ 
++  postPatch = ''
++    # Fix paths in Makefile and avoid invoking “which”.
++    #
++    # Note that `rcc -g python` thing seems to be already fixed in `master`
++    # but not in the latest stable 1.4.0 release.
++    # See https://github.com/Houston4444/Patchance/blob/v1.4.0/Makefile#L85C2-L85C15
++    # and https://github.com/Houston4444/Patchance/commit/1986cc5
++    # TODO: Remove it for the next version update when it releases.
++    substituteInPlace Makefile \
++      --replace-fail '$(shell which $(PYTHON))' ${lib.escapeShellArg exe.python3} \
++      --replace-fail '$(shell which $(LRELEASE))' ${lib.escapeShellArg exe.lrelease} \
++      --replace-fail '$(shell which $(RCC))' ${lib.escapeShellArg exe.rcc} \
++      --replace-fail 'rcc -g python' ${lib.escapeShellArg "${exe.rcc} -g python"}
++    substituteInPlace HoustonPatchbay/Makefile \
++      --replace-fail '$(shell which $(LRELEASE))' ${lib.escapeShellArg exe.lrelease}
 +
-+  optional-dependencies = {
-+    numpy = [ numpy ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    jack2 # jackd
-+    jack-example-tools # jack_lsp
-+  ];
-+
-+  preCheck = ''
-+    export JACK_NO_AUDIO_RESERVATION=1
-+    export JACK_PROMISCUOUS_SERVER=1
-+    export JACK_DEFAULT_SERVER=nix-build
-+
-+    cleanup() {
-+      if [[ -n "''${jackd_pid:-}" ]]; then
-+        kill -- "$jackd_pid" || true
-+        wait -- "$jackd_pid" || true
-+      fi
-+    }
-+
-+    trap cleanup EXIT
-+
-+    # Starting a dummy JACK server for the tests
-+    jackd --no-realtime -n "$JACK_DEFAULT_SERVER" -d dummy -r 48000 -p 1024 &
-+    jackd_pid=$!
-+
-+    # Wait until JACK server is accepting JACK clients.
-+    for i in {0..1000}; do
-+      if jack_lsp &>/dev/null; then jackd_started=1; break; fi
-+      sleep .1s
-+    done
-+
-+    if [[ ! -v jackd_started ]]; then
-+      >&2 echo 'JACK server did not start'
-+      exit 1
-+    fi
++    # Fix a Python syntax bug.
++    # See https://github.com/Houston4444/HoustonPatchbay/issues/27
++    substituteInPlace HoustonPatchbay/source/patch_engine/patch_engine.py \
++      --replace-fail \
++        '"JACK seems to be compiled without Metadatas support, ",' \
++        '"JACK seems to be compiled without Metadatas support, "'
 +  '';
 +
-+  postPatch =
-+    let
-+      libjack2LibPath = "${lib.getLib libjack2}/lib/libjack${stdenv.hostPlatform.extensions.sharedLibrary}";
-+    in
-+    ''
-+      substituteInPlace src/jack.py \
-+        --replace-fail "_find_library('libjack64')" "'${libjack2LibPath}'" \
-+        --replace-fail "_find_library('libjack')" "'${libjack2LibPath}'" \
-+        --replace-fail "_find_library('jack')" "'${libjack2LibPath}'"
-+    '';
-+
-+  pythonImportsCheck = [
-+    "jack"
-+  ];
-+
-+  meta = {
-+    description = "JACK Audio Connection Kit client for Python";
-+    homepage = "https://jackclient-python.readthedocs.io/";
-+    changelog = "https://jackclient-python.readthedocs.io/en/${finalAttrs.version}/version-history.html";
-+    license = lib.licenses.mit;
+   preFixup = ''
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+@@ -58,7 +95,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     description = "JACK Patchbay GUI";
+     mainProgram = "patchance";
+     license = lib.licenses.gpl2;
+-    maintainers = [ ];
 +    maintainers = [ lib.maintainers.unclechu ];
-+    # Could just use libjack2.meta.platforms here but dummy JACK server for the
-+    # tests is failing to start on x86_64-darwin & aarch64-darwin.
-+    # jack.JackOpenError: Error initializing "MyGreatClient": <jack.Status 0x11: failure, server_failed>
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f3cb3778fdd7..2fd13cb921ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7977,6 +7977,8 @@ self: super: with self; {
- 
-   j2lint = callPackage ../development/python-modules/j2lint { };
- 
-+  jack-client = callPackage ../development/python-modules/jack-client { };
-+
-   jaconv = callPackage ../development/python-modules/jaconv { };
- 
-   jalali-core = callPackage ../development/python-modules/jalali-core { };
+     platforms = lib.platforms.linux;
+   };
+ })
