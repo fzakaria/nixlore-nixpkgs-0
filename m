@@ -1,49 +1,72 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vollkorn: use installFonts
-Date: Thu, 18 Jun 2026 03:11:36 +0000
-Message-ID: <532863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vollkorn: use installFonts
+Date: Thu, 18 Jun 2026 03:11:37 +0000
+Message-ID: <532863.patch.b99f745b0ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <532863@nixpkgs.nixlore.dev>
+References: <532863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532863/commits/b99f745b0ebb738ca8b51aae5a375adcbd90629b
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532863
-base-commit: 7890ba0a99c064446fe2178ef2f8e3abdf6ec42a
+ pkgs/by-name/vo/vollkorn/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/vo/vollkorn/package.nix b/pkgs/by-name/vo/vollkorn/package.nix
+index ca464aa40d00..736c8b65c135 100644
+--- a/pkgs/by-name/vo/vollkorn/package.nix
++++ b/pkgs/by-name/vo/vollkorn/package.nix
+@@ -2,31 +2,31 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "vollkorn";
+   version = "4.105";
+ 
++  outputs = [
++    "out"
++    "webfont"
++    "doc"
++  ];
++
+   src = fetchzip {
+     url = "http://vollkorn-typeface.com/download/vollkorn-${
+-      builtins.replaceStrings [ "." ] [ "-" ] version
++      builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+     }.zip";
+     stripRoot = false;
+     hash = "sha256-oG79GgCwCavbMFAPakza08IPmt13Gwujrkc/NKTai7g=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,WOFF,WOFF2}}
+-    cp -v {Fontlog,OFL-FAQ,OFL}.txt $out/share/doc/${pname}-${version}/
+-    cp -v PS-OTF/*.otf $out/share/fonts/opentype
+-    cp -v TTF/*.ttf $out/share/fonts/truetype
+-    cp -v WOFF/*.woff $out/share/fonts/WOFF
+-    cp -v WOFF2/*.woff2 $out/share/fonts/WOFF2
++  nativeBuildInputs = [ installFonts ];
+ 
+-    runHook postInstall
++  postInstall = ''
++    install -Dm444 {Fontlog,OFL-FAQ,OFL}.txt -t $doc/share/doc/${finalAttrs.pname}-${finalAttrs.version}/
+   '';
+ 
+   meta = {
+@@ -36,4 +36,4 @@ stdenvNoCC.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = [ lib.maintainers.schmittlauch ];
+   };
+-}
++})
