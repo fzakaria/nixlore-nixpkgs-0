@@ -1,106 +1,39 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/ratbagd: add extraDevices option and verbose option
-Date: Thu, 18 Jun 2026 15:11:30 +0000
-Message-ID: <533006.patch.1ec254e32a39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libratbag: 0.18 -> 0.18-unstable-2026-07-17
+Date: Thu, 18 Jun 2026 15:11:31 +0000
+Message-ID: <533006.patch.19cbf988a2c6@nixpkgs.nixlore.dev>
 In-Reply-To: <533006@nixpkgs.nixlore.dev>
 References: <533006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533006/commits/1ec254e32a391abf7773ac88eed59fb6ddbe7386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533006/commits/19cbf988a2c6cec9f0183b18433b32f5ad55c5e6
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added services.ratbagd.extraDevices to add extra device description files. Sometimes devices
-are supported but upstream has not made a new release yet, so this makes
-it easier for users to add their device quickly.
-
-Added services.ratbagd.verbose to set log level.
-
-Also added stdbuf -oL to ExecStart as a workaround for ratbagd not
-line-buffering stdout.
 ---
- nixos/modules/services/hardware/ratbagd.nix | 63 +++++++++++++++++++++
- 1 file changed, 63 insertions(+)
+ pkgs/by-name/li/libratbag/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/ratbagd.nix b/nixos/modules/services/hardware/ratbagd.nix
-index d77a6e9f933b..c52c56a2772d 100644
---- a/nixos/modules/services/hardware/ratbagd.nix
-+++ b/nixos/modules/services/hardware/ratbagd.nix
-@@ -15,6 +15,34 @@ in
-       enable = lib.mkEnableOption "ratbagd for configuring gaming mice";
+diff --git a/pkgs/by-name/li/libratbag/package.nix b/pkgs/by-name/li/libratbag/package.nix
+index c919e6f1c7e1..ca4ee91b1385 100644
+--- a/pkgs/by-name/li/libratbag/package.nix
++++ b/pkgs/by-name/li/libratbag/package.nix
+@@ -22,13 +22,13 @@
  
-       package = lib.mkPackageOption pkgs "libratbag" { };
-+
-+      verbose = lib.mkOption {
-+        type = lib.types.enum [
-+          "quiet"
-+          "info"
-+          "debug"
-+          "raw"
-+        ];
-+        default = "info";
-+        description = "Verbosity level";
-+      };
-+
-+      extraDevices = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.str;
-+        default = { };
-+        example = lib.literalExpression ''
-+          {
-+            logitech-g700 = '''
-+              [Device]
-+              Name=Logitech G700
-+              DeviceMatch=usb:046d:c06b
-+              Driver=hidpp10
-+              DeviceType=mouse
-+            ''';
-+          }
-+        '';
-+        description = "Additional device description files";
-+      };
-     };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libratbag";
+-  version = "0.18";
++  version = "0.18-unstable-2026-07-17";
+ 
+   src = fetchFromGitHub {
+     owner = "libratbag";
+     repo = "libratbag";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-dAWKDF5hegvKhUZ4JW2J/P9uSs4xNrZLNinhAff6NSc=";
++    rev = "03afbe49f30a4fd18d830530685804eb3bd57c39";
++    hash = "sha256-vlo3RfpLJQTw7P5Bmopl8vi4nDrY9OwNM6tVja+scq8=";
    };
  
-@@ -27,5 +55,40 @@ in
-     services.dbus.packages = [ cfg.package ];
- 
-     systemd.packages = [ cfg.package ];
-+
-+    systemd.services.ratbagd = {
-+      serviceConfig.ExecStart =
-+        let
-+          arg =
-+            {
-+              quiet = "--quiet";
-+              info = "";
-+              debug = "--verbose=debug";
-+              raw = "--verbose=raw";
-+            }
-+            .${cfg.verbose};
-+        in
-+        # If stdout is not a TTY, ratbagd logging is not line buffered, so if
-+        # it doesn't print a lot, you will never see anything. Run with
-+        # stdbuf as a workaround.
-+        [
-+          ""
-+          "${pkgs.coreutils}/bin/stdbuf -oL ${cfg.package}/bin/ratbagd ${arg}"
-+        ];
-+
-+      environment.LIBRATBAG_DATA_DIR =
-+        let
-+          makeDev = name: text: lib.nameValuePair "${name}.device" (pkgs.writeText "${name}.device" text);
-+        in
-+        lib.mkIf (cfg.extraDevices != { }) (
-+          pkgs.symlinkJoin {
-+            name = "libratbag-devices";
-+            paths = [
-+              "${cfg.package}/share/libratbag"
-+              (pkgs.linkFarm "libratbag-extra-devices" (lib.mapAttrs' makeDev cfg.extraDevices))
-+            ];
-+          }
-+        );
-+    };
-   };
- }
+   nativeBuildInputs = [
