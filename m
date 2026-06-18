@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.91.171 -> 1.91.172
-Date: Thu, 18 Jun 2026 04:43:42 +0000
-Message-ID: <531739.closed.1781757822@nixpkgs.nixlore.dev>
-In-Reply-To: <531739@nixpkgs.nixlore.dev>
-References: <531739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghost-complete: 0.16.0 -> 0.18.0
+Date: Thu, 18 Jun 2026 05:51:03 +0000
+Message-ID: <531915.c4738482763@nixpkgs.nixlore.dev>
+In-Reply-To: <531915@nixpkgs.nixlore.dev>
+References: <531915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531739
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531915#issuecomment-4738482763
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nixpkgs-merge-bot merge
