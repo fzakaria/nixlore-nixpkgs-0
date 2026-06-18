@@ -1,17 +1,24 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: add darwin platform
-Date: Thu, 18 Jun 2026 14:08:29 +0000
-Message-ID: <532747.c4742788823@nixpkgs.nixlore.dev>
-In-Reply-To: <532747@nixpkgs.nixlore.dev>
-References: <532747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] v2ray-rules-dat: init at 202606122311
+Date: Thu, 18 Jun 2026 14:10:29 +0000
+Message-ID: <532994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532747#issuecomment-4742788823
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took the liberty to for a bit more clean-up of the package, e.g. run the tests in the `checkPhase` so that on darwin the linked library paths can be fixed. Otherwise the `run_tests` binary aborts as it is unable to resolve the libvamp dylibs.
+Bot-based backport to `release-26.05`, triggered by a label in #531413.
 
-Kindly requesting re-review from @magnetophon and @ryand56.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532994
+base-commit: d42915ca40149af8eabb97c068234c2631547525
