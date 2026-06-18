@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.2.892 -> 4.2.936
-Date: Thu, 18 Jun 2026 18:17:46 +0000
-Message-ID: <532861.merged.1781806666@nixpkgs.nixlore.dev>
-In-Reply-To: <532861@nixpkgs.nixlore.dev>
-References: <532861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xmpppy: 0.7.3 -> 0.7.4
+Date: Thu, 18 Jun 2026 18:17:54 +0000
+Message-ID: <532890.r4527508837@nixpkgs.nixlore.dev>
+In-Reply-To: <532890@nixpkgs.nixlore.dev>
+References: <532890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532861
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532890#pullrequestreview-4527508837
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a365f6b2fb8c3dfd05de6af8740b2be70e5eb2a9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
