@@ -1,28 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init/proton authenticator
-Date: Thu, 18 Jun 2026 19:39:54 +0000
-Message-ID: <532981.c4745532413@nixpkgs.nixlore.dev>
-In-Reply-To: <532981@nixpkgs.nixlore.dev>
-References: <532981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hplip: 3.25.2 -> 3.26.4
+Date: Thu, 18 Jun 2026 19:40:19 +0000
+Message-ID: <533052.merged.1781811619@nixpkgs.nixlore.dev>
+In-Reply-To: <533052@nixpkgs.nixlore.dev>
+References: <533052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532981#issuecomment-4745532413
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533052
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532981`
-Commit: `bc0343e97cfe87678499095f11b262b77e50328b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- proton-authenticator
-- proton-authenticator-bin
+Merged into release-26.05 as 8fad1c5e163274f328f610ebaf0b7ff200e65b45.
