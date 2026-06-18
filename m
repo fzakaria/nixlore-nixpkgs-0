@@ -1,27 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amule: 2.3.3 -> 3.0.0; amule-cmd: init at 3.0.0
-Date: Thu, 18 Jun 2026 15:38:36 +0000
-Message-ID: <530259.rc3437079459@nixpkgs.nixlore.dev>
-In-Reply-To: <530259.patch.25750c3f1118@nixpkgs.nixlore.dev>
-References: <530259@nixpkgs.nixlore.dev> <530259.patch.25750c3f1118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add flint lang packages
+Date: Thu, 18 Jun 2026 17:19:44 +0000
+Message-ID: <530494.rc3437706715@nixpkgs.nixlore.dev>
+In-Reply-To: <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
+References: <530494@nixpkgs.nixlore.dev> <530494.patch.70918cd6a9f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530259#discussion_r3437079459
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#discussion_r3437706715
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amule/package.nix b/pkgs/by-name/am/amule/package.nix
-> @@ -3,94 +3,135 @@
+> diff --git a/pkgs/by-name/fl/flintc/package.nix b/pkgs/by-name/fl/flintc/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
->      pkg-config
-> -  ];
-> +  ]
-> +  ++ lib.optional (stdenv.hostPlatform.isDarwin && (monolithic || client)) python3;
+> +  cmake,
+> +  ninja,
+> +  python3,
+> +}:
 > +
-> +  postPatch =
-> +    # Apple's plutil saves plists atomically through Foundation, which needs
-> +    # a per-user temporary directory that nix build users do not have.
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "flintc";
+> +  version = "0.3.5";
 
-there is no equvalent to `$XDG_RUNTIME_DIR/` for nix that mac `plutil` could take advantage of ?
+```suggestion
+  version = "0.3.5-unstable-2026-06-17";
+```
+By convention, when a package builds from a specific revision instead of a tagged release, we mark it as such in the version.
