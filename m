@@ -1,25 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
-Date: Thu, 18 Jun 2026 15:32:34 +0000
-Message-ID: <532737.c4743567201@nixpkgs.nixlore.dev>
-In-Reply-To: <532737@nixpkgs.nixlore.dev>
-References: <532737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sure: init nixos module
+Date: Thu, 18 Jun 2026 15:33:09 +0000
+Message-ID: <532586.c4743573104@nixpkgs.nixlore.dev>
+In-Reply-To: <532586@nixpkgs.nixlore.dev>
+References: <532586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#issuecomment-4743567201
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#issuecomment-4743573104
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so if you build from source, nix builds all input derivations so I can see why this is indeed an issue.
+## :white_check_mark: `nixpkgs-review` result
 
-I believe it can be useful to keep references to the python env  python3Env since the env is not passed by the user but created by the wrapper and some neovim users may want to access it at eval time.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
 
-Current interface allows to chain configs `neovim.overrideAttrs({ withPython3 = true; }).overrideAttrs({ withRuby = true; })`.
+Command: `nixpkgs-review pr 532586`
+Commit: [`7ca38c3af5740e03f4518c7512df531a8b27d024`](https://github.com/NixOS/nixpkgs/commit/7ca38c3af5740e03f4518c7512df531a8b27d024) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ca38c3af5740e03f4518c7512df531a8b27d024..pull/532586/head))
+Merge: [`e69639610916710c899fa8b5b5f1ad026d3262b5`](https://github.com/NixOS/nixpkgs/commit/e69639610916710c899fa8b5b5f1ad026d3262b5)
 
-Maybe the interpreters could be null instead when disabled, aka:
+Triggered by @pjrm (4622652)
+Logs: https://github.com/pjrm/nixpkgs-review-gha/actions/runs/27770565534/attempts/1
 
-```
-python3Env = optionalDrvAttr finalAttrs.withPython3 ...
-```
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- sure
