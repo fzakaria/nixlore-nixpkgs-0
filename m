@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsrecon: 1.6.0 -> 1.6.1
-Date: Thu, 18 Jun 2026 08:46:24 +0000
-Message-ID: <532717.c4739812964@nixpkgs.nixlore.dev>
-In-Reply-To: <532717@nixpkgs.nixlore.dev>
-References: <532717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.18.1 -> 1.19.1
+Date: Thu, 18 Jun 2026 08:50:07 +0000
+Message-ID: <532719.c4739853800@nixpkgs.nixlore.dev>
+In-Reply-To: <532719@nixpkgs.nixlore.dev>
+References: <532719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532717#issuecomment-4739812964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532719#issuecomment-4739853800
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532717`
-Commit: `da96be4e45e55cc5c4ef0297e0ff7292e234ecd6`
+Command: `nixpkgs-review pr 532719`
+Commit: `1ca7897661f56a6aeecdc9bdaa1106fe159c9c0b`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- dnsrecon
+- nerva
