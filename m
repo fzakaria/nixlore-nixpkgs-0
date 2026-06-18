@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Frida python add update script
-Date: Thu, 18 Jun 2026 11:59:26 +0000
-Message-ID: <529874.merged.1781783966@nixpkgs.nixlore.dev>
-In-Reply-To: <529874@nixpkgs.nixlore.dev>
-References: <529874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leetsolve: init at 1.2.0
+Date: Thu, 18 Jun 2026 12:12:45 +0000
+Message-ID: <529659.merged.1781784765@nixpkgs.nixlore.dev>
+In-Reply-To: <529659@nixpkgs.nixlore.dev>
+References: <529659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529874
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529659
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b648d1ef5f8d484611d2b96bf1e31a299679566a.
+Merged into master as 3e332dd8bdf89b595e633b1ae05c0f0c93fe6f69.
