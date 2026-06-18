@@ -1,19 +1,16 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dawarich: 1.7.11 -> 1.9.1
-Date: Thu, 18 Jun 2026 22:01:53 +0000
-Message-ID: <530697.r4528777778@nixpkgs.nixlore.dev>
-In-Reply-To: <530697@nixpkgs.nixlore.dev>
-References: <530697@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_skim:_4.0.0_=E2=86=92_4.7.0?=
+Date: Thu, 18 Jun 2026 22:37:01 +0000
+Message-ID: <530891.c4746680231@nixpkgs.nixlore.dev>
+In-Reply-To: <530891@nixpkgs.nixlore.dev>
+References: <530891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530697#pullrequestreview-4528777778
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530891#issuecomment-4746680231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: hesiod <hesiod@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #533129
