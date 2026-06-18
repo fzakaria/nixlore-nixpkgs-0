@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.2.5 -> 2.3.0
-Date: Thu, 18 Jun 2026 14:07:36 +0000
-Message-ID: <532741.r4525636708@nixpkgs.nixlore.dev>
-In-Reply-To: <532741@nixpkgs.nixlore.dev>
-References: <532741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: add darwin platform
+Date: Thu, 18 Jun 2026 14:08:29 +0000
+Message-ID: <532747.c4742788823@nixpkgs.nixlore.dev>
+In-Reply-To: <532747@nixpkgs.nixlore.dev>
+References: <532747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532741#pullrequestreview-4525636708
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532747#issuecomment-4742788823
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I took the liberty to for a bit more clean-up of the package, e.g. run the tests in the `checkPhase` so that on darwin the linked library paths can be fixed. Otherwise the `run_tests` binary aborts as it is unable to resolve the libvamp dylibs.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Kindly requesting re-review from @magnetophon and @ryand56.
