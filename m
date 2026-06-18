@@ -1,45 +1,59 @@
-From: "Mynacol" <git@mynacol.xyz>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx: 1.30.2 -> 1.30.3; nginxMainline: 1.31.1 -> 1.31.2
-Date: Thu, 18 Jun 2026 15:47:49 +0000
-Message-ID: <533009.patch.ff3edfc4dbaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: 1.30.2 -> 1.30.3; nginxMainline: 1.31.1 -> 1.31.2
+Date: Thu, 18 Jun 2026 15:48:50 +0000
+Message-ID: <533009.c4743719153@nixpkgs.nixlore.dev>
 In-Reply-To: <533009@nixpkgs.nixlore.dev>
 References: <533009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533009/commits/ff3edfc4dbafa1a1d92d8be2292c7f3b2dfa6451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533009#issuecomment-4743719153
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- pkgs/servers/http/nginx/stable.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 7e6e8943428c..ffdd1b43b0f5 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.31.1";
--  hash = "sha256-n8quuPIlRLCaGadh80EsQRIhVCJAFjS+vdEpakA8xLw=";
-+  version = "1.31.2";
-+  hash = "sha256-ryqVfEHaY23cT4g+RSPG0UC0eE285CAAw2SuUJKqRzw=";
- }
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 61d47dba246b..c67b76e64573 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.30.2";
--  hash = "sha256-ffMJCQf8o8wORW1twAzrIw2nTqiAJs7/Cv/CnbvZrEw=";
-+  version = "1.30.3";
-+  hash = "sha256-5YI9xvRWEJk975Pr9s/OaCZK9JWMd+h0t9IPNwkAG48=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `ff3edfc4dbafa1a1d92d8be2292c7f3b2dfa6451`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- devpi-client
+- devpi-server
+- nginx (nginxStable)
+- nginxMainline
+- nginxShibboleth
+- python313Packages.devpi-ldap
+- python313Packages.devpi-server
+- python313Packages.devpi-web
+- python314Packages.devpi-ldap
+- python314Packages.devpi-server
+- python314Packages.devpi-web
+- tests.testers.lycheeLinkCheck.network
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tests.testers.lycheeLinkCheck.network
+
+  :white_check_mark: 11 packages built:
+
+- devpi-client
+- devpi-server
+- nginx (nginxStable)
+- nginxMainline
+- nginxShibboleth
+- python313Packages.devpi-ldap
+- python313Packages.devpi-server
+- python313Packages.devpi-web
+- python314Packages.devpi-ldap
+- python314Packages.devpi-server
+- python314Packages.devpi-web
