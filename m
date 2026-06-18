@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.leanclient: 0.10.0 -> 0.11.0
-Date: Thu, 18 Jun 2026 18:23:43 +0000
-Message-ID: <532866.merged.1781807023@nixpkgs.nixlore.dev>
-In-Reply-To: <532866@nixpkgs.nixlore.dev>
-References: <532866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-mqtt-datasource: 1.3.1 -> 1.3.3
+Date: Thu, 18 Jun 2026 18:23:44 +0000
+Message-ID: <532868.merged.1781807024@nixpkgs.nixlore.dev>
+In-Reply-To: <532868@nixpkgs.nixlore.dev>
+References: <532868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532868
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fff3dcd924861b09d0a9d13eb19f6bb4dd0de044.
+Merged into master as 5b49abaaa550f91dc93badda2e25a3afa6ce5170.
