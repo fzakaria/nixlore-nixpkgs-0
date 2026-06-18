@@ -1,17 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome-control-center
-Date: Thu, 18 Jun 2026 21:58:04 +0000
-Message-ID: <532819.c4746454591@nixpkgs.nixlore.dev>
-In-Reply-To: <532819@nixpkgs.nixlore.dev>
-References: <532819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.telmate_proxmox: 3.0.2-rc04 -> 3.0.2-rc07
+Date: Thu, 18 Jun 2026 22:00:49 +0000
+Message-ID: <533018.merged.1781820049@nixpkgs.nixlore.dev>
+In-Reply-To: <533018@nixpkgs.nixlore.dev>
+References: <533018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4746454591
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533018
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lets wait and see what this next hydra build turns up. You reported this before anyone else reported cache issues, as I understand it.
-
-Edit: I built 331650742 from the provided script and it worked on my machine, so it seems like there may be a reproducibility problem here? Something with your config given it happens on multiple of your machines? Let's just wait and see.
+Merged into master as c21ec767032c9644a77a92d73c26758f97e0dcf5.
