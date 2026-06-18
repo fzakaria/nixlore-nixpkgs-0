@@ -1,31 +1,17 @@
-From: "azahi" <azat@bahawi.net>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] librewolf-bin-unwrapped: unmark as vulnerable
-Date: Thu, 18 Jun 2026 20:20:19 +0000
-Message-ID: <533093.patch.0f43f15fcc10@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-bin-unwrapped: unmark as vulnerable
+Date: Thu, 18 Jun 2026 20:22:33 +0000
+Message-ID: <533093.r4528276481@nixpkgs.nixlore.dev>
 In-Reply-To: <533093@nixpkgs.nixlore.dev>
 References: <533093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533093/commits/0f43f15fcc105a60e34426f0e8da5baa8e5a00d1
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533093#pullrequestreview-4528276481
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-index 03d8a1bd21ed..618284f333df 100644
---- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-+++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
-@@ -115,8 +115,5 @@ stdenv.mkDerivation {
-     mainProgram = "librewolf";
-     hydraPlatforms = [ ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    knownVulnerabilities = [
--      "librewolf-bin lacks maintenance in nixpkgs, consider using an alternative"
--    ];
-   };
- }
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
