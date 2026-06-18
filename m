@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 3.0.1 -> 3.0.2
-Date: Thu, 18 Jun 2026 14:07:13 +0000
-Message-ID: <532993.patch.52ada33ea686@nixpkgs.nixlore.dev>
-In-Reply-To: <532993@nixpkgs.nixlore.dev>
-References: <532993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylamarzocco: 2.2.5 -> 2.3.0
+Date: Thu, 18 Jun 2026 14:07:16 +0000
+Message-ID: <532741.c4742775499@nixpkgs.nixlore.dev>
+In-Reply-To: <532741@nixpkgs.nixlore.dev>
+References: <532741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532993/commits/52ada33ea686239071db189fecf55ac8d3d9ec8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532741#issuecomment-4742775499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tempo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/te/tempo/package.nix b/pkgs/by-name/te/tempo/package.nix
-index 35ecfead06ae..da319bf5e829 100644
---- a/pkgs/by-name/te/tempo/package.nix
-+++ b/pkgs/by-name/te/tempo/package.nix
-@@ -7,14 +7,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tempo";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tempo";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-KYb3QJ4jdPsEmxVCezpakRRDtdyeGc4JUgeCHkZTG50=";
-+    hash = "sha256-VMgHKeCk82CxbOi6rnt2U25su611wjeZJsRjEZffpiU=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532741`
+Commit: `e7a1feb8bbdee6df3b8e691011ba8fa16f930ebc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pylamarzocco
+- python314Packages.pylamarzocco
+- tests.home-assistant-components.lamarzocco
