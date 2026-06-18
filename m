@@ -1,50 +1,42 @@
-From: "zwang20" <zwang20@users.noreply.github.com>
+From: "Your Name" <you@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ratty: 0.4.1 -> 0.4.2
-Date: Thu, 18 Jun 2026 02:05:26 +0000
-Message-ID: <532851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ratty: 0.4.1 -> 0.4.2 https://github.com/orhun/ratty/releases/tag/v0.4.2
+Date: Thu, 18 Jun 2026 02:05:27 +0000
+Message-ID: <532851.patch.cf13a20173aa@nixpkgs.nixlore.dev>
+In-Reply-To: <532851@nixpkgs.nixlore.dev>
+References: <532851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532851/commits/cf13a20173aa0ad537860df1c571bfbffed17a8c
 X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/orhun/ratty/releases/tag/v0.4.2
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532851
-base-commit: d1a55f0c7b921d541c6142994c96fbd7f1fa562e
+ pkgs/by-name/ra/ratty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/ratty/package.nix b/pkgs/by-name/ra/ratty/package.nix
+index 8d0ad727aa03..1ac4b41d3c12 100644
+--- a/pkgs/by-name/ra/ratty/package.nix
++++ b/pkgs/by-name/ra/ratty/package.nix
+@@ -14,16 +14,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ratty";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "ratty";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-P9cHNK6yYa4JjoxW8I06nuS4e/qitNVXPDIBSGWa+AA=";
++    hash = "sha256-Iim0aRy97ilzBE5FLNOD3rVscMeX+9h4tKyzrssM3wM=";
+   };
+ 
+-  cargoHash = "sha256-ICNkUmRLtx6ay1ay/TtnLLkzv5KN+C9F8NNHwxmC/6M=";
++  cargoHash = "sha256-Ol2+aeNx4nX5ngj05EDYEPhB4qZbK/AKq+V3nQsbruc=";
+ 
+   nativeBuildInputs = [
+     pkg-config
