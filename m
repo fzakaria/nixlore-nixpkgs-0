@@ -1,36 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] monocypher: 4.0.2 -> 4.0.3
-Date: Thu, 18 Jun 2026 08:19:23 +0000
-Message-ID: <532922.patch.014c0541d627@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] lxmf-rs: 0.2.0 -> 0.4.1
+Date: Thu, 18 Jun 2026 08:19:24 +0000
+Message-ID: <532922.patch.00f2b07fbcc6@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/014c0541d6273da314f7a8e4569438c9e147755e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/00f2b07fbcc6976176ab25a260162db6ccab1b80
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/monocypher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lx/lxmf-rs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monocypher/package.nix b/pkgs/by-name/mo/monocypher/package.nix
-index f2df4a3d8770..c5b559f60aaf 100644
---- a/pkgs/by-name/mo/monocypher/package.nix
-+++ b/pkgs/by-name/mo/monocypher/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/lx/lxmf-rs/package.nix b/pkgs/by-name/lx/lxmf-rs/package.nix
+index edca89a9223a..683475be7252 100644
+--- a/pkgs/by-name/lx/lxmf-rs/package.nix
++++ b/pkgs/by-name/lx/lxmf-rs/package.nix
+@@ -13,17 +13,17 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monocypher";
--  version = "4.0.2";
-+  version = "4.0.3";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lxmf-rs";
+-  version = "0.2.0";
++  version = "0.4.1";
+   __structuredAttrs = true;
  
-   src = fetchurl {
-     url = "https://monocypher.org/download/monocypher-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ONBxeXOMDJBnfbo863p7hJa8/qdYuhpT6AP+0wrgh5w=";
-+    hash = "sha256-jMm8NBpmJJAW25vXDpFC2NCu+ZRZc3RLGsBdvFXY7mY=";
+   src = fetchFromGitHub {
+     owner = "FreeTAKTeam";
+     repo = "LXMF-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2bxSBw4ISb7xOQiazrSVytvW9cW4i7azB7U8sos7+yA=";
++    hash = "sha256-GCN4HpqbCM2xCBpBRpUALmHGfhOm1qZScdYgBqJqLQU=";
    };
  
-   installFlags = [ "PREFIX=$(out)" ];
+-  cargoHash = "sha256-EqRL1JoAdyh46Ev8S/Ta6RsbhhaNH6dlisudpO2D1Rw=";
++  cargoHash = "sha256-a6O1VslizDom6AuJKF5xZgKNSgrw1EfvJRWpG9J7Le8=";
+ 
+   nativeBuildInputs = [
+     pkg-config
