@@ -1,20 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stb: 0-unstable-2023-01-29 -> 0-unstable-2025-10-26
-Date: Wed, 17 Jun 2026 06:00:29 +0000
-Message-ID: <491159.r4512789858@nixpkgs.nixlore.dev>
-In-Reply-To: <491159@nixpkgs.nixlore.dev>
-References: <491159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
+Date: Thu, 18 Jun 2026 09:23:35 +0000
+Message-ID: <491229.c4740275667@nixpkgs.nixlore.dev>
+In-Reply-To: <491229@nixpkgs.nixlore.dev>
+References: <491229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491159#pullrequestreview-4512789858
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-4740275667
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+CI failure is a known issue, we have to wait for https://github.com/NixOS/hydra/issues/1804
 
-Thanks!
-(sorry for the delay. The new UI on github now better shows what reviews are awaiting, this is how I noticed that this was still outstanding)
-
-Reviewed-by: hzeller <hzeller@users.noreply.github.com>
+There's an ongoing discussion in nixos infrastructure matrix channel.
