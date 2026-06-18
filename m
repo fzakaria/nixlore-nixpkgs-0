@@ -1,13 +1,13 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Thu, 18 Jun 2026 15:21:20 +0000
-Message-ID: <532123.c4743467990@nixpkgs.nixlore.dev>
-In-Reply-To: <532123@nixpkgs.nixlore.dev>
-References: <532123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cai: init at 1.1.5-unstable-2026-06-05
+Date: Thu, 18 Jun 2026 15:23:54 +0000
+Message-ID: <532277.c4743490463@nixpkgs.nixlore.dev>
+In-Reply-To: <532277@nixpkgs.nixlore.dev>
+References: <532277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4743467990
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532277#issuecomment-4743490463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,23 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532123`
-Commit: `00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09`
+Command: `nixpkgs-review pr 532277`
+Commit: `d4ceeb6471b173d7b3c6ccdea1f96f19732a1bb1`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- codex
-- t3code
+- python314Packages.openinference-instrumentation-openai
+
+  :white_check_mark: 8 packages built:
+
+- cai
+- python313Packages.openinference-instrumentation
+- python313Packages.openinference-instrumentation-claude-agent-sdk
+- python313Packages.openinference-instrumentation-openai
+- python313Packages.openinference-semantic-conventions
+- python314Packages.openinference-instrumentation
+- python314Packages.openinference-instrumentation-claude-agent-sdk
+- python314Packages.openinference-semantic-conventions
