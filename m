@@ -1,67 +1,44 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cook-cli: 0.31.0 -> 0.32.0
-Date: Thu, 18 Jun 2026 20:12:45 +0000
-Message-ID: <533089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cook-cli: 0.31.0 -> 0.32.0
+Date: Thu, 18 Jun 2026 20:12:46 +0000
+Message-ID: <533089.patch.7748880dfb82@nixpkgs.nixlore.dev>
+In-Reply-To: <533089@nixpkgs.nixlore.dev>
+References: <533089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533089/commits/7748880dfb82fe34fa75378752d370b123546c71
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated `cook-cli` to newest version using `nix-update`.
+Package update.
 Changelog: https://github.com/cooklang/cookcli/releases/tag/v0.32.0
-
 ---
+ pkgs/by-name/co/cook-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533089`
-Commit: `7748880dfb82fe34fa75378752d370b123546c71`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- cook-cli
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/533089
-base-commit: a8b84c9511153d64fec98b0014a8bcfa79a930fa
+diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
+index bf30ba429f59..45b16aa6fd80 100644
+--- a/pkgs/by-name/co/cook-cli/package.nix
++++ b/pkgs/by-name/co/cook-cli/package.nix
+@@ -10,16 +10,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cook-cli";
+-  version = "0.31.0";
++  version = "0.32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cooklang";
+     repo = "cookcli";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-rn+V93QWeVH0A6SpnFLGYu12BJX9t0vQGdZzZZUDxvM=";
++    hash = "sha256-Lft44tBo8l+EhqEHuq6mKBVTjgpewd34SPtloVwkmGc=";
+   };
+ 
+-  cargoHash = "sha256-ZndjB2dE8Pgep1Yog4+yxoJbaZtTUlnwFJMpPqS+CwY=";
++  cargoHash = "sha256-pSvf3xW5UJWc6Z39w2FI5yoZS8KJpQj04LcTrNFrtGk=";
+ 
+   # Build without the self-updating feature
+   buildNoDefaultFeatures = true;
