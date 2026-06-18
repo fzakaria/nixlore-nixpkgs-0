@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: add mBornand as maintainer
-Date: Thu, 18 Jun 2026 17:34:13 +0000
-Message-ID: <532101.c4744560598@nixpkgs.nixlore.dev>
-In-Reply-To: <532101@nixpkgs.nixlore.dev>
-References: <532101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: add thbemme to maintainers
+Date: Thu, 18 Jun 2026 17:34:14 +0000
+Message-ID: <532067.c4744560692@nixpkgs.nixlore.dev>
+In-Reply-To: <532067@nixpkgs.nixlore.dev>
+References: <532067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532101#issuecomment-4744560598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532067#issuecomment-4744560692
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
