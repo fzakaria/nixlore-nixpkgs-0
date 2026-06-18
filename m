@@ -1,17 +1,24 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gs1200-exporter: 2.11.12 -> 2.11.13
-Date: Thu, 18 Jun 2026 06:50:21 +0000
-Message-ID: <532759.r4522365046@nixpkgs.nixlore.dev>
-In-Reply-To: <532759@nixpkgs.nixlore.dev>
-References: <532759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_24: 24.16.0 -> 24.17.0
+Date: Thu, 18 Jun 2026 06:50:34 +0000
+Message-ID: <532877.c4738832283@nixpkgs.nixlore.dev>
+In-Reply-To: <532877@nixpkgs.nixlore.dev>
+References: <532877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532759#pullrequestreview-4522365046
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532877#issuecomment-4738832283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-532877-to-release-25.11 origin/release-25.11
+cd .worktree/backport-532877-to-release-25.11
+git switch --create backport-532877-to-release-25.11
+git cherry-pick -x 70d5331f424b8ac532d312099c9a9246a63455b9
+```
