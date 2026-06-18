@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-perplexity: 1.3.2 -> 1.4.0
-Date: Thu, 18 Jun 2026 21:13:03 +0000
-Message-ID: <532502.r4528548389@nixpkgs.nixlore.dev>
-In-Reply-To: <532502@nixpkgs.nixlore.dev>
-References: <532502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [25.11] mattermost: 10.11.18 -> 10.11.20; mattermostLatest: 11.7.1 -> 11.8.1
+Date: Thu, 18 Jun 2026 21:15:12 +0000
+Message-ID: <532061.merged.1781817312@nixpkgs.nixlore.dev>
+In-Reply-To: <532061@nixpkgs.nixlore.dev>
+References: <532061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532502#pullrequestreview-4528548389
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532061
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into release-25.11 as d0fe7981cddeba20081dff3966ba115c6e30fbec.
