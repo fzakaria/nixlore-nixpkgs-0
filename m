@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] anytype: Raise memory limit for Node.js build
-Date: Thu, 18 Jun 2026 04:33:54 +0000
-Message-ID: <532871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: Raise memory limit for Node.js build
+Date: Thu, 18 Jun 2026 04:33:55 +0000
+Message-ID: <532871.patch.dd75e106e9a1@nixpkgs.nixlore.dev>
+In-Reply-To: <532871@nixpkgs.nixlore.dev>
+References: <532871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532871/commits/dd75e106e9a19e8fa552562646c87ccdf99a8201
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532541.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0fcb265f914f557ee8cf08a5d6b069cd5e84b9cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532871
-base-commit: c4382e384c1cf523c95de76cb0b8ad16352d4350
+ pkgs/by-name/an/anytype/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index 5a5739564494..e6f428405645 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -93,6 +93,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++    # used upstream for builds: https://github.com/anyproto/anytype-ts/blob/5d66657f764c0649410e37c9e9c06e3ff18487ee/.github/workflows/build.yml#L192.
++    NODE_OPTIONS = "--max-old-space-size=8192";
+   };
+ 
+   nativeBuildInputs = [
