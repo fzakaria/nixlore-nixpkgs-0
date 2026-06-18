@@ -1,12 +1,12 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] {python3Packages.,}intersphinx-registry: init at 0.2705.27
-Date: Thu, 18 Jun 2026 11:16:29 +0000
-Message-ID: <532949.patch.7c0363f1ee26@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] {python3Packages.,}sphinx-gallery: init at 0.21.0
+Date: Thu, 18 Jun 2026 11:16:30 +0000
+Message-ID: <532949.patch.0555d189a32e@nixpkgs.nixlore.dev>
 In-Reply-To: <532949@nixpkgs.nixlore.dev>
 References: <532949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/7c0363f1ee264d984f0620cdd7f64713200d06b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532949/commits/0555d189a32eac7f86121bfd06ac64be1e81dc87
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,115 +14,172 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: nix-init
 ---
- .../in/intersphinx-registry/package.nix       |  3 +
- .../intersphinx-registry/default.nix          | 77 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/in/intersphinx-registry/package.nix
- create mode 100644 pkgs/development/python-modules/intersphinx-registry/default.nix
+ pkgs/by-name/sp/sphinx-gallery/package.nix    |   3 +
+ .../python-modules/sphinx-gallery/default.nix | 134 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/sp/sphinx-gallery/package.nix
+ create mode 100644 pkgs/development/python-modules/sphinx-gallery/default.nix
 
-diff --git a/pkgs/by-name/in/intersphinx-registry/package.nix b/pkgs/by-name/in/intersphinx-registry/package.nix
+diff --git a/pkgs/by-name/sp/sphinx-gallery/package.nix b/pkgs/by-name/sp/sphinx-gallery/package.nix
 new file mode 100644
-index 000000000000..df03d3e74c17
+index 000000000000..1558af239da3
 --- /dev/null
-+++ b/pkgs/by-name/in/intersphinx-registry/package.nix
++++ b/pkgs/by-name/sp/sphinx-gallery/package.nix
 @@ -0,0 +1,3 @@
 +{ python3Packages }:
 +
-+python3Packages.toPythonApplication python3Packages.intersphinx-registry
-diff --git a/pkgs/development/python-modules/intersphinx-registry/default.nix b/pkgs/development/python-modules/intersphinx-registry/default.nix
++python3Packages.toPythonApplication python3Packages.sphinx-gallery
+diff --git a/pkgs/development/python-modules/sphinx-gallery/default.nix b/pkgs/development/python-modules/sphinx-gallery/default.nix
 new file mode 100644
-index 000000000000..e503a12c5d7d
+index 000000000000..67dcad4afd97
 --- /dev/null
-+++ b/pkgs/development/python-modules/intersphinx-registry/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/development/python-modules/sphinx-gallery/default.nix
+@@ -0,0 +1,134 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  flit-core,
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  pillow,
++  sphinx,
 +
 +  # optional-dependencies
-+  platformdirs,
-+  requests,
-+  requests-cache,
-+  sphinx,
++  absl-py,
++  graphviz,
++  intersphinx-registry,
++  ipython,
++  joblib,
++  jupyterlite-sphinx,
++  lxml,
++  matplotlib,
 +  mypy,
++  numpy,
++  packaging,
++  plotly,
++  pydata-sphinx-theme,
 +  pytest,
-+  pytest-xdist,
-+  types-requests,
++  pytest-cov,
++  seaborn,
++  sphinx-design,
++  statsmodels,
++  types-docutils,
++  types-pillow,
++  memory-profiler,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "intersphinx-registry";
-+  version = "0.2705.27";
++  pname = "sphinx-gallery";
++  version = "0.21.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "Quansight-labs";
-+    repo = "intersphinx_registry";
-+    tag = finalAttrs.version;
-+    hash = "sha256-yFpk3NZO2iCjuJ43WvssbDYxNJ6G6KfY5pcTCilsGQs=";
++    owner = "sphinx-gallery";
++    repo = "sphinx-gallery";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eWU2xNnguyXi2AZ/PpBp0Pv3IsgL9wQMyPuQpNbn9cY=";
 +  };
 +
 +  build-system = [
-+    flit-core
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  dependencies = finalAttrs.passthru.optional-dependencies.lookup;
++  dependencies = [
++    pillow
++    sphinx
++  ];
 +
 +  optional-dependencies = {
-+    lookup = [
-+      platformdirs
-+      requests
-+      requests-cache
-+      sphinx
++    animations = [
++      #sphinxcontrib-video
 +    ];
-+    tests = [
++    dev = [
++      absl-py
++      graphviz
++      intersphinx-registry
++      ipython
++      joblib
++      jupyterlite-sphinx
++      lxml
++      matplotlib
 +      mypy
++      numpy
++      packaging
++      plotly
++      pydata-sphinx-theme
 +      pytest
-+      pytest-xdist
-+      types-requests
++      pytest-cov
++      seaborn
++      sphinx-design
++      #sphinxcontrib-video
++      statsmodels
++      types-docutils
++      types-pillow
++      #types-pygments
++    ];
++    jupyterlite = [
++      jupyterlite-sphinx
++    ];
++    parallel = [
++      joblib
++    ];
++    recommender = [
++      numpy
++    ];
++    show-api-usage = [
++      graphviz
++    ];
++    show-memory = [
++      memory-profiler
 +    ];
 +  };
 +
 +  nativeCheckInputs = [
-+    mypy
 +    pytestCheckHook
 +  ]
-+  ++ finalAttrs.passthru.optional-dependencies.tests;
++  ++ finalAttrs.passthru.optional-dependencies.dev;
 +
-+  # TODO: lots of failing tests
-+  doCheck = false;
++  # TODO:
++  disabledTests = [
++    # requires the sphinxcontrib.video package
++    "test_dummy_image"
++    # urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
++    "test_embed_code_links_get_data"
++  ];
 +
 +  pythonImportsCheck = [
-+    "intersphinx_registry"
++    "sphinx_gallery"
 +  ];
 +
 +  meta = {
-+    description = "Utility package that provides a default intersphinx mapping";
-+    homepage = "https://github.com/Quansight-labs/intersphinx_registry";
-+    mainProgram = "intersphinx-registry";
-+    license = lib.licenses.mit;
++    description = "Sphinx extension for automatic generation of an example gallery";
++    homepage = "https://github.com/sphinx-gallery/sphinx-gallery";
++    changelog = "https://github.com/sphinx-gallery/sphinx-gallery/blob/${finalAttrs.src.rev}/CHANGES.rst";
++    mainProgram = "sphinx_gallery_py2jupyter";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ eljamm ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f8190536bd90..5aaf723e57e5 100644
+index 5aaf723e57e5..9bff7c953aa8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7743,6 +7743,8 @@ self: super: with self; {
+@@ -18593,6 +18593,8 @@ self: super: with self; {
  
-   interruptingcow = callPackage ../development/python-modules/interruptingcow { };
+   sphinx-fortran = callPackage ../development/python-modules/sphinx-fortran { };
  
-+  intersphinx-registry = callPackage ../development/python-modules/intersphinx-registry { };
++  sphinx-gallery = callPackage ../development/python-modules/sphinx-gallery { };
 +
-   intervals = callPackage ../development/python-modules/intervals { };
+   sphinx-inline-tabs = callPackage ../development/python-modules/sphinx-inline-tabs { };
  
-   intervaltree = callPackage ../development/python-modules/intervaltree { };
+   sphinx-intl = callPackage ../development/python-modules/sphinx-intl { };
