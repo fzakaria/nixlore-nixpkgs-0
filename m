@@ -1,32 +1,42 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nixos/davis: fix typo in option description
-Date: Thu, 18 Jun 2026 08:20:13 +0000
-Message-ID: <532922.patch.2aaeb5b4dc17@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] songrec: 0.7.3 -> 0.7.4
+Date: Thu, 18 Jun 2026 08:20:14 +0000
+Message-ID: <532922.patch.1378cd4282f5@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/2aaeb5b4dc175b7b9ac86e0bf0d8c4a327b5d28e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/1378cd4282f5f4dd0de29568835e0b826adcd28f
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to trigger a manual rebuild on 26.05
 ---
- nixos/modules/services/web-apps/davis.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/so/songrec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/davis.nix b/nixos/modules/services/web-apps/davis.nix
-index feb13b8bf87c..6a596f56d1b5 100644
---- a/nixos/modules/services/web-apps/davis.nix
-+++ b/nixos/modules/services/web-apps/davis.nix
-@@ -189,7 +189,7 @@ in
-       name = lib.mkOption {
-         type = lib.types.nullOr lib.types.str;
-         default = "davis";
--        description = "Database name, only used when the databse is created locally.";
-+        description = "Database name, only used when the database is created locally.";
-       };
-       createLocally = lib.mkOption {
-         type = lib.types.bool;
+diff --git a/pkgs/by-name/so/songrec/package.nix b/pkgs/by-name/so/songrec/package.nix
+index 06c936237b8d..b126415092f9 100644
+--- a/pkgs/by-name/so/songrec/package.nix
++++ b/pkgs/by-name/so/songrec/package.nix
+@@ -19,16 +19,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "songrec";
+-  version = "0.7.3";
++  version = "0.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "marin-m";
+     repo = "songrec";
+     tag = finalAttrs.version;
+-    hash = "sha256-6DT5KY6Y3CPTFLNG+EostAlMgZ35SLv8r9EXtRadC2U=";
++    hash = "sha256-U7THM8fagZREkleH6DWiusP3KcAtu/OrAg9USdCGRec=";
+   };
+ 
+-  cargoHash = "sha256-9R7HwTwjeCBIxX2xHs++9Zl0SMRmHPHDD1OHNa4q+jI=";
++  cargoHash = "sha256-O0YjeZCOe+cXjxUAgMT1l621rid4pexMZ3MbLDGxQsM=";
+ 
+   nativeBuildInputs = [
+     pkg-config
