@@ -1,41 +1,59 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] wireplumber: 0.5.14 -> 0.5.15
-Date: Thu, 18 Jun 2026 08:19:45 +0000
-Message-ID: <532922.patch.5920f555679a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] ferron: 2.7.0 -> 2.8.1
+Date: Thu, 18 Jun 2026 08:19:46 +0000
+Message-ID: <532922.patch.fac167dbffc6@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/5920f555679a3c64005793ff1c2b16a10c935af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/fac167dbffc623b5bade7a85d2610f963a89579a
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/wireplumber/-/compare/0.5.14...0.5.15
 ---
- pkgs/by-name/wi/wireplumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fe/ferron/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/wi/wireplumber/package.nix b/pkgs/by-name/wi/wireplumber/package.nix
-index 3eadcd1f53fc..3cf1eb7c3881 100644
---- a/pkgs/by-name/wi/wireplumber/package.nix
-+++ b/pkgs/by-name/wi/wireplumber/package.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/by-name/fe/ferron/package.nix b/pkgs/by-name/fe/ferron/package.nix
+index af4b2e43c3cb..e2b95ff542e6 100644
+--- a/pkgs/by-name/fe/ferron/package.nix
++++ b/pkgs/by-name/fe/ferron/package.nix
+@@ -10,13 +10,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wireplumber";
--  version = "0.5.14";
-+  version = "0.5.15";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ferron";
+-  version = "2.7.0";
++  version = "2.8.1";
++  __structuredAttrs = true;
  
-   outputs = [
-     "out"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pipewire";
-     repo = "wireplumber";
+   src = fetchFromGitHub {
+     owner = "ferronweb";
+     repo = "ferron";
      tag = finalAttrs.version;
--    hash = "sha256-Ap7vrkSxVQFzAJoBN8wWer4gOFc8iknN1A9KyRfdImc=";
-+    hash = "sha256-28JrX8V23VpTe6GPI6g/JlN7412yJLMcwEre2Jv77qg=";
+-    hash = "sha256-nh3dq8s+lH+WbFviFZ9L+4MF4YhGPaJWTYtH12HfXoI=";
++    hash = "sha256-69rCgyUjEbInTmgZMU6uNuahaqSVcaIOWFVSGC9in28=";
    };
  
-   strictDeps = true;
+   # ../../ is cargoDepsCopy, and obviously does not contain monoio's README.md
+@@ -25,9 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '#![doc = include_str!("../../README.md")]' ""
+   '';
+ 
+-  strictDeps = true;
+-
+-  cargoHash = "sha256-ft7Ewv56u31iPCH3LJKE4Mt68KTfHtIiYMRjeGcwSQQ=";
++  cargoHash = "sha256-H6AMHYlUdlCFAzOcso5V7uagB1Is304TuXR6+IrqWOU=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -53,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   meta = {
+     description = "Fast, memory-safe web server written in Rust";
+     homepage = "https://github.com/ferronweb/ferron";
+-    changelog = "https://github.com/ferronweb/ferron/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/ferronweb/ferron/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       _0x4A6F
