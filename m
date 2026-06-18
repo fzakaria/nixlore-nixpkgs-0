@@ -1,15 +1,16 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "DamitusThyYeetus123" <DamitusThyYeetus123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.git: 2.35pre20260504 -> 2.35pre20260618
-Date: Thu, 18 Jun 2026 08:58:53 +0000
-Message-ID: <532575.c4739974116@nixpkgs.nixlore.dev>
-In-Reply-To: <532575@nixpkgs.nixlore.dev>
-References: <532575@nixpkgs.nixlore.dev>
+Subject: pkgsStatic: Fails to build bootstrapping tools when ran on an already musl system
+Date: Thu, 18 Jun 2026 08:59:33 +0000
+Message-ID: <532935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532575#issuecomment-4739974116
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532935
+X-GitHub-Login: DamitusThyYeetus123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI failure ref https://github.com/NixOS/hydra/issues/1804
+When using pkgsStatic on a system which already uses musl by default (e.g. by setting `nixpkgs.hostPlatform.config = "x86_64-unknown-linux-musl"`), any package using pkgsStatic fails to build the gcc toolchain and bootstrapping tools, erroring with: `collect2: fatal error: cannot find 'ld'`. This is likely due to collect2 not finding and using `x86_64-unknown-linux-musl-ld` and not treating the system as cross-compiled.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/532935
