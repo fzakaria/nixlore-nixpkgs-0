@@ -1,44 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] python3Packages.mypy-boto3-glue: 1.43.29 -> 1.43.32
-Date: Thu, 18 Jun 2026 07:46:10 +0000
-Message-ID: <532912.patch.ae2369248f00@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] python3Packages.mypy-boto3-mq: 1.43.0 -> 1.43.32
+Date: Thu, 18 Jun 2026 07:46:11 +0000
+Message-ID: <532912.patch.c53391644ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/ae2369248f00264829b9b813b9dc3a984bf29282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/c53391644ff30ea00425002f089e93a9fc31e1c5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 730e9a676a88..197a7eae5099 100644
+index 197a7eae5099..ec021547764f 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -459,8 +459,8 @@ in
-       "sha256-02BUkAFhr9sT8ohkJJFPYNni0O9/UI/G0GUee/Kx5Dw=";
+@@ -926,8 +926,8 @@ in
+       "sha256-Xn8quvaU8HAJKLiUuh7vGqy6j/VYWrrdwAEuMnFSdzw=";
  
-   mypy-boto3-ecs =
--    buildMypyBoto3Package "ecs" "1.43.27"
--      "sha256-wdq6dIF6tbjhIBVRUY8GKbOwkJVyKNFGPniisK7uzVU=";
-+    buildMypyBoto3Package "ecs" "1.43.32"
-+      "sha256-pMGBaM4f26LMyu+uU4/TA7B9Mfh2PDSrH0RmKturmf8=";
+   mypy-boto3-mq =
+-    buildMypyBoto3Package "mq" "1.43.0"
+-      "sha256-fZFP/qF24Wssjh0RDXx4jBfCIGZn0OF8AMJ8e8P2yfU=";
++    buildMypyBoto3Package "mq" "1.43.32"
++      "sha256-8O4z5OB5E/NbmM+hLvtJ6MmArl/Nub9HwkYmaWiGb6s=";
  
-   mypy-boto3-efs =
-     buildMypyBoto3Package "efs" "1.43.23"
-@@ -571,8 +571,8 @@ in
-       "sha256-vMz4YKm78XMavlPUNiSVAYmAbyUBrJhUXbFrhxIvUJA=";
- 
-   mypy-boto3-glue =
--    buildMypyBoto3Package "glue" "1.43.29"
--      "sha256-y9RO80gAmBTVUy/QHeWfGcIVMsoZjC6UuZPA3Br1n/I=";
-+    buildMypyBoto3Package "glue" "1.43.32"
-+      "sha256-wV0hi33q2UoKY4LiXQmplnsMuJzf2QGhj1m77Lir08U=";
-   mypy-boto3-grafana =
-     buildMypyBoto3Package "grafana" "1.43.11"
-       "sha256-XJOSLyL1+uEweZ9zER7IhH3DFLaLtpJKvuRIn8Ri+P4=";
+   mypy-boto3-mturk =
+     buildMypyBoto3Package "mturk" "1.43.0"
