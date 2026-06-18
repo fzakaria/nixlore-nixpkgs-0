@@ -1,21 +1,17 @@
-From: "smaeul" <smaeul@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/swap: trigger device readiness
-Date: Thu, 18 Jun 2026 02:56:14 +0000
-Message-ID: <530286.rc3432691714@nixpkgs.nixlore.dev>
-In-Reply-To: <530286.patch.a8f871c14831@nixpkgs.nixlore.dev>
-References: <530286@nixpkgs.nixlore.dev> <530286.patch.a8f871c14831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] rmfakecloud: 0.0.29 -> 0.0.31
+Date: Thu, 18 Jun 2026 03:22:34 +0000
+Message-ID: <530332.c4737522375@nixpkgs.nixlore.dev>
+In-Reply-To: <530332@nixpkgs.nixlore.dev>
+References: <530332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530286#discussion_r3432691714
-X-GitHub-Login: smaeul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530332#issuecomment-4737522375
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
-> @@ -329,6 +334,7 @@ in
->                    )
->                  } ${sw.device} ${sw.deviceName}
->                  mkswap ${sw.realDevice}
+no sign of ofborg... testing locally worked, merging (or trying to)
 
-We should probably also change this to `${config.boot.systemd.package}/lib/systemd/systemd-makefs swap ${sw.realDevice}` for correctneess, as done in https://github.com/systemd/systemd/pull/15836, even if this alone doesn't fix the issue.
+@NixOS/nixpkgs-merge-bot merge
