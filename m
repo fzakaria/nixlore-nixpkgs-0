@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-25.11] cacert: 3.123 -> 3.125
-Date: Thu, 18 Jun 2026 13:22:38 +0000
-Message-ID: <532977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cacert: 3.123 -> 3.125
+Date: Thu, 18 Jun 2026 13:22:39 +0000
+Message-ID: <532977.patch.8d8a8ac6ac4c@nixpkgs.nixlore.dev>
+In-Reply-To: <532977@nixpkgs.nixlore.dev>
+References: <532977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532977/commits/8d8a8ac6ac4ca9b475f529a39b346f76a363cfe6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-25.11`, triggered by a label in #532006.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3e7b87d61c644490bd228becfe8c700e913e3379)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532977
-base-commit: af73bd0900cd57c003a07821c021ac0a56e417e4
+ pkgs/by-name/ca/cacert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
+index 31e0ebd80888..1e9b8aa00a0c 100644
+--- a/pkgs/by-name/ca/cacert/package.nix
++++ b/pkgs/by-name/ca/cacert/package.nix
+@@ -20,7 +20,7 @@ let
+     lib.concatStringsSep "\n\n" extraCertificateStrings
+   );
+ 
+-  version = "3.123";
++  version = "3.125";
+   meta = {
+     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
+     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
+         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
+       ];
+-    hash = "sha256-dxMO+RITdyhEVh+9OqMdQTslwqx/V2/qO8O7/375NIk=";
++    hash = "sha256-5XkSgI2u97Kw+k3yzPF+R66vJsg5o4+Fx2AD66/YZr0=";
+   };
+ 
+   unpackPhase = ''
