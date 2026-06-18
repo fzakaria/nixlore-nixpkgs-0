@@ -1,15 +1,17 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code-log: init at 1.4.0
-Date: Thu, 18 Jun 2026 14:30:25 +0000
-Message-ID: <527586.closed.1781793025@nixpkgs.nixlore.dev>
-In-Reply-To: <527586@nixpkgs.nixlore.dev>
-References: <527586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castsponsorskip: init at 0.8.3, nixos/castsponsorskip: init
+Date: Thu, 18 Jun 2026 16:11:14 +0000
+Message-ID: <527757.c4743912346@nixpkgs.nixlore.dev>
+In-Reply-To: <527757@nixpkgs.nixlore.dev>
+References: <527757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527586
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527757#issuecomment-4743912346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3105
