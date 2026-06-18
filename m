@@ -1,17 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openvino: 2026.2.0 -> 2026.2.1; openvino-genai 2026.2.0.0 -> 2026.2.1.0; openvino-tokenizers: 2026.2.0.0 -> 2026.2.1.0
-Date: Thu, 18 Jun 2026 08:26:41 +0000
-Message-ID: <532720.r4523090095@nixpkgs.nixlore.dev>
-In-Reply-To: <532720@nixpkgs.nixlore.dev>
-References: <532720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kdenetwork-filesharing: fix recognizing smbd service
+Date: Thu, 18 Jun 2026 08:27:01 +0000
+Message-ID: <532772.c4739666071@nixpkgs.nixlore.dev>
+In-Reply-To: <532772@nixpkgs.nixlore.dev>
+References: <532772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532720#pullrequestreview-4523090095
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532772#issuecomment-4739666071
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jpds <jpds@users.noreply.github.com>
+The thing I don't get is why our service name is different from the expected one. Is it an upstream Samba change? Are we renaming it? I'd rather fix whatever that is instead of adding another downstream patch here.
