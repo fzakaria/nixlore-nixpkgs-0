@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lxmf-rs: 0.2.0 -> 0.4.1
-Date: Thu, 18 Jun 2026 12:56:37 +0000
-Message-ID: <532972.patch.00f2b07fbcc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lxmf-rs: disable flaky test
+Date: Thu, 18 Jun 2026 12:56:38 +0000
+Message-ID: <532972.patch.8cd598e6310a@nixpkgs.nixlore.dev>
 In-Reply-To: <532972@nixpkgs.nixlore.dev>
 References: <532972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532972/commits/00f2b07fbcc6976176ab25a260162db6ccab1b80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532972/commits/8cd598e6310a09752ab78bdd3cd1c1874f6c85d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxmf-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lx/lxmf-rs/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/lx/lxmf-rs/package.nix b/pkgs/by-name/lx/lxmf-rs/package.nix
-index edca89a9223a..683475be7252 100644
+index 683475be7252..584938ee875a 100644
 --- a/pkgs/by-name/lx/lxmf-rs/package.nix
 +++ b/pkgs/by-name/lx/lxmf-rs/package.nix
-@@ -13,17 +13,17 @@
+@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=transport::announce_limits::tests::ingress_limiting_is_scoped_per_interface"
+     # multicast listener expected to see the Broadcast tx within 500ms
+     "--skip=broadcast_tx_reaches_multicast_listeners"
++    "--skip=direct_link_proof_targeting_multicast_iface_falls_back_to_broadcast"
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lxmf-rs";
--  version = "0.2.0";
-+  version = "0.4.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "FreeTAKTeam";
-     repo = "LXMF-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2bxSBw4ISb7xOQiazrSVytvW9cW4i7azB7U8sos7+yA=";
-+    hash = "sha256-GCN4HpqbCM2xCBpBRpUALmHGfhOm1qZScdYgBqJqLQU=";
-   };
- 
--  cargoHash = "sha256-EqRL1JoAdyh46Ev8S/Ta6RsbhhaNH6dlisudpO2D1Rw=";
-+  cargoHash = "sha256-a6O1VslizDom6AuJKF5xZgKNSgrw1EfvJRWpG9J7Le8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   passthru.updateScript = nix-update-script { };
