@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castsponsorskip: init at 0.8.3, nixos/castsponsorskip: init
-Date: Thu, 18 Jun 2026 16:11:14 +0000
-Message-ID: <527757.c4743912346@nixpkgs.nixlore.dev>
-In-Reply-To: <527757@nixpkgs.nixlore.dev>
-References: <527757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 151.0.2-1 -> 152.0-1
+Date: Thu, 18 Jun 2026 17:36:45 +0000
+Message-ID: <527571.merged.1781804205@nixpkgs.nixlore.dev>
+In-Reply-To: <527571@nixpkgs.nixlore.dev>
+References: <527571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527757#issuecomment-4743912346
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527571
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3105
+Merged into master as 7fcf79dc557d5c44ff8d73280bc7e3ca87929282.
