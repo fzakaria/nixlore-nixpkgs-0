@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oshu: init at 2.0.3
-Date: Thu, 18 Jun 2026 12:36:10 +0000
-Message-ID: <523713.merged.1781786170@nixpkgs.nixlore.dev>
-In-Reply-To: <523713@nixpkgs.nixlore.dev>
-References: <523713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.CryptArgon2: 0.019 -> 0.031
+Date: Thu, 18 Jun 2026 17:14:30 +0000
+Message-ID: <523663.c4744413314@nixpkgs.nixlore.dev>
+In-Reply-To: <523663@nixpkgs.nixlore.dev>
+References: <523663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523713
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523663#issuecomment-4744413314
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 393f54fd6bacb96db474bed9466389522ceb9391.
+Added in:
+- https://github.com/NixOS/nixpkgs/pull/533010
