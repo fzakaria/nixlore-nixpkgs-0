@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] python3Packages.mypy-boto3-directconnect: 1.43.0 -> 1.43.31
-Date: Thu, 18 Jun 2026 07:45:59 +0000
-Message-ID: <532912.patch.6818317ecbbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] python3Packages.mypy-boto3-logs: 1.43.9 -> 1.43.30
+Date: Thu, 18 Jun 2026 07:46:00 +0000
+Message-ID: <532912.patch.e8026095681f@nixpkgs.nixlore.dev>
 In-Reply-To: <532912@nixpkgs.nixlore.dev>
 References: <532912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/6818317ecbbf1fe09c3b014390b2457c83d42004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532912/commits/e8026095681fee84a1358e622edd5e049384fbf2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index be6157e9816d..4ad27fcaa943 100644
+index 4ad27fcaa943..9a4e185e4695 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -399,8 +399,8 @@ in
-       "sha256-4VGCEZbno4w3H5+bc+2/f4ZkgefUDgWOOBkuGTVqvWk=";
+@@ -806,8 +806,8 @@ in
+       "sha256-EunrKwNaYp0CDiwp8frI7zASilMF4wYHjDSuCsJ6aJM=";
  
-   mypy-boto3-directconnect =
--    buildMypyBoto3Package "directconnect" "1.43.0"
--      "sha256-qoADzGwSCK2RXSaZKirR5g8SQBmDUuQtUGRdCv69Irw=";
-+    buildMypyBoto3Package "directconnect" "1.43.31"
-+      "sha256-DFq9baDdB2vDM7G4ifvBEim7Tztrq8MjyjK+xwCLNho=";
+   mypy-boto3-logs =
+-    buildMypyBoto3Package "logs" "1.43.9"
+-      "sha256-z/0+HjEaoSPjLVQRXBjOShaU7xbj6ztQKdLFEqF/PXc=";
++    buildMypyBoto3Package "logs" "1.43.30"
++      "sha256-9orJ4i+E+GKPxvvpJzAbKrrVIOBQqahx6gsUv1KCbV4=";
  
-   mypy-boto3-discovery =
-     buildMypyBoto3Package "discovery" "1.43.0"
+   mypy-boto3-lookoutequipment =
+     buildMypyBoto3Package "lookoutequipment" "1.43.0"
