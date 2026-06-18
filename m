@@ -1,55 +1,55 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs/readme: reword 'devmode' -> Live preview
-Date: Thu, 18 Jun 2026 10:09:09 +0000
-Message-ID: <532945.patch.d0169b96fbe8@nixpkgs.nixlore.dev>
-In-Reply-To: <532945@nixpkgs.nixlore.dev>
-References: <532945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uhub: unstable-2019-12-13 -> 0.7.1
+Date: Thu, 18 Jun 2026 10:10:14 +0000
+Message-ID: <532946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532945/commits/d0169b96fbe8340d4f8d0b9cece6512a4565a779
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532946
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/README.md                                           | 6 ++++--
- nixos/doc/manual/contributing-to-this-manual.chapter.md | 6 ++++--
- 2 files changed, 8 insertions(+), 4 deletions(-)
+uhub released a new version (new release after 12 years). The PR changes the unstable pinning to the new official release
 
-diff --git a/doc/README.md b/doc/README.md
-index 4fafb9f575b8..0f5b3d2b77d4 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -54,9 +54,11 @@ Make sure that your local files aren't added to Git history by adding the follow
- /**/.direnv
- ```
- 
--#### `devmode`
-+#### Live preview
- 
--Use [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview when editing the manual.
-+Run [`devmode`](../pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual: it rebuilds on every change and reloads the page in your browser automatically.
-+
-+Changes to the renderer 'pkgs/by-name/ni/nixos-render-docs' need a manual restart. Run: `devmode` again.
- 
- ### Testing redirects
- 
-diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-index 19549c32f277..a98ce7fc9923 100644
---- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
-+++ b/nixos/doc/manual/contributing-to-this-manual.chapter.md
-@@ -35,9 +35,11 @@ Make sure that your local files aren't added to Git history by adding the follow
- /**/.direnv
- ```
- 
--### `devmode` {#sec-contributing-devmode}
-+### Live preview {#sec-contributing-devmode}
- 
--Use [`devmode`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/de/devmode/README.md) for a live preview when editing the manual.
-+Run [`devmode`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/de/devmode/README.md) for a live preview while editing the manual: it rebuilds on every change and reloads the page in your browser automatically.
-+
-+Changes to the renderer 'pkgs/by-name/ni/nixos-render-docs' need a manual restart. Run: `devmode` again.
- 
- ## Testing redirects {#sec-contributing-redirects}
- 
+related: janvidar/uhub#73
+
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+**Update**: i've de-scoped the vmtest for now, hoping the package bump will be merged more quickly
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/532946
+base-commit: 337eeb32677971c01d619aa201ec1377b3b574a6
