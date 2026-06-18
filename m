@@ -1,51 +1,78 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Benoit de Chezelles" <benoit.dechezelles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyrefly: 1.0.0 -> 1.1.1
-Date: Thu, 18 Jun 2026 10:25:50 +0000
-Message-ID: <532948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyrefly: 1.0.0 -> 1.1.1
+Date: Thu, 18 Jun 2026 10:25:51 +0000
+Message-ID: <532948.patch.60d19609848b@nixpkgs.nixlore.dev>
+In-Reply-To: <532948@nixpkgs.nixlore.dev>
+References: <532948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532948/commits/60d19609848bac2c150701d1c5e4eab99ea4c005
 X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/facebook/pyrefly/releases/tag/1.1.0
-https://github.com/facebook/pyrefly/releases/tag/1.1.1
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532948
-base-commit: 9c11c230424c3a60c99e1f67227b882dabb165ed
+ pkgs/by-name/py/pyrefly/fix-cargo-lock.patch | 12 ------------
+ pkgs/by-name/py/pyrefly/package.nix          | 13 +++----------
+ 2 files changed, 3 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/by-name/py/pyrefly/fix-cargo-lock.patch
+
+diff --git a/pkgs/by-name/py/pyrefly/fix-cargo-lock.patch b/pkgs/by-name/py/pyrefly/fix-cargo-lock.patch
+deleted file mode 100644
+index 4f02e23011f3..000000000000
+--- a/pkgs/by-name/py/pyrefly/fix-cargo-lock.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index c8c39e9617888199b86fa7c0273c0edebc85df2f..ea5e7b7e633a2de582a7b013a32a6eb6b166e2db 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -2866,6 +2866,7 @@ dependencies = [
+- name = "rustversion"
+- version = "1.0.22"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
+- 
+- [[package]]
+- name = "ryu"
+diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+index 3997c0ec9577..a6466acfa2a1 100644
+--- a/pkgs/by-name/py/pyrefly/package.nix
++++ b/pkgs/by-name/py/pyrefly/package.nix
+@@ -10,22 +10,18 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pyrefly";
+-  version = "1.0.0";
++  version = "1.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "pyrefly";
+     tag = finalAttrs.version;
+-    hash = "sha256-S3phcTwZlG9VBHdYzcbsLzj0uqBUDy4Xfy/tlp3AQZg=";
++    hash = "sha256-GHH+oG3oUEmGNEmtrmra321UIgRD04Eq1Ct0H7VsjxU=";
+   };
+ 
+   buildAndTestSubdir = "pyrefly";
+ 
+-  cargoPatches = [
+-    # https://github.com/facebook/pyrefly/issues/3383
+-    ./fix-cargo-lock.patch
+-  ];
+-  cargoHash = "sha256-OfbPPANsAhrp2MbzDEHGRLWWmUkbMMGKR5B4R6lXdE4=";
++  cargoHash = "sha256-vOHcmYVKlsxueWjvCCDWwSfJt+2/71b5+NdQyW3jYH4=";
+ 
+   buildInputs = [ rust-jemalloc-sys ];
+ 
+@@ -42,9 +38,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     export TMPDIR=$(mktemp -d)
+   '';
+ 
+-  # requires unstable rust features
+-  env.RUSTC_BOOTSTRAP = 1;
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
