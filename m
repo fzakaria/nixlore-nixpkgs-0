@@ -1,52 +1,107 @@
-From: "claraphyll" <claraphyll@users.noreply.github.com>
+From: "Clara Rostock" <clara@complexvector.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] svt-av1-hdr: init at 4.1.0
-Date: Thu, 18 Jun 2026 23:24:58 +0000
-Message-ID: <533141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] svt-av1-hdr: init at 4.1.0
+Date: Thu, 18 Jun 2026 23:24:59 +0000
+Message-ID: <533141.patch.8f3f47dd5f2b@nixpkgs.nixlore.dev>
+In-Reply-To: <533141@nixpkgs.nixlore.dev>
+References: <533141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533141/commits/8f3f47dd5f2bc0f50983eb02fc5b52944b3fd28a
 X-GitHub-Login: claraphyll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [svt-av1-hdr](https://github.com/juliobbv-p/svt-av1-hdr), a fork of [psy-ex/svt-av1-psy](https://github.com/psy-ex/svt-av1-psy). It is endorsed in the README of upstream and upstream is archived.
-
-Hey @ccicnce113424 @JohnRTitor, you maintain `svt-av1-psyex` in nixpkgs, which points to [BlueSwordM/svt-av1-psyex](https://github.com/BlueSwordM/svt-av1-psyex). That is an older version of svt-av1-psyex on the personal account of the psy-ex maintainer. Do you want to be added as maintainers here?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533141
-base-commit: 8f0ed948a697ebcf8d4e9f37984b6df5c24600d9
+ pkgs/by-name/sv/svt-av1-hdr/package.nix | 82 +++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/sv/svt-av1-hdr/package.nix
+
+diff --git a/pkgs/by-name/sv/svt-av1-hdr/package.nix b/pkgs/by-name/sv/svt-av1-hdr/package.nix
+new file mode 100644
+index 000000000000..a644b96da539
+--- /dev/null
++++ b/pkgs/by-name/sv/svt-av1-hdr/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  yasm,
++  cpuinfo,
++  libdovi,
++  hdr10plus,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "svt-av1-hdr";
++  version = "4.1.0";
++
++  src = fetchFromGitHub {
++    owner = "juliobbv-p";
++    repo = "svt-av1-hdr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-n66RPDTfBsPCR/4y8dpU3Au1WZHpkpln899e2+LKxto=";
++  };
++
++  cmakeBuildType = "Release";
++
++  cmakeFlags =
++    lib.mapAttrsToList
++      (
++        n: v:
++        lib.cmakeOptionType (builtins.typeOf v) n (
++          if builtins.isBool v then lib.boolToString v else toString v
++        )
++      )
++      {
++        LIBDOVI_FOUND = true;
++        LIBHDR10PLUS_RS_FOUND = true;
++      };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++    yasm
++  ];
++
++  buildInputs = [
++    libdovi
++    hdr10plus
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++    cpuinfo
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/juliobbv-p/svt-av1-hdr";
++    description = "Scalable Video Technology AV1 Encoder and Decoder";
++
++    longDescription = ''
++      SVT-AV1-HDR is the Scalable Video Technology for AV1 (SVT-AV1 Encoder)
++      with perceptual enhancements for psychovisually optimal SDR and HDR AV1 encoding.
++      The goal is to create the best encoding implementation for perceptual quality with AV1,
++      with additional optimizations for HDR encoding and content with film grain.
++    '';
++
++    license = with lib.licenses; [
++      aom
++      bsd3
++    ];
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
++      claraphyll
++    ];
++    mainProgram = "SvtAv1EncApp";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++})
