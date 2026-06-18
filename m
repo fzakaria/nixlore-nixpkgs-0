@@ -1,17 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: 1.12.1 -> 1.12.2
-Date: Thu, 18 Jun 2026 18:44:25 +0000
-Message-ID: <532853.rc3438155963@nixpkgs.nixlore.dev>
-In-Reply-To: <532853.rc3436943319@nixpkgs.nixlore.dev>
-References: <532853@nixpkgs.nixlore.dev> <532853.rc3436943319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xe-guest-utilities: 10.0.0 -> 10.0.1
+Date: Thu, 18 Jun 2026 18:44:31 +0000
+Message-ID: <532965.merged.1781808271@nixpkgs.nixlore.dev>
+In-Reply-To: <532965@nixpkgs.nixlore.dev>
+References: <532965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532853#discussion_r3438155963
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532965
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix b/pkgs/applications/editors/vscode/extensions/vadimcn.vscode-lldb/default.nix
-
-sure, I'm not sure if its allowed but for now i can do that in a commit
+Merged into master as 29a86a1285fe3b5e4a14f00a54ce7fce61362707.
