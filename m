@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratty: 0.4.1 -> 0.4.2
-Date: Thu, 18 Jun 2026 18:36:23 +0000
-Message-ID: <532851.merged.1781807783@nixpkgs.nixlore.dev>
-In-Reply-To: <532851@nixpkgs.nixlore.dev>
-References: <532851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.pagerduty_pagerduty: 3.32.4 -> 3.33.0
+Date: Thu, 18 Jun 2026 18:36:47 +0000
+Message-ID: <533039.r4527616905@nixpkgs.nixlore.dev>
+In-Reply-To: <533039@nixpkgs.nixlore.dev>
+References: <533039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533039#pullrequestreview-4527616905
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72498db15daf70d5b95f044d3c433eb44a834d7c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
