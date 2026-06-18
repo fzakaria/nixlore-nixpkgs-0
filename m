@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] texlive: add historic TeX mirrors to mirrors.nix
-Date: Thu, 18 Jun 2026 18:20:38 +0000
-Message-ID: <533060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fetchurl: add TeX historic archive mirrors
+Date: Thu, 18 Jun 2026 18:20:39 +0000
+Message-ID: <533060.patch.35e749842234@nixpkgs.nixlore.dev>
+In-Reply-To: <533060@nixpkgs.nixlore.dev>
+References: <533060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533060/commits/35e749842234edde59ebbf42436aaf647529cfc0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #518480.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 77456b834919be3e6e8ed00bd26eebd32046dc8e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533060
-base-commit: 9f8b51492d3abe346b37f55db5535803564fca2e
+ pkgs/build-support/fetchurl/mirrors.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index f9f5b25557d2..5d7ebc7cd87b 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -332,6 +332,17 @@
+     "https://test.pypi.io/packages/source/"
+   ];
+ 
++  # TeX historic archive (see https://tug.org/historic/)
++  texhistoric = [
++    "https://ftp.math.utah.edu/pub/tex/historic/"
++    "https://texlive.info/historic/"
++    "https://ftp.tu-chemnitz.de/pub/tug/historic/"
++    "https://pi.kwarc.info/historic/"
++    "https://mirrors.tuna.tsinghua.edu.cn/tex-historic-archive/"
++    "https://mirror.nju.edu.cn/tex-historic/"
++    "ftp://tug.org/texlive/historic/"
++  ];
++
+   ### Linux distros
+ 
+   # CentOS
