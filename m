@@ -1,29 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add flint lang packages
-Date: Thu, 18 Jun 2026 18:46:37 +0000
-Message-ID: <530494.c4745121323@nixpkgs.nixlore.dev>
-In-Reply-To: <530494@nixpkgs.nixlore.dev>
-References: <530494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
+Date: Thu, 18 Jun 2026 19:08:57 +0000
+Message-ID: <530138.c4745289292@nixpkgs.nixlore.dev>
+In-Reply-To: <530138@nixpkgs.nixlore.dev>
+References: <530138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530494#issuecomment-4745121323
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#issuecomment-4745289292
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First of all, thank you for your help already, I really appreciate it :)
-> 
-> Yes, there is no way to skip building LLVM at the moment, but that's true, we could skip it entirely and rely on the LLVM dev packages on nixpkgs to build it. I am currently at trying to get everything up and running locally with the nix files. I think it will be the easiest to pass the llvm dir (where to find the libs and executables etc) as a flag to the build system. I will try a few things and probably modify the `build.zig` a bit to support this, and then tag you if I need some help. Thanks you lot for sure already!
-> 
-> Edit: I now remembered why it's impossible to use LLVM from `llvm.dev` on Nix: Zig. LLVM was built using `libstdc++`, which is incompatible with Zigs `libc++`. For this very reason, LLVM itself needs to be built using Zig as well, sadly.
+It's really strange... Running `nixpkgs-review pr 530138` (or `nix run nixpkgs#nixpkgs-review -- pr 530138` in my case) runs into the hash issue for me. I checkout out the pr locally and ran `nixpkgs-review rev HEAD` and it still failed. But then running `nix-build -A proton-drive-cli` does work (after which I have a correctly build derivation, so `nixpkgs-review` will succeed now). I'm confused...
 
-Would it be enough to define an overrided version of LLVM with something like
-```nix
-llvm-libcxx = llvm.override {
-  devExtraCmakeFlags = [
-    (lib.cmakeBool "LLVM_ENABLE_LIBCXX" true)
-  ];
-};
-```
-in this case?  There are good reasons why building an instance of LLVM here isn't ideal.  One is that it has to be separately maintained, which is quite the challenge for a project this big.  Downstream of this, you lose lots of convenient Nix happenings like rebuilds when the LLVM package changes in some way or the ability to save space by combining different instances of the same package in the Nix store.  If it can't be avoided, then it can't be avoided, but it's definitely something to think about.
+I won't have time to further debug and investigate this now, so probably gonna ask around in the weekend.
