@@ -1,33 +1,15 @@
-From: "truita" <truita@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zine-ssg: init at 0.14.1
-Date: Thu, 18 Jun 2026 22:46:33 +0000
-Message-ID: <533116.c4746751479@nixpkgs.nixlore.dev>
-In-Reply-To: <533116@nixpkgs.nixlore.dev>
-References: <533116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_godot_4.6.3_=E2=86=92_4.7.0?=
+Date: Thu, 18 Jun 2026 22:47:07 +0000
+Message-ID: <533071.c4746755124@nixpkgs.nixlore.dev>
+In-Reply-To: <533071@nixpkgs.nixlore.dev>
+References: <533071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533116#issuecomment-4746751479
-X-GitHub-Login: truita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533071#issuecomment-4746755124
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533116`
-Commit: `201fd13e345d9cfcb8182c0a1d209ae8ecad8319`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zine-ssg
-
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zine-ssg
+I'll try to get to this on the weekend at the latest.  If anyone else decides to start on it before then, let me know.
