@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Bemme" <thomas.bemme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] librewolf-unwrapped: add thbemme to maintainers
-Date: Thu, 18 Jun 2026 17:49:58 +0000
-Message-ID: <533051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add thbemme
+Date: Thu, 18 Jun 2026 17:49:59 +0000
+Message-ID: <533051.patch.0db1dae0ff3f@nixpkgs.nixlore.dev>
+In-Reply-To: <533051@nixpkgs.nixlore.dev>
+References: <533051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533051/commits/0db1dae0ff3fdf2fa8e86ea035b39bb8fd7878e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532067.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d3f3a582bb017a6bdd254c7b7db934f02dcffa6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533051
-base-commit: b02988c87f30c60610e6e559b2a0b14ba7c68f3c
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 75234b225de2..0650f9ed172c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27367,6 +27367,13 @@
+     github = "thattemperature";
+     githubId = 125476238;
+   };
++  thbemme = {
++    name = "Thomas Bemme";
++    email = "thomas.bemme@gmail.com";
++    matrix = "@riza:chaos.jetzt";
++    github = "thbemme";
++    githubId = 14074615;
++  };
+   thblt = {
+     name = "Thibault Polge";
+     email = "thibault@thb.lt";
