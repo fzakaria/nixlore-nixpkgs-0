@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.spectacle: fix OCR runtime loading
-Date: Wed, 17 Jun 2026 19:22:02 +0000
-Message-ID: <512240.c4734357653@nixpkgs.nixlore.dev>
-In-Reply-To: <512240@nixpkgs.nixlore.dev>
-References: <512240@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: folly
+Date: Thu, 18 Jun 2026 13:59:03 +0000
+Message-ID: <512186.closed.1781791143@nixpkgs.nixlore.dev>
+In-Reply-To: <512186@nixpkgs.nixlore.dev>
+References: <512186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512240#issuecomment-4734357653
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512186
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/kde-plasma-6-7-spectacle-ocr-issue-package-overlay-avoid-compiling-on-every-rebuild/78344/2
+Closed.
