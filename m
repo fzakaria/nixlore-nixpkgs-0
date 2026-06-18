@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netavark: 1.17.2 -> 2.0.0
-Date: Thu, 18 Jun 2026 12:05:33 +0000
-Message-ID: <530501.merged.1781784333@nixpkgs.nixlore.dev>
-In-Reply-To: <530501@nixpkgs.nixlore.dev>
-References: <530501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
+Date: Thu, 18 Jun 2026 12:41:10 +0000
+Message-ID: <530059.c4742024101@nixpkgs.nixlore.dev>
+In-Reply-To: <530059@nixpkgs.nixlore.dev>
+References: <530059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#issuecomment-4742024101
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60d5d4819bc0697f9452eecf283bbc9f60ca3e70.
+we usually would add an alias so users can migrate towards using the attribute name without breaking their config
