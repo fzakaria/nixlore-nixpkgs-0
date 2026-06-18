@@ -1,15 +1,15 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: 3.16.1 -> 3.16.3
-Date: Thu, 18 Jun 2026 05:51:28 +0000
-Message-ID: <532615.c4738484748@nixpkgs.nixlore.dev>
-In-Reply-To: <532615@nixpkgs.nixlore.dev>
-References: <532615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.blinkpy: 0.25.5 -> 0.25.6
+Date: Thu, 18 Jun 2026 05:53:55 +0000
+Message-ID: <532886.merged.1781762035@nixpkgs.nixlore.dev>
+In-Reply-To: <532886@nixpkgs.nixlore.dev>
+References: <532886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532615#issuecomment-4738484748
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532886
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 9c1794698f99513836d60ab7e2fe8e3be77d8c2e.
