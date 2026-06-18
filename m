@@ -1,27 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cp2k: 2025.2 -> 2026.1, update tblite, multicharge, dftd4, jonquil
-Date: Thu, 18 Jun 2026 15:38:53 +0000
-Message-ID: <532430.rc3437081267@nixpkgs.nixlore.dev>
-In-Reply-To: <532430.patch.f35c16adc9a6@nixpkgs.nixlore.dev>
-References: <532430@nixpkgs.nixlore.dev> <532430.patch.f35c16adc9a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: workaround the embedded bun - fixes #516857
+Date: Thu, 18 Jun 2026 16:59:19 +0000
+Message-ID: <532447.r4526994863@nixpkgs.nixlore.dev>
+In-Reply-To: <532447@nixpkgs.nixlore.dev>
+References: <532447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430#discussion_r3437081267
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532447#pullrequestreview-4526994863
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
-> @@ -26,21 +26,18 @@ assert (
-> [...]
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-dixPCLH5dWkE2/7ghGEXJmX2/g1DN30dB4jX2d7fmio=";
-> +    hash = "sha256-uKjNOIza3/I0oREp88oFESoNqEdumo1AztIjcrVb1O8=";
->    };
->  
->    patches = [
-> -    # Make sure fortran headers are installed directly in /include
-> -    ./fortran-module-dir.patch
+Approved.
 
-Did you delete that patch also?
+This made `kiro-cli` launch successfully for me.
+
+Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
