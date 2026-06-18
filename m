@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocypher: 4.0.2 -> 4.0.3
-Date: Thu, 18 Jun 2026 14:46:49 +0000
-Message-ID: <532963.merged.1781794009@nixpkgs.nixlore.dev>
-In-Reply-To: <532963@nixpkgs.nixlore.dev>
-References: <532963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferron: 2.7.0 -> 2.8.1
+Date: Thu, 18 Jun 2026 14:48:59 +0000
+Message-ID: <532990.merged.1781794139@nixpkgs.nixlore.dev>
+In-Reply-To: <532990@nixpkgs.nixlore.dev>
+References: <532990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532963
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532990
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd1c10e2ee60ef6350abf5407e57b13b21bb390.
+Merged into master as 965795f2835b3a7cb414d0fdf7e7da39cf64fe05.
