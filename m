@@ -1,50 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] openvino-genai: fix aarch64-linux build
-Date: Thu, 18 Jun 2026 08:19:10 +0000
-Message-ID: <532922.patch.45fa9e9cb02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gitte: 0.7.1 -> 0.7.2
+Date: Thu, 18 Jun 2026 08:19:11 +0000
+Message-ID: <532922.patch.47217a2c630e@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/45fa9e9cb02db1d4d1f50024f2ab69e0b69318ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/47217a2c630ebd1915eb33ddd3fc6fc48f19f481
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openvino-genai/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/gi/gitte/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
-index ab98ab043c5a..0dff96c9a89f 100644
---- a/pkgs/by-name/op/openvino-genai/package.nix
-+++ b/pkgs/by-name/op/openvino-genai/package.nix
-@@ -42,6 +42,14 @@ let
+diff --git a/pkgs/by-name/gi/gitte/package.nix b/pkgs/by-name/gi/gitte/package.nix
+index acc2e07f3183..2daf9cd2d8df 100644
+--- a/pkgs/by-name/gi/gitte/package.nix
++++ b/pkgs/by-name/gi/gitte/package.nix
+@@ -22,7 +22,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gitte";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ckruse";
+     repo = "Gitte";
+     tag = finalAttrs.version;
+-    hash = "sha256-R2Y/nmj509yo0ueh0nMxUsoqdJBaGUdSHj69QHZBVTQ=";
++    hash = "sha256-ZnJhObVZgseUz4cb/poaUmxfV+v11SC4xlNQDkff/fs=";
    };
  
-   python = python3Packages.python.withPackages (ps: [ ps.pybind11 ]);
-+
-+  # How the build system calls the different platforms
-+  archName =
-+    {
-+      "aarch64-linux" = "aarch64";
-+      "x86_64-linux" = "intel64";
-+    }
-+    .${stdenv.hostPlatform.system};
- in
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-QTnstnFJYlasY9JSXT+OMjxWYawQbNpQzI0FDpLWknM=";
++    hash = "sha256-Ouz9foDYXzK3UH6mjrM2T55U63FqOLLgCljNKSKIA/E=";
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -147,7 +155,11 @@ stdenv.mkDerivation (finalAttrs: {
-         "\''${_IMPORT_PREFIX}/runtime/include" "$dev/include"
-     substituteInPlace $dev/lib/cmake/OpenVINOGenAITargets-release.cmake \
-       --replace-fail \
--        "\''${_IMPORT_PREFIX}/runtime/lib/intel64/" "$out/lib/"
-+        "\''${_IMPORT_PREFIX}/runtime/lib/${archName}/" "$out/lib/"
-+  '';
-+
-+  preFixup = ''
-+    addAutoPatchelfSearchPath ${lib.getLib openvino}/runtime/lib/${archName}
-   '';
- 
-   postFixup = ''
+   strictDeps = true;
