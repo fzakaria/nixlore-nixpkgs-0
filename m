@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.13.1 -> 2.14.0
-Date: Thu, 18 Jun 2026 06:56:22 +0000
-Message-ID: <532894.merged.1781765782@nixpkgs.nixlore.dev>
-In-Reply-To: <532894@nixpkgs.nixlore.dev>
-References: <532894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: 2.15.0 -> 2.15.1
+Date: Thu, 18 Jun 2026 06:59:39 +0000
+Message-ID: <532779.r4522434554@nixpkgs.nixlore.dev>
+In-Reply-To: <532779@nixpkgs.nixlore.dev>
+References: <532779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532894
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532779#pullrequestreview-4522434554
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f77d6d5487da96ede00490d1f0bece061310fa5d.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
