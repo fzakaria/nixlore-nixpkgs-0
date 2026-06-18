@@ -1,55 +1,45 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.pysptk: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests
-Date: Thu, 18 Jun 2026 13:41:00 +0000
-Message-ID: <532986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pysptk: use finalAttrs
+Date: Thu, 18 Jun 2026 13:41:01 +0000
+Message-ID: <532986.patch.3a1d540fe1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <532986@nixpkgs.nixlore.dev>
+References: <532986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532986/commits/3a1d540fe1d91690b1a8923492f0c2303b80ad68
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/515974
-- use `finalAttrs`
-- enable `__structuredAttrs`
-- enable tests
-
-This is against staging to have access to `setuptools_80`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/532986
-base-commit: daa8c60beaa53a8d3fba2420aafb6de88d55b3e1
+ pkgs/development/python-modules/pysptk/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysptk/default.nix b/pkgs/development/python-modules/pysptk/default.nix
+index 383c7fdccccb..c1a609a294fc 100644
+--- a/pkgs/development/python-modules/pysptk/default.nix
++++ b/pkgs/development/python-modules/pysptk/default.nix
+@@ -10,13 +10,14 @@
+   six,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pysptk";
+   version = "1.0.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) version;
++    pname = "pysptk";
+     hash = "sha256-eLHJM4v3laQc3D/wP81GmcQBwyP1RjC7caGXEAeNCz8=";
+   };
+ 
+@@ -43,4 +44,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
