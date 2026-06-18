@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] parallel-launcher: 9.0.4 -> 9.0.5
-Date: Thu, 18 Jun 2026 08:18:57 +0000
-Message-ID: <532922.patch.203c920151ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] firewalld: remove -gui only files
+Date: Thu, 18 Jun 2026 08:18:58 +0000
+Message-ID: <532922.patch.31cd69e9e282@nixpkgs.nixlore.dev>
 In-Reply-To: <532922@nixpkgs.nixlore.dev>
 References: <532922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/203c920151ba45ce7896730d63c198005500210b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532922/commits/31cd69e9e28204ce03a7e7b5692bdf43065169da
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These files refer to firewall-{applet,config} which are only present in
+firewalld-gui.
 ---
- pkgs/by-name/pa/parallel-launcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fi/firewalld/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/pa/parallel-launcher/package.nix b/pkgs/by-name/pa/parallel-launcher/package.nix
-index fb6487531852..36209a6a1c44 100644
---- a/pkgs/by-name/pa/parallel-launcher/package.nix
-+++ b/pkgs/by-name/pa/parallel-launcher/package.nix
-@@ -55,13 +55,13 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "parallel-launcher";
--    version = "9.0.4"; # Check ./parallel-n64-next.nix for updates when updating, too
-+    version = "9.0.5"; # Check ./parallel-n64-next.nix for updates when updating, too
+diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+index 0d7e5ea21f23..6e3e18fcb0d2 100644
+--- a/pkgs/by-name/fi/firewalld/package.nix
++++ b/pkgs/by-name/fi/firewalld/package.nix
+@@ -132,6 +132,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ''
+   + lib.optionalString (!withGui) ''
+     rm $out/bin/firewall-{applet,config}
++    rm $out/etc/xdg/autostart/firewall-applet.desktop
++    rm $out/share/applications/firewall-config.desktop
++    rm $out/share/metainfo/org.firewalld.firewall-config.metainfo.xml
+   '';
  
-     src = fetchFromGitLab {
-       owner = "parallel-launcher";
-       repo = "parallel-launcher";
-       tag = reformatVersion finalAttrs.version;
--      hash = "sha256-j+fblgE891Ji+aCl3CcX0QjAAKdGiSivOVWa+KDrDoY=";
-+      hash = "sha256-D+4vPSimIVNY8y7k0QsKZ/47ojgjR8aWBhDqBxY15Zk=";
-     };
- 
-     patches =
+   dontWrapGApps = true;
