@@ -1,48 +1,88 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/hedgedoc: migrate to nspawn containers
-Date: Thu, 18 Jun 2026 23:10:59 +0000
-Message-ID: <533135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/hedgedoc: migrate to nspawn containers
+Date: Thu, 18 Jun 2026 23:11:00 +0000
+Message-ID: <533135.patch.017b295d8061@nixpkgs.nixlore.dev>
+In-Reply-To: <533135@nixpkgs.nixlore.dev>
+References: <533135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533135/commits/017b295d806114e147b3f6d36f032a4d789e9f2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533135
-base-commit: 054b6158873335f4a63c3312ff7637dde16b1958
+ nixos/tests/hedgedoc.nix | 36 ++++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/tests/hedgedoc.nix b/nixos/tests/hedgedoc.nix
+index 75a81e69b61c..b8701d866bdf 100644
+--- a/nixos/tests/hedgedoc.nix
++++ b/nixos/tests/hedgedoc.nix
+@@ -1,16 +1,16 @@
+-{ pkgs, lib, ... }:
++{ pkgs, ... }:
+ {
+   name = "hedgedoc";
+ 
+   meta.maintainers = [ ];
+-  nodes = {
+-    hedgedocSqlite =
++  containers = {
++    sqlite =
+       { ... }:
+       {
+         services.hedgedoc.enable = true;
+       };
+ 
+-    hedgedocPostgresWithTCPSocket =
++    pgsqltcp =
+       { ... }:
+       {
+         systemd.services.hedgedoc.after = [ "postgresql.target" ];
+@@ -44,7 +44,7 @@
+         };
+       };
+ 
+-    hedgedocPostgresWithUNIXSocket =
++    pgsqluds =
+       { ... }:
+       {
+         systemd.services.hedgedoc.after = [ "postgresql.target" ];
+@@ -78,22 +78,22 @@
+     start_all()
+ 
+     with subtest("HedgeDoc sqlite"):
+-        hedgedocSqlite.wait_for_unit("hedgedoc.service")
+-        hedgedocSqlite.wait_for_open_port(3000)
+-        hedgedocSqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
++        sqlite.wait_for_unit("hedgedoc.service")
++        sqlite.wait_for_open_port(3000)
++        sqlite.wait_until_succeeds("curl -sSf http://localhost:3000/new")
+ 
+     with subtest("HedgeDoc postgres with TCP socket"):
+-        hedgedocPostgresWithTCPSocket.wait_for_unit("postgresql.target")
+-        hedgedocPostgresWithTCPSocket.wait_for_unit("hedgedoc.service")
+-        hedgedocPostgresWithTCPSocket.wait_for_open_port(5432)
+-        hedgedocPostgresWithTCPSocket.wait_for_open_port(3000)
+-        hedgedocPostgresWithTCPSocket.wait_until_succeeds("curl -sSf http://localhost:3000/new")
++        pgsqltcp.wait_for_unit("postgresql.target")
++        pgsqltcp.wait_for_unit("hedgedoc.service")
++        pgsqltcp.wait_for_open_port(5432)
++        pgsqltcp.wait_for_open_port(3000)
++        pgsqltcp.wait_until_succeeds("curl -sSf http://localhost:3000/new")
+ 
+     with subtest("HedgeDoc postgres with UNIX socket"):
+-        hedgedocPostgresWithUNIXSocket.wait_for_unit("postgresql.target")
+-        hedgedocPostgresWithUNIXSocket.wait_for_unit("hedgedoc.service")
+-        hedgedocPostgresWithUNIXSocket.wait_for_open_port(5432)
+-        hedgedocPostgresWithUNIXSocket.wait_for_open_port(3000)
+-        hedgedocPostgresWithUNIXSocket.wait_until_succeeds("curl -sSf http://localhost:3000/new")
++        pgsqluds.wait_for_unit("postgresql.target")
++        pgsqluds.wait_for_unit("hedgedoc.service")
++        pgsqluds.wait_for_open_port(5432)
++        pgsqluds.wait_for_open_port(3000)
++        pgsqluds.wait_until_succeeds("curl -sSf http://localhost:3000/new")
+   '';
+ }
