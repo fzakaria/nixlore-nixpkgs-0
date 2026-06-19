@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.14.25 -> 0.15.0
-Date: Fri, 19 Jun 2026 20:09:06 +0000
-Message-ID: <533243.r4535080903@nixpkgs.nixlore.dev>
-In-Reply-To: <533243@nixpkgs.nixlore.dev>
-References: <533243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdadm: 4.4 -> 4.6
+Date: Fri, 19 Jun 2026 20:09:39 +0000
+Message-ID: <533412.r4535082872@nixpkgs.nixlore.dev>
+In-Reply-To: <533412@nixpkgs.nixlore.dev>
+References: <533412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533243#pullrequestreview-4535080903
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533412#pullrequestreview-4535082872
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
