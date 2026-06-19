@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] python3Packages.{langchain,langgraph}: bump
-Date: Thu, 18 Jun 2026 23:37:50 +0000
-Message-ID: <531801.c4747002727@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 00:09:16 +0000
+Message-ID: <531801.c4747138711@nixpkgs.nixlore.dev>
 In-Reply-To: <531801@nixpkgs.nixlore.dev>
 References: <531801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801#issuecomment-4747002727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801#issuecomment-4747138711
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,13 +20,16 @@ Command: `nixpkgs-review pr 531801`
 Commit: `02d25e632c8b912740eed49168e26365a2dd4bb5`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 82 packages built:
+  :white_check_mark: 87 packages built:
 
 - langgraph-cli (python313Packages.langgraph-cli)
 - mlflow-server
+- open-webui
+- python313Packages.daft
 - python313Packages.databricks-sdk
+- python313Packages.executorch
 - python313Packages.great-tables
 - python313Packages.langchain
 - python313Packages.langchain-anthropic
@@ -40,6 +43,7 @@ Commit: `02d25e632c8b912740eed49168e26365a2dd4bb5`
 - python313Packages.langchain-fireworks
 - python313Packages.langchain-google-genai
 - python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
 - python313Packages.langchain-mistralai
 - python313Packages.langchain-mongodb
 - python313Packages.langchain-ollama
@@ -80,6 +84,7 @@ Commit: `02d25e632c8b912740eed49168e26365a2dd4bb5`
 - python314Packages.langchain-fireworks
 - python314Packages.langchain-google-genai
 - python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
 - python314Packages.langchain-mistralai
 - python314Packages.langchain-mongodb
 - python314Packages.langchain-ollama
