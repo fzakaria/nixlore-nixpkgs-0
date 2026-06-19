@@ -1,31 +1,27 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Fri, 19 Jun 2026 15:23:20 +0000
-Message-ID: <531887.rc3443358481@nixpkgs.nixlore.dev>
-In-Reply-To: <531887.rc3440921822@nixpkgs.nixlore.dev>
-References: <531887@nixpkgs.nixlore.dev> <531887.rc3440921822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crash-utility: init at 9.0.2
+Date: Fri, 19 Jun 2026 15:30:45 +0000
+Message-ID: <531858.c4752862980@nixpkgs.nixlore.dev>
+In-Reply-To: <531858@nixpkgs.nixlore.dev>
+References: <531858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3443358481
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531858#issuecomment-4752862980
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart_0_16/webui.nix b/pkgs/by-name/st/stalwart_0_16/webui.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    npm run test
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out
-> +    tar -czvf $out/webui.tar.gz dist
-> +  '';
+## `nixpkgs-review` result
 
-These are empty by default but on second look I see these can be overridden. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/465e51a9cc246b8000f3c65c0e0afd462641c0e6/doc/stdenv/stdenv.chapter.md?plain=1#L599
+Command: `nixpkgs-review pr 531858`
+Commit: `d6b03967022480f94fa50ac84f9aecad04e6211e`
 
-So I will add them. May make additional changes after learning this
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crash-utility
