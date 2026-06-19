@@ -1,270 +1,378 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] wip: fiduswriter: init module
-Date: Fri, 19 Jun 2026 10:45:30 +0000
-Message-ID: <533259.patch.1c906c2b6b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] wip: fiduswriter: add test config
+Date: Fri, 19 Jun 2026 10:45:31 +0000
+Message-ID: <533259.patch.d1d2c04bd5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <533259@nixpkgs.nixlore.dev>
 References: <533259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/1c906c2b6b6cc435c9a43b0e7d97c9adb2d86c12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/d1d2c04bd5f90ef32a9f569dc6429747daa81031
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../modules/services/web-apps/fiduswriter.nix | 103 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/fiduswriter/basic.nix             |  55 ++++++++++
- nixos/tests/fiduswriter/config.nix            |   7 ++
- nixos/tests/fiduswriter/default.nix           |   7 ++
- pkgs/by-name/fi/fiduswriter/package.nix       |   4 +-
- 7 files changed, 176 insertions(+), 2 deletions(-)
- create mode 100644 nixos/modules/services/web-apps/fiduswriter.nix
- create mode 100644 nixos/tests/fiduswriter/basic.nix
- create mode 100644 nixos/tests/fiduswriter/config.nix
- create mode 100644 nixos/tests/fiduswriter/default.nix
+ .../modules/services/web-apps/fiduswriter.nix |   7 +
+ nixos/tests/fiduswriter/basic.nix             |  19 +-
+ nixos/tests/fiduswriter/configuration-test.py | 294 ++++++++++++++++++
+ 3 files changed, 309 insertions(+), 11 deletions(-)
+ create mode 100644 nixos/tests/fiduswriter/configuration-test.py
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3467f312c430..a57fdc194884 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1654,6 +1654,7 @@
-   ./services/web-apps/ente.nix
-   ./services/web-apps/fediwall.nix
-   ./services/web-apps/fider.nix
-+  ./services/web-apps/fiduswriter.nix
-   ./services/web-apps/filebrowser.nix
-   ./services/web-apps/firefly-iii-data-importer.nix
-   ./services/web-apps/firefly-iii.nix
 diff --git a/nixos/modules/services/web-apps/fiduswriter.nix b/nixos/modules/services/web-apps/fiduswriter.nix
-new file mode 100644
-index 000000000000..e6e00c58cd43
---- /dev/null
+index e6e00c58cd43..a4c853e0adac 100644
+--- a/nixos/modules/services/web-apps/fiduswriter.nix
 +++ b/nixos/modules/services/web-apps/fiduswriter.nix
-@@ -0,0 +1,103 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
+@@ -56,12 +56,19 @@ in
+         User = "fiduswriter";
+         Group = "fiduswriter";
+ 
++        StateDirectory = "fiduswriter";
+         ExecStart = "${cfg.package}/bin/fiduswriter-start";
+ 
+         Restart = "on-failure";
+         RestartSec = "5s";
+       };
+ 
++      preStart = ''
++        ln -sf "${cfg.package.passthru.frontend}/static-collected" ${stateDir}/static-collected
++        ln -sf "${cfg.package.passthru.frontend}/static-transpile" ${stateDir}/static-transpile
++        ln -sf "${cfg.package.passthru.frontend}/static-libs" ${stateDir}/static-libs
++      '';
 +
-+let
-+  inherit (lib)
-+    mkEnableOption
-+    mkIf
-+    mkOption
-+    types
-+    ;
-+
-+  cfg = config.services.fiduswriter;
-+  stateDir = "/var/lib/fiduswriter";
-+in
-+
-+{
-+  options = {
-+    services.fiduswriter = {
-+      enable = mkEnableOption "fiduswriter";
-+      package = lib.mkPackageOption pkgs "fiduswriter" { };
-+
-+      address = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = "Fidus Writer address";
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 8000;
-+        description = "Fidus Writer port";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.fiduswriter = {
-+      description = "Fidus Writer Collaborative Editor";
-+      environment = {
-+        PROJECT_PATH = stateDir;
-+        PYTHONPATH = "${cfg.package.env.PYTHONPATH}";
-+        SRC_PATH = "${cfg.package}/${pkgs.python3.sitePackages}/fiduswriter";
-+
-+        GRANIAN_HOST = cfg.address;
-+        GRANIAN_PORT = toString cfg.port;
-+
-+        STATIC_ROOT = "${cfg.package.passthru.frontend}/static-collected";
-+      };
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        User = "fiduswriter";
-+        Group = "fiduswriter";
-+
-+        ExecStart = "${cfg.package}/bin/fiduswriter-start";
-+
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-+      };
-+
-+      wantedBy = [
-+        "multi-user.target"
-+      ];
-+      after = [
-+        "network.target"
-+        "postgresql.service"
-+        "redis.service"
-+      ];
-+      wants = [
-+        "redis.service"
-+      ];
-+    };
-+
-+    # TODO:
-+    # - toggle local?
-+    # - options?
-+    services.postgresql = {
-+      enable = true;
-+      ensureDatabases = [
-+        "fiduswriter"
-+      ];
-+      ensureUsers = [
-+        {
-+          name = "fiduswriter";
-+          ensureDBOwnership = true;
-+        }
-+      ];
-+    };
-+
-+    # TODO:
-+    # - toggle local?
-+    # - options?
-+    services.redis.servers."" = {
-+      enable = true;
-+    };
-+
-+    # TODO: firewall options
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c893b7bc7e8f..86eab9ed2b70 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -553,6 +553,7 @@ in
-   ferm = runTest ./ferm.nix;
-   ferretdb = import ./ferretdb.nix { inherit pkgs runTest; };
-   fider = runTest ./fider.nix;
-+  fiduswriter = import ./fiduswriter { inherit pkgs runTest; };
-   filebrowser = runTest ./filebrowser.nix;
-   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
-   firefly-iii = runTest ./firefly-iii.nix;
+       wantedBy = [
+         "multi-user.target"
+       ];
 diff --git a/nixos/tests/fiduswriter/basic.nix b/nixos/tests/fiduswriter/basic.nix
-new file mode 100644
-index 000000000000..f75f83062d5c
---- /dev/null
+index f75f83062d5c..3f7e3c787c41 100644
+--- a/nixos/tests/fiduswriter/basic.nix
 +++ b/nixos/tests/fiduswriter/basic.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+{
-+  name = "FidusWriter basic";
-+
-+  nodes = {
-+    machine =
-+      { ... }:
-+      {
-+        imports = [
-+          ./config.nix
-+        ];
-+      };
-+  };
-+
-+  testScript =
-+    { nodes, ... }:
-+    ''
-+      start_all()
-+
-+      machine.succeed()
-+    '';
-+
-+  # Debug interactively with:
-+  # - nix run -f . nixosTests.fiduswriter.basic.driverInteractive
-+  # - run_tests()
-+  interactive.sshBackdoor.enable = true;
-+  interactive.nodes = {
-+    machine =
-+      { config, ... }:
-+      {
-+        services.icosa-gallery.host = "0.0.0.0";
-+
-+        # forward ports from VM to host
-+        virtualisation.forwardPorts =
-+          let
-+            inherit (config.services.icosa-gallery) port;
-+          in
-+          [
-+            {
-+              from = "host";
-+              host = { inherit port; };
-+              guest = { inherit port; };
-+            }
-+          ];
-+
-+        # forwarded ports need to be accessible
-+        networking.firewall.enable = false;
-+      };
-+  };
-+}
-diff --git a/nixos/tests/fiduswriter/config.nix b/nixos/tests/fiduswriter/config.nix
+@@ -33,20 +33,17 @@
+     machine =
+       { config, ... }:
+       {
+-        services.icosa-gallery.host = "0.0.0.0";
+-
+         # forward ports from VM to host
+         virtualisation.forwardPorts =
+-          let
+-            inherit (config.services.icosa-gallery) port;
+-          in
+-          [
+-            {
++          map
++            (port: {
+               from = "host";
+-              host = { inherit port; };
+-              guest = { inherit port; };
+-            }
+-          ];
++              host.port = port;
++              guest.port = port;
++            })
++            [
++              8000
++            ];
+ 
+         # forwarded ports need to be accessible
+         networking.firewall.enable = false;
+diff --git a/nixos/tests/fiduswriter/configuration-test.py b/nixos/tests/fiduswriter/configuration-test.py
 new file mode 100644
-index 000000000000..2c5c25f1be07
+index 000000000000..ef68731e995e
 --- /dev/null
-+++ b/nixos/tests/fiduswriter/config.nix
-@@ -0,0 +1,7 @@
-+{
-+  services.fiduswriter = {
-+    enable = true;
-+    address = "0.0.0.0";
-+    port = 8000;
-+  };
++++ b/nixos/tests/fiduswriter/configuration-test.py
+@@ -0,0 +1,294 @@
++import os
++
++#############################################
++# Django settings for Fidus Writer project. #
++#############################################
++
++# After copying this file to configuration.py, adjust the below settings to
++# work with your setup.
++
++# If you don't want to show debug messages, set DEBUG to False.
++
++DEBUG = True
++# SOURCE_MAPS - allows any value used by webpack devtool
++# https://webpack.js.org/configuration/devtool/
++# For example
++# SOURCE_MAPS = 'cheap-module-source-map' # fast - line numbers only
++# SOURCE_MAPS = 'source-map' # slow - line and column number
++SOURCE_MAPS = False
++
++PROJECT_PATH = os.environ.get("PROJECT_PATH")
++# SRC_PATH is the root path of the FW sources.
++SRC_PATH = os.environ.get("SRC_PATH")
++
++DATABASES = {
++    "default": {
++        "ENGINE": "django.db.backends.sqlite3",
++        "NAME": os.path.join(PROJECT_PATH, "fiduswriter.sql"),
++        "CONN_MAX_AGE": 15,
++    }
 +}
-diff --git a/nixos/tests/fiduswriter/default.nix b/nixos/tests/fiduswriter/default.nix
-new file mode 100644
-index 000000000000..f4e6a287240d
---- /dev/null
-+++ b/nixos/tests/fiduswriter/default.nix
-@@ -0,0 +1,7 @@
-+{
-+  pkgs,
-+  runTest,
-+}:
-+{
-+  basic = runTest ./basic.nix;
-+}
-diff --git a/pkgs/by-name/fi/fiduswriter/package.nix b/pkgs/by-name/fi/fiduswriter/package.nix
-index 27a23cb82211..1fff58424402 100644
---- a/pkgs/by-name/fi/fiduswriter/package.nix
-+++ b/pkgs/by-name/fi/fiduswriter/package.nix
-@@ -115,7 +115,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   env.FIDUS_OUT_DIR = "${placeholder "out"}/${python3Packages.python.sitePackages}";
--  env.PYTHONPATH = "${finalAttrs.passthru.pythonPath}";
-+  env.PYTHONPATH = "${finalAttrs.passthru.pythonPath}:${finalAttrs.env.FIDUS_OUT_DIR}";
- 
-   makeWrapperArgs = [
-     "--chdir"
-@@ -128,7 +128,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "--prefix"
-     "PYTHONPATH"
-     ":"
--    "${finalAttrs.passthru.pythonPath}:${finalAttrs.env.FIDUS_OUT_DIR}"
-+    "${finalAttrs.env.PYTHONPATH}"
-   ];
- 
-   postFixup = ''
++
++# Interval between document saves
++# DOC_SAVE_INTERVAL = 1
++
++# Migrate, transpile JavaScript and install required fixtures automatically
++# when starting runserver. You might want to turn this off on a production
++# server. The default is the opposite of DEBUG
++
++# AUTO_SETUP = False
++
++# This determines whether the server is used for testing and will let the
++# users know upon signup know that their documents may disappear.
++TEST_SERVER = True
++# This is the contact email that will be shown in various places all over
++# the site.
++CONTACT_EMAIL = "mail@email.com"
++# Ports that Fidus Writer will run on.
++PORTS = [4386]
++
++# Ports this server instance actually binds to. Defaults to PORTS.
++# For multi-server setups, set this to only the port(s) served locally.
++# LOCAL_PORTS = [4386]
++
++# ProseMirror backend used by the document WebSocket consumer.
++# "python" - pure-Python prosemirror package (default).
++# "rust"   - prosemirror-rs Rust extension (requires `pip install prosemirror-rs`). EXPERIMENTAL
++#            Keeps document state in Rust memory; avoids Python object tree overhead.
++PROSEMIRROR_BACKEND = "python"
++
++# Allow the server to listen to all network interfaces (0.0.0.0) instead of just localhost
++# SECURITY WARNING: Setting this to True in production environments could expose your server
++LISTEN_TO_ALL_INTERFACES = False
++
++ADMINS = (("Your Name", "your_email@example.com"),)
++
++# Whether anyone surfing to the site can open an account with a login/password.
++REGISTRATION_OPEN = True
++
++# Whether user's can login using passwords (if not, they will only be able to
++# sign in using social accounts).
++PASSWORD_LOGIN = True
++
++# Whether anyone surfing to the site can open an account or login with a
++# socialaccount.
++SOCIALACCOUNT_OPEN = True
++
++# ACCOUNT_EMAIL_VERIFICATION = 'optional'
++
++# This determines whether there is a star labeled "Free" on the login page
++IS_FREE = True
++
++MANAGERS = ADMINS
++
++# DATABASES = {
++#    'default': {
++# Add 'postgresql_psycopg2', 'mysql', 'sqlite3' or 'oracle'.
++#        'ENGINE': 'django.db.backends.',
++# Or path to database file if using sqlite3.
++#        'NAME': '',
++# Not used with sqlite3.
++#        'USER': '',
++# Not used with sqlite3.
++#        'PASSWORD': '',
++# Set to empty string for localhost. Not used with sqlite3.
++#        'HOST': '',
++# Set to empty string for default. Not used with sqlite3.
++#        'PORT': '',
++# The max time in seconds a database connection should wait for a subsequent
++# request.
++#        'CONN_MAX_AGE': 15
++#    }
++# }
++
++# Send emails using an SMTP server
++# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
++# EMAIL_HOST = 'localhost'
++# EMAIL_HOST_USER = ''
++# EMAIL_HOST_PASSWORD = ''
++# EMAIL_PORT = 25
++# EMAIL_SUBJECT_PREFIX = '[Fidus Writer]'
++# EMAIL_USE_TLS = False
++# DEFAULT_FROM_EMAIL = 'mail@email.com' # For messages to end users
++# SERVER_EMAIL = 'mail@email.com' # For messages to server administrators
++
++# FOOTER_LINKS = [
++#     {
++#         "text": "Terms and Conditions",
++#         "link": "/pages/terms/"
++#     },
++#     {
++#         "text": "Privacy policy",
++#         "link": "/pages/privacy/"
++#     },
++#     {
++#         "text": "Equations and Math with MathLive",
++#         "link": "https://github.com/arnog/mathlive#readme",
++#         "external": True
++#     },
++#     {
++#         "text": "Citations with Citation Style Language",
++#         "link": "https://citationstyles.org/",
++#         "external": True
++#     },
++#     {
++#         "text": "Editing with ProseMirror",
++#         "link": "https://prosemirror.net/",
++#         "external": True
++#     }
++# ]
++
++
++INSTALLED_APPS = [
++    # If you want to enable one or several of the social network login options
++    # below, make sure you add the authorization keys at:
++    # http://SERVER.COM/admin/socialaccount/socialapp/
++    # 'allauth.socialaccount.providers.facebook',
++    # 'allauth.socialaccount.providers.google',
++    # 'allauth.socialaccount.providers.twitter',
++    # 'allauth.socialaccount.providers.github',
++    # 'allauth.socialaccount.providers.linkedin',
++    # 'allauth.socialaccount.providers.openid',
++    # 'allauth.socialaccount.providers.persona',
++    # 'allauth.socialaccount.providers.soundcloud',
++    # 'allauth.socialaccount.providers.stackexchange',
++    # "devel",
++    "user_template_manager",
++]
++
++# A list of apps to remove from the default installation
++# This is useful for disabling features you don't need
++REMOVED_APPS = [
++    # Example: Disable two-factor authentication entirely
++    # 'django_otp',
++    # Example: Disable brute-force protection (for development only)
++    # 'axes',
++]
++
++# A list of allowed hostnames of this Fidus Writer installation
++ALLOWED_HOSTS = [
++    "localhost",
++    "127.0.0.1",
++]
++
++# Disable service worker (default is True)
++# USE_SERVICE_WORKER = False
++
++# The maximum size of user uploaded images in bytes. If you use NGINX, note
++# that also it needs to support at least this size.
++MEDIA_MAX_SIZE = False
++
++# Create URLs in https (required for social media login)
++# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
++
++# Which domains served over http to allow post requests from. Should be the same as ALLOWED_HOSTS
++# But including https://, for example "https://www.domain.com".
++# CSRF_TRUSTED_ORIGINS = []
++
++# Add branding logo inside of "static-libs" folder. For example: static-libs/svg/logo.svg
++# BRANDING_LOGO = "svg/logo.svg"
++
++# E2EE_MODE controls whether end-to-end encrypted documents are allowed.
++# EXPERIMENTAL: E2EE_MODE is an experimental mode that is still subject to changes
++# and that has not been independently reviewed by security experts yet.
++#
++# 'disabled'  - No E2EE support. All documents are unencrypted.
++# 'enabled'   - Both E2EE and non-encrypted documents are supported. EXPERIMENTAL
++# 'required'  - Only E2EE documents are allowed. EXPERIMENTAL
++E2EE_MODE = "disabled"  # Default: disabled for backward compatibility
++
++# EDITOR_SAVE_MODE controls how the editor persists document changes.
++#   "collaborative" - WebSocket-based real-time collaboration (default).
++#   "direct"        - Periodic REST saves without real-time collaboration.
++#   "external"      - No built-in saving; external plugins handle persistence.
++# EDITOR_SAVE_MODE = "direct"
++
++#############################################
++# Security Settings                         #
++#############################################
++
++# IMPORTANT: For production environments, configure these security settings!
++
++# Enable HTTPS security (required for production)
++# SECURE_SSL_REDIRECT = True
++# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
++# SESSION_COOKIE_SECURE = True
++# CSRF_COOKIE_SECURE = True
++
++# HSTS (HTTP Strict Transport Security) - forces HTTPS for your domain
++# Only enable this after you're sure HTTPS works correctly!
++# SECURE_HSTS_SECONDS = 31536000  # 1 year
++# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
++# SECURE_HSTS_PRELOAD = True
++
++#############################################
++# django-axes: Brute-Force Protection      #
++#############################################
++
++# django-axes is configured by default with secure settings.
++# Customize these if needed:
++
++# Number of failed login attempts before lockout (default: 5)
++# AXES_FAILURE_LIMIT = 5
++
++# Lockout duration in hours (default: 1)
++# AXES_COOLOFF_TIME = 1
++
++# Lock out parameters by (default: [["ip_address", "user_agent", "username"]])
++# AXES_LOCKOUT_PARAMETERS = [["ip_address", "user_agent", "username"]]
++
++# Reset failed attempts after successful login (default: True)
++# AXES_RESET_ON_SUCCESS = True
++
++# For deployments behind a proxy/load balancer, ensure IP detection is correct:
++# AXES_IPWARE_META_PRECEDENCE_ORDER = [
++#     'HTTP_X_FORWARDED_FOR',
++#     'REMOTE_ADDR',
++# ]
++
++#############################################
++# Password Reset Security                   #
++#############################################
++
++# Password reset link timeout in seconds
++# Default is 24 hours (86400 seconds) for security reasons
++# Django's default is 3 days (259200 seconds)
++# Recommended: Keep at 24 hours or less for better security
++# PASSWORD_RESET_TIMEOUT = 86400  # 24 hours
++# PASSWORD_RESET_TIMEOUT = 43200  # 12 hours (more secure)
++# PASSWORD_RESET_TIMEOUT = 3600   # 1 hour (very secure)
++
++#############################################
++# GDPR Compliance Settings                 #
++#############################################
++
++# For GDPR compliance, ensure you have:
++# 1. Privacy Policy and Terms of Service (use FOOTER_LINKS or flatpages)
++# 2. Cookie consent mechanism (if using tracking cookies)
++# 3. Data export functionality for subject access requests
++# 4. Data deletion functionality for right to be forgotten
++# 5. Contact information for data protection officer (set CONTACT_EMAIL above)
++
++# Session cookie settings (GDPR compliance - user tracking)
++# SESSION_COOKIE_AGE = 1209600  # 2 weeks - adjust based on your needs
++# SESSION_EXPIRE_AT_BROWSER_CLOSE = False
++# SESSION_SAVE_EVERY_REQUEST = False
++
++# Example footer links with privacy policy and terms:
++# FOOTER_LINKS = [
++#     {
++#         "text": "Privacy Policy",
++#         "link": "/pages/privacy/"
++#     },
++#     {
++#         "text": "Terms and Conditions",
++#         "link": "/pages/terms/"
++#     },
++#     {
++#         "text": "Data Protection",
++#         "link": "/pages/data-protection/"
++#     }
++# ]
++
++# Email settings for GDPR notifications (e.g., data breach notifications)
++# Ensure DEFAULT_FROM_EMAIL and SERVER_EMAIL are properly configured above
