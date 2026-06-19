@@ -1,15 +1,23 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim/wrapper: move python3Env and rubyEnv from derivation attrs to passthru
-Date: Fri, 19 Jun 2026 01:42:01 +0000
-Message-ID: <532737.c4747616457@nixpkgs.nixlore.dev>
-In-Reply-To: <532737@nixpkgs.nixlore.dev>
-References: <532737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] perlPackages: bulk security updates
+Date: Fri, 19 Jun 2026 01:47:42 +0000
+Message-ID: <533010.rc3439846505@nixpkgs.nixlore.dev>
+In-Reply-To: <533010.rc3438428697@nixpkgs.nixlore.dev>
+References: <533010@nixpkgs.nixlore.dev> <533010.rc3438428697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532737#issuecomment-4747616457
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010#discussion_r3439846505
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was my initial approach, but I then with this one because the change is much simpler and I couldn't find any references to the derivation attributes, so I thought it was best to delete them. But I can change it if you guys want.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -6870,15 +6908,17 @@ with self;
+>      };
+>    };
+>  
+> -  CryptArgon2 = buildPerlModule {
+> +  CryptArgon2 = buildPerlModule rec {
+
+Fixed, thanks for checking
