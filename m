@@ -1,356 +1,296 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/etc-overlay: cover upperdir reconcile and fd-based mount
-Date: Fri, 19 Jun 2026 16:22:31 +0000
-Message-ID: <533343.patch.bcee87a9ced3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos-init: snapshot the /etc upperdir on live switch
+Date: Fri, 19 Jun 2026 16:22:32 +0000
+Message-ID: <533343.patch.84ed6c13352b@nixpkgs.nixlore.dev>
 In-Reply-To: <533343@nixpkgs.nixlore.dev>
 References: <533343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343/commits/bcee87a9ced3fc645c191e742e53f02816a975c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343/commits/84ed6c13352b01d293e2d8756c16d1a12dcad7ca
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../activation/etc-overlay-immutable.nix      |  43 ++---
- .../tests/activation/etc-overlay-mutable.nix  | 149 ++++++++++++------
- 2 files changed, 128 insertions(+), 64 deletions(-)
+Reconciling the upperdir of the live /etc overlay during switch is
+undefined behaviour since we mess with the state of a live overlayfs.
+We already get a kernel warning in the logs because of the shared upperdir
+between the two overlayfs mounts.
+It also risks losing user replacements of managed files if activation
+crashes before the new mount is revealed.
 
-diff --git a/nixos/tests/activation/etc-overlay-immutable.nix b/nixos/tests/activation/etc-overlay-immutable.nix
-index f9739d0ae537..07a4a9e9a71a 100644
---- a/nixos/tests/activation/etc-overlay-immutable.nix
-+++ b/nixos/tests/activation/etc-overlay-immutable.nix
-@@ -44,6 +44,11 @@
-       users.mutableUsers = false;
-       time.timeZone = "Utc";
- 
-+      # The default writable store (overlayfs) does not support file-backed
-+      # erofs. nix.enable=false because nix-daemon-init chowns the 9p store.
-+      virtualisation.writableStore = false;
-+      nix.enable = false;
-+
-       # The standard resolvconf service tries to write to /etc and crashes,
-       # which makes nixos-rebuild exit uncleanly when switching into the new generation
-       services.resolved.enable = true;
-@@ -61,17 +66,12 @@
-       };
-     };
- 
--  testScript = # python
-+  testScript =
-+    { nodes, ... }:
-+    # python
-     ''
-       newergen = machine.succeed("realpath /run/current-system/specialisation/newer-generation/bin/switch-to-configuration").rstrip()
- 
--      with subtest("/run/nixos-etc-metadata/ is mounted"):
--        print(machine.succeed("mountpoint /run/nixos-etc-metadata"))
--
--      with subtest("No temporary files leaked into stage 2"):
--        machine.succeed("[ ! -e /etc-metadata-image ]")
--        machine.succeed("[ ! -e /etc-basedir ]")
--
-       with subtest("/etc is mounted as an overlay"):
-         machine.succeed("findmnt --kernel --type overlay /etc")
- 
-@@ -88,26 +88,36 @@
-             "systemctl show -P ConditionResult systemd-machine-id-commit.service"
-         ).strip() == "no"
- 
-+      with subtest("file-backed erofs fast path was used"):
-+        machine.fail("journalctl -b -o cat | grep -F 'falling back to a loop device'")
-+        machine.fail("losetup --noheadings | grep etc-metadata")
-+
-       with subtest("modes work correctly"):
-         machine.succeed("stat --format '%F' /etc/modetest | tee /dev/stderr | grep -q 'regular file'")
-         machine.succeed("stat --format '%F' /etc/modetest2 | tee /dev/stderr | grep -q 'regular file'")
- 
-+      # The metadata layer is passed to overlayfs by fd, so it is not
-+      # visible in the filesystem. Loop-mount the image to inspect it.
-+      machine.succeed("mkdir -p /tmp/etc-metadata && mount -t erofs -o ro,loop ${nodes.machine.system.build.etcMetadataImage} /tmp/etc-metadata")
-+
-       with subtest("small regular files are inlined into the metadata image"):
-         assert machine.succeed("cat /etc/inlinetest") == "inline-content\n"
-         machine.succeed("stat --format '%a' /etc/inlinetest | tee /dev/stderr | grep -Eq '^640$'")
-         # Inlined files are stored in the metadata erofs image, not redirected
-         # to the basedir data layer, so they carry no overlay redirect xattr.
--        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/inlinetest")
-+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/inlinetest")
- 
-       with subtest("empty regular files are served from the metadata image"):
-         assert machine.succeed("cat /etc/emptytest") == ""
-         machine.succeed("stat --format '%F %s %a' /etc/emptytest | tee /dev/stderr | grep -Eq '^regular empty file 0 644$'")
--        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/emptytest")
-+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/emptytest")
- 
-       with subtest("large regular files are served from the basedir"):
-         assert machine.succeed("wc -c < /etc/bigfile").strip() == "5000"
-         assert machine.succeed("head -c 10 /etc/bigfile") == "aaaaaaaaaa"
--        machine.succeed("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/bigfile")
-+        machine.succeed("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/bigfile")
-+
-+      machine.succeed("umount /tmp/etc-metadata")
- 
-       with subtest("direct symlinks point to the target without indirection"):
-         assert machine.succeed("readlink -n /etc/localtime") == "/etc/zoneinfo/Utc"
-@@ -151,14 +161,7 @@
- 
-         machine.succeed(f"{newergen} switch")
- 
--        tmpMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc\\..*'").rstrip()
--        print(tmpMounts)
--        metaMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc-metadata.*'").rstrip()
--        print(metaMounts)
--
--        numOfTmpMounts = len(tmpMounts.splitlines())
--        numOfMetaMounts = len(metaMounts.splitlines())
--        assert numOfTmpMounts == 0, f"Found {numOfTmpMounts} remaining tmpmounts"
--        assert numOfMetaMounts == 1, f"Found {numOfMetaMounts} remaining metamounts"
-+        leftovers = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc.*'").rstrip()
-+        assert leftovers == "", f"Found leftover mounts under /run: {leftovers}"
-     '';
- }
+Instead, take a hardlink-tree snapshot at /.rw-etc/upper.next,
+reconcile and mount against that, and promote it with RENAME_EXCHANGE
+after the new overlay is in place. A crash at any point leaves the
+canonical /.rw-etc/upper untouched. The initrd path keeps reconciling
+in place since nothing has the upperdir mounted there.
+---
+ .../tests/activation/etc-overlay-mutable.nix  |  10 ++
+ pkgs/by-name/ni/nixos-init/src/etc_overlay.rs | 154 +++++++++++++++---
+ 2 files changed, 139 insertions(+), 25 deletions(-)
+
 diff --git a/nixos/tests/activation/etc-overlay-mutable.nix b/nixos/tests/activation/etc-overlay-mutable.nix
-index d2673bb6264d..c1705d0e9e09 100644
+index c1705d0e9e09..5908bb0f5946 100644
 --- a/nixos/tests/activation/etc-overlay-mutable.nix
 +++ b/nixos/tests/activation/etc-overlay-mutable.nix
-@@ -12,6 +12,18 @@
-       system.etc.overlay.mutable = true;
- 
-       environment.etc = {
-+        # Bake a directory into the lowerdir so a tmpfs can be mounted on
-+        # top and transfer_submounts has to walk into it on switch.
-+        "dirmount/.keep".text = "";
-+        # Bake a regular file into the lowerdir so a file bind can land on
-+        # it without resolve_mountpoint copying it up into the upperdir.
-+        lowerfilemount = {
-+          text = "";
-+          mode = "0644";
-+        };
-+        # https://github.com/NixOS/nixpkgs/pull/507963
-+        "managed-subdir/managed-link".source = pkgs.emptyDirectory;
-+        "managed-subdir/replaced-link".source = pkgs.emptyDirectory;
-         modetest = {
-           text = "foo";
-           mode = "300";
-@@ -39,13 +51,14 @@
-         };
-       };
- 
-+      # The default writable store (overlayfs) does not support file-backed
-+      # erofs. nix.enable=false because nix-daemon-init chowns the 9p store.
-+      virtualisation.writableStore = false;
-+      nix.enable = false;
-+
-       specialisation.new-generation.configuration = {
-         environment.etc."newgen".text = "newgen";
--        # Regression test for https://github.com/NixOS/nixpkgs/issues/505475:
--        # A symlink in a subdirectory that does not exist in the base generation's
--        # lowerdir. If something creates that subdirectory at runtime before
--        # switching (e.g. stage-2-init.sh creating /etc/nixos), overlayfs makes it
--        # opaque, hiding lowerdir content added by the new generation.
-+        # https://github.com/NixOS/nixpkgs/issues/505475
-         environment.etc."nixos/newlink".source = pkgs.emptyDirectory;
-       };
-       specialisation.newer-generation.configuration = {
-@@ -53,20 +66,19 @@
-       };
-     };
- 
--  testScript = # python
-+  testScript =
-+    { nodes, ... }:
-+    # python
-     ''
-       newergen = machine.succeed("realpath /run/current-system/specialisation/newer-generation/bin/switch-to-configuration").rstrip()
- 
--      with subtest("/run/nixos-etc-metadata/ is mounted"):
--        print(machine.succeed("mountpoint /run/nixos-etc-metadata"))
--
--      with subtest("No temporary files leaked into stage 2"):
--        machine.succeed("[ ! -e /etc-metadata-image ]")
--        machine.succeed("[ ! -e /etc-basedir ]")
--
-       with subtest("/etc is mounted as an overlay"):
-         machine.succeed("findmnt --kernel --type overlay /etc")
- 
-+      with subtest("file-backed erofs fast path was used in initrd"):
-+        machine.fail("journalctl -b -o cat | grep -F 'falling back to a loop device'")
-+        machine.fail("losetup --noheadings | grep etc-metadata")
-+
-       with subtest("modes work correctly"):
-         machine.succeed("stat --format '%F' /etc/modetest | tee /dev/stderr | grep -Eq '^regular file$'")
-         machine.succeed("stat --format '%a' /etc/modetest | tee /dev/stderr | grep -Eq '^300$'")
-@@ -74,28 +86,33 @@
-         machine.succeed("stat --format '%a' /etc/modetest2 | tee /dev/stderr | grep -Eq '^300$'")
- 
-       with subtest("/etc/nixos created by stage-2-init is opaque in upperdir"):
--        # stage-2-init.sh unconditionally runs `install -d /etc/nixos`. Since
--        # /nixos is not in the lowerdir, overlayfs creates it as an opaque dir
--        # in the upperdir. Verify this precondition for the regression test below.
-+        # stage-2-init runs `install -d /etc/nixos`; /nixos is not in the
-+        # lowerdir so overlayfs makes it opaque (precondition for #505475).
-         machine.succeed("test -d /.rw-etc/upper/nixos")
-         print(machine.succeed("getfattr -h -d -m 'trusted.overlay' /.rw-etc/upper/nixos 2>&1 || true"))
- 
-+      # The metadata layer is passed to overlayfs by fd, so it is not
-+      # visible in the filesystem. Loop-mount the image to inspect it.
-+      machine.succeed("mkdir -p /tmp/etc-metadata && mount -t erofs -o ro,loop ${nodes.machine.system.build.etcMetadataImage} /tmp/etc-metadata")
-+
-       with subtest("small regular files are inlined into the metadata image"):
-         assert machine.succeed("cat /etc/inlinetest") == "inline-content\n"
-         machine.succeed("stat --format '%a' /etc/inlinetest | tee /dev/stderr | grep -Eq '^640$'")
-         # Inlined files are stored in the metadata erofs image, not redirected
-         # to the basedir data layer, so they carry no overlay redirect xattr.
--        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/inlinetest")
-+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/inlinetest")
- 
-       with subtest("empty regular files are served from the metadata image"):
-         assert machine.succeed("cat /etc/emptytest") == ""
-         machine.succeed("stat --format '%F %s %a' /etc/emptytest | tee /dev/stderr | grep -Eq '^regular empty file 0 644$'")
--        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/emptytest")
-+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/emptytest")
- 
-       with subtest("large regular files are served from the basedir"):
-         assert machine.succeed("wc -c < /etc/bigfile").strip() == "5000"
-         assert machine.succeed("head -c 10 /etc/bigfile") == "aaaaaaaaaa"
--        machine.succeed("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/bigfile")
-+        machine.succeed("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/bigfile")
-+
-+      machine.succeed("umount /tmp/etc-metadata")
- 
-       with subtest("switching to the same generation"):
-         machine.succeed("/run/current-system/bin/switch-to-configuration test")
-@@ -107,62 +124,106 @@
-         machine.fail("stat /etc/newgen")
-         machine.succeed("echo -n 'mutable' > /etc/mutable")
- 
--        # Directory
-+        # #507963: whiteout must be removed on switch.
-+        machine.succeed("rm /etc/managed-subdir/managed-link")
-+        machine.succeed("test -c /.rw-etc/upper/managed-subdir/managed-link")
-+
-+        # Directory submount, target only in upperdir.
-         machine.succeed("mkdir /etc/mountpoint")
-         machine.succeed("mount -t tmpfs tmpfs /etc/mountpoint")
-         machine.succeed("touch /etc/mountpoint/extra-file")
- 
--        # File
-+        # Directory submount, target only in lowerdir.
-+        machine.succeed("mount -t tmpfs tmpfs /etc/dirmount")
-+        machine.succeed("touch /etc/dirmount/extra-file")
-+
-+        # File submount, target only in upperdir.
-         machine.succeed("touch /etc/filemount")
-         machine.succeed("mount --bind /dev/null /etc/filemount")
- 
--        machine.succeed("/run/current-system/specialisation/new-generation/bin/switch-to-configuration switch")
-+        # File submount, target only in lowerdir.
-+        machine.succeed("mount --bind /dev/null /etc/lowerfilemount")
-+        machine.fail("test -e /.rw-etc/upper/lowerfilemount")
-+
-+        # systemd's RestrictSUIDSGID= seccomp filter blanket-blocks openat2
-+        # with ENOSYS (it cannot inspect struct open_how). Run the switch
-+        # under it so transfer_submounts is exercised without openat2.
-+        machine.succeed(
-+            "systemd-run --wait --collect --pipe -p RestrictSUIDSGID=yes -- "
-+            "/run/current-system/specialisation/new-generation/bin/switch-to-configuration switch"
-+        )
- 
-         assert machine.succeed("cat /etc/newgen") == "newgen"
-         assert machine.succeed("cat /etc/mutable") == "mutable"
-+        machine.succeed("test -L /etc/managed-subdir/managed-link")
-+        machine.fail("test -e /.rw-etc/upper/managed-subdir/managed-link")
- 
--        # Regression test for https://github.com/NixOS/nixpkgs/issues/505475:
--        # The opaque /etc/nixos in the upperdir (created by stage-2-init.sh
--        # before /nixos existed in the lowerdir) must not hide lowerdir entries
--        # added by the new generation. The activation script must have cleared
--        # the stale opaque marker.
-+        # #505475: opaque marker must be cleared on switch.
-         print(machine.succeed("ls -la /etc/nixos/"))
-         machine.succeed("test -L /etc/nixos/newlink")
-         machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/nixos")
- 
-         print(machine.succeed("findmnt /etc/mountpoint"))
-         print(machine.succeed("stat /etc/mountpoint/extra-file"))
-+        print(machine.succeed("findmnt /etc/dirmount"))
-+        print(machine.succeed("stat /etc/dirmount/extra-file"))
-+        machine.fail("test -e /.rw-etc/upper/dirmount")
-         print(machine.succeed("findmnt /etc/filemount"))
-+        print(machine.succeed("findmnt /etc/lowerfilemount"))
-+        # The lowerdir-only target must not have been copied up.
-+        machine.fail("test -e /.rw-etc/upper/lowerfilemount")
- 
-         machine.succeed(f"{newergen} switch")
-         assert machine.succeed("cat /etc/newergen") == "newergen"
- 
--        tmpMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc\\..*'").rstrip()
--        print(tmpMounts)
--        metaMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc-metadata.*'").rstrip()
--        print(metaMounts)
-+        leftovers = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc.*'").rstrip()
-+        assert leftovers == "", f"Found leftover mounts under /run: {leftovers}"
-+
-+      with subtest("upperdir is reconciled against the metadata layer on boot (NixOS/nixpkgs#507963)"):
-+        machine.succeed("test -L /etc/managed-subdir/managed-link")
-+        machine.succeed("test -L /etc/managed-subdir/replaced-link")
-+
-+        # 1. Delete a managed symlink -> whiteout in upperdir.
-+        machine.succeed("rm /etc/managed-subdir/managed-link")
-+        machine.succeed("test -c /.rw-etc/upper/managed-subdir/managed-link")
-+        machine.fail("test -e /etc/managed-subdir/managed-link")
-+
-+        # 2. Replace a managed symlink with a regular file -> copy in upperdir.
+@@ -127,6 +127,10 @@
+         # #507963: whiteout must be removed on switch.
+         machine.succeed("rm /etc/managed-subdir/managed-link")
+         machine.succeed("test -c /.rw-etc/upper/managed-subdir/managed-link")
++        # The reconciler must operate on a snapshot, not the live upperdir.
 +        machine.succeed("rm /etc/managed-subdir/replaced-link")
-+        machine.succeed("echo -n mine > /etc/managed-subdir/replaced-link")
-+        machine.succeed("test -f /.rw-etc/upper/managed-subdir/replaced-link")
-+        assert machine.succeed("cat /etc/managed-subdir/replaced-link") == "mine"
++        machine.succeed("echo -n live > /etc/managed-subdir/replaced-link")
++        upper_ino = machine.succeed("stat -c %i /.rw-etc/upper").strip()
  
--        numOfTmpMounts = len(tmpMounts.splitlines())
--        numOfMetaMounts = len(metaMounts.splitlines())
--        assert numOfTmpMounts == 0, f"Found {numOfTmpMounts} remaining tmpmounts"
--        assert numOfMetaMounts == 1, f"Found {numOfMetaMounts} remaining metamounts"
-+        # 3. Unmanaged files (no lowerdir counterpart) must survive.
-+        machine.succeed("echo -n keep > /etc/managed-subdir/user-file")
-+        machine.succeed("echo -n keep > /etc/unmanaged-file")
- 
--      with subtest("stale opaque markers are cleared by initrd on boot (NixOS/nixpkgs#505475)"):
--        # Simulate the bug precondition: an opaque /pam.d in the upperdir.
--        # /pam.d is guaranteed to exist as a directory in the metadata layer.
-+        # 4. Stale overlay xattrs on a managed directory must be cleared
-+        #    (#505475). redirect/origin are relative to the old lowerdir.
-         machine.succeed("mkdir -p /.rw-etc/upper/pam.d")
-         machine.succeed("setfattr -h -n trusted.overlay.opaque -v y /.rw-etc/upper/pam.d")
-+        machine.succeed("setfattr -h -n trusted.overlay.redirect -v /elsewhere /.rw-etc/upper/pam.d")
-         machine.succeed("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
--        # Also create a non-opaque upperdir directory that exists in the
--        # metadata layer, to ensure clear-etc-opaque tolerates the
--        # already-clear case.
--        machine.succeed("mkdir -p /.rw-etc/upper/systemd")
- 
--        # Reboot and verify the initrd rw-etc service cleared the opaque marker.
--        machine.shutdown()
-+        print(machine.succeed("ls -la /.rw-etc/upper/managed-subdir/"))
-+
-+        machine.succeed("sync")
-+        machine.crash()
-         machine.start()
-         machine.wait_for_unit("multi-user.target")
-+
-+        print(machine.succeed("ls -la /etc/managed-subdir/ /.rw-etc/upper/managed-subdir/"))
-+
-+        machine.succeed("test -L /etc/managed-subdir/managed-link")
-+        machine.fail("test -e /.rw-etc/upper/managed-subdir/managed-link")
+         # Directory submount, target only in upperdir.
+         machine.succeed("mkdir /etc/mountpoint")
+@@ -157,6 +161,12 @@
+         assert machine.succeed("cat /etc/mutable") == "mutable"
+         machine.succeed("test -L /etc/managed-subdir/managed-link")
+         machine.fail("test -e /.rw-etc/upper/managed-subdir/managed-link")
 +        machine.succeed("test -L /etc/managed-subdir/replaced-link")
-+        machine.fail("test -e /.rw-etc/upper/managed-subdir/replaced-link")
 +
-         machine.fail("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
-+        machine.fail("getfattr -h -n trusted.overlay.redirect /.rw-etc/upper/pam.d")
-         machine.succeed("test -e /etc/pam.d/login")
-+
-+        assert machine.succeed("cat /etc/managed-subdir/user-file") == "keep"
-+        assert machine.succeed("cat /etc/unmanaged-file") == "keep"
-     '';
++        # /.rw-etc/upper was promoted from the snapshot, not edited in place.
++        assert machine.succeed("stat -c %i /.rw-etc/upper").strip() != upper_ino
++        machine.fail("test -e /.rw-etc.next")
++        machine.fail("dmesg | grep -F 'overlayfs: upperdir is in-use'")
+ 
+         # #505475: opaque marker must be cleared on switch.
+         print(machine.succeed("ls -la /etc/nixos/"))
+diff --git a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
+index e3506f2ec00d..d449ef0162e4 100644
+--- a/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
++++ b/pkgs/by-name/ni/nixos-init/src/etc_overlay.rs
+@@ -2,14 +2,14 @@ use std::{
+     env, fs,
+     os::{
+         fd::{AsFd, AsRawFd, BorrowedFd, OwnedFd},
+-        unix::fs::FileTypeExt,
++        unix::fs::{FileTypeExt, MetadataExt, PermissionsExt, chown},
+     },
+     path::{Path, PathBuf},
+ };
+ 
+ use anyhow::{Context, Result, bail};
+ use rustix::{
+-    fs::{CWD, Mode, OFlags, mkdirat, openat},
++    fs::{CWD, Mode, OFlags, RenameFlags, mkdirat, openat, renameat_with},
+     io::Errno,
+     mount::{
+         FsMountFlags, FsOpenFlags, MountAttrFlags, MoveMountFlags, OpenTreeFlags, UnmountFlags,
+@@ -39,6 +39,7 @@ pub struct EtcLayout {
  }
+ 
+ /// Mutable overlay state directory containing `upper/` and `work/`.
++#[derive(Clone)]
+ pub struct RwLayout {
+     pub base: PathBuf,
+ }
+@@ -51,6 +52,18 @@ impl RwLayout {
+     fn work(&self) -> PathBuf {
+         self.base.join("work")
+     }
++
++    /// Sibling `.next` state dir used while the canonical one is still in
++    /// use by the live `/etc` overlay.
++    fn next(&self) -> RwLayout {
++        let mut base = self.base.clone().into_os_string();
++        base.push(".next");
++        RwLayout { base: base.into() }
++    }
++
++    fn remove(&self) -> std::io::Result<()> {
++        fs::remove_dir_all(&self.base)
++    }
+ }
+ 
+ /// Entrypoint for `mount-etc-overlay`, called from the activation script.
+@@ -137,36 +150,47 @@ fn in_sysroot(path: &str) -> Result<String> {
+ pub fn setup_etc(layout: &EtcLayout) -> Result<()> {
+     log::info!("Setting up {} overlay...", layout.etc);
+ 
++    let mounts = Mounts::parse_from_proc_mounts()?;
++    // /etc already mounted: live switch, must not touch its upperdir.
++    let live = mounts.find_mountpoint(&layout.etc).is_some();
++
+     if let Some(rw) = &layout.rw {
+         for d in [rw.upper(), rw.work()] {
+             fs::create_dir_all(&d).with_context(|| format!("Failed to create {}", d.display()))?;
+         }
++        // Stale .next from a previous crashed switch; normally absent.
++        let next = rw.next();
++        if let Err(e) = next.remove()
++            && e.kind() != std::io::ErrorKind::NotFound
++        {
++            log::warn!("Failed to remove stale {}: {e}.", next.base.display());
++        }
+     }
+ 
+     let meta = build_metadata(&layout.metadata_image)?;
++    let meta_path = PathBuf::from(format!("/proc/self/fd/{}", meta.as_raw_fd()));
++
++    let mount_rw = match &layout.rw {
++        // Live switch: reconcile and mount against a snapshot, promoted
++        // with RENAME_EXCHANGE after the new overlay is revealed.
++        Some(rw) if live => {
++            let next = snapshot_upperdir(rw)?;
++            reconcile_upperdir(&meta_path, &next.upper())?;
++            Some(next)
++        }
++        // initrd / nixos-enter: the upperdir may persist from a previous
++        // boot but no overlay has it open, so reconcile in place.
++        Some(rw) => {
++            reconcile_upperdir(&meta_path, &rw.upper())?;
++            Some(rw.clone())
++        }
++        None => None,
++    };
+ 
+-    if let Some(rw) = &layout.rw {
+-        let meta_path = PathBuf::from(format!("/proc/self/fd/{}", meta.as_raw_fd()));
+-        reconcile_upperdir(&meta_path, &rw.upper())?;
+-    }
+-
+-    let ovl = build_overlay(meta.as_fd(), layout)?;
++    let ovl = build_overlay(meta.as_fd(), layout, mount_rw.as_ref())?;
+     drop(meta);
+ 
+-    let mounts = Mounts::parse_from_proc_mounts()?;
+-    if mounts.find_mountpoint(&layout.etc).is_none() {
+-        // No previous /etc (initrd, nixos-enter): attach directly.
+-        fs::create_dir_all(&layout.etc)
+-            .with_context(|| format!("Failed to create {}", layout.etc))?;
+-        move_mount(
+-            ovl.as_fd(),
+-            "",
+-            CWD,
+-            &layout.etc,
+-            MoveMountFlags::MOVE_MOUNT_F_EMPTY_PATH,
+-        )
+-        .with_context(|| format!("Failed to attach overlay at {}", layout.etc))?;
+-    } else {
++    if live {
+         transfer_submounts(&mounts, &layout.etc, ovl.as_fd(), layout.rw.is_some())?;
+ 
+         let etc_fd = open_tree(CWD, &layout.etc, OpenTreeFlags::empty())
+@@ -185,6 +209,22 @@ pub fn setup_etc(layout: &EtcLayout) -> Result<()> {
+         // Reveal the new mount.
+         unmount(&layout.etc, UnmountFlags::DETACH)
+             .with_context(|| format!("Failed to detach old {}", layout.etc))?;
++
++        if let Some(rw) = &layout.rw {
++            commit_upperdir(rw)?;
++        }
++    } else {
++        // /etc not mounted yet (initrd, nixos-enter): attach directly.
++        fs::create_dir_all(&layout.etc)
++            .with_context(|| format!("Failed to create {}", layout.etc))?;
++        move_mount(
++            ovl.as_fd(),
++            "",
++            CWD,
++            &layout.etc,
++            MoveMountFlags::MOVE_MOUNT_F_EMPTY_PATH,
++        )
++        .with_context(|| format!("Failed to attach overlay at {}", layout.etc))?;
+     }
+ 
+     // Drop /run/nixos-etc-metadata* left by older generations or the
+@@ -194,6 +234,66 @@ pub fn setup_etc(layout: &EtcLayout) -> Result<()> {
+     Ok(())
+ }
+ 
++/// Create `base.next/` with a hardlink-copy of `upper/` and a fresh `work/`.
++fn snapshot_upperdir(rw: &RwLayout) -> Result<RwLayout> {
++    let next = rw.next();
++    fs::create_dir(&next.base)
++        .with_context(|| format!("Failed to create {}", next.base.display()))?;
++    link_tree(&rw.upper(), &next.upper())
++        .with_context(|| format!("Failed to snapshot {}", rw.upper().display()))?;
++    fs::create_dir(next.work())
++        .with_context(|| format!("Failed to create {}", next.work().display()))?;
++    Ok(next)
++}
++
++/// Recreate the directory structure of `src` at `dst`, hardlinking all
++/// non-directory entries. xattrs (`trusted.overlay.opaque` etc.) are
++/// copied per directory; file inodes are shared so theirs come for free.
++fn link_tree(src: &Path, dst: &Path) -> Result<()> {
++    let meta = fs::symlink_metadata(src)?;
++    fs::create_dir(dst)?;
++    fs::set_permissions(dst, fs::Permissions::from_mode(meta.mode() & 0o7777))?;
++    chown(dst, Some(meta.uid()), Some(meta.gid()))?;
++    for name in xattr::list(src)? {
++        if let Some(val) = xattr::get(src, &name)? {
++            xattr::set(dst, &name, &val)?;
++        }
++    }
++
++    for entry in fs::read_dir(src)? {
++        let entry = entry?;
++        let d = dst.join(entry.file_name());
++        if entry.file_type()?.is_dir() {
++            link_tree(&entry.path(), &d)?;
++        } else {
++            fs::hard_link(entry.path(), &d)?;
++        }
++    }
++    Ok(())
++}
++
++/// Atomically swap the rw state dir with its `.next` sibling.
++///
++/// Both overlays hold their upper/work dirs by dentry, so renaming an
++/// ancestor is transparent to them.
++fn commit_upperdir(rw: &RwLayout) -> Result<()> {
++    let next = rw.next();
++    renameat_with(CWD, &rw.base, CWD, &next.base, RenameFlags::EXCHANGE).with_context(|| {
++        format!(
++            "Failed to exchange {} and {}",
++            rw.base.display(),
++            next.base.display()
++        )
++    })?;
++    if let Err(e) = next.remove() {
++        log::warn!(
++            "Failed to remove old state dir which was moved to {}: {e}.",
++            next.base.display()
++        );
++    }
++    Ok(())
++}
++
+ /// Build the erofs metadata image as a detached mount fd.
+ ///
+ /// Tries file-backed erofs first, falling back to a loop device.
+@@ -227,7 +327,11 @@ fn build_erofs(source: &str, attrs: MountAttrFlags) -> rustix::io::Result<OwnedF
+ ///
+ /// Passes the metadata layer by fd on modern kernels. On older kernels
+ /// we attach it under `/run` and use the legacy `lowerdir` string.
+-fn build_overlay(meta: BorrowedFd<'_>, layout: &EtcLayout) -> Result<OwnedFd> {
++fn build_overlay(
++    meta: BorrowedFd<'_>,
++    layout: &EtcLayout,
++    rw: Option<&RwLayout>,
++) -> Result<OwnedFd> {
+     let fs = fsopen("overlay", FsOpenFlags::FSOPEN_CLOEXEC).context("fsopen overlay")?;
+ 
+     match fsconfig_set_fd(fs.as_fd(), "lowerdir+", meta) {
+@@ -252,7 +356,7 @@ fn build_overlay(meta: BorrowedFd<'_>, layout: &EtcLayout) -> Result<OwnedFd> {
+ 
+     fsconfig_set_string(fs.as_fd(), "redirect_dir", "on").context("fsconfig redirect_dir")?;
+     fsconfig_set_string(fs.as_fd(), "metacopy", "on").context("fsconfig metacopy")?;
+-    if let Some(rw) = &layout.rw {
++    if let Some(rw) = rw {
+         fsconfig_set_string(fs.as_fd(), "upperdir", rw.upper()).context("fsconfig upperdir")?;
+         fsconfig_set_string(fs.as_fd(), "workdir", rw.work()).context("fsconfig workdir")?;
+     }
+@@ -261,7 +365,7 @@ fn build_overlay(meta: BorrowedFd<'_>, layout: &EtcLayout) -> Result<OwnedFd> {
+     let mut attrs = MountAttrFlags::MOUNT_ATTR_NODEV
+         | MountAttrFlags::MOUNT_ATTR_NOSUID
+         | MountAttrFlags::MOUNT_ATTR_RELATIME;
+-    if layout.rw.is_none() {
++    if rw.is_none() {
+         attrs |= MountAttrFlags::MOUNT_ATTR_RDONLY;
+     }
+     fsmount(fs.as_fd(), FsMountFlags::FSMOUNT_CLOEXEC, attrs).context("fsmount overlay")
