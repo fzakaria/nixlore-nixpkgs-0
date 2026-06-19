@@ -1,17 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcad: init at version 0.5.0
-Date: Fri, 19 Jun 2026 01:10:34 +0000
-Message-ID: <533059.r4529475001@nixpkgs.nixlore.dev>
-In-Reply-To: <533059@nixpkgs.nixlore.dev>
-References: <533059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cdemu: update and backport auto updater
+Date: Fri, 19 Jun 2026 01:12:10 +0000
+Message-ID: <533156.r4529491721@nixpkgs.nixlore.dev>
+In-Reply-To: <533156@nixpkgs.nixlore.dev>
+References: <533156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533059#pullrequestreview-4529475001
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533156#pullrequestreview-4529491721
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Great! Just a couple minor things.
+Reviewed-by: guylamar2006 <guylamar2006@users.noreply.github.com>
