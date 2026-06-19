@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/luksroot: Clarify preLVM with systemd stage 1
-Date: Fri, 19 Jun 2026 22:40:29 +0000
-Message-ID: <533451.merged.1781908829@nixpkgs.nixlore.dev>
-In-Reply-To: <533451@nixpkgs.nixlore.dev>
-References: <533451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aliyun_alicloud: 1.281.0 -> 1.282.0
+Date: Fri, 19 Jun 2026 22:41:01 +0000
+Message-ID: <533363.merged.1781908861@nixpkgs.nixlore.dev>
+In-Reply-To: <533363@nixpkgs.nixlore.dev>
+References: <533363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533451
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533363
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5e68204a3c71350fe0dd56ed966d09bd55ca596a.
+Merged into master as ad7d0ea34c155bb06dd0973c692f922395f5a173.
