@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-owasp-zap-v2-4: 0.5.0 -> 0.6.0
-Date: Fri, 19 Jun 2026 07:39:15 +0000
-Message-ID: <533193.r4530972487@nixpkgs.nixlore.dev>
-In-Reply-To: <533193@nixpkgs.nixlore.dev>
-References: <533193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] librewolf-bin-unwrapped: unmark as vulnerable
+Date: Fri, 19 Jun 2026 07:41:10 +0000
+Message-ID: <533144.merged.1781854870@nixpkgs.nixlore.dev>
+In-Reply-To: <533144@nixpkgs.nixlore.dev>
+References: <533144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533193#pullrequestreview-4530972487
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533144
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into release-26.05 as 4edf28ec15e9d52c36bb9239eaca17c0f6327ea7.
