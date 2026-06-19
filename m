@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Fri, 19 Jun 2026 13:32:10 +0000
-Message-ID: <533292.c4752007643@nixpkgs.nixlore.dev>
-In-Reply-To: <533292@nixpkgs.nixlore.dev>
-References: <533292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.webencodings: migrate to pyproject
+Date: Fri, 19 Jun 2026 13:35:32 +0000
+Message-ID: <533286.closed.1781876132@nixpkgs.nixlore.dev>
+In-Reply-To: <533286@nixpkgs.nixlore.dev>
+References: <533286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533292#issuecomment-4752007643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533286
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533302
+Closed without merging.
