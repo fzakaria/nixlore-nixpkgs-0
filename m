@@ -1,44 +1,22 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins: update on 2026-06-19
-Date: Fri, 19 Jun 2026 21:53:06 +0000
-Message-ID: <533434.c4754925413@nixpkgs.nixlore.dev>
-In-Reply-To: <533434@nixpkgs.nixlore.dev>
-References: <533434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
+Date: Fri, 19 Jun 2026 21:53:09 +0000
+Message-ID: <533439.r4535433342@nixpkgs.nixlore.dev>
+In-Reply-To: <533439@nixpkgs.nixlore.dev>
+References: <533439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533434#issuecomment-4754925413
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#pullrequestreview-4535433342
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533434`
-Commit: `a546e2812194a7ebb0e5a3ee4675933c8f608014`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.vcs-files
-- yaziPlugins.piper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.piper
-- yaziPlugins.vcs-files
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.piper
-- yaziPlugins.vcs-files
+The PR's base branch is set to `staging-nixos`, but 29 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 471ac28cfaea390c8bd2251b6e7fd359a9f5db20 2fed3a6142140e968c6c606d420c0f9e013dd976
+  git push --force-with-lease
+  ```
