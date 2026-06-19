@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 152.0-1 -> 152.0.1-2
-Date: Fri, 19 Jun 2026 07:44:43 +0000
-Message-ID: <533097.c4749534029@nixpkgs.nixlore.dev>
-In-Reply-To: <533097@nixpkgs.nixlore.dev>
-References: <533097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-owasp-zap-v2-4: 0.5.0 -> 0.6.0
+Date: Fri, 19 Jun 2026 07:44:55 +0000
+Message-ID: <533193.merged.1781855095@nixpkgs.nixlore.dev>
+In-Reply-To: <533193@nixpkgs.nixlore.dev>
+References: <533193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533097#issuecomment-4749534029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533193
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #533210
+Merged into master as 2a80e0caebc3320a157cdb776a9b0ff4eb85bbff.
