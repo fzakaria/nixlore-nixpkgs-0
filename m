@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtommath: expose mp_set_double on darwin
-Date: Fri, 19 Jun 2026 22:06:09 +0000
-Message-ID: <533430.c4754998736@nixpkgs.nixlore.dev>
-In-Reply-To: <533430@nixpkgs.nixlore.dev>
-References: <533430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
+Date: Fri, 19 Jun 2026 22:09:59 +0000
+Message-ID: <533439.c4755020406@nixpkgs.nixlore.dev>
+In-Reply-To: <533439@nixpkgs.nixlore.dev>
+References: <533439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533430#issuecomment-4754998736
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#issuecomment-4755020406
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7097
+apologies for the sloppy base switch 😶
