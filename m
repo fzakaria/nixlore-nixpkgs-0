@@ -1,27 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] herdr: init at 0.7.0
-Date: Fri, 19 Jun 2026 16:21:07 +0000
-Message-ID: <518310.rc3443605236@nixpkgs.nixlore.dev>
-In-Reply-To: <518310.rc3341679777@nixpkgs.nixlore.dev>
-References: <518310@nixpkgs.nixlore.dev> <518310.rc3341679777@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 17:21:33 +0000
+Message-ID: <518310.merged.1781889693@nixpkgs.nixlore.dev>
+In-Reply-To: <518310@nixpkgs.nixlore.dev>
+References: <518310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518310#discussion_r3443605236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518310
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ zig_0_15.hook ];
-> +
-> +  # Upstream's nix/package.nix sets doCheck = false because the Rust test
-> +  # suite is covered by herdr's own CI and several tests are flaky inside
-> +  # the Nix sandbox (env-dependent shell behavior, parallel test races on
-> +  # temp dirs). Match that intent here.
-> +  doCheck = false;
-
-Sorry for the run around on this one.
+Merged into master as 08fd78c2a3155c0e29058f4ec84a0badb8c0309d.
