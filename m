@@ -1,32 +1,29 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proxyauth: add structuredAttrs
-Date: Fri, 19 Jun 2026 09:42:10 +0000
-Message-ID: <533247.patch.a59cc5aaebef@nixpkgs.nixlore.dev>
-In-Reply-To: <533247@nixpkgs.nixlore.dev>
-References: <533247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] librewolf-unwrapped: 152.0-1 -> 152.0.1-2
+Date: Fri, 19 Jun 2026 09:54:00 +0000
+Message-ID: <533210.c4750485661@nixpkgs.nixlore.dev>
+In-Reply-To: <533210@nixpkgs.nixlore.dev>
+References: <533210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533247/commits/a59cc5aaebef4c4442391f9b7577b251f178495d
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533210#issuecomment-4750485661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxyauth/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/proxyauth/package.nix b/pkgs/by-name/pr/proxyauth/package.nix
-index 3321b7138c78..d1706a6b94b3 100644
---- a/pkgs/by-name/pr/proxyauth/package.nix
-+++ b/pkgs/by-name/pr/proxyauth/package.nix
-@@ -33,6 +33,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     nettle
-   ];
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
