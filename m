@@ -1,13 +1,13 @@
-From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ttnn-visualizer: init 0.88.0
-Date: Fri, 19 Jun 2026 20:54:32 +0000
-Message-ID: <529591.rc3444530575@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 20:58:00 +0000
+Message-ID: <529591.rc3444540239@nixpkgs.nixlore.dev>
 In-Reply-To: <529591.rc3444320178@nixpkgs.nixlore.dev>
 References: <529591@nixpkgs.nixlore.dev> <529591.rc3444320178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529591#discussion_r3444530575
-X-GitHub-Login: mert-kurttutan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529591#discussion_r3444540239
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-Only flask-cors and tt-perf-report  remain to be built with buildPythonPackage. But, they are not available as python package in nixpkgs. I can put up a PR for tt-perf-report, but not for flask-cors.
+Should be able to make them be a package here, just as a separate commit. I would prefer to have both tt-perf-report and flask-cors as separate packages.
