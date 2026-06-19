@@ -1,15 +1,28 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ceph: 20.2.1 -> 20.2.2
-Date: Fri, 19 Jun 2026 11:53:44 +0000
-Message-ID: <532516.merged.1781870024@nixpkgs.nixlore.dev>
-In-Reply-To: <532516@nixpkgs.nixlore.dev>
-References: <532516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iproute2: 7.0.0 -> 7.1.0
+Date: Fri, 19 Jun 2026 12:06:29 +0000
+Message-ID: <532442.rc3442348351@nixpkgs.nixlore.dev>
+In-Reply-To: <532442.patch.b73c4eaf76f8@nixpkgs.nixlore.dev>
+References: <532442@nixpkgs.nixlore.dev> <532442.patch.b73c4eaf76f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532516
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532442#discussion_r3442348351
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e436db702744c6464222cf5ebc34c4507694b8c.
+> diff --git a/pkgs/by-name/ip/iproute2/package.nix b/pkgs/by-name/ip/iproute2/package.nix
+> @@ -18,11 +18,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "iproute2";
+> -  version = "7.0.0";
+> +  version = "7.1.0";
+>  
+>    src = fetchurl {
+>      url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+
+```suggestion
+    url = "mirror://kernel/linux/utils/net/iproute2/iproute2-${version}.tar.xz";
+```
