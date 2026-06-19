@@ -1,17 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: don't use the default problems handler in ci
-Date: Fri, 19 Jun 2026 17:38:55 +0000
-Message-ID: <533355.c4753653590@nixpkgs.nixlore.dev>
-In-Reply-To: <533355@nixpkgs.nixlore.dev>
-References: <533355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: add wolfgangwalther as maintainer
+Date: Fri, 19 Jun 2026 17:39:51 +0000
+Message-ID: <533346.r4534513125@nixpkgs.nixlore.dev>
+In-Reply-To: <533346@nixpkgs.nixlore.dev>
+References: <533346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533355#issuecomment-4753653590
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533346#pullrequestreview-4534513125
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. This "adds" 4418 packages that were previously not considered by CI's eval. Presumably due to things like `meta.broken`?
-2. Addressing this only in Nixpkgs CI may not be enough. IIUC, we also need to update hydra, else `meta.problems` will be a channel blocker.
-3. How do we decide which "problems" should and shouldn't show up in CI? Currently this assumes _no_ problems should be seen by CI, however it's CI's job to find issues introduced by PRs; e.g. introducing a package that depends on something with "problems" might be something we want CI to detect.
+Approved.
+
+Thanks! With two (three) committers we should hopefully be set up well now.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
