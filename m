@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Clarify preLVM with systemd stage 1
-Date: Fri, 19 Jun 2026 22:29:55 +0000
-Message-ID: <532037.c4755166747@nixpkgs.nixlore.dev>
-In-Reply-To: <532037@nixpkgs.nixlore.dev>
-References: <532037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gawk: modernize a bit
+Date: Fri, 19 Jun 2026 23:33:44 +0000
+Message-ID: <531819.r4535782870@nixpkgs.nixlore.dev>
+In-Reply-To: <531819@nixpkgs.nixlore.dev>
+References: <531819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532037#issuecomment-4755166747
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531819#pullrequestreview-4535782870
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533451
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
