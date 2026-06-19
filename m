@@ -1,50 +1,54 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] proxyauth: fix 404
-Date: Fri, 19 Jun 2026 09:42:08 +0000
-Message-ID: <533247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] proxyauth: fix 404
+Date: Fri, 19 Jun 2026 09:42:09 +0000
+Message-ID: <533247.patch.b91aa6fb4bd7@nixpkgs.nixlore.dev>
+In-Reply-To: <533247@nixpkgs.nixlore.dev>
+References: <533247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533247/commits/b91aa6fb4bd708c249f02e83f8d39bf06ed7d3ac
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix repo link.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533247
-base-commit: aa3d48080c532a6863922aeb046cddea332728dd
+ pkgs/by-name/pr/proxyauth/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pr/proxyauth/package.nix b/pkgs/by-name/pr/proxyauth/package.nix
+index a624eb2f30df..3321b7138c78 100644
+--- a/pkgs/by-name/pr/proxyauth/package.nix
++++ b/pkgs/by-name/pr/proxyauth/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  fetchFromGitHub,
++  fetchFromForgejo,
+   rustPlatform,
+   pkg-config,
+   openssl,
+@@ -13,10 +13,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "proxyauth";
+   version = "0.8.0";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromForgejo {
++    domain = "git.proxyauth.app";
+     owner = "ProxyAuth";
+     repo = "ProxyAuth";
+-    tag = finalAttrs.version;
++    rev = "13b353e4a8b34fc1736c834cfcaa9afe06e8abf8";
++    # Tags were not replicated from GitHub to git.proxyauth.app
+     hash = "sha256-cVjD91tBCGyslLsYUSP1Gy7KuMQZDVxQXU7fQkWeWyM=";
+   };
+ 
+@@ -42,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Proxy Authentication Token - Fast authentication gateway for backend APIs";
+-    homepage = "https://github.com/ProxyAuth/ProxyAuth";
++    homepage = "https://git.proxyauth.app/ProxyAuth/ProxyAuth";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ liberodark ];
+     platforms = lib.platforms.linux;
