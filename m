@@ -1,79 +1,43 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] nixos-init: pick the last init= on the kernel cmdline
+Subject: [PATCH 09/28] linux/common-config: adjust preempt settings to avoid conflicts
 Date: Fri, 19 Jun 2026 12:19:58 +0000
-Message-ID: <533280.patch.ef86f4c78ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <533280@nixpkgs.nixlore.dev>
-References: <533280@nixpkgs.nixlore.dev>
+Message-ID: <533281.patch.683366ba0dda@nixpkgs.nixlore.dev>
+In-Reply-To: <533281@nixpkgs.nixlore.dev>
+References: <533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/ef86f4c78ea012843cc97d7026441321cb0568ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533281/commits/683366ba0dda64a35c7d290aa1306da6892ae759
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This matches the behaviour of both the scripted initrd and
-the kernel itself.
----
- pkgs/by-name/ni/nixos-init/src/lib.rs | 41 +++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 12 deletions(-)
+The only difference on all vanilla kernels across {aarch64,x86_64}-linux
+is that aarch64-linux 6.18 gets PREEMPT_LAZY consistently.
 
-diff --git a/pkgs/by-name/ni/nixos-init/src/lib.rs b/pkgs/by-name/ni/nixos-init/src/lib.rs
-index c781757c9b82..3d38065f9a88 100644
---- a/pkgs/by-name/ni/nixos-init/src/lib.rs
-+++ b/pkgs/by-name/ni/nixos-init/src/lib.rs
-@@ -87,20 +87,16 @@ pub fn find_init_in_prefix(prefix: &str) -> Result<PathBuf> {
- }
+(cherry picked from commit 143dd2e587f0ff3ec29c467f9f5f9891d1067062)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 840e8ab5861b..84cf7322c046 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1403,13 +1403,10 @@ let
+         DRM_AMDGPU_USERPTR = yes;
  
- /// Extract the value of the `init` parameter from the given kernel `cmdline`.
-+///
-+/// If `init=` appears multiple times the last one wins, matching the kernel.
-+/// This is what makes appending `init=/bin/sh` at the boot prompt work even
-+/// though the boot entry already has an `init=`.
- fn extract_init(cmdline: &str) -> Result<PathBuf> {
--    let init_params: Vec<&str> = cmdline
-+    let init = cmdline
-         .split_ascii_whitespace()
--        .filter(|p| p.starts_with("init="))
--        .collect();
--
--    if init_params.len() != 1 {
--        bail!("Expected exactly one init param on kernel cmdline: {cmdline}")
--    }
--
--    let init = init_params
--        .first()
--        .and_then(|s| s.split('=').next_back())
--        .context("Failed to extract init path from kernel cmdline: {cmdline}")?;
-+        .filter_map(|p| p.strip_prefix("init="))
-+        .next_back()
-+        .with_context(|| format!("No init= parameter on kernel cmdline: {cmdline}"))?;
+         # We want to prefer PREEMPT_LAZY when available, and fall back on PREEMPT_VOLUNTARY.
+-        # It just so happens that kconfig asks for PREEMPT_LAZY first, so doing it like this
+-        # does what we want.
+-        # FIXME: This is stupid and bad.
+-        # See: https://github.com/torvalds/linux/commit/7dadeaa6e851e7d67733f3e24fc53ee107781d0f
++        # The version cutoff is arbitrary, the real cutoff is somewhere around 6.13 depending on target.
+         PREEMPT = no;
+-        PREEMPT_LAZY = option yes;
+-        PREEMPT_VOLUNTARY = option yes;
++        PREEMPT_LAZY = whenAtLeast "6.18" yes;
++        PREEMPT_VOLUNTARY = whenOlder "6.18" yes;
  
-     Ok(PathBuf::from(init))
- }
-@@ -129,4 +125,25 @@ mod tests {
- 
-         Ok(())
-     }
-+
-+    #[test]
-+    fn test_extract_init_single() {
-+        assert_eq!(
-+            extract_init("root=fstab init=/nix/store/xxx-nixos/init quiet").unwrap(),
-+            PathBuf::from("/nix/store/xxx-nixos/init")
-+        );
-+    }
-+
-+    #[test]
-+    fn test_extract_init_last_wins() {
-+        assert_eq!(
-+            extract_init("init=/nix/store/xxx-nixos/init init=/bin/sh").unwrap(),
-+            PathBuf::from("/bin/sh")
-+        );
-+    }
-+
-+    #[test]
-+    fn test_extract_init_missing() {
-+        assert!(extract_init("root=fstab quiet").is_err());
-+    }
- }
+         X86_AMD_PLATFORM_DEVICE = lib.mkIf stdenv.hostPlatform.isx86 yes;
+         X86_PLATFORM_DRIVERS_DELL = lib.mkIf stdenv.hostPlatform.isx86 (whenAtLeast "5.12" yes);
