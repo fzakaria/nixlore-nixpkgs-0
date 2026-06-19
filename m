@@ -1,26 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2026.5.2 -> 2026.11
-Date: Fri, 19 Jun 2026 10:29:33 +0000
-Message-ID: <532953.rc3441852123@nixpkgs.nixlore.dev>
-In-Reply-To: <532953.patch.81a8a7c7f1a6@nixpkgs.nixlore.dev>
-References: <532953@nixpkgs.nixlore.dev> <532953.patch.81a8a7c7f1a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrefly: 1.0.0 -> 1.1.1
+Date: Fri, 19 Jun 2026 10:36:42 +0000
+Message-ID: <532948.rc3441883503@nixpkgs.nixlore.dev>
+In-Reply-To: <532948.patch.60d19609848b@nixpkgs.nixlore.dev>
+References: <532948@nixpkgs.nixlore.dev> <532948.patch.60d19609848b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532953#discussion_r3441852123
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532948#discussion_r3441883503
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
-> @@ -101,6 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.cmakeBool "SLANG_RHI_ENABLE_VULKAN" false)
->      (lib.cmakeBool "SLANG_RHI_ENABLE_METAL" false)
->      (lib.cmakeBool "SLANG_RHI_ENABLE_WGPU" false)
-> +    # DXC (DirectX Compiler) fetches/builds external dependencies at build time;
-> +    # disable it since we don't have it as a proper nixpkgs dependency
-> +    (lib.cmakeBool "SLANG_ENABLE_DXIL" false)
+> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
 
-We actually do have it in nixpkgs, but I'm fine with disabling it for now. The comment should be adjusted though.
-
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/di/directx-shader-compiler/package.nix
+@bew could you please check if it works without this variable now? I think they made it work with stable Rust recently. would be nice to get rid of this if possible
