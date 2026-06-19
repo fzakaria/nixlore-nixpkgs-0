@@ -1,29 +1,27 @@
-From: "jeafleohj" <jeafleohj@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Fri, 19 Jun 2026 05:57:46 +0000
-Message-ID: <532123.c4748897669@nixpkgs.nixlore.dev>
-In-Reply-To: <532123@nixpkgs.nixlore.dev>
-References: <532123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cp2k: 2025.2 -> 2026.1, update tblite, multicharge, dftd4, jonquil
+Date: Fri, 19 Jun 2026 06:58:14 +0000
+Message-ID: <532430.rc3440779107@nixpkgs.nixlore.dev>
+In-Reply-To: <532430.rc3437081267@nixpkgs.nixlore.dev>
+References: <532430@nixpkgs.nixlore.dev> <532430.rc3437081267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4748897669
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430#discussion_r3440779107
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, I was able to build this successfully on a local `aarch64-linux` VM using:
+> diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
+> @@ -26,21 +26,18 @@ assert (
+> [...]
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-dixPCLH5dWkE2/7ghGEXJmX2/g1DN30dB4jX2d7fmio=";
+> +    hash = "sha256-uKjNOIza3/I0oREp88oFESoNqEdumo1AztIjcrVb1O8=";
+>    };
+>  
+>    patches = [
+> -    # Make sure fortran headers are installed directly in /include
+> -    ./fortran-module-dir.patch
 
-```bash
-nix build .#codex --fallback -L
-```
-
-While testing, I ran into a hash mismatch for a cached `openapv` substitute:
-
-```text
-hash mismatch importing path '/nix/store/...-openapv-0.2.1.2'
-```
-
-Using `--fallback` rebuilt `openapv` from source successfully and the build completed afterwards.
-
-I'm not sure whether this is related to the earlier `aarch64-linux` failure reported by `nixpkgs-review-gha`, but I was curious whether this kind of hash mismatch is a known substituter/cache issue or just a transient problem on my side
+No it has been renamed to `build-paths.patch`
