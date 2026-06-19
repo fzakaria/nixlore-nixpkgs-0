@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] licomp-toolkit: init at 0.5.20
-Date: Fri, 19 Jun 2026 16:08:24 +0000
-Message-ID: <529429.merged.1781885304@nixpkgs.nixlore.dev>
-In-Reply-To: <529429@nixpkgs.nixlore.dev>
-References: <529429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writers.writeNginxConfig: fix cross compilation
+Date: Fri, 19 Jun 2026 19:59:03 +0000
+Message-ID: <529278.r4535036352@nixpkgs.nixlore.dev>
+In-Reply-To: <529278@nixpkgs.nixlore.dev>
+References: <529278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529429
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529278#pullrequestreview-4535036352
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec2f8a9b12a0ed030eb29217052bd057806a9ddf.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
