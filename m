@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.0.5 -> 3.0.7
-Date: Fri, 19 Jun 2026 13:16:55 +0000
-Message-ID: <532109.merged.1781875015@nixpkgs.nixlore.dev>
-In-Reply-To: <532109@nixpkgs.nixlore.dev>
-References: <532109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.154.0 -> 1.155.0
+Date: Fri, 19 Jun 2026 13:23:42 +0000
+Message-ID: <532360.r4533165877@nixpkgs.nixlore.dev>
+In-Reply-To: <532360@nixpkgs.nixlore.dev>
+References: <532360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532109
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532360#pullrequestreview-4533165877
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0b8ed4ab9926b9311968585d71c18b93bc248c2.
+Approved.
+
+LGTM. Would merge in a few hours if nothing weird happens on my HS.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
