@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rich-toolkit: 0.17.1 -> 0.20.1
-Date: Fri, 19 Jun 2026 17:16:22 +0000
-Message-ID: <533361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rich-toolkit: 0.17.1 -> 0.20.1
+Date: Fri, 19 Jun 2026 17:16:23 +0000
+Message-ID: <533361.patch.455a02410fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <533361@nixpkgs.nixlore.dev>
+References: <533361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533361/commits/455a02410fb6cd8e926ba92e31309ef07359959f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,52 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/patrick91/rich-toolkit/compare/0.17.1...0.20.1
 
 Changelog: https://github.com/patrick91/rich-toolkit/blob/0.20.1/CHANGELOG.md
-
-relevant for https://github.com/NixOS/nixpkgs/pull/532778
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533361
-base-commit: e388eff3577b4bc95f012dd7ce981cc07dd053a5
+ .../python-modules/rich-toolkit/default.nix     | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich-toolkit/default.nix b/pkgs/development/python-modules/rich-toolkit/default.nix
+index bac82024c583..dfb682351eef 100644
+--- a/pkgs/development/python-modules/rich-toolkit/default.nix
++++ b/pkgs/development/python-modules/rich-toolkit/default.nix
+@@ -17,18 +17,23 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "rich-toolkit";
+-  version = "0.17.1";
++  version = "0.20.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "patrick91";
+     repo = "rich-toolkit";
+-    tag = version;
+-    hash = "sha256-69x760lnMdwrNFUL1g9PBlTRGz34Ur2CHWbJq7PqBmk=";
++    tag = finalAttrs.version;
++    hash = "sha256-XYSksCMCCxO6wzsEEJ6X340iT32hU5n/EikKLZ2m7A0=";
+   };
+ 
++  postPatch = ''
++    # the commit updating the version happens only after tagging
++    sed -i 's/version = ".*"/version = "${finalAttrs.version}"/' pyproject.toml
++  '';
++
+   build-system = [ hatchling ];
+ 
+   dependencies = [
+@@ -46,10 +51,10 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "rich_toolkit" ];
+ 
+   meta = {
+-    changelog = "https://github.com/patrick91/rich-toolkit/releases/tag/${src.tag}";
++    changelog = "https://github.com/patrick91/rich-toolkit/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Rich toolkit for building command-line applications";
+     homepage = "https://github.com/patrick91/rich-toolkit/";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
