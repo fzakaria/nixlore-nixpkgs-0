@@ -1,59 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-image-renderer: 5.7.3 -> 5.8.11
-Date: Fri, 19 Jun 2026 13:13:12 +0000
-Message-ID: <533291.patch.b86f3df2ddd6@nixpkgs.nixlore.dev>
-In-Reply-To: <533291@nixpkgs.nixlore.dev>
-References: <533291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxyauth: fix 404
+Date: Fri, 19 Jun 2026 13:15:30 +0000
+Message-ID: <533247.c4751894110@nixpkgs.nixlore.dev>
+In-Reply-To: <533247@nixpkgs.nixlore.dev>
+References: <533247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533291/commits/b86f3df2ddd6a886f53fb6989159e88deda99905
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533247#issuecomment-4751894110
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.0
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.1
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.2
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.3
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.4
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.5
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.6
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.7
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.8
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.9
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.10
-* https://github.com/grafana/grafana-image-renderer/releases/tag/v5.8.11
----
- pkgs/by-name/gr/grafana-image-renderer/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> I'd like to hear a valid and compelling reason to update this package to a beta version. Why not waiting for the actual 1.0.0 release?
 
-diff --git a/pkgs/by-name/gr/grafana-image-renderer/package.nix b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-index c48f30f86fa1..151889764c33 100644
---- a/pkgs/by-name/gr/grafana-image-renderer/package.nix
-+++ b/pkgs/by-name/gr/grafana-image-renderer/package.nix
-@@ -6,19 +6,19 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grafana-image-renderer";
--  version = "5.7.3";
-+  version = "5.8.11";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "grafana-image-renderer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CrJkBx2BMGlFtqXR174A5CVTH2GIZHTVxxwJjCi68pg=";
-+    hash = "sha256-qNi268XHyKQ2kvT24ovhzUEREaYMXWlGHfcuyRHjRYQ=";
-   };
- 
--  vendorHash = "sha256-3nd0m0PltTiJX5e1tbQ7LSgUmDRXC8nRktOVAIgHOCU=";
-+  vendorHash = "sha256-QiseTdsFOBg3aDYpdmLHfXL9eFll6iJo4wSKwXvdGnM=";
- 
-   postPatch = ''
--    substituteInPlace go.mod --replace-fail 'go 1.26.1' 'go 1.25.7'
-+    substituteInPlace go.mod --replace-fail 'go 1.26.4' 'go 1.26.3'
-   '';
- 
-   subPackages = [ "." ];
+Hi,
+
+No problem is up to 1.0.0.
+
+Best Regards
