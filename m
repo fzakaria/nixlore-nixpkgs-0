@@ -1,52 +1,76 @@
-From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.supervision: init at 0.29.0.post0
-Date: Fri, 19 Jun 2026 05:22:54 +0000
-Message-ID: <533190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pydeprecate: init at 0.9.0
+Date: Fri, 19 Jun 2026 05:22:55 +0000
+Message-ID: <533190.patch.028f415adeb6@nixpkgs.nixlore.dev>
+In-Reply-To: <533190@nixpkgs.nixlore.dev>
+References: <533190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533190/commits/028f415adeb619842f58d90db32de3ce6878ec89
 X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds https://github.com/roboflow/supervision.
-
-A set of easy-to-use utilities for any computer vision project.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533190
-base-commit: fc434cbfd69a8f8f60fbe2cf81bb6a8630d3c0ee
+ .../python-modules/pydeprecate/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydeprecate/default.nix
+
+diff --git a/pkgs/development/python-modules/pydeprecate/default.nix b/pkgs/development/python-modules/pydeprecate/default.nix
+new file mode 100644
+index 000000000000..ed911d6da713
+--- /dev/null
++++ b/pkgs/development/python-modules/pydeprecate/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pydeprecate";
++  version = "0.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Borda";
++    repo = "pyDeprecate";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-M3h5m+MqUYl8902YUqKqPfLpZXF3yQjlXP8f0ehnHds=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [ "deprecate" ];
++
++  meta = {
++    description = "Smoothly deprecate and redirect Python functions/classes with smart warnings and auto-routing";
++    homepage = "https://github.com/Borda/pyDeprecate";
++    changelog = "https://github.com/Borda/pyDeprecate/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ mahyarmirrashed ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b57c874c478..be5d06c9ce56 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13912,6 +13912,8 @@ self: super: with self; {
+ 
+   pydenticon = callPackage ../development/python-modules/pydenticon { };
+ 
++  pydeprecate = callPackage ../development/python-modules/pydeprecate { };
++
+   pydeps = callPackage ../development/python-modules/pydeps { inherit (pkgs) graphviz; };
+ 
+   pydes = callPackage ../development/python-modules/pydes { };
