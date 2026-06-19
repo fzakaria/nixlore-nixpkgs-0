@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdadm: 4.4 -> 4.6
-Date: Fri, 19 Jun 2026 21:20:48 +0000
-Message-ID: <533412.closed.1781904048@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 21:20:49 +0000
+Message-ID: <533412.reopened.1781904049@nixpkgs.nixlore.dev>
 In-Reply-To: <533412@nixpkgs.nixlore.dev>
 References: <533412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
