@@ -1,52 +1,56 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "Denperidge" <cat@denperidge.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filebrowser-quantum: 1.3.3-stable -> 1.4.0-stable
-Date: Fri, 19 Jun 2026 16:37:54 +0000
-Message-ID: <533347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebrowser-quantum: 1.3.3-stable -> 1.4.0-stable
+Date: Fri, 19 Jun 2026 16:37:55 +0000
+Message-ID: <533347.patch.99bfa58adb52@nixpkgs.nixlore.dev>
+In-Reply-To: <533347@nixpkgs.nixlore.dev>
+References: <533347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533347/commits/99bfa58adb52e3bf3147c1f38cb4d13de44024a2
 X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes High & Moderate security vulnerabilities:
-- https://github.com/gtsteffaniak/filebrowser/security/advisories/GHSA-vvp7-h4fj-m28w
-- https://github.com/gtsteffaniak/filebrowser/security/advisories/GHSA-r4v7-6wcg-ghj5
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533347
-base-commit: e5890fdc33188a328e1a685259e29e49c68ab41c
+ pkgs/by-name/fi/filebrowser-quantum/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/fi/filebrowser-quantum/package.nix b/pkgs/by-name/fi/filebrowser-quantum/package.nix
+index 7a1e4580c9c5..a38354409ddd 100644
+--- a/pkgs/by-name/fi/filebrowser-quantum/package.nix
++++ b/pkgs/by-name/fi/filebrowser-quantum/package.nix
+@@ -6,13 +6,13 @@
+ }:
+ 
+ let
+-  version = "1.3.3-stable";
++  version = "1.4.0-stable";
+ 
+   src = fetchFromGitHub {
+     owner = "gtsteffaniak";
+     repo = "filebrowser";
+     tag = "v${version}";
+-    hash = "sha256-Q4TtC5x/nAbeZzICH9R9LBqe/8tbQOFR8vAImhQ5sYM=";
++    hash = "sha256-Ojz1VTtlCFUTodQ66mr0ozLKsx3kUirm79HuFJu33yQ=";
+   };
+ 
+   frontend = buildNpmPackage {
+@@ -20,7 +20,7 @@ let
+     inherit version src;
+ 
+     sourceRoot = "${src.name}/frontend";
+-    npmDepsHash = "sha256-+2CHRhu+cEmA0OvvU8ZKZ7Q5rTUX2KCSXFeVdievoYQ=";
++    npmDepsHash = "sha256-tisZA7v0WsynNxgbww48eERz9+om4w8MW4IMzQIyh+Y=";
+ 
+     buildPhase = ''
+       runHook preBuild
+@@ -47,7 +47,7 @@ buildGoModule {
+ 
+   sourceRoot = "${src.name}/backend";
+ 
+-  vendorHash = "sha256-Fq5FqsZ4m5j+UIn1RsElhNUb4guwI9wo48SjQdvESRU=";
++  vendorHash = "sha256-WvilFCwTGXecsD/afUpLL6TrGzr/cgkQeltCKKDc4AI=";
+ 
+   preBuild = ''
+     mkdir -p http/embed
