@@ -1,13 +1,13 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Fri, 19 Jun 2026 11:58:06 +0000
-Message-ID: <531887.rc3442310813@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 12:01:22 +0000
+Message-ID: <531887.rc3442325800@nixpkgs.nixlore.dev>
 In-Reply-To: <531887.rc3442042171@nixpkgs.nixlore.dev>
 References: <531887@nixpkgs.nixlore.dev> <531887.rc3442042171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3442310813
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3442325800
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  preBuild = ''
 > +    rm .env.development
 
-It isn't when building in dev mode, so I'd actually keep this.
+We never build in dev mode though.
+But ok, can keep it, doesn't matter.
