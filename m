@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaway: 0.63.15 -> 0.63.17
-Date: Fri, 19 Jun 2026 07:30:15 +0000
-Message-ID: <533032.r4530922670@nixpkgs.nixlore.dev>
-In-Reply-To: <533032@nixpkgs.nixlore.dev>
-References: <533032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.95.5 -> 3.95.6
+Date: Fri, 19 Jun 2026 07:30:44 +0000
+Message-ID: <533008.r4530925830@nixpkgs.nixlore.dev>
+In-Reply-To: <533008@nixpkgs.nixlore.dev>
+References: <533008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533032#pullrequestreview-4530922670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533008#pullrequestreview-4530925830
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
