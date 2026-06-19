@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/24] [Backport staging-nixos-25.11] kernel updates for 2026-06-19 (#533298)
-Date: Fri, 19 Jun 2026 12:20:16 +0000
-Message-ID: <533282.patch.240e5964fba9@nixpkgs.nixlore.dev>
-In-Reply-To: <533282@nixpkgs.nixlore.dev>
-References: <533282@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/37] linux_6_18: 6.18.35 -> 6.18.36
+Date: Fri, 19 Jun 2026 12:20:17 +0000
+Message-ID: <533280.patch.41efd6153a57@nixpkgs.nixlore.dev>
+In-Reply-To: <533280@nixpkgs.nixlore.dev>
+References: <533280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282/commits/240e5964fba98f4e1c308a1595b378401397e092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/41efd6153a575a352b4b05c7cfadbf8de3ec0fbd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 240e5964fba98f4e1c308a1595b378401397e092 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 3df6608d0865..17f9082cc4f1 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -30,8 +30,8 @@
+         "lts": true
+     },
+     "6.18": {
+-        "version": "6.18.35",
+-        "hash": "sha256:0dpjprjzc4w44kw49jcgx1ffrm6gxn2gsnsz3hhmw4hr4a9h51pp",
++        "version": "6.18.36",
++        "hash": "sha256:0kn4r43lnd5nb5c298b30030qyaxv05s7k40n9si1j3iyk4qdazv",
+         "lts": true
+     },
+     "7.0": {
