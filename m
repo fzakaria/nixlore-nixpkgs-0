@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yangson: 1.7.6 -> 1.7.8
-Date: Thu, 18 Jun 2026 21:59:50 +0000
-Message-ID: <522297.merged.1781819990@nixpkgs.nixlore.dev>
-In-Reply-To: <522297@nixpkgs.nixlore.dev>
-References: <522297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: 0.0.90 -> 0.8.12
+Date: Fri, 19 Jun 2026 20:19:03 +0000
+Message-ID: <522387.c4754484292@nixpkgs.nixlore.dev>
+In-Reply-To: <522387@nixpkgs.nixlore.dev>
+References: <522387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522297
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522387#issuecomment-4754484292
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04f00933cae72a7bbbdc6cbbc53e0842e48c136b.
+Version [`0.11.3`](https://github.com/github/spec-kit/releases/tag/v0.11.3) is out by now. Could we target it instead :)
