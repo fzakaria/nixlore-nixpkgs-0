@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 26.05 mate desktop fails to render .webp and .avif files in eye-of-mate
-Date: Fri, 19 Jun 2026 16:32:36 +0000
-Message-ID: <532493.c4753301481@nixpkgs.nixlore.dev>
-In-Reply-To: <532493@nixpkgs.nixlore.dev>
-References: <532493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun: 1.18.1 -> 1.19.0
+Date: Fri, 19 Jun 2026 16:33:45 +0000
+Message-ID: <532281.r4534226974@nixpkgs.nixlore.dev>
+In-Reply-To: <532281@nixpkgs.nixlore.dev>
+References: <532281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532493#issuecomment-4753301481
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532281#pullrequestreview-4534226974
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/eye-of-mate-no-webp-nor-avif-file-viewing/78297/2
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
