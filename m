@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcd: 0.25.0 -> 0.26.0
-Date: Fri, 19 Jun 2026 08:13:42 +0000
-Message-ID: <533154.c4749742035@nixpkgs.nixlore.dev>
-In-Reply-To: <533154@nixpkgs.nixlore.dev>
-References: <533154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprshell: 4.10.7 -> 4.10.8
+Date: Fri, 19 Jun 2026 08:13:43 +0000
+Message-ID: <533163.c4749742173@nixpkgs.nixlore.dev>
+In-Reply-To: <533163@nixpkgs.nixlore.dev>
+References: <533163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533154#issuecomment-4749742035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533163#issuecomment-4749742173
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xB10C wants to merge this PR.
+@arminius-smh wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: 0xB10C is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: 0xB10C is a maintainer of all touched packages on the master branch.
+- :white_check_mark: arminius-smh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: arminius-smh is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
