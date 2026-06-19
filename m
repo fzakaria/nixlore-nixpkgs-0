@@ -1,15 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mbarneyjr" <mbarneyjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: 1.30.0 -> 1.30.1
-Date: Fri, 19 Jun 2026 00:07:35 +0000
-Message-ID: <530073.merged.1781827655@nixpkgs.nixlore.dev>
-In-Reply-To: <530073@nixpkgs.nixlore.dev>
-References: <530073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-iam-language-server: init at 0.0.38
+Date: Fri, 19 Jun 2026 03:05:19 +0000
+Message-ID: <530479.rc3440049742@nixpkgs.nixlore.dev>
+In-Reply-To: <530479.rc3439174324@nixpkgs.nixlore.dev>
+References: <530479@nixpkgs.nixlore.dev> <530479.rc3439174324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530479#discussion_r3440049742
+X-GitHub-Login: mbarneyjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c64dc345a19f1573270887cff91e47509a4c994.
+> diff --git a/pkgs/by-name/aw/aws-iam-language-server/package.nix b/pkgs/by-name/aw/aws-iam-language-server/package.nix
+> @@ -0,0 +1,42 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage rec {
+
+Gotcha, updated to use `finalAttrs`
