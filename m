@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-groq: 1.1.2 -> 1.1.3
-Date: Fri, 19 Jun 2026 11:26:59 +0000
-Message-ID: <533269.patch.67d4a04789c4@nixpkgs.nixlore.dev>
-In-Reply-To: <533269@nixpkgs.nixlore.dev>
-References: <533269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.mdit-py-plugins: 0.5.0 -> 0.6.1
+Date: Fri, 19 Jun 2026 11:28:12 +0000
+Message-ID: <533270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533269/commits/67d4a04789c422e90d1615dd4524f03aa496bf40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533270
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-groq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes a Markdown parsing bug in MyST that I keep having.
 
-diff --git a/pkgs/development/python-modules/langchain-groq/default.nix b/pkgs/development/python-modules/langchain-groq/default.nix
-index d333d139dae2..b87d5578c6e5 100644
---- a/pkgs/development/python-modules/langchain-groq/default.nix
-+++ b/pkgs/development/python-modules/langchain-groq/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-groq";
--  version = "1.1.2";
-+  version = "1.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-groq==${version}";
--    hash = "sha256-OS9i4o8UhEmRFgZEKB5owWx2hJuVBRV5XvQLCQnBi9g=";
-+    hash = "sha256-RwwlEL3P/6+Yf1bM5ALGxhUXG0C1XPlf0OQMcft4o4U=";
-   };
- 
-   sourceRoot = "${src.name}/libs/partners/groq";
+- https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.6.0
+- https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.6.1
+
+Also upgraded markdown-it-py to 4.2.0 to pass the tests.
+
+- https://github.com/executablebooks/markdown-it-py/releases/tag/v4.1.0
+- https://github.com/executablebooks/markdown-it-py/releases/tag/v4.2.0
+
+Lots of packages using MyST for documentation, so I'm targeting staging.
+There doesn't seem to be any breaking changes, so this can be backported.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533270
+base-commit: b7d7ea22be7c9d5737e430d1a29553cde9ab4037
