@@ -1,15 +1,15 @@
 From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openocd-rp2040: move override to pkgs/by-name
-Date: Fri, 19 Jun 2026 18:42:30 +0000
-Message-ID: <533345.c4753975583@nixpkgs.nixlore.dev>
-In-Reply-To: <533345@nixpkgs.nixlore.dev>
-References: <533345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interval-tree: init at 3.1.1
+Date: Fri, 19 Jun 2026 18:43:34 +0000
+Message-ID: <533356.c4753980763@nixpkgs.nixlore.dev>
+In-Reply-To: <533356@nixpkgs.nixlore.dev>
+References: <533356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533345#issuecomment-4753975583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533356#issuecomment-4753980763
 X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood, I'll make two of them in the future :)
+@chocoblocko9 Looking at nix-vet kicking for leaving out strictDeps, I'd say we put it back in :D
