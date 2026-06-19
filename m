@@ -1,33 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/37] linux_7_0: 7.0.12 -> 7.0.13
+Subject: [PATCH 27/28] [Backport staging-nixos-26.05] kernel updates for 2026-06-19 (#533297)
 Date: Fri, 19 Jun 2026 12:20:16 +0000
-Message-ID: <533280.patch.c72e58ac6aa4@nixpkgs.nixlore.dev>
-In-Reply-To: <533280@nixpkgs.nixlore.dev>
-References: <533280@nixpkgs.nixlore.dev>
+Message-ID: <533281.patch.99e622afacec@nixpkgs.nixlore.dev>
+In-Reply-To: <533281@nixpkgs.nixlore.dev>
+References: <533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/c72e58ac6aa49f22c5e3197f0a324de4fb2d4907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533281/commits/99e622afaceca1e0b8e1433cc9a6e3ec5b2c1398
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index c0d8bb819a44..3df6608d0865 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": true
-     },
-     "7.0": {
--        "version": "7.0.12",
--        "hash": "sha256:1nk5lans9qg1avmmcwyadfps43d3hyjz9a5gjyvsc77w3sjckvap",
-+        "version": "7.0.13",
-+        "hash": "sha256:04wrz38ldls7pv1yxa1m7p2hqn1731l93xnz93fs7b0nyz8fv09w",
-         "lts": false
-     },
-     "7.1": {
+[nixlore: commit 99e622afaceca1e0b8e1433cc9a6e3ec5b2c1398 is a merge and has no patch of its own.]
