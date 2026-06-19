@@ -1,50 +1,24 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-signal: 26.05 -> 26.06
-Date: Fri, 19 Jun 2026 13:31:05 +0000
-Message-ID: <533300.patch.56fc3320858e@nixpkgs.nixlore.dev>
-In-Reply-To: <533300@nixpkgs.nixlore.dev>
-References: <533300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nextcloudPackages: update
+Date: Fri, 19 Jun 2026 13:31:26 +0000
+Message-ID: <533301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533300/commits/56fc3320858e3ac053efef1a798903811aa8422c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533301
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ba105ac2e2baaf7f9657cd4883c651a6e6bc3c4)
----
- pkgs/by-name/ma/mautrix-signal/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #533292.
 
-diff --git a/pkgs/by-name/ma/mautrix-signal/package.nix b/pkgs/by-name/ma/mautrix-signal/package.nix
-index c0c7e9978038..a5aa11b57755 100644
---- a/pkgs/by-name/ma/mautrix-signal/package.nix
-+++ b/pkgs/by-name/ma/mautrix-signal/package.nix
-@@ -20,14 +20,14 @@ let
- in
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "26.05";
--  tag = "v0.2605.0";
-+  version = "26.06";
-+  tag = "v0.2606.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     inherit tag;
--    hash = "sha256-IGDVfauU+zRbwEN6FdI9t5TjnKAm22NsuxiUiDPhK2Q=";
-+    hash = "sha256-DSOf6kyNcsknwKM77vUQs6pWX8hMo4mU9dOGai62QR0=";
-   };
- 
-   buildInputs =
-@@ -46,7 +46,7 @@ buildGoModule rec {
-     CGO_LDFLAGS = toString [ cppStdLib ];
-   };
- 
--  vendorHash = "sha256-Njl4kwhx+vlqQI8CeA8gfanEKClvMefoM3Sy3UUYllc=";
-+  vendorHash = "sha256-e9Et97QEn12kkiqrQTaDtwECLhwvxwDUF6IcWoL/+Mg=";
- 
-   ldflags = [
-     "-X"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533301
+base-commit: eac0bfd25014817d0dca9e6a6dcc028d887cc0e5
