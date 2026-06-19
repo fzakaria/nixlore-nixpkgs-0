@@ -1,106 +1,50 @@
-From: "Pavel Borzenkov" <pavel@borzenkov.net>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qman: init at 1.5.1
-Date: Fri, 19 Jun 2026 15:30:15 +0000
-Message-ID: <533327.patch.ec1fbd022c09@nixpkgs.nixlore.dev>
-In-Reply-To: <533327@nixpkgs.nixlore.dev>
-References: <533327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpat: init at 1.4.2
+Date: Fri, 19 Jun 2026 15:33:53 +0000
+Message-ID: <533328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533327/commits/ec1fbd022c09abdc6c5e1ee89df040ade2c66a37
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533328
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/plp13/qman
+Adds [cpat](https://sourceforge.net/projects/cpat/) which is a terminal games consisiting of many card games like freecell, spider, etc.
 
-Assisted-by: nix-init
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/qm/qman/package.nix | 78 ++++++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/qm/qman/package.nix
-
-diff --git a/pkgs/by-name/qm/qman/package.nix b/pkgs/by-name/qm/qman/package.nix
-new file mode 100644
-index 000000000000..dc3c90618df1
---- /dev/null
-+++ b/pkgs/by-name/qm/qman/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  runtimeShell,
-+  man-db,
-+  groff,
-+  xdg-utils,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  cmake,
-+  python3Packages,
-+  ncurses,
-+  zlib,
-+  bzip2,
-+  xz,
-+  cunit,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "qman";
-+  version = "1.5.1";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "plp13";
-+    repo = "qman";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-z3ILbbwcCYZT8qabVaGnMCyZRag8djEI32i6G7cLL2A=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/qman_tests_list.sh \
-+      --replace-fail "/usr/bin/env bash" ${runtimeShell}
-+    substituteInPlace src/config_def.py \
-+      --replace-fail "/usr/bin/man" ${man-db}/bin/man \
-+      --replace-fail "/usr/bin/groff" ${groff}/bin/groff \
-+      --replace-fail "/usr/bin/whatis" ${man-db}/bin/whatis \
-+      --replace-fail "/usr/bin/apropos" ${man-db}/bin/apropos \
-+      --replace-fail "/usr/bin/xdg-open" ${xdg-utils}/bin/xdg-open \
-+      --replace-fail "/usr/bin/xdg-email" ${xdg-utils}/bin/xdg-email
-+  '';
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    cmake
-+    python3Packages.cogapp
-+  ];
-+
-+  buildInputs = [
-+    ncurses
-+    zlib
-+    bzip2
-+    xz
-+    cunit
-+  ];
-+
-+  mesonFlags = [
-+    "-Dconfigdir=${placeholder "out"}/etc/xdg/qman"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A more modern man page viewer for our terminals";
-+    homepage = "https://github.com/plp13/qman";
-+    changelog = "https://github.com/plp13/qman/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ pborzenkov ];
-+    mainProgram = "qman";
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/533328
+base-commit: 27a095f67af9e65004b514ea1151e5db95bddea1
