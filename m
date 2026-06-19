@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.154.0 -> 1.155.0
-Date: Fri, 19 Jun 2026 15:23:58 +0000
-Message-ID: <533321.merged.1781882638@nixpkgs.nixlore.dev>
-In-Reply-To: <533321@nixpkgs.nixlore.dev>
-References: <533321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_skim:_4.0.0_=E2=86=92_?= =?utf-8?q?4.7.0?=
+Date: Fri, 19 Jun 2026 15:25:21 +0000
+Message-ID: <533129.merged.1781882721@nixpkgs.nixlore.dev>
+In-Reply-To: <533129@nixpkgs.nixlore.dev>
+References: <533129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533321
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533129
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 874eaf1a3c65e93e5ff21f8c1221da6dd85c2c31.
+Merged into release-26.05 as 670e747abbe7c31b18052a9bd34f79168b9a5311.
