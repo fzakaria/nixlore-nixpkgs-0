@@ -1,137 +1,117 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/19] python3Packages.jupyterlab-git-core: 0.54.0 -> 0.54.1
-Date: Fri, 19 Jun 2026 02:57:04 +0000
-Message-ID: <533165.patch.691bd18e958f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/19] python3Packages.plumbum: cleanup, fix build on darwin
+Date: Fri, 19 Jun 2026 02:57:05 +0000
+Message-ID: <533165.patch.d9c14c8ca1be@nixpkgs.nixlore.dev>
 In-Reply-To: <533165@nixpkgs.nixlore.dev>
 References: <533165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/691bd18e958fbf30cab0494adad9e7e86e306312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/d9c14c8ca1be6ead227633ebfd9e0b2398307010
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyterlab/jupyterlab-git/compare/v0.54.0...v0.54.1
-
-Changelog: https://github.com/jupyterlab/jupyterlab-git/blob/v0.54.1/CHANGELOG.md
 ---
- .../jupyterlab-git-core/default.nix           | 60 +++++++++++--------
- 1 file changed, 36 insertions(+), 24 deletions(-)
+ .../python-modules/plumbum/default.nix        | 41 +++++++++++++------
+ 1 file changed, 29 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git-core/default.nix b/pkgs/development/python-modules/jupyterlab-git-core/default.nix
-index 087b6e42e175..9f51b0a75638 100644
---- a/pkgs/development/python-modules/jupyterlab-git-core/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-git-core/default.nix
-@@ -2,57 +2,68 @@
+diff --git a/pkgs/development/python-modules/plumbum/default.nix b/pkgs/development/python-modules/plumbum/default.nix
+index fdf6d39e90a2..bee67df674b3 100644
+--- a/pkgs/development/python-modules/plumbum/default.nix
++++ b/pkgs/development/python-modules/plumbum/default.nix
+@@ -1,13 +1,23 @@
+ {
    lib,
++  stdenv,
    buildPythonPackage,
    fetchFromGitHub,
--  git,
--  nodejs,
--  writableTmpDirAsHomeHook,
--  yarn-berry_3,
--  anyio,
+   fetchpatch,
 +
 +  # build-system
-   hatch-jupyter-builder,
-   hatch-nodejs-version,
+   hatch-vcs,
    hatchling,
-   jupyterlab,
--  nbdime,
-+
-+  # nativeBuildInputs
-+  nodejs,
-+  yarn-berry_3,
 +
 +  # dependencies
-+  anyio,
-   nbformat,
-   packaging,
-   pexpect,
-+  traitlets,
++  typing-extensions,
 +
-+  # propagatedBuildInputs
-+  git,
++  # optional-dependencies
++  paramiko,
 +
 +  # tests
-+  nbdime,
+   mount,
+   openssh,
+-  paramiko,
+   ps,
+   psutil,
    pytest-asyncio,
+@@ -15,18 +25,19 @@
+   pytest-mock,
+   pytest-timeout,
    pytestCheckHook,
--  traitlets,
+-  typing-extensions,
 +  writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "jupyterlab-git-core";
--  version = "0.54.0";
-+  version = "0.54.1";
+   pname = "plumbum";
+   version = "2.0.2";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "jupyterlab";
-     repo = "jupyterlab-git";
+     owner = "tomerfiliba";
+     repo = "plumbum";
 -    tag = "v${version}";
--    hash = "sha256-oTXvugfBay2cmRDu4yo6eFm3qGal3wgxc83dFeKs5Gw=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-huVsVpMgsSrrIvsu4dvmbOoRxGDlM2rkBy6hsZSw1as=";
+     hash = "sha256-i99HpT/QuF9JwX92IwwOqpEVUc/1k39E7N9v9TZ4Qvg=";
    };
  
-+  build-system = [
-+    hatch-jupyter-builder
-+    hatch-nodejs-version
-+    hatchling
-+    jupyterlab
-+  ];
-+
-   nativeBuildInputs = [
-     nodejs
-     yarn-berry_3.yarnBerryConfigHook
+@@ -38,9 +49,18 @@ buildPythonPackage rec {
+     })
    ];
  
-   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
--    inherit src;
--    hash = "sha256-gJvrR/4Ov9jHjhPtlqYe9ZfMYOd2WtGQdbDGv/JikJA=";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-+Dz3qQcSYDiuFsOKbmRmdFE4LCGXVL4jkusH+IfU28E=";
-   };
- 
-   preBuild = ''
-     cd packages/core
-   '';
- 
--  build-system = [
--    hatch-jupyter-builder
--    hatch-nodejs-version
++  postPatch =
++    # `ps` on Darwin reports negative UIDs (`nobody` is -2), which the parser rejects
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace plumbum/lib.py \
++        --replace-fail \
++          'r"\s*(\d+)\s+(\d+)"' \
++          'r"\s*(\d+)\s+(-?\d+)"'
++    '';
++
+   build-system = [
 -    hatchling
--    jupyterlab
--  ];
--
-   dependencies = [
-     anyio
-     nbformat
-@@ -77,8 +88,9 @@ buildPythonPackage rec {
-         src/__tests__/test-components/NotebookDiff.spec.tsx \
-         src/__tests__/test-components/PlainTextDiff.spec.tsx
-     )
--
--    # Upstream's Core tests import the sibling server package from the workspace.
-+  ''
-+  # Upstream's Core tests import the sibling server package from the workspace.
-+  + ''
-     export PYTHONPATH="$PWD/../jupyterlab''${PYTHONPATH:+:$PYTHONPATH}"
-   '';
+     hatch-vcs
++    hatchling
+   ];
  
-@@ -89,8 +101,8 @@ buildPythonPackage rec {
+   dependencies = [
+@@ -61,12 +81,9 @@ buildPythonPackage rec {
+     pytest-mock
+     pytest-timeout
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
+-
+-  preCheck = ''
+-    export HOME=$TMP
+-  '';
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+ 
+   pytestFlags = [
+     # broken in nix env
+@@ -75,9 +92,9 @@ buildPythonPackage rec {
+ 
    meta = {
-     description = "Core package for the JupyterLab Git extension";
-     homepage = "https://github.com/jupyterlab/jupyterlab-git";
--    changelog = "https://github.com/jupyterlab/jupyterlab-git/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/jupyterlab/jupyterlab-git/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ chiroptical ];
+     description = "Module Shell Combinators";
+-    changelog = "https://github.com/tomerfiliba/plumbum/releases/tag/v${version}";
++    changelog = "https://github.com/tomerfiliba/plumbum/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/tomerfiliba/plumbum";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ yajo ];
    };
 -}
 +})
