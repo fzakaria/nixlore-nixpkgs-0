@@ -1,90 +1,52 @@
-From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-instafix: remove package
+Subject: [PATCH 0/1] python3Packages.zigpy-zboss: 2.0.1 -> 2.0.3
 Date: Fri, 19 Jun 2026 03:31:32 +0000
-Message-ID: <533171.patch.d5fe71ffc2d7@nixpkgs.nixlore.dev>
-In-Reply-To: <533171@nixpkgs.nixlore.dev>
-References: <533171@nixpkgs.nixlore.dev>
+Message-ID: <533172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533171/commits/d5fe71ffc2d722f80ef89999780fd8ea34a9011b
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems unmaintained. One alternative is git-absorb and I've heard that
-lazygit has a similar feature but haven't tried that yet.
----
- pkgs/by-name/gi/git-instafix/package.nix | 50 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 2 files changed, 1 insertion(+), 50 deletions(-)
- delete mode 100644 pkgs/by-name/gi/git-instafix/package.nix
+Diff: https://github.com/kardia-as/zigpy-zboss/compare/v2.0.1...v2.0.3
 
-diff --git a/pkgs/by-name/gi/git-instafix/package.nix b/pkgs/by-name/gi/git-instafix/package.nix
-deleted file mode 100644
-index 410e349fa4fa..000000000000
---- a/pkgs/by-name/gi/git-instafix/package.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{
--  gitMinimal,
--  lib,
--  libgit2,
--  oniguruma,
--  pkg-config,
--  rustPlatform,
--  stdenv,
--  fetchFromGitHub,
--}:
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "git-instafix";
--  version = "0.2.7";
--
--  src = fetchFromGitHub {
--    owner = "quodlibetor";
--    repo = "git-instafix";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-Uz+KQ8cQT3v97EtmbAv2II30dUrFD0hMo/GhnqcdBOs=";
--  };
--
--  cargoHash = "sha256-B0XTk0KxA60AuaS6eO3zF/eA/cTcLwA31ipG4VjvO8Q=";
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs = [
--    libgit2
--    oniguruma
--  ];
--
--  nativeCheckInputs = [ gitMinimal ];
--
--  env.RUSTONIG_SYSTEM_LIBONIG = true;
--
--  meta = {
--    description = "Quickly fix up an old commit using your currently-staged changes";
--    mainProgram = "git-instafix";
--    homepage = "https://github.com/quodlibetor/git-instafix";
--    changelog = "https://github.com/quodlibetor/git-instafix/releases/tag/v${finalAttrs.version}";
--    license = with lib.licenses; [
--      mit
--      asl20
--    ];
--    maintainers = with lib.maintainers; [
--      mightyiam
--      quodlibetor
--    ];
--    broken = stdenv.hostPlatform.isDarwin;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6845ce9ff612..75691260b6f5 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -900,6 +900,7 @@ mapAliases {
-   gimp3 = gimp; # Added 2025-10-03
-   gimp3-with-plugins = gimp-with-plugins; # Added 2025-10-03
-   gimp3Plugins = gimpPlugins; # Added 2025-10-03
-+  git-instafix = throw "git-instafix has been removed, as it is unmaintained upstream"; # Added 2026-06-19
-   gitAndTools = throw "gitAndTools has been removed, as the packages are now available at the top level"; # Converted to throw 2025-10-26
-   gitfs = throw "'gitfs' has been removed, as it is broken and unmaintained upstream"; # Added 2026-05-22
-   gitversion = throw "'gitversion' has been removed because it produced a broken build and was unmaintained"; # Added 2025-08-30
+Changelog: https://github.com/kardia-as/zigpy-zboss/releases/tag/v2.0.3
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533172
+base-commit: 47e430774bd383ef1057cb9f8a4c9a58f8dfaf8a
