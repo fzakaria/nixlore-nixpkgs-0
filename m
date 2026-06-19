@@ -1,40 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] linux/generate-config: disallow conflicting answers on choice questions
-Date: Fri, 19 Jun 2026 12:19:58 +0000
-Message-ID: <533282.patch.9a2b6c9e86de@nixpkgs.nixlore.dev>
-In-Reply-To: <533282@nixpkgs.nixlore.dev>
-References: <533282@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] strace: 7.0 -> 7.1 (#532086)
+Date: Fri, 19 Jun 2026 12:19:59 +0000
+Message-ID: <533280.patch.d910bed4655b@nixpkgs.nixlore.dev>
+In-Reply-To: <533280@nixpkgs.nixlore.dev>
+References: <533280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282/commits/9a2b6c9e86de696fe9cc8d545cd63c60bfff18eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/d910bed4655b7bc4435f15072e9fe065f54805a5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are order dependent and also wrong and bad and no.
-
-(cherry picked from commit 09476e6bdd0d7327d7b41e683a3ee7520ce05346)
----
- pkgs/os-specific/linux/kernel/generate-config.pl | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
-index 57d3ab739cb6..18d1f2150562 100644
---- a/pkgs/os-specific/linux/kernel/generate-config.pl
-+++ b/pkgs/os-specific/linux/kernel/generate-config.pl
-@@ -100,7 +100,13 @@ sub runConfig {
-             elsif ($line =~ /choice\[(.*)\]: ###$/) {
-                 my $answer = "";
-                 foreach my $name (keys %choices) {
--                    $answer = $choices{$name} if ($answers{$name} || "") eq "y";
-+                    if (($answers{$name} || "") eq "y") {
-+                        if ($answer eq "") {
-+                            $answer = $choices{$name};
-+                        } else {
-+                            die "conflicting answers!"
-+                        }
-+                    }
-                 }
-                 print STDERR "CHOICE: $1, ANSWER: $answer\n" if $debug;
-                 print OUT "$answer\n" if $1 =~ /-/;
+[nixlore: commit d910bed4655b7bc4435f15072e9fe065f54805a5 is a merge and has no patch of its own.]
