@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrun: 1.18.1 -> 1.19.0
-Date: Fri, 19 Jun 2026 16:39:15 +0000
-Message-ID: <532281.merged.1781887155@nixpkgs.nixlore.dev>
-In-Reply-To: <532281@nixpkgs.nixlore.dev>
-References: <532281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bkyml: drop
+Date: Fri, 19 Jun 2026 16:56:41 +0000
+Message-ID: <532352.r4534320767@nixpkgs.nixlore.dev>
+In-Reply-To: <532352@nixpkgs.nixlore.dev>
+References: <532352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532281
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532352#pullrequestreview-4534320767
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bed2d2f31c2681e30c36b1975c3706fb41f885b.
+Approved.
+
+Reviewed-by: matshch <matshch@users.noreply.github.com>
