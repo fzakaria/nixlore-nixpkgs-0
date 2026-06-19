@@ -1,15 +1,269 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
-Date: Fri, 19 Jun 2026 22:10:48 +0000
-Message-ID: <533439.reopened.1781907048@nixpkgs.nixlore.dev>
-In-Reply-To: <533439@nixpkgs.nixlore.dev>
-References: <533439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2026-06-19
+Date: Fri, 19 Jun 2026 22:16:03 +0000
+Message-ID: <533432.c4755057926@nixpkgs.nixlore.dev>
+In-Reply-To: <533432@nixpkgs.nixlore.dev>
+References: <533432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533432#issuecomment-4755057926
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533432 --package vimPlugins.mini-clue --package vimPlugins.mini-input --package vimPlugins.mini-statusline --package vimPlugins.claudecode-nvim --package vimPlugins.mini-basics --package vimPlugins.mini-snippets --package vimPlugins.mini-icons --package vimPlugins.vim-spirv --package vimPlugins.mini-hipatterns --package vimPlugins.mini-completion --package vimPlugins.jedi-vim --package vimPlugins.mini-jump2d --package vimPlugins.searchbox-nvim --package vimPlugins.neotest-rspec --package vimPlugins.mini-bracketed --package vimPlugins.mini-sessions --package vimPlugins.mini-hues --package vimPlugins.base16-nvim --package vimPlugins.mini-git --package vimPlugins.mini-deps --package vimPlugins.mini-pairs --package vimPlugins.mini-starter --package vimPlugins.jj-nvim --package vimPlugins.mini-cmdline --package vimPlugins.mini-pick --package vimPlugins.cmake-tools-nvim --package vimPlugins.mini-indentscope --package vimPlugins.mini-animate --package vimPlugins.render-markdown-nvim --package vimPlugins.mini-base16 --package vimPlugins.mini-keymap --package vimPlugins.mini-splitjoin --package vimPlugins.opencode-nvim --package vimPlugins.guh-nvim --package vimPlugins.mini-cursorword --package vimPlugins.nvim-numbertoggle --package vimPlugins.mini-fuzzy --package vimPlugins.neogit --package vimPlugins.mini-nvim --package vimPlugins.tinted-vim --package vimPlugins.mini-colors --package vimPlugins.mini-visits --package vimPlugins.mini-extra --package vimPlugins.easy-dotnet-nvim --package vimPlugins.nvim-highlite --package vimPlugins.scnvim --package vimPlugins.CopilotChat-nvim --package vimPlugins.mini-doc --package vimPlugins.mini-tabline --package vimPlugins.smart-splits-nvim --package vimPlugins.vim-dadbod-ui --package vimPlugins.mini-jump --package vimPlugins.nvim-cokeline --package vimPlugins.bitbake --package vimPlugins.astrotheme --package vimPlugins.ddc-source-file --package vimPlugins.coc-nvim --package vimPlugins.tinted-nvim --package vimPlugins.roslyn-nvim --package vimPlugins.mini-diff --package vimPlugins.mini-ai --package vimPlugins.nvim-lint --package vimPlugins.SchemaStore-nvim --package vimPlugins.flatten-nvim --package vimPlugins.mini-map --package vimPlugins.mini-operators --package vimPlugins.octo-nvim --package vimPlugins.mini-files --package vimPlugins.mini-move --package vimPlugins.mini-notify --package vimPlugins.mini-surround --package vimPlugins.coq_nvim --package vimPlugins.mini-misc --package vimPlugins.mini-align --package vimPlugins.neoconf-nvim --package vimPlugins.project-nvim --package vimPlugins.mini-comment`
+Commit: `1d7fdcead1318a2a4df003de0da23e2b75ab0bca`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 77 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.bitbake
+- vimPlugins.claudecode-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.coc-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.astrotheme
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.guh-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.jj-nvim
+- vimPlugins.mini-ai
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.mini-align
+- vimPlugins.mini-animate
+- vimPlugins.mini-base16
+- vimPlugins.mini-basics
+- vimPlugins.mini-bracketed
+- vimPlugins.ddc-source-file
+- vimPlugins.mini-cmdline
+- vimPlugins.mini-colors
+- vimPlugins.mini-clue
+- vimPlugins.mini-comment
+- vimPlugins.mini-completion
+- vimPlugins.mini-cursorword
+- vimPlugins.mini-diff
+- vimPlugins.mini-deps
+- vimPlugins.mini-doc
+- vimPlugins.mini-extra
+- vimPlugins.mini-fuzzy
+- vimPlugins.mini-files
+- vimPlugins.mini-hipatterns
+- vimPlugins.mini-git
+- vimPlugins.mini-hues
+- vimPlugins.mini-icons
+- vimPlugins.mini-input
+- vimPlugins.mini-indentscope
+- vimPlugins.mini-jump
+- vimPlugins.mini-jump2d
+- vimPlugins.mini-keymap
+- vimPlugins.mini-misc
+- vimPlugins.mini-move
+- vimPlugins.mini-notify
+- vimPlugins.mini-nvim
+- vimPlugins.mini-map
+- vimPlugins.mini-pairs
+- vimPlugins.mini-pick
+- vimPlugins.mini-sessions
+- vimPlugins.mini-operators
+- vimPlugins.mini-snippets
+- vimPlugins.mini-splitjoin
+- vimPlugins.mini-starter
+- vimPlugins.mini-statusline
+- vimPlugins.mini-surround
+- vimPlugins.mini-tabline
+- vimPlugins.mini-visits
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-numbertoggle
+- vimPlugins.neotest-rspec
+- vimPlugins.project-nvim
+- vimPlugins.opencode-nvim
+- vimPlugins.render-markdown-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.scnvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.searchbox-nvim
+- vimPlugins.vim-spirv
+- vimPlugins.octo-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 77 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.base16-nvim
+- vimPlugins.bitbake
+- vimPlugins.claudecode-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.coc-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.ddc-source-file
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.guh-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.jj-nvim
+- vimPlugins.mini-ai
+- vimPlugins.mini-align
+- vimPlugins.mini-animate
+- vimPlugins.mini-base16
+- vimPlugins.mini-basics
+- vimPlugins.mini-bracketed
+- vimPlugins.mini-clue
+- vimPlugins.mini-cmdline
+- vimPlugins.mini-colors
+- vimPlugins.mini-comment
+- vimPlugins.mini-completion
+- vimPlugins.mini-cursorword
+- vimPlugins.mini-deps
+- vimPlugins.mini-diff
+- vimPlugins.mini-doc
+- vimPlugins.mini-extra
+- vimPlugins.mini-files
+- vimPlugins.mini-fuzzy
+- vimPlugins.mini-git
+- vimPlugins.mini-hipatterns
+- vimPlugins.mini-hues
+- vimPlugins.mini-icons
+- vimPlugins.mini-indentscope
+- vimPlugins.mini-input
+- vimPlugins.mini-jump
+- vimPlugins.mini-jump2d
+- vimPlugins.mini-keymap
+- vimPlugins.mini-map
+- vimPlugins.mini-misc
+- vimPlugins.mini-move
+- vimPlugins.mini-notify
+- vimPlugins.mini-nvim
+- vimPlugins.mini-operators
+- vimPlugins.mini-pairs
+- vimPlugins.mini-pick
+- vimPlugins.mini-sessions
+- vimPlugins.mini-snippets
+- vimPlugins.mini-splitjoin
+- vimPlugins.mini-starter
+- vimPlugins.mini-statusline
+- vimPlugins.mini-surround
+- vimPlugins.mini-tabline
+- vimPlugins.mini-visits
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-numbertoggle
+- vimPlugins.octo-nvim
+- vimPlugins.astrotheme
+- vimPlugins.opencode-nvim
+- vimPlugins.render-markdown-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.scnvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.project-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.vim-spirv
+- vimPlugins.vim-dadbod-ui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 77 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.astrotheme
+- vimPlugins.base16-nvim
+- vimPlugins.bitbake
+- vimPlugins.claudecode-nvim
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.coc-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.ddc-source-file
+- vimPlugins.flatten-nvim
+- vimPlugins.guh-nvim
+- vimPlugins.jedi-vim
+- vimPlugins.jj-nvim
+- vimPlugins.mini-ai
+- vimPlugins.mini-align
+- vimPlugins.mini-animate
+- vimPlugins.mini-base16
+- vimPlugins.mini-basics
+- vimPlugins.mini-bracketed
+- vimPlugins.mini-clue
+- vimPlugins.mini-cmdline
+- vimPlugins.mini-colors
+- vimPlugins.mini-comment
+- vimPlugins.mini-completion
+- vimPlugins.mini-cursorword
+- vimPlugins.mini-deps
+- vimPlugins.mini-diff
+- vimPlugins.mini-doc
+- vimPlugins.mini-extra
+- vimPlugins.mini-files
+- vimPlugins.mini-fuzzy
+- vimPlugins.mini-git
+- vimPlugins.mini-hipatterns
+- vimPlugins.mini-hues
+- vimPlugins.mini-icons
+- vimPlugins.mini-indentscope
+- vimPlugins.mini-input
+- vimPlugins.mini-jump
+- vimPlugins.mini-jump2d
+- vimPlugins.mini-keymap
+- vimPlugins.mini-map
+- vimPlugins.mini-misc
+- vimPlugins.mini-move
+- vimPlugins.mini-notify
+- vimPlugins.mini-nvim
+- vimPlugins.mini-operators
+- vimPlugins.mini-pairs
+- vimPlugins.mini-pick
+- vimPlugins.mini-sessions
+- vimPlugins.mini-snippets
+- vimPlugins.mini-splitjoin
+- vimPlugins.mini-starter
+- vimPlugins.mini-statusline
+- vimPlugins.mini-surround
+- vimPlugins.mini-tabline
+- vimPlugins.mini-visits
+- vimPlugins.neoconf-nvim
+- vimPlugins.neogit
+- vimPlugins.neotest-rspec
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-numbertoggle
+- vimPlugins.octo-nvim
+- vimPlugins.opencode-nvim
+- vimPlugins.project-nvim
+- vimPlugins.render-markdown-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.scnvim
+- vimPlugins.searchbox-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.tinted-nvim
+- vimPlugins.tinted-vim
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-spirv
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.easy-dotnet-nvim
