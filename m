@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: add wolfgangwalther as maintainer
-Date: Fri, 19 Jun 2026 18:04:43 +0000
-Message-ID: <533371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: add wolfgangwalther as maintainer
+Date: Fri, 19 Jun 2026 18:04:44 +0000
+Message-ID: <533371.patch.3bd1f17394ed@nixpkgs.nixlore.dev>
+In-Reply-To: <533371@nixpkgs.nixlore.dev>
+References: <533371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533371/commits/3bd1f17394ed34ebe01e0cc715d183fcf1ed389a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533346.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bf957aff6693138b8aa5d2fc36d073d091f9748d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533371
-base-commit: 93a89e2666e67c0840c9ab8d75c6dd529bc020ee
+ pkgs/by-name/li/librewolf-unwrapped/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+index 22f0a83077c9..2dcab94afe52 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+@@ -35,6 +35,7 @@ in
+       hythera
+       mBornand
+       thbemme
++      wolfgangwalther
+     ];
+     platforms = lib.platforms.unix;
+     broken = stdenv.buildPlatform.is32bit;
