@@ -1,59 +1,24 @@
-From: "MatthieuGomes" <matthieu.gomes@ensea.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vscode-extensions.joelkoz.nodeuml: init 2.1.1
-Date: Fri, 19 Jun 2026 15:03:51 +0000
-Message-ID: <533319.patch.85634b3a9c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <533319@nixpkgs.nixlore.dev>
-References: <533319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-synapse-unwrapped: 1.154.0 -> 1.155.0
+Date: Fri, 19 Jun 2026 15:08:12 +0000
+Message-ID: <533320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533319/commits/85634b3a9c7e4d3555a118c9f55736bf325d2ba3
-X-GitHub-Login: MatthieuGomes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../extensions/joelkoz.nodeuml/default.nix    | 20 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
+Bot-based backport to `release-25.11`, triggered by a label in #532360.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 333f1d6e8700..0e57136be805 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2591,6 +2591,8 @@ let
- 
-       jjk.jjk = callPackage ./jjk.jjk { };
- 
-+      joelkoz.nodeuml = callPackage ./joelkoz.nodeuml { };
-+
-       jkillian.custom-local-formatters = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "jkillian";
-diff --git a/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix b/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
-new file mode 100644
-index 000000000000..4306aa607b67
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "nodeuml";
-+    publisher = "joelkoz";
-+    version = "2.1.1";
-+    hash = "sha256-sYVqldGk+eSqm/6gMAdEvWcN6GGn4G8xjkOUxs9fw0c=";
-+  };
-+  meta = {
-+    description = "Create UML class diagrams and generate code with NodeMDA.";
-+    homepage = "https://github.com/joelkoz/NodeUML#readme";
-+    changelog = "https://github.com/joelkoz/NodeUML/blob/master/CHANGELOG.md";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=joelkoz.nodeuml";
-+    license = lib.licenses.mit;
-+  };
-+}
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533320
+base-commit: 68a61bb0f71a75cc7598b3d2d734d459d3fd9c30
