@@ -1,25 +1,27 @@
 From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update patchance 1.1.0 to 1.4.0
-Date: Fri, 19 Jun 2026 00:24:14 +0000
-Message-ID: <533120.rc3439620329@nixpkgs.nixlore.dev>
-In-Reply-To: <533120.rc3439490803@nixpkgs.nixlore.dev>
-References: <533120@nixpkgs.nixlore.dev> <533120.rc3439490803@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 00:24:23 +0000
+Message-ID: <533120.rc3439620685@nixpkgs.nixlore.dev>
+In-Reply-To: <533120.rc3439470252@nixpkgs.nixlore.dev>
+References: <533120@nixpkgs.nixlore.dev> <533120.rc3439470252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120#discussion_r3439620329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533120#discussion_r3439620685
 X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -280,6 +280,10 @@ mapAliases {
->    iotawattpy = ha-iotawattpy; # added 2025-07-06
->    ipython_genutils = throw "'ipython_genutils' has been renamed to/replaced by 'ipython-genutils'"; # Converted to throw 2025-10-29
->    itanium_demangler = throw "'itanium_demangler' has been renamed to/replaced by 'itanium-demangler'"; # Converted to throw 2025-10-29
-> +  jack = jack-client;
-> +  JACK-Client = jack-client;
-> +  jack_client = jack-client;
-> +  jackclient = jack-client;
+> diff --git a/pkgs/by-name/pa/patchance/package.nix b/pkgs/by-name/pa/patchance/package.nix
+> @@ -1,47 +1,85 @@
+> [...]
+>    pname = "patchance";
+> -  version = "1.1.0";
+> +  version = "1.4.0";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/Houston4444/Patchance/releases/download/v${finalAttrs.version}/Patchance-${finalAttrs.version}-source.tar.gz";
+> -    hash = "sha256-wlkEKkPH2C/y7TQicIVycWbtLUdX2hICcUWi7nFN51w=";
+> +    url = "https://github.com/Houston4444/Patchance/releases/download/v${version}/Patchance-${version}-source.tar.gz";
 
 Done
