@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.nicegui: 3.8.0 -> 3.12.1
-Date: Thu, 18 Jun 2026 21:43:02 +0000
-Message-ID: <527966.merged.1781818982@nixpkgs.nixlore.dev>
-In-Reply-To: <527966@nixpkgs.nixlore.dev>
-References: <527966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openexr: Disable more known-broken tests on big-endian
+Date: Fri, 19 Jun 2026 11:52:36 +0000
+Message-ID: <527993.c4751283085@nixpkgs.nixlore.dev>
+In-Reply-To: <527993@nixpkgs.nixlore.dev>
+References: <527993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527966
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527993#issuecomment-4751283085
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6eff314b36cf95ba18c63dc66d2a8fe7779ab90b.
+> we should maybe build against our `openjph` instead of building the vendored one
+
+Yep, but lets do that in another PR.
