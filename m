@@ -1,15 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.14.25 -> 0.15.0
-Date: Fri, 19 Jun 2026 20:14:23 +0000
-Message-ID: <533243.merged.1781900063@nixpkgs.nixlore.dev>
-In-Reply-To: <533243@nixpkgs.nixlore.dev>
-References: <533243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-macport: update to emacs-mac-30.2.1 for macOS 26 stability
+Date: Fri, 19 Jun 2026 20:15:57 +0000
+Message-ID: <533393.rc3444422881@nixpkgs.nixlore.dev>
+In-Reply-To: <533393.patch.14dcf8706f0e@nixpkgs.nixlore.dev>
+References: <533393@nixpkgs.nixlore.dev> <533393.patch.14dcf8706f0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533243
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#discussion_r3444422881
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95b962424fe3c2010fa176aa95635ea7ba66c390.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -146,14 +146,9 @@ in
+>      pname = "emacs-mac";
+>      version = "30.2.50";
+
+Should `version` also be updated?
