@@ -1,17 +1,15 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gnome-control-center
-Date: Fri, 19 Jun 2026 10:58:41 +0000
-Message-ID: <532819.c4750899194@nixpkgs.nixlore.dev>
-In-Reply-To: <532819@nixpkgs.nixlore.dev>
-References: <532819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10: 10.34.0 -> 10.34.3
+Date: Fri, 19 Jun 2026 11:03:25 +0000
+Message-ID: <532571.c4750928889@nixpkgs.nixlore.dev>
+In-Reply-To: <532571@nixpkgs.nixlore.dev>
+References: <532571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4750899194
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532571#issuecomment-4750928889
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue disappeared a few hours ago, it seems; I have done 0 changes to my system. Well, no matter what it was, it is no longer an issue, as such, there is no need to re-open this issue.
-
-Cheers!
+https://github.com/NixOS/nixpkgs/pull/525381
