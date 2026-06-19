@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/lib/testing: add separate configuration option for composability
-Date: Fri, 29 May 2026 21:00:55 +0000
-Message-ID: <427207.closed.1780088455@nixpkgs.nixlore.dev>
-In-Reply-To: <427207@nixpkgs.nixlore.dev>
-References: <427207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: Add rootDir argument
+Date: Fri, 19 Jun 2026 18:18:11 +0000
+Message-ID: <427165.c4753851983@nixpkgs.nixlore.dev>
+In-Reply-To: <427165@nixpkgs.nixlore.dev>
+References: <427165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427207
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427165#issuecomment-4753851983
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/extracting-sub-directory-from-fetchgit-or-fetchurl-or-any-derivation/8830/10
