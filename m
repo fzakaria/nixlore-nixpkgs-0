@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sing-box: allow empty settings
-Date: Fri, 19 Jun 2026 04:03:44 +0000
-Message-ID: <506939.merged.1781841824@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 04:04:36 +0000
+Message-ID: <506939.c4748395525@nixpkgs.nixlore.dev>
 In-Reply-To: <506939@nixpkgs.nixlore.dev>
 References: <506939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506939
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506939#issuecomment-4748395525
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10994fe41deafa0b6a955a36b1e92723e289d864.
+Successfully created backport PR for `release-26.05`:
+- #533179
