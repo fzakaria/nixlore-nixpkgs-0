@@ -1,53 +1,49 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ripplerx: 1.5.18 -> 1.5.19
-Date: Fri, 19 Jun 2026 08:41:43 +0000
-Message-ID: <533220.r4531414868@nixpkgs.nixlore.dev>
-In-Reply-To: <533220@nixpkgs.nixlore.dev>
-References: <533220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eom: Support avif, heif, jxl, webp
+Date: Fri, 19 Jun 2026 08:52:16 +0000
+Message-ID: <533230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533220#pullrequestreview-4531414868
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533230
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-@NixOS/nixpkgs-merge-bot
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-## `nixpkgs-review` result for [#533220](https://github.com/NixOS/nixpkgs/pull/533220)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 533220`
-Commit: [`05c5032c84acf5e99d68962f7ece0b5b3e4009f3`](https://github.com/NixOS/nixpkgs/commit/05c5032c84acf5e99d68962f7ece0b5b3e4009f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05c5032c84acf5e99d68962f7ece0b5b3e4009f3..pull/533220/head))
-Merge: [`35da2ab40f3edd4b4cf57ec538715144ff4062a9`](https://github.com/NixOS/nixpkgs/commit/35da2ab40f3edd4b4cf57ec538715144ff4062a9)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/27814585710
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripplerx
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripplerx
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/533230
+base-commit: 2136311413bdb0d6fa069d761e9e976b5600adca
