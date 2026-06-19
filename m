@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] home-assistant-custom-components.dreo: 1.9.14 -> 1.9.16
-Date: Fri, 19 Jun 2026 21:43:29 +0000
-Message-ID: <533440.patch.cce836c3296d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] home-assistant-custom-components.ecoflow_ble: 0.9.3 -> 0.9.4
+Date: Fri, 19 Jun 2026 21:43:30 +0000
+Message-ID: <533440.patch.8bd62f8092b9@nixpkgs.nixlore.dev>
 In-Reply-To: <533440@nixpkgs.nixlore.dev>
 References: <533440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533440/commits/cce836c3296d638b64bf0d404d5cf9fba5a6d8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533440/commits/8bd62f8092b90ab88d690a94d12666f785bac224
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/JeffSteinbok/hass-dreo/compare/v1.9.14...v1.9.16
+Diff: https://github.com/rabits/ha-ef-ble/compare/v0.9.3...v0.9.4
 
-Changelog: https://github.com/JeffSteinbok/hass-dreo/releases/tag/v1.9.16
+Changelog: https://github.com/rabits/ha-ef-ble/releases/tag/v0.9.4
 ---
- .../servers/home-assistant/custom-components/dreo/package.nix | 4 ++--
+ .../home-assistant/custom-components/ecoflow_ble/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/dreo/package.nix b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
-index 95551e240f60..42cd01c92268 100644
---- a/pkgs/servers/home-assistant/custom-components/dreo/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/dreo/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
+index 39f9a11289f2..10e012e22196 100644
+--- a/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/ecoflow_ble/package.nix
+@@ -18,13 +18,13 @@
  buildHomeAssistantComponent rec {
-   owner = "JeffSteinbok";
-   domain = "dreo";
--  version = "1.9.14";
-+  version = "1.9.16";
+   owner = "rabits";
+   domain = "ef_ble";
+-  version = "0.9.3";
++  version = "0.9.4";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hass-dreo";
+     owner = "rabits";
+     repo = "ha-ef-ble";
      tag = "v${version}";
--    hash = "sha256-zLt/nFb0mhiz6sI4ZoSekMWsJfQejcV8p1xd7vWoWPk=";
-+    hash = "sha256-qhO0qTB5aieO1C1RrZfW9eHVDqy6QzFneqVOnMjCLag=";
+-    hash = "sha256-MSfXSvnaVFot4JkLSZrbL3DB3MV7DvgRT8MCxv6qHlQ=";
++    hash = "sha256-OGU5PkW+H+tIPRwMWFEAMUZbJsm880HurLAdjIV0zG4=";
    };
  
-   dependencies = [ websockets ];
+   dependencies = [
