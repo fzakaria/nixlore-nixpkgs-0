@@ -1,61 +1,39 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.mdit-py-plugins: 0.5.0 -> 0.6.1
-Date: Fri, 19 Jun 2026 11:28:12 +0000
-Message-ID: <533270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.markdown-it-py: 4.0.0 -> 4.2.0
+Date: Fri, 19 Jun 2026 11:28:13 +0000
+Message-ID: <533270.patch.07c5e6c1a547@nixpkgs.nixlore.dev>
+In-Reply-To: <533270@nixpkgs.nixlore.dev>
+References: <533270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533270/commits/07c5e6c1a5473fc4ed3ae0bb3403e47c599c6d80
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a Markdown parsing bug in MyST that I keep having.
-
-- https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.6.0
-- https://github.com/executablebooks/mdit-py-plugins/releases/tag/v0.6.1
-
-Also upgraded markdown-it-py to 4.2.0 to pass the tests.
-
-- https://github.com/executablebooks/markdown-it-py/releases/tag/v4.1.0
-- https://github.com/executablebooks/markdown-it-py/releases/tag/v4.2.0
-
-Lots of packages using MyST for documentation, so I'm targeting staging.
-There doesn't seem to be any breaking changes, so this can be backported.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533270
-base-commit: b7d7ea22be7c9d5737e430d1a29553cde9ab4037
+ pkgs/development/python-modules/markdown-it-py/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+index 4fbe2e0380ce..58f911fe0700 100644
+--- a/pkgs/development/python-modules/markdown-it-py/default.nix
++++ b/pkgs/development/python-modules/markdown-it-py/default.nix
+@@ -26,14 +26,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "markdown-it-py";
+-  version = "4.0.0";
++  version = "4.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "executablebooks";
+     repo = "markdown-it-py";
+     tag = "v${version}";
+-    hash = "sha256-92J9cMit2zwyjoE8G1YpwDxj+wiApQW2eUHxUOUt3as=";
++    hash = "sha256-S3xDPvnGqawsxAUcrMF/3a4jds6i+zfPLMpyvduaDpE=";
+   };
+ 
+   # fix downstrem usage of markdown-it-py[linkify]
