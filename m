@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undercut-f1: 4.0.73 -> 4.0.89
-Date: Fri, 19 Jun 2026 08:08:12 +0000
-Message-ID: <533214.patch.79933bd15007@nixpkgs.nixlore.dev>
-In-Reply-To: <533214@nixpkgs.nixlore.dev>
-References: <533214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mochi: 1.21.14 -> 1.21.16
+Date: Fri, 19 Jun 2026 08:10:17 +0000
+Message-ID: <533215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533214/commits/79933bd1500756a3cb04d2890e1a80c6c8115204
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533215
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/undercut-f1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532004.
 
-diff --git a/pkgs/by-name/un/undercut-f1/package.nix b/pkgs/by-name/un/undercut-f1/package.nix
-index fe54d39b556a..e45dd4d67349 100644
---- a/pkgs/by-name/un/undercut-f1/package.nix
-+++ b/pkgs/by-name/un/undercut-f1/package.nix
-@@ -19,12 +19,12 @@
- }:
- buildDotnetModule rec {
-   pname = "undercut-f1";
--  version = "4.0.73";
-+  version = "4.0.89";
-   src = fetchFromGitHub {
-     owner = "JustAman62";
-     repo = "undercut-f1";
-     tag = "v${version}";
--    hash = "sha256-EZnJDkgQK5je/xrw3+hDK3jqzKDaRbSmNPIVIL5F/8I=";
-+    hash = "sha256-JAyOSoiaV+US6liqfci0gIgULdgwd7o8VtlJZfGPHFc=";
-   };
- 
-   projectFile = "UndercutF1.Console/UndercutF1.Console.csproj";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533215
+base-commit: 4edf28ec15e9d52c36bb9239eaca17c0f6327ea7
