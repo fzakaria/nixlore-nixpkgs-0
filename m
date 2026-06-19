@@ -1,15 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-gui{-beta}: 8.12.22 -> 8.12.24, 8.12.24-24.BETA -> 8.12.26-31.BETA
-Date: Fri, 19 Jun 2026 03:13:21 +0000
-Message-ID: <533119.merged.1781838801@nixpkgs.nixlore.dev>
-In-Reply-To: <533119@nixpkgs.nixlore.dev>
-References: <533119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libultrahdr: fix i686-linux build and unrestrict `meta.platforms`
+Date: Fri, 19 Jun 2026 03:17:42 +0000
+Message-ID: <533168.r4529915006@nixpkgs.nixlore.dev>
+In-Reply-To: <533168@nixpkgs.nixlore.dev>
+References: <533168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533119
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533168#pullrequestreview-4529915006
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47e430774bd383ef1057cb9f8a4c9a58f8dfaf8a.
+The PR's base branch is set to `master`, and this PR causes 664 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
