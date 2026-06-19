@@ -1,52 +1,112 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.imgw-pib: 2.2.2 -> 2.4.0
-Date: Fri, 19 Jun 2026 03:57:10 +0000
-Message-ID: <533177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiointercept: init at 0.1.7
+Date: Fri, 19 Jun 2026 03:57:11 +0000
+Message-ID: <533177.patch.647a7396861b@nixpkgs.nixlore.dev>
+In-Reply-To: <533177@nixpkgs.nixlore.dev>
+References: <533177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533177/commits/647a7396861b5c61d4921b2916a2835c20527971
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/imgw-pib/compare/2.2.2...2.4.0
-
-Changelog: https://github.com/bieniu/imgw-pib/releases/tag/2.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533177
-base-commit: 354e049f2ea847de66febd420da145667469b2f4
+ .../python-modules/aiointercept/default.nix   | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiointercept/default.nix
+
+diff --git a/pkgs/development/python-modules/aiointercept/default.nix b/pkgs/development/python-modules/aiointercept/default.nix
+new file mode 100644
+index 000000000000..6bb008ebb528
+--- /dev/null
++++ b/pkgs/development/python-modules/aiointercept/default.nix
+@@ -0,0 +1,73 @@
++{
++  aiohttp,
++  buildPythonPackage,
++  ddt,
++  fetchFromGitHub,
++  hatchling,
++  lib,
++  multidict,
++  pytest-asyncio,
++  pytestCheckHook,
++  yarl,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "aiointercept";
++  version = "0.1.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Polandia94";
++    repo = "aiointercept";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+tl3Cb2Lkl40FdPNs5byCNoyfm9g6wEKtR0nT1jjrx0=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    multidict
++    yarl
++  ];
++
++  pythonImportsCheck = [
++    "aiointercept"
++    "aiointercept.pytest_plugin"
++  ];
++
++  nativeCheckInputs = [
++    ddt
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # different indentation
++    "test_assert_called_with_json"
++    "test_assert_called_with_data_bytes"
++    "test_assert_called_with_data_dict"
++    "test_assert_called_with_strict_headers_fail"
++    # connect to DNS servers
++    "test_address_as_instance_of_url_combined_with_pass_through"
++    "test_pass_through_unmatched_requests"
++    "test_pass_through_with_origin_params"
++    "test_passthrough_host_is_allowed"
++    "test_passthrough_https_explicit"
++    "test_passthrough_unmatched_allows_real_requests"
++    "test_passthrough_unmatched_https_no_patterns"
++    "test_passthrough_unmatched_https_with_patterns"
++    "test_passthrough_unmatched_url_handler_unknown_path_proxied"
++    "test_passthrough_unmatched_with_pattern_proxies_unmatched"
++    "test_real_request_then_mock_same_host_ignores_stale_dns"
++    "test_shared_resolve_no_active_instances_uses_real_resolver"
++  ];
++
++  meta = {
++    changelog = "https://github.com/Polandia94/aiointercept/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Aiohttp mock library that routes requests through a real test server";
++    homepage = "https://github.com/Polandia94/aiointercept";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d541bce8d91e..d990054b7e56 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -374,6 +374,8 @@ self: super: with self; {
+ 
+   aioimmich = callPackage ../development/python-modules/aioimmich { };
+ 
++  aiointercept = callPackage ../development/python-modules/aiointercept { };
++
+   aioitertools = callPackage ../development/python-modules/aioitertools { };
+ 
+   aiojellyfin = callPackage ../development/python-modules/aiojellyfin { };
