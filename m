@@ -1,70 +1,33 @@
-From: "Jo-Blade" <bladeur13@free.fr>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.windtrap: init at 0.1.0
-Date: Fri, 19 Jun 2026 15:36:39 +0000
-Message-ID: <533330.patch.750c39e15073@nixpkgs.nixlore.dev>
-In-Reply-To: <533330@nixpkgs.nixlore.dev>
-References: <533330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn: drop cute/ subdir
+Date: Fri, 19 Jun 2026 15:41:02 +0000
+Message-ID: <533318.c4752940144@nixpkgs.nixlore.dev>
+In-Reply-To: <533318@nixpkgs.nixlore.dev>
+References: <533318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533330/commits/750c39e15073101fdef465eaa762e7ce441f9809
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533318#issuecomment-4752940144
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/windtrap/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/windtrap/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/ocaml-modules/windtrap/default.nix b/pkgs/development/ocaml-modules/windtrap/default.nix
-new file mode 100644
-index 000000000000..f5e1f82e123c
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/windtrap/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  fetchurl,
-+  buildDunePackage,
-+}:
-+
-+buildDunePackage {
-+  pname = "windtrap";
-+  version = "0.1.0";
-+  minimalOCamlVersion = "5.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/invariant-hq/windtrap/releases/download/0.1.0/windtrap-0.1.0.tbz";
-+    hash = "sha256-IkGylLJO1dVuqLg00pbm+rxdvdkkqJ9RwUsA2mbFCiU=";
-+  };
-+
-+  doCheck = true;
-+
-+  # this force to skip "collapse_home" tests, because $HOME != getpwuid in the
-+  # sandbox
-+  preCheck = ''
-+    unset HOME
-+  '';
-+
-+  meta = {
-+    description = "Unit tests, property-based tests, snapshot tests, and expect tests in a single package with one API.";
-+    homepage = "https://ocaml.org/p/windtrap";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.joblade ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8913bb36c421..c2157ed3316c 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -2261,6 +2261,8 @@ let
- 
-         webmachine = callPackage ../development/ocaml-modules/webmachine { };
- 
-+        windtrap = callPackage ../development/ocaml-modules/windtrap { };
-+
-         wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
- 
-         ### X ###
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533318 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `5b0e6488b7524099236ef53fd44c6e181be6b2c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- python313Packages.exllamav2
+- python313Packages.exllamav3
+- python313Packages.flash-attn
+- python314Packages.exllamav2
+- python314Packages.exllamav3
+- python314Packages.flash-attn
+- tabbyapi
