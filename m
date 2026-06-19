@@ -1,19 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md4c: 0.5.2 -> 0.5.3
-Date: Fri, 19 Jun 2026 19:52:00 +0000
-Message-ID: <533407.r4535008932@nixpkgs.nixlore.dev>
-In-Reply-To: <533407@nixpkgs.nixlore.dev>
-References: <533407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream: 1.1.2 -> 1.1.3
+Date: Fri, 19 Jun 2026 19:52:41 +0000
+Message-ID: <533354.r4535011245@nixpkgs.nixlore.dev>
+In-Reply-To: <533354@nixpkgs.nixlore.dev>
+References: <533354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533407#pullrequestreview-4535008932
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533354#pullrequestreview-4535011245
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 2082 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Fixes build in `staging` for me. Thank you!
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
