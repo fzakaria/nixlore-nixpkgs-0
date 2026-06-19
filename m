@@ -1,13 +1,13 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Fri, 19 Jun 2026 12:09:38 +0000
-Message-ID: <531887.rc3442363147@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 12:21:56 +0000
+Message-ID: <531887.rc3442440953@nixpkgs.nixlore.dev>
 In-Reply-To: <531887.rc3442042171@nixpkgs.nixlore.dev>
 References: <531887@nixpkgs.nixlore.dev> <531887.rc3442042171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3442363147
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#discussion_r3442440953
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +  preBuild = ''
 > +    rm .env.development
 
-That's what the `prod` toggle is there for, that @debtquity said is useful for debugging purposes. I suggested removing it in favor of letting users set `NODE_ENV`, but in either case we'd probably want to avoid unexpected surprises that might arise from `VITE_API_BASE_URL=http://localhost:8080`.
+> That's what the prod toggle is there for
 
-For debugging, users will want to set
-```
-VITE_DEBUG_JMAP=true
-VITE_DEBUG_FORMS=true
-```
-so either we mention that that should be done explicitly, or provide a `debug` toggle that adds the three variables at once.
-
-I can't entirely judge all of this because I don't know for what scenario this debugging will be useful.
+I mean, `npm run build` runs `vite build`, and as you see `--mode` flag isn't passed, so the vite mode is always production, and as such `.env.development` shouldn't be loaded. And `NODE_ENV` is unrelated.
+Though I don't know if it is relevant for tests.
