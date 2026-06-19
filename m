@@ -1,30 +1,29 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python3Package.django-js-error-hook: init at 1.0
-Date: Fri, 19 Jun 2026 10:45:18 +0000
-Message-ID: <533259.patch.0757d62ef753@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python3Packages.django-npm-mjs: init at 4.1.1
+Date: Fri, 19 Jun 2026 10:45:19 +0000
+Message-ID: <533259.patch.9a17c97f760b@nixpkgs.nixlore.dev>
 In-Reply-To: <533259@nixpkgs.nixlore.dev>
 References: <533259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/0757d62ef753bf5b03cdc9312fce614f752ea379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/9a17c97f760bab7b7288f800d6e5a4f2eca3f9af
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: nix-init
 ---
- .../django-js-error-hook/default.nix          | 53 +++++++++++++++++++
+ .../python-modules/django-npm-mjs/default.nix | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-js-error-hook/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-npm-mjs/default.nix
 
-diff --git a/pkgs/development/python-modules/django-js-error-hook/default.nix b/pkgs/development/python-modules/django-js-error-hook/default.nix
+diff --git a/pkgs/development/python-modules/django-npm-mjs/default.nix b/pkgs/development/python-modules/django-npm-mjs/default.nix
 new file mode 100644
-index 000000000000..511b61181e83
+index 000000000000..6d58ce79b36d
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-js-error-hook/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/django-npm-mjs/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,20 +34,28 @@ index 000000000000..511b61181e83
 +
 +  # dependencies
 +  django,
++
++  # tests
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "django-js-error-hook";
-+  version = "1.0";
++  pname = "django-npm-mjs";
++  version = "4.1.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "jojax";
-+    repo = "django-js-error-hook";
-+    tag = finalAttrs.version;
-+    hash = "sha256-uUc4UlUmp5czU5awuAK9/eTrNU594T1vXtg0g4g1gDs=";
++    owner = "fiduswriter";
++    repo = "django-npm-mjs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KkJmze/KWALURamfiM2P+sIi7xaz8izEUqxCEf+jONo=";
 +  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=82.0.1" "setuptools"
++  '';
 +
 +  build-system = [
 +    setuptools
@@ -59,35 +66,31 @@ index 000000000000..511b61181e83
 +  ];
 +
 +  pythonImportsCheck = [
-+    "django_js_error_hook"
++    "npm_mjs"
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    python manage.py test --settings=test_settings
-+
-+    runHook postCheck
-+  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    description = "Simple Django app for logging Javascript client side errors";
-+    homepage = "https://github.com/jojax/django-js-error-hook";
-+    changelog = "https://github.com/jojax/django-js-error-hook/blob/${finalAttrs.src.rev}/CHANGELOG";
-+    license = lib.licenses.bsd3;
++    description = "Django package to take care of npm.js ES2016+ dependencies";
++    homepage = "https://github.com/fiduswriter/django-npm-mjs";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 312f90ae970f..82ded0bdf212 100644
+index 82ded0bdf212..73d0aa1b1a27 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4284,6 +4284,8 @@ self: super: with self; {
+@@ -4342,6 +4342,8 @@ self: super: with self; {
+     callPackage ../development/python-modules/django-ninja-cursor-pagination
+       { };
  
-   django-js-asset = callPackage ../development/python-modules/django-js-asset { };
- 
-+  django-js-error-hook = callPackage ../development/python-modules/django-js-error-hook { };
++  django-npm-mjs = callPackage ../development/python-modules/django-npm-mjs { };
 +
-   django-js-reverse = callPackage ../development/python-modules/django-js-reverse { };
+   django-oauth-toolkit = callPackage ../development/python-modules/django-oauth-toolkit { };
  
-   django-json-widget = callPackage ../development/python-modules/django-json-widget { };
+   django-organizations = callPackage ../development/python-modules/django-organizations { };
