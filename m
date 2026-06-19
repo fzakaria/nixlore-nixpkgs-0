@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ethrex-bin: init at 3.0.0 (Ethereum execution client)
-Date: Fri, 29 May 2026 20:47:11 +0000
-Message-ID: <452323.r4392763835@nixpkgs.nixlore.dev>
-In-Reply-To: <452323@nixpkgs.nixlore.dev>
-References: <452323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xrdp: actually use cfg.package parameter
+Date: Fri, 19 Jun 2026 08:47:25 +0000
+Message-ID: <452303.r4531459512@nixpkgs.nixlore.dev>
+In-Reply-To: <452303@nixpkgs.nixlore.dev>
+References: <452303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452323#pullrequestreview-4392763835
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452303#pullrequestreview-4531459512
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please fix your commits (messages: 4x `maintainers: add ...` + `ethrex-bin: init at ...`) and the package build
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
