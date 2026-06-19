@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meson: 1.10.2 -> 1.11.1
-Date: Fri, 19 Jun 2026 20:48:55 +0000
-Message-ID: <533422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meson: 1.10.2 -> 1.11.1
+Date: Fri, 19 Jun 2026 20:48:56 +0000
+Message-ID: <533422.patch.1bd535449c99@nixpkgs.nixlore.dev>
+In-Reply-To: <533422@nixpkgs.nixlore.dev>
+References: <533422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533422/commits/1bd535449c9953bd5fcbf545a5a76e2c0dd3b394
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,44 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mesonbuild/meson/compare/1.10.2...1.11.1
 
 Changelog: https://github.com/mesonbuild/meson/blob/master/docs/markdown/Release-notes-for-1.11.0.md
-
-Two tests fail with
-
-> error: #warning _FORTIFY_SOURCE requires compiling with optimization (-O) [-Werror=cpp]
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533422
-base-commit: 5fe3978ed5dfca82c061668d6ec624ee502932da
+ pkgs/by-name/me/meson/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+index 4f48831753c4..fe05ceeb45dc 100644
+--- a/pkgs/by-name/me/meson/package.nix
++++ b/pkgs/by-name/me/meson/package.nix
+@@ -16,14 +16,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "1.10.2";
++  version = "1.11.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "mesonbuild";
+     repo = "meson";
+     tag = version;
+-    hash = "sha256-3Zeavn6aW6920gM7yE73Ms1RPCP2GjX9IUL9YGmISfY=";
++    hash = "sha256-xEVD0J2zQxyjRTXwwEZ8we10yJfUdo8vdNK3apSp+eE=";
+   };
+ 
+   patches = [
+@@ -176,6 +176,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   meta = {
+     homepage = "https://mesonbuild.com";
++    changelog = "https://github.com/mesonbuild/meson/blob/master/docs/markdown/Release-notes-for-${lib.versions.majorMinor version}.0.md";
+     description = "Open source, fast and friendly build system made in Python";
+     mainProgram = "meson";
+     longDescription = ''
