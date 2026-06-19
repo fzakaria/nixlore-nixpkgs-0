@@ -1,15 +1,15 @@
-From: "jeremystucki" <jeremystucki@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccusage: init at 20.0.6
-Date: Fri, 19 Jun 2026 05:56:27 +0000
-Message-ID: <526554.c4748891256@nixpkgs.nixlore.dev>
-In-Reply-To: <526554@nixpkgs.nixlore.dev>
-References: <526554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: ship time-set.target
+Date: Fri, 19 Jun 2026 11:49:00 +0000
+Message-ID: <526425.c4751259507@nixpkgs.nixlore.dev>
+In-Reply-To: <526425@nixpkgs.nixlore.dev>
+References: <526425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526554#issuecomment-4748891256
-X-GitHub-Login: jeremystucki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526425#issuecomment-4751259507
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please take the time to fill out the "Things done" section in your readme.
+Any chance of this getting backported to 26.05?
