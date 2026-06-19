@@ -1,25 +1,50 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: don't use the default problems handler in ci
-Date: Fri, 19 Jun 2026 18:17:16 +0000
-Message-ID: <533355.c4753847664@nixpkgs.nixlore.dev>
-In-Reply-To: <533355@nixpkgs.nixlore.dev>
-References: <533355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lvm2: 2.03.39 -> 2.03.41
+Date: Fri, 19 Jun 2026 18:17:24 +0000
+Message-ID: <533374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533355#issuecomment-4753847664
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. This "adds" 4418 packages that were previously not considered by CI's eval. Presumably due to things like `meta.broken`?
+Changelog: https://gitlab.com/lvmteam/lvm2/-/blob/v2_03_41/WHATS_NEW
 
-Missed the conditional for when we don't want to include broken packages in ci.
+## Things done
 
-> 2. Addressing this only in Nixpkgs CI may not be enough. IIUC, we also need to update hydra, else `meta.problems` will be a channel blocker.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I don't see how unfree packages and broken packages and others don't block the channel either, so how would this be any diffrent?
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> 3. How do we decide which "problems" should and shouldn't show up in CI? Currently this assumes _no_ problems should be seen by CI, however it's CI's job to find issues introduced by PRs; e.g. introducing a package that depends on something with "problems" might be something we want CI to detect.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-If we want problem to be detected by ci we should add them like i did with broken here but unconditionally.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533374
+base-commit: e388eff3577b4bc95f012dd7ce981cc07dd053a5
