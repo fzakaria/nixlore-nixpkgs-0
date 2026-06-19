@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: add wolfgangwalther as maintainer
-Date: Fri, 19 Jun 2026 18:03:47 +0000
-Message-ID: <533346.merged.1781892227@nixpkgs.nixlore.dev>
-In-Reply-To: <533346@nixpkgs.nixlore.dev>
-References: <533346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interval-tree: init at 3.1.1
+Date: Fri, 19 Jun 2026 18:03:49 +0000
+Message-ID: <533356.rc3443988606@nixpkgs.nixlore.dev>
+In-Reply-To: <533356.rc3443941318@nixpkgs.nixlore.dev>
+References: <533356@nixpkgs.nixlore.dev> <533356.rc3443941318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533346
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533356#discussion_r3443988606
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bff9c6a2305b46a8123ba01650e4ed509dd4c000.
+> diff --git a/pkgs/by-name/in/interval-tree/package.nix b/pkgs/by-name/in/interval-tree/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "interval-tree";
+> +  version = "3.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "5cript";
+> +    repo = "interval-tree";
+> +    rev = "v${finalAttrs.version}";
+
+resolved in c17ace085f032c65bab5b731bb6b334709045ef2
