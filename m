@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] mimir: 3.0.6 -> 3.0.7
-Date: Fri, 19 Jun 2026 00:28:40 +0000
-Message-ID: <533092.merged.1781828920@nixpkgs.nixlore.dev>
-In-Reply-To: <533092@nixpkgs.nixlore.dev>
-References: <533092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/hedgedoc: migrate to nspawn containers
+Date: Fri, 19 Jun 2026 00:28:46 +0000
+Message-ID: <533135.merged.1781828926@nixpkgs.nixlore.dev>
+In-Reply-To: <533135@nixpkgs.nixlore.dev>
+References: <533135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533092
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533135
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 33cb3d28b128d2007bb92508a5bd121d4116b61f.
+Merged into master as ecd22f91ea9baf622b4f538b16357fa5c52af4a0.
