@@ -1,18 +1,15 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking: Packaging CUPS v3
-Date: Fri, 19 Jun 2026 08:09:28 +0000
-Message-ID: <533054.c4749709238@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 08:12:43 +0000
+Message-ID: <533054.c4749734315@nixpkgs.nixlore.dev>
 In-Reply-To: <533054@nixpkgs.nixlore.dev>
 References: <533054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533054#issuecomment-4749709238
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533054#issuecomment-4749734315
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The color type 6 error seems like an alpha channel ptoblem. I suspect the program requires libpng as an optional dependency. 
-
-Edit: it seems I was probably right: https://github.com/michaelrsweet/pdfio/blob/master/INSTALL.md#requirements
-libwebp is also recommended.
+Yes libpng is a an optional dep and pdfio is in the libcups repo or at least linked right now and will be migrated to it permanently instead of his personal so no need to package separately
