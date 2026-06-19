@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ketesa: 1.2.1 -> 1.3.0
-Date: Fri, 19 Jun 2026 19:10:21 +0000
-Message-ID: <533390.c4754112416@nixpkgs.nixlore.dev>
-In-Reply-To: <533390@nixpkgs.nixlore.dev>
-References: <533390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.3.0 -> 1.4.0
+Date: Fri, 19 Jun 2026 19:15:50 +0000
+Message-ID: <533391.c4754142294@nixpkgs.nixlore.dev>
+In-Reply-To: <533391@nixpkgs.nixlore.dev>
+References: <533391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533390#issuecomment-4754112416
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533391#issuecomment-4754142294
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't notice, that's fine
+Nice, could you include the update too?
