@@ -1,37 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] gcdemu: 3.3.0 -> 3.3.1
-Date: Fri, 19 Jun 2026 01:09:23 +0000
-Message-ID: <533156.patch.c5667c708f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libmirage: 3.3.1 -> 3.3.2
+Date: Fri, 19 Jun 2026 01:09:24 +0000
+Message-ID: <533156.patch.446af15196f7@nixpkgs.nixlore.dev>
 In-Reply-To: <533156@nixpkgs.nixlore.dev>
 References: <533156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533156/commits/c5667c708f4908905727af30205ca4b5bc0bc028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533156/commits/446af15196f72f8f3d882317717a684a118446b3
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 038f1c02e07b7ff14f3b173668a9a3876a7dc360)
+(cherry picked from commit b1eee66ee36b7b1e23718a280b022bd89c4e9657)
 ---
- pkgs/by-name/gc/gcdemu/package.nix | 4 ++--
+ pkgs/by-name/li/libmirage/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gc/gcdemu/package.nix b/pkgs/by-name/gc/gcdemu/package.nix
-index 3cd67894358e..86632141ea17 100644
---- a/pkgs/by-name/gc/gcdemu/package.nix
-+++ b/pkgs/by-name/gc/gcdemu/package.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/by-name/li/libmirage/package.nix b/pkgs/by-name/li/libmirage/package.nix
+index f45a1342ab26..9d1783fc9710 100644
+--- a/pkgs/by-name/li/libmirage/package.nix
++++ b/pkgs/by-name/li/libmirage/package.nix
+@@ -22,11 +22,11 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gcdemu";
--  version = "3.3.0";
-+  version = "3.3.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libmirage";
+-  version = "3.3.1";
++  version = "3.3.2";
  
    src = fetchurl {
-     url = "mirror://sourceforge/cdemu/gcdemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-C9d4Rv47kQhs2kbTCwAUcdm+dcljA8IVkwhLJHJpUS0=";
-+    hash = "sha256-zBRZxbT+J85pMTYaTRxrV3ua61m6KYU6aStpeghYdvY=";
+     url = "mirror://sourceforge/cdemu/libmirage-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-mstOGdmKJXRUrQA5F1DZGqVuY+f25Q5ZpdOXPx4MZRI=";
++    hash = "sha256-wMAzJpEue1QnDllWheFk3ZX+8pSkYw13s+GU0G/AOfs=";
    };
  
-   nativeBuildInputs = [
+   env = {
