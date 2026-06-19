@@ -1,17 +1,50 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] .github: Bump actions/checkout from 6.0.3 to 7.0.1
-Date: Fri, 19 Jun 2026 16:01:57 +0000
-Message-ID: <533268.c4753118472@nixpkgs.nixlore.dev>
-In-Reply-To: <533268@nixpkgs.nixlore.dev>
-References: <533268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.15.17 -> 0.15.18
+Date: Fri, 19 Jun 2026 16:02:04 +0000
+Message-ID: <533076.c4753119358@nixpkgs.nixlore.dev>
+In-Reply-To: <533076@nixpkgs.nixlore.dev>
+References: <533076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533268#issuecomment-4753118472
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533076#issuecomment-4753119358
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems like it will be a problem for our usecase.
+## `nixpkgs-review` result
 
-Indeed. Any affected usage will need to enable `allow-unsafe-pr-checkout`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533076 --package ruff --package ruff.tests`
+Commit: `494b92013764b1e576cdcc4231c31140c949adc6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ruff
+- ruff.tests.nixos-test-driver-busybox
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ruff
