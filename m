@@ -1,59 +1,50 @@
-From: "Steven Allen" <steven@stebalien.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.udtools: 0.2.7 -> 0.2.8; enable tests
-Date: Fri, 19 Jun 2026 05:15:51 +0000
-Message-ID: <533186.patch.b95a54281d05@nixpkgs.nixlore.dev>
-In-Reply-To: <533186@nixpkgs.nixlore.dev>
-References: <533186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluidsynth: 2.5.4 -> 2.5.5
+Date: Fri, 19 Jun 2026 05:16:13 +0000
+Message-ID: <533187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533186/commits/b95a54281d05a452aec2dd56569a2bfe8ec575fd
-X-GitHub-Login: Stebalien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533187
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/udtools/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changes: https://github.com/FluidSynth/fluidsynth/releases/tag/v2.5.5
 
-diff --git a/pkgs/development/python-modules/udtools/default.nix b/pkgs/development/python-modules/udtools/default.nix
-index 5f85c78baf29..80fdab794762 100644
---- a/pkgs/development/python-modules/udtools/default.nix
-+++ b/pkgs/development/python-modules/udtools/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   python,
-   setuptools,
-+  pytestCheckHook,
-   # dependencies
-   regex,
-   udapi,
-@@ -12,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "udtools";
--  version = "0.2.7";
-+  version = "0.2.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "UniversalDependencies";
-     repo = "tools";
-     tag = "py${finalAttrs.version}";
--    hash = "sha256-P1gx6JRq1oWCXzB2uO/eCrw8ZgJ+0Y/0cvlLtj+X7SY=";
-+    hash = "sha256-PeMIjxHU99HHNwT/D6UiS5HqxXj66ngRTYfA1xn9uOw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/udtools";
-@@ -31,9 +32,8 @@ buildPythonPackage (finalAttrs: {
-     regex
-   ];
- 
--  # pycheck tests are not enabled because they try to import packages/types
--  # that I can't seem to find anywhere on the internet.
--  # https://github.com/UniversalDependencies/tools/issues/158
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "udtools" ];
- 
-   passthru.updateScript = nix-update-script {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533187
+base-commit: c2062a4892a52d6e7c22033292955b418db47d09
