@@ -1,15 +1,17 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja: 0.3.1 -> 0.3.2
-Date: Fri, 19 Jun 2026 09:27:59 +0000
-Message-ID: <533234.c4750297958@nixpkgs.nixlore.dev>
-In-Reply-To: <533234@nixpkgs.nixlore.dev>
-References: <533234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libssh2: apply security patches
+Date: Fri, 19 Jun 2026 09:28:54 +0000
+Message-ID: <533237.r4531741605@nixpkgs.nixlore.dev>
+In-Reply-To: <533237@nixpkgs.nixlore.dev>
+References: <533237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533234#issuecomment-4750297958
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533237#pullrequestreview-4531741605
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `master`, but this PR causes 53261 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
