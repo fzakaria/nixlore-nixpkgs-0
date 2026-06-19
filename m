@@ -1,19 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jeremystucki" <jeremystucki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testlib: 0.9.41 -> 0.9.41-unstable-2026-02-06
-Date: Fri, 19 Jun 2026 04:20:52 +0000
-Message-ID: <526074.r4530064451@nixpkgs.nixlore.dev>
-In-Reply-To: <526074@nixpkgs.nixlore.dev>
-References: <526074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccusage: init at 20.0.6
+Date: Fri, 19 Jun 2026 05:56:27 +0000
+Message-ID: <526554.c4748891256@nixpkgs.nixlore.dev>
+In-Reply-To: <526554@nixpkgs.nixlore.dev>
+References: <526554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526074#pullrequestreview-4530064451
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526554#issuecomment-4748891256
+X-GitHub-Login: jeremystucki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: Bot-wxt1221 <Bot-wxt1221@users.noreply.github.com>
+Please take the time to fill out the "Things done" section in your readme.
