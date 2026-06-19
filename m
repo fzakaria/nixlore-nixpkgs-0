@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/28] linux_6_6: 6.6.142 -> 6.6.143
+Subject: [PATCH 19/24] linux_6_12: 6.12.93 -> 6.12.94
 Date: Fri, 19 Jun 2026 12:20:11 +0000
-Message-ID: <533281.patch.be12004c9fea@nixpkgs.nixlore.dev>
-In-Reply-To: <533281@nixpkgs.nixlore.dev>
-References: <533281@nixpkgs.nixlore.dev>
+Message-ID: <533282.patch.2fe2a70111d7@nixpkgs.nixlore.dev>
+In-Reply-To: <533282@nixpkgs.nixlore.dev>
+References: <533282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533281/commits/be12004c9feade01942d5cc15e15214bf3839768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282/commits/2fe2a70111d704638186ee46f2ca71e0bc1f2974
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a7bb41c664c5a7635833144edfa40ed225035ca)
+(cherry picked from commit d2adc61ca588372307bc5838b09a9fa0b4fe778a)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index ca0533cfc0de..478ef98d582b 100644
+index 17f9082cc4f1..ca0533cfc0de 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.142",
--        "hash": "sha256:0w1bdzp9x1sqcr9xlk7dvylhs7kycghjabfgd3iv49ydfmx61xmj",
-+        "version": "6.6.143",
-+        "hash": "sha256:0ci9b6kjp7r2xwqifs2963l9ihk2rllk4zpl2kgzbny0r66izkns",
+@@ -25,8 +25,8 @@
          "lts": true
      },
      "6.12": {
+-        "version": "6.12.93",
+-        "hash": "sha256:18sg154hqw8l98pfim2hjm1y604h5dwn9gj3gyncas8bgjl4h9j9",
++        "version": "6.12.94",
++        "hash": "sha256:1ln83ljmc7wr1nrjjq1hp1m1vx54j7i6i15m3hqb73a1p4ra5679",
+         "lts": true
+     },
+     "6.18": {
