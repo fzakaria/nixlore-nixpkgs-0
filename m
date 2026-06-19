@@ -1,55 +1,17 @@
-From: "amusingimpala75" <69653100+amusingimpala75@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtommath: expose mp_set_double on darwin
-Date: Fri, 19 Jun 2026 21:11:12 +0000
-Message-ID: <533430.patch.fffd9ef94f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <533430@nixpkgs.nixlore.dev>
-References: <533430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: keep nspawn notify socket drained after boot
+Date: Fri, 19 Jun 2026 21:15:35 +0000
+Message-ID: <533429.r4535291091@nixpkgs.nixlore.dev>
+In-Reply-To: <533429@nixpkgs.nixlore.dev>
+References: <533429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533430/commits/fffd9ef94f1c51633e78752fbf404e640df4f0f4
-X-GitHub-Login: amusingimpala75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533429#pullrequestreview-4535291091
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../li/libtommath/force_mp_set_double.patch        | 14 ++++++++++++++
- pkgs/by-name/li/libtommath/package.nix             |  4 ++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/li/libtommath/force_mp_set_double.patch
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/li/libtommath/force_mp_set_double.patch b/pkgs/by-name/li/libtommath/force_mp_set_double.patch
-new file mode 100644
-index 000000000000..1517ca46dcd7
---- /dev/null
-+++ b/pkgs/by-name/li/libtommath/force_mp_set_double.patch
-@@ -0,0 +1,14 @@
-+diff --git a/bn_mp_set_double.c b/bn_mp_set_double.c
-+index a42fc70..4a13539 100644
-+--- a/bn_mp_set_double.c
-++++ b/bn_mp_set_double.c
-+@@ -3,7 +3,8 @@
-+ /* LibTomMath, multiple-precision integer library -- Tom St Denis */
-+ /* SPDX-License-Identifier: Unlicense */
-+ 
-+-#if defined(__STDC_IEC_559__) || defined(__GCC_IEC_559)
-++#if defined(__STDC_IEC_559__) || defined(__GCC_IEC_559) || \
-++     (defined(__APPLE__) && defined(__aarch64__))
-+ mp_err mp_set_double(mp_int *a, double b)
-+ {
-+    uint64_t frac;
-diff --git a/pkgs/by-name/li/libtommath/package.nix b/pkgs/by-name/li/libtommath/package.nix
-index 52580ffa819e..af133212172d 100644
---- a/pkgs/by-name/li/libtommath/package.nix
-+++ b/pkgs/by-name/li/libtommath/package.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-KWJy2TQ1mRMI63NgdgDANLVYgHoH6CnnURQuZcz6nQg=";
-   };
- 
-+  patches = [
-+    ./force_mp_set_double.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace makefile.shared \
-       --replace-fail glibtool libtool \
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
