@@ -1,35 +1,33 @@
 From: "Artem Leshchev" <matshch@avride.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add matshch
-Date: Fri, 19 Jun 2026 20:46:35 +0000
-Message-ID: <533421.patch.52a753a23be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] desync: add matshch to maintainers
+Date: Fri, 19 Jun 2026 20:46:36 +0000
+Message-ID: <533421.patch.2ade855afcbc@nixpkgs.nixlore.dev>
 In-Reply-To: <533421@nixpkgs.nixlore.dev>
 References: <533421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533421/commits/52a753a23be790586ef785614e82bf022de2ce82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533421/commits/2ade855afcbc63f0f4b27015d88ec3fe6328a77c
 X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/de/desync/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0a703a29b7b5..b4c925e55e6b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17193,6 +17193,12 @@
-     github = "matrss";
-     githubId = 9308656;
+diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
+index 157861086c96..67233b311071 100644
+--- a/pkgs/by-name/de/desync/package.nix
++++ b/pkgs/by-name/de/desync/package.nix
+@@ -62,6 +62,9 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/folbricht/desync";
+     changelog = "https://github.com/folbricht/desync/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ chaduffy ];
++    maintainers = with lib.maintainers; [
++      chaduffy
++      matshch
++    ];
    };
-+  matshch = {
-+    name = "Artem Leshchev";
-+    github = "matshch";
-+    githubId = 2412121;
-+    email = "matshch@gmail.com";
-+  };
-   matt-snider = {
-     email = "matt.snider@protonmail.com";
-     github = "matt-snider";
+ })
