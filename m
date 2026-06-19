@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot: 3rd party libraries patches
-Date: Wed, 17 Jun 2026 19:54:25 +0000
-Message-ID: <505677.closed.1781726065@nixpkgs.nixlore.dev>
-In-Reply-To: <505677@nixpkgs.nixlore.dev>
-References: <505677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
+Date: Fri, 19 Jun 2026 16:29:43 +0000
+Message-ID: <505730.c4753286295@nixpkgs.nixlore.dev>
+In-Reply-To: <505730@nixpkgs.nixlore.dev>
+References: <505730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505677
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#issuecomment-4753286295
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7095
