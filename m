@@ -1,15 +1,28 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers: update ryand56
-Date: Fri, 19 Jun 2026 19:21:27 +0000
-Message-ID: <532228.merged.1781896887@nixpkgs.nixlore.dev>
-In-Reply-To: <532228@nixpkgs.nixlore.dev>
-References: <532228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jug: fix dependencies attribute
+Date: Fri, 19 Jun 2026 20:10:44 +0000
+Message-ID: <532462.c4754435920@nixpkgs.nixlore.dev>
+In-Reply-To: <532462@nixpkgs.nixlore.dev>
+References: <532462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532228
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532462#issuecomment-4754435920
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d688839b43db7d509035e1791191baa9a8f20416.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532462`
+Commit: `0356dd376d9b5b6a157aca0e2dad087466961f37`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.jug
+- python314Packages.jug
