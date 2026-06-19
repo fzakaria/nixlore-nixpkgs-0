@@ -1,95 +1,54 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/nspawn: allow `specialisation`
-Date: Fri, 19 Jun 2026 21:43:10 +0000
-Message-ID: <533439.patch.a7442b6929ee@nixpkgs.nixlore.dev>
-In-Reply-To: <533439@nixpkgs.nixlore.dev>
-References: <533439@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] home-assistant: 2026.6.3 -> 2026.6.4
+Date: Fri, 19 Jun 2026 21:43:17 +0000
+Message-ID: <533440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439/commits/a7442b6929eeb08ec0261a9eb7abd539b16e9064
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables use of specialisations in the nspawn test driver, now that the
-operations they could not perform for this have been skipped.
+Diff: https://github.com/home-assistant/core/compare/2026.6.3...2026.6.4
 
-Assisted-by: Claude:claude-opus-4-8
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.6.4
 
-Signed-off-by: cinereal <cinereal@riseup.net>
+closes https://github.com/NixOS/nixpkgs/pull/533370
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../development/writing-nixos-tests.section.md      |  2 --
- .../virtualisation/nspawn-container/default.nix     |  8 --------
- nixos/tests/nspawn-activation.nix                   | 13 +++++++++++--
- 3 files changed, 11 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index 407e3df3fe22..364d56ff22cf 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -146,8 +146,6 @@ Some advantages of virtual machines over containers are:
-   (kernel modules, etc.).
- - Virtual machines support testing graphical applications on X11.
- - Virtual machines allow testing NixOS modules that use systemd's namespacing options (such as `ProtectSystem=` or `MountAPIVFS=`).
--- Virtual machines allow testing [`specialisation`](options.html#opt-specialisation).
--  (Switching to a specialisation requires the creation of SUID/SGID wrappers, which is disallowed in `systemd-nspawn` within the Nix sandbox.)
- - Virtual machines allow the execution of `setuid` binaries.
- 
- Refer to the sections on [QEMU virtual machines](#ssec-nixos-test-qemu-vms)
-diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
-index 9100b580768b..21e14969000c 100644
---- a/nixos/modules/virtualisation/nspawn-container/default.nix
-+++ b/nixos/modules/virtualisation/nspawn-container/default.nix
-@@ -69,14 +69,6 @@ in
-     boot.isNspawnContainer = true;
- 
-     assertions = [
--      {
--        assertion = config.specialisation == { };
--        message = ''
--          Setting 'specialisation' is disallowed for systemd-nspawn container configurations.
--          Activating a specialisation requires creating SUID wrappers (e.g., for 'sudo'),
--          which is prohibited within the Nix build sandbox where the test is run.
--        '';
--      }
-       {
-         # Check every interface defined in allInterfaces.
-         # Containers try to create a bridge "${config.system.name}-${interfaceName}"
-diff --git a/nixos/tests/nspawn-activation.nix b/nixos/tests/nspawn-activation.nix
-index 57faca7fc830..45fe4f1721bf 100644
---- a/nixos/tests/nspawn-activation.nix
-+++ b/nixos/tests/nspawn-activation.nix
-@@ -10,8 +10,9 @@
- #   * `resolvconf.service` would run `setfacl /run/resolvconf` -- the noacl
- #     `/run` tmpfs returns ENOTSUP.
- #
--# This declares a setuid wrapper and resolvconf, then asserts a real
--# `switch-to-configuration test` exits 0 and the wrapper can be invoked.
-+# This declares a setuid wrapper, resolvconf, and a specialisation, then
-+# asserts a real `switch-to-configuration test` exits 0, the wrapper can be
-+# invoked, and the specialisation can be switched into.
- #
- # It also asserts the fidelity gap directly: the wrapper is non-setuid and
- # cap-less here, so a test that needs real privilege escalation (setuid,
-@@ -39,6 +40,11 @@
- 
-       # test `setfacl` on the container's noacl `/run` tmpfs
-       networking.resolvconf.enable = true;
-+
-+      # a specialisation with a trivial config change
-+      specialisation.other.configuration = {
-+        environment.memoryAllocator.provider = "libc";
-+      };
-     };
- 
-   testScript =
-@@ -75,5 +81,8 @@
-       # real privilege escalation is out of scope here, use the QEMU driver.
-       machine.succeed("! test -u /run/wrappers/bin/test-wrapper")
-       machine.succeed("! getcap /run/wrappers/bin/test-wrapper | grep -q cap_")
-+
-+      # A specialisation can be switched into under nspawn (previously forbidden).
-+      machine.succeed("/run/booted-system/specialisation/other/bin/switch-to-configuration test")
-     '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/533440
+base-commit: fac980fa75a27107dd9ea026d51be546a25f4f5e
