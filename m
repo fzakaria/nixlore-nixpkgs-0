@@ -1,82 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] python3Packages.bqscales: cleanup, fix build
-Date: Fri, 19 Jun 2026 02:56:57 +0000
-Message-ID: <533165.patch.f60595559fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] python3Packages.jupyter-ydoc: 3.4.1 -> 4.1.1
+Date: Fri, 19 Jun 2026 02:56:58 +0000
+Message-ID: <533165.patch.b54a45f2d666@nixpkgs.nixlore.dev>
 In-Reply-To: <533165@nixpkgs.nixlore.dev>
 References: <533165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/f60595559fcb26405c54552379ec6deb98125705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/b54a45f2d666b54eb363b18b4e0050ac2fd96a32
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bqscales/default.nix       | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Diff: https://github.com/jupyter-server/jupyter_ydoc/compare/v3.4.1...v4.1.0
 
-diff --git a/pkgs/development/python-modules/bqscales/default.nix b/pkgs/development/python-modules/bqscales/default.nix
-index cec0e68a5845..636ebd9f161a 100644
---- a/pkgs/development/python-modules/bqscales/default.nix
-+++ b/pkgs/development/python-modules/bqscales/default.nix
-@@ -2,12 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  python,
+Changelog: https://github.com/jupyter-server/jupyter_ydoc/blob/v4.1.0/CHANGELOG.md
+---
+ pkgs/development/python-modules/jupyter-ydoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-ydoc/default.nix b/pkgs/development/python-modules/jupyter-ydoc/default.nix
+index 98e99eb297c1..d9c749901cb2 100644
+--- a/pkgs/development/python-modules/jupyter-ydoc/default.nix
++++ b/pkgs/development/python-modules/jupyter-ydoc/default.nix
+@@ -19,7 +19,7 @@
  
-   # frontend
-   nodejs,
-   yarn-berry_3,
- 
-   # build-system
-+  hatch,
-   hatchling,
-   hatch-build-scripts,
-   hatch-jupyter-builder,
-@@ -25,6 +27,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "bqscales";
-   version = "0.3.7";
+ buildPythonPackage (finalAttrs: {
+   pname = "jupyter-ydoc";
+-  version = "3.4.1";
++  version = "4.1.1";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "bqplot";
-@@ -33,10 +36,6 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-AAKnOEwdycSlxJEK0qbFJp2Dpiw/rEIk7fUa3NTymqQ=";
+@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "jupyter-server";
+     repo = "jupyter_ydoc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HlYSPlYiHyVwJhsRY10SgotKa9ejlj0hlxbS+chtaBI=";
++    hash = "sha256-8hGe8a4kA8fAqsR9hN5NK7BKhtw0HnsN14uWcc1239M=";
    };
  
--  postPatch = ''
--    sed -i "/\"hatch\"/d" pyproject.toml
--  '';
--
-   missingHashes = ./missing-hashes.json;
- 
-   yarnOfflineCache = yarn-berry_3.fetchYarnBerryDeps {
-@@ -50,11 +49,22 @@ buildPythonPackage (finalAttrs: {
-     yarn-berry_3
-   ];
- 
--  preBuild = ''
--    npm run build
--  '';
-+  preBuild =
-+    # `jupyter labextension build` looks up `@jupyterlab/core-meta` in `node_modules` and
-+    # downloads it from npm when missing. Seed it with the core package definition shipped
-+    # by our `jupyterlab`, which is what the upstream `@jupyter/builder` devDependency
-+    # would provide.
-+    ''
-+      mkdir -p node_modules/@jupyterlab/core-meta
-+      cp ${jupyterlab}/${python.sitePackages}/jupyterlab/staging/package.json \
-+        node_modules/@jupyterlab/core-meta/core.package.json
-+    ''
-+    + ''
-+      npm run build
-+    '';
- 
    build-system = [
-+    hatch
-     hatch-build-scripts
-     hatch-jupyter-builder
-     hatch-nodejs-version
