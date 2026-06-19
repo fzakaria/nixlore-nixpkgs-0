@@ -1,82 +1,137 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] python3Packages.ipytablewidgets: 0.3.2 -> 0.3.4
-Date: Fri, 19 Jun 2026 02:57:03 +0000
-Message-ID: <533165.patch.328586943cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] python3Packages.jupyterlab-git-core: 0.54.0 -> 0.54.1
+Date: Fri, 19 Jun 2026 02:57:04 +0000
+Message-ID: <533165.patch.691bd18e958f@nixpkgs.nixlore.dev>
 In-Reply-To: <533165@nixpkgs.nixlore.dev>
 References: <533165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/328586943cc974cbcef450e4a536d0dd95e8f7b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/691bd18e958fbf30cab0494adad9e7e86e306312
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ipytablewidgets/default.nix               | 33 +++++++++++--------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+Diff: https://github.com/jupyterlab/jupyterlab-git/compare/v0.54.0...v0.54.1
 
-diff --git a/pkgs/development/python-modules/ipytablewidgets/default.nix b/pkgs/development/python-modules/ipytablewidgets/default.nix
-index 477b16d075ac..99d36b764805 100644
---- a/pkgs/development/python-modules/ipytablewidgets/default.nix
-+++ b/pkgs/development/python-modules/ipytablewidgets/default.nix
-@@ -2,34 +2,41 @@
+Changelog: https://github.com/jupyterlab/jupyterlab-git/blob/v0.54.1/CHANGELOG.md
+---
+ .../jupyterlab-git-core/default.nix           | 60 +++++++++++--------
+ 1 file changed, 36 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterlab-git-core/default.nix b/pkgs/development/python-modules/jupyterlab-git-core/default.nix
+index 087b6e42e175..9f51b0a75638 100644
+--- a/pkgs/development/python-modules/jupyterlab-git-core/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-git-core/default.nix
+@@ -2,57 +2,68 @@
    lib,
    buildPythonPackage,
-   fetchPypi,
--  pytestCheckHook,
--  ipywidgets,
+   fetchFromGitHub,
+-  git,
+-  nodejs,
+-  writableTmpDirAsHomeHook,
+-  yarn-berry_3,
+-  anyio,
 +
 +  # build-system
-   jupyter-packaging,
+   hatch-jupyter-builder,
+   hatch-nodejs-version,
+   hatchling,
    jupyterlab,
-+  setuptools,
+-  nbdime,
++
++  # nativeBuildInputs
++  nodejs,
++  yarn-berry_3,
 +
 +  # dependencies
-+  ipywidgets,
-   lz4,
-   numpy,
-   pandas,
--  setuptools,
-   traitlets,
++  anyio,
+   nbformat,
+   packaging,
+   pexpect,
++  traitlets,
++
++  # propagatedBuildInputs
++  git,
 +
 +  # tests
-+  pytestCheckHook,
++  nbdime,
+   pytest-asyncio,
+   pytestCheckHook,
+-  traitlets,
++  writableTmpDirAsHomeHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "ipytablewidgets";
--  version = "0.3.2";
-+  version = "0.3.4";
+   pname = "jupyterlab-git-core";
+-  version = "0.54.0";
++  version = "0.54.1";
    pyproject = true;
 +  __structuredAttrs = true;
  
-+  # The GitHub tarball does not ship the pre-built labextension assets, which
-+  # `jupyter_packaging` requires at build time. Only the sdist does.
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-CGkb//mLUmkyv+hmVJX5+04JGCfw+TtfBxMTXW0bhsw=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-ni4933km+meObT131hsPWBckhBwjZBbQVG0iepNxjRk=";
+   src = fetchFromGitHub {
+     owner = "jupyterlab";
+     repo = "jupyterlab-git";
+-    tag = "v${version}";
+-    hash = "sha256-oTXvugfBay2cmRDu4yo6eFm3qGal3wgxc83dFeKs5Gw=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-huVsVpMgsSrrIvsu4dvmbOoRxGDlM2rkBy6hsZSw1as=";
    };
  
--  # Opened https://github.com/progressivis/ipytablewidgets/issues/3 to ask if
--  # jupyterlab can be updated upstream. (From commits, it looks like it was
--  # set to this version on purpose.) In the meantime, the build still works.
--  #
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'jupyterlab>=3.0.0,<3.7' 'jupyterlab>=3.0.0'
-+      --replace-fail \
-+        "setuptools>=40.8.0,<80" \
-+        "setuptools"
++  build-system = [
++    hatch-jupyter-builder
++    hatch-nodejs-version
++    hatchling
++    jupyterlab
++  ];
++
+   nativeBuildInputs = [
+     nodejs
+     yarn-berry_3.yarnBerryConfigHook
+   ];
+ 
+   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
+-    inherit src;
+-    hash = "sha256-gJvrR/4Ov9jHjhPtlqYe9ZfMYOd2WtGQdbDGv/JikJA=";
++    inherit (finalAttrs) src;
++    hash = "sha256-+Dz3qQcSYDiuFsOKbmRmdFE4LCGXVL4jkusH+IfU28E=";
+   };
+ 
+   preBuild = ''
+     cd packages/core
    '';
  
-   build-system = [
-@@ -56,4 +63,4 @@ buildPythonPackage rec {
+-  build-system = [
+-    hatch-jupyter-builder
+-    hatch-nodejs-version
+-    hatchling
+-    jupyterlab
+-  ];
+-
+   dependencies = [
+     anyio
+     nbformat
+@@ -77,8 +88,9 @@ buildPythonPackage rec {
+         src/__tests__/test-components/NotebookDiff.spec.tsx \
+         src/__tests__/test-components/PlainTextDiff.spec.tsx
+     )
+-
+-    # Upstream's Core tests import the sibling server package from the workspace.
++  ''
++  # Upstream's Core tests import the sibling server package from the workspace.
++  + ''
+     export PYTHONPATH="$PWD/../jupyterlab''${PYTHONPATH:+:$PYTHONPATH}"
+   '';
+ 
+@@ -89,8 +101,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Core package for the JupyterLab Git extension";
+     homepage = "https://github.com/jupyterlab/jupyterlab-git";
+-    changelog = "https://github.com/jupyterlab/jupyterlab-git/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/jupyterlab/jupyterlab-git/blob/${finalAttrs.src.tag}/CHANGELOG.md";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ natsukium ];
+     maintainers = with lib.maintainers; [ chiroptical ];
    };
 -}
 +})
