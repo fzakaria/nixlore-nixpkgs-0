@@ -1,28 +1,29 @@
 From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Fri, 19 Jun 2026 05:45:57 +0000
-Message-ID: <532123.c4748834655@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 05:57:46 +0000
+Message-ID: <532123.c4748897669@nixpkgs.nixlore.dev>
 In-Reply-To: <532123@nixpkgs.nixlore.dev>
 References: <532123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4748834655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4748897669
 X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+For reference, I was able to build this successfully on a local `aarch64-linux` VM using:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```bash
+nix build .#codex --fallback -L
+```
 
-Command: `nixpkgs-review pr 532123`
-Commit: `00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09`
+While testing, I ran into a hash mismatch for a cached `openapv` substitute:
 
----
-### `aarch64-linux`
+```text
+hash mismatch importing path '/nix/store/...-openapv-0.2.1.2'
+```
 
-  :white_check_mark: 2 packages built:
+Using `--fallback` rebuilt `openapv` from source successfully and the build completed afterwards.
 
-- codex
-- t3code
+I'm not sure whether this is related to the earlier `aarch64-linux` failure reported by `nixpkgs-review-gha`, but I was curious whether this kind of hash mismatch is a known substituter/cache issue or just a transient problem on my side
