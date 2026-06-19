@@ -1,27 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "drazere" <drazere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kde-rounded-corners 0.8.7 -> 0.9.0
-Date: Fri, 19 Jun 2026 19:38:50 +0000
-Message-ID: <533382.c4754259418@nixpkgs.nixlore.dev>
-In-Reply-To: <533382@nixpkgs.nixlore.dev>
-References: <533382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.3.0 -> 1.4.0
+Date: Fri, 19 Jun 2026 19:40:01 +0000
+Message-ID: <533391.c4754266079@nixpkgs.nixlore.dev>
+In-Reply-To: <533391@nixpkgs.nixlore.dev>
+References: <533391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533382#issuecomment-4754259418
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533391#issuecomment-4754266079
+X-GitHub-Login: drazere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+done..
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533382`
-Commit: `75ed80e7c116b407f546180b75cbc07a17821274`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kde-rounded-corners
+there's a bug in stoat though, the gui shows version 1.3.0 only, while being on 1.4.0
