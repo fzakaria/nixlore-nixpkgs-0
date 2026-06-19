@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SchweGELBin" <schwegelbin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mautrix-whatsapp: 26.05 -> 26.06
-Date: Fri, 19 Jun 2026 12:14:58 +0000
-Message-ID: <533277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-whatsapp: 26.05 -> 26.06
+Date: Fri, 19 Jun 2026 12:14:59 +0000
+Message-ID: <533277.patch.cde429b1d33a@nixpkgs.nixlore.dev>
+In-Reply-To: <533277@nixpkgs.nixlore.dev>
+References: <533277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533277/commits/cde429b1d33acf60d270201b4059847dae81d843
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532671.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cf861c7d3c4f8beaefad4c6e9738681ed24c0305)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533277
-base-commit: ba721dbe93f7f47fa8f5e2b843e92a8dc5093447
+ pkgs/by-name/ma/mautrix-whatsapp/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+index 3863bf8b3541..78f8d40bb024 100644
+--- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
++++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
+@@ -14,20 +14,20 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "26.05";
+-  tag = "v0.2605.0";
++  version = "26.06";
++  tag = "v0.2606.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     inherit tag;
+-    hash = "sha256-WlVfGQoP9e/wl98hUJei8O2JMcOKijoEY8XuU/z69Qk=";
++    hash = "sha256-xxUsFrBX6wwANKECwL6ITDkc88XpCyGpWDPjGQlH3fI=";
+   };
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
+   tags = lib.optional withGoolm "goolm";
+ 
+-  vendorHash = "sha256-Hi/dZHJHoTTCnxLXgbkcYzuzis4fl5kxb5wMd9fKTY8=";
++  vendorHash = "sha256-H8dSwOPVJ3TofAJDupYhX6/Vm5qshhFXaMtUDWM/0mw=";
+ 
+   ldflags = [
+     "-s"
