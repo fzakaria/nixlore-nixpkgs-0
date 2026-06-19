@@ -1,34 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: add wolfgangwalther as maintainer
-Date: Fri, 19 Jun 2026 16:37:29 +0000
-Message-ID: <533346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: add wolfgangwalther as maintainer
+Date: Fri, 19 Jun 2026 16:37:30 +0000
+Message-ID: <533346.patch.bf957aff6693@nixpkgs.nixlore.dev>
+In-Reply-To: <533346@nixpkgs.nixlore.dev>
+References: <533346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533346/commits/bf957aff6693138b8aa5d2fc36d073d091f9748d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for maintaining the browser of my choice. I won't have the time to come up with PRs myself, but I can help review and merge things to make sure this stays alive.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533346
-base-commit: e5890fdc33188a328e1a685259e29e49c68ab41c
+ pkgs/by-name/li/librewolf-unwrapped/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/package.nix b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+index 22f0a83077c9..2dcab94afe52 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/package.nix
+@@ -35,6 +35,7 @@ in
+       hythera
+       mBornand
+       thbemme
++      wolfgangwalther
+     ];
+     platforms = lib.platforms.unix;
+     broken = stdenv.buildPlatform.is32bit;
