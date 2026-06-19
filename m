@@ -1,15 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] hedgedoc: 1.10.7 -> 1.10.8
-Date: Thu, 18 Jun 2026 23:05:45 +0000
-Message-ID: <510914.merged.1781823945@nixpkgs.nixlore.dev>
-In-Reply-To: <510914@nixpkgs.nixlore.dev>
-References: <510914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goal: init at 1.7.0
+Date: Fri, 19 Jun 2026 16:02:17 +0000
+Message-ID: <510789.rc3443529122@nixpkgs.nixlore.dev>
+In-Reply-To: <510789.patch.9f035d2d7146@nixpkgs.nixlore.dev>
+References: <510789@nixpkgs.nixlore.dev> <510789.patch.9f035d2d7146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510914
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510789#discussion_r3443529122
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 752d0c20d64fd92f8692c4f277b3558ac5917e14.
+> diff --git a/pkgs/by-name/go/goal/package.nix b/pkgs/by-name/go/goal/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Embeddable array programming language";
+> +    homepage = "https://codeberg.org/anaseto/goal";
+> +    changelog = "https://codeberg.org/anaseto/goal/src/branch/master/CHANGES.md";
+
+```suggestion
+    changelog = "https://codeberg.org/anaseto/goal/src/tag/${finalAttrs.src.tag}/CHANGES.md";
+```
+
+So it only goes up to the current version.
