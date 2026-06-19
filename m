@@ -1,15 +1,27 @@
-From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
+From: "mbarneyjr" <mbarneyjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-iam-language-server: init at 0.0.38
-Date: Fri, 19 Jun 2026 17:00:34 +0000
-Message-ID: <530479.r4534335939@nixpkgs.nixlore.dev>
-In-Reply-To: <530479@nixpkgs.nixlore.dev>
-References: <530479@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 19:55:47 +0000
+Message-ID: <530479.rc3444351887@nixpkgs.nixlore.dev>
+In-Reply-To: <530479.rc3443751713@nixpkgs.nixlore.dev>
+References: <530479@nixpkgs.nixlore.dev> <530479.rc3443751713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530479#pullrequestreview-4534335939
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530479#discussion_r3444351887
+X-GitHub-Login: mbarneyjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/aw/aws-iam-language-server/package.nix b/pkgs/by-name/aw/aws-iam-language-server/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildNpmPackage (finalAttrs: {
+> +  pname = "aws-iam-language-server";
+> +  version = "0.0.34";
+
+Updated, thank you!
