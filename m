@@ -1,17 +1,15 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bkyml: drop
-Date: Fri, 19 Jun 2026 16:56:41 +0000
-Message-ID: <532352.r4534320767@nixpkgs.nixlore.dev>
-In-Reply-To: <532352@nixpkgs.nixlore.dev>
-References: <532352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/xdg/autostart: actually disable generation of autostart units"
+Date: Fri, 19 Jun 2026 18:08:52 +0000
+Message-ID: <532178.closed.1781892532@nixpkgs.nixlore.dev>
+In-Reply-To: <532178@nixpkgs.nixlore.dev>
+References: <532178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532352#pullrequestreview-4534320767
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532178
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matshch <matshch@users.noreply.github.com>
+Closed without merging.
