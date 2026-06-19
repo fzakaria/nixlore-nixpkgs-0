@@ -1,41 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] home-assistant.frontend: 20260527.6 -> 20260527.7
-Date: Fri, 19 Jun 2026 21:43:24 +0000
-Message-ID: <533440.patch.6cfc504c8ee3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] home-assistant: 2026.6.3 -> 2026.6.4
+Date: Fri, 19 Jun 2026 21:43:25 +0000
+Message-ID: <533440.patch.900f81f112cd@nixpkgs.nixlore.dev>
 In-Reply-To: <533440@nixpkgs.nixlore.dev>
 References: <533440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533440/commits/6cfc504c8ee3e41188ee76bd5735d93ee2e8a8e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533440/commits/900f81f112cdbd8fe3db7ddac2e1b9dc0d0eb405
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant/frontend/releases/tag/20260527.7
----
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/home-assistant/core/compare/2026.6.3...2026.6.4
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index fb2368b8e5f2..f0950cfe0265 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage (finalAttrs: {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20260527.6";
-+  version = "20260527.7";
-   format = "wheel";
+Changelog: https://github.com/home-assistant/core/releases/tag/2026.6.4
+---
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ pkgs/servers/home-assistant/tests.nix              | 5 +++++
+ 3 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index b2fef65e07a5..9a95fa154501 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   src = fetchPypi {
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-tvJXB+lFrlDA3eUnE5NPQwXbWn8XGggPJ9I1f9U1ddk=";
-+    hash = "sha256-zYm8K3HJnAkT41S6TmGvj8V8zpt7tb4pRtWCiB9PEXw=";
+ {
+-  version = "2026.6.3";
++  version = "2026.6.4";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 80cbb9803774..5ca1e26dfea4 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -265,7 +265,7 @@ let
+   extraBuildInputs = extraPackages python3Packages;
+ 
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2026.6.3";
++  hassVersion = "2026.6.4";
+ 
+ in
+ python3Packages.buildPythonApplication rec {
+@@ -286,13 +286,13 @@ python3Packages.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-I9vmwlCoxEK3o04e1x5LissX3u0fgxVOu6Uzq88e9kI=";
++    hash = "sha256-NeqJT2CW8A0VfUJ2yrR+KGmmQMK8q0Wdag43rUBBoWU=";
    };
  
-   # there is nothing to strip in this package
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-23tqASXXrhYh1x7Qy+ZR4T7z+XKkhW0Qn6YGM2iNJOk=";
++    hash = "sha256-7Y26vN0oskJBgijtm9RZcvHw/xBEH3IsI8hezgsOVr0=";
+   };
+ 
+   build-system = with python3Packages; [
+diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+index f75e253e8f17..d4ac5634c5da 100644
+--- a/pkgs/servers/home-assistant/tests.nix
++++ b/pkgs/servers/home-assistant/tests.nix
+@@ -139,6 +139,11 @@ let
+       # https://github.com/home-assistant/core/pull/172909
+       "test_upload_image_device_not_in_range"
+     ];
++    teslemetry = [
++      # [2026.6.4] http://github.com/home-assistant/core/commit/a33a92982af19e682a0d0fa7bec0cb16929c00d1
++      "test_sensors"
++      "test_sensors_streaming"
++    ];
+     yardian = [
+       # [2026.6.1] failing snapshot
+       "test_all_entities"
