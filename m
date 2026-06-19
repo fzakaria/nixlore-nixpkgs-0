@@ -1,17 +1,17 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.geequlim.godot-tools: 2.6.1 -> 2.7.1
-Date: Fri, 19 Jun 2026 13:11:48 +0000
-Message-ID: <533036.r4533097919@nixpkgs.nixlore.dev>
-In-Reply-To: <533036@nixpkgs.nixlore.dev>
-References: <533036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 26.05 -> 26.06
+Date: Fri, 19 Jun 2026 13:24:25 +0000
+Message-ID: <532673.r4533169819@nixpkgs.nixlore.dev>
+In-Reply-To: <532673@nixpkgs.nixlore.dev>
+References: <532673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533036#pullrequestreview-4533097919
-X-GitHub-Login: thtrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532673#pullrequestreview-4533169819
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: thtrf <thtrf@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
