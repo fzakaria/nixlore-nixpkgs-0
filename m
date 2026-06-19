@@ -1,15 +1,15 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interval-tree: init at 3.1.1
-Date: Fri, 19 Jun 2026 18:43:34 +0000
-Message-ID: <533356.c4753980763@nixpkgs.nixlore.dev>
-In-Reply-To: <533356@nixpkgs.nixlore.dev>
-References: <533356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matplotlib: fix build
+Date: Fri, 19 Jun 2026 18:43:43 +0000
+Message-ID: <533378.merged.1781894623@nixpkgs.nixlore.dev>
+In-Reply-To: <533378@nixpkgs.nixlore.dev>
+References: <533378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533356#issuecomment-4753980763
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533378
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chocoblocko9 Looking at nix-vet kicking for leaving out strictDeps, I'd say we put it back in :D
+Merged into staging as 16faa70aac2b77a254db60ac6578fbc0e0ffc18d.
