@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpipe: 23.4 -> 23.5.2
-Date: Fri, 19 Jun 2026 18:21:08 +0000
-Message-ID: <533375.patch.b96c6de56e3a@nixpkgs.nixlore.dev>
-In-Reply-To: <533375@nixpkgs.nixlore.dev>
-References: <533375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
+Date: Fri, 19 Jun 2026 18:24:04 +0000
+Message-ID: <533376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533375/commits/b96c6de56e3a5af5b50c6d2a530fdd672e5aaf8f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xp/xpipe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This allows setting `meta.problems.removal` (which gives a warning by default) on Nixpkgs packages, while also preventing Nixpkgs from depending on packages that have a removal or deprecated problem.
 
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index 90ed06c73461..04a359085662 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -39,7 +39,7 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-D1k/oq7Enw/arBUrPIfXpnPlKKqzj+stfIIwSdfuiYY=";
-+      x86_64-linux = "sha256-aPEyAlD7bpi30m7952gVzEDJZJr0BPJ7GJtKAg68aEc=";
-     }
-     .${system} or throwSystem;
- 
-@@ -48,7 +48,7 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "23.4";
-+  version = "23.5.2";
- 
-   src = fetchzip {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
+This is implemented by doing more or less the same thing that `aliases.nix` does: Making such packages internally unavailable from the Nixpkgs evaluation, meaning they can't be used as dependencies anymore.
+
+Best reviewed commit-by-commit
+
+Closes https://github.com/NixOS/nixpkgs/issues/523712
+
+## Things done
+- [x] Tested by (packages were chosen to be in the first eval chunk, which is used with `quickTest`)
+  - Adding `meta.problems.removal.message = "...";` to `pkgs.CuboCore.coregarage`
+  - Successfully running `nix-build ci -A eval.singleSystem --arg quickTest true`
+  - Adding `CuboCore.coregarage` as a dependency to `pkgs.OVMF`
+  - Expectedly fail to run `nix-build ci -A eval.singleSystem --arg quickTest true`, with the following error message:
+    ```
+    error: evaluation aborted with the following error message: 'CuboCore.coregarage is disallowed from being used within Nixpkgs, because it has certain meta.problems whose kinds are disallowed: {
+      removal = {
+        kind = "removal";
+        message = "is removed";
+      };
+    }'
+    ```
+- [x] What if another problem kind were to give warnings, while internal use in Nixpkgs is allowed? What if another problem kind were internally disallowed in Nixpkgs but it doesn't give any warnings? What if we change the level of a problem in config.nix? Just think this through, might not need changes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533376
+base-commit: 713071d559bfd859220057cae66256c2ac2f5536
