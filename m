@@ -1,27 +1,27 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maven: provide default plugins per Maven version to buildMavenPackage
-Date: Fri, 19 Jun 2026 11:00:07 +0000
-Message-ID: <527061.c4750907779@nixpkgs.nixlore.dev>
-In-Reply-To: <527061@nixpkgs.nixlore.dev>
-References: <527061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gokapi: build more consistent with upstream
+Date: Fri, 19 Jun 2026 11:54:41 +0000
+Message-ID: <527509.rc3442294469@nixpkgs.nixlore.dev>
+In-Reply-To: <527509.patch.af93b497cd48@nixpkgs.nixlore.dev>
+References: <527509@nixpkgs.nixlore.dev> <527509.patch.af93b497cd48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527061#issuecomment-4750907779
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527509#discussion_r3442294469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/gokapi/package.nix b/pkgs/by-name/go/gokapi/package.nix
+> @@ -24,21 +24,11 @@ buildGoModule (finalAttrs: {
+>  
+>    patches = [ ];
+>  
+> -  # This is the go generate is ran in the upstream builder, but we have to run the components separately for things to work.
+> +  # This go generate command is ran as part of the `make build-cli` used upstream
+> +  # To take easier advantage of buildGoModules nice setup, we just run it here
+> +  # instead of using make.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 527061 --package nzbhydra2`
-Commit: `55597608fb18dac1f742cfbd8aa61b943d9569bc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nzbhydra2
+```suggestion
+```
+That is standard
