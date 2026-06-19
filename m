@@ -1,30 +1,52 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microcad: init at version 0.5.0
-Date: Fri, 19 Jun 2026 01:06:37 +0000
-Message-ID: <533059.rc3439729090@nixpkgs.nixlore.dev>
-In-Reply-To: <533059.patch.394c12f73074@nixpkgs.nixlore.dev>
-References: <533059@nixpkgs.nixlore.dev> <533059.patch.394c12f73074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] cdemu: update and backport auto updater
+Date: Fri, 19 Jun 2026 01:09:17 +0000
+Message-ID: <533156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533059#discussion_r3439729090
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533156
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microcad/package.nix b/pkgs/by-name/mi/microcad/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  pname = "microcad";
-> +  version = "0.5.0";
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromCodeberg {
-> +    owner = "microcad";
-> +    repo = "microcad";
-> +    rev = "v${finalAttrs.version}"; # Can be a commit hash or a tag
+Updates from https://github.com/NixOS/nixpkgs/pull/490889, https://github.com/NixOS/nixpkgs/pull/531863 and https://github.com/NixOS/nixpkgs/pull/531493
 
-When referring to tag it is best practice to use the `tag` attr, or else sometimes the git forges will give you the wrong thing. 
-```suggestion
-    tag = "v${finalAttrs.version}"; # Can be a commit hash or a tag
-```
+In order to be able to use the auto-backporter, also backport the move to by-name from https://github.com/NixOS/nixpkgs/pull/458540
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533156
+base-commit: fd67f8412263fa3463039dd9f67ec409d68787cd
