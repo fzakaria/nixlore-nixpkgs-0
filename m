@@ -1,34 +1,76 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/luksroot: Clarify preLVM with systemd stage 1
-Date: Fri, 19 Jun 2026 22:29:55 +0000
-Message-ID: <533451.patch.91a41168385d@nixpkgs.nixlore.dev>
-In-Reply-To: <533451@nixpkgs.nixlore.dev>
-References: <533451@nixpkgs.nixlore.dev>
+Subject: captive-browser: unsupported flags
+Date: Fri, 19 Jun 2026 22:34:12 +0000
+Message-ID: <533452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533451/commits/91a41168385d853b0bf8bbd2e0e85877d075120e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533452
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bd486a33006cbad04a7fbb65d87fd8b1f013a30)
----
- nixos/modules/system/boot/luksroot.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 18116432d358..9108f0e6d2a2 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -1100,7 +1100,9 @@ in
-       }
-       {
-         assertion = config.boot.initrd.systemd.enable -> all (dev: dev.preLVM) (attrValues luks.devices);
--        message = "boot.initrd.luks.devices.<name>.preLVM is not used by systemd stage 1.";
-+        message = ''
-+          boot.initrd.luks.devices.<name>.preLVM has no effect with systemd stage 1. It can be safely removed from your configuration, and systemd will discover LVM devices automatically at runtime, whether they come before or after LUKS. The preLVM option will be removed in 26.11 along with scripted stage 1.
-+        '';
-       }
-       {
-         assertion =
+- Unstable (26.11)
+
+### Describe the bug
+
+https://github.com/user-attachments/assets/39c47c7b-a3d6-4ba2-8ef6-d0b94f4b5185
+
+### Steps to reproduce
+```
+programs.captive-browser.enable = true;
+programs.captive-browser.interface = "wlan0";
+```
+open captive browser
+
+### Expected behaviour
+
+no unsupported flags
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.0-cachyos, NixOS, 26.11 (Zokor), 26.11.19700101.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/vvm9nw9qp326r5dvlcbff1b14sy9ph3y-source`
+
+### Notify maintainers
+
+@Ma27
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/533452
