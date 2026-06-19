@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.95.5 -> 3.95.6
-Date: Fri, 19 Jun 2026 07:36:35 +0000
-Message-ID: <533008.merged.1781854595@nixpkgs.nixlore.dev>
-In-Reply-To: <533008@nixpkgs.nixlore.dev>
-References: <533008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktn-cli: 0.23.0 -> 0.23.3
+Date: Fri, 19 Jun 2026 07:39:03 +0000
+Message-ID: <532901.c4749493027@nixpkgs.nixlore.dev>
+In-Reply-To: <532901@nixpkgs.nixlore.dev>
+References: <532901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533008
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532901#issuecomment-4749493027
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bf342f585313611ede8c26edc1fc2a39eeeeced.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7092
