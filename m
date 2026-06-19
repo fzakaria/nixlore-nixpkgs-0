@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl_gamecontrollerdb: 0-unstable-2026-06-07 -> 0-unstable-2026-06-12
-Date: Fri, 19 Jun 2026 00:07:35 +0000
-Message-ID: <533122.merged.1781827655@nixpkgs.nixlore.dev>
-In-Reply-To: <533122@nixpkgs.nixlore.dev>
-References: <533122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11 hedgedoc: 1.10.8 -> 1.11.0
+Date: Fri, 19 Jun 2026 00:08:07 +0000
+Message-ID: <533143.r4529289270@nixpkgs.nixlore.dev>
+In-Reply-To: <533143@nixpkgs.nixlore.dev>
+References: <533143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533122
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533143#pullrequestreview-4529289270
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17b15bde760e88798f0ddb0e5d5bde16af39b1fc.
+Approved.
+
+Successfully run tests
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
