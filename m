@@ -1,17 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.49 -> 0.0.51
-Date: Fri, 19 Jun 2026 13:26:57 +0000
-Message-ID: <533024.r4533183777@nixpkgs.nixlore.dev>
-In-Reply-To: <533024@nixpkgs.nixlore.dev>
-References: <533024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 26.05 -> 26.06
+Date: Fri, 19 Jun 2026 13:30:09 +0000
+Message-ID: <532673.merged.1781875809@nixpkgs.nixlore.dev>
+In-Reply-To: <532673@nixpkgs.nixlore.dev>
+References: <532673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533024#pullrequestreview-4533183777
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532673
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Merged into master as 8adde9a139df04b56df9103843a3bd5ca4575e99.
