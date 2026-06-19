@@ -1,52 +1,70 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "Jo-Blade" <bladeur13@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.windtrap: init at 0.1.0
-Date: Fri, 19 Jun 2026 15:36:38 +0000
-Message-ID: <533330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.windtrap: init at 0.1.0
+Date: Fri, 19 Jun 2026 15:36:39 +0000
+Message-ID: <533330.patch.750c39e15073@nixpkgs.nixlore.dev>
+In-Reply-To: <533330@nixpkgs.nixlore.dev>
+References: <533330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533330/commits/750c39e15073101fdef465eaa762e7ce441f9809
 X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ocaml.org/p/windtrap/0.1.0
-
-Among other packages, this is a requirement for [ocaml-raven](https://raven-ml.dev/) I would like to package in a separate MR.
-
-## Things done
-
-- Built on platform:
-  - [ x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533330
-base-commit: fcbbf66a1f36d10e4cc06718bbeffd037c6bbf99
+ .../ocaml-modules/windtrap/default.nix        | 31 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/windtrap/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/windtrap/default.nix b/pkgs/development/ocaml-modules/windtrap/default.nix
+new file mode 100644
+index 000000000000..f5e1f82e123c
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/windtrap/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchurl,
++  buildDunePackage,
++}:
++
++buildDunePackage {
++  pname = "windtrap";
++  version = "0.1.0";
++  minimalOCamlVersion = "5.0";
++
++  src = fetchurl {
++    url = "https://github.com/invariant-hq/windtrap/releases/download/0.1.0/windtrap-0.1.0.tbz";
++    hash = "sha256-IkGylLJO1dVuqLg00pbm+rxdvdkkqJ9RwUsA2mbFCiU=";
++  };
++
++  doCheck = true;
++
++  # this force to skip "collapse_home" tests, because $HOME != getpwuid in the
++  # sandbox
++  preCheck = ''
++    unset HOME
++  '';
++
++  meta = {
++    description = "Unit tests, property-based tests, snapshot tests, and expect tests in a single package with one API.";
++    homepage = "https://ocaml.org/p/windtrap";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.joblade ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 8913bb36c421..c2157ed3316c 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -2261,6 +2261,8 @@ let
+ 
+         webmachine = callPackage ../development/ocaml-modules/webmachine { };
+ 
++        windtrap = callPackage ../development/ocaml-modules/windtrap { };
++
+         wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
+ 
+         ### X ###
