@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdktn-cli: 0.23.0 -> 0.23.3
-Date: Fri, 19 Jun 2026 07:39:03 +0000
-Message-ID: <532901.c4749493027@nixpkgs.nixlore.dev>
-In-Reply-To: <532901@nixpkgs.nixlore.dev>
-References: <532901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] perlPackages: bulk security updates
+Date: Fri, 19 Jun 2026 08:07:51 +0000
+Message-ID: <533010.r4531152108@nixpkgs.nixlore.dev>
+In-Reply-To: <533010@nixpkgs.nixlore.dev>
+References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532901#issuecomment-4749493027
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010#pullrequestreview-4531152108
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7092
+Approving the `ConfigIniFiles` bump
+
+Reviewed-by: DESPsyched <DESPsyched@users.noreply.github.com>
