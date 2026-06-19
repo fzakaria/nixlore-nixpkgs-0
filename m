@@ -1,54 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] reaction: 2.4.1 -> 2.5.1
-Date: Fri, 19 Jun 2026 17:21:56 +0000
-Message-ID: <533362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] reaction: 2.4.1 -> 2.5.1
+Date: Fri, 19 Jun 2026 17:21:57 +0000
+Message-ID: <533362.patch.440b9ec49ba4@nixpkgs.nixlore.dev>
+In-Reply-To: <533362@nixpkgs.nixlore.dev>
+References: <533362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533362/commits/440b9ec49ba4bf540bc06ce1767b2ad687cc4022
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were 2.4.2 and 2.5.0 in between, all released on the same day.
-
 https://framagit.org/ppom/reaction/-/releases/v2.4.2
 https://framagit.org/ppom/reaction/-/releases/v2.5.0
 https://framagit.org/ppom/reaction/-/releases/v2.5.1
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533362
-base-commit: 17bd7ec30251ea26dd3786a6ba9f4bcb62e196df
+ pkgs/by-name/re/reaction/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
+index 63a9af69be40..2ac26aeb3a47 100644
+--- a/pkgs/by-name/re/reaction/package.nix
++++ b/pkgs/by-name/re/reaction/package.nix
+@@ -13,17 +13,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "reaction";
+-  version = "2.4.1";
++  version = "2.5.1";
+ 
+   src = fetchFromGitLab {
+     domain = "framagit.org";
+     owner = "ppom";
+     repo = "reaction";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1+kliU3TfXhAz/vRh/UamTdcv8UIXrcF1q+Qy1jsjD4=";
++    hash = "sha256-a1ioQ+1CvC22tUeyVG8A7hciP+bXvX/UcRi0++To5Ik=";
+   };
+ 
+-  cargoHash = "sha256-FQCYCSKk8SLO2ddM6hklUuTvSK7+4dElaNQ3ZNnci3M=";
++  cargoHash = "sha256-qbhNswQW6ExkMQ+KiAr50EOLiDScwm9hILiiN9GxGWU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
