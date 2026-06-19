@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-tree: fix passthru
-Date: Fri, 19 Jun 2026 03:50:36 +0000
-Message-ID: <532870.c4748339585@nixpkgs.nixlore.dev>
-In-Reply-To: <532870@nixpkgs.nixlore.dev>
-References: <532870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/ratbagd: add extraDevices and verbose options, update libratbag and piper
+Date: Fri, 19 Jun 2026 04:24:53 +0000
+Message-ID: <533006.c4748477400@nixpkgs.nixlore.dev>
+In-Reply-To: <533006@nixpkgs.nixlore.dev>
+References: <533006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532870#issuecomment-4748339585
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533006#issuecomment-4748477400
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533175
+I tested manually by patching libratbag to remove all included .device files, checking that my mouse was not found, then adding back my device using the new option after which it is recognized again.
