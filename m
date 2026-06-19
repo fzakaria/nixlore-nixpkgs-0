@@ -1,73 +1,83 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NILFS utilities - Undefined Behavior and Out-of-Memory via Unvalidated s_log_block_size
-Date: Fri, 19 Jun 2026 08:30:23 +0000
-Message-ID: <533227@nixpkgs.nixlore.dev>
+Subject: Build failure: vscode-extensions.ms-python.vscode-python-envs.src
+Date: Fri, 19 Jun 2026 08:35:32 +0000
+Message-ID: <533228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533227
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533228
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1954)
+### Nixpkgs version
 
-## [CVE-2026-55392](https://nvd.nist.gov/vuln/detail/CVE-2026-55392)
+- Unstable (26.11)
 
-**6.7 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Active (A)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Active (A)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+### Steps to reproduce
 
-**NILFS utilities - Undefined Behavior and Out-of-Memory via Unvalidated s_log_block_size**
-NILFS utilities through 2.3.0, fixed in commit 26efb5d, nilfs_sb_is_valid() function fails to validate s_log_block_size field in NILFS2 superblock before bit-shift operations. Attackers supplying crafted NILFS2 images trigger undefined behavior through oversized shifts or out-of-memory conditions, crashing tools like nilfs-tune and dumpseg.
+nix-build -A vscode-extensions.ms-python.vscode-python-envs.src
 
-### References
+### Can Hydra reproduce this build failure?
 
-- [Pull Request](https://github.com/nilfs-dev/nilfs-utils/issues/26) (`issue-tracking`)
-- [Patch Commit](https://github.com/nilfs-dev/nilfs-utils/commit/26efb5daff0757365101035145331b0a5a85d9d9) (`patch`)
+No, Hydra cannot reproduce this build failure.
 
-### Affected packages
+### Link to Hydra build job
 
-- `nilfs-utils` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nilfs-utils+in%3Atitle+-%3E+in%3Atitle))
-  - 2.2.12@nixos-26.05
-  - 2.2.12@nixos-unstable
-Affected package maintainers: cc @7c6f434c
+_No response_
 
-# Next steps
+### Relevant log output
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+```console
+checking outputs of '/nix/store/jnhb13w56ihf8112mych8f7dxwvvibsn-ms-python-vscode-python-envs.vsix.drv'...
+structuredAttrs is enabled
+
+trying https://ms-python.gallery.vsassets.io/_apis/public/gallery/publisher/ms-python/extension/vscode-python-envs/1.33.2026051501/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100 12.05M 100 12.05M   0      0  5.31M      0   00:02   00:02          4.83M
+note: keeping build directory "/nix/var/nix/builds/nix-16419-2819807737/build"
+error: hash mismatch in fixed-output derivation '/nix/store/jnhb13w56ihf8112mych8f7dxwvvibsn-ms-python-vscode-python-envs.vsix.drv':
+         specified: sha256-V5anlwzLt0V08HsO6TCBIUPD3VPhyohg7YnSc/1++GE=
+            got:    sha256-V1JTjJo2dMfkZKxg0unQTCY2IxVEQ61Q6HuvrnBXkOM=
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.0, NixOS, 26.11 (Zokor), 26.11.20260616.3e41b24`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/j2r11kxv91yl5xqppy3vy84klwxjbz1i-source`
+
+
+### Notify maintainers
+
+
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/533227
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/533228
