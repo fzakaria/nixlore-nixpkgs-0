@@ -1,89 +1,48 @@
-From: "mert-kurttutan" <kurttutan.mert@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tt-perf-report: init at 1.2.4
-Date: Fri, 19 Jun 2026 21:16:18 +0000
-Message-ID: <533431.patch.cc5d8b5414cb@nixpkgs.nixlore.dev>
-In-Reply-To: <533431@nixpkgs.nixlore.dev>
-References: <533431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update on 2026-06-19
+Date: Fri, 19 Jun 2026 21:17:45 +0000
+Message-ID: <533432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533431/commits/cc5d8b5414cb8f443f80ca171b6be07d55819f33
-X-GitHub-Login: mert-kurttutan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533432
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tt-perf-report/default.nix | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/tt-perf-report/default.nix
+## Things done
 
-diff --git a/pkgs/development/python-modules/tt-perf-report/default.nix b/pkgs/development/python-modules/tt-perf-report/default.nix
-new file mode 100644
-index 000000000000..1535db15f8aa
---- /dev/null
-+++ b/pkgs/development/python-modules/tt-perf-report/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  wheel,
-+
-+  # dependencies
-+  matplotlib,
-+  pandas,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "tt-perf-report";
-+  version = "1.2.4";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tenstorrent";
-+    repo = "tt-perf-report";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cSlQ9Byv9LzKc4gS3QLeq3bHdmIVpl8AeK3Gh0mNDAQ=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = [
-+    matplotlib
-+    pandas
-+  ];
-+
-+  pythonRelaxDeps = [ "matplotlib" ];
-+
-+  pythonImportsCheck = [ "tt_perf_report" ];
-+
-+  meta = {
-+    description = "Tool for analyzing performance traces from Metal operations";
-+    homepage = "https://github.com/tenstorrent/tt-perf-report";
-+    changelog = "https://github.com/tenstorrent/tt-perf-report/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ mert-kurttutan ];
-+    mainProgram = "tt-perf-report";
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 467fcdfb9c96..fe310669b717 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20423,6 +20423,8 @@ self: super: with self; {
- 
-   tt-flash = callPackage ../development/python-modules/tt-flash { };
- 
-+  tt-perf-report = callPackage ../development/python-modules/tt-perf-report { };
-+
-   tt-tools-common = callPackage ../development/python-modules/tt-tools-common { };
- 
-   ttach = callPackage ../development/python-modules/ttach { };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533432
+base-commit: 5a607a7bc7834eee78161e84bcffa14fcaaaa07f
