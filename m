@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] step-cli: 0.30.4 -> 0.30.6
-Date: Fri, 19 Jun 2026 18:30:31 +0000
-Message-ID: <533381.patch.3eba4c14bc49@nixpkgs.nixlore.dev>
-In-Reply-To: <533381@nixpkgs.nixlore.dev>
-References: <533381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kde-rounded-corners 0.8.7 -> 0.9.0
+Date: Fri, 19 Jun 2026 18:30:50 +0000
+Message-ID: <533382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533381/commits/3eba4c14bc494d180372096e74ed8e25c4091ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533382
+X-GitHub-Login: RoccoRakete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/step-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+bump to version 0.9.0, because 0.8.7 is incompatible with Plasma 6.7
 
-diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
-index 07744e43c5e4..10ae33e4cf52 100644
---- a/pkgs/by-name/st/step-cli/package.nix
-+++ b/pkgs/by-name/st/step-cli/package.nix
-@@ -8,7 +8,7 @@
-   unixtools,
- }:
- let
--  version = "0.30.4";
-+  version = "0.30.6";
- in
- buildGoModule {
-   pname = "step-cli";
-@@ -18,7 +18,7 @@ buildGoModule {
-     owner = "smallstep";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-ToM+RzpioI+TlljlptYY0jnKGNdITzJ/xeWf4azhT/4=";
-+    hash = "sha256-fMHvv14ToKq73h3aLJBebzhIJQghfBOX6C0hvDODHN8=";
-     # this file change depending on git branch status (via .gitattributes)
-     # https://github.com/NixOS/nixpkgs/issues/84312
-     postFetch = ''
+https://github.com/matinlotfali/KDE-Rounded-Corners/releases/tag/v0.9.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533382
+base-commit: c668710f7277fc9e158a21e339cb92a25fafc3c9
