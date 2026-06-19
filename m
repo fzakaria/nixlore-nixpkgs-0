@@ -1,69 +1,40 @@
-From: "Kevin Pita" <gitkevin@pm.me>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ku: init at 0.7.0
-Date: Fri, 19 Jun 2026 22:47:43 +0000
-Message-ID: <533454.patch.601096b5296b@nixpkgs.nixlore.dev>
-In-Reply-To: <533454@nixpkgs.nixlore.dev>
-References: <533454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.12.2 -> 1.13.0
+Date: Fri, 19 Jun 2026 22:57:19 +0000
+Message-ID: <533453.c4755334600@nixpkgs.nixlore.dev>
+In-Reply-To: <533453@nixpkgs.nixlore.dev>
+References: <533453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533454/commits/601096b5296bcd0ef301694ae9d5816213799d38
-X-GitHub-Login: kevinpita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533453#issuecomment-4755334600
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/ku/package.nix | 44 ++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ku/ku/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/ku/package.nix b/pkgs/by-name/ku/ku/package.nix
-new file mode 100644
-index 000000000000..4f8dddef0f61
---- /dev/null
-+++ b/pkgs/by-name/ku/ku/package.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildGo126Module,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGo126Module (finalAttrs: {
-+  pname = "ku";
-+  version = "0.7.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bjarneo";
-+    repo = "ku";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LJ078zRCjz+h8GbDuQiOTxfSajX4b/XxeL+FwYDqT8s=";
-+  };
-+
-+  vendorHash = "sha256-0gLwvJSEMgCw23YG8rMzoI7ubo0I5nvguex2HBJE1dU=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=v${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast, keyboard-driven Kubernetes TUI";
-+    homepage = "https://github.com/bjarneo/ku";
-+    changelog = "https://github.com/bjarneo/ku/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kevinpita ];
-+    mainProgram = "ku";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533453`
+Commit: `72894486d7c249e19e5ef6c07f1c9a0b2d61627e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- libretranslate (python313Packages.libretranslate)
+- libretranslate.dist (python313Packages.libretranslate.dist)
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.cltk
+- python313Packages.cltk.dist
+- python313Packages.stanza
+- python313Packages.stanza.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- python314Packages.stanza
+- python314Packages.stanza.dist
