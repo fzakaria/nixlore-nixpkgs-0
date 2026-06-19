@@ -1,50 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson: 1.10.2 -> 1.11.1
-Date: Fri, 19 Jun 2026 20:48:56 +0000
-Message-ID: <533422.patch.1bd535449c99@nixpkgs.nixlore.dev>
-In-Reply-To: <533422@nixpkgs.nixlore.dev>
-References: <533422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gpclient: restore gpgui.desktop for globalprotectcallback scheme handler
+Date: Fri, 19 Jun 2026 20:50:36 +0000
+Message-ID: <533401.c4754630324@nixpkgs.nixlore.dev>
+In-Reply-To: <533401@nixpkgs.nixlore.dev>
+References: <533401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533422/commits/1bd535449c9953bd5fcbf545a5a76e2c0dd3b394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533401#issuecomment-4754630324
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mesonbuild/meson/compare/1.10.2...1.11.1
+@booxter wants to merge this PR.
 
-Changelog: https://github.com/mesonbuild/meson/blob/master/docs/markdown/Release-notes-for-1.11.0.md
----
- pkgs/by-name/me/meson/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: booxter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: booxter is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index 4f48831753c4..fe05ceeb45dc 100644
---- a/pkgs/by-name/me/meson/package.nix
-+++ b/pkgs/by-name/me/meson/package.nix
-@@ -16,14 +16,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.10.2";
-+  version = "1.11.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     tag = version;
--    hash = "sha256-3Zeavn6aW6920gM7yE73Ms1RPCP2GjX9IUL9YGmISfY=";
-+    hash = "sha256-xEVD0J2zQxyjRTXwwEZ8we10yJfUdo8vdNK3apSp+eE=";
-   };
- 
-   patches = [
-@@ -176,6 +176,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   meta = {
-     homepage = "https://mesonbuild.com";
-+    changelog = "https://github.com/mesonbuild/meson/blob/master/docs/markdown/Release-notes-for-${lib.versions.majorMinor version}.0.md";
-     description = "Open source, fast and friendly build system made in Python";
-     mainProgram = "meson";
-     longDescription = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
