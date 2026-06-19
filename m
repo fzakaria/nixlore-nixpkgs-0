@@ -1,46 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ketesa: 1.2.1 -> 1.3.0
-Date: Fri, 19 Jun 2026 18:59:00 +0000
-Message-ID: <533387.patch.f4126ac6ff92@nixpkgs.nixlore.dev>
-In-Reply-To: <533387@nixpkgs.nixlore.dev>
-References: <533387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.73.0 -> 0.73.1
+Date: Fri, 19 Jun 2026 19:01:51 +0000
+Message-ID: <533386.merged.1781895711@nixpkgs.nixlore.dev>
+In-Reply-To: <533386@nixpkgs.nixlore.dev>
+References: <533386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533387/commits/f4126ac6ff92db6afd54cb96d78b90da3c1d1440
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533386
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/etkecc/ketesa/releases/tag/v1.3.0
-Diff: https://github.com/etkecc/ketesa/compare/v1.2.1...v1.3.0
----
- pkgs/by-name/ke/ketesa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ke/ketesa/package.nix b/pkgs/by-name/ke/ketesa/package.nix
-index 1c5db95856e7..9afc27b5184d 100644
---- a/pkgs/by-name/ke/ketesa/package.nix
-+++ b/pkgs/by-name/ke/ketesa/package.nix
-@@ -17,18 +17,18 @@ assert lib.asserts.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ketesa";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "etkecc";
-     repo = "ketesa";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Yg5M3D4etEVwLXT5+QSLqebJwBIpRKV43nYycKSi/tw=";
-+    hash = "sha256-0YNCPOkWIzXMfs6Jptn+PBRHxuees6zVh7RpTXZKywQ=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-mLFCVt2LsF4/evlVyTXEdSSk4aDU2tF2m3v8j8eX8ng=";
-+    hash = "sha256-NJGAchoEVgIOjQyH9mNh7h4BZmq4HV2FjHOBhL88ZWw=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 5c41a3d3f95ea5bc51691d54b91b45c7414af091.
