@@ -1,48 +1,27 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reaction: 2.4.1 -> 2.5.1
-Date: Fri, 19 Jun 2026 17:21:57 +0000
-Message-ID: <533362.patch.440b9ec49ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <533362@nixpkgs.nixlore.dev>
-References: <533362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] openocd-rp2040: move override to pkgs/by-name
+Date: Fri, 19 Jun 2026 17:22:29 +0000
+Message-ID: <533345.c4753566517@nixpkgs.nixlore.dev>
+In-Reply-To: <533345@nixpkgs.nixlore.dev>
+References: <533345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533362/commits/440b9ec49ba4bf540bc06ce1767b2ad687cc4022
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533345#issuecomment-4753566517
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://framagit.org/ppom/reaction/-/releases/v2.4.2
-https://framagit.org/ppom/reaction/-/releases/v2.5.0
-https://framagit.org/ppom/reaction/-/releases/v2.5.1
+## `nixpkgs-review` result
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533345`
+Commit: `05c10f5840b32291192d00521f489920642756a0`
+
 ---
- pkgs/by-name/re/reaction/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/re/reaction/package.nix b/pkgs/by-name/re/reaction/package.nix
-index 63a9af69be40..2ac26aeb3a47 100644
---- a/pkgs/by-name/re/reaction/package.nix
-+++ b/pkgs/by-name/re/reaction/package.nix
-@@ -13,17 +13,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "reaction";
--  version = "2.4.1";
-+  version = "2.5.1";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "ppom";
-     repo = "reaction";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1+kliU3TfXhAz/vRh/UamTdcv8UIXrcF1q+Qy1jsjD4=";
-+    hash = "sha256-a1ioQ+1CvC22tUeyVG8A7hciP+bXvX/UcRi0++To5Ik=";
-   };
- 
--  cargoHash = "sha256-FQCYCSKk8SLO2ddM6hklUuTvSK7+4dElaNQ3ZNnci3M=";
-+  cargoHash = "sha256-qbhNswQW6ExkMQ+KiAr50EOLiDScwm9hILiiN9GxGWU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  :white_check_mark: 1 package built:
+
+- openocd-rp2040
