@@ -1,27 +1,24 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interval-tree: init at 3.1.1
-Date: Fri, 19 Jun 2026 17:59:28 +0000
-Message-ID: <533356.rc3443975051@nixpkgs.nixlore.dev>
-In-Reply-To: <533356.rc3443960352@nixpkgs.nixlore.dev>
-References: <533356@nixpkgs.nixlore.dev> <533356.rc3443960352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] switch-to-configuration-ng: handle socket-activated Accept=yes services
+Date: Fri, 19 Jun 2026 18:00:26 +0000
+Message-ID: <533369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533356#discussion_r3443975051
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533369
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/interval-tree/package.nix b/pkgs/by-name/in/interval-tree/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    mkdir -p $out/
-> +    cp -r $src/include/ $out/
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  __structuredAttrs = true;
-> +  strictDeps = true;
+Bot-based backport to `release-26.05`, triggered by a label in #533309.
 
-To be honest I've put it there to get an answer to the question, whether one still should, thank you ;)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533369
+base-commit: 93a89e2666e67c0840c9ab8d75c6dd529bc020ee
