@@ -1,144 +1,101 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] {python3Packages.,}servestatic: init at 4.3.1
-Date: Fri, 19 Jun 2026 10:45:15 +0000
-Message-ID: <533259.patch.1f51c1d39e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] wip: fiduswriter: patch and use pyproject; add deps
+Date: Fri, 19 Jun 2026 10:45:16 +0000
+Message-ID: <533259.patch.d08fd9466dc6@nixpkgs.nixlore.dev>
 In-Reply-To: <533259@nixpkgs.nixlore.dev>
 References: <533259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/1f51c1d39e1845363d8a36b5b8fa688d8e49b142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533259/commits/d08fd9466dc635967bd94b2593f391abef5d8fd2
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: nix-init
 ---
- pkgs/by-name/se/servestatic/package.nix       |  3 +
- .../python-modules/servestatic/default.nix    | 93 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 98 insertions(+)
- create mode 100644 pkgs/by-name/se/servestatic/package.nix
- create mode 100644 pkgs/development/python-modules/servestatic/default.nix
+ pkgs/by-name/fi/fiduswriter/package.nix | 43 ++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/se/servestatic/package.nix b/pkgs/by-name/se/servestatic/package.nix
-new file mode 100644
-index 000000000000..ccd80dc95af5
---- /dev/null
-+++ b/pkgs/by-name/se/servestatic/package.nix
-@@ -0,0 +1,3 @@
-+{ python3Packages }:
-+
-+python3Packages.toPythonApplication python3Packages.servestatic
-diff --git a/pkgs/development/python-modules/servestatic/default.nix b/pkgs/development/python-modules/servestatic/default.nix
-new file mode 100644
-index 000000000000..ab70e65a4ab9
---- /dev/null
-+++ b/pkgs/development/python-modules/servestatic/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  hatchling,
-+  packaging,
-+
-+  # dependencies
-+  asgiref,
-+  django,
-+
-+  # optional-dependencies
-+  brotli,
-+  rcssmin,
-+  rjsmin,
-+
-+  # tests
-+  httpx,
-+  pytest-sugar,
-+  pytest-timeout,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "servestatic";
-+  version = "4.3.1";
+diff --git a/pkgs/by-name/fi/fiduswriter/package.nix b/pkgs/by-name/fi/fiduswriter/package.nix
+index f746d3ced3bb..a20be5723b53 100644
+--- a/pkgs/by-name/fi/fiduswriter/package.nix
++++ b/pkgs/by-name/fi/fiduswriter/package.nix
+@@ -2,13 +2,12 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
+-  nix-update-script,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "fiduswriter";
+   version = "4.1.10";
+-  format = "setuptools"; # TODO: switch to pyproject when setuptools>=82.0.1
 +  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Archmonger";
-+    repo = "ServeStatic";
-+    tag = finalAttrs.version;
-+    hash = "sha256-lMiKZo6dS6fiCQBz/7PPkeEUOutPn0+8cclUikmWWTY=";
-+  };
-+
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -18,11 +17,41 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-NkFJehSgwYwYUZaznZW63KEXR1wTf+Hpa+8ZM71aZ84=";
+   };
+ 
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail "packaging<26" "packaging"
++      --replace-fail "setuptools>=82.0.1" "setuptools"
 +  '';
 +
-+  build-system = [
-+    hatchling
-+    packaging
-+  ];
-+
-+  dependencies = [
-+    asgiref
-+    django
-+  ];
-+
-+  optional-dependencies = {
-+    brotli = [
-+      brotli
-+    ];
-+    minify = [
-+      rcssmin
-+      rjsmin
-+    ];
-+  };
-+
-+  pythonRelaxDeps = [
-+    "packaging"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "servestatic"
-+  ];
-+
-+  nativeCheckInputs = [
+   build-system = with python3Packages; [
+     babel
+     setuptools
+   ];
+ 
++  dependencies = with python3Packages; [
++    bleach
++    channels
++    granian
++    servestatic
++    django_5
++    django-allauth
++    django-axes
++    # django-avatar
++    django-otp
++    pyotp
++    qrcode
++    # django-js-error-hook
++    # django-npm-mjs
++    # django-loginas
 +    httpx
-+    pytest-sugar
-+    pytest-timeout
-+    pytestCheckHook
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.brotli
-+  ++ finalAttrs.passthru.optional-dependencies.minify;
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_modified"
++    httpx-ws
++    pillow
++    python-magic
++    prosemirror
++    # prosemirror-rs
++    watchdog
++    autobahn
 +  ];
 +
-+  meta = {
-+    description = "Production-grade Python static file server";
-+    homepage = "https://github.com/Archmonger/ServeStatic";
-+    changelog = "https://github.com/Archmonger/ServeStatic/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ eljamm ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b46df1489f11..7c80948f75b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17902,6 +17902,8 @@ self: super: with self; {
+   optional-dependencies = with python3Packages; {
+     books = [
+       fiduswriter-books
+@@ -68,14 +97,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     ];
+   };
  
-   serverlessrepo = callPackage ../development/python-modules/serverlessrepo { };
- 
-+  servestatic = callPackage ../development/python-modules/servestatic { };
++  pythonRelaxDeps = [
++    "granian"
++    "pyotp"
++    "httpx-ws"
++  ];
 +
-   service-identity = callPackage ../development/python-modules/service-identity { };
+   pythonImportsCheck = [
+     "fiduswriter"
+   ];
  
-   session-info2 = callPackage ../development/python-modules/session-info2 { };
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+-    description = "Fidus Writer is an online collaborative editor for academics";
++    description = "Online collaborative editor for academics";
+     homepage = "https://github.com/fiduswriter/fiduswriter";
+     changelog = "https://github.com/fiduswriter/fiduswriter/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "fiduswriter";
