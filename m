@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-python: 4.5.4 -> 4.5.5
-Date: Fri, 19 Jun 2026 07:41:17 +0000
-Message-ID: <515808.merged.1781854877@nixpkgs.nixlore.dev>
-In-Reply-To: <515808@nixpkgs.nixlore.dev>
-References: <515808@nixpkgs.nixlore.dev>
+Subject: Re: libssh2 userauth.c userauth_password integer overflow
+Date: Fri, 19 Jun 2026 09:16:47 +0000
+Message-ID: <515848.c4750219650@nixpkgs.nixlore.dev>
+In-Reply-To: <515848@nixpkgs.nixlore.dev>
+References: <515848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515808
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515848#issuecomment-4750219650
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ddb1b0323680a356dcb73d0fca5a0a4a93cd909.
+Should this be closed after https://github.com/NixOS/nixpkgs/pull/516098?
