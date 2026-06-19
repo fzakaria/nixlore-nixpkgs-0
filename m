@@ -1,34 +1,33 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] linux_5_15: 5.15.209 -> 5.15.210
-Date: Fri, 19 Jun 2026 12:20:14 +0000
-Message-ID: <533282.patch.3e19add47dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <533282@nixpkgs.nixlore.dev>
-References: <533282@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] linux_7_1: 7.1 -> 7.1.1
+Date: Fri, 19 Jun 2026 12:20:15 +0000
+Message-ID: <533280.patch.5e942459511e@nixpkgs.nixlore.dev>
+In-Reply-To: <533280@nixpkgs.nixlore.dev>
+References: <533280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282/commits/3e19add47dbccb04058d1bb5b81d2240c7899402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/5e942459511ea53d65e98291e3ac135e6b08339e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f280904416c02cd2ef64adae28e8aa1528a58663)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 86c40ac4fb5f..0ade9c5d8fa6 100644
+index 43db58a4181e..c0d8bb819a44 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -10,8 +10,8 @@
-         "lts": true
+@@ -40,8 +40,8 @@
+         "lts": false
      },
-     "5.15": {
--        "version": "5.15.209",
--        "hash": "sha256:1d0yhbpqlkr1znahky15dfavr6dzb3wb8c15k9qqvkf2xb3pfv9l",
-+        "version": "5.15.210",
-+        "hash": "sha256:008a55av0x9fa3fspcz43sycik143gqxg2agcalrax2yw5ma82wi",
-         "lts": true
-     },
-     "5.10": {
+     "7.1": {
+-        "version": "7.1",
+-        "hash": "sha256:18344l5fv3hgsqjrjr3dgg96lll7f294qq11lg40sydygxwl87v9",
++        "version": "7.1.1",
++        "hash": "sha256:0z8x6wafxzc5vkim9jh8wpycdkk9y5bpxgsirmdpyznw84szl5aj",
+         "lts": false
+     }
+ }
