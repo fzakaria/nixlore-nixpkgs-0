@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] [Backport release-26.05] strace: 7.0 -> 7.1 (#532311)
-Date: Fri, 19 Jun 2026 12:20:17 +0000
-Message-ID: <533281.patch.25bb6369bb33@nixpkgs.nixlore.dev>
-In-Reply-To: <533281@nixpkgs.nixlore.dev>
-References: <533281@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/37] linux_6_12: 6.12.93 -> 6.12.94
+Date: Fri, 19 Jun 2026 12:20:18 +0000
+Message-ID: <533280.patch.d2adc61ca588@nixpkgs.nixlore.dev>
+In-Reply-To: <533280@nixpkgs.nixlore.dev>
+References: <533280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533281/commits/25bb6369bb335a09541a9d8d521174b926c80f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280/commits/d2adc61ca588372307bc5838b09a9fa0b4fe778a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25bb6369bb335a09541a9d8d521174b926c80f39 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 17f9082cc4f1..ca0533cfc0de 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "6.12": {
+-        "version": "6.12.93",
+-        "hash": "sha256:18sg154hqw8l98pfim2hjm1y604h5dwn9gj3gyncas8bgjl4h9j9",
++        "version": "6.12.94",
++        "hash": "sha256:1ln83ljmc7wr1nrjjq1hp1m1vx54j7i6i15m3hqb73a1p4ra5679",
+         "lts": true
+     },
+     "6.18": {
