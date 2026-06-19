@@ -1,16 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.26.0 -> 3.27.1
-Date: Fri, 19 Jun 2026 15:55:09 +0000
-Message-ID: <532756.c4753074493@nixpkgs.nixlore.dev>
-In-Reply-To: <532756@nixpkgs.nixlore.dev>
-References: <532756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-05-27 -> 0-unstable-2026-06-15
+Date: Fri, 19 Jun 2026 15:55:53 +0000
+Message-ID: <533047.c4753078683@nixpkgs.nixlore.dev>
+In-Reply-To: <533047@nixpkgs.nixlore.dev>
+References: <533047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532756#issuecomment-4753074493
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533047#issuecomment-4753078683
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533335
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533047`
+Commit: `d3994ef730646b3472eda8a63363230ced00ab03`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thunderkittens
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- thunderkittens
