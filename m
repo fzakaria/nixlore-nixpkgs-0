@@ -1,19 +1,17 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrefly: 1.0.0 -> 1.1.1
-Date: Fri, 19 Jun 2026 10:56:55 +0000
-Message-ID: <532948.rc3441978828@nixpkgs.nixlore.dev>
-In-Reply-To: <532948.rc3441883503@nixpkgs.nixlore.dev>
-References: <532948@nixpkgs.nixlore.dev> <532948.rc3441883503@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gnome-control-center
+Date: Fri, 19 Jun 2026 10:58:41 +0000
+Message-ID: <532819.c4750899194@nixpkgs.nixlore.dev>
+In-Reply-To: <532819@nixpkgs.nixlore.dev>
+References: <532819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532948#discussion_r3441978828
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532819#issuecomment-4750899194
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
+The issue disappeared a few hours ago, it seems; I have done 0 changes to my system. Well, no matter what it was, it is no longer an issue, as such, there is no need to re-open this issue.
 
-You actually replied on https://github.com/facebook/pyrefly/issues/374 after they said that pyrefly now works on stable Rust ^^
-
-I'll try the pkg without the env var
+Cheers!
