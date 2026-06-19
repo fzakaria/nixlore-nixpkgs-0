@@ -1,15 +1,16 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] meta.generated: set for script-created package sets
-Date: Fri, 19 Jun 2026 04:14:43 +0000
-Message-ID: <528290.closed.1781842483@nixpkgs.nixlore.dev>
-In-Reply-To: <528290@nixpkgs.nixlore.dev>
-References: <528290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.9.5 -> 0.9.6
+Date: Fri, 19 Jun 2026 08:23:19 +0000
+Message-ID: <528342.c4749811687@nixpkgs.nixlore.dev>
+In-Reply-To: <528342@nixpkgs.nixlore.dev>
+References: <528342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528290
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528342#issuecomment-4749811687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #533223
