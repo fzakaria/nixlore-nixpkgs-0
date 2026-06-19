@@ -1,8 +1,8 @@
 From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
-Date: Fri, 19 Jun 2026 09:33:32 +0000
-Message-ID: <525608.closed.1781861612@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 09:33:36 +0000
+Message-ID: <525608.reopened.1781861616@nixpkgs.nixlore.dev>
 In-Reply-To: <525608@nixpkgs.nixlore.dev>
 References: <525608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
