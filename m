@@ -1,104 +1,194 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] python3Packages.jupyter-builder: init at 1.2.2
-Date: Fri, 19 Jun 2026 02:56:48 +0000
-Message-ID: <533165.patch.530bca2347c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] python3Packages.jupyter-server: 2.17.0 -> 2.20.0
+Date: Fri, 19 Jun 2026 02:56:49 +0000
+Message-ID: <533165.patch.a60f517b667e@nixpkgs.nixlore.dev>
 In-Reply-To: <533165@nixpkgs.nixlore.dev>
 References: <533165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/530bca2347c92a5a1a145ed2fdc0e1831ee1107a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533165/commits/a60f517b667ed2b10032d5404b1a542cb51a3416
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff:
+https://github.com/jupyter-server/jupyter_server/compare/v2.17.0...v2.20.0
+
+Changelog:
+https://github.com/jupyter-server/jupyter_server/blob/v2.20.0/CHANGELOG.md
+
 Co-authored-by: Stefan Haan <stefan@kikeriki.at>
 ---
- .../jupyter-builder/default.nix               | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyter-builder/default.nix
+ .../python-modules/jupyter-server/default.nix | 86 ++++++++++---------
+ 1 file changed, 44 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-builder/default.nix b/pkgs/development/python-modules/jupyter-builder/default.nix
-new file mode 100644
-index 000000000000..9937acede927
---- /dev/null
-+++ b/pkgs/development/python-modules/jupyter-builder/default.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index df50cfdf82f9..db0e3f691d23 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -3,43 +3,54 @@
+   stdenv,
+   buildPythonPackage,
+   fetchPypi,
 +
 +  # build-system
-+  hatchling,
-+  hatch-nodejs-version,
+   hatch-jupyter-builder,
+   hatchling,
+-  pytestCheckHook,
+-  pytest-console-scripts,
+-  pytest-jupyter,
+-  pytest-timeout,
 +
 +  # dependencies
-+  traitlets,
++  anyio,
+   argon2-cffi,
+   jinja2,
+-  tornado,
+-  pyzmq,
+-  ipykernel,
+-  traitlets,
+-  jupyter-core,
+   jupyter-client,
 +  jupyter-core,
-+  tomli,
+   jupyter-events,
+   jupyter-server-terminals,
+-  nbformat,
+   nbconvert,
++  nbformat,
++  overrides,
+   packaging,
++  prometheus-client,
++  pyzmq,
+   send2trash,
+   terminado,
+-  prometheus-client,
+-  anyio,
++  tornado,
++  traitlets,
+   websocket-client,
+-  overrides,
+-  requests,
 +
 +  # tests
-+  copier,
++  addBinToPathHook,
+   flaky,
++  ipykernel,
++  pytest-console-scripts,
++  pytest-jupyter,
++  pytest-timeout,
 +  pytestCheckHook,
++  requests,
 +  versionCheckHook,
-+}:
-+
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  pname = "jupyter-builder";
-+  version = "1.2.2";
-+  pyproject = true;
+   pname = "jupyter-server";
+   version = "2.20.0";
+   pyproject = true;
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jupyterlab";
-+    repo = "jupyter-builder";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-G6Do2g/WNULgLQo18v9FgVIbug4ls/KXNrMl8+gvD9s=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+    hatch-nodejs-version
-+  ];
-+
-+  dependencies = [
-+    traitlets
+ 
++  # Using the pypi archive to avoid building the node artifacts from source
+   src = fetchPypi {
+     pname = "jupyter_server";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-tXeLozfYAVo9wrgIA+zdWsGNN5f932GlDqX7RytOvhQ=";
+   };
+ 
+@@ -49,24 +60,24 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    anyio
+     argon2-cffi
+     jinja2
+-    tornado
+-    pyzmq
+-    traitlets
+-    jupyter-core
+     jupyter-client
 +    jupyter-core
-+    tomli
-+  ];
-+
-+  nativeCheckInputs = [
-+    copier
+     jupyter-events
+     jupyter-server-terminals
+-    nbformat
+     nbconvert
++    nbformat
++    overrides
+     packaging
++    prometheus-client
++    pyzmq
+     send2trash
+     terminado
+-    prometheus-client
+-    anyio
++    tornado
++    traitlets
+     websocket-client
+-    overrides
+   ];
+ 
+   # https://github.com/NixOS/nixpkgs/issues/299427
+@@ -75,28 +86,23 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "jupyter_server" ];
+ 
+   nativeCheckInputs = [
++    addBinToPathHook
++    flaky
+     ipykernel
+-    pytestCheckHook
+     pytest-console-scripts
+     pytest-jupyter
+     pytest-timeout
 +    pytestCheckHook
+     requests
+-    flaky
 +    versionCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # Require internet access
-+    "tests/test_tpl.py"
-+  ];
-+
-+  meta = {
-+    description = "Build tools for JupyterLab";
-+    homepage = "https://github.com/jupyterlab/jupyter-builder";
-+    changelog = "https://github.com/jupyterlab/jupyter-builder/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.bsd3;
-+    teams = [ lib.teams.jupyter ];
-+    mainProgram = "jupyter-builder";
-+  };
++    writableTmpDirAsHomeHook
+   ];
+ 
+   pytestFlags = [
++    # AssertionError
+     "-Wignore::DeprecationWarning"
+-    # 19 failures on python 3.13:
+-    # ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffff2a0cc70>
+-    # TODO: Can probably be removed at the next update
+-    "-Wignore::pytest.PytestUnraisableExceptionWarning"
+   ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-    export PATH=$out/bin:$PATH
+-  '';
+-
+   disabledTests = [
+     "test_cull_idle"
+     "test_server_extension_list"
+@@ -116,10 +122,6 @@ buildPythonPackage rec {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     # Failed: DID NOT RAISE <class 'tornado.web.HTTPError'>
+     "test_copy_big_dir"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+-    # TypeError: the JSON object must be str, bytes or bytearray, not NoneType
+-    "test_terminal_create_with_cwd"
+   ];
+ 
+   disabledTestPaths = [
+@@ -133,11 +135,11 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = {
+-    changelog = "https://github.com/jupyter-server/jupyter_server/blob/v${version}/CHANGELOG.md";
+     description = "Backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications";
+-    mainProgram = "jupyter-server";
+     homepage = "https://github.com/jupyter-server/jupyter_server";
++    changelog = "https://github.com/jupyter-server/jupyter_server/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.bsdOriginal;
+     teams = [ lib.teams.jupyter ];
++    mainProgram = "jupyter-server";
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69f0a68415c2..adeb13b081cd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8856,6 +8856,8 @@ self: super: with self; {
- 
-   jupyter-book = callPackage ../development/python-modules/jupyter-book { };
- 
-+  jupyter-builder = callPackage ../development/python-modules/jupyter-builder { };
-+
-   jupyter-c-kernel = callPackage ../development/python-modules/jupyter-c-kernel { };
- 
-   jupyter-cache = callPackage ../development/python-modules/jupyter-cache { };
