@@ -1,33 +1,48 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.matplotlib: fix build
-Date: Fri, 19 Jun 2026 18:26:56 +0000
-Message-ID: <533378.patch.3f1f18f34a96@nixpkgs.nixlore.dev>
-In-Reply-To: <533378@nixpkgs.nixlore.dev>
-References: <533378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matplotlib: remove unused inputs
+Date: Fri, 19 Jun 2026 18:27:47 +0000
+Message-ID: <533379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533378/commits/3f1f18f34a96880bc6775778b9e5fbbcb3a15549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533379
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This had ended up duplicated, and failed the second time.  Bad merge?
----
- pkgs/development/python-modules/matplotlib/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index c7fb77d7912e..2f11fd9a0d65 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -98,9 +98,6 @@ buildPythonPackage (finalAttrs: {
-         --replace-fail "setuptools_scm>=7,<10" setuptools_scm
- 
-       patchShebangs tools
--
--      substituteInPlace pyproject.toml \
--        --replace-fail "setuptools_scm>=7,<10" "setuptools_scm"
-     ''
-     + lib.optionalString (stdenv.hostPlatform.isLinux && interactive) ''
-       # fix paths to libraries in dlopen calls (headless detection)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533379
+base-commit: e388eff3577b4bc95f012dd7ce981cc07dd053a5
