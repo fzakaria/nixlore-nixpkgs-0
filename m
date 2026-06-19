@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresql_19: init at 19beta1
-Date: Fri, 19 Jun 2026 14:03:54 +0000
-Message-ID: <531301.r4533407198@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jun 2026 14:06:14 +0000
+Message-ID: <531301.r4533421246@nixpkgs.nixlore.dev>
 In-Reply-To: <531301@nixpkgs.nixlore.dev>
 References: <531301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531301#pullrequestreview-4533407198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531301#pullrequestreview-4533421246
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
