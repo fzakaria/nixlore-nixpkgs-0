@@ -1,17 +1,34 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdadm: 4.4 -> 4.6
-Date: Fri, 19 Jun 2026 20:09:39 +0000
-Message-ID: <533412.r4535082872@nixpkgs.nixlore.dev>
-In-Reply-To: <533412@nixpkgs.nixlore.dev>
-References: <533412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.10 -> 0.16.11
+Date: Fri, 19 Jun 2026 20:11:21 +0000
+Message-ID: <533406.c4754439883@nixpkgs.nixlore.dev>
+In-Reply-To: <533406@nixpkgs.nixlore.dev>
+References: <533406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533412#pullrequestreview-4535082872
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533406#issuecomment-4754439883
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533406`
+Commit: `49524862761976d3e67da09932128a9afbe79d59`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.nutpie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.nutpie
