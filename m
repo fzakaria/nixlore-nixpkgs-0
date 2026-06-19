@@ -2,14 +2,14 @@ From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ketesa: 1.2.1 -> 1.3.0
 Date: Fri, 19 Jun 2026 19:08:09 +0000
-Message-ID: <533390.c4754101530@nixpkgs.nixlore.dev>
+Message-ID: <533390.closed.1781896089@nixpkgs.nixlore.dev>
 In-Reply-To: <533390@nixpkgs.nixlore.dev>
 References: <533390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533390#issuecomment-4754101530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533390
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #533387
+Closed without merging.
