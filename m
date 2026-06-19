@@ -1,17 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] nextcloudPackages: update
-Date: Fri, 19 Jun 2026 13:49:12 +0000
-Message-ID: <533301.r4533316455@nixpkgs.nixlore.dev>
-In-Reply-To: <533301@nixpkgs.nixlore.dev>
-References: <533301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] staging-nixos-26.05 merge for 2026-06-19
+Date: Fri, 19 Jun 2026 13:50:04 +0000
+Message-ID: <533281.merged.1781877004@nixpkgs.nixlore.dev>
+In-Reply-To: <533281@nixpkgs.nixlore.dev>
+References: <533281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533301#pullrequestreview-4533316455
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533281
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Merged into release-26.05 as 20d2cdd2890ffffd8e21412e9b98c1ac20de4e52.
