@@ -1,16 +1,21 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "aSapien" <aSapien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stash-clipboard: init at 0.4.0; init module
-Date: Wed, 10 Jun 2026 05:35:41 +0000
-Message-ID: <438722.c4666902323@nixpkgs.nixlore.dev>
-In-Reply-To: <438722@nixpkgs.nixlore.dev>
-References: <438722@nixpkgs.nixlore.dev>
+Subject: Re: ly: v1.1.x fails to launch with error `etc/ly/setup.sh doesn't exist`
+Date: Fri, 19 Jun 2026 20:38:12 +0000
+Message-ID: <438679.c4754573289@nixpkgs.nixlore.dev>
+In-Reply-To: <438679@nixpkgs.nixlore.dev>
+References: <438679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438722#issuecomment-4666902323
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438679#issuecomment-4754573289
+X-GitHub-Login: aSapien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apologies, forgot to set platform to linux.
-moved the changelog entry to NixOS 26.11 because we missed the cutoff for 26.05 (and 25.11 but who's counting?)...
+@Vonfry @zacharyarnaise 
+
+Hi folks, I'm willing to contribute a fix with some guidance.
+
+Is it just adding a `setup.sh` file to the environment, similar to config.ini?
+
+https://github.com/NixOS/nixpkgs/blob/90a1edc16c30bb1b461379ac851af043901add18/nixos/modules/services/display-managers/ly.nix#L163-L168
