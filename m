@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: ship time-set.target
-Date: Fri, 19 Jun 2026 11:49:00 +0000
-Message-ID: <526425.c4751259507@nixpkgs.nixlore.dev>
-In-Reply-To: <526425@nixpkgs.nixlore.dev>
-References: <526425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texmacs: migrate to by-name, refactor
+Date: Fri, 19 Jun 2026 14:16:14 +0000
+Message-ID: <526105.c4752315958@nixpkgs.nixlore.dev>
+In-Reply-To: <526105@nixpkgs.nixlore.dev>
+References: <526105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526425#issuecomment-4751259507
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526105#issuecomment-4752315958
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance of this getting backported to 26.05?
+Shouldn't this PR also delete `common.nix`?
