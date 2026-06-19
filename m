@@ -1,20 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] templ: 0.3.1001 -> 0.3.1020
-Date: Fri, 19 Jun 2026 09:13:12 +0000
-Message-ID: <529562.c4750195678@nixpkgs.nixlore.dev>
-In-Reply-To: <529562@nixpkgs.nixlore.dev>
-References: <529562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.prboom: 0-unstable-2026-05-20 -> 0-unstable-2026-06-15
+Date: Fri, 19 Jun 2026 09:45:32 +0000
+Message-ID: <529891.r4531847645@nixpkgs.nixlore.dev>
+In-Reply-To: <529891@nixpkgs.nixlore.dev>
+References: <529891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529562#issuecomment-4750195678
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529891#pullrequestreview-4531847645
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Approved.
 
-Can ask your advice for this PR @GaetanLepage ?
-For me diff look good
-
-Best Regards
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
