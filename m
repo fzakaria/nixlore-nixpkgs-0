@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geobug: init at 0.9.1
-Date: Thu, 18 Jun 2026 13:53:55 +0000
-Message-ID: <526001.c4742650594@nixpkgs.nixlore.dev>
-In-Reply-To: <526001@nixpkgs.nixlore.dev>
-References: <526001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: init at 2.2.2
+Date: Fri, 19 Jun 2026 09:33:04 +0000
+Message-ID: <525608.r4531772037@nixpkgs.nixlore.dev>
+In-Reply-To: <525608@nixpkgs.nixlore.dev>
+References: <525608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526001#issuecomment-4742650594
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525608#pullrequestreview-4531772037
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3103
+Reviewed-by: acid-bong <acid-bong@users.noreply.github.com>
