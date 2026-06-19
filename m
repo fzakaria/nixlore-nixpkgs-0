@@ -1,43 +1,23 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cp2k: 2025.2 -> 2026.1, update tblite, multicharge, dftd4, jonquil
-Date: Fri, 19 Jun 2026 07:28:53 +0000
-Message-ID: <532430.c4749428800@nixpkgs.nixlore.dev>
-In-Reply-To: <532430@nixpkgs.nixlore.dev>
-References: <532430@nixpkgs.nixlore.dev>
+Subject: Re: {luaPackages, vimPlugins}.tree-sitter-<lang>: automatically convert to plugin
+Date: Fri, 19 Jun 2026 09:52:46 +0000
+Message-ID: <532461.c4750476455@nixpkgs.nixlore.dev>
+In-Reply-To: <532461@nixpkgs.nixlore.dev>
+References: <532461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430#issuecomment-4749428800
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532461#issuecomment-4750476455
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I would vote for improving the plugin generation instead.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+So rather than have `buildNeovimPlugin` convert Lua packages to Neovim plugins, you'd like to parse the rockspec or lux.toml to get dependencies and generate a Neovim plugin from that?
 
-Command: `nixpkgs-review pr 532430`
-Commit: `5b4ae75881c459bae37371d1bc91b554fb1207c2`
+> lux can take a rockspec and output json ?
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- cp2k
-- dftd4
-- jonquil
-- mctc-lib
-- mstore
-- multicharge
-- python313Packages.dftd4
-- python313Packages.simple-dftd3
-- python313Packages.sirius
-- python313Packages.tblite
-- python314Packages.dftd4
-- python314Packages.simple-dftd3
-- python314Packages.sirius
-- python314Packages.tblite
-- simple-dftd3
-- sirius
-- tblite
+There is an open issue for something related (https://github.com/lumen-oss/lux/issues/576): parsing a RockSpec and converting it into a lux.toml.
+In principle, that could be extended for JSON output (but Nix also has a `builtins.fromTOML`).
+The only caveat: lux.toml doesn't curently support platform overrides (those would go in an `extra.rockspec`).
