@@ -1,38 +1,38 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libssh2 - Heap Buffer Over-read via sftp_symlink() in sftp.c
-Date: Fri, 19 Jun 2026 08:28:01 +0000
-Message-ID: <533226@nixpkgs.nixlore.dev>
+Subject: NILFS utilities - Undefined Behavior and Out-of-Memory via Unvalidated s_log_block_size
+Date: Fri, 19 Jun 2026 08:30:23 +0000
+Message-ID: <533227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533227
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1953)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1954)
 
-## [CVE-2025-15661](https://nvd.nist.gov/vuln/detail/CVE-2025-15661)
+## [CVE-2026-55392](https://nvd.nist.gov/vuln/detail/CVE-2026-55392)
 
-**8.3 HIGH** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N
+**6.7 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
@@ -49,21 +49,20 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**libssh2 - Heap Buffer Over-read via sftp_symlink() in sftp.c**
-libssh2 through 1.11.1, fixed in commit 2dae302, contains an out-of-bounds heap read vulnerability in the sftp_symlink() function in src/sftp.c that allows a malicious SSH server or man-in-the-middle attacker to disclose heap memory contents or cause a crash by sending a crafted SSH_FXP_NAME response. Attackers can supply a link_len value larger than the actual packet data in SSH_FXP_NAME responses for SFTP READLINK and REALPATH operations, triggering a heap buffer over-read of up to target_len minus one bytes due to the missing validation of available packet buffer size before the memcpy operation.
+**NILFS utilities - Undefined Behavior and Out-of-Memory via Unvalidated s_log_block_size**
+NILFS utilities through 2.3.0, fixed in commit 26efb5d, nilfs_sb_is_valid() function fails to validate s_log_block_size field in NILFS2 superblock before bit-shift operations. Attackers supplying crafted NILFS2 images trigger undefined behavior through oversized shifts or out-of-memory conditions, crashing tools like nilfs-tune and dumpseg.
 
 ### References
 
-- [Researcher Pull Request](https://github.com/libssh2/libssh2/pull/1705) (`technical-description`)
-- [Maintainer Pull Request](https://github.com/libssh2/libssh2/pull/1717) (`issue-tracking`)
-- [Patch Commit](https://github.com/libssh2/libssh2/commit/2dae3024897e1898d389835151f4e9606227721d) (`patch`)
+- [Pull Request](https://github.com/nilfs-dev/nilfs-utils/issues/26) (`issue-tracking`)
+- [Patch Commit](https://github.com/nilfs-dev/nilfs-utils/commit/26efb5daff0757365101035145331b0a5a85d9d9) (`patch`)
 
 ### Affected packages
 
-- `libssh2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libssh2+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.1@nixos-26.05
-  - 1.11.1@nixos-unstable
-Affected package maintainers: cc @SuperSandro2000
+- `nilfs-utils` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nilfs-utils+in%3Atitle+-%3E+in%3Atitle))
+  - 2.2.12@nixos-26.05
+  - 2.2.12@nixos-unstable
+Affected package maintainers: cc @7c6f434c
 
 # Next steps
 
@@ -71,4 +70,4 @@ Affected package maintainers: cc @SuperSandro2000
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/533226
+GitHub: https://github.com/NixOS/nixpkgs/issues/533227
