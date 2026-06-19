@@ -1,38 +1,51 @@
-From: "Christopher Crouse" <mail@amz-x.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-code: 8.3.0 -> 8.3.1
-Date: Fri, 19 Jun 2026 10:24:00 +0000
-Message-ID: <533253.patch.a98a291f3b54@nixpkgs.nixlore.dev>
-In-Reply-To: <533253@nixpkgs.nixlore.dev>
-References: <533253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.4.5 -> 0.4.7
+Date: Fri, 19 Jun 2026 10:25:23 +0000
+Message-ID: <533242.c4750688959@nixpkgs.nixlore.dev>
+In-Reply-To: <533242@nixpkgs.nixlore.dev>
+References: <533242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533253/commits/a98a291f3b54ad02e318d5e9793265f50e41d3f2
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533242#issuecomment-4750688959
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/pantheon/apps/elementary-code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-code/default.nix b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-index deaeaecdc258..68bd7898804b 100644
---- a/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-code/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-code";
--  version = "8.3.0";
-+  version = "8.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "code";
-     tag = version;
--    hash = "sha256-5ijVYfpr2SU0loPQ9L2vvxOVrNA67IhEMqIqoaf36iY=";
-+    hash = "sha256-K4b7qbEUNFy6BV0fifqW929MBUDepbrSDV2CHI9Ucv0=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533242`
+Commit: `af074cca85a776a4712a6dcc4e9d779bd565fa15`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- rio
+
+---
+
+rio
+<pre>source root is source
+Executing cargoSetupPostUnpackHook
+Finished cargoSetupPostUnpackHook
+Running phase: patchPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
+Executing cargoSetupPostPatchHook
+Validating consistency between /build/source/Cargo.lock and /build/rio-0.4.7-vendor/Cargo.lock
+Finished cargoSetupPostPatchHook
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;updateAutotoolsGnuConfigScriptsPhase&quot; }
+Running phase: configurePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;configurePhase&quot; }
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing cargoBuildHook
+cargoBuildHook flags: -j 24 --target x86_64-unknown-linux-gnu --offline --profile release --no-default-features --features=x11\,wayland
+error: rustc 1.95.0 is not supported by the following packages:
+  rio-notifier@0.4.7 requires rustc 1.96.0
+  rioterm@0.4.7 requires rustc 1.96.0
+</pre>
