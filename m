@@ -1,54 +1,67 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "wxlyyy" <1556588440@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "nixos/xdg/autostart: actually disable generation of autostart units"
-Date: Fri, 19 Jun 2026 20:19:26 +0000
-Message-ID: <533416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "nixos/xdg/autostart: actually disable generation of autostart units"
+Date: Fri, 19 Jun 2026 20:19:27 +0000
+Message-ID: <533416.patch.b1ca00d7e535@nixpkgs.nixlore.dev>
+In-Reply-To: <533416@nixpkgs.nixlore.dev>
+References: <533416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533416/commits/b1ca00d7e535eebdfe8850b248a29f6dd2aebf91
 X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert changes to `xdg.autostart` introduced in #530372 and #530382
-
-From a code perspective, setting `xdg.autostart.enable = true` doesn't actually configure anything—whether autostart is truly enabled depends entirely on the `xdg.autostart.install` option. In other words, having two separate options is unnecessary.
-
-Logically, enabling a module should also install the relevant files. I see no point in being able to enable without installing, or install without enabling.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533416
-base-commit: f8faf00713a68c9eae94ff3b569a6f96798c4f21
+ nixos/modules/config/xdg/autostart.nix | 33 +++++++++-----------------
+ 1 file changed, 11 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/modules/config/xdg/autostart.nix b/nixos/modules/config/xdg/autostart.nix
+index 46c90ae1793a..880fbb87683f 100644
+--- a/nixos/modules/config/xdg/autostart.nix
++++ b/nixos/modules/config/xdg/autostart.nix
+@@ -4,33 +4,22 @@
+     teams = [ lib.teams.freedesktop ];
+   };
+ 
+-  options.xdg.autostart = {
+-    enable =
+-      lib.mkEnableOption "auto-starting of desktop applications according to the [XDG Autostart specification](https://specifications.freedesktop.org/autostart-spec/latest)."
+-      // lib.mkOption {
+-        default = true;
+-      };
+-    install =
+-      lib.mkEnableOption ''
+-        install desktop files following the [XDG Autostart specification](https://specifications.freedesktop.org/autostart-spec/latest) into `/etc/xdg/autostart/`.
+-
+-        These are handled by your desktop environment or [`systemd-xdg-autostart-generator`](https://www.freedesktop.org/software/systemd/man/latest/systemd-xdg-autostart-generator.html).
+-      ''
+-      // lib.mkOption {
+-        default = true;
+-      };
++  options = {
++    xdg.autostart.enable = lib.mkOption {
++      type = lib.types.bool;
++      default = true;
++      description = ''
++        Whether to install files to support the
++        [XDG Autostart specification](https://specifications.freedesktop.org/autostart-spec/latest).
++      '';
++    };
+   };
+ 
+-  config = {
++  config = lib.mkIf config.xdg.autostart.enable {
+     # FIXME this does not actually work because "/etc/xdg" is linked
+     # unconditionally in `nixos/modules/config/system-path.nix`
+-    environment.pathsToLink = lib.mkIf config.xdg.autostart.install [
++    environment.pathsToLink = [
+       "/etc/xdg/autostart"
+     ];
+-
+-    # On by default
+-    systemd.user.generators.systemd-xdg-autostart-generator = lib.mkIf (!config.xdg.autostart.enable) (
+-      lib.mkDefault "/dev/null"
+-    );
+   };
+ }
