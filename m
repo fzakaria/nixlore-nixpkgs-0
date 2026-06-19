@@ -1,42 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.claude-agent-sdk: 0.2.102 -> 0.2.105
-Date: Fri, 19 Jun 2026 07:49:23 +0000
-Message-ID: <533212.patch.2812ed4f9b35@nixpkgs.nixlore.dev>
-In-Reply-To: <533212@nixpkgs.nixlore.dev>
-References: <533212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.mypy-boto3-*: updates
+Date: Fri, 19 Jun 2026 07:49:30 +0000
+Message-ID: <533206.c4749565944@nixpkgs.nixlore.dev>
+In-Reply-To: <533206@nixpkgs.nixlore.dev>
+References: <533206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533212/commits/2812ed4f9b35b8f4add7704a0e8e428884f13750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533206#issuecomment-4749565944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropics/claude-agent-sdk-python/compare/v0.2.102...v0.2.105
+## `nixpkgs-review` result
 
-Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.105/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533206`
+Commit: `2cea9d6fe22a362f53aa417f6df78a784ddbe724`
+
 ---
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index 1dae2565580c..e10edb6571cc 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.2.102";
-+  version = "0.2.105";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Vh+NS/NGzZICfWiw3MSRSeU/PlusyJTFHwPHTaRwO4M=";
-+    hash = "sha256-CkY3mJp8vUgB1SR+vg9S/r3pIGvgppmgll3wre4bd00=";
-   };
- 
-   build-system = [ hatchling ];
+  :white_check_mark: 29 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-application-autoscaling
+- python313Packages.mypy-boto3-batch
+- python313Packages.mypy-boto3-cognito-idp
+- python313Packages.mypy-boto3-compute-optimizer
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-eks
+- python313Packages.mypy-boto3-gamelift
+- python313Packages.mypy-boto3-healthlake
+- python313Packages.mypy-boto3-lambda
+- python313Packages.mypy-boto3-logs
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-synthetics
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-application-autoscaling
+- python314Packages.mypy-boto3-batch
+- python314Packages.mypy-boto3-cognito-idp
+- python314Packages.mypy-boto3-compute-optimizer
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-ecs
+- python314Packages.mypy-boto3-eks
+- python314Packages.mypy-boto3-gamelift
+- python314Packages.mypy-boto3-healthlake
+- python314Packages.mypy-boto3-lambda
+- python314Packages.mypy-boto3-logs
+- python314Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-synthetics
