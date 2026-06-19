@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-oxide: 0.25.10 -> 0.25.11
-Date: Fri, 19 Jun 2026 17:19:57 +0000
-Message-ID: <533222.merged.1781889597@nixpkgs.nixlore.dev>
-In-Reply-To: <533222@nixpkgs.nixlore.dev>
-References: <533222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich-toolkit: 0.17.1 -> 0.20.1
+Date: Fri, 19 Jun 2026 17:21:14 +0000
+Message-ID: <533361.r4534441472@nixpkgs.nixlore.dev>
+In-Reply-To: <533361@nixpkgs.nixlore.dev>
+References: <533361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533222
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533361#pullrequestreview-4534441472
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ba3ef6d8bf6a5cc264729bf47301140248aa9f2.
+The PR's base branch is set to `master`, and this PR causes 759 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
