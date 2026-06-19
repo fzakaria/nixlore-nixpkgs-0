@@ -1,50 +1,52 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "mahyarmirrashed" <mahyarmirrashed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: fix riscv64-linux build
-Date: Fri, 19 Jun 2026 05:22:17 +0000
-Message-ID: <533189.patch.91c2a7ce8dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <533189@nixpkgs.nixlore.dev>
-References: <533189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.supervision: init at 0.29.0.post0
+Date: Fri, 19 Jun 2026 05:22:54 +0000
+Message-ID: <533190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533189/commits/91c2a7ce8dcfe8acce8d8b572a3fc8c616c08d09
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533190
+X-GitHub-Login: mahyarmirrashed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Adds https://github.com/roboflow/supervision.
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index edcfdcae34a4..343be8e14791 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -524,6 +524,27 @@ let
-               "test-esm-import-meta-main-eval"
-               "test-worker-debug"
-             ]
-+            # These network/fetch/inspector tests fail on riscv64
-+            ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isRiscV64) [
-+              "test-fetch"
-+              "test-http2-allow-http1-upgrade-ws"
-+              "test-http-proxy-fetch"
-+              "test-http-set-global-proxy-from-env-fetch"
-+              "test-http-set-global-proxy-from-env-fetch-default"
-+              "test-http-set-global-proxy-from-env-fetch-empty"
-+              "test-http-set-global-proxy-from-env-fetch-no-proxy"
-+              "test-http-set-global-proxy-from-env-fetch-restore"
-+              "test-http-set-global-proxy-from-env-override-fetch"
-+              "test-inspector-invalid-protocol"
-+              "test-inspector-network-content-type"
-+              "test-inspector-network-fetch"
-+              "test-inspector-network-websocket"
-+              "test-report-exclude-network"
-+              "test-tls-set-default-ca-certificates-append-fetch"
-+              "test-tls-set-default-ca-certificates-reset-fetch"
-+              "test-use-env-proxy-cli-http"
-+              "test-wasm-web-api"
-+            ]
-             # Those are annoyingly flaky, but not enough to be marked as such upstream.
-             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
-             ++ lib.optional (
+A set of easy-to-use utilities for any computer vision project.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533190
+base-commit: fc434cbfd69a8f8f60fbe2cf81bb6a8630d3c0ee
