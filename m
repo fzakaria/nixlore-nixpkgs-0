@@ -1,56 +1,26 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mlflow: 3.12.0 -> 3.14.0
-Date: Fri, 19 Jun 2026 10:16:18 +0000
-Message-ID: <532943.c4750633617@nixpkgs.nixlore.dev>
-In-Reply-To: <532943@nixpkgs.nixlore.dev>
-References: <532943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.5.2 -> 2026.11
+Date: Fri, 19 Jun 2026 10:29:33 +0000
+Message-ID: <532953.rc3441852123@nixpkgs.nixlore.dev>
+In-Reply-To: <532953.patch.81a8a7c7f1a6@nixpkgs.nixlore.dev>
+References: <532953@nixpkgs.nixlore.dev> <532953.patch.81a8a7c7f1a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532943#issuecomment-4750633617
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532953#discussion_r3441852123
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sh/shader-slang/package.nix b/pkgs/by-name/sh/shader-slang/package.nix
+> @@ -101,6 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "SLANG_RHI_ENABLE_VULKAN" false)
+>      (lib.cmakeBool "SLANG_RHI_ENABLE_METAL" false)
+>      (lib.cmakeBool "SLANG_RHI_ENABLE_WGPU" false)
+> +    # DXC (DirectX Compiler) fetches/builds external dependencies at build time;
+> +    # disable it since we don't have it as a proper nixpkgs dependency
+> +    (lib.cmakeBool "SLANG_ENABLE_DXIL" false)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+We actually do have it in nixpkgs, but I'm fine with disabling it for now. The comment should be adjusted though.
 
-Command: `nixpkgs-review pr 532943`
-Commit: `2ae1d4f6658e544c21e0a9804e5edc623b1658a1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- python313Packages.executorch
-- python313Packages.executorch.dist
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-skinny.dist
-- python313Packages.mlflow-tracing
-- python313Packages.mlflow-tracing.dist
-- python313Packages.mlflow.dist
-- python313Packages.mmcv
-- python313Packages.mmcv.dist
-- python313Packages.mmengine
-- python313Packages.mmengine.dist
-- python313Packages.sagemaker-mlflow
-- python313Packages.sagemaker-mlflow.dist
-- python313Packages.torchtune
-- python313Packages.torchtune.dist
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-skinny.dist
-- python314Packages.mlflow-tracing
-- python314Packages.mlflow-tracing.dist
-- python314Packages.mlflow.dist
-- python314Packages.mmcv
-- python314Packages.mmcv.dist
-- python314Packages.mmengine
-- python314Packages.mmengine.dist
-- python314Packages.sagemaker-mlflow
-- python314Packages.sagemaker-mlflow.dist
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/di/directx-shader-compiler/package.nix
