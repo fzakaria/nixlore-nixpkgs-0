@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-runner: 1.9.0 -> 1.9.1
-Date: Sat, 20 Jun 2026 13:31:24 +0000
-Message-ID: <533602.c4758235308@nixpkgs.nixlore.dev>
-In-Reply-To: <533602@nixpkgs.nixlore.dev>
-References: <533602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whichllm: 0.5.9 -> 0.5.12
+Date: Sat, 20 Jun 2026 13:31:26 +0000
+Message-ID: <533617.c4758235593@nixpkgs.nixlore.dev>
+In-Reply-To: <533617@nixpkgs.nixlore.dev>
+References: <533617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533602#issuecomment-4758235308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533617#issuecomment-4758235593
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pinage404 wants to merge this PR.
+@jaredmontoya wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: pinage404 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: pinage404 is a maintainer of all touched packages on the master branch.
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
