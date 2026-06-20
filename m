@@ -1,21 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waterfox: init at 6.7.10
-Date: Fri, 19 Jun 2026 13:18:00 +0000
-Message-ID: <475318.rc3442719889@nixpkgs.nixlore.dev>
-In-Reply-To: <475318.rc3441371663@nixpkgs.nixlore.dev>
-References: <475318@nixpkgs.nixlore.dev> <475318.rc3441371663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/udev: Copy dmi_memory_id only if installed
+Date: Sat, 20 Jun 2026 18:20:26 +0000
+Message-ID: <475455.c4759518506@nixpkgs.nixlore.dev>
+In-Reply-To: <475455@nixpkgs.nixlore.dev>
+References: <475455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475318#discussion_r3442719889
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475455#issuecomment-4759518506
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/waterfox-unwrapped/package.nix b/pkgs/by-name/wa/waterfox-unwrapped/package.nix
+Kay, my powerpc64-linux machine is finally building stuff again, and close enough to a finished system that I now run into this as well.
 
-Hm... I can't find anything that we are either not setting or that is not really needed. Please prove me wrong. 
-
->  Otherwise this will just be mostly rebranded Firefox.
-
-Almost all of the changes are in tree and not set in `mozconfig`.
+Just so this is somewhere close to getting a review from an actual relevant maintainer: Added in 280f6acc409676ae8b4ec35d3ddde1b8489eaee2 for a `systemd` bump, CC commit author & `systemd` maintainer @ElvishJerricco.
