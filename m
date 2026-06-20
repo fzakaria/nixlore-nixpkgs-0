@@ -1,21 +1,40 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mvonbuelow" <mvonbuelow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl, jpegli: Fix file conflicts when installed together (proper split outputs)
-Date: Sat, 20 Jun 2026 12:08:28 +0000
-Message-ID: <533572.c4757703188@nixpkgs.nixlore.dev>
-In-Reply-To: <533572@nixpkgs.nixlore.dev>
-References: <533572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuplot: enable bitmap terminals
+Date: Sat, 20 Jun 2026 12:08:57 +0000
+Message-ID: <533595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533572#issuecomment-4757703188
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533595
+X-GitHub-Login: mvonbuelow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm really not sure if it's worthy to keep the benchmark thingy.
+gnuplot: enable bitmap terminals
 
-@leiserfg Well that's what I'm asking, is it as useful for `jpegli` as it is for `libjxl`?
+Enable gnuplot bitmap terminals by passing `--with-bitmap-terminals` to configure.
 
-For `libjxl`, people use this to figure out for their images what the best compression/performance/format tradeoffs are.
+This enables legacy bitmap-based terminal drivers (e.g. pbm, epson, hpljii, hp500c) without introducing additional dependencies.
 
-Now `jpegli` seems to be a JPEG encoding library for just normal JPEG but with the methods and code-base forked off `libjxl`. Does its benchmark tool actually give any info / help any decision making on whether or how to use `jpegli` (e.g. does it help people find the optimal settings, compression levels, etc, for their use case), or it is just an unmodified copy-over of the one from `libjxl`?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`:
+    - `gnuplot -e "set term"` shows additional bitmap terminals
+
+- [ ] [Nixpkgs tests] in [nixos/tests].
+- [ ] [Package tests] at `passthru.tests`.
+- [x] Ran `nixpkgs-review` on this PR.
+- [ ] NixOS Release Notes / Package update (not applicable)
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs
+- [x] Follows the automation/AI policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533595
+base-commit: e4033895e6bbdd263f5f41536cd8a7618f99fbfd
