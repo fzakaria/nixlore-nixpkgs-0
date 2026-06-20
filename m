@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovhcloud-cli: 0.11.0 -> 0.12.0
-Date: Fri, 19 Jun 2026 21:50:18 +0000
-Message-ID: <525577.merged.1781905818@nixpkgs.nixlore.dev>
-In-Reply-To: <525577@nixpkgs.nixlore.dev>
-References: <525577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
+Date: Sat, 20 Jun 2026 21:51:30 +0000
+Message-ID: <525997.rc3447550261@nixpkgs.nixlore.dev>
+In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
+References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525577
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3447550261
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa3d48080c532a6863922aeb046cddea332728dd.
+> diff --git a/pkgs/development/python-modules/protoscan/default.nix b/pkgs/development/python-modules/protoscan/default.nix
+
+Nit: keep sorted.
