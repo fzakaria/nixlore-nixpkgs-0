@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] waywall: 0.2026.02.06 -> 0.2026.06.13
-Date: Sat, 20 Jun 2026 22:33:42 +0000
-Message-ID: <533746.c4760183470@nixpkgs.nixlore.dev>
-In-Reply-To: <533746@nixpkgs.nixlore.dev>
-References: <533746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] waywall: 0.2026.02.06 -> 0.2026.06.13
+Date: Sat, 20 Jun 2026 22:33:43 +0000
+Message-ID: <533747.c4760183503@nixpkgs.nixlore.dev>
+In-Reply-To: <533747@nixpkgs.nixlore.dev>
+References: <533747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533746#issuecomment-4760183470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533747#issuecomment-4760183503
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: uku3lig is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: uku3lig is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
