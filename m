@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.checkdmarc: 5.17.0 -> 5.17.1
-Date: Sat, 20 Jun 2026 09:12:57 +0000
-Message-ID: <533543.c4757118018@nixpkgs.nixlore.dev>
-In-Reply-To: <533543@nixpkgs.nixlore.dev>
-References: <533543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.2.111 -> 0.2.115
+Date: Sat, 20 Jun 2026 09:13:07 +0000
+Message-ID: <533544.c4757118565@nixpkgs.nixlore.dev>
+In-Reply-To: <533544@nixpkgs.nixlore.dev>
+References: <533544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533543#issuecomment-4757118018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533544#issuecomment-4757118565
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 533543`
-Commit: `c7dc0f91c3bda96f5b9ca21aa9bb45b69bca143f`
+Command: `nixpkgs-review pr 533544`
+Commit: `4d9f56af142d11735fafabc9785ea22737d57054`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.checkdmarc
-- python314Packages.checkdmarc
+- python313Packages.boschshcpy
+- python314Packages.boschshcpy
+- tests.home-assistant-components.bosch_shc
