@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waywall: 0.2026.02.06 -> 0.2026.06.13
-Date: Sat, 20 Jun 2026 20:18:30 +0000
-Message-ID: <533715.patch.e1ec94ffd9fe@nixpkgs.nixlore.dev>
-In-Reply-To: <533715@nixpkgs.nixlore.dev>
-References: <533715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salmon: 1.11.4 -> 1.12.1
+Date: Sat, 20 Jun 2026 20:18:40 +0000
+Message-ID: <533707.c4759879460@nixpkgs.nixlore.dev>
+In-Reply-To: <533707@nixpkgs.nixlore.dev>
+References: <533707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533715/commits/e1ec94ffd9feeb4fff53b55a234a77d175a5e9e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533707#issuecomment-4759879460
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waywall/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/waywall/package.nix b/pkgs/by-name/wa/waywall/package.nix
-index 6aea66a874b5..c96f7a9a6a5b 100644
---- a/pkgs/by-name/wa/waywall/package.nix
-+++ b/pkgs/by-name/wa/waywall/package.nix
-@@ -19,13 +19,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "waywall";
--  version = "0.2026.02.06";
-+  version = "0.2026.06.13";
- 
-   src = fetchFromGitHub {
-     owner = "tesselslate";
-     repo = "waywall";
-     tag = finalAttrs.version;
--    hash = "sha256-SlT7B01sAKE3n9HVnE+t9hcbQnr5qcCBsBAy4btN0mw=";
-+    hash = "sha256-y4haKw4Z8wqtOT5eTEt/tUqbr4FoYf5EbH63uyTGDow=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 533707`
+Commit: [`28b21460ae2ef6b57e4c43c5a9cb7f0ef0e5baf7`](https://github.com/NixOS/nixpkgs/commit/28b21460ae2ef6b57e4c43c5a9cb7f0ef0e5baf7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/28b21460ae2ef6b57e4c43c5a9cb7f0ef0e5baf7..pull/533707/head))
+Merge: [`3a7f895dba4ef1e5be0226eb87f18546975666c2`](https://github.com/NixOS/nixpkgs/commit/3a7f895dba4ef1e5be0226eb87f18546975666c2)
+
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/27882419029
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- salmon
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- salmon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- salmon
