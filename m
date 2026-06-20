@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
-Date: Sat, 20 Jun 2026 15:47:05 +0000
-Message-ID: <528369.merged.1781970425@nixpkgs.nixlore.dev>
-In-Reply-To: <528369@nixpkgs.nixlore.dev>
-References: <528369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/niri: pin defaultSession so GDM 50 stops bouncing to gnome-session
+Date: Sat, 20 Jun 2026 15:52:24 +0000
+Message-ID: <528521.c4758852770@nixpkgs.nixlore.dev>
+In-Reply-To: <528521@nixpkgs.nixlore.dev>
+References: <528521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528521#issuecomment-4758852770
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 05e0d4588d7b53280d29c2c3d8ca8ed71bfd48f5.
+Fixed the issue I was having
