@@ -1,60 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inject: 5.3.0-unstable-2026-01-05 -> 5.4.0
-Date: Sat, 20 Jun 2026 15:51:08 +0000
-Message-ID: <533643.c4758847569@nixpkgs.nixlore.dev>
-In-Reply-To: <533643@nixpkgs.nixlore.dev>
-References: <533643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.518.0 -> 2026.620.0
+Date: Sat, 20 Jun 2026 15:51:22 +0000
+Message-ID: <533629.merged.1781970682@nixpkgs.nixlore.dev>
+In-Reply-To: <533629@nixpkgs.nixlore.dev>
+References: <533629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533643#issuecomment-4758847569
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533629
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533643`
-Commit: `01408971cf3ed91b5a5348843112e1e64926a7bf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inject
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.inject
-- python314Packages.nixpkgs-updaters-library
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inject
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.inject
-- python314Packages.nixpkgs-updaters-library
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inject
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.inject
-- python314Packages.nixpkgs-updaters-library
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.inject
-- python313Packages.nixpkgs-updaters-library
-- python314Packages.inject
-- python314Packages.nixpkgs-updaters-library
+Merged into master as a8394544b5b27ad95d063e2f2dc96c0891aefd41.
