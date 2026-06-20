@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-hangul: 5.1.9 -> 5.1.10
-Date: Sat, 20 Jun 2026 16:34:37 +0000
-Message-ID: <533605.c4759043781@nixpkgs.nixlore.dev>
-In-Reply-To: <533605@nixpkgs.nixlore.dev>
-References: <533605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.11 -> 5.1.12
+Date: Sat, 20 Jun 2026 16:34:38 +0000
+Message-ID: <533612.c4759043836@nixpkgs.nixlore.dev>
+In-Reply-To: <533612@nixpkgs.nixlore.dev>
+References: <533612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533605#issuecomment-4759043781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533612#issuecomment-4759043836
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
