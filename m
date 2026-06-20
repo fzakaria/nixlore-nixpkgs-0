@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgbm: 26.0.3 -> 26.1.3
-Date: Sat, 20 Jun 2026 09:09:22 +0000
-Message-ID: <533550.patch.bc52944a1e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <533550@nixpkgs.nixlore.dev>
-References: <533550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pynetbox: 7.7.0 -> 7.8.0
+Date: Sat, 20 Jun 2026 09:09:23 +0000
+Message-ID: <533546.merged.1781946563@nixpkgs.nixlore.dev>
+In-Reply-To: <533546@nixpkgs.nixlore.dev>
+References: <533546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533550/commits/bc52944a1e2cf3c595d74423168b120cc320decb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533546
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mesa/gbm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mesa/gbm.nix b/pkgs/development/libraries/mesa/gbm.nix
-index e4f36f7f1779..6f9b56157253 100644
---- a/pkgs/development/libraries/mesa/gbm.nix
-+++ b/pkgs/development/libraries/mesa/gbm.nix
-@@ -20,14 +20,14 @@ stdenv.mkDerivation rec {
- 
-   # We don't use the versions from common.nix, because libgbm is a world rebuild,
-   # so the updates need to happen separately on staging.
--  version = "26.0.3";
-+  version = "26.1.3";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "mesa";
-     repo = "mesa";
-     rev = "mesa-${version}";
--    hash = "sha256-CTOnJKsx9hDtLhDnuJSGc/lBQ2ZcDm3/Iie7awusGho=";
-+    hash = "sha256-W2Ud9wmiIuDYMnFj8sK2SGAI1WayMCtdj7/7od/1Ql4=";
-   };
- 
-   mesonAutoFeatures = "disabled";
+Merged into master as fac980fa75a27107dd9ea026d51be546a25f4f5e.
