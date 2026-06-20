@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AkosSeres" <AkosSeres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: 1.13.6 -> 1.14.2
-Date: Sat, 20 Jun 2026 17:48:47 +0000
-Message-ID: <533667.patch.6164e6ecd2e8@nixpkgs.nixlore.dev>
-In-Reply-To: <533667@nixpkgs.nixlore.dev>
-References: <533667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
+Date: Sat, 20 Jun 2026 17:52:39 +0000
+Message-ID: <533577.c4759391356@nixpkgs.nixlore.dev>
+In-Reply-To: <533577@nixpkgs.nixlore.dev>
+References: <533577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533667/commits/6164e6ecd2e8dfa09b5dde254862dce791327830
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533577#issuecomment-4759391356
+X-GitHub-Login: AkosSeres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtree/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is probalby going to be the same as it was in https://github.com/NixOS/nixpkgs/pull/515962 
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index ecab9982f281..fcd242aaf754 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -11,16 +11,16 @@
- # it's updated.
- buildGo126Module (finalAttrs: {
-   pname = "gtree";
--  version = "1.13.6";
-+  version = "1.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E3Nri8kFMh6NYp29vFFNAlJxdfOvLR1inbD+KALXZms=";
-+    hash = "sha256-LMVXC22fTrPt4S5HkErMrpZwwanN5blY/TPUE8bg95s=";
-   };
- 
--  vendorHash = "sha256-Pkc2UV/77YdKm5ZWKCSKE0dljUzC5dw1f08T+3MvFTE=";
-+  vendorHash = "sha256-Vd5VKKl79Qu5R7jOYS1CTtQuAis9vWUbpBWnEI7sgpk=";
- 
-   subPackages = [
-     "cmd/gtree"
+Darwin build failing due to sandbox = relaxed
+
+Will test when I'll have time
