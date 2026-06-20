@@ -1,45 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-texlab: 0-unstable-2026-03-11 -> 0-unstable-2026-06-20
-Date: Sat, 20 Jun 2026 23:35:09 +0000
-Message-ID: <533765.patch.802e86fb4ea5@nixpkgs.nixlore.dev>
-In-Reply-To: <533765@nixpkgs.nixlore.dev>
-References: <533765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Sat, 20 Jun 2026 23:36:31 +0000
+Message-ID: <533766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533765/commits/802e86fb4ea548eb33d5c82ed2a69d6c909d710e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coc-texlab/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #530947.
 
-diff --git a/pkgs/by-name/co/coc-texlab/package.nix b/pkgs/by-name/co/coc-texlab/package.nix
-index 49abbcf6bbc6..fff291b2587f 100644
---- a/pkgs/by-name/co/coc-texlab/package.nix
-+++ b/pkgs/by-name/co/coc-texlab/package.nix
-@@ -36,18 +36,18 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "coc-texlab";
--  version = "0-unstable-2026-03-11";
-+  version = "0-unstable-2026-06-20";
- 
-   src = fetchFromGitHub {
-     owner = "fannheyward";
-     repo = "coc-texlab";
--    rev = "4b0e8626f06a9396767468edd800501929483eda";
--    hash = "sha256-HOZBojd6pqPPeOKeki2Fr23B5ew86ruEvPt9IAOJdMk=";
-+    rev = "bd18d69dcc43c95b0cca4b1a75d8b9d7894c19a2";
-+    hash = "sha256-gOCs0ztJLlBdLpzzdC72UEXk01RO2d2vSXTawllPLX0=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-iAEGe0QZrt+iSkR0MbjsrwpvJz89bP4Xj+NQfsOnL5s=";
-+    hash = "sha256-2tjoLsmHDDnmC6f0d9IeK/bWprQJXrwEnGEFK9V4Lg0=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533766
+base-commit: d5a345b49ec7cc25f95d025986dc9de061f216ee
