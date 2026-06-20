@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl, jpegli: Fix file conflicts when installed together (proper split outputs)
-Date: Sat, 20 Jun 2026 12:00:14 +0000
-Message-ID: <533572.c4757671734@nixpkgs.nixlore.dev>
-In-Reply-To: <533572@nixpkgs.nixlore.dev>
-References: <533572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
+Date: Sat, 20 Jun 2026 12:01:46 +0000
+Message-ID: <533577.c4757677801@nixpkgs.nixlore.dev>
+In-Reply-To: <533577@nixpkgs.nixlore.dev>
+References: <533577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533572#issuecomment-4757671734
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533577#issuecomment-4757677801
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really not sure if it's worthy to keep the benchmark thingy.
+Can you please fix the Darwin builds ?
