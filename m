@@ -1,54 +1,38 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edopro: Add libdecor for window decorations in Wayland mode
-Date: Sat, 20 Jun 2026 14:02:17 +0000
-Message-ID: <533623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edopro: Add libdecor for window decorations in Wayland mode
+Date: Sat, 20 Jun 2026 14:02:18 +0000
+Message-ID: <533623.patch.ed4dd6d68442@nixpkgs.nixlore.dev>
+In-Reply-To: <533623@nixpkgs.nixlore.dev>
+References: <533623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533623/commits/ed4dd6d6844261e99ae071677e5bf77ab96c463a
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, in Wayland mode:
-
-https://github.com/user-attachments/assets/7e540364-570a-41be-b217-9c3a577aa809
-
-Tested in Pantheon DE.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533623
-base-commit: 612abb2775948d7e7afdff1ffc285cfce2bcc579
+ pkgs/by-name/ed/edopro/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
+index b1cbf4532474..d3970d5dea77 100644
+--- a/pkgs/by-name/ed/edopro/package.nix
++++ b/pkgs/by-name/ed/edopro/package.nix
+@@ -19,6 +19,7 @@
+   freetype,
+   irrlicht,
+   libevent,
++  libdecor,
+   libgit2,
+   libGL,
+   libGLU,
+@@ -276,6 +277,7 @@ let
+         --prefix PATH : ${lib.makeBinPath [ mono ]} \
+         --prefix LD_LIBRARY_PATH : ${
+           lib.makeLibraryPath [
++            libdecor
+             libGL
+             libx11
+             libxkbcommon
