@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rkochar" <rkochar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adminneo: 5.3.0 -> 5.4.1
-Date: Sat, 20 Jun 2026 09:55:22 +0000
-Message-ID: <533568.patch.5b7e67c1ef45@nixpkgs.nixlore.dev>
-In-Reply-To: <533568@nixpkgs.nixlore.dev>
-References: <533568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.multiple-cursors-nvim: init at 0.15
+Date: Sat, 20 Jun 2026 10:05:57 +0000
+Message-ID: <533569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533568/commits/5b7e67c1ef451888247a161ea02bd3c06a35a851
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533569
+X-GitHub-Login: rkochar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adminneo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/brenton-leighton/multiple-cursors.nvim
 
-diff --git a/pkgs/by-name/ad/adminneo/package.nix b/pkgs/by-name/ad/adminneo/package.nix
-index 6f4760666a89..00b4aa13d4a2 100644
---- a/pkgs/by-name/ad/adminneo/package.nix
-+++ b/pkgs/by-name/ad/adminneo/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "adminneo";
--  version = "5.3.0";
-+  version = "5.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "adminneo-org";
-     repo = "adminneo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hJwqI8zT2ZAapJMpUZ+izJo3DF5I5NlO5HhPyxoM9b0=";
-+    hash = "sha256-vnvLRPMiVuSEAQJSPBGM63LppQ7pZv6ZaQnUTpUw9W0=";
-   };
- 
-   nativeBuildInputs = [
+A plugin for multiple cursors in nvim.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533569
+base-commit: 22aa92693472ad5e40097a78a366d4b0f016cbc3
