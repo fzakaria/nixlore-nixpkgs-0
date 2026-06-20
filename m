@@ -1,10 +1,12 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxmf-rs: 0.4.1 -> 0.5.0
-Date: Sat, 20 Jun 2026 19:40:16 +0000
-Message-ID: <533697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxmf-rs: 0.4.1 -> 0.5.0
+Date: Sat, 20 Jun 2026 19:40:17 +0000
+Message-ID: <533697.patch.a59931d83a08@nixpkgs.nixlore.dev>
+In-Reply-To: <533697@nixpkgs.nixlore.dev>
+References: <533697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533697/commits/a59931d83a08533e4e7ad851b8e4c492f9eca09c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/FreeTAKTeam/LXMF-rs/compare/v0.4.1...v0.5.0
 
 Changelog: https://github.com/FreeTAKTeam/LXMF-rs/releases/tag/v0.5.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533697
-base-commit: 54f774c3453f6eaa053ccdfc9c71f804aff1091c
+ pkgs/by-name/lx/lxmf-rs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lx/lxmf-rs/package.nix b/pkgs/by-name/lx/lxmf-rs/package.nix
+index 584938ee875a..f528141e83a7 100644
+--- a/pkgs/by-name/lx/lxmf-rs/package.nix
++++ b/pkgs/by-name/lx/lxmf-rs/package.nix
+@@ -13,14 +13,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lxmf-rs";
+-  version = "0.4.1";
++  version = "0.5.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTAKTeam";
+     repo = "LXMF-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GCN4HpqbCM2xCBpBRpUALmHGfhOm1qZScdYgBqJqLQU=";
++    hash = "sha256-9yTteJCH/5/LGvp6AH74oKYcnue1NetD7DG3fMz+D2Y=";
+   };
+ 
+   cargoHash = "sha256-a6O1VslizDom6AuJKF5xZgKNSgrw1EfvJRWpG9J7Le8=";
