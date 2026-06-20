@@ -1,22 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Biswa96" <Biswa96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> 1.2.10
-Date: Sat, 20 Jun 2026 07:37:09 +0000
-Message-ID: <533358.r4536701607@nixpkgs.nixlore.dev>
-In-Reply-To: <533358@nixpkgs.nixlore.dev>
-References: <533358@nixpkgs.nixlore.dev>
+Subject: Re: libjxl/jpegli: File conflict for 'benchmark_xl'
+Date: Sat, 20 Jun 2026 07:37:51 +0000
+Message-ID: <533459.c4756876520@nixpkgs.nixlore.dev>
+In-Reply-To: <533459@nixpkgs.nixlore.dev>
+References: <533459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533358#pullrequestreview-4536701607
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533459#issuecomment-4756876520
+X-GitHub-Login: Biswa96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Upstream diff: https://github.com/linuxmint/xapp-thumbnailers/compare/1.2.9...1.2.10
-- PR diff LGTM
-- Verified that the package builds on `x86_64-linux`
-- Spot-checked that thumbnail generation for MP3 and JXL files still works
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+There is an upstream commit to rename jpegxl to jpegli, link https://github.com/google/jpegli/commit/650ac0f19ec647cc4fcd856ba1f13c2bf976cc2d. Maybe, those two should not be installed at same time.
