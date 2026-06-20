@@ -1,36 +1,24 @@
-From: "networkException" <git@nwex.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: fix wayland when NIXOS_OZONE_WL is set
-Date: Sat, 20 Jun 2026 09:46:36 +0000
-Message-ID: <533561.patch.23bb7ee9abc0@nixpkgs.nixlore.dev>
-In-Reply-To: <533561@nixpkgs.nixlore.dev>
-References: <533561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] holo-daemon: 0.8.0 -> 0.9.0; init modular service
+Date: Sat, 20 Jun 2026 09:49:32 +0000
+Message-ID: <533562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533561/commits/23bb7ee9abc08b69347448e0ff9a4b66d3ded883
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a runtime fix to the spotify wrapper to
-unset DISPLAY when NIXOS_OZONE_WL is set.
+Bot-based backport to `release-26.05`, triggered by a label in #498536.
 
-See https://wiki.archlinux.org/title/Spotify#Running_under_Wayland
-Resolves #531950
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/sp/spotify/linux.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index 692f3b8a7fcf..55695e729a49 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -240,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
-       } \
-       --prefix LD_LIBRARY_PATH : "$librarypath" \
-       --prefix PATH : "${zenity}/bin" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}"
-+      --run 'if [[ "''${NIXOS_OZONE_WL:-default}" == "1" ]]; then unset DISPLAY; fi'
- 
-     runHook postFixup
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/533562
+base-commit: 3c36bce45bf345af13ee14c28d602564d54a78fb
