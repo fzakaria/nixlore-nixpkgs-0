@@ -1,15 +1,17 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] ci/treefmt: use wrapper from `pkgs.treefmt`
-Date: Sat, 20 Jun 2026 23:54:38 +0000
-Message-ID: <533766.merged.1781999678@nixpkgs.nixlore.dev>
-In-Reply-To: <533766@nixpkgs.nixlore.dev>
-References: <533766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-25.11] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Sat, 20 Jun 2026 23:58:25 +0000
+Message-ID: <533769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533769
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9f81ec86eb797f8404ec00384e282e7d2e03cb1d.
+Manual backport of #465059 and #530947
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533769
+base-commit: 6e475bbfc1eb5cac4b7be8d70d10d55f6932b537
