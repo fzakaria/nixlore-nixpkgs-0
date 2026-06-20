@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.resolvelib: 1.2.0 -> 1.2.1
-Date: Sun, 14 Jun 2026 22:46:21 +0000
-Message-ID: <451249.closed.1781477181@nixpkgs.nixlore.dev>
-In-Reply-To: <451249@nixpkgs.nixlore.dev>
-References: <451249@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rapidjson (march)
+Date: Sat, 20 Jun 2026 11:40:47 +0000
+Message-ID: <451374.c4757599469@nixpkgs.nixlore.dev>
+In-Reply-To: <451374@nixpkgs.nixlore.dev>
+References: <451374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451249
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/451374#issuecomment-4757599469
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same here with `gcc.{arch,tune}` set to `znver5`.
+Related:
+https://codeberg.org/guix/guix/issues/1850
+https://github.com/Tencent/rapidjson/issues/1520
