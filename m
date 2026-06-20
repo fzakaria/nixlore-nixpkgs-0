@@ -1,34 +1,15 @@
-From: "supercoolspy" <supercoolspy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awatcher: 0.3.1 -> 0.3.3
-Date: Fri, 19 Jun 2026 22:11:05 +0000
-Message-ID: <506028.r4535520967@nixpkgs.nixlore.dev>
-In-Reply-To: <506028@nixpkgs.nixlore.dev>
-References: <506028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-audit-log: 0.4.0 -> 0.6.0
+Date: Sat, 20 Jun 2026 01:35:08 +0000
+Message-ID: <505997.merged.1781919308@nixpkgs.nixlore.dev>
+In-Reply-To: <505997@nixpkgs.nixlore.dev>
+References: <505997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506028#pullrequestreview-4535520967
-X-GitHub-Login: supercoolspy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 506028`
-Commit: `d6fac895224daf8a40ef7c95a1af19681d68a3e8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- awatcher
-
----
-Also tested running it w/ KDE and worked well.
-
-Reviewed-by: supercoolspy <supercoolspy@users.noreply.github.com>
+Merged into master as 1e1df4f10e914e899cb4c972f2783888979a0ded.
