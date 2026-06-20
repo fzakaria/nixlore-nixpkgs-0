@@ -1,22 +1,53 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-cycles-full: Init at 1.10.1.
-Date: Sat, 20 Jun 2026 19:11:08 +0000
-Message-ID: <533684.c4759720363@nixpkgs.nixlore.dev>
-In-Reply-To: <533684@nixpkgs.nixlore.dev>
-References: <533684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pimsync: 0.5.9 -> 0.5.10
+Date: Sat, 20 Jun 2026 19:13:46 +0000
+Message-ID: <533689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533684#issuecomment-4759720363
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533689
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I'm not super sure I like this. Various concerns:
+See https://pimsync.whynothugo.nl/changelog.html#v0-5-10 for the
+changelog
 
-* We already have a package for tidal--this uses that plus some other stuff (superdirt, etc.) and makes a (more) coherent environment out of it...but I'm not sure that's right.
-* Figuring out a version or a license for this is weird, since it's more of a composition of packages.
-* I wonder if this would be happier as a thing under `programs.tidal-cycles` or similar.
-* I/Claude used the flake mentioned in the Discourse as a reference, and while I've done testing of the results I've never handled packaging for Haskell stuff in nixpkgs before so I don't know if this is optimal.
+I also added myself as a maintainer, if that's okay for @qxrein
 
-If anybody wants to kick the tires, check the PR out. You'll need to run both `superdirt-start` (to get the sound server up) and *then* (in a different shell) `tidal-cycles`. From inside the `tidal-cycles` REPL, you can sanity check it with `d1 $ sound "bd sn"`, which will make a sort of slow alternating drum sound.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533689
+base-commit: 54f774c3453f6eaa053ccdfc9c71f804aff1091c
