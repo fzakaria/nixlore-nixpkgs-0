@@ -1,46 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.resvg-py: 0.3.2 -> 0.3.3
-Date: Sat, 20 Jun 2026 08:54:30 +0000
-Message-ID: <533545.patch.a541c15f352a@nixpkgs.nixlore.dev>
-In-Reply-To: <533545@nixpkgs.nixlore.dev>
-References: <533545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynetbox: 7.7.0 -> 7.8.0
+Date: Sat, 20 Jun 2026 08:55:16 +0000
+Message-ID: <533546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533545/commits/a541c15f352a581aaab4fd7df5c4bb600dabc5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533546
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/baseplate-admin/resvg-py/releases/tag/0.3.3
----
- pkgs/development/python-modules/resvg-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/netbox-community/pynetbox/releases/tag/v7.8.0
 
-diff --git a/pkgs/development/python-modules/resvg-py/default.nix b/pkgs/development/python-modules/resvg-py/default.nix
-index d5f986d4c491..6d30ded2d52e 100644
---- a/pkgs/development/python-modules/resvg-py/default.nix
-+++ b/pkgs/development/python-modules/resvg-py/default.nix
-@@ -12,19 +12,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resvg-py";
--  version = "0.3.2";
-+  version = "0.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "baseplate-admin";
-     repo = "resvg-py";
-     tag = finalAttrs.version;
--    hash = "sha256-jbuIRSunrs4qEVdqNEiE18UXzxxX8c/QN17MInv8DnM=";
-+    hash = "sha256-XYV3XVLZNlCGPvvYPtyr4UX+9yuXnV7ZWwqt2I/rxTc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-OVjvOYPu0nZeQx+qmpUlkBuw7FY3dMDpABNZJjyX0XQ=";
-+    hash = "sha256-v7Y+Kh8Z5S5gn8zoijjwKq8UZGT36azltC62m9xCHiY=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533546
+base-commit: f573bd3e152c551ffa295b00ed11076fbd31bf0a
