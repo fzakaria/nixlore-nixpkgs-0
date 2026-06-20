@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.py7zr: 1.1.0 -> 1.1.3
-Date: Sat, 20 Jun 2026 01:19:22 +0000
-Message-ID: <533471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.py7zr: 1.1.0 -> 1.1.3
+Date: Sat, 20 Jun 2026 01:19:23 +0000
+Message-ID: <533285.c4755846522@nixpkgs.nixlore.dev>
+In-Reply-To: <533285@nixpkgs.nixlore.dev>
+References: <533285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533285#issuecomment-4755846522
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533285.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/533471
-base-commit: b6fa34475451ca5f9238f27bb69e70dcbea5755e
+Successfully created backport PR for `release-26.05`:
+- #533471
