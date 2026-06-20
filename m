@@ -1,12 +1,12 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Sat, 20 Jun 2026 00:06:28 +0000
-Message-ID: <531887.c4755560889@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 00:07:32 +0000
+Message-ID: <531887.c4755564678@nixpkgs.nixlore.dev>
 In-Reply-To: <531887@nixpkgs.nixlore.dev>
 References: <531887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#issuecomment-4755560889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#issuecomment-4755564678
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
