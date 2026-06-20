@@ -1,52 +1,47 @@
-From: "azaleacolburn" <azaleacolburn@users.noreply.github.com>
+From: "Azalea Colburn" <azaleacolburn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playwright-driver: 1.60.0 -> 1.61.0
-Date: Sat, 20 Jun 2026 00:40:32 +0000
-Message-ID: <533464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playwright-driver: 1.60.0 -> 1.61.0
+Date: Sat, 20 Jun 2026 00:40:33 +0000
+Message-ID: <533464.patch.0ec45d702e75@nixpkgs.nixlore.dev>
+In-Reply-To: <533464@nixpkgs.nixlore.dev>
+References: <533464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533464/commits/0ec45d702e7512023251afd4043bed10c16c7437
 X-GitHub-Login: azaleacolburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps version from of `playwright-driver` from `1.60.0` -> `1.61.0`.
-
-[Changelog](https://github.com/microsoft/playwright/releases)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533464
-base-commit: 6c91888634a3af47a851d787b17342ff961739c5
+ pkgs/development/web/playwright/driver.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/playwright/driver.nix b/pkgs/development/web/playwright/driver.nix
+index 6649955735ca..fcfc3e0c02ee 100644
+--- a/pkgs/development/web/playwright/driver.nix
++++ b/pkgs/development/web/playwright/driver.nix
+@@ -19,13 +19,13 @@ let
+   throwSystem = throw "Unsupported system: ${system}";
+   browsersJSON = (lib.importJSON ./browsers.json).browsers;
+ 
+-  version = "1.60.0";
++  version = "1.61.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Microsoft";
+     repo = "playwright";
+     rev = "v${version}";
+-    hash = "sha256-jtQHyphdZsS8hf7uhe9zrx16Uf+kgLLha6dTCsCTT/8=";
++    hash = "sha256-iQvGMLLIuKJNOTX6kdJUPgYpuSAWiZsskTwqDF8ZjWE=";
+   };
+ 
+   playwright = buildNpmPackage {
+@@ -33,7 +33,7 @@ let
+     inherit version src;
+ 
+     sourceRoot = "${src.name}"; # update.sh depends on sourceRoot presence
+-    npmDepsHash = "sha256-K1bCDURaq2+kaqGQcOL1tD6tQt/37pyDFWq2njUVNS4=";
++    npmDepsHash = "sha256-IMcrDkK6CmYfMBd+0vslK1iy2qxyFnaZcptR4H789tk=";
+ 
+     nativeBuildInputs = [
+       cacert
