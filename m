@@ -1,56 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zigbee2mqtt: add AF_UNIX to RestrictAddressFamilies
-Date: Sat, 20 Jun 2026 18:43:11 +0000
-Message-ID: <533678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zigbee2mqtt: add AF_UNIX to RestrictAddressFamilies
+Date: Sat, 20 Jun 2026 18:43:12 +0000
+Message-ID: <533678.patch.93c9f9cde4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <533678@nixpkgs.nixlore.dev>
+References: <533678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533678/commits/93c9f9cde4d5dce13cc3bc45c5d90d1b7b0a80cf
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zigbee2mqtt supports listening on unix domain sockets, if a path is specified in the `frontend.host` config key.
+zigbee2mqtt supports listening on unix domain sockets, if a path is
+specified in the `frontend.host` config key.
 
 This currently fails with the following log message:
 
 > zigbee2mqtt[4551]: Error: listen EAFNOSUPPORT: address family not supported /path/to/zigbee2mqtt.sock
 
-Listening on unix domain sockets is a reasonable thing to have enabled, so let's add it to the list.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Listening on unix domain sockets is a reasonable thing to have enabled,
+so let's add it to the list.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533678
-base-commit: 986f1b4a038e89d9153bc21394d19a77830b450d
+ nixos/modules/services/home-automation/zigbee2mqtt.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index 1372d2a8d097..5ec4d037073d 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -113,6 +113,7 @@ in
+           "AF_INET"
+           "AF_INET6"
+           "AF_NETLINK"
++          "AF_UNIX"
+         ];
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
