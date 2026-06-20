@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvc: 1.21.0 -> 1.21.1
-Date: Sat, 20 Jun 2026 11:09:01 +0000
-Message-ID: <533584.patch.6b2a0f960968@nixpkgs.nixlore.dev>
-In-Reply-To: <533584@nixpkgs.nixlore.dev>
-References: <533584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.quack-kernels: 0.5.0 -> 0.5.2
+Date: Sat, 20 Jun 2026 11:09:54 +0000
+Message-ID: <533564.c4757488715@nixpkgs.nixlore.dev>
+In-Reply-To: <533564@nixpkgs.nixlore.dev>
+References: <533564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533584/commits/6b2a0f960968bc02443898df1d66e9cb9373732d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533564#issuecomment-4757488715
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/nv/nvc/package.nix b/pkgs/by-name/nv/nvc/package.nix
-index 1b8902f723c6..514dc90f2e23 100644
---- a/pkgs/by-name/nv/nvc/package.nix
-+++ b/pkgs/by-name/nv/nvc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nvc";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "nickg";
-     repo = "nvc";
-     tag = "r${finalAttrs.version}";
--    hash = "sha256-aGRN12QL+ODcCpxRXK8RtjT7Zk+rd1ld1gjxlubPFgI=";
-+    hash = "sha256-l4eGEDZrAXOhN5hPQLy2TcQEsQ+TTSNZVBFVwNsoQCo=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533564 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `fd61765585172efed1acfe9de27909450ad37eaa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.flash-attn-4
+- python313Packages.nvidia-cutlass-dsl
+- python313Packages.nvidia-cutlass-dsl-libs-base
+- python313Packages.quack-kernels
+- python313Packages.tokenspeed-mla
+- python313Packages.tokenspeed-mla-bin
+- python314Packages.flash-attn-4
+- python314Packages.nvidia-cutlass-dsl
+- python314Packages.nvidia-cutlass-dsl-libs-base
+- python314Packages.quack-kernels
+- python314Packages.tokenspeed-mla
+- python314Packages.tokenspeed-mla-bin
