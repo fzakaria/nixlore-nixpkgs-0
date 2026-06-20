@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fix-build on musl
-Date: Sat, 20 Jun 2026 09:20:45 +0000
-Message-ID: <533444.c4757140390@nixpkgs.nixlore.dev>
-In-Reply-To: <533444@nixpkgs.nixlore.dev>
-References: <533444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tango-cpp: 10.3.0 -> 10.3.2
+Date: Sat, 20 Jun 2026 09:21:15 +0000
+Message-ID: <533155.c4757141754@nixpkgs.nixlore.dev>
+In-Reply-To: <533155@nixpkgs.nixlore.dev>
+References: <533155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533444#issuecomment-4757140390
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533155#issuecomment-4757141754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will inevitably break again once they stop applying, because I'm not testing musl and neither is the build farm.
+@algorithmiker wants to merge this PR.
 
-I'm reluctant to take 7 patches going back to Firefox 146 when it's unclear whether they are being upstreamed.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: algorithmiker is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: algorithmiker is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
