@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/malloc: check legacy scudo options exist before use
-Date: Sat, 20 Jun 2026 00:30:19 +0000
-Message-ID: <529628.c4755679458@nixpkgs.nixlore.dev>
-In-Reply-To: <529628@nixpkgs.nixlore.dev>
-References: <529628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sklearn2pmml: 0.130.0 -> 0.131.0
+Date: Sat, 20 Jun 2026 01:35:08 +0000
+Message-ID: <529999.merged.1781919308@nixpkgs.nixlore.dev>
+In-Reply-To: <529999@nixpkgs.nixlore.dev>
+References: <529999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529628#issuecomment-4755679458
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529999
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533463
+Merged into master as b7da7e04a7a053e6bd2c661f3c2f5bcb73cac3de.
