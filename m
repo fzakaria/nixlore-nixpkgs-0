@@ -1,47 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rubyfmt: 0.13.0 -> 0.14.1
-Date: Sat, 20 Jun 2026 02:27:34 +0000
-Message-ID: <533483.patch.82225d943f01@nixpkgs.nixlore.dev>
-In-Reply-To: <533483@nixpkgs.nixlore.dev>
-References: <533483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.py7zr: 1.1.0 -> 1.1.3
+Date: Sat, 20 Jun 2026 02:29:55 +0000
+Message-ID: <533471.c4756067400@nixpkgs.nixlore.dev>
+In-Reply-To: <533471@nixpkgs.nixlore.dev>
+References: <533471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533483/commits/82225d943f010ae5e02efed2b3a76fad70d80180
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533471#issuecomment-4756067400
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rubyfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rubyfmt/package.nix b/pkgs/by-name/ru/rubyfmt/package.nix
-index 67e99d694a48..83b55e8f85ca 100644
---- a/pkgs/by-name/ru/rubyfmt/package.nix
-+++ b/pkgs/by-name/ru/rubyfmt/package.nix
-@@ -19,13 +19,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rubyfmt";
--  version = "0.13.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "fables-tales";
-     repo = "rubyfmt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Pzv51KUvDi9MyOOj/RiJus91JzU5M2IhHDoxUS4cN2I=";
-+    hash = "sha256-2pNM6C+Xm5Dy/0O+w76LwrbhDk5pRiZQ+ia7vqxJdRY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     libunwind
-   ];
- 
--  cargoHash = "sha256-Y7W3zwbScdZd+4W75od3CpwKWSxe1Bk2u2QEzgDUn/Y=";
-+  cargoHash = "sha256-N3Wv4iducK6p0TzH2isD9x7jdDjjIm1o5NiWmthITOc=";
- 
-   env = {
-     NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-fdeclspec";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533471`
+Commit: `54d5330934c66c0b49bf35922f7e4239ffa2d4b7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- aqtinstall
+- calibre-web
+- crosspatch
+- dumpyara
+- gamma-launcher
+- py7zr (python313Packages.py7zr)
+- python313Packages.comicapi
+- python313Packages.fickling
+- python313Packages.graphtage
+- python314Packages.comicapi
+- python314Packages.py7zr
