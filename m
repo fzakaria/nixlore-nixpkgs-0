@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxelar: 0.4.6 -> 0.4.7
-Date: Sat, 20 Jun 2026 06:49:12 +0000
-Message-ID: <533522.patch.f665f11394ae@nixpkgs.nixlore.dev>
-In-Reply-To: <533522@nixpkgs.nixlore.dev>
-References: <533522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermodel: 0-unstable-2026-03-01 -> 0.3a-20260528-git-77d28ee
+Date: Sat, 20 Jun 2026 06:49:50 +0000
+Message-ID: <533521.c4756771338@nixpkgs.nixlore.dev>
+In-Reply-To: <533521@nixpkgs.nixlore.dev>
+References: <533521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533522/commits/f665f11394ae109bad7a2af561b64740765d7b61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533521#issuecomment-4756771338
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxelar/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/proxelar/package.nix b/pkgs/by-name/pr/proxelar/package.nix
-index d5a1a31e4055..2ad9bb67d3e5 100644
---- a/pkgs/by-name/pr/proxelar/package.nix
-+++ b/pkgs/by-name/pr/proxelar/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proxelar";
--  version = "0.4.6";
-+  version = "0.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "emanuele-em";
-     repo = "proxelar";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HkUQXnx3gX6b16dXIdwAjR/3e2lkkOHjFevr3vj4Pe0=";
-+    hash = "sha256-Mr7jdUK/5XMhcu6DgJHUKkdGbqNptf83I3663y/MhMo=";
-   };
- 
--  cargoHash = "sha256-BQkWSilaQenfLO8BQMX9YPoknuCkZXWMNn76W/v8WrY=";
-+  cargoHash = "sha256-8iCB6Vs3W6HcAjyL29WfciXT/OU56moPX13RYzGSLl0=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533521`
+Commit: [`a7465e96eb8a4c0b6b58097c316475f32b2d966c`](https://github.com/NixOS/nixpkgs/commit/a7465e96eb8a4c0b6b58097c316475f32b2d966c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7465e96eb8a4c0b6b58097c316475f32b2d966c..pull/533521/head))
+Merge: [`913d36718d38c2ed8a74d5eab245139cdbd94891`](https://github.com/NixOS/nixpkgs/commit/913d36718d38c2ed8a74d5eab245139cdbd94891)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/27863212548/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- supermodel
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- supermodel
