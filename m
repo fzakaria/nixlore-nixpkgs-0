@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finamp: 0.9.23-beta -> 0.9.24-beta
-Date: Sat, 20 Jun 2026 12:59:29 +0000
-Message-ID: <533531.c4757994042@nixpkgs.nixlore.dev>
-In-Reply-To: <533531@nixpkgs.nixlore.dev>
-References: <533531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libultrahdr: fix i686-linux build and unrestrict `meta.platforms`
+Date: Sat, 20 Jun 2026 13:04:10 +0000
+Message-ID: <533168.merged.1781960650@nixpkgs.nixlore.dev>
+In-Reply-To: <533168@nixpkgs.nixlore.dev>
+References: <533168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533531#issuecomment-4757994042
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533168
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533615
+Merged into staging as c7a1153a8a8a75456ada22d495b28ce9ce4253c3.
