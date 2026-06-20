@@ -1,49 +1,55 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.stac-validator:_4.1.0_=E2=86=92_4.4?= =?utf-8?q?.0?=
-Date: Sat, 20 Jun 2026 17:48:05 +0000
-Message-ID: <533666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.stac-validator:_4.1.0_=E2=86=92_4.4?= =?utf-8?q?.0?=
+Date: Sat, 20 Jun 2026 17:48:06 +0000
+Message-ID: <533666.patch.a30c5815dee3@nixpkgs.nixlore.dev>
+In-Reply-To: <533666@nixpkgs.nixlore.dev>
+References: <533666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533666/commits/a30c5815dee31505a5290f342424421654bbc99b
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/StacLabs/stac-validator/compare/v4.1.0...v4.4.0
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533666
-base-commit: 93b9af4f8d0380d23de2e299108de7a217ee7e9d
+ pkgs/development/python-modules/stac-validator/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/stac-validator/default.nix b/pkgs/development/python-modules/stac-validator/default.nix
+index 1af6890b0e3e..9ee95a50b442 100644
+--- a/pkgs/development/python-modules/stac-validator/default.nix
++++ b/pkgs/development/python-modules/stac-validator/default.nix
+@@ -7,6 +7,7 @@
+   setuptools,
+   # runtime deps
+   click,
++  fastjsonschema,
+   jsonschema,
+   pyyaml,
+   requests,
+@@ -14,14 +15,14 @@
+ }:
+ buildPythonPackage rec {
+   pname = "stac-validator";
+-  version = "4.1.0";
++  version = "4.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "stac-utils";
+     repo = "stac-validator";
+     tag = "v${version}";
+-    hash = "sha256-qO1DRYpPn+zarHTj2mZQ2LJ2uhmS1bax6Yxy035ZEUA=";
++    hash = "sha256-JrLpny4PDXvjKN1iQ0uxcTuPgNTykZzv7RdQDoMLQT4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     click
++    fastjsonschema
+     jsonschema
+     pyyaml
+     requests
