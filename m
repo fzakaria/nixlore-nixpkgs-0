@@ -1,113 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.8.15 -> 0.8.18
-Date: Sat, 20 Jun 2026 20:13:29 +0000
-Message-ID: <533630.c4759867499@nixpkgs.nixlore.dev>
-In-Reply-To: <533630@nixpkgs.nixlore.dev>
-References: <533630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] diffoscope: fix aarch64-linux eval
+Date: Sat, 20 Jun 2026 20:13:51 +0000
+Message-ID: <533711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533630#issuecomment-4759867499
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #463877.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 533630`
-Commit: `54195991349f91a5abeda1b3761f82d5601fc0c1`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 87 packages built:
-
-- langgraph-cli (python313Packages.langgraph-cli)
-- mlflow-server
-- open-webui
-- python313Packages.daft
-- python313Packages.databricks-sdk
-- python313Packages.executorch
-- python313Packages.great-tables
-- python313Packages.langchain
-- python313Packages.langchain-anthropic
-- python313Packages.langchain-aws
-- python313Packages.langchain-azure-dynamic-sessions
-- python313Packages.langchain-chroma
-- python313Packages.langchain-classic
-- python313Packages.langchain-community
-- python313Packages.langchain-core
-- python313Packages.langchain-deepseek
-- python313Packages.langchain-fireworks
-- python313Packages.langchain-google-genai
-- python313Packages.langchain-groq
-- python313Packages.langchain-huggingface
-- python313Packages.langchain-mistralai
-- python313Packages.langchain-mongodb
-- python313Packages.langchain-ollama
-- python313Packages.langchain-openai
-- python313Packages.langchain-perplexity
-- python313Packages.langchain-tests
-- python313Packages.langchain-text-splitters
-- python313Packages.langchain-xai
-- python313Packages.langgraph
-- python313Packages.langgraph-checkpoint
-- python313Packages.langgraph-checkpoint-mongodb
-- python313Packages.langgraph-checkpoint-postgres
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-prebuilt
-- python313Packages.langgraph-runtime-inmem
-- python313Packages.langgraph-sdk
-- python313Packages.langgraph-store-mongodb
-- python313Packages.langsmith
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python313Packages.shiny
-- python313Packages.torchtune
-- python314Packages.databricks-sdk
-- python314Packages.great-tables
-- python314Packages.langchain
-- python314Packages.langchain-anthropic
-- python314Packages.langchain-aws
-- python314Packages.langchain-azure-dynamic-sessions
-- python314Packages.langchain-chroma
-- python314Packages.langchain-classic
-- python314Packages.langchain-community
-- python314Packages.langchain-core
-- python314Packages.langchain-deepseek
-- python314Packages.langchain-fireworks
-- python314Packages.langchain-google-genai
-- python314Packages.langchain-groq
-- python314Packages.langchain-huggingface
-- python314Packages.langchain-mistralai
-- python314Packages.langchain-mongodb
-- python314Packages.langchain-ollama
-- python314Packages.langchain-openai
-- python314Packages.langchain-perplexity
-- python314Packages.langchain-tests
-- python314Packages.langchain-text-splitters
-- python314Packages.langchain-xai
-- python314Packages.langgraph
-- python314Packages.langgraph-checkpoint
-- python314Packages.langgraph-checkpoint-mongodb
-- python314Packages.langgraph-checkpoint-postgres
-- python314Packages.langgraph-checkpoint-sqlite
-- python314Packages.langgraph-cli
-- python314Packages.langgraph-prebuilt
-- python314Packages.langgraph-runtime-inmem
-- python314Packages.langgraph-sdk
-- python314Packages.langgraph-store-mongodb
-- python314Packages.langsmith
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
-- python314Packages.shiny
+GitHub: https://github.com/NixOS/nixpkgs/pull/533711
+base-commit: 1779acd3c384c73260863e26bf08e634489afe7e
