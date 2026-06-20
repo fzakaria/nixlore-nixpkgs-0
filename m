@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adopt package.nix of codex for code-rs
-Date: Tue, 16 Jun 2026 10:25:53 +0000
-Message-ID: <464026.c4717604567@nixpkgs.nixlore.dev>
-In-Reply-To: <464026@nixpkgs.nixlore.dev>
-References: <464026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffoscope: fix aarch64-linux eval
+Date: Sat, 20 Jun 2026 20:13:53 +0000
+Message-ID: <463877.c4759868505@nixpkgs.nixlore.dev>
+In-Reply-To: <463877@nixpkgs.nixlore.dev>
+References: <463877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/464026#issuecomment-4717604567
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/463877#issuecomment-4759868505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already have this package in https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/co/code/package.nix.
+Successfully created backport PR for `release-25.11`:
+- #533711
