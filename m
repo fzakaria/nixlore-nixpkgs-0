@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Handle dbus errors
-Date: Sat, 20 Jun 2026 20:24:42 +0000
-Message-ID: <528308.r4538782510@nixpkgs.nixlore.dev>
-In-Reply-To: <528308@nixpkgs.nixlore.dev>
-References: <528308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: set meta.mainProgram
+Date: Sat, 20 Jun 2026 20:24:58 +0000
+Message-ID: <528390.merged.1781987098@nixpkgs.nixlore.dev>
+In-Reply-To: <528390@nixpkgs.nixlore.dev>
+References: <528390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528308#pullrequestreview-4538782510
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528390
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into staging as 6f7e3c1dece68671bdca7451799d64ba8be810e7.
