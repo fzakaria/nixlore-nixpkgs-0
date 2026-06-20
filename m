@@ -1,26 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/netbox: uplift
-Date: Sat, 20 Jun 2026 17:19:07 +0000
-Message-ID: <531455.c4759250889@nixpkgs.nixlore.dev>
-In-Reply-To: <531455@nixpkgs.nixlore.dev>
-References: <531455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeAutostartItem: only use sed on `Exec` key
+Date: Sat, 20 Jun 2026 17:43:22 +0000
+Message-ID: <531535.c4759351926@nixpkgs.nixlore.dev>
+In-Reply-To: <531535@nixpkgs.nixlore.dev>
+References: <531535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#issuecomment-4759250889
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531535#issuecomment-4759351926
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm having trouble understanding your "fix extra config merging" commit, how is the secret management code never applied? I checked the `configuration.py` generated from the `netbox_4_5` test, and it does load the secrets.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I forgot that `types.lines` has a custom merge function
-
-> Could you write a summary of your changes in the NixOS release notes (including the change that NetBox now listens on a UNIX socket by default)? I think folks would be happy to be notified of the changes.
-
-Will push a release notes entry tonight.
-
-> There is a typo in your commit: nixos/nextcloud: allow opt-out from local postgres and redis
-The scope should be nixos/netbox: ....
-
-Fixed.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7105
