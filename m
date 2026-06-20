@@ -1,51 +1,113 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxmf-rs: 0.4.1 -> 0.5.0
-Date: Sat, 20 Jun 2026 20:11:41 +0000
-Message-ID: <533697.c4759863199@nixpkgs.nixlore.dev>
-In-Reply-To: <533697@nixpkgs.nixlore.dev>
-References: <533697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.8.15 -> 0.8.18
+Date: Sat, 20 Jun 2026 20:13:29 +0000
+Message-ID: <533630.c4759867499@nixpkgs.nixlore.dev>
+In-Reply-To: <533630@nixpkgs.nixlore.dev>
+References: <533630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533697#issuecomment-4759863199
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533630#issuecomment-4759867499
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 533697`
-Commit: [`a59931d83a08533e4e7ad851b8e4c492f9eca09c`](https://github.com/NixOS/nixpkgs/commit/a59931d83a08533e4e7ad851b8e4c492f9eca09c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a59931d83a08533e4e7ad851b8e4c492f9eca09c..pull/533697/head))
-Merge: [`0d2b2ea3491eb9c39f009ca02f0c3220dca59684`](https://github.com/NixOS/nixpkgs/commit/0d2b2ea3491eb9c39f009ca02f0c3220dca59684)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27881811033/attempts/1
+Command: `nixpkgs-review pr 533630`
+Commit: `54195991349f91a5abeda1b3761f82d5601fc0c1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 87 packages built:
 
-- lxmf-rs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lxmf-rs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- lxmf-rs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- lxmf-rs
+- langgraph-cli (python313Packages.langgraph-cli)
+- mlflow-server
+- open-webui
+- python313Packages.daft
+- python313Packages.databricks-sdk
+- python313Packages.executorch
+- python313Packages.great-tables
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-chroma
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-fireworks
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-groq
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langsmith
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.shiny
+- python313Packages.torchtune
+- python314Packages.databricks-sdk
+- python314Packages.great-tables
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-chroma
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-perplexity
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langsmith
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.shiny
