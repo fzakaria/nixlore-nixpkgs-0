@@ -1,17 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] principia: 2026.06.06 -> 2026.06.19
-Date: Sat, 20 Jun 2026 14:56:36 +0000
-Message-ID: <533399.r4537989311@nixpkgs.nixlore.dev>
-In-Reply-To: <533399@nixpkgs.nixlore.dev>
-References: <533399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.12.3 -> 0.13.0
+Date: Sat, 20 Jun 2026 15:01:20 +0000
+Message-ID: <533549.r4538005036@nixpkgs.nixlore.dev>
+In-Reply-To: <533549@nixpkgs.nixlore.dev>
+References: <533549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533399#pullrequestreview-4537989311
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533549#pullrequestreview-4538005036
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Tested the binary, looks good
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
