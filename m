@@ -1,52 +1,56 @@
-From: "zwang20" <zwang20@users.noreply.github.com>
+From: "Michael Wang" <michael_wzq@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripmime: 1.4.0.10 -> 1.4.1.0
-Date: Sat, 20 Jun 2026 10:24:56 +0000
-Message-ID: <533575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripmime: 1.4.0.10 -> 1.4.1.0 https://github.com/inflex/ripMIME/releases/tag/1.4.1.0
+Date: Sat, 20 Jun 2026 10:24:57 +0000
+Message-ID: <533575.patch.64935ab3ee72@nixpkgs.nixlore.dev>
+In-Reply-To: <533575@nixpkgs.nixlore.dev>
+References: <533575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533575/commits/64935ab3ee729a09580e947f2d5a761e89a09e59
 X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/inflex/ripMIME/releases/tag/1.4.1.0
-"[Now at Github](https://github.com/inflex/ripMIME)"
-https://pldaniels.com/ripmime/
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533575
-base-commit: efbe2d3763c4a834fd501150fad68e43c86ace58
+ pkgs/by-name/ri/ripmime/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ri/ripmime/package.nix b/pkgs/by-name/ri/ripmime/package.nix
+index ae4f255d5f7d..ab0570aa0dcf 100644
+--- a/pkgs/by-name/ri/ripmime/package.nix
++++ b/pkgs/by-name/ri/ripmime/package.nix
+@@ -1,15 +1,17 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ripmime";
+-  version = "1.4.0.10";
+-  src = fetchurl {
+-    url = "https://pldaniels.com/ripmime/ripmime-${finalAttrs.version}.tar.gz";
+-    sha256 = "0sj06ibmlzy34n8v0mnlq2gwidy7n2aqcwgjh0xssz3vi941aqc9";
++  version = "1.4.1.0";
++  src = fetchFromGitHub {
++    owner = "inflex";
++    repo = "ripMIME";
++    tag = "${finalAttrs.version}";
++    hash = "sha256-D05cz10NTkgc+d3BzUvEkrmMGV/iw4r6m6tizc5TmaI=";
+   };
+ 
+   preInstall = ''
+@@ -32,10 +34,4 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "ripmime";
+     license = lib.licenses.bsd3;
+   };
+-
+-  passthru = {
+-    updateInfo = {
+-      downloadPage = "https://pldaniels.com/ripmime/";
+-    };
+-  };
+ })
