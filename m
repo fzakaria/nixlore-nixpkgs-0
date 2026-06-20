@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.done: include jq dependency
-Date: Sat, 20 Jun 2026 06:33:59 +0000
-Message-ID: <531287.c4756738852@nixpkgs.nixlore.dev>
-In-Reply-To: <531287@nixpkgs.nixlore.dev>
-References: <531287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcan: init at v1.1.1
+Date: Sat, 20 Jun 2026 07:50:05 +0000
+Message-ID: <531350.merged.1781941805@nixpkgs.nixlore.dev>
+In-Reply-To: <531350@nixpkgs.nixlore.dev>
+References: <531350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531287#issuecomment-4756738852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531350
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7101
+Merged into master as ffd56a30289b0e9eddcaeb0830c44c3abf713845.
