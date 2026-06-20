@@ -1,37 +1,22 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xapp-thumbnailers: 1.2.9 -> 1.2.10
-Date: Sat, 20 Jun 2026 07:36:57 +0000
-Message-ID: <533358.c4756874750@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 07:37:09 +0000
+Message-ID: <533358.r4536701607@nixpkgs.nixlore.dev>
 In-Reply-To: <533358@nixpkgs.nixlore.dev>
 References: <533358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533358#issuecomment-4756874750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533358#pullrequestreview-4536701607
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#533358](https://github.com/NixOS/nixpkgs/pull/533358)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Upstream diff: https://github.com/linuxmint/xapp-thumbnailers/compare/1.2.9...1.2.10
+- PR diff LGTM
+- Verified that the package builds on `x86_64-linux`
+- Spot-checked that thumbnail generation for MP3 and JXL files still works
 
-Command: `nixpkgs-review pr 533358`
-Commit: [`726be80e02f87720c58d0f7e2c2d82309b8f42ee`](https://github.com/NixOS/nixpkgs/commit/726be80e02f87720c58d0f7e2c2d82309b8f42ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/726be80e02f87720c58d0f7e2c2d82309b8f42ee..pull/533358/head))
-Merge: [`a25896ffb62f9c9a80bd77934ade4c46b1649622`](https://github.com/NixOS/nixpkgs/commit/a25896ffb62f9c9a80bd77934ade4c46b1649622)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/27864206214
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xapp-thumbnailers
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xapp-thumbnailers
+Reviewed-by: thunze <thunze@users.noreply.github.com>
