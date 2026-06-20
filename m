@@ -1,67 +1,21 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookworm: unstable-2022-01-09 -> unstable-2026-05-28
-Date: Sat, 20 Jun 2026 21:00:27 +0000
-Message-ID: <533735.c4759974031@nixpkgs.nixlore.dev>
-In-Reply-To: <533735@nixpkgs.nixlore.dev>
-References: <533735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] murale: init at 1.0.0
+Date: Sat, 20 Jun 2026 21:00:49 +0000
+Message-ID: <533687.c4759975010@nixpkgs.nixlore.dev>
+In-Reply-To: <533687@nixpkgs.nixlore.dev>
+References: <533687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533735#issuecomment-4759974031
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533687#issuecomment-4759975010
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Welcome to Nixpkgs! Thanks for working on this.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The code looks good to me, but I am a bit concerned that this package might not meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, it says that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
 
-Command: `nixpkgs-review pr 533735`
-Commit: [`3bf3de054cb685640a0fc09b17b2c6414a3a3052`](https://github.com/NixOS/nixpkgs/commit/3bf3de054cb685640a0fc09b17b2c6414a3a3052) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bf3de054cb685640a0fc09b17b2c6414a3a3052..pull/533735/head))
-Merge: [`372407a43f3e320f658b90e380b8825d372f7b91`](https://github.com/NixOS/nixpkgs/commit/372407a43f3e320f658b90e380b8825d372f7b91)
+The beauty of Nix, though, is that it's incredibly easy to maintain your own package definitions. You could include this in your own configuration, or create/upstream a public flake to use this package. Not everything needs to be in Nixpkgs :)
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27883608529
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-533735-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/rdjn3scz7xyv0gv88g9ncnls27b8pp5r-bookworm-unstable-2026-05-28
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-533735-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/725xdlh4v6198hz77nc0q005gsky94sc-bookworm-unstable-2026-05-28
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bookworm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bookworm
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+Do you think that one of those options could work better for the time being until the package is more established?
