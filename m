@@ -1,15 +1,15 @@
-From: "cohei" <cohei@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpmConfigHook: fix pnpmWorkspaces with multiple entries under __structuredAttrs
-Date: Sat, 20 Jun 2026 06:32:43 +0000
-Message-ID: <526492.c4756735854@nixpkgs.nixlore.dev>
-In-Reply-To: <526492@nixpkgs.nixlore.dev>
-References: <526492@nixpkgs.nixlore.dev>
+Subject: Re: PyJWT: Unauthenticated DoS via unbounded Base64URL decoding of unused payload segment in b64=false detached JWS
+Date: Sat, 20 Jun 2026 15:13:49 +0000
+Message-ID: <526353.closed.1781968429@nixpkgs.nixlore.dev>
+In-Reply-To: <526353@nixpkgs.nixlore.dev>
+References: <526353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526492#issuecomment-4756735854
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526353
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#528517 has merged with the workspace tests included, so this branch is no longer needed.
+Closed.
