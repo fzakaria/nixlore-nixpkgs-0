@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-python: 4.5.4 -> 4.5.5
-Date: Fri, 19 Jun 2026 07:36:05 +0000
-Message-ID: <512839.closed.1781854565@nixpkgs.nixlore.dev>
-In-Reply-To: <512839@nixpkgs.nixlore.dev>
-References: <512839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-nspawn: Refactor options and output
+Date: Sat, 20 Jun 2026 16:54:44 +0000
+Message-ID: <512577.r4538336283@nixpkgs.nixlore.dev>
+In-Reply-To: <512577@nixpkgs.nixlore.dev>
+References: <512577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512839
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512577#pullrequestreview-4538336283
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Untested on my end, but looks sound
+
+Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
