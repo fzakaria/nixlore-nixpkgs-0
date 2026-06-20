@@ -1,17 +1,32 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-ceintl.vscode-language-pack-fr: 1.110.2026041514 -> 1.129.2026071717
-Date: Sat, 20 Jun 2026 09:17:00 +0000
-Message-ID: <516304.r4536876934@nixpkgs.nixlore.dev>
-In-Reply-To: <516304@nixpkgs.nixlore.dev>
-References: <516304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awsume: migrate to pyproject
+Date: Sat, 20 Jun 2026 09:29:57 +0000
+Message-ID: <516129.rc3445788694@nixpkgs.nixlore.dev>
+In-Reply-To: <516129.patch.a359c6be52fd@nixpkgs.nixlore.dev>
+References: <516129@nixpkgs.nixlore.dev> <516129.patch.a359c6be52fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516304#pullrequestreview-4536876934
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516129#discussion_r3445788694
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/aw/awsume/package.nix b/pkgs/by-name/aw/awsume/package.nix
+> @@ -21,13 +22,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+> +  build-system = with python3Packages; [ setuptools ];
+> +
+>    dependencies = with python3Packages; [
+>      colorama
+>      boto3
+>      psutil
+>      pluggy
+>      pyyaml
 
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+```suggestion
+    pyyaml
+    setuptools
+```
+
+setuptools is needed at runtime. Try running `$out/bin/awsume-configure`.
