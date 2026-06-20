@@ -1,15 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sshp: init at 1.1.4
-Date: Sat, 20 Jun 2026 12:01:15 +0000
-Message-ID: <516412.c4757675784@nixpkgs.nixlore.dev>
-In-Reply-To: <516412@nixpkgs.nixlore.dev>
-References: <516412@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 16:14:51 +0000
+Message-ID: <516412.rc3446943493@nixpkgs.nixlore.dev>
+In-Reply-To: <516412.patch.5e51996eaa2f@nixpkgs.nixlore.dev>
+References: <516412@nixpkgs.nixlore.dev> <516412.patch.5e51996eaa2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#issuecomment-4757675784
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516412#discussion_r3446943493
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you have another look at the PR? Thanks!
+> diff --git a/pkgs/by-name/ss/sshp/package.nix b/pkgs/by-name/ss/sshp/package.nix
+
+```suggestion
+    install -D sshp $out/bin/sshp
+```
