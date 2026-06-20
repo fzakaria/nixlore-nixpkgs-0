@@ -1,15 +1,15 @@
-From: "DomagojAlaber" <DomagojAlaber@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.33 -> 2.8.35
-Date: Sat, 20 Jun 2026 13:50:08 +0000
-Message-ID: <533512.c4758328835@nixpkgs.nixlore.dev>
-In-Reply-To: <533512@nixpkgs.nixlore.dev>
-References: <533512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-image-renderer: 5.7.3 -> 5.8.11
+Date: Sat, 20 Jun 2026 14:04:47 +0000
+Message-ID: <533552.merged.1781964287@nixpkgs.nixlore.dev>
+In-Reply-To: <533552@nixpkgs.nixlore.dev>
+References: <533552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533512#issuecomment-4758328835
-X-GitHub-Login: DomagojAlaber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533552
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 9b669c06e9fd21ea66bdbe8d29f6150eb4570c59.
