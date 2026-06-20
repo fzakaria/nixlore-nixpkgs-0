@@ -1,115 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] tests.{trivial-builders.symlinkJoin,replaceVars}: fix group mismatches
-Date: Sat, 20 Jun 2026 21:04:09 +0000
-Message-ID: <533733.c4759982821@nixpkgs.nixlore.dev>
-In-Reply-To: <533733@nixpkgs.nixlore.dev>
-References: <533733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bunbun: 1.5.0 -> 1.6.1
+Date: Sat, 20 Jun 2026 21:05:25 +0000
+Message-ID: <533737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533733#issuecomment-4759982821
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533737
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#533733](https://github.com/NixOS/nixpkgs/pull/533733)
+update to 1.6.1
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 533733`
-Commit: [`3d9f3d708078dbf7e23b67e1b89d3e536c8cd982`](https://github.com/NixOS/nixpkgs/commit/3d9f3d708078dbf7e23b67e1b89d3e536c8cd982) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9f3d708078dbf7e23b67e1b89d3e536c8cd982..pull/533733/head))
-Merge: [`65cd24de82a509450e667ff20c5a8bd2aaa8a830`](https://github.com/NixOS/nixpkgs/commit/65cd24de82a509450e667ff20c5a8bd2aaa8a830)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/27883718999
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- tests.replaceVars.replaceVars.fails-in-check-phase
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-file
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- tests.replaceVars.replaceVars.fails-in-check-phase
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-file
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 17 packages built:
-
-- tests.replaceVars.replaceVars.fails-in-check-phase
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-file
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 17 packages built:
-
-- tests.replaceVars.replaceVars.fails-in-check-phase
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVars.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-bad-exemption
-- tests.replaceVars.replaceVarsWith.fails-in-check-phase-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-file
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+GitHub: https://github.com/NixOS/nixpkgs/pull/533737
+base-commit: aaa20b07b8480886659750f4fe547e5d9c179e44
