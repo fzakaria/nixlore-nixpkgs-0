@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.3.10 -> 0.4.1
-Date: Sat, 20 Jun 2026 06:24:02 +0000
-Message-ID: <532786.rc3445573371@nixpkgs.nixlore.dev>
-In-Reply-To: <532786.rc3445465373@nixpkgs.nixlore.dev>
-References: <532786@nixpkgs.nixlore.dev> <532786.rc3445465373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: 3.6.3 -> 3.6.4
+Date: Sat, 20 Jun 2026 06:31:35 +0000
+Message-ID: <532892.merged.1781937095@nixpkgs.nixlore.dev>
+In-Reply-To: <532892@nixpkgs.nixlore.dev>
+References: <532892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532786#discussion_r3445573371
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532892
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/fresh-editor/package.nix b/pkgs/by-name/fr/fresh-editor/package.nix
-> @@ -7,28 +7,30 @@
-> [...]
->  
->    __structuredAttrs = true;
->  
->    nativeBuildInputs = [
->      gzip
->      makeBinaryWrapper
->      pkg-config
-> +    python3 # required for agent
-
-You should either patch that path or wrap python to its PATH below. Adding to nativeBuildInputs has no use.
+Merged into master as ab0bd85686991f91d05fc00cb2dc41926de4e5e0.
