@@ -1,52 +1,124 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supermodel: 0-unstable-2026-03-01 -> 0.3a-20260528-git-77d28ee
-Date: Sat, 20 Jun 2026 06:42:00 +0000
-Message-ID: <533521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supermodel: 0-unstable-2026-03-01 -> 0.3a-20260528-git-77d28ee
+Date: Sat, 20 Jun 2026 06:42:01 +0000
+Message-ID: <533521.patch.a7465e96eb8a@nixpkgs.nixlore.dev>
+In-Reply-To: <533521@nixpkgs.nixlore.dev>
+References: <533521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533521/commits/a7465e96eb8a4c0b6b58097c316475f32b2d966c
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/470675.
-
-Ping @Lumenights for testing.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533521
-base-commit: ab0bd85686991f91d05fc00cb2dc41926de4e5e0
+ pkgs/by-name/su/supermodel/package.nix | 62 ++++++++++++++++----------
+ 1 file changed, 39 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/by-name/su/supermodel/package.nix b/pkgs/by-name/su/supermodel/package.nix
+index 2bff39fccd7a..53fdf990cf6d 100644
+--- a/pkgs/by-name/su/supermodel/package.nix
++++ b/pkgs/by-name/su/supermodel/package.nix
+@@ -1,44 +1,47 @@
+ {
+-  fetchFromGitHub,
+   lib,
+-  libGLU,
++  fetchFromGitHub,
++  stdenv,
++
++  # nativeBuildInputs
+   SDL2,
+-  SDL2_net,
++
++  # buildInputs
++  libGL,
++  libGLU,
+   libx11,
+-  stdenv,
++  SDL2_net,
+   zlib,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "supermodel";
+-  version = "0-unstable-2026-03-01";
++  version = "0.3a-20260528-git-77d28ee";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchFromGitHub {
+     owner = "trzy";
+-    repo = "supermodel";
+-    rev = "d6dec3dcf0922459801907950d966e5767c674de";
+-    hash = "sha256-3FdLBGxmi4Xj7ao2nvjLleJSTXvKQrhUWvnQr8DK/RY=";
++    repo = "Supermodel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uH4QGaS6Jm4c6L8Tu42qJvKHZPDNEkWXBG0tjMJ0Cvw=";
+   };
+ 
+-  # Game.h is missing #include <cstdint>, which GCC 15 no longer provides transitively.
+-  postPatch = ''
+-    sed -i '/^#include <memory>/a #include <cstdint>' Src/Game.h
+-  '';
++  nativeBuildInputs = [
++    SDL2 # sdl2-config
++  ];
+ 
+   buildInputs = [
++    libGL
+     libGLU
+-    SDL2
+-    SDL2_net
+     libx11
++    SDL2_net
+     zlib
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
+-
+   makefile = "Makefiles/Makefile.UNIX";
+ 
+-  makeFlags = [ "NET_BOARD=1" ];
+-
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -52,8 +55,6 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Sega Model 3 Arcade Emulator";
+-    homepage = "https://github.com/trzy/supermodel";
+-    license = lib.licenses.gpl3;
+     longDescription = ''
+       Supermodel requires specific files to be present in the $HOME directory of
+       the user running the emulator. To ensure these files are present, move the
+@@ -65,8 +66,23 @@ stdenv.mkDerivation {
+       Then the emulator can be started with:
+       <code>supermodel -game-xml-file=$out/share/supermodel/Config/Games.xml /path/to/romset</code>.
+     '';
+-    mainProgram = "supermodel";
++    homepage = "https://github.com/trzy/supermodel";
++    downloadPage = "https://github.com/trzy/Supermodel/releases";
++    changelog = "https://github.com/trzy/Supermodel/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      gpl3Plus
++
++      # Src/Pkgs/wglew.h
++      bsd3
++
++      # Src/Pkgs/imgui
++      mit
++
++      # Src/Pkgs/unzip.c
++      info-zip
++    ];
+     maintainers = with lib.maintainers; [ msanft ];
++    mainProgram = "supermodel";
+     platforms = lib.platforms.linux;
+   };
+-}
++})
