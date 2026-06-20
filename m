@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.danielsanmedium.dscodegpt: 3.22.1 -> 3.23.0
-Date: Sat, 20 Jun 2026 11:22:09 +0000
-Message-ID: <533588.patch.1d7a09ffe1f9@nixpkgs.nixlore.dev>
-In-Reply-To: <533588@nixpkgs.nixlore.dev>
-References: <533588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.multiple-cursors-nvim: init at 0.15
+Date: Sat, 20 Jun 2026 11:23:26 +0000
+Message-ID: <533569.r4537238239@nixpkgs.nixlore.dev>
+In-Reply-To: <533569@nixpkgs.nixlore.dev>
+References: <533569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533588/commits/1d7a09ffe1f9cd026bea1883bfc3de631c2de0fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533569#pullrequestreview-4537238239
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6c2dd8cac9d9..ae59bcddac54 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1174,8 +1174,8 @@ let
-         mktplcRef = {
-           publisher = "DanielSanMedium";
-           name = "dscodegpt";
--          version = "3.22.1";
--          hash = "sha256-ln9DcfjW0QO7V6hF+QNqy+V13hbjWwhsisrgZPrk1R4=";
-+          version = "3.23.0";
-+          hash = "sha256-bbyFdb/hGPV93RJecdx6uozJIOaKitBBhwlI04s50NU=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DanielSanMedium.dscodegpt/changelog";
+LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
