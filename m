@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-parser: 8.11.2 -> 8.11.4
-Date: Sat, 20 Jun 2026 07:33:32 +0000
-Message-ID: <533525.patch.7838f6a5c4b8@nixpkgs.nixlore.dev>
-In-Reply-To: <533525@nixpkgs.nixlore.dev>
-References: <533525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.11.1 -> 2.12.0
+Date: Sat, 20 Jun 2026 07:34:14 +0000
+Message-ID: <533503.c4756869033@nixpkgs.nixlore.dev>
+In-Reply-To: <533503@nixpkgs.nixlore.dev>
+References: <533503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533525/commits/7838f6a5c4b835dffad6692decdadedd6d6640e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533503#issuecomment-4756869033
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index e382d817ff66..8e5e146ac649 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-parser";
--  version = "8.11.2";
-+  version = "8.11.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-parser";
-     tag = finalAttrs.version;
--    hash = "sha256-wzC9tXhPuGtyD2pQ2hO4sfERNOH8+sCNvXUcrqqlEAM=";
-+    hash = "sha256-l2An1JQrDA8Sf0R3Xu0qp84fksUQu/3aPkwHGmfv6AY=";
-   };
- 
-   pythonRelaxDeps = [ "regex" ];
+I don't know what happened to gha but I can launch this version.
+https://github.com/user-attachments/assets/a6051443-69a2-4606-9741-f28d607880a0
