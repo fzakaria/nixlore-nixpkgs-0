@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
-Date: Sat, 20 Jun 2026 12:01:46 +0000
-Message-ID: <533577.c4757677801@nixpkgs.nixlore.dev>
-In-Reply-To: <533577@nixpkgs.nixlore.dev>
-References: <533577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siril: 1.4.2 -> 1.4.4
+Date: Sat, 20 Jun 2026 12:03:09 +0000
+Message-ID: <533593.r4537360834@nixpkgs.nixlore.dev>
+In-Reply-To: <533593@nixpkgs.nixlore.dev>
+References: <533593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533577#issuecomment-4757677801
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533593#pullrequestreview-4537360834
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please fix the Darwin builds ?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
