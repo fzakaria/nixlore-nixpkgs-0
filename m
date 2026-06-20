@@ -1,29 +1,65 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Thu, 18 Jun 2026 20:53:00 +0000
-Message-ID: <524127.rc3438827941@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3436333699@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3436333699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.social-auth-core: 4.8.5 -> 4.9.1
+Date: Sat, 20 Jun 2026 03:20:49 +0000
+Message-ID: <524371.c4756180002@nixpkgs.nixlore.dev>
+In-Reply-To: <524371@nixpkgs.nixlore.dev>
+References: <524371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3438827941
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524371#issuecomment-4756180002
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-> @@ -53,6 +123,61 @@ in
->            Ensures the named printer is the default CUPS printer / printer queue.
->          '';
->        };
-> +      ensureClasses = lib.mkOption {
-> +        description = ''
-> +          Will regularly ensure that the given CUPS classes are configured as declared. Any manual
-> +          overrides to the classes declared here will be overridden eventually. This configuration
+## `nixpkgs-review` result
 
->not sure this note is even needed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It would be reasonable to think that this
-would be an immutable configuration file if one did not know a lot
-about CUPS.
+Command: `nixpkgs-review pr 524371`
+Commit: `9a7ace2c9bf1defbcf2c7385cf6749dbbef130a4`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_4
+
+  :x: 4 packages failed to build:
+
+- python313Packages.djoser
+- python314Packages.djoser
+- umap
+- weblate
+
+  :white_check_mark: 28 packages built:
+
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python313Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python313Packages.netbox-bgp)
+- netboxPlugins.netbox-contract (python313Packages.netbox-contract)
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python313Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python313Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python313Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-napalm-plugin (python313Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python313Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python313Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python313Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python313Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-topology-views (python313Packages.netbox-topology-views)
+- peering-manager
+- python313Packages.social-auth-app-django
+- python313Packages.social-auth-core
+- python314Packages.netbox-bgp
+- python314Packages.netbox-documents
+- python314Packages.netbox-interface-synchronization
+- python314Packages.netbox-plugin-prometheus-sd
+- python314Packages.netbox-qrcode
+- python314Packages.netbox-reorder-rack
+- python314Packages.netbox-routing
+- python314Packages.social-auth-app-django
+- python314Packages.social-auth-core
