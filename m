@@ -1,17 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libjxl, jpegli: Fix file conflicts when installed together (proper split outputs)
-Date: Sat, 20 Jun 2026 10:21:47 +0000
-Message-ID: <533572.r4537034491@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 10:24:29 +0000
+Message-ID: <533572.c4757339847@nixpkgs.nixlore.dev>
 In-Reply-To: <533572@nixpkgs.nixlore.dev>
 References: <533572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533572#pullrequestreview-4537034491
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533572#issuecomment-4757339847
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1607 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> I think I will just split lib and bin out, and then remove the benchmark thing.
+
+@leiserfg Is that good though? That `benchmark_xl` tool seems to be useful at least or `libjxl`, e.g. [Ubuntu packages it](https://manpages.ubuntu.com/manpages/noble/man1/benchmark_xl.1.html). Would it be less useful for `jpegli`?
+
+In any case, I think `jpegli` also needs the `dev` output for correctness as mentioned in the commit message.
