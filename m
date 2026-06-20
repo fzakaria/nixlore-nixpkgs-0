@@ -1,17 +1,27 @@
 From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rofimoji: 6.7.0 -> 6.8.0
-Date: Sat, 20 Jun 2026 16:20:50 +0000
-Message-ID: <533649.r4538244908@nixpkgs.nixlore.dev>
-In-Reply-To: <533649@nixpkgs.nixlore.dev>
-References: <533649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: 1.6.4 -> 1.6.7, add `passthru.updateScript`
+Date: Sat, 20 Jun 2026 16:21:25 +0000
+Message-ID: <533650.c4758984263@nixpkgs.nixlore.dev>
+In-Reply-To: <533650@nixpkgs.nixlore.dev>
+References: <533650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533649#pullrequestreview-4538244908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533650#issuecomment-4758984263
 X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533650`
+Commit: `748b57ed93168db615c1e310b52364c4fd5bf18c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lubelogger
