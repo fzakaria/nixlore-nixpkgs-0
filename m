@@ -1,50 +1,33 @@
-From: "mmarx" <mmarx@users.noreply.github.com>
+From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mediawiki: fix warning for tablePrefix on non-mysql databases
-Date: Sat, 20 Jun 2026 15:42:03 +0000
-Message-ID: <533640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: fix warning for tablePrefix on non-mysql databases
+Date: Sat, 20 Jun 2026 15:42:04 +0000
+Message-ID: <533640.patch.62525d0ac3a6@nixpkgs.nixlore.dev>
+In-Reply-To: <533640@nixpkgs.nixlore.dev>
+References: <533640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533640/commits/62525d0ac3a6a921c1bf4630f415cd36a90381c1
 X-GitHub-Login: mmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The warning should trigger only when the database type is not `mysql`, but would currently trigger only if it is indeed `mysql`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The warning should trigger only when the database type is not `mysql`,
+but would currently trigger only if it is indeed `mysql`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533640
-base-commit: b4ce04e490f1c4ed8fd9837208effdfaa0b73e21
+ nixos/modules/services/web-apps/mediawiki.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index af1dbcd223a7..b5a3e69209a6 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -616,7 +616,7 @@ in
+       ++ lib.optional (cfg.database.type != "sqlite" && cfg.database.path != null) ''
+         The services.mediawiki.database.path option will be ignored because services.mediawiki.database.type is not "sqlite".
+       ''
+-      ++ lib.optional (cfg.database.type == "mysql" && cfg.database.tablePrefix != null) ''
++      ++ lib.optional (cfg.database.type != "mysql" && cfg.database.tablePrefix != null) ''
+         The services.mediawiki.database.tablePrefix option has no effect when the services.mediawiki.database.type is not "mysql".
+       '';
+ 
