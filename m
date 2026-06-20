@@ -1,19 +1,27 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] murale: init at 1.0.0
-Date: Sat, 20 Jun 2026 22:07:58 +0000
-Message-ID: <533687.c4760124687@nixpkgs.nixlore.dev>
-In-Reply-To: <533687@nixpkgs.nixlore.dev>
-References: <533687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-cycles-full: Init at 1.10.1.
+Date: Sat, 20 Jun 2026 22:08:50 +0000
+Message-ID: <533684.c4760126585@nixpkgs.nixlore.dev>
+In-Reply-To: <533684@nixpkgs.nixlore.dev>
+References: <533684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533687#issuecomment-4760124687
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533684#issuecomment-4760126585
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think that one of those options could work better for the time being until the package is more established?
+## `nixpkgs-review` result
 
-I guess I can close this and reopen it when it is
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for your time
+Command: `nixpkgs-review pr 533684`
+Commit: `64c0f3e7a2dcb50290672d74f64f6a2d11a28bd7`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tidal-cycles
