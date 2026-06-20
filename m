@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update BastianAsmussen's keys
-Date: Sat, 20 Jun 2026 23:32:42 +0000
-Message-ID: <530634.merged.1781998362@nixpkgs.nixlore.dev>
-In-Reply-To: <530634@nixpkgs.nixlore.dev>
-References: <530634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci/treefmt: use wrapper from `pkgs.treefmt`
+Date: Sat, 20 Jun 2026 23:34:56 +0000
+Message-ID: <530947.merged.1781998496@nixpkgs.nixlore.dev>
+In-Reply-To: <530947@nixpkgs.nixlore.dev>
+References: <530947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530634
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530947
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed04efcaf574852a4af49d7a159715390938a81.
+Merged into master as 1e139e69d0ca043fefbb89c847f5a0a4c49aaefb.
