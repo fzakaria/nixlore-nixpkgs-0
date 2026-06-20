@@ -1,50 +1,36 @@
-From: "zwang20" <zwang20@users.noreply.github.com>
+From: "Michael Wang" <michael_wzq@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libultrahdr: fix tests on big-endian
-Date: Sat, 20 Jun 2026 08:16:50 +0000
-Message-ID: <533532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libultrahdr: fix tests on big-endian https://github.com/google/libultrahdr/pull/396
+Date: Sat, 20 Jun 2026 08:16:51 +0000
+Message-ID: <533532.patch.3e9bff598722@nixpkgs.nixlore.dev>
+In-Reply-To: <533532@nixpkgs.nixlore.dev>
+References: <533532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533532/commits/3e9bff598722bf87993fd9aebdd230418c913d50
 X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request fixes tests on big-endian by incorporating the upstream commit in https://github.com/google/libultrahdr/pull/396, as requested by @OPNA2608 on #533168
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [X] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533532
-base-commit: 40211d0f32aece6d7454a93f4a66147d19f04721
+ pkgs/by-name/li/libultrahdr/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/li/libultrahdr/package.nix b/pkgs/by-name/li/libultrahdr/package.nix
+index c3ef856b8fbf..aa5a3e16eb8c 100644
+--- a/pkgs/by-name/li/libultrahdr/package.nix
++++ b/pkgs/by-name/li/libultrahdr/package.nix
+@@ -40,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
+     (replaceVars ./gtest.patch {
+       GTEST_INCLUDE_DIRS = "${lib.getDev gtest}/include";
+     })
++
++    # fix tests on big-endian
++    # https://github.com/google/libultrahdr/pull/396
++    (fetchpatch {
++      url = "https://github.com/google/libultrahdr/commit/13a058f452d846e43d4691f6885eeeaa8b0ea8d0.patch";
++      hash = "sha256-2ZVvBMz8wQLEThuXdRJbbx5m2ouRZpxVWoH88RLmit4=";
++    })
+   ];
+ 
+   # CMake incorrect absolute include/lib paths: https://github.com/NixOS/nixpkgs/issues/144170
