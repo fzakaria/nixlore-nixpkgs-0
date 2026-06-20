@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-chewing: 5.1.11 -> 5.1.12
-Date: Sat, 20 Jun 2026 16:34:38 +0000
-Message-ID: <533612.c4759043836@nixpkgs.nixlore.dev>
-In-Reply-To: <533612@nixpkgs.nixlore.dev>
-References: <533612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lubelogger: 1.6.4 -> 1.6.7, add `passthru.updateScript`
+Date: Sat, 20 Jun 2026 16:36:03 +0000
+Message-ID: <533650.c4759050126@nixpkgs.nixlore.dev>
+In-Reply-To: <533650@nixpkgs.nixlore.dev>
+References: <533650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533612#issuecomment-4759043836
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533650#issuecomment-4759050126
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xrelkd wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: xrelkd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: xrelkd is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 533650`
+Commit: `5bd4731d62d2a52027475c75488bc1743fc22973`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lubelogger
