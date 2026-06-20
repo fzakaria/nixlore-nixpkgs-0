@@ -1,28 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lubelogger: add listenAddress option
-Date: Sat, 20 Jun 2026 17:51:01 +0000
-Message-ID: <532599.c4759384706@nixpkgs.nixlore.dev>
-In-Reply-To: <532599@nixpkgs.nixlore.dev>
-References: <532599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncro: init at 2.4.0; init module
+Date: Sat, 20 Jun 2026 20:02:00 +0000
+Message-ID: <533027.rc3447424075@nixpkgs.nixlore.dev>
+In-Reply-To: <533027.patch.bb8b5148f12c@nixpkgs.nixlore.dev>
+References: <533027@nixpkgs.nixlore.dev> <533027.patch.bb8b5148f12c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532599#issuecomment-4759384706
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533027#discussion_r3447424075
+X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lyndeno wants to merge this PR.
+> diff --git a/pkgs/by-name/nc/ncro/package.nix b/pkgs/by-name/nc/ncro/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +
+> +  env = {
+> +    # reqwest (rustls) needs a CA bundle to construct a TLS client, even in
+> +    # tests that never make network requests.
+> +    SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +
+> +    # Link nixpkgs c libs, no vendored copies.
+> +    OPENSSL_NO_VENDOR = 1;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Lyndeno is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+I feel like this should not be necessary. As per https://lib.rs/crates/openssl, this only has an effect when the `vendored` feature is in use, which I hope it is not. If it is, we should fix that upstream IMO.
