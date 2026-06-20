@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vacuum-tube: 1.7.2 -> 1.7.3
-Date: Sat, 20 Jun 2026 03:04:49 +0000
-Message-ID: <533489.patch.8b985bb83a07@nixpkgs.nixlore.dev>
-In-Reply-To: <533489@nixpkgs.nixlore.dev>
-References: <533489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Katifetch init
+Date: Sat, 20 Jun 2026 03:06:51 +0000
+Message-ID: <533468.c4756148137@nixpkgs.nixlore.dev>
+In-Reply-To: <533468@nixpkgs.nixlore.dev>
+References: <533468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533489/commits/8b985bb83a07d597dabbe90a812eedd379faf7e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533468#issuecomment-4756148137
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vacuum-tube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hello! Package does not meet [Nixpkgs guidelines](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package). I recommend adding the package to your NUR, or adding a `default.nix` file to the upstream repo (or both!). Once your package has grow a community around it in the future, we can reevaluate then. Thanks!
 
-diff --git a/pkgs/by-name/va/vacuum-tube/package.nix b/pkgs/by-name/va/vacuum-tube/package.nix
-index e158a71c9de2..f88f17919e8c 100644
---- a/pkgs/by-name/va/vacuum-tube/package.nix
-+++ b/pkgs/by-name/va/vacuum-tube/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "vacuum-tube";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "shy1132";
-     repo = "VacuumTube";
-     tag = "v${version}";
--    hash = "sha256-WSK0SKgT7CZ+7ibTCpMw6LUVvis7/Iqfyzi8sWclYDM=";
-+    hash = "sha256-SHCfg8DVhhGwWR0qHzm3zKxsXPycRSJg5LDPTNKMiOY=";
-   };
- 
--  npmDepsHash = "sha256-jnWsxMxMTA+tsPSRJIQa/iJWWrLTWlWsVfAz8okRDhk=";
-+  npmDepsHash = "sha256-IE8P7RblF6tpjQX4PrH2p4OnVq2MLwi+/7JzAcI9NvY=";
-   makeCacheWritable = true;
- 
-   env = {
+I also personally think merging packages that are maintained upstream by the nixpkgs maintainer should have a much higher burden then normal packages, as they effectively allow you to push whatever you want to Nixpkgs without anyone else's approval (after the first merge).
