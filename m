@@ -1,38 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edopro: Add libdecor for window decorations in Wayland mode
-Date: Sat, 20 Jun 2026 14:02:18 +0000
-Message-ID: <533623.patch.ed4dd6d68442@nixpkgs.nixlore.dev>
-In-Reply-To: <533623@nixpkgs.nixlore.dev>
-References: <533623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: fix wayland when NIXOS_OZONE_WL is set
+Date: Sat, 20 Jun 2026 14:04:02 +0000
+Message-ID: <533561.merged.1781964242@nixpkgs.nixlore.dev>
+In-Reply-To: <533561@nixpkgs.nixlore.dev>
+References: <533561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533623/commits/ed4dd6d6844261e99ae071677e5bf77ab96c463a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533561
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edopro/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/ed/edopro/package.nix b/pkgs/by-name/ed/edopro/package.nix
-index b1cbf4532474..d3970d5dea77 100644
---- a/pkgs/by-name/ed/edopro/package.nix
-+++ b/pkgs/by-name/ed/edopro/package.nix
-@@ -19,6 +19,7 @@
-   freetype,
-   irrlicht,
-   libevent,
-+  libdecor,
-   libgit2,
-   libGL,
-   libGLU,
-@@ -276,6 +277,7 @@ let
-         --prefix PATH : ${lib.makeBinPath [ mono ]} \
-         --prefix LD_LIBRARY_PATH : ${
-           lib.makeLibraryPath [
-+            libdecor
-             libGL
-             libx11
-             libxkbcommon
+Merged into master as 66d408e32914b9f0998d8b31b25cb1384d1bea00.
