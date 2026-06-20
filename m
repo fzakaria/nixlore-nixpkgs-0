@@ -1,50 +1,58 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mock: switch to pyproject
-Date: Sat, 20 Jun 2026 08:47:06 +0000
-Message-ID: <533542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mock: switch to pyproject
+Date: Sat, 20 Jun 2026 08:47:07 +0000
+Message-ID: <533542.patch.e197a90da72d@nixpkgs.nixlore.dev>
+In-Reply-To: <533542@nixpkgs.nixlore.dev>
+References: <533542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533542/commits/e197a90da72ddba320fbbbdddbd202e674a7d9a1
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533542
-base-commit: 40211d0f32aece6d7454a93f4a66147d19f04721
+ pkgs/development/python-modules/mock/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mock/default.nix b/pkgs/development/python-modules/mock/default.nix
+index 23aff9befea6..9cf7a46fc8ea 100644
+--- a/pkgs/development/python-modules/mock/default.nix
++++ b/pkgs/development/python-modules/mock/default.nix
+@@ -3,18 +3,21 @@
+   buildPythonPackage,
+   fetchPypi,
+   pytestCheckHook,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "mock";
+   version = "5.2.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-TkYOgYYptLFz8y0IvzDTr4Ejr7uOBLtXB6H9R5nlA/A=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "mock" ];
+@@ -22,8 +25,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Rolling backport of unittest.mock for all Pythons";
+     homepage = "https://github.com/testing-cabal/mock";
+-    changelog = "https://github.com/testing-cabal/mock/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/testing-cabal/mock/blob/${finalAttrs.version}/CHANGELOG.rst";
+     license = lib.licenses.bsd2;
+     maintainers = [ ];
+   };
+-}
++})
