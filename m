@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tests.{trivial-builders.symlinkJoin,replaceVars}: fix group mismatches
-Date: Sat, 20 Jun 2026 20:49:20 +0000
-Message-ID: <531709.c4759949810@nixpkgs.nixlore.dev>
-In-Reply-To: <531709@nixpkgs.nixlore.dev>
-References: <531709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backintime-common: modernize
+Date: Sat, 20 Jun 2026 20:54:27 +0000
+Message-ID: <531716.r4538813039@nixpkgs.nixlore.dev>
+In-Reply-To: <531716@nixpkgs.nixlore.dev>
+References: <531716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531709#issuecomment-4759949810
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531716#pullrequestreview-4538813039
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533733
+Approved.
+
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>
