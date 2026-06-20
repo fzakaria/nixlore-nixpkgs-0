@@ -1,54 +1,243 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "crertel" <chris@kedagital.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tidal-cycles-full: Init at 1.10.1.
-Date: Sat, 20 Jun 2026 19:05:36 +0000
-Message-ID: <533684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tidal-cycles-full: Init at 1.10.1
+Date: Sat, 20 Jun 2026 19:05:37 +0000
+Message-ID: <533684.patch.e2cba5309816@nixpkgs.nixlore.dev>
+In-Reply-To: <533684@nixpkgs.nixlore.dev>
+References: <533684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533684/commits/e2cba53098169636a5a726cb9fb17ad15edb176a
 X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an attempt at packaging TidalCycles per [a discourse thread](https://discourse.nixos.org/t/package-request-tidalcycles/78396/4).
-
-## Things done
-
-Generated a module that mostly works, but I'm not sure it's the right path forward just yet. More in comments.
-
-Need to get that sorted out I finished updating the release notes.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-5.5 xhigh)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533684
-base-commit: e96d96376b17a27b83a184c8c481c13c98db7961
+ pkgs/by-name/ti/tidal-cycles-full/package.nix | 217 ++++++++++++++++++
+ 1 file changed, 217 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tidal-cycles-full/package.nix
+
+diff --git a/pkgs/by-name/ti/tidal-cycles-full/package.nix b/pkgs/by-name/ti/tidal-cycles-full/package.nix
+new file mode 100644
+index 000000000000..d27be6cb5138
+--- /dev/null
++++ b/pkgs/by-name/ti/tidal-cycles-full/package.nix
+@@ -0,0 +1,217 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  haskellPackages,
++  supercollider-with-sc3-plugins,
++  symlinkJoin,
++  writeShellApplication,
++  writeText,
++}:
++
++let
++  version = haskellPackages.tidal.version;
++
++  ghcWithTidal = haskellPackages.ghcWithPackages (haskellPackages': [
++    haskellPackages'.tidal
++  ]);
++
++  tidalBoot = stdenvNoCC.mkDerivation {
++    pname = "tidal-cycles-boot";
++    inherit version;
++    src = haskellPackages.tidal.src;
++
++    dontConfigure = true;
++    dontBuild = true;
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm644 BootTidal.hs "$out/share/tidal-cycles/BootTidal.hs"
++
++      runHook postInstall
++    '';
++  };
++
++  mkQuark =
++    {
++      pname,
++      version,
++      quarkName,
++      src,
++      dependencies ? [ ],
++    }:
++    stdenvNoCC.mkDerivation {
++      inherit pname version src;
++
++      dontConfigure = true;
++      dontBuild = true;
++
++      installPhase =
++        let
++          linkDependencies = lib.concatMapStringsSep "\n" (dependency: ''
++            ln -s ${dependency}/quark/* "$out/quark/"
++          '') dependencies;
++        in
++        ''
++          runHook preInstall
++
++          mkdir -p "$out/quark/${quarkName}"
++          cp -R ./. "$out/quark/${quarkName}/"
++          ${linkDependencies}
++
++          printf '%s\n' \
++            'Quarks.clear;' \
++            "Quarks.install(\"$out\");" \
++            'thisProcess.recompile();' \
++            > "$out/install.scd"
++
++          printf '%s\n' \
++            'includePaths:' \
++            "  - $out/quark" \
++            'excludePaths:' \
++            '  []' \
++            'postInlineWarnings: false' \
++            'excludeDefaultPaths: false' \
++            > "$out/sclang_conf.yaml"
++
++          runHook postInstall
++        '';
++    };
++
++  dirt-samples = mkQuark {
++    pname = "dirt-samples";
++    version = "unstable-2023-10-27";
++    quarkName = "Dirt-Samples";
++    src = fetchFromGitHub {
++      owner = "tidalcycles";
++      repo = "dirt-samples";
++      rev = "9a6dff8f9ec3cd55b287290cf04e01afa6b8f532";
++      hash = "sha256-Mp8qBpsOvW9Zguv95Kv7EU6S3ICaF2aO02Wz6xGURtE=";
++    };
++  };
++
++  vowel = mkQuark {
++    pname = "vowel";
++    version = "unstable-2022-01-04";
++    quarkName = "Vowel";
++    src = fetchFromGitHub {
++      owner = "supercollider-quarks";
++      repo = "vowel";
++      rev = "ab59caa870201ecf2604b3efdd2196e21a8b5446";
++      hash = "sha256-zfF6cvAGDNYWYsE8dOIo38b+dIymd17Pexg0HiPFbxM=";
++    };
++  };
++
++  superdirt = mkQuark {
++    pname = "superdirt";
++    version = "unstable-2023-10-15";
++    quarkName = "SuperDirt";
++    src = fetchFromGitHub {
++      owner = "musikinformatik";
++      repo = "superdirt";
++      rev = "c7f32998572984705d340e7c1b9ed9ad998a39b6";
++      hash = "sha256-9qU9CHYAXbN1IE3xXDqGipuroifVaSVXj3c/cDfwM80=";
++    };
++    dependencies = [
++      dirt-samples
++      vowel
++    ];
++  };
++
++  superdirtStartSc = writeText "superdirt-start.sc" "SuperDirt.start;";
++
++  tidalCycles = writeShellApplication {
++    name = "tidal-cycles";
++    runtimeInputs = [ ghcWithTidal ];
++    text = ''
++      exec ghci -ghci-script "${tidalBoot}/share/tidal-cycles/BootTidal.hs" "$@"
++    '';
++  };
++
++  sclangWithSuperDirt = writeShellApplication {
++    name = "sclang-with-superdirt";
++    runtimeInputs = [ supercollider-with-sc3-plugins ];
++    text = ''
++      exec sclang -l "${superdirt}/sclang_conf.yaml" "$@"
++    '';
++  };
++
++  superdirtStart = writeShellApplication {
++    name = "superdirt-start";
++    text = ''
++      start_script="''${1:-${superdirtStartSc}}"
++
++      if [[ "$start_script" == "-h" || "$start_script" == "--help" ]]; then
++        echo "Usage: superdirt-start [script]"
++        echo
++        echo "Start SuperDirt, optionally running a custom start script."
++        echo
++        echo "Options:"
++        echo "  -h --help    Show this screen."
++        exit 0
++      fi
++
++      if [[ ! -e "$start_script" ]]; then
++        echo "The script \"$start_script\" does not exist, aborting." >&2
++        exit 1
++      fi
++
++      exec ${sclangWithSuperDirt}/bin/sclang-with-superdirt "$start_script"
++    '';
++  };
++
++  superdirtInstall = writeShellApplication {
++    name = "superdirt-install";
++    runtimeInputs = [ supercollider-with-sc3-plugins ];
++    text = ''
++      exec sclang "${superdirt}/install.scd"
++    '';
++  };
++in
++symlinkJoin {
++  pname = "tidal-cycles-full";
++  inherit version;
++
++  paths = [
++    tidalCycles
++    sclangWithSuperDirt
++    superdirtStart
++    superdirtInstall
++    supercollider-with-sc3-plugins
++  ];
++
++  passthru = {
++    inherit
++      dirt-samples
++      ghcWithTidal
++      superdirt
++      superdirtStartSc
++      tidalBoot
++      vowel
++      ;
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "TidalCycles live-coding environment with SuperDirt";
++    longDescription = ''
++      This package provides the TidalCycles live-coding environment and
++      SuperDirt setup helpers. It installs the `tidal-cycles`,
++      `sclang-with-superdirt`, `superdirt-start`, and `superdirt-install`
++      commands, and also makes the wrapped SuperCollider programs from
++      `supercollider-with-sc3-plugins` available.
++    '';
++    homepage = "https://tidalcycles.org/";
++    license = with lib.licenses; [
++      gpl2Only
++      gpl3Only
++      gpl3Plus
++    ];
++    mainProgram = "tidal-cycles";
++    maintainers = with lib.maintainers; [ crertel ];
++    platforms = lib.platforms.linux;
++  };
++}
