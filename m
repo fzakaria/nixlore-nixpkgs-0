@@ -1,70 +1,99 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "25pwn" <25pwn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] goredo: 2.6.0 -> 2.10.0, modernize, update homepage and source URL
-Date: Sat, 20 Jun 2026 09:29:35 +0000
-Message-ID: <527897.c4757165388@nixpkgs.nixlore.dev>
-In-Reply-To: <527897@nixpkgs.nixlore.dev>
-References: <527897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.jax: 0.10.0 -> 0.10.2
+Date: Sat, 20 Jun 2026 09:40:54 +0000
+Message-ID: <527987.c4757197801@nixpkgs.nixlore.dev>
+In-Reply-To: <527987@nixpkgs.nixlore.dev>
+References: <527987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527897#issuecomment-4757165388
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527987#issuecomment-4757197801
+X-GitHub-Login: 25pwn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and I can't upgrade it to 2.9.2 either, since `t/goredo-executable-rel.t` fails for some reason that even `set -x` doesn't show:
+`etils` should also be updated, also with an upstream patch to make it compatible with newer jax. Here's the override I've been using. If you give me access i can add a fix myself.
 
-```sh
-+ test_description='Check that relative executable target through symlink is run'
-+ . /nix/store/2s2psx0icqjddil1k99ry0ipp70di38i-sharness-1.2.0/share/sharness/sharness.sh
-+ test -n
-+ ARGZERO=./goredo-executable-rel.t
-+ SHARNESS_VERSION=1.2.0
-+ export SHARNESS_VERSION
-+ : t
-+ export SHARNESS_TEST_EXTENSION
-+ dirname ./goredo-executable-rel.t
-+ : .
-+ cd .
-+ pwd
-+ SHARNESS_TEST_DIRECTORY=/build/goredo-2.9.2/t
-+ export SHARNESS_TEST_DIRECTORY
-+ : /nix/store/2s2psx0icqjddil1k99ry0ipp70di38i-sharness-1.2.0/share/sharness
-+ export SHARNESS_TEST_SRCDIR
-+ : /build/goredo-2.9.2/t
-+ export SHARNESS_TEST_OUTDIR
-+ '[' -z  ]
-+ SHARNESS_ORIG_TERM=xterm-256color
-+ export SHARNESS_ORIG_TERM
-+ : /bin/sh
-+ export SHELL_PATH
-+ LANG=C
-+ LC_ALL=C
-+ PAGER=cat
-+ TZ=UTC
-+ EDITOR=:
-+ export LANG LC_ALL PAGER TZ EDITOR
-+ unset VISUAL CDPATH GREP_OPTIONS
-+ '[' xxterm-256color '!=' xdumb ]
-+ '[' -t 1 ]
-+ test 0 -ne 0
-+ test -n
-+ :
-+ export test_untraceable
-+ test -n
-+ test -n
-+ TERM=dumb
-+ export TERM
-+ test -n 'Check that relative executable target through symlink is run'
-+ test  '=' t
-+ exec
-+ exec
-+ test  '=' t
-+ test  '=' t
-+ exec
-+ BASH_XTRACEFD=4
-^M./goredo-executable-rel.t .............. 1/?
-not ok 1 - succeeds
-^M                                              ^M./goredo-executable-rel.t .............. Dubious, test returned 1 (wstat 256, 0x100)
-Failed 1/1 subtests
+```nix
+{
+  lib,
+  etils,
+  fetchFromGitHub,
+  fetchpatch,
+  # fiddle,
+  torch,
+  optree,
+  tensorflow-datasets,
+  pydantic,
+
+  ffmpeg,
+}:
+etils.overridePythonAttrs (
+  final: prev: {
+    version = "1.14.0";
+    src = fetchFromGitHub {
+      owner = "google";
+      repo = "etils";
+      tag = "v${final.version}";
+      hash = "sha256-gjWA+y1dXihmOBzCxfgUZJLvtSHzpRLQIhNxzk+y11M=";
+    };
+
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/google/etils/commit/de6d7b24cece82cd49ccf1d8a5558001dcf01830.patch";
+        hash = "sha256-DBGYuIbuzB0GM3QVcBG/IoMfYOZvI8W+3zf5dHiGDIo=";
+      })
+    ];
+
+    postPatch = ''
+      # unused import, `fiddle` has not been added yet
+      substituteInPlace etils/epy/text_utils_test.py \
+        --replace-fail "import fiddle as fdl" ""
+    '';
+
+    doCheck = true;
+    nativeCheckInputs = lib.unique (
+      (prev.nativeCheckInputs or [ ])
+      ++ [
+        # fiddle
+        torch
+        optree
+        tensorflow-datasets
+        pydantic
+
+        ffmpeg
+      ]
+    );
+    disabledTests = lib.unique (
+      (prev.disabledTests or [ ])
+      ++ [
+        # attempts to access network
+        "test_public_access"
+      ]
+    );
+  }
+)
+```
+
+edit: the `checkPhase`-related overrides should probably be dropped, they require some more invasive patches that don't belong in nixpkgs. This is the hack I'm using in my overlay for reference.
+
+```nix
+  etils = final.callPackage ./etils.nix {
+    inherit (prev) etils;
+    # `tensorflow-datasets.dependencies` includes `etils`
+    # therefore `tensorflow-datasets` in `etils.nativeCheckInputs` results in infinite recursion
+    tensorflow-datasets =
+      (prev.python.override {
+        packageOverrides = _self: super: {
+          etils = prev.etils;
+          tensorflow-datasets = super.tensorflow-datasets.overridePythonAttrs (_: {
+            doCheck = false;
+            nativeCheckInputs = [ ];
+            disabledTests = [ ];
+            disabledTestPaths = [ ];
+            pythonImportsCheck = [ ];
+          });
+        };
+      }).pkgs.tensorflow-datasets;
+  };
 ```
