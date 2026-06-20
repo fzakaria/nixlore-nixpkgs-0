@@ -1,31 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libjxl/jpegli: File conflict for 'benchmark_xl'
-Date: Sat, 20 Jun 2026 01:18:51 +0000
-Message-ID: <533459.c4755844148@nixpkgs.nixlore.dev>
-In-Reply-To: <533459@nixpkgs.nixlore.dev>
-References: <533459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.py7zr: 1.1.0 -> 1.1.3
+Date: Sat, 20 Jun 2026 01:19:22 +0000
+Message-ID: <533471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533459#issuecomment-4755844148
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked into this shortly, trying to fix it by making a `benchmark` build output for `benchmark_xl` for each package, but having done that, it surfaces the next similar error:
+Bot-based backport to `release-26.05`, triggered by a label in #533285.
 
-```
-pkgs.buildEnv error: two given paths contain a conflicting subpath:
-  `/nix/store/blbb95jznq5bmksnn4r9434ah7gb2z4p-jpegli-0-unstable-2026-04-30/lib/libjxl_cms.so' and
-  `/nix/store/q1m3cyr7h0hk06h7cxbfpl2dc2j0k786-libjxl-0.11.2/lib/libjxl_cms.so'
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Looks like both packages also install shared libraries:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```
-lib/libjxl_cms.so
-lib/libjxl_threads.so
-lib/libjxl_extras_codec.a
-```
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Maybe a `lib`+`bin` output split can fix that?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533471
+base-commit: b6fa34475451ca5f9238f27bb69e70dcbea5755e
