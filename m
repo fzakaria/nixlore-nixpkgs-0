@@ -1,21 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ly: Not possibe to define custom commands or labels
-Date: Sat, 20 Jun 2026 01:25:05 +0000
-Message-ID: <533271.c4755876946@nixpkgs.nixlore.dev>
-In-Reply-To: <533271@nixpkgs.nixlore.dev>
-References: <533271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.100.0 -> 1.101.0
+Date: Sat, 20 Jun 2026 01:32:13 +0000
+Message-ID: <533383.merged.1781919133@nixpkgs.nixlore.dev>
+In-Reply-To: <533383@nixpkgs.nixlore.dev>
+References: <533383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533271#issuecomment-4755876946
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533383
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Right, labels and custom sections aren't supported in nixos module. When
-the module is created, there is no a such feature.
-
-We should add a new option for labals or rewrite the settings for ini config.
-
-PR is welcome.
+Merged into master as 0afdcc59e4fe6cfa869ac770ea89e5f6a5101e03.
