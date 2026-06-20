@@ -1,28 +1,16 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Sat, 20 Jun 2026 13:00:07 +0000
-Message-ID: <532123.c4757999020@nixpkgs.nixlore.dev>
-In-Reply-To: <532123@nixpkgs.nixlore.dev>
-References: <532123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cp2k: 2025.2 -> 2026.1, update tblite, multicharge, dftd4, jonquil
+Date: Sat, 20 Jun 2026 13:07:17 +0000
+Message-ID: <532430.c4758049993@nixpkgs.nixlore.dev>
+In-Reply-To: <532430@nixpkgs.nixlore.dev>
+References: <532430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4757999020
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532430#issuecomment-4758049993
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532123`
-Commit: `00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- codex
-- t3code
+Thanks @sheepforce and @markuskowa for your help on this!
+#530405 should now be ready
