@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zix: 0.6.2 -> 0.8.2, adopt, modernize
-Date: Sat, 20 Jun 2026 02:21:36 +0000
-Message-ID: <533482.closed.1781922096@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 02:21:37 +0000
+Message-ID: <533482.reopened.1781922097@nixpkgs.nixlore.dev>
 In-Reply-To: <533482@nixpkgs.nixlore.dev>
 References: <533482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
