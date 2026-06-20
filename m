@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: properly tokenize udev rule
-Date: Sat, 20 Jun 2026 18:20:11 +0000
-Message-ID: <533673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: properly tokenize udev rule
+Date: Sat, 20 Jun 2026 18:20:12 +0000
+Message-ID: <533673.patch.be9a0ac9924a@nixpkgs.nixlore.dev>
+In-Reply-To: <533673@nixpkgs.nixlore.dev>
+References: <533673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533673/commits/be9a0ac9924a5c4f116f7f4bc18be335664272e9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 When running a container test the udev linter complains, that tokens
 should be separate by a comma followed by a space.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533673
-base-commit: 85881708dc24c0936202cc95aebd1d243fba7eb2
+ nixos/lib/testing/network.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
+index 570b854d8e28..86d65faf21ad 100644
+--- a/nixos/lib/testing/network.nix
++++ b/nixos/lib/testing/network.nix
+@@ -135,8 +135,13 @@ let
+       );
+       udevRules = map (
+         interface:
+-        # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
+-        ''SUBSYSTEM=="net",ACTION=="add",ATTR{address}=="${toLower (qemu-common.qemuNicMac interface.vlan config.virtualisation.test.nodeNumber)}",NAME="${interface.name}"''
++        lib.concatStringsSep ", " [
++          ''SUBSYSTEM=="net"''
++          ''ACTION=="add"''
++          # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
++          ''ATTR{address}=="${toLower (qemu-common.qemuNicMac interface.vlan config.virtualisation.test.nodeNumber)}"''
++          ''NAME="${interface.name}"''
++        ]
+       ) interfaces;
+     in
+     {
