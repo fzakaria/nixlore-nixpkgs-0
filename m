@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-25.11] diffoscope: fix hdf5 tools on Darwin
-Date: Sat, 20 Jun 2026 20:21:45 +0000
-Message-ID: <533718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: fix hdf5 tools on Darwin
+Date: Sat, 20 Jun 2026 20:21:46 +0000
+Message-ID: <533718.patch.edc2e8030d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <533718@nixpkgs.nixlore.dev>
+References: <533718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533718/commits/edc2e8030d1e8c67f3547f8c594d31532abe0a1a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-25.11`, triggered by a label in #530669.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e1a5823f8d0660480d6a90fa83fabffe0beb0eae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533718
-base-commit: 30c94409fc219a666f280f03df22f219a23472f7
+ pkgs/by-name/di/diffoscope/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index 48613d736d09..a20ad24db751 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -271,6 +271,20 @@ python.pkgs.buildPythonApplication rec {
+     "-vv"
+   ];
+ 
++  preCheck = lib.optionalString (enableBloat && stdenv.hostPlatform.isDarwin) ''
++    # h5dump is in hdf5's bin output, but its dylibs are in the out output.
++    export DYLD_LIBRARY_PATH="${lib.makeLibraryPath [ hdf5 ]}''${DYLD_LIBRARY_PATH:+:''${DYLD_LIBRARY_PATH}}"
++  '';
++
++  makeWrapperArgs = lib.optionals enableBloat (
++    [
++      "--prefix PATH : ${lib.makeBinPath [ hdf5 ]}"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ hdf5 ]}"
++    ]
++  );
++
+   postInstall = ''
+     make -C doc
+     installManPage doc/diffoscope.1
