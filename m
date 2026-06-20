@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] eom: Support avif, heif, jxl, webp
-Date: Sat, 20 Jun 2026 15:33:19 +0000
-Message-ID: <533638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eom: Support avif, heif, jxl, webp
+Date: Sat, 20 Jun 2026 15:33:20 +0000
+Message-ID: <533638.patch.75f5397fcf50@nixpkgs.nixlore.dev>
+In-Reply-To: <533638@nixpkgs.nixlore.dev>
+References: <533638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533638/commits/75f5397fcf5039a0dc7d74e1c2c734b41a4d3097
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533230.
+See Nixpkgs issue 532493.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 476dd31c109c6663e04121b44862dbde0c3ee661)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533638
-base-commit: 9b669c06e9fd21ea66bdbe8d29f6150eb4570c59
+ pkgs/by-name/eo/eom/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/by-name/eo/eom/package.nix b/pkgs/by-name/eo/eom/package.nix
+index e8d86ae5898c..b69466468406 100644
+--- a/pkgs/by-name/eo/eom/package.nix
++++ b/pkgs/by-name/eo/eom/package.nix
+@@ -23,6 +23,11 @@
+   wrapGAppsHook3,
+   yelp-tools,
+   gitUpdater,
++  gnome,
++  libavif,
++  libheif,
++  libjxl,
++  webp-pixbuf-loader,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -64,6 +69,21 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    # In postInstall to run before gappsWrapperArgsHook.
++    export GDK_PIXBUF_MODULE_FILE="${
++      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++        extraLoaders = [
++          libavif
++          libheif.lib
++          libjxl
++          librsvg
++          webp-pixbuf-loader
++        ];
++      }
++    }"
++  '';
++
+   passthru.updateScript = gitUpdater {
+     odd-unstable = true;
+     rev-prefix = "v";
