@@ -1,37 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
-Date: Sat, 20 Jun 2026 08:52:23 +0000
-Message-ID: <533537.c4757056581@nixpkgs.nixlore.dev>
-In-Reply-To: <533537@nixpkgs.nixlore.dev>
-References: <533537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jack-client: init at 0.5.5
+Date: Sat, 20 Jun 2026 08:53:16 +0000
+Message-ID: <533115.rc3445715444@nixpkgs.nixlore.dev>
+In-Reply-To: <533115.patch.78cde7e5e28f@nixpkgs.nixlore.dev>
+References: <533115@nixpkgs.nixlore.dev> <533115.patch.78cde7e5e28f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533537#issuecomment-4757056581
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533115#discussion_r3445715444
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  LIBJACK2 = "${lib.getLib libjack2}/lib/libjack${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/jack.py \
+> +      --replace-fail "_find_library('libjack64')" "''${LIBJACK2@Q}" \
+> +      --replace-fail "_find_library('libjack')" "''${LIBJACK2@Q}" \
+> +      --replace-fail "_find_library('jack')" "''${LIBJACK2@Q}"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+      --replace-fail "_find_library('libjack64')" "'$LIBJACK2'" \
+      --replace-fail "_find_library('libjack')" "'$LIBJACK2'" \
+      --replace-fail "_find_library('jack')" "'$LIBJACK2'"
+```
 
-Command: `nixpkgs-review pr 533537`
-Commit: `94f511cf5151042b1c4c20996560ea96a72e0a28`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-appstream
-- python313Packages.mypy-boto3-connect
-- python313Packages.mypy-boto3-glue
-- python313Packages.mypy-boto3-opensearch
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-appstream
-- python314Packages.mypy-boto3-connect
-- python314Packages.mypy-boto3-glue
-- python314Packages.mypy-boto3-opensearch
+Maybe a bit simpler. I don't think we need bash escaping here.
