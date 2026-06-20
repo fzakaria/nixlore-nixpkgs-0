@@ -1,15 +1,22 @@
-From: "levyguillaume" <levyguillaume@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.joserfc: 1.6.1 -> 1.6.9
-Date: Sat, 20 Jun 2026 17:09:52 +0000
-Message-ID: <517993.c4759213270@nixpkgs.nixlore.dev>
-In-Reply-To: <517993@nixpkgs.nixlore.dev>
-References: <517993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
+Date: Sat, 20 Jun 2026 17:09:53 +0000
+Message-ID: <517626.rc3447077083@nixpkgs.nixlore.dev>
+In-Reply-To: <517626.patch.a88f61cda9c8@nixpkgs.nixlore.dev>
+References: <517626@nixpkgs.nixlore.dev> <517626.patch.a88f61cda9c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517993#issuecomment-4759213270
-X-GitHub-Login: levyguillaume
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#discussion_r3447077083
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the commit message has been updated as per your request, too. There's no real changelog for joserfc, only a raw diff.
+> diff --git a/pkgs/by-name/hu/hunk/package.nix b/pkgs/by-name/hu/hunk/package.nix
+
+```suggestion
+  dontFixup = true;
+  dontStrip = true;
+```
+
+IMHO fixup is a broader guard than just stip. 🤔
