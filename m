@@ -1,31 +1,24 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lemon-graph: add hzeller as maintainer
-Date: Sat, 20 Jun 2026 20:06:19 +0000
-Message-ID: <533708.patch.d86f222ad02a@nixpkgs.nixlore.dev>
-In-Reply-To: <533708@nixpkgs.nixlore.dev>
-References: <533708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oggvideotools: unbreak on Darwin, add patches
+Date: Sat, 20 Jun 2026 20:06:53 +0000
+Message-ID: <533700.c4759850788@nixpkgs.nixlore.dev>
+In-Reply-To: <533700@nixpkgs.nixlore.dev>
+References: <533700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533708/commits/d86f222ad02aad7a6f4811019b48516597ccf70b
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533700#issuecomment-4759850788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemon-graph/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/le/lemon-graph/package.nix b/pkgs/by-name/le/lemon-graph/package.nix
-index 21bb819ce076..0490bbc5187e 100644
---- a/pkgs/by-name/le/lemon-graph/package.nix
-+++ b/pkgs/by-name/le/lemon-graph/package.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://lemon.cs.elte.hu/trac/lemon";
-     description = "Efficient library for combinatorial optimization tasks on graphs and networks";
-     license = lib.licenses.boost;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ hzeller ];
-     platforms = lib.platforms.all;
-   };
- })
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-533700-to-release-25.11 origin/release-25.11
+cd .worktree/backport-533700-to-release-25.11
+git switch --create backport-533700-to-release-25.11
+git cherry-pick -x bd063fbbeef4ad7f772fa937cc7e4b5b2bd76619
+```
