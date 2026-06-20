@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openrsync: unstable-2025-01-27 -> 0.5.0-unstable-2026-05-31, modernize
-Date: Sat, 20 Jun 2026 15:20:54 +0000
-Message-ID: <530801.rc3446800191@nixpkgs.nixlore.dev>
-In-Reply-To: <530801.patch.561f7bb9c927@nixpkgs.nixlore.dev>
-References: <530801@nixpkgs.nixlore.dev> <530801.patch.561f7bb9c927@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 15:30:34 +0000
+Message-ID: <530801.rc3446826397@nixpkgs.nixlore.dev>
+In-Reply-To: <530801.rc3446800191@nixpkgs.nixlore.dev>
+References: <530801@nixpkgs.nixlore.dev> <530801.rc3446800191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530801#discussion_r3446800191
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530801#discussion_r3446826397
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = nix-update-script {
 
-since the project hasn't had a release for a while, should we use the unstable updater instead?
+The `--version=branch` argument already does it
