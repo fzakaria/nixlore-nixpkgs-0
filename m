@@ -1,15 +1,16 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plantuml-server: 1.2026.5 -> 1.2026.6 + switch to jetty 12
-Date: Fri, 19 Jun 2026 22:06:15 +0000
-Message-ID: <529856.merged.1781906775@nixpkgs.nixlore.dev>
-In-Reply-To: <529856@nixpkgs.nixlore.dev>
-References: <529856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/malloc: check legacy scudo options exist before use
+Date: Sat, 20 Jun 2026 00:30:19 +0000
+Message-ID: <529628.c4755679458@nixpkgs.nixlore.dev>
+In-Reply-To: <529628@nixpkgs.nixlore.dev>
+References: <529628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529856
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529628#issuecomment-4755679458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe7cc712b45225f4a22260b357bcf4f22c57c697.
+Successfully created backport PR for `release-26.05`:
+- #533463
