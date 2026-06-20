@@ -1,20 +1,17 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: update to emacs-mac-30.2.1 for macOS 26 stability
-Date: Sat, 20 Jun 2026 19:52:05 +0000
-Message-ID: <533393.rc3447411845@nixpkgs.nixlore.dev>
-In-Reply-To: <533393.rc3447147646@nixpkgs.nixlore.dev>
-References: <533393@nixpkgs.nixlore.dev> <533393.rc3447147646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nutpie: 0.16.10 -> 0.16.11
+Date: Sat, 20 Jun 2026 20:18:36 +0000
+Message-ID: <533406.r4538777044@nixpkgs.nixlore.dev>
+In-Reply-To: <533406@nixpkgs.nixlore.dev>
+References: <533406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#discussion_r3447411845
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533406#pullrequestreview-4538777044
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -146,14 +146,9 @@ in
->      pname = "emacs-mac";
->      version = "30.2.50";
+Approved.
 
-Let's go then 🚀
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
