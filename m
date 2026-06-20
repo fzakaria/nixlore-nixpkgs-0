@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usacloud: 1.22.1 -> 1.22.3
-Date: Sat, 20 Jun 2026 22:19:52 +0000
-Message-ID: <533750.patch.a31b2ebe8532@nixpkgs.nixlore.dev>
-In-Reply-To: <533750@nixpkgs.nixlore.dev>
-References: <533750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 2.2.2 -> 2.2.3
+Date: Sat, 20 Jun 2026 22:21:33 +0000
+Message-ID: <533646.c4760155276@nixpkgs.nixlore.dev>
+In-Reply-To: <533646@nixpkgs.nixlore.dev>
+References: <533646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533750/commits/a31b2ebe8532082e641e9701d1e22a31cc765dc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533646#issuecomment-4760155276
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usacloud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
-index 28008fa5ad4b..e1353bb23f2c 100644
---- a/pkgs/by-name/us/usacloud/package.nix
-+++ b/pkgs/by-name/us/usacloud/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "usacloud";
--  version = "1.22.1";
-+  version = "1.22.3";
- 
-   src = fetchFromGitHub {
-     owner = "sacloud";
-     repo = "usacloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dlrhrmIKU360/54rvjPvkwpvtvq2LtdjqV15dkFLmFI=";
-+    hash = "sha256-vFaJBPw13YmjIzzYeAJZxnOc+nzO1Rs81xGWJqXMrL0=";
-   };
- 
--  vendorHash = "sha256-BLJ+9PEZPfNMP3IuG9ihFkSxG9Lt/Pp5eXPYkDlcbug=";
-+  vendorHash = "sha256-5UE0JAKEcKCyQg0ksnQt8WFHZlQZRVnM0LKwwnAgfqA=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533646`
+Commit: [`962d8bd7d2b81719f39009794ac48694e8142585`](https://github.com/NixOS/nixpkgs/commit/962d8bd7d2b81719f39009794ac48694e8142585) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/962d8bd7d2b81719f39009794ac48694e8142585..pull/533646/head))
+Merge: [`13766604fa79e68d0568345625ec27195269d24b`](https://github.com/NixOS/nixpkgs/commit/13766604fa79e68d0568345625ec27195269d24b)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/27885463471/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nezha-agent
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nezha-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nezha-agent
