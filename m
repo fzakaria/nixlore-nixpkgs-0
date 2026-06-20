@@ -1,50 +1,29 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ayatana-indicator-power: Switch to lomiri-qt6 attrset
-Date: Sat, 20 Jun 2026 13:30:05 +0000
-Message-ID: <533621.patch.ae057ea14d2e@nixpkgs.nixlore.dev>
-In-Reply-To: <533621@nixpkgs.nixlore.dev>
-References: <533621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-runner: 1.9.0 -> 1.9.1
+Date: Sat, 20 Jun 2026 13:31:24 +0000
+Message-ID: <533602.c4758235308@nixpkgs.nixlore.dev>
+In-Reply-To: <533602@nixpkgs.nixlore.dev>
+References: <533602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533621/commits/ae057ea14d2eb0bb54ddcb3d68cda0eb124aa4d5
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533602#issuecomment-4758235308
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't use Qt, so would-be no-op (cmake-extras includes paths to Qt, so still a rebuild).
----
- pkgs/by-name/ay/ayatana-indicator-power/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pinage404 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-power/package.nix b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-index 23ba8bfe7669..b1aa6fed05fa 100644
---- a/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-power/package.nix
-@@ -13,7 +13,7 @@
-   libayatana-common,
-   libnotify,
-   librda,
--  lomiri,
-+  lomiri-qt6,
-   pkg-config,
-   python3,
-   systemd,
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Path needed for build-time codegen
-     substituteInPlace src/CMakeLists.txt \
--      --replace-fail '/usr/share/accountsservice/interfaces/com.lomiri.touch.AccountsService.Sound.xml' '${lomiri.lomiri-schemas}/share/accountsservice/interfaces/com.lomiri.touch.AccountsService.Sound.xml'
-+      --replace-fail '/usr/share/accountsservice/interfaces/com.lomiri.touch.AccountsService.Sound.xml' '${lomiri-qt6.lomiri-schemas}/share/accountsservice/interfaces/com.lomiri.touch.AccountsService.Sound.xml'
-   '';
- 
-   strictDeps = true;
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     librda
-     systemd
-   ]
--  ++ (with lomiri; [
-+  ++ (with lomiri-qt6; [
-     cmake-extras
-     deviceinfo
-     lomiri-schemas
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: pinage404 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pinage404 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
