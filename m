@@ -1,70 +1,62 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_sfcgal:_2.2.0_=E2=86=92_2.3.0?=
-Date: Sat, 20 Jun 2026 17:33:32 +0000
-Message-ID: <533665.patch.ba3e2d133ce2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_python3Packages.pysfcgal:_2.2.0_=E2=86=92_2.3.0?=
+Date: Sat, 20 Jun 2026 17:33:33 +0000
+Message-ID: <533665.patch.aa08baeeb250@nixpkgs.nixlore.dev>
 In-Reply-To: <533665@nixpkgs.nixlore.dev>
 References: <533665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665/commits/ba3e2d133ce2824252b0e211e4891761cc8330c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665/commits/aa08baeeb25014855b052977d3490df89a1efe7e
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sf/sfcgal/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../python-modules/pysfcgal/default.nix        | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
-index 4445a09f1765..d84a2e5d5260 100644
---- a/pkgs/by-name/sf/sfcgal/package.nix
-+++ b/pkgs/by-name/sf/sfcgal/package.nix
-@@ -5,37 +5,38 @@
-   cmake,
-   cgal,
-   boost,
-+  eigen,
-   mpfr,
-+  nlohmann_json,
-   gmp,
- }:
+diff --git a/pkgs/development/python-modules/pysfcgal/default.nix b/pkgs/development/python-modules/pysfcgal/default.nix
+index bedaa41c8f97..c4e63331515f 100644
+--- a/pkgs/development/python-modules/pysfcgal/default.nix
++++ b/pkgs/development/python-modules/pysfcgal/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitLab,
++  fetchpatch,
+   pytestCheckHook,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sfcgal";
+   cffi,
+@@ -13,16 +14,29 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pysfcgal";
 -  version = "2.2.0";
 +  version = "2.3.0";
+   pyproject = true;
  
    src = fetchFromGitLab {
      owner = "sfcgal";
-     repo = "SFCGAL";
+     repo = "pysfcgal";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-9caucSIEAjzc4cWShuwbBC+BLs5a3e3y58aT4aLzN5E=";
-+    hash = "sha256-VwbcAdSORUUbkYoH5H1wkKMOqBlUMltMVYEoNtPH0p4=";
+-    hash = "sha256-/G6yC7u2CYM7D9xO2IOB8+AjWc4ErzTIdvHmwGRxXBc=";
++    hash = "sha256-43+AFnXL5fTmLJBlkJrBC87xY5WRYwwwNJgRGfQqB3Y=";
    };
  
--  # boost 1.89 removed the boost_system stub library
--  postPatch = ''
--    substituteInPlace CMakeLists.txt --replace-fail \
--      'set( SFCGAL_Boost_COMPONENTS thread system serialization )' \
--      'set( SFCGAL_Boost_COMPONENTS thread serialization )'
--  '';
--
-   buildInputs = [
-     cgal
-     boost
-+    eigen
-     mpfr
-+    nlohmann_json
-     gmp
-   ];
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "SFCGAL_WITH_EIGEN" true)
++  patches = [
++    # Fix test_boundary, https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/246
++    (fetchpatch {
++      url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/ac0f26a6860e329519ab3a1035fc5c9bc65020e4.patch";
++      hash = "sha256-vehPPX4brPWOgQg5bCk9kcMj85z70/IpC8ynGdg9Lr8=";
++    })
++    # Fix test_create_from_base_class, https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/249
++    (fetchpatch {
++      url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/faae666b60e1cb03f3533d89d9c30cc8cf92b14a.patch";
++      hash = "sha256-tPxVRXAouUbgwLTfZlBp0IaLdJDbzHb+Bu5bS4sJz7I=";
++    })
 +  ];
 +
-   meta = {
-     description = "C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations";
-     homepage = "https://sfcgal.gitlab.io/SFCGAL/";
+   buildInputs = [
+     sfcgal
+   ];
