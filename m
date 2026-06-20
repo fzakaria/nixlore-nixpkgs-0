@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgsql-http: 1.7.0 -> 1.7.1
-Date: Sat, 20 Jun 2026 22:00:38 +0000
-Message-ID: <533729.c4760108213@nixpkgs.nixlore.dev>
-In-Reply-To: <533729@nixpkgs.nixlore.dev>
-References: <533729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.lerobot: unbreak tests on darwin
+Date: Sat, 20 Jun 2026 22:02:02 +0000
+Message-ID: <533703.c4760111154@nixpkgs.nixlore.dev>
+In-Reply-To: <533703@nixpkgs.nixlore.dev>
+References: <533703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533729#issuecomment-4760108213
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533703#issuecomment-4760111154
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,53 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 533729`
-Commit: `a832c634035e09f38229c64f0d79e1bb6a783b95`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pgsql-http
-- postgresql15Packages.pgsql-http
-- postgresql16Packages.pgsql-http
-- postgresqlPackages.pgsql-http (postgresql17Packages.pgsql-http)
-- postgresql18Packages.pgsql-http
-- postgresql19Packages.pgsql-http
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pgsql-http
-- postgresql15Packages.pgsql-http
-- postgresql16Packages.pgsql-http
-- postgresqlPackages.pgsql-http (postgresql17Packages.pgsql-http)
-- postgresql18Packages.pgsql-http
-- postgresql19Packages.pgsql-http
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pgsql-http
-- postgresql15Packages.pgsql-http
-- postgresql16Packages.pgsql-http
-- postgresqlPackages.pgsql-http (postgresql17Packages.pgsql-http)
-- postgresql18Packages.pgsql-http
-- postgresql19Packages.pgsql-http
+Command: `nixpkgs-review pr 533703`
+Commit: `c4f9e0d4411aaeff6d408400d77e551986523f31`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 2 packages built:
 
-- postgresql14Packages.pgsql-http
-- postgresql15Packages.pgsql-http
-- postgresql16Packages.pgsql-http
-- postgresqlPackages.pgsql-http (postgresql17Packages.pgsql-http)
-- postgresql18Packages.pgsql-http
-- postgresql19Packages.pgsql-http
+- python313Packages.lerobot
+- python314Packages.lerobot
