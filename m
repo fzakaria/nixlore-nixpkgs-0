@@ -1,89 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pycrdt: 0.13.1 -> 0.14.1
-Date: Sat, 20 Jun 2026 05:54:19 +0000
-Message-ID: <533199.c4756649957@nixpkgs.nixlore.dev>
-In-Reply-To: <533199@nixpkgs.nixlore.dev>
-References: <533199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins: update on 2026-06-19
+Date: Sat, 20 Jun 2026 06:02:52 +0000
+Message-ID: <533434.c4756668956@nixpkgs.nixlore.dev>
+In-Reply-To: <533434@nixpkgs.nixlore.dev>
+References: <533434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533199#issuecomment-4756649957
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533434#issuecomment-4756668956
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-Command: `nixpkgs-review pr 533199`
-Commit: `085db106a63464c18da1b321d0545719c29d4355`
+Command: `nixpkgs-review pr 533434`
+Commit: [`a546e2812194a7ebb0e5a3ee4675933c8f608014`](https://github.com/NixOS/nixpkgs/commit/a546e2812194a7ebb0e5a3ee4675933c8f608014) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a546e2812194a7ebb0e5a3ee4675933c8f608014..pull/533434/head))
+Merge: [`75f2e09173b602d61dbd91a25abe96404b2e5cbd`](https://github.com/NixOS/nixpkgs/commit/75f2e09173b602d61dbd91a25abe96404b2e5cbd)
 
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/27862234787/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/k49nqx26v19lng9igyq5qpp65cnacj0c-piper.yazi-0-unstable-2026-06-19 \
+  /nix/store/mrnykvq2va3vf3f3lk5j2jf71wvqhsv9-vcs-files.yazi-0-unstable-2026-06-18
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/5sq1n9wrnlkjwl95sy77clyas79r85aw-piper.yazi-0-unstable-2026-06-19 \
+  /nix/store/rbbh3jpx1f6pj90y40a4cjky9yggxdpg-vcs-files.yazi-0-unstable-2026-06-18
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/pbdjjl009qx4gbb2vza28fsrx17ivyv1-vcs-files.yazi-0-unstable-2026-06-18 \
+  /nix/store/amr7dfsxh6ark94z4lnww5hk9p1gyd8m-piper.yazi-0-unstable-2026-06-19
+```
 ---
 ### `x86_64-linux`
 
-  :x: 6 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-server-ydoc
-- python313Packages.pycrdt-websocket
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-server-ydoc
-- python314Packages.pycrdt-websocket
-
-  :white_check_mark: 8 packages built:
-
-- lasuite-docs
-- open-webui
-- python313Packages.jupyter-ydoc
-- python313Packages.pycrdt
-- python313Packages.pycrdt-store
-- python314Packages.jupyter-ydoc
-- python314Packages.pycrdt
-- python314Packages.pycrdt-store
+- yaziPlugins.piper
+- yaziPlugins.vcs-files
 
 ---
+### `aarch64-linux`
 
-python313Packages.pycrdt-websocket
-<pre>source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/tests/yjs_client_2.js&quot;
-unpackPhase completed in 44 seconds
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built pycrdt_websocket-0.16.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pycrdt_websocket-0.16.2-py3-none-any.whl
-  - pycrdt&lt;0.14.0,&gt;=0.13.0 not satisfied by version 0.14.1</pre>
+  :white_check_mark: 2 packages built:
 
-python314Packages.pycrdt-websocket
-<pre>unpacking source archive /nix/store/cq4rzkssblxq8v21jdmagb0kvkip3y6r-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file &quot;source/tests/yjs_client_2.js&quot;
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built pycrdt_websocket-0.16.2-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for pycrdt_websocket-0.16.2-py3-none-any.whl
-  - pycrdt&lt;0.14.0,&gt;=0.13.0 not satisfied by version 0.14.1</pre>
+- yaziPlugins.piper
+- yaziPlugins.vcs-files
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- yaziPlugins.piper
+- yaziPlugins.vcs-files
