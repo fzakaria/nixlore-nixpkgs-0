@@ -1,27 +1,21 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] liberaforms: init at 4.9.2
-Date: Sat, 20 Jun 2026 08:03:55 +0000
-Message-ID: <532395.rc3445665606@nixpkgs.nixlore.dev>
-In-Reply-To: <532395.rc3431003721@nixpkgs.nixlore.dev>
-References: <532395@nixpkgs.nixlore.dev> <532395.rc3431003721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
+Date: Sat, 20 Jun 2026 10:29:32 +0000
+Message-ID: <532123.c4757357520@nixpkgs.nixlore.dev>
+In-Reply-To: <532123@nixpkgs.nixlore.dev>
+References: <532123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532395#discussion_r3445665606
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4757357520
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liberaforms/package.nix b/pkgs/by-name/li/liberaforms/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Ethical form software";
-> +    homepage = "https://liberaforms.org";
-> +    donationPage = "https://opencollective.com/liberaforms";
-> +    downloadPage = "https://codeberg.org/LiberaForms/server/tags";
-> +    changelog = "https://codeberg.org/LiberaForms/server/releases/tag/v${finalAttrs.version}";
+@jeafleohj same error on `nixpkgs-review-gha`:
 
-Users might want to override `src` to use specific revisions, which can break the evaluation of this attribute.
+```
+  error: hash mismatch importing path '/nix/store/0mg3mag909yg8pk14cjsppxs2px7iqfv-openapv-0.2.1.2';
+           specified: sha256:1gas028j4n2yial0csbcxzyfswwc8jb58is2x4mrblzx3zx5721y
+           got:       sha256:1q42a29bjw701v658l1wppj4k8hgvv76b4xxj10dk7c2rzjxp4kw
+```
