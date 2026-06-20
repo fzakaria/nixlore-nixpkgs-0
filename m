@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.done: include jq dependency
-Date: Sat, 20 Jun 2026 16:37:16 +0000
-Message-ID: <531287.merged.1781973436@nixpkgs.nixlore.dev>
-In-Reply-To: <531287@nixpkgs.nixlore.dev>
-References: <531287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Sat, 20 Jun 2026 17:17:05 +0000
+Message-ID: <531455.rc3447094665@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.rc3423910941@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.rc3423910941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531287
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3447094665
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34bd2ba9535509f8bc0488bf08e1ef2b945c0186.
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -131,30 +147,217 @@ in
+> [...]
+> +        # https://python-social-auth.readthedocs.io/en/latest/backends/oidc.html
+> +        # From the environment:
+> +        SOCIAL_AUTH_OIDC_SECRET = environ.get("OIDC_CLIENT_SECRET")
+> +
+> +        # From a file:
+> +        with open("/run/keys/oidc-client-secret") as fd:
+> +          SOCIAL_AUTH_OIDC_SECRET = fd.read().strip()
+> +        ```
+
+Indeed.
