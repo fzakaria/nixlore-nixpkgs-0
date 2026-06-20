@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] teams/ngi: drop wegank
-Date: Sat, 20 Jun 2026 09:43:55 +0000
-Message-ID: <533560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams/ngi: drop wegank
+Date: Sat, 20 Jun 2026 09:43:56 +0000
+Message-ID: <533560.patch.3b2591811898@nixpkgs.nixlore.dev>
+In-Reply-To: <533560@nixpkgs.nixlore.dev>
+References: <533560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533560/commits/3b259181189828f399e607a2261be55c9ec639dd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532570.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c40d9876900e782ebae16d91a1e9d8d7506e2331)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533560
-base-commit: 3c36bce45bf345af13ee14c28d602564d54a78fb
+ maintainers/team-list.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index d48fc406b57a..e20e007c8511 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -567,7 +567,6 @@ with lib.maintainers;
+       ethancedwards8
+       phanirithvij
+       prince213
+-      wegank
+     ];
+     scope = "Maintain NGI-supported software.";
+     shortName = "NGI";
