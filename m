@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Handle dbus errors
-Date: Sat, 20 Jun 2026 13:57:09 +0000
-Message-ID: <528308.c4758358374@nixpkgs.nixlore.dev>
-In-Reply-To: <528308@nixpkgs.nixlore.dev>
-References: <528308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
+Date: Sat, 20 Jun 2026 15:47:05 +0000
+Message-ID: <528369.merged.1781970425@nixpkgs.nixlore.dev>
+In-Reply-To: <528369@nixpkgs.nixlore.dev>
+References: <528369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528308#issuecomment-4758358374
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah and the commit messages don't follow the required pattern. You can squash them together and have one message. The PR title uses the correct pattern.
+Merged into staging-nixos as 05e0d4588d7b53280d29c2c3d8ca8ed71bfd48f5.
