@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py7zr: 1.1.0 -> 1.1.3
-Date: Sat, 20 Jun 2026 01:18:45 +0000
-Message-ID: <533285.c4755843757@nixpkgs.nixlore.dev>
-In-Reply-To: <533285@nixpkgs.nixlore.dev>
-References: <533285@nixpkgs.nixlore.dev>
+Subject: Re: libjxl/jpegli: File conflict for 'benchmark_xl'
+Date: Sat, 20 Jun 2026 01:18:51 +0000
+Message-ID: <533459.c4755844148@nixpkgs.nixlore.dev>
+In-Reply-To: <533459@nixpkgs.nixlore.dev>
+References: <533459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533285#issuecomment-4755843757
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533459#issuecomment-4755844148
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+I looked into this shortly, trying to fix it by making a `benchmark` build output for `benchmark_xl` for each package, but having done that, it surfaces the next similar error:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-533285-to-release-25.11 origin/release-25.11
-cd .worktree/backport-533285-to-release-25.11
-git switch --create backport-533285-to-release-25.11
-git cherry-pick -x 1be1c62a2eb41c9baaec59ca62629b3c1334f1d3
 ```
+pkgs.buildEnv error: two given paths contain a conflicting subpath:
+  `/nix/store/blbb95jznq5bmksnn4r9434ah7gb2z4p-jpegli-0-unstable-2026-04-30/lib/libjxl_cms.so' and
+  `/nix/store/q1m3cyr7h0hk06h7cxbfpl2dc2j0k786-libjxl-0.11.2/lib/libjxl_cms.so'
+```
+
+Looks like both packages also install shared libraries:
+
+```
+lib/libjxl_cms.so
+lib/libjxl_threads.so
+lib/libjxl_extras_codec.a
+```
+
+Maybe a `lib`+`bin` output split can fix that?
