@@ -1,19 +1,55 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
-Date: Sat, 20 Jun 2026 17:52:39 +0000
-Message-ID: <533577.c4759391356@nixpkgs.nixlore.dev>
-In-Reply-To: <533577@nixpkgs.nixlore.dev>
-References: <533577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.stac-validator:_4.1.0_=E2=86=92?= =?utf-8?q?_4.4.0?=
+Date: Sat, 20 Jun 2026 17:54:50 +0000
+Message-ID: <533666.c4759400475@nixpkgs.nixlore.dev>
+In-Reply-To: <533666@nixpkgs.nixlore.dev>
+References: <533666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533577#issuecomment-4759391356
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533666#issuecomment-4759400475
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probalby going to be the same as it was in https://github.com/NixOS/nixpkgs/pull/515962 
+## `nixpkgs-review` result
 
-Darwin build failing due to sandbox = relaxed
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Will test when I'll have time
+Command: `nixpkgs-review pr 533666`
+Commit: [`a30c5815dee31505a5290f342424421654bbc99b`](https://github.com/NixOS/nixpkgs/commit/a30c5815dee31505a5290f342424421654bbc99b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a30c5815dee31505a5290f342424421654bbc99b..pull/533666/head))
+Merge: [`a3443d52fc9a59fa084cefaa242765a3fe68a1f5`](https://github.com/NixOS/nixpkgs/commit/a3443d52fc9a59fa084cefaa242765a3fe68a1f5)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/27879074911
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator (python313Packages.stac-validator)
+- python314Packages.stac-validator
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator (python313Packages.stac-validator)
+- python314Packages.stac-validator
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator (python313Packages.stac-validator)
+- python314Packages.stac-validator
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- stac-validator (python313Packages.stac-validator)
+- python314Packages.stac-validator
