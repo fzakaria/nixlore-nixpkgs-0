@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghr-cli: 0.8.1 -> 0.8.2
-Date: Sat, 20 Jun 2026 11:14:13 +0000
-Message-ID: <533305.c4757504475@nixpkgs.nixlore.dev>
-In-Reply-To: <533305@nixpkgs.nixlore.dev>
-References: <533305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-vb: 0-unstable-2026-04-20 -> 0-unstable-2026-06-14
+Date: Sat, 20 Jun 2026 11:23:58 +0000
+Message-ID: <533461.r4537239724@nixpkgs.nixlore.dev>
+In-Reply-To: <533461@nixpkgs.nixlore.dev>
+References: <533461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533305#issuecomment-4757504475
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533461#pullrequestreview-4537239724
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3111
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
