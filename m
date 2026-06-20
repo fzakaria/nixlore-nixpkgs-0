@@ -1,38 +1,66 @@
-From: "networkException" <git@nwex.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotify: fix wayland when NIXOS_OZONE_WL is set
-Date: Sat, 20 Jun 2026 15:43:51 +0000
-Message-ID: <533642.patch.68dafab066c8@nixpkgs.nixlore.dev>
-In-Reply-To: <533642@nixpkgs.nixlore.dev>
-References: <533642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-table-extra: 5.1.11 -> 5.1.12
+Date: Sat, 20 Jun 2026 15:43:53 +0000
+Message-ID: <533611.c4758816246@nixpkgs.nixlore.dev>
+In-Reply-To: <533611@nixpkgs.nixlore.dev>
+References: <533611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533642/commits/68dafab066c8d809a5483b25cf7092b4066cbcd2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533611#issuecomment-4758816246
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch adds a runtime fix to the spotify wrapper to
-unset DISPLAY when NIXOS_OZONE_WL is set.
+## :white_check_mark: `nixpkgs-review` result
 
-See https://wiki.archlinux.org/title/Spotify#Running_under_Wayland
-Resolves #531950
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-(cherry picked from commit 23bb7ee9abc08b69347448e0ff9a4b66d3ded883)
+Command: `nixpkgs-review pr 533611`
+Commit: [`f8c4113b72b62a90be87d045bbbe125b0b3774c7`](https://github.com/NixOS/nixpkgs/commit/f8c4113b72b62a90be87d045bbbe125b0b3774c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f8c4113b72b62a90be87d045bbbe125b0b3774c7..pull/533611/head))
+Merge: [`c78a954bae7cae3c2d1e0e1e11fbd33c2d151045`](https://github.com/NixOS/nixpkgs/commit/c78a954bae7cae3c2d1e0e1e11fbd33c2d151045)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27875697282/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/qb27rawyphr950alxdl8faf3ilz5ibhm-fcitx5-table-extra-5.1.12
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/x5dyvqm20vjin5car1kx8r48fs9qywh6-fcitx5-table-extra-5.1.12
+```
 ---
- pkgs/by-name/sp/spotify/linux.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
-index 692f3b8a7fcf..55695e729a49 100644
---- a/pkgs/by-name/sp/spotify/linux.nix
-+++ b/pkgs/by-name/sp/spotify/linux.nix
-@@ -240,7 +240,7 @@ stdenv.mkDerivation (finalAttrs: {
-       } \
-       --prefix LD_LIBRARY_PATH : "$librarypath" \
-       --prefix PATH : "${zenity}/bin" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}"
-+      --run 'if [[ "''${NIXOS_OZONE_WL:-default}" == "1" ]]; then unset DISPLAY; fi'
- 
-     runHook postFixup
-   '';
+- fcitx5-table-extra
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-table-extra
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
