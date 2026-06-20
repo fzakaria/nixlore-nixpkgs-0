@@ -1,15 +1,15 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Wed, 17 Jun 2026 09:13:09 +0000
-Message-ID: <445238.c4728017823@nixpkgs.nixlore.dev>
-In-Reply-To: <445238@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scx-loader: init scx-loader at 1.0.16
+Date: Sat, 20 Jun 2026 23:06:29 +0000
+Message-ID: <445224.c4760251130@nixpkgs.nixlore.dev>
+In-Reply-To: <445224@nixpkgs.nixlore.dev>
+References: <445224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#issuecomment-4728017823
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445224#issuecomment-4760251130
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated 0.18.5 -> 0.19.2, would appreciate any reviews.
+Done in https://github.com/NixOS/nixpkgs/pull/523462, closing.
