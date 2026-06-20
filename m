@@ -1,51 +1,54 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deno: add riscv64-linux support
-Date: Sat, 20 Jun 2026 10:21:16 +0000
-Message-ID: <533574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deno: add binding output
+Date: Sat, 20 Jun 2026 10:21:17 +0000
+Message-ID: <533574.patch.3a024909cbae@nixpkgs.nixlore.dev>
+In-Reply-To: <533574@nixpkgs.nixlore.dev>
+References: <533574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533574/commits/3a024909cbae51ddd7f7ff65c7f1c284db14addb
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depend on : https://github.com/NixOS/nixpkgs/pull/540672
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533574
-base-commit: 4030ffb91d3a37b255bf16bcd6f39fc2d8ab77b7
+ pkgs/by-name/de/deno/package.nix          | 2 ++
+ pkgs/by-name/de/deno/rusty-v8/default.nix | 7 +++++++
+ 2 files changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
+index 284eb950d8d2..14e4635096b0 100644
+--- a/pkgs/by-name/de/deno/package.nix
++++ b/pkgs/by-name/de/deno/package.nix
+@@ -100,6 +100,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
+   env.RUSTY_V8_ARCHIVE = librusty_v8;
++  # Workaround for riscv64 because it has no pre-generated bindings.
++  env.RUSTY_V8_SRC_BINDING_PATH = librusty_v8.binding;
+ 
+   # Don't run checks on hydra as they've been observed to be flakey for us and
+   # other distros CI: https://gitlab.alpinelinux.org/alpine/aports/-/blob/bec8b026686323b496365b825ad14fdf4473adf2/community/deno/APKBUILD#L79
+diff --git a/pkgs/by-name/de/deno/rusty-v8/default.nix b/pkgs/by-name/de/deno/rusty-v8/default.nix
+index 8a61c63adce2..6d0426317894 100644
+--- a/pkgs/by-name/de/deno/rusty-v8/default.nix
++++ b/pkgs/by-name/de/deno/rusty-v8/default.nix
+@@ -163,10 +163,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=scope"
+   ];
+ 
++  outputs = [
++    "out"
++    "binding"
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+     cp target/*/release/gn_out/obj/librusty_v8${stdenv.hostPlatform.extensions.staticLibrary} $out
++    # workaround for riscv64 because has no pre-generated bindings.
++    cp target/*/release/gn_out/src_binding.rs $binding
+ 
+     runHook postInstall
+   '';
