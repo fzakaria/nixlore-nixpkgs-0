@@ -1,47 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart: 0.15.5 -> 0.16.10
-Date: Sat, 20 Jun 2026 00:07:32 +0000
-Message-ID: <531887.c4755564678@nixpkgs.nixlore.dev>
-In-Reply-To: <531887@nixpkgs.nixlore.dev>
-References: <531887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-js-asset: 3.1.2 -> 4.0.1
+Date: Sat, 20 Jun 2026 01:16:51 +0000
+Message-ID: <531747.merged.1781918211@nixpkgs.nixlore.dev>
+In-Reply-To: <531747@nixpkgs.nixlore.dev>
+References: <531747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531887#issuecomment-4755564678
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531747
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review --package stalwart_0_16.spam-filter --package stalwart_0_16 --package stalwart_0_16.webui`
-Commit: `6cbe9bd4f94ef140e7dbec1e831fb2f1757cbe01`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- stalwart_0_16
-- stalwart_0_16.spam-filter
-- stalwart_0_16.webui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- stalwart_0_16
-- stalwart_0_16.spam-filter
-- stalwart_0_16.webui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- stalwart_0_16
-- stalwart_0_16.spam-filter
-- stalwart_0_16.webui
+Merged into master as 5c4403e724965e89ef43f98b6e0311a17b8d8e93.
