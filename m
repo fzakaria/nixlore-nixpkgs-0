@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siril: 1.4.2 -> 1.4.4
-Date: Sat, 20 Jun 2026 12:53:38 +0000
-Message-ID: <533593.c4757948837@nixpkgs.nixlore.dev>
-In-Reply-To: <533593@nixpkgs.nixlore.dev>
-References: <533593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 17.6.1 -> 17.6.2
+Date: Sat, 20 Jun 2026 12:53:39 +0000
+Message-ID: <533594.c4757949013@nixpkgs.nixlore.dev>
+In-Reply-To: <533594@nixpkgs.nixlore.dev>
+References: <533594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533593#issuecomment-4757948837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533594#issuecomment-4757949013
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@returntoreality wants to merge this PR.
+@XYenon wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: returntoreality is a maintainer of all touched packages on the master branch.
+- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
