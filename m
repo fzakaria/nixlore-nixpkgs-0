@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "kvendingoldo" <kvendingoldo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: 1.8.1 -> 1.8.2
-Date: Sat, 20 Jun 2026 22:53:55 +0000
-Message-ID: <533754.c4760226009@nixpkgs.nixlore.dev>
-In-Reply-To: <533754@nixpkgs.nixlore.dev>
-References: <533754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenv: 4.14.7 -> 4.14.8
+Date: Sat, 20 Jun 2026 22:56:59 +0000
+Message-ID: <533573.r4538929598@nixpkgs.nixlore.dev>
+In-Reply-To: <533573@nixpkgs.nixlore.dev>
+References: <533573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533754#issuecomment-4760226009
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533573#pullrequestreview-4538929598
+X-GitHub-Login: kvendingoldo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified to be building, correctly on x86, cherry-picking on unstable verifies this as well.
+Approved.
+
+Reviewed-by: kvendingoldo <kvendingoldo@users.noreply.github.com>
