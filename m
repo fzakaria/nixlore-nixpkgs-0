@@ -1,51 +1,48 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-theme-admin: 2.0.4 -> 2.2.4
-Date: Sat, 20 Jun 2026 14:52:58 +0000
-Message-ID: <533627.c4758598851@nixpkgs.nixlore.dev>
-In-Reply-To: <533627@nixpkgs.nixlore.dev>
-References: <533627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nezha: 2.2.3 -> 2.2.6
+Date: Sat, 20 Jun 2026 14:54:23 +0000
+Message-ID: <533632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533627#issuecomment-4758598851
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533632
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 533627`
-Commit: [`775ba489b6833bcafb7455aeeb27e55e9fc8917a`](https://github.com/NixOS/nixpkgs/commit/775ba489b6833bcafb7455aeeb27e55e9fc8917a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/775ba489b6833bcafb7455aeeb27e55e9fc8917a..pull/533627/head))
-Merge: [`1209db33fff24481b120875469e3e34fc9ce1fbe`](https://github.com/NixOS/nixpkgs/commit/1209db33fff24481b120875469e3e34fc9ce1fbe)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/27874287810/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- nezha
-- nezha-theme-admin
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- nezha
-- nezha-theme-admin
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- nezha
-- nezha-theme-admin
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- nezha
-- nezha-theme-admin
+GitHub: https://github.com/NixOS/nixpkgs/pull/533632
+base-commit: afef9067ed31d06747e81fa3a3b24a24d5a79825
