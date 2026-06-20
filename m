@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rendergraf" <rendergraf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 2.4.16 -> 2.5.0
-Date: Sat, 20 Jun 2026 18:02:21 +0000
-Message-ID: <533669.patch.50d23737925b@nixpkgs.nixlore.dev>
-In-Reply-To: <533669@nixpkgs.nixlore.dev>
-References: <533669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] shellbar: init at 1.9.0
+Date: Sat, 20 Jun 2026 18:08:22 +0000
+Message-ID: <533670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533669/commits/50d23737925b66ddf536d485a89e20f01f9a8e7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533670
+X-GitHub-Login: rendergraf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/biome/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
+Add ShellBar — a Ghostty-like terminal emulator with a configurable command toolbar for Linux.
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index b04b388ca36e..21e65a8d6c90 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "biome";
--  version = "2.4.16";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "@biomejs/biome@${finalAttrs.version}";
--    hash = "sha256-YfPaSSNESFdGjJjB3C3rubydZW/U7NQ/HtTlXtH7VB4=";
-+    hash = "sha256-d8MhD749rkLWeCKDBxhw2aF3G09h8kug5w2Q40JSkt4=";
-   };
- 
--  cargoHash = "sha256-N5rKXNrLs/J4uDHYVDMl+jSRowB8ipjvJdIHNvJvAUU=";
-+  cargoHash = "sha256-z1KgScoH9retj0qNd6eOTjejjQypfVkha0ae71Z6TSg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+**Upstream:** https://github.com/rendergraf/shellbar
+**License:** MIT
+**Homepage:** https://rendergraf.github.io/shellbar/
+
+Built on libghostty-vt (Ghostty's VT engine) with GTK4 + libadwaita.
+
+## Checklist
+- [x] Tested using sandboxing
+- [x] Built on x86_64-linux
+- [x] Executable runs
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533670
+base-commit: e066dfbf39c5c790e54c4650f948d799f3017efd
