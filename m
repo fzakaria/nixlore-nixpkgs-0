@@ -1,32 +1,28 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] awsume: migrate to pyproject
-Date: Sat, 20 Jun 2026 09:29:57 +0000
-Message-ID: <516129.rc3445788694@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 09:43:22 +0000
+Message-ID: <516129.rc3445826720@nixpkgs.nixlore.dev>
 In-Reply-To: <516129.patch.a359c6be52fd@nixpkgs.nixlore.dev>
 References: <516129@nixpkgs.nixlore.dev> <516129.patch.a359c6be52fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516129#discussion_r3445788694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516129#discussion_r3445826720
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/aw/awsume/package.nix b/pkgs/by-name/aw/awsume/package.nix
-> @@ -21,13 +22,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
-> +  build-system = with python3Packages; [ setuptools ];
-> +
->    dependencies = with python3Packages; [
->      colorama
->      boto3
->      psutil
->      pluggy
->      pyyaml
+> @@ -45,7 +47,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      rm -f $out/bin/awsume.bat
+>    '';
+>  
+> -  doCheck = false;
+> +  preCheck = ''
+> +    mkdir -p $NIX_BUILD_TOP/.home/.awsume
 
 ```suggestion
-    pyyaml
-    setuptools
+    mkdir -p $HOME/.awsume
 ```
 
-setuptools is needed at runtime. Try running `$out/bin/awsume-configure`.
+Maybe use `$HOME` here, that works better with `nix-shell` / `nix develop`.
