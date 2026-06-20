@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gswatcher: 1.7.5 -> 1.8.0
-Date: Sat, 20 Jun 2026 02:58:41 +0000
-Message-ID: <533488.patch.c369496ad705@nixpkgs.nixlore.dev>
-In-Reply-To: <533488@nixpkgs.nixlore.dev>
-References: <533488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golds: 0.8.3 -> 0.8.4
+Date: Sat, 20 Jun 2026 03:03:37 +0000
+Message-ID: <533398.c4756140576@nixpkgs.nixlore.dev>
+In-Reply-To: <533398@nixpkgs.nixlore.dev>
+References: <533398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533488/commits/c369496ad70540bafb13d116364c69cb874d0447
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533398#issuecomment-4756140576
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gs/gswatcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gs/gswatcher/package.nix b/pkgs/by-name/gs/gswatcher/package.nix
-index bafe4c812f8c..548c46eba3aa 100644
---- a/pkgs/by-name/gs/gswatcher/package.nix
-+++ b/pkgs/by-name/gs/gswatcher/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gswatcher";
--  version = "1.7.5";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "lxndr";
-     repo = "gswatcher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RnyvKAnEF1tzVS+/GEwaGQNPIXKx7KU790ZElj6hJtw=";
-+    hash = "sha256-no+4JMs6d4HvUJwjGQAvSlkySDIzA6psfwCe5JqCa/8=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 533398`
+Commit: [`41f89832dc9de397a36fb29b99a0e6e99765eb15`](https://github.com/NixOS/nixpkgs/commit/41f89832dc9de397a36fb29b99a0e6e99765eb15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41f89832dc9de397a36fb29b99a0e6e99765eb15..pull/533398/head))
+Merge: [`7807532a420d6e268661cd754bcd5527c4a43448`](https://github.com/NixOS/nixpkgs/commit/7807532a420d6e268661cd754bcd5527c4a43448)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27857965239/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- golds
