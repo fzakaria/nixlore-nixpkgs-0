@@ -1,29 +1,91 @@
-From: "rendergraf" <rendergraf@users.noreply.github.com>
+From: "Xavier Araque" <franciscoxa.araquearguello@colaborador.grupoveci.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shellbar: init at 1.9.0
-Date: Sat, 20 Jun 2026 18:08:22 +0000
-Message-ID: <533670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shellbar: init at 1.9.0
+Date: Sat, 20 Jun 2026 18:08:23 +0000
+Message-ID: <533670.patch.f5de0c250d90@nixpkgs.nixlore.dev>
+In-Reply-To: <533670@nixpkgs.nixlore.dev>
+References: <533670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533670/commits/f5de0c250d90259c23adebcaf31248d2f65c8241
 X-GitHub-Login: rendergraf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-Add ShellBar — a Ghostty-like terminal emulator with a configurable command toolbar for Linux.
-
-**Upstream:** https://github.com/rendergraf/shellbar
-**License:** MIT
-**Homepage:** https://rendergraf.github.io/shellbar/
-
-Built on libghostty-vt (Ghostty's VT engine) with GTK4 + libadwaita.
-
-## Checklist
-- [x] Tested using sandboxing
-- [x] Built on x86_64-linux
-- [x] Executable runs
-
+A Ghostty-like terminal emulator with a configurable command toolbar,
+built on libghostty-vt (MIT)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533670
-base-commit: e066dfbf39c5c790e54c4650f948d799f3017efd
+ pkgs/by-name/sh/shellbar/package.nix | 64 ++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/sh/shellbar/package.nix
+
+diff --git a/pkgs/by-name/sh/shellbar/package.nix b/pkgs/by-name/sh/shellbar/package.nix
+new file mode 100644
+index 000000000000..dae327d381c6
+--- /dev/null
++++ b/pkgs/by-name/sh/shellbar/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, ninja
++, pkg-config
++, zig
++, gtk4
++, libadwaita
++, cairo
++, pango
++, gdk-pixbuf
++, graphene
++, harfbuzz
++, vulkan-headers
++, vulkan-loader
++, glib
++, wrapGAppsHook4
++}:
++
++stdenv.mkDerivation rec {
++  pname = "shellbar";
++  version = "1.9.0";
++
++  src = fetchFromGitHub {
++    owner = "rendergraf";
++    repo = "shellbar";
++    rev = "v${version}";
++    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    zig
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    cairo
++    pango
++    gdk-pixbuf
++    graphene
++    harfbuzz
++    vulkan-headers
++    vulkan-loader
++    glib
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++  ];
++
++  meta = with lib; {
++    description = "A Ghostty-like terminal emulator with a configurable command toolbar";
++    homepage = "https://github.com/rendergraf/shellbar";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    mainProgram = "shellbar";
++  };
++}
