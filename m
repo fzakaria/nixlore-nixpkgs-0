@@ -1,17 +1,21 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cockatrice: build with server
-Date: Fri, 19 Jun 2026 18:59:25 +0000
-Message-ID: <519078.c4754060494@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 12:14:44 +0000
+Message-ID: <519078.c4757728226@nixpkgs.nixlore.dev>
 In-Reply-To: <519078@nixpkgs.nixlore.dev>
 References: <519078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519078#issuecomment-4754060494
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519078#issuecomment-4757728226
+X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, got it building on another workstation
-No idea what's required for [proper server configuration](https://github.com/Cockatrice/Cockatrice/wiki/Setting-up-Servatrice), but I'm getting errors when trying to register users.
-Might be outside the scope of testing here (not a regular user of the application), but things seem to compile fine, and I can confirm that when server is enabled, `servertrice` is included with the build.
+> Why is this an optional per default off flag and not just turned on all the time?
+
+Could also do that I guess, I was just trying to keep things close to what the original package authors intended. Would you prefer to always have the server build aswell @evanjs?
+
+> No idea what's required for [proper server configuration](https://github.com/Cockatrice/Cockatrice/wiki/Setting-up-Servatrice), but I'm getting errors when trying to register users.
+
+I haven't tried messing with server configuration either, but I can connect to the default server without any problems.
