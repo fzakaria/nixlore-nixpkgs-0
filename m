@@ -1,15 +1,16 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] switch-to-configuration-ng: Handle dbus errors
-Date: Sat, 20 Jun 2026 20:30:50 +0000
-Message-ID: <528308.merged.1781987450@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 20:31:34 +0000
+Message-ID: <528308.c4759908443@nixpkgs.nixlore.dev>
 In-Reply-To: <528308@nixpkgs.nixlore.dev>
 References: <528308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528308
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528308#issuecomment-4759908443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52b979aa43c1b05decf7042cd615b61fee3aea2a.
+Successfully created backport PR for `release-26.05`:
+- #533727
