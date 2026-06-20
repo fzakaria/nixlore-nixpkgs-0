@@ -1,27 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "grandjeanlab" <grandjeanlab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bnnumerizer: migrate to pyproject
-Date: Sat, 20 Jun 2026 06:33:43 +0000
-Message-ID: <528825.rc3445581985@nixpkgs.nixlore.dev>
-In-Reply-To: <528825.rc3431920603@nixpkgs.nixlore.dev>
-References: <528825@nixpkgs.nixlore.dev> <528825.rc3431920603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pingouin: init at 0.6.1
+Date: Sat, 20 Jun 2026 11:04:51 +0000
+Message-ID: <528779.rc3446070737@nixpkgs.nixlore.dev>
+In-Reply-To: <528779.rc3419589686@nixpkgs.nixlore.dev>
+References: <528779@nixpkgs.nixlore.dev> <528779.rc3419589686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528825#discussion_r3445581985
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528779#discussion_r3446070737
+X-GitHub-Login: grandjeanlab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bnnumerizer/default.nix b/pkgs/development/python-modules/bnnumerizer/default.nix
-> @@ -2,18 +2,23 @@
+> diff --git a/pkgs/development/python-modules/pandas-flavor/default.nix b/pkgs/development/python-modules/pandas-flavor/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
->      hash = "sha256-Qd9v0Le1GqTsR3a2ZDzt6+5f0R4zXX1W1KIMCFFeXw0=";
->    };
->  
-> +  build-system = [ setuptools ];
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-c1pHH8vQOl1qicJJCVGuQoPbJp9uK03KDVr+rJWByhY=";
+> +  };
 > +
->    pythonImportsCheck = [ "bnnumerizer" ];
->  
->    # https://github.com/mnansary/bnUnicodeNormalizer/issues/10
+> +  doCheck = false;
+> +
+> +  propagatedBuildInputs = [
+> +    setuptools
 
-Look like that issue is not related to check/test at all. Idk why it's there. (eventho upstream closes the issue the github tagging is still not implemented)
+this was indeed not needed. removed
