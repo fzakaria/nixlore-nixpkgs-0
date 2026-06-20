@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faugus-launcher: 1.20.4 -> 1.22.4
-Date: Sat, 20 Jun 2026 12:53:31 +0000
-Message-ID: <531507.c4757947809@nixpkgs.nixlore.dev>
-In-Reply-To: <531507@nixpkgs.nixlore.dev>
-References: <531507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix missing preview
+Date: Sat, 20 Jun 2026 16:13:35 +0000
+Message-ID: <531346.c4758946520@nixpkgs.nixlore.dev>
+In-Reply-To: <531346@nixpkgs.nixlore.dev>
+References: <531346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531507#issuecomment-4757947809
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531346#issuecomment-4758946520
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533613
+Fixed it for me. Nvidia RTX 4090.
