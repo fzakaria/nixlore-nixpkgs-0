@@ -1,15 +1,15 @@
-From: "nyxar77" <nyxar77@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninjabrain-bot: init at 1.5.2
-Date: Sat, 20 Jun 2026 16:24:17 +0000
-Message-ID: <531299.c4758997968@nixpkgs.nixlore.dev>
-In-Reply-To: <531299@nixpkgs.nixlore.dev>
-References: <531299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.done: include jq dependency
+Date: Sat, 20 Jun 2026 16:37:16 +0000
+Message-ID: <531287.merged.1781973436@nixpkgs.nixlore.dev>
+In-Reply-To: <531287@nixpkgs.nixlore.dev>
+References: <531287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531299#issuecomment-4758997968
-X-GitHub-Login: nyxar77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531287
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak soo sorry for mentioning you in this pr but i need it to be added in nixpkgs and felbinger is taking slot of time, the changes he requested have already been applied
+Merged into master as 34bd2ba9535509f8bc0488bf08e1ef2b945c0186.
