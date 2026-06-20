@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoyintx" <xiaoyintx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hhc: 0.5.0 -> 0.6.0
-Date: Thu, 10 Dec 2026 14:05:42 +0000
-Message-ID: <600355.merged.1796911542@nixpkgs.nixlore.dev>
-In-Reply-To: <600355@nixpkgs.nixlore.dev>
-References: <600355@nixpkgs.nixlore.dev>
+Subject: Why not update your nixos-channel's extension??
+Date: Sat, 20 Jun 2026 07:52:15 +0000
+Message-ID: <533559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600355
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533559
+X-GitHub-Login: xiaoyintx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8cdc09900304cc420d7aeeaa047cda7a4601aee.
+Like these pictures,I don't want to say anymore.
+
+https://github.com/user-attachments/assets/5911d498-1af6-48c0-b0dc-35a17c3cba8d
+
+https://github.com/user-attachments/assets/0769f0a0-076c-4c9a-a95e-b661274aafd3
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/533559
