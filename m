@@ -1,20 +1,29 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: update to emacs-mac-30.2.1 for macOS 26 stability
-Date: Sat, 20 Jun 2026 17:46:38 +0000
-Message-ID: <533393.rc3447162361@nixpkgs.nixlore.dev>
-In-Reply-To: <533393.rc3447147646@nixpkgs.nixlore.dev>
-References: <533393@nixpkgs.nixlore.dev> <533393.rc3447147646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.7.2 -> 1.7.3
+Date: Sat, 20 Jun 2026 17:51:11 +0000
+Message-ID: <533489.c4759385307@nixpkgs.nixlore.dev>
+In-Reply-To: <533489@nixpkgs.nixlore.dev>
+References: <533489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#discussion_r3447162361
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533489#issuecomment-4759385307
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -146,14 +146,9 @@ in
->      pname = "emacs-mac";
->      version = "30.2.50";
+@theCapypara wants to merge this PR.
 
-Now that I notice you're right. I think there's (and there was) some mismatch between tags naming. @kfiz should we ask the maintainer to add a better tag instead?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
