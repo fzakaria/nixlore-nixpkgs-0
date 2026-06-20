@@ -1,70 +1,24 @@
-From: "Vera Aguilera Puerto" <gradientvera@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgit: 24.1.5 -> 26.1.038
-Date: Sat, 20 Jun 2026 09:41:24 +0000
-Message-ID: <533558.patch.e63956b77f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <533558@nixpkgs.nixlore.dev>
-References: <533558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teams/ngi: drop wegank
+Date: Sat, 20 Jun 2026 09:43:55 +0000
+Message-ID: <533560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533558/commits/e63956b77f1c98371173a1307f55f6000a19f0b3
-X-GitHub-Login: gradientvera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533560
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smartgit/package.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #532570.
 
-diff --git a/pkgs/by-name/sm/smartgit/package.nix b/pkgs/by-name/sm/smartgit/package.nix
-index 3de1113f331e..b3195420c298 100644
---- a/pkgs/by-name/sm/smartgit/package.nix
-+++ b/pkgs/by-name/sm/smartgit/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  git,
-   stdenv,
-   fetchurl,
-   makeDesktopItem,
-@@ -16,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "smartgit";
--  version = "24.1.5";
-+  version = "26.1.038";
- 
-   src = fetchurl {
--    url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${
-+    url = "https://download.smartgit.dev/smartgit/smartgit-${
-       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
--    }.tar.gz";
--    hash = "sha256-YqueTbwA9KcXEJG5TeWkPzzNyAnnJQ1+VQYsqZKS2/I=";
-+    }-no-git-linux-amd64.tar.gz";
-+    hash = "sha256-XyMdojfyaTS3S3felGRvOOazx1mym/wE3j4GyCU9crc=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook3 ];
-@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gappsWrapperArgs+=( \
-       --prefix PATH : ${
-         lib.makeBinPath [
-+          git
-           jre
-           which
-         ]
-@@ -103,11 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
-       SmartGit is a multi-platform Git GUI client, free to use for active Open Source developers and users from academic institutions.
-       Command line Git is required.
-     '';
--    homepage = "https://www.syntevo.com/smartgit/";
--    changelog = "https://www.syntevo.com/smartgit/changelog-${lib.versions.majorMinor finalAttrs.version}.txt";
-+    homepage = "https://www.smartgit.dev/";
-+    changelog = "https://www.smartgit.dev/changelogs/changelog-${lib.versions.majorMinor finalAttrs.version}.txt";
-     license = lib.licenses.unfree;
-     mainProgram = "smartgit";
--    platforms = lib.platforms.linux;
-+    platforms = [ "x86_64-linux" ];
-     maintainers = with lib.maintainers; [
-       jraygauthier
-       tmssngr
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533560
+base-commit: 3c36bce45bf345af13ee14c28d602564d54a78fb
