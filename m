@@ -1,48 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zhjie" <zhjie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.quack-kernels: 0.5.0 -> 0.5.2
-Date: Sat, 20 Jun 2026 10:59:18 +0000
-Message-ID: <533564.c4757453534@nixpkgs.nixlore.dev>
-In-Reply-To: <533564@nixpkgs.nixlore.dev>
-References: <533564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.ghostel: fix Darwin build
+Date: Sat, 20 Jun 2026 10:59:57 +0000
+Message-ID: <533581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533564#issuecomment-4757453534
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533581
+X-GitHub-Login: zhjie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Summary
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Fix `emacsPackages.ghostel.passthru.module` on Darwin by avoiding eager initialization of Ghostty benchmark artifacts when Ghostel only consumes Ghostty's `libghostty-vt` module.
 
-Command: `nixpkgs-review pr 533564`
-Commit: `fd61765585172efed1acfe9de27909450ad37eaa`
+Ghostty's dependency build currently initializes `GhosttyBench` even when `config.emit_bench` is false. On Darwin this goes through `SharedDeps.add`, calls `std.zig.LibCInstallation.findNative`, and fails in the Nix sandbox with `DarwinSdkNotFound`.
 
----
-### `x86_64-linux`
+Ghostel builds only the native Emacs module against `ghostty-vt`; benchmark artifacts are not emitted. This patch narrows the vendored Ghostty build initialization so `GhosttyBench` is constructed only when `emit_bench` is enabled.
 
-  :white_check_mark: 8 packages built:
+Fixes #515993.
 
-- python313Packages.flash-attn-4
-- python313Packages.nvidia-cutlass-dsl
-- python313Packages.nvidia-cutlass-dsl-libs-base
-- python313Packages.quack-kernels
-- python314Packages.flash-attn-4
-- python314Packages.nvidia-cutlass-dsl
-- python314Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.quack-kernels
+## Testing
+
+On `aarch64-darwin`:
+
+- Before patch: `nix build --no-link .#emacsPackages.ghostel.passthru.module` failed with `DarwinSdkNotFound` from `GhosttyBench.init -> SharedDeps.add`.
+- After patch: `nix build --no-link .#emacsPackages.ghostel.passthru.module`
+- After patch: `nix build --no-link .#emacsPackages.ghostel`
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.flash-attn-4
-- python313Packages.nvidia-cutlass-dsl
-- python313Packages.nvidia-cutlass-dsl-libs-base
-- python313Packages.quack-kernels
-- python314Packages.flash-attn-4
-- python314Packages.nvidia-cutlass-dsl
-- python314Packages.nvidia-cutlass-dsl-libs-base
-- python314Packages.quack-kernels
+GitHub: https://github.com/NixOS/nixpkgs/pull/533581
+base-commit: d5df5df0b0a0b7ecf801726b80be6d84e306c7b3
