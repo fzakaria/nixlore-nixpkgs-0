@@ -1,50 +1,70 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_=E2=86=92_2.?= =?utf-8?q?3.0?=
-Date: Sat, 20 Jun 2026 17:33:31 +0000
-Message-ID: <533665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_sfcgal:_2.2.0_=E2=86=92_2.3.0?=
+Date: Sat, 20 Jun 2026 17:33:32 +0000
+Message-ID: <533665.patch.ba3e2d133ce2@nixpkgs.nixlore.dev>
+In-Reply-To: <533665@nixpkgs.nixlore.dev>
+References: <533665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665/commits/ba3e2d133ce2824252b0e211e4891761cc8330c0
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://gitlab.com/sfcgal/SFCGAL/-/releases/v2.3.0
-- https://github.com/SFCGAL/PySFCGAL/blob/v2.3.0/CHANGELOG.md
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533665
-base-commit: b8af4b469fe9fe701ea48a6a60befc757bd5a7a7
+ pkgs/by-name/sf/sfcgal/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/sf/sfcgal/package.nix b/pkgs/by-name/sf/sfcgal/package.nix
+index 4445a09f1765..d84a2e5d5260 100644
+--- a/pkgs/by-name/sf/sfcgal/package.nix
++++ b/pkgs/by-name/sf/sfcgal/package.nix
+@@ -5,37 +5,38 @@
+   cmake,
+   cgal,
+   boost,
++  eigen,
+   mpfr,
++  nlohmann_json,
+   gmp,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sfcgal";
+-  version = "2.2.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitLab {
+     owner = "sfcgal";
+     repo = "SFCGAL";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9caucSIEAjzc4cWShuwbBC+BLs5a3e3y58aT4aLzN5E=";
++    hash = "sha256-VwbcAdSORUUbkYoH5H1wkKMOqBlUMltMVYEoNtPH0p4=";
+   };
+ 
+-  # boost 1.89 removed the boost_system stub library
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt --replace-fail \
+-      'set( SFCGAL_Boost_COMPONENTS thread system serialization )' \
+-      'set( SFCGAL_Boost_COMPONENTS thread serialization )'
+-  '';
+-
+   buildInputs = [
+     cgal
+     boost
++    eigen
+     mpfr
++    nlohmann_json
+     gmp
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags = [
++    (lib.cmakeBool "SFCGAL_WITH_EIGEN" true)
++  ];
++
+   meta = {
+     description = "C++ wrapper library around CGAL with the aim of supporting ISO 191007:2013 and OGC Simple Features for 3D operations";
+     homepage = "https://sfcgal.gitlab.io/SFCGAL/";
