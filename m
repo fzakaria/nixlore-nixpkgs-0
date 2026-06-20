@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wit-bindgen: 0.57.1 -> 0.58.0
-Date: Sat, 20 Jun 2026 17:00:17 +0000
-Message-ID: <529752.c4759165723@nixpkgs.nixlore.dev>
-In-Reply-To: <529752@nixpkgs.nixlore.dev>
-References: <529752@nixpkgs.nixlore.dev>
+Subject: Re: s6: s6-log: fatal: unable to iopause: Invalid argument (macOS)
+Date: Sat, 20 Jun 2026 17:02:13 +0000
+Message-ID: <529958.c4759175711@nixpkgs.nixlore.dev>
+In-Reply-To: <529958@nixpkgs.nixlore.dev>
+References: <529958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529752#issuecomment-4759165723
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529958#issuecomment-4759175711
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Great, thanks!
