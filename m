@@ -1,40 +1,74 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: properly tokenize udev rule
-Date: Sat, 20 Jun 2026 18:20:12 +0000
-Message-ID: <533673.patch.be9a0ac9924a@nixpkgs.nixlore.dev>
-In-Reply-To: <533673@nixpkgs.nixlore.dev>
-References: <533673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-float: 8.2.8 -> 8.2.10
+Date: Sat, 20 Jun 2026 18:21:10 +0000
+Message-ID: <533655.c4759522414@nixpkgs.nixlore.dev>
+In-Reply-To: <533655@nixpkgs.nixlore.dev>
+References: <533655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533673/commits/be9a0ac9924a5c4f116f7f4bc18be335664272e9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533655#issuecomment-4759522414
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running a container test the udev linter complains, that tokens
-should be separate by a comma followed by a space.
----
- nixos/lib/testing/network.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/lib/testing/network.nix b/nixos/lib/testing/network.nix
-index 570b854d8e28..86d65faf21ad 100644
---- a/nixos/lib/testing/network.nix
-+++ b/nixos/lib/testing/network.nix
-@@ -135,8 +135,13 @@ let
-       );
-       udevRules = map (
-         interface:
--        # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
--        ''SUBSYSTEM=="net",ACTION=="add",ATTR{address}=="${toLower (qemu-common.qemuNicMac interface.vlan config.virtualisation.test.nodeNumber)}",NAME="${interface.name}"''
-+        lib.concatStringsSep ", " [
-+          ''SUBSYSTEM=="net"''
-+          ''ACTION=="add"''
-+          # MAC Addresses for QEMU network devices are lowercase, and udev string comparison is case-sensitive.
-+          ''ATTR{address}=="${toLower (qemu-common.qemuNicMac interface.vlan config.virtualisation.test.nodeNumber)}"''
-+          ''NAME="${interface.name}"''
-+        ]
-       ) interfaces;
-     in
-     {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533655 -p fast-float`
+Commit: [`2ebd5ffa129c5131091efde610fbb72f19300ee8`](https://github.com/NixOS/nixpkgs/commit/2ebd5ffa129c5131091efde610fbb72f19300ee8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ebd5ffa129c5131091efde610fbb72f19300ee8..pull/533655/head))
+Merge: [`7e49d2567d67f0d3890c2f791455cc518aa746fc`](https://github.com/NixOS/nixpkgs/commit/7e49d2567d67f0d3890c2f791455cc518aa746fc)
+
+Triggered by @wegank (9713184)
+Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/27879784798/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/pgri6cpapj96q2675dgjc26h8ayy20wx-fast-float-8.2.10
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/7ifrky1n29wc20mcfmh1ji4k65lk6gx1-fast-float-8.2.10
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/10wkrjfsjxldc5ghyrk0ijzhzhzlz0z8-fast-float-8.2.10
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fast-float
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fast-float
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fast-float
