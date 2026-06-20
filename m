@@ -1,96 +1,41 @@
 From: "Lyndon Sanche" <lsanche@lyndeno.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lubelogger: 1.6.4 -> 1.6.7
-Date: Sat, 20 Jun 2026 16:16:28 +0000
-Message-ID: <533650.patch.748b57ed9316@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lubelogger: add passthru.updateScript
+Date: Sat, 20 Jun 2026 16:16:29 +0000
+Message-ID: <533650.patch.5bd4731d62d2@nixpkgs.nixlore.dev>
 In-Reply-To: <533650@nixpkgs.nixlore.dev>
 References: <533650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533650/commits/748b57ed93168db615c1e310b52364c4fd5bf18c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533650/commits/5bd4731d62d2a52027475c75488bc1743fc22973
 X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Should allow automated updates to work when `deps.json` changes between
+releases.
 ---
- pkgs/by-name/lu/lubelogger/deps.json   | 28 +++++++++++++-------------
- pkgs/by-name/lu/lubelogger/package.nix |  4 ++--
- 2 files changed, 16 insertions(+), 16 deletions(-)
+ pkgs/by-name/lu/lubelogger/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/lu/lubelogger/deps.json b/pkgs/by-name/lu/lubelogger/deps.json
-index 447b712aa934..20ecb61e9364 100644
---- a/pkgs/by-name/lu/lubelogger/deps.json
-+++ b/pkgs/by-name/lu/lubelogger/deps.json
-@@ -16,38 +16,38 @@
-   },
-   {
-     "pname": "MailKit",
--    "version": "4.15.1",
--    "hash": "sha256-ZI2ASxX1dY53YxWRii0Dow4aojR8VCEWzCWZLrH7wPw="
-+    "version": "4.17.0",
-+    "hash": "sha256-LGruedMrHrI0AXHcXOFxsYP2awwPbrC9Q41AeQk4+9U="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.Abstractions",
--    "version": "8.17.0",
--    "hash": "sha256-AU+EMOZArc3rTdsnKYzAufFAtspuYQM3XYi8/VsQAio="
-+    "version": "8.18.0",
-+    "hash": "sha256-mkguJA4aXIVVQvSJ9Duq9mivbGXAIkLQp3a8PKy223A="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.JsonWebTokens",
--    "version": "8.17.0",
--    "hash": "sha256-MH7vdhCNAae32p6UTvaDtmyvFDxa/W71qTsEQ6yC9xM="
-+    "version": "8.18.0",
-+    "hash": "sha256-MdqY9CGRs+fTLb3HYYcSfuzqDFo4Dpho4McFWWferjA="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.Logging",
--    "version": "8.17.0",
--    "hash": "sha256-IM6jsPMz+l9JA0cye/v2ke51xlfP0u5HtWBqc2aKDYM="
-+    "version": "8.18.0",
-+    "hash": "sha256-09WyYskyL8gjjVDzoZBQAGXgsPmyagWftALSBCdt4gg="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.Tokens",
--    "version": "8.17.0",
--    "hash": "sha256-XcA0KXJbqMWt0I5LuHHMRLpgVQ18KcBej1BoySHeA1A="
-+    "version": "8.18.0",
-+    "hash": "sha256-sFhonZW9G6H4ooQ6N/78fkZvADZ2Hf5WAS3FKd/ue1E="
-   },
-   {
-     "pname": "MimeKit",
--    "version": "4.15.1",
--    "hash": "sha256-MI4Wr+JWoxR9wsYhKmW8j1EdJ59W/O4jv5D9Zb8mEUw="
-+    "version": "4.17.0",
-+    "hash": "sha256-GpWv+8shoprshuPNB+H+C5saffiKQ6Pek3zhLUGklRo="
-   },
-   {
-     "pname": "Npgsql",
--    "version": "9.0.4",
--    "hash": "sha256-YH2QYLe56dH6NNGgSwLIaHefjkKQLh0Sf4vMWoJciyU="
-+    "version": "9.0.5",
-+    "hash": "sha256-5AF0qiVQwfKUqCXSFb+oJhe3Q1wwK9F9+Q9/A4RTIdo="
-   },
-   {
-     "pname": "System.Security.Cryptography.Pkcs",
 diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index 95c025ff95fb..e118344d264c 100644
+index e118344d264c..bd6410c6d828 100644
 --- a/pkgs/by-name/lu/lubelogger/package.nix
 +++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,7 @@
+   buildDotnetModule,
+   dotnetCorePackages,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
  
  buildDotnetModule rec {
-   pname = "lubelogger";
--  version = "1.6.4";
-+  version = "1.6.7";
+@@ -28,6 +29,8 @@ buildDotnetModule rec {
  
-   src = fetchFromGitHub {
-     owner = "hargata";
-     repo = "lubelog";
-     rev = "v${version}";
--    hash = "sha256-w1UxnmuMBPi5Ov+3h7R0I0EIiZShsZm+TgXmfKdc1BU=";
-+    hash = "sha256-goj9xGHZaX6XMYqlvOpabTXTT3/GcuvcRjr6GwVTFA4=";
-   };
+   executables = [ "CarCareTracker" ]; # This wraps "$out/lib/$pname/foo" to `$out/bin/foo`.
  
-   projectFile = "CarCareTracker.sln";
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Vehicle service records and maintainence tracker";
+     longDescription = ''
