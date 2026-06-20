@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stoat-desktop: 1.3.0 -> 1.4.0
-Date: Sat, 20 Jun 2026 03:13:27 +0000
-Message-ID: <533391.r4536377588@nixpkgs.nixlore.dev>
-In-Reply-To: <533391@nixpkgs.nixlore.dev>
-References: <533391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golds: 0.8.3 -> 0.8.4
+Date: Sat, 20 Jun 2026 03:15:47 +0000
+Message-ID: <533398.c4756168921@nixpkgs.nixlore.dev>
+In-Reply-To: <533398@nixpkgs.nixlore.dev>
+References: <533398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533391#pullrequestreview-4536377588
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533398#issuecomment-4756168921
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
