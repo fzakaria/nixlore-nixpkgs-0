@@ -1,51 +1,40 @@
-From: "Celibistrial" <Celibistrial@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbfc-linux: 0.3.19 -> 0.5.2
-Date: Sat, 20 Jun 2026 13:18:13 +0000
-Message-ID: <533449.c4758135845@nixpkgs.nixlore.dev>
-In-Reply-To: <533449@nixpkgs.nixlore.dev>
-References: <533449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 2.5.4 -> 2.5.5
+Date: Sat, 20 Jun 2026 13:32:53 +0000
+Message-ID: <533187.r4537697418@nixpkgs.nixlore.dev>
+In-Reply-To: <533187@nixpkgs.nixlore.dev>
+References: <533187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533449#issuecomment-4758135845
-X-GitHub-Login: Celibistrial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533187#pullrequestreview-4537697418
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the bump! A few things before merge:
+Approved.
 
-**1. `buildInputs` vs `nativeBuildInputs` (blocking)**
+#### Review per https://github.com/NixOS/nixpkgs/tree/567a49d1913ce81ac6e9582e3553dd90a955875f/pkgs#package-updates
 
-`lua5_4`, `curl`, `libxml2`, and `openssl` are linked into the binaries (`-lcurl -lcrypto -llua -lxml2` in the Makefile / `configure.ac`), so they're runtime/link-time deps and belong in `buildInputs`. Only the build tools stay in `nativeBuildInputs`. The current split builds fine natively (both lists resolve to the same packages) but breaks cross-compilation.
+Everything below built/tested on `x86_64-linux` inside a current NixOS 26.05 (with PulseAudio) , after cherry-picking [the commit](https://github.com/NixOS/nixpkgs/pull/533187/commits/90160343a11674115ca07e06e35adb8dfea863ba) together with [a previous update waiting in `staging`](https://github.com/NixOS/nixpkgs/pull/511475/commits/95f82fa6e711b63f1b94ba2b30ba9bfd0f2e46ca) onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/567a49d1913ce81ac6e9582e3553dd90a955875f).
 
-**2. `autoreconfHook`?**
+##### Reviewed points
 
-Any reason for switching off `autoreconfHook` to manual `autoconf`/`automake` + `preConfigure = "./autogen.sh"`? `autogen.sh` looks like it's just `autoreconf --force --install`, which the hook already handles — so I'd expect this to work:
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`
+- [x] executables tested on `x86_64-linux`
+- [x] any change of upstream are verified  (*none*)
+- [x] the motives for any special packaging choices are documented  (*none*)
+- [ ] all depending packages build
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed  (*none*)
+- [x] patches that are remotely available are fetched rather than vendored  (*none*)
 
-```nix
-  nativeBuildInputs = [
-    autoreconfHook
-    pkg-config
-  ];
+More:
 
-  buildInputs = [
-    lua5_4
-    curl
-    libxml2
-    openssl
-  ];
+- [x] `fluidsynth` plays MIDI file from command line
+- [x] `scummvm` plays MIDI game music
+- [x] `openttd` plays background music
+- [x] `vlc` plays MIDI file
 
-  # drop preConfigure / autogen.sh
-```
-
-(keeping `pkg-config` since the Makefile probes `lua5.4` / `libxml-2.0`). Did you hit something that needed the manual path?
-
-**3. License (blocking)**
-
-`lib.licenses.gpl3` is a deprecated alias. Upstream ships bare GPLv3 with no "or later" grant, so this should be `gpl3Only`.
-
-**4. Nice-to-have**
-
-Given the ~1-year gap, consider `passthru.updateScript = nix-update-script { };` and a `versionCheckHook` to assert `nbfc --version`. Not blocking.
-
-Dropping `--prefix`/`--sysconfdir` is fine — both matched the autoconf defaults (`$out` / `$out/etc`), and the install + compiled-in lookup paths derive from the same vars, so config discovery is unaffected.
+Reviewed-by: Yarny0 <Yarny0@users.noreply.github.com>
