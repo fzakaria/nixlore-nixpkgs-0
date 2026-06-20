@@ -1,48 +1,51 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove afldcr
-Date: Sat, 20 Jun 2026 20:14:25 +0000
-Message-ID: <533712.patch.e5ebfc929115@nixpkgs.nixlore.dev>
-In-Reply-To: <533712@nixpkgs.nixlore.dev>
-References: <533712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.4.6 -> 0.4.7
+Date: Sat, 20 Jun 2026 20:15:34 +0000
+Message-ID: <533705.c4759872462@nixpkgs.nixlore.dev>
+In-Reply-To: <533705@nixpkgs.nixlore.dev>
+References: <533705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533712/commits/e5ebfc9291158dea9b09acf8e1d602b45098e7b7
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533705#issuecomment-4759872462
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix     | 6 ------
- pkgs/by-name/po/polybar/package.nix | 1 -
- 2 files changed, 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3b887d7d83a8..b94cd328172f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -772,12 +772,6 @@
-     githubId = 168;
-     name = "Alexander Flatter";
-   };
--  afldcr = {
--    email = "alex@fldcr.com";
--    github = "afldcr";
--    githubId = 335271;
--    name = "James Alexander Feldman-Crough";
--  };
-   afontain = {
-     email = "afontain@posteo.net";
-     github = "necessarily-equal";
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 1890481c389c..6dbc1090a714 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -132,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      afldcr
-       moni
-     ];
-     mainProgram = "polybar";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533705`
+Commit: [`be320f9112960e5ef3155b7e98ed6ad75613f442`](https://github.com/NixOS/nixpkgs/commit/be320f9112960e5ef3155b7e98ed6ad75613f442) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be320f9112960e5ef3155b7e98ed6ad75613f442..pull/533705/head))
+Merge: [`16b9ac343163530234e011fe03d9947ba2b7fd3c`](https://github.com/NixOS/nixpkgs/commit/16b9ac343163530234e011fe03d9947ba2b7fd3c)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/27882340225/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
