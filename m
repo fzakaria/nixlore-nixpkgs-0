@@ -1,79 +1,51 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove vbmithr
-Date: Sat, 20 Jun 2026 20:11:26 +0000
-Message-ID: <533710.patch.29d4c28ad718@nixpkgs.nixlore.dev>
-In-Reply-To: <533710@nixpkgs.nixlore.dev>
-References: <533710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxmf-rs: 0.4.1 -> 0.5.0
+Date: Sat, 20 Jun 2026 20:11:41 +0000
+Message-ID: <533697.c4759863199@nixpkgs.nixlore.dev>
+In-Reply-To: <533697@nixpkgs.nixlore.dev>
+References: <533697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533710/commits/29d4c28ad718031c1cd5f57c906531a240d01463
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533697#issuecomment-4759863199
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                  | 6 ------
- pkgs/development/ocaml-modules/pcre/default.nix  | 4 +---
- pkgs/development/ocaml-modules/react/default.nix | 1 -
- pkgs/development/tools/ocaml/findlib/default.nix | 4 +---
- 4 files changed, 2 insertions(+), 13 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3b887d7d83a8..fa0e1b7d569c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -29020,12 +29020,6 @@
-     githubId = 2612464;
-     name = "Vincent Laporte";
-   };
--  vbmithr = {
--    email = "vb@luminar.eu.org";
--    github = "vbmithr";
--    githubId = 797581;
--    name = "Vincent Bernardoff";
--  };
-   vbrandl = {
-     name = "Valentin Brandl";
-     email = "mail+nixpkgs@vbrandl.net";
-diff --git a/pkgs/development/ocaml-modules/pcre/default.nix b/pkgs/development/ocaml-modules/pcre/default.nix
-index b5c6020c5947..11a345cebeb4 100644
---- a/pkgs/development/ocaml-modules/pcre/default.nix
-+++ b/pkgs/development/ocaml-modules/pcre/default.nix
-@@ -23,8 +23,6 @@ buildDunePackage (finalAttrs: {
-     homepage = "https://mmottl.github.io/pcre-ocaml";
-     description = "Efficient C-library for pattern matching with Perl-style regular expressions in OCaml";
-     license = lib.licenses.lgpl21Plus;
--    maintainers = with lib.maintainers; [
--      vbmithr
--    ];
-+    maintainers = [ ];
-   };
- })
-diff --git a/pkgs/development/ocaml-modules/react/default.nix b/pkgs/development/ocaml-modules/react/default.nix
-index cb096401a66c..4cd701032331 100644
---- a/pkgs/development/ocaml-modules/react/default.nix
-+++ b/pkgs/development/ocaml-modules/react/default.nix
-@@ -34,7 +34,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.bsd3;
-     inherit (ocaml.meta) platforms;
-     maintainers = with lib.maintainers; [
--      vbmithr
-       gal_bolle
-     ];
-   };
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 6864132d99c3..b7888b3d4b29 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -90,9 +90,7 @@ stdenv.mkDerivation rec {
-     description = "O'Caml library manager";
-     homepage = "http://projects.camlcity.org/projects/findlib.html";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      vbmithr
--    ];
-+    maintainers = [ ];
-     mainProgram = "ocamlfind";
-     platforms = ocaml.meta.platforms or [ ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533697`
+Commit: [`a59931d83a08533e4e7ad851b8e4c492f9eca09c`](https://github.com/NixOS/nixpkgs/commit/a59931d83a08533e4e7ad851b8e4c492f9eca09c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a59931d83a08533e4e7ad851b8e4c492f9eca09c..pull/533697/head))
+Merge: [`0d2b2ea3491eb9c39f009ca02f0c3220dca59684`](https://github.com/NixOS/nixpkgs/commit/0d2b2ea3491eb9c39f009ca02f0c3220dca59684)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27881811033/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
