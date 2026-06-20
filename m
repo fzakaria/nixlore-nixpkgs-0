@@ -1,38 +1,30 @@
 From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lua-language-server: 3.18.1 -> 3.18.2
-Date: Sat, 20 Jun 2026 20:31:30 +0000
-Message-ID: <533726.patch.b28540b4cd50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lua-language-server: add yvnth as maintainer
+Date: Sat, 20 Jun 2026 20:31:31 +0000
+Message-ID: <533726.patch.7249344db43b@nixpkgs.nixlore.dev>
 In-Reply-To: <533726@nixpkgs.nixlore.dev>
 References: <533726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533726/commits/b28540b4cd5000fe9ceb030dc1099ee4ab6bb7bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533726/commits/7249344db43b3f8229a9f015f894342d90ffb934
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lua-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lu/lua-language-server/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/lu/lua-language-server/package.nix b/pkgs/by-name/lu/lua-language-server/package.nix
-index b964eaa18cff..b6a08d870f3b 100644
+index b6a08d870f3b..a87504ce7502 100644
 --- a/pkgs/by-name/lu/lua-language-server/package.nix
 +++ b/pkgs/by-name/lu/lua-language-server/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lua-language-server";
--  version = "3.18.1";
-+  version = "3.18.2";
- 
-   src = fetchFromGitHub {
-     owner = "luals";
-     repo = "lua-language-server";
-     tag = finalAttrs.version;
--    hash = "sha256-fD7qFY2xL86x/Ac03HkusvNh9Tn4LiqkJGGXNO0bPO8=";
-+    hash = "sha256-c8YxTNmvloN9oabdbl5ZKgXqhxeZ9eVBt3B0Q9wA/GQ=";
-     fetchSubmodules = true;
-   };
- 
+@@ -137,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+       gepbird
++      yvnth
+     ];
+     mainProgram = "lua-language-server";
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
