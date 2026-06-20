@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConcurAc" <ConcurAc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Fri, 19 Jun 2026 21:22:50 +0000
-Message-ID: <515601.rc3444604114@nixpkgs.nixlore.dev>
-In-Reply-To: <515601.patch.ec6a1ac48b67@nixpkgs.nixlore.dev>
-References: <515601@nixpkgs.nixlore.dev> <515601.patch.ec6a1ac48b67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retrom,retrom-service: init at 0.8.4
+Date: Sat, 20 Jun 2026 08:14:23 +0000
+Message-ID: <516038.c4756974220@nixpkgs.nixlore.dev>
+In-Reply-To: <516038@nixpkgs.nixlore.dev>
+References: <516038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#discussion_r3444604114
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516038#issuecomment-4756974220
+X-GitHub-Login: ConcurAc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnupg_25_experimental/package.nix b/pkgs/by-name/gn/gnupg_25_experimental/package.nix
+@SuperSandro2000 apologies for the time gap here, I've been uncertain about following it up, and thought it was largely a waiting process. 
 
-```suggestion
-    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gnupg.git;a=blob;f=NEWS;hb=refs/tags/gnupg-${finalAttrs.version}";
-```
+The checks still seem to be stuck awaiting approval. Could you approve them when you have the chance?
