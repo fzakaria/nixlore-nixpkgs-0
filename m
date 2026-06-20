@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.banks: 2.4.2 -> 2.4.3
-Date: Sat, 20 Jun 2026 08:42:59 +0000
-Message-ID: <533540.patch.12e285daa765@nixpkgs.nixlore.dev>
-In-Reply-To: <533540@nixpkgs.nixlore.dev>
-References: <533540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: add libXcursor and libXi to buildInputs
+Date: Sat, 20 Jun 2026 08:43:34 +0000
+Message-ID: <533513.c4757038052@nixpkgs.nixlore.dev>
+In-Reply-To: <533513@nixpkgs.nixlore.dev>
+References: <533513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533540/commits/12e285daa765540584a2ecbff17597e310e10b4e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533513#issuecomment-4757038052
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/masci/banks/compare/v2.4.2...v2.4.3
+This seems odd. niri doesn't link to either `libXcursor` or `libXi` on my system and works without issues. the [arch package](https://gitlab.archlinux.org/archlinux/packaging/packages/niri/-/blob/main/PKGBUILD) also doesn't seem to pull those in, so i would think the underlying issue is a different one.
 
-Changelog: https://github.com/masci/banks/releases/tag/v2.4.3
----
- pkgs/development/python-modules/banks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/banks/default.nix b/pkgs/development/python-modules/banks/default.nix
-index d0440bd9dc0c..a3dd269437bc 100644
---- a/pkgs/development/python-modules/banks/default.nix
-+++ b/pkgs/development/python-modules/banks/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "banks";
--  version = "2.4.2";
-+  version = "2.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "masci";
-     repo = "banks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FSulHLWXNO9jz9K7qgrrZcvfe2iQGxdkJVOZlo+Qw/c=";
-+    hash = "sha256-6B/jbvW+nfsruPJMk+z5SP2LS85MYOlmMpBYHypUOHA=";
-   };
- 
-   env.SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+Could you provide the crash-log and ideally a relevant part of your config to make this reproducible?
