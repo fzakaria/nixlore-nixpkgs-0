@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gearboy: 3.8.6 -> 3.8.7
-Date: Sat, 20 Jun 2026 07:55:26 +0000
-Message-ID: <533530.patch.e4cc5298038d@nixpkgs.nixlore.dev>
-In-Reply-To: <533530@nixpkgs.nixlore.dev>
-References: <533530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] microcad: init at version 0.5.0
+Date: Sat, 20 Jun 2026 08:07:26 +0000
+Message-ID: <533059.c4756946445@nixpkgs.nixlore.dev>
+In-Reply-To: <533059@nixpkgs.nixlore.dev>
+References: <533059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533530/commits/e4cc5298038dbf250527fc26dd767d369049105a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533059#issuecomment-4756946445
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gearboy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@fred441a wants to merge this PR.
 
-diff --git a/pkgs/by-name/ge/gearboy/package.nix b/pkgs/by-name/ge/gearboy/package.nix
-index c1c19d8a3a2f..31c41e27c403 100644
---- a/pkgs/by-name/ge/gearboy/package.nix
-+++ b/pkgs/by-name/ge/gearboy/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gearboy";
--  version = "3.8.6";
-+  version = "3.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "drhelius";
-     repo = "Gearboy";
-     tag = finalAttrs.version;
--    hash = "sha256-HdTypXuIVMl3y83RbjNviAtgl2KwCU+faI6ZcG2P/LY=";
-+    hash = "sha256-0HAhYvj1vypDR9OhJDCb5Cyjqwe6s9DDuMUF0rngPtM=";
-   };
- 
-   __structuredAttrs = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :x: fred441a is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
