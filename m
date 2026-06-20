@@ -1,74 +1,70 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/systemd: add many Varlink APIs since v260
-Date: Sat, 20 Jun 2026 20:42:49 +0000
-Message-ID: <533730@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos/systemd/repart: add Varlink socket
+Date: Sat, 20 Jun 2026 20:42:50 +0000
+Message-ID: <533730.patch.1fc433dc5174@nixpkgs.nixlore.dev>
+In-Reply-To: <533730@nixpkgs.nixlore.dev>
+References: <533730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533730/commits/1fc433dc5174ec33192b1d59f6e65c9beed7e9ef
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the Varlink APIs for:
+This enables the ability to use systemd-repart over Varlink at
+/run/systemd/io.systemd.Repart.
 
-- repart
-- importd
-- machined
-- mute-console
-- factory-reset
-- networkd
-- logind
-- udevd
-- resolved
-- pcrextend
-- ask-password
-
-Already present:
-
-- pcrlock (under the right conditions — measured boot)
-- journald
-- hostnamed
-- creds
-- bootctl
-- logind (under /run/systemd)
-- oomd (under /run/systemd)
-- PID1 (under /run/systemd)
-
-Some are skipped (nsresourced, mountfsd, userdbd) as NixOS does not support these subsystems.
-Additionally, a NixOS test for Varlink is added to test them, not all of them (e.g. metrics, monitoring, resolvhook are left aside as an exercise for the reader).
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Change-Id: Ia74fdf8c2cbc4ec52994ba8ceb5796acc731abd3
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533730
-base-commit: f0832b3de0ed30ff02ec3ed06558d3a860821ef3
+ nixos/modules/system/boot/systemd.nix        | 5 +++++
+ nixos/modules/system/boot/systemd/repart.nix | 6 ++++++
+ pkgs/os-specific/linux/systemd/default.nix   | 1 +
+ 3 files changed, 12 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 75b4143d6810..f218863ecf05 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -209,6 +209,11 @@ let
+     "dbus-org.freedesktop.portable1.service"
+     "systemd-portabled.service"
+   ]
++  ++ optionals cfg.package.withRepart [
++    # Varlink APIs
++    "systemd-repart@.service"
++    "systemd-repart.socket"
++  ]
+   ++ [
+     "systemd-exit.service"
+     "systemd-update-done.service"
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index fce8e417991d..2126464c5250 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -157,6 +157,12 @@ in
+     boot.initrd.systemd = lib.mkIf initrdCfg.enable {
+       additionalUpstreamUnits = [
+         "systemd-repart.service"
++        # Varlink APIs
++        # NOTE: compared to stage 2 where the IPC is enabled in the global location, initrd
++        # might be optimized to keep away the repart binary.
++        # As a result, we enable repart IPC in the initrd only if repart is enabled in the initrd.
++        "systemd-repart.socket"
++        "systemd-repart@.service"
+       ];
+ 
+       storePaths = [
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index f0fb666cd8de..47dc60f1d20b 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -703,6 +703,7 @@ stdenv.mkDerivation (finalAttrs: {
+       withMachined
+       withNetworkd
+       withNspawn
++      withRepart
+       withPortabled
+       withSysupdate
+       withTimedated
