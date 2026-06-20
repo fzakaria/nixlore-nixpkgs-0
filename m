@@ -1,15 +1,28 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: 2.1.0 -> 2.7.1
-Date: Sat, 20 Jun 2026 12:51:45 +0000
-Message-ID: <532073.merged.1781959905@nixpkgs.nixlore.dev>
-In-Reply-To: <532073@nixpkgs.nixlore.dev>
-References: <532073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
+Date: Sat, 20 Jun 2026 13:00:07 +0000
+Message-ID: <532123.c4757999020@nixpkgs.nixlore.dev>
+In-Reply-To: <532123@nixpkgs.nixlore.dev>
+References: <532123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532073
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4757999020
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a75b13356f18eb31d779aaff2bc330a28de8d998.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532123`
+Commit: `00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- codex
+- t3code
