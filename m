@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/check-meta: route warnings through handleEvalIssue
-Date: Wed, 17 Jun 2026 11:06:45 +0000
-Message-ID: <523892.r4514925923@nixpkgs.nixlore.dev>
-In-Reply-To: <523892@nixpkgs.nixlore.dev>
-References: <523892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-playwright: 0.7.2 -> 0.8.0
+Date: Sat, 20 Jun 2026 01:29:37 +0000
+Message-ID: <523978.merged.1781918977@nixpkgs.nixlore.dev>
+In-Reply-To: <523978@nixpkgs.nixlore.dev>
+References: <523978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523892#pullrequestreview-4514925923
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523978
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-While the code here looks fine, this would break channel updates, because those require no warnings to be generated. See https://github.com/NixOS/nixpkgs/issues/371223 for more context.
-
-Specifically `nix-build pkgs/top-level/release.nix -A release-checks` (defined [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/nixpkgs-basic-release-checks.nix)) fails if there's any package that has a problem.
-
-I'll think about other potential approaches, but blocking this for now.
-
-Edit: See https://github.com/NixOS/nixpkgs/issues/523712#issuecomment-4730792308
+Merged into master as 058a81ae1e23fbabd14c652f5d55967e72c3eec2.
