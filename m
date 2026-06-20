@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs-macport: update to emacs-mac-30.2.1 for macOS 26 stability
-Date: Sat, 20 Jun 2026 17:40:05 +0000
-Message-ID: <533393.rc3447147646@nixpkgs.nixlore.dev>
-In-Reply-To: <533393.patch.14dcf8706f0e@nixpkgs.nixlore.dev>
-References: <533393@nixpkgs.nixlore.dev> <533393.patch.14dcf8706f0e@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 17:46:38 +0000
+Message-ID: <533393.rc3447162361@nixpkgs.nixlore.dev>
+In-Reply-To: <533393.rc3447147646@nixpkgs.nixlore.dev>
+References: <533393@nixpkgs.nixlore.dev> <533393.rc3447147646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#discussion_r3447147646
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#discussion_r3447162361
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      pname = "emacs-mac";
 >      version = "30.2.50";
 
-It is a bit strange that `version` and `rev` do not refer to the same version.
+Now that I notice you're right. I think there's (and there was) some mismatch between tags naming. @kfiz should we ask the maintainer to add a better tag instead?
