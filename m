@@ -1,29 +1,21 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_26
-Date: Sat, 20 Jun 2026 21:54:11 +0000
-Message-ID: <533619.c4760095056@nixpkgs.nixlore.dev>
-In-Reply-To: <533619@nixpkgs.nixlore.dev>
-References: <533619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb_toolkit: 1.21.0 -> 1.23.0
+Date: Sat, 20 Jun 2026 21:55:44 +0000
+Message-ID: <533695.c4760098190@nixpkgs.nixlore.dev>
+In-Reply-To: <533695@nixpkgs.nixlore.dev>
+References: <533695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533619#issuecomment-4760095056
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533695#issuecomment-4760098190
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-../../src/node_http_parser.cc:28:10: fatal error: 'llhttp.h' file not found
-   28 | #include "llhttp.h"
-      |          ^~~~~~~~~~
-1 error generated.
-```
+> I noticed that this was the only package using cargo-pgrx_0_12_6 and the new version uses 0_18_0. Should cargo-pgrx_0_12_6 be removed?
 
-Weird that I don't see the error locally, I tried with the following:
+Yes, please!
 
-```console
-$ git reset 670e747abbe7c31b18052a9bd34f79168b9a5311 --hard
-HEAD is now at 670e747abbe7 [Backport release-26.05] skim: 4.0.0 → 4.7.0 (#533129)
-$ nix-build -A pkgs.nodejs_26.passthru.tests -j16
-/nix/store/m334cwzcrfv9lrhah1c7vh6mn5xc35i6-nodejs-slim-26.3.1-test-version
-```
+---
+
+Also, please prefix commit message and PR title with `postgresqlPackages.timescaledb_toolkit`, not just the second part. It needs to be an attribute path reachable from the top-level, which is used (in theory, if it wasn't heavily overloaded) by ofborg.
