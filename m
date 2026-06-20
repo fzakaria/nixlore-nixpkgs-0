@@ -1,19 +1,18 @@
-From: "rkochar" <rkochar@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.multiple-cursors-nvim: init at 0.15
-Date: Sat, 20 Jun 2026 11:55:24 +0000
-Message-ID: <533569.c4757649270@nixpkgs.nixlore.dev>
-In-Reply-To: <533569@nixpkgs.nixlore.dev>
-References: <533569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: add riscv64-linux support
+Date: Sat, 20 Jun 2026 11:58:09 +0000
+Message-ID: <533574.c4757662814@nixpkgs.nixlore.dev>
+In-Reply-To: <533574@nixpkgs.nixlore.dev>
+References: <533574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533569#issuecomment-4757649270
-X-GitHub-Login: rkochar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533574#issuecomment-4757662814
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please do not merge yet, would like to update to the latest commit on main. The last semver tag is quite old.
-> 
-> You can do that by providing branch name as the last argument in the CSV file
+Thanks for this PR, I wanted to do something similar.
+Unfortunately, I cannot build this with nixpkgs-review-gha, the bootstrap repeatedly segfaults: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/27870008506/job/82480924279#step:6:1555
 
-Thank you, should be ready now. also changed the generated.nix.
+If you get this to build on riscv64-linux (also try the tests if you are at it), I gladly approve this PR.
