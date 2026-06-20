@@ -1,15 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: update to emacs-mac-30.2.1 for macOS 26 stability
-Date: Sat, 20 Jun 2026 17:32:43 +0000
-Message-ID: <533393.c4759307279@nixpkgs.nixlore.dev>
-In-Reply-To: <533393@nixpkgs.nixlore.dev>
-References: <533393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.7.2 -> 1.7.3
+Date: Sat, 20 Jun 2026 17:37:49 +0000
+Message-ID: <533489.c4759328391@nixpkgs.nixlore.dev>
+In-Reply-To: <533489@nixpkgs.nixlore.dev>
+References: <533489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533393#issuecomment-4759307279
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533489#issuecomment-4759328391
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@archer-65, please tick the tings you have done in the PR template.  For example, I guess you have done some testing for the build result, right?  Also, the commit message should be  `emacs-macport: emacs-mac-30.2 -> emacs-mac-30.2.1`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533489`
+Commit: `8b985bb83a07d597dabbe90a812eedd379faf7e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vacuum-tube
