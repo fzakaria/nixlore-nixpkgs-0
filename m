@@ -1,19 +1,17 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.14.2 -> 0.14.8
-Date: Sat, 20 Jun 2026 16:53:41 +0000
-Message-ID: <533554.r4538333455@nixpkgs.nixlore.dev>
-In-Reply-To: <533554@nixpkgs.nixlore.dev>
-References: <533554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnkparse: init at 1.6.0
+Date: Sat, 20 Jun 2026 16:53:44 +0000
+Message-ID: <533423.rc3447037686@nixpkgs.nixlore.dev>
+In-Reply-To: <533423.patch.14c5e09a5865@nixpkgs.nixlore.dev>
+References: <533423@nixpkgs.nixlore.dev> <533423.patch.14c5e09a5865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533554#pullrequestreview-4538333455
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533423#discussion_r3447037686
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ln/lnkparse/package.nix b/pkgs/by-name/ln/lnkparse/package.nix
 
-The stars aligned, I was on top of this update, then the Windows signing key expired and the release went into limbo...
-
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+This is just duplicating a bunch of logic. You can just use `toPythonApplication` without needing to duplicate the whole derivation
