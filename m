@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fred-drake" <fred-drake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: 2026.05.25 -> 2026.06.01
-Date: Fri, 19 Jun 2026 11:34:38 +0000
-Message-ID: <529017.merged.1781868878@nixpkgs.nixlore.dev>
-In-Reply-To: <529017@nixpkgs.nixlore.dev>
-References: <529017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traceway-cli: init at 1.8.14
+Date: Sat, 20 Jun 2026 02:10:46 +0000
+Message-ID: <528966.c4756021326@nixpkgs.nixlore.dev>
+In-Reply-To: <528966@nixpkgs.nixlore.dev>
+References: <528966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529017
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528966#issuecomment-4756021326
+X-GitHub-Login: fred-drake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0be028ae131a8af47c9f8b178b42a036bebd45c1.
+Friendly bump 🙂 This new-package PR has been reviewed and approved by a community member, with `nixpkgs-review` green on all four platforms (x86_64 / aarch64 × linux / darwin) and all CI passing. The branch is mergeable with no outstanding review comments, and I'm signed up as the maintainer to keep it updated. Would a committer be able to take a look when there's a moment? Happy to make any changes if needed — thanks!
