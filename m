@@ -1,10 +1,12 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pimsync: 0.5.9 -> 0.5.10
-Date: Sat, 20 Jun 2026 19:13:46 +0000
-Message-ID: <533689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pimsync: 0.5.9 -> 0.5.10
+Date: Sat, 20 Jun 2026 19:13:47 +0000
+Message-ID: <533689.patch.caa704f0c761@nixpkgs.nixlore.dev>
+In-Reply-To: <533689@nixpkgs.nixlore.dev>
+References: <533689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533689/commits/caa704f0c7618ba6a175cec4a1124b7af37c5cb5
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 See https://pimsync.whynothugo.nl/changelog.html#v0-5-10 for the
 changelog
-
-I also added myself as a maintainer, if that's okay for @qxrein
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533689
-base-commit: 54f774c3453f6eaa053ccdfc9c71f804aff1091c
+ pkgs/by-name/pi/pimsync/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pimsync/package.nix b/pkgs/by-name/pi/pimsync/package.nix
+index 630fa8ce4074..27822ef73d98 100644
+--- a/pkgs/by-name/pi/pimsync/package.nix
++++ b/pkgs/by-name/pi/pimsync/package.nix
+@@ -7,22 +7,23 @@
+   installShellFiles,
+   makeWrapper,
+   xandikos,
++  cacert,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "pimsync";
+-  version = "0.5.9";
++  version = "0.5.10";
+ 
+   src = fetchFromSourcehut {
+     owner = "~whynothugo";
+     repo = "pimsync";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-bNE0YY7bws8lEGoVg/sXuepBU1/oJPWBdn1wBGzF8s8=";
++    hash = "sha256-YqLOkv0I+1HOlWNA8HoKB6/3ccYbV8u/0BJ/+4xvde4=";
+   };
+ 
+-  cargoHash = "sha256-w3o3qxe/EADeH6LDwBxm0kvdYuwEcuj8GcoVPtBqylA=";
++  cargoHash = "sha256-9sEYeKZDMsbEUQc5V8xJzcKIzF6ugGsk3d5bTOCtYnw=";
+ 
+   env.PIMSYNC_VERSION = finalAttrs.version;
+ 
+@@ -38,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     xandikos
++    cacert
+   ];
+ 
+   postInstall = ''
