@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.py7zr: 1.1.0 -> 1.1.3
-Date: Sat, 20 Jun 2026 01:17:58 +0000
-Message-ID: <533285.merged.1781918278@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jun 2026 01:18:45 +0000
+Message-ID: <533285.c4755843757@nixpkgs.nixlore.dev>
 In-Reply-To: <533285@nixpkgs.nixlore.dev>
 References: <533285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533285
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533285#issuecomment-4755843757
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c87c66e83b92ac28af001488e28780586e9eed.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-533285-to-release-25.11 origin/release-25.11
+cd .worktree/backport-533285-to-release-25.11
+git switch --create backport-533285-to-release-25.11
+git cherry-pick -x 1be1c62a2eb41c9baaec59ca62629b3c1334f1d3
+```
