@@ -1,15 +1,15 @@
-From: "zwang20" <zwang20@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libultrahdr: fix tests on big-endian
-Date: Sat, 20 Jun 2026 08:41:53 +0000
-Message-ID: <533532.closed.1781944913@nixpkgs.nixlore.dev>
-In-Reply-To: <533532@nixpkgs.nixlore.dev>
-References: <533532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaction: 2.4.1 -> 2.5.1
+Date: Sat, 20 Jun 2026 08:42:00 +0000
+Message-ID: <533362.c4757034703@nixpkgs.nixlore.dev>
+In-Reply-To: <533362@nixpkgs.nixlore.dev>
+References: <533362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533532
-X-GitHub-Login: zwang20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533362#issuecomment-4757034703
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No release note URLs to be found anywhere in this thread. Please add them into the commit message body as per CONTRIBUTING.md.
