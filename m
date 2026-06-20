@@ -1,15 +1,74 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] switch-to-configuration-ng: Handle dbus errors
-Date: Sat, 20 Jun 2026 20:42:03 +0000
-Message-ID: <533727.merged.1781988123@nixpkgs.nixlore.dev>
-In-Reply-To: <533727@nixpkgs.nixlore.dev>
-References: <533727@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] nixos/systemd: add many Varlink APIs since v260
+Date: Sat, 20 Jun 2026 20:42:49 +0000
+Message-ID: <533730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533727
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533730
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 98dd7d02076977c8cde875351678aaca758fb818.
+This adds the Varlink APIs for:
+
+- repart
+- importd
+- machined
+- mute-console
+- factory-reset
+- networkd
+- logind
+- udevd
+- resolved
+- pcrextend
+- ask-password
+
+Already present:
+
+- pcrlock (under the right conditions — measured boot)
+- journald
+- hostnamed
+- creds
+- bootctl
+- logind (under /run/systemd)
+- oomd (under /run/systemd)
+- PID1 (under /run/systemd)
+
+Some are skipped (nsresourced, mountfsd, userdbd) as NixOS does not support these subsystems.
+Additionally, a NixOS test for Varlink is added to test them, not all of them (e.g. metrics, monitoring, resolvhook are left aside as an exercise for the reader).
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533730
+base-commit: f0832b3de0ed30ff02ec3ed06558d3a860821ef3
