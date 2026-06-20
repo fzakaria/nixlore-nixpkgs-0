@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.05] nixos/systemd: ship time-set.target
-Date: Sat, 20 Jun 2026 20:28:33 +0000
-Message-ID: <533725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: ship time-set.target
+Date: Sat, 20 Jun 2026 20:28:34 +0000
+Message-ID: <533725.patch.32d1a2d63f24@nixpkgs.nixlore.dev>
+In-Reply-To: <533725@nixpkgs.nixlore.dev>
+References: <533725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533725/commits/32d1a2d63f24fa10f42f0376fc53eb8fe3c64bae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #526425.
+time-sync.target has Wants/After=time-set.target, every OnCalendar=
+timer gains an implicit After=time-set.target, and
+systemd.special(7) documents it as the hook for "system clock has
+been set from a local source". Without the unit file the target is
+not-found, so WantedBy=time-set.target on third-party units is
+silently ignored and the timer ordering is a no-op.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5197842329d5153bc5a3ace63bd7e7d9dc97c83c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533725
-base-commit: 128930c92615bfea75ab6ac9297c71dabfc18276
+ nixos/modules/system/boot/systemd.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 7227ac4277e7..f48256a599a5 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -40,6 +40,7 @@ let
+     "network-online.target"
+     "nss-lookup.target"
+     "nss-user-lookup.target"
++    "time-set.target"
+     "time-sync.target"
+     "first-boot-complete.target"
+   ]
