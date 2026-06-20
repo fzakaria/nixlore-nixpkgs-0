@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openttd-jgrpp: 0.72.3 -> 0.72.4
-Date: Sat, 20 Jun 2026 20:45:09 +0000
-Message-ID: <533731.patch.f62484a5e2b8@nixpkgs.nixlore.dev>
-In-Reply-To: <533731@nixpkgs.nixlore.dev>
-References: <533731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compressed-tensors: 0.15.0.1 -> 0.17.1
+Date: Sat, 20 Jun 2026 20:45:59 +0000
+Message-ID: <533690.c4759942242@nixpkgs.nixlore.dev>
+In-Reply-To: <533690@nixpkgs.nixlore.dev>
+References: <533690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533731/commits/f62484a5e2b88ffcd9243dbdad36d64bbd20207d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533690#issuecomment-4759942242
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openttd-jgrpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openttd-jgrpp/package.nix b/pkgs/by-name/op/openttd-jgrpp/package.nix
-index a362791747e5..310571619822 100644
---- a/pkgs/by-name/op/openttd-jgrpp/package.nix
-+++ b/pkgs/by-name/op/openttd-jgrpp/package.nix
-@@ -7,13 +7,13 @@
- 
- openttd.overrideAttrs (oldAttrs: rec {
-   pname = "openttd-jgrpp";
--  version = "0.72.3";
-+  version = "0.72.4";
- 
-   src = fetchFromGitHub {
-     owner = "JGRennison";
-     repo = "OpenTTD-patches";
-     rev = "jgrpp-${version}";
--    hash = "sha256-W9RakMdyL4eJ/90+/vypzl4FwX7inlrdH9liXNYT3IA=";
-+    hash = "sha256-qiTKoaCUdcm7dJKfxwTtYU8f5C8RYxj7XZL/TtOygtg=";
-   };
-   patches = [ ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533690`
+Commit: `9a6ddc724ee2ace859bafd3701c7b33fef6f150f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.compressed-tensors
+- python314Packages.compressed-tensors
