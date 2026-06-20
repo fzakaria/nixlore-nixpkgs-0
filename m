@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.julialang.language-julia: 1.215.2 -> 1.219.2
-Date: Sat, 20 Jun 2026 16:38:46 +0000
-Message-ID: <533647.r4538288836@nixpkgs.nixlore.dev>
-In-Reply-To: <533647@nixpkgs.nixlore.dev>
-References: <533647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-hangul: 5.1.9 -> 5.1.10
+Date: Sat, 20 Jun 2026 16:39:44 +0000
+Message-ID: <533605.merged.1781973584@nixpkgs.nixlore.dev>
+In-Reply-To: <533605@nixpkgs.nixlore.dev>
+References: <533605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533647#pullrequestreview-4538288836
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into master as 105ba180edf870035c9a40fd4ffe54e944e4671a.
