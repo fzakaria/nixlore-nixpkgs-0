@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_*: set strictDeps for withPackages/JIT
-Date: Sat, 20 Jun 2026 11:54:29 +0000
-Message-ID: <533324.r4537328581@nixpkgs.nixlore.dev>
-In-Reply-To: <533324@nixpkgs.nixlore.dev>
-References: <533324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-parser: 8.11.2 -> 8.11.4
+Date: Sat, 20 Jun 2026 11:56:44 +0000
+Message-ID: <533525.r4537336111@nixpkgs.nixlore.dev>
+In-Reply-To: <533525@nixpkgs.nixlore.dev>
+References: <533525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533324#pullrequestreview-4537328581
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533525#pullrequestreview-4537336111
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Reviewed-by: otavio <otavio@users.noreply.github.com>
