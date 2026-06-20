@@ -1,36 +1,48 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aapt: set for x86_64-linux
-Date: Sat, 20 Jun 2026 20:13:52 +0000
-Message-ID: <533711.patch.7a5f534ceee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diffoscope: fix aarch64-linux eval
+Date: Sat, 20 Jun 2026 20:13:53 +0000
+Message-ID: <533711.patch.861e3956379c@nixpkgs.nixlore.dev>
 In-Reply-To: <533711@nixpkgs.nixlore.dev>
 References: <533711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533711/commits/7a5f534ceee694d7efc2272c177e4918a1ad13bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533711/commits/861e3956379cd51a03fcfad857c8ed5e8426fa70
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 29ef0be5c7c9cb8a9aec7df1e73431dcf20d8fd1)
+(cherry picked from commit 00bca9c4a83fff77657450e5704b89e0b7082667)
 ---
- pkgs/by-name/aa/aapt/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/by-name/di/diffoscope/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/aa/aapt/package.nix b/pkgs/by-name/aa/aapt/package.nix
-index c7767eebe559..7fa35b3f3942 100644
---- a/pkgs/by-name/aa/aapt/package.nix
-+++ b/pkgs/by-name/aa/aapt/package.nix
-@@ -52,11 +52,7 @@ stdenvNoCC.mkDerivation rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ linsui ];
-     teams = [ lib.teams.android ];
--    platforms = lib.platforms.unix;
--    badPlatforms = [
--      # The linux executable only supports x86_64
--      "aarch64-linux"
--    ];
-+    platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index c3b3324d098b..48613d736d09 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -209,11 +209,9 @@ python.pkgs.buildPythonApplication rec {
+     ])
+     ++ lib.optionals enableBloat (
+       [
+-        aapt
+         abootimg
+         apksigcopier
+         apksigner
+-        apktool
+         cbfstool
+         colord
+         enjarify
+@@ -257,6 +255,12 @@ python.pkgs.buildPythonApplication rec {
+       ])
+       # oggvideotools is broken on Darwin, please put it back when it will be fixed?
+       ++ lib.optionals stdenv.hostPlatform.isLinux [ oggvideotools ]
++      # Causes an eval failure
++      # See https://github.com/NixOS/nixpkgs/issues/463873
++      ++ lib.optionals (!stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAarch64) [
++        aapt
++        apktool
++      ]
+     )
+   );
+ 
