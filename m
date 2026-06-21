@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Knuspii" <Knuspii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1116.0 -> 2.1127.0
-Date: Sun, 21 Jun 2026 18:10:22 +0000
-Message-ID: <532706.c4762851750@nixpkgs.nixlore.dev>
-In-Reply-To: <532706@nixpkgs.nixlore.dev>
-References: <532706@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_movim:_0.33.1_=E2=86=92_0.34?=
+Date: Sun, 21 Jun 2026 19:27:13 +0000
+Message-ID: <532856.c4763047491@nixpkgs.nixlore.dev>
+In-Reply-To: <532856@nixpkgs.nixlore.dev>
+References: <532856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532706#issuecomment-4762851750
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532856#issuecomment-4763047491
+X-GitHub-Login: Knuspii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-Command: `nixpkgs-review pr 532706`
-Commit: [`fea2a7d572be04b847f355dbb71ad5dc44192f21`](https://github.com/NixOS/nixpkgs/commit/fea2a7d572be04b847f355dbb71ad5dc44192f21) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fea2a7d572be04b847f355dbb71ad5dc44192f21..pull/532706/head))
-Merge: [`2c472e10d16d0b3562a945b22c27569ba422b2cc`](https://github.com/NixOS/nixpkgs/commit/2c472e10d16d0b3562a945b22c27569ba422b2cc)
+Command: `nixpkgs-review pr 532856`
+Commit: [`bd6c14e64a581dd681cb01f730454481669afed1`](https://github.com/NixOS/nixpkgs/commit/bd6c14e64a581dd681cb01f730454481669afed1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bd6c14e64a581dd681cb01f730454481669afed1..pull/532856/head))
+Merge: [`e703fc461b4c2f3f63c76062d83ebb1684dca5a7`](https://github.com/NixOS/nixpkgs/commit/e703fc461b4c2f3f63c76062d83ebb1684dca5a7)
 
-Triggered by @jeafleohj (26931381)
-Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/27912804881/attempts/1
+Logs: https://github.com/Knuspii/nixpkgs-review-gha/actions/runs/27914825184/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- aws-cdk-cli
+  :white_check_mark: 1 package built:
+
+- movim
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- aws-cdk-cli
+  :white_check_mark: 1 package built:
+
+- movim
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- aws-cdk-cli
+  :white_check_mark: 1 package built:
+
+- movim
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- aws-cdk-cli
+  :white_check_mark: 1 package built:
+
+- movim
