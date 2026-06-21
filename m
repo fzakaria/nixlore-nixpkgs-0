@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/57] function-runner: 9.1.2 -> 9.2.0
-Date: Sun, 21 Jun 2026 21:12:05 +0000
-Message-ID: <534037.patch.328734fe26ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/57] mongodb-7_0: 7.0.34 -> 7.0.37
+Date: Sun, 21 Jun 2026 21:12:06 +0000
+Message-ID: <534037.patch.a6c97676a9a8@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/328734fe26aec5638de5a7044f6f1b77fed1bf7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/a6c97676a9a8a4ef1fa8b9414ffb88dd33f3bf25
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/function-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/
 
-diff --git a/pkgs/by-name/fu/function-runner/package.nix b/pkgs/by-name/fu/function-runner/package.nix
-index 76e0fbeea0c9..4810ce602426 100644
---- a/pkgs/by-name/fu/function-runner/package.nix
-+++ b/pkgs/by-name/fu/function-runner/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "function-runner";
--  version = "9.1.2";
-+  version = "9.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Shopify";
-     repo = "function-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KvReKvmF3i4zlfM8uj3KHamjfudcrhqrKGfK8O5tMpE=";
-+    hash = "sha256-+y4XQ4Oq4RdAMAD2mNtBAVb+8TqDbCNalXNo56UUOD4=";
-   };
- 
--  cargoHash = "sha256-gnEps/o+C8UpukO1oRF4qlhNsoAmyUmxMKGAgSykNY0=";
-+  cargoHash = "sha256-2XkfABzi55J/uO/2zO5QLLNx8pIb+YqowNPdJeMNdDI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Fixes: CVE-2026-9741
+Fixes: CVE-2026-9746
+Fixes: CVE-2026-9747
+Fixes: CVE-2026-9748
+Fixes: CVE-2026-9749
+Fixes: CVE-2026-9750
+Fixes: CVE-2026-9751
+Fixes: CVE-2026-9752
+Fixes: CVE-2026-9753
+Fixes: CVE-2026-9740
+Fixes: CVE-2026-11933
+---
+ pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
+index ce62a058ec82..3104b048a6e8 100644
+--- a/pkgs/servers/nosql/mongodb/7.0.nix
++++ b/pkgs/servers/nosql/mongodb/7.0.nix
+@@ -21,8 +21,8 @@ let
+ in
+ buildMongoDB {
+   inherit avxSupport;
+-  version = "7.0.34";
+-  hash = "sha256-T6TvgDf8LfOb/Licf1Z4mTxPrRjUypU9ytw9DthqGfM=";
++  version = "7.0.37";
++  hash = "sha256-oDBNZTeM3UkXIfhG9IHnZYECVq4+n7pLUtYa8a5ki7E=";
+   patches = [
+     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
+     # NameError: name 'SConsToolingMetrics' is not defined:
