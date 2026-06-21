@@ -1,48 +1,70 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.custom-brand-icons: init at 2026.06.2
-Date: Sun, 21 Jun 2026 18:14:40 +0000
-Message-ID: <533982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.custom-brand-icons: init at 2026.06.2
+Date: Sun, 21 Jun 2026 18:14:41 +0000
+Message-ID: <533982.patch.327d2cb15631@nixpkgs.nixlore.dev>
+In-Reply-To: <533982@nixpkgs.nixlore.dev>
+References: <533982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533982/commits/327d2cb15631b78408af4176a943b56f07f66822
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533982
-base-commit: e00726a075939c58a508e0c3077ed5fedf409e10
+ .../custom-brand-icons/package.nix            | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+new file mode 100644
+index 000000000000..7b59798efd22
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "custom-brand-icons";
++  version = "2026.06.2";
++
++  src = fetchFromGitHub {
++    owner = "elax46";
++    repo = "custom-brand-icons";
++    tag = finalAttrs.version;
++    hash = "sha256-tv8XrKiNEOQiaL+volIwdKiUSn/Y8L3Ot0z9A9HtH9w=";
++  };
++
++  npmDepsHash = "sha256-ZTl9+vXEBR3pvksaLWof8y1WnoL2tAL3KuPzZn7VjjE=";
++
++  buildPhase = ''
++    runHook preBuild
++
++    node custom-icons-builder.cjs
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out/
++    cp -v dist/custom-brand-icons.js -t $out/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Custom brand icons for Home Assistant";
++    homepage = "https://github.com/elax46/custom-brand-icons";
++    changelog = "https://github.com/elax46/custom-brand-icons/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.cc-by-nc-sa-40;
++    maintainers = with lib.maintainers; [ SuperSandro2000 ];
++    platforms = lib.platforms.all;
++  };
++})
