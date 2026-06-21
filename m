@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.custom-brand-icons: init at 2026.06.2
-Date: Sun, 21 Jun 2026 23:34:55 +0000
-Message-ID: <533982.merged.1782084895@nixpkgs.nixlore.dev>
-In-Reply-To: <533982@nixpkgs.nixlore.dev>
-References: <533982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: mark insecure
+Date: Sun, 21 Jun 2026 23:49:33 +0000
+Message-ID: <533963.c4763671351@nixpkgs.nixlore.dev>
+In-Reply-To: <533963@nixpkgs.nixlore.dev>
+References: <533963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533963#issuecomment-4763671351
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9bef3ff826c5728fbc4751132790160fbcdab55.
+There is a migration tool that exists, [Docs](https://userbase.kde.org/Akonadi#How_do_I_switch_from_MySQL/PostgreSQL_to_SQLite?).
+An idea is to be switched to PostgreSQL, then using a rc file, specify a PostgreSQL service that would have be started externally if this tool is used.
