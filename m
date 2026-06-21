@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sentry-sdk: 2.61.1 -> 2.63.0
-Date: Sun, 21 Jun 2026 12:44:30 +0000
-Message-ID: <533901.patch.185761cc03c0@nixpkgs.nixlore.dev>
-In-Reply-To: <533901@nixpkgs.nixlore.dev>
-References: <533901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add basic x32 support
+Date: Sun, 21 Jun 2026 12:44:33 +0000
+Message-ID: <533626.c4762014843@nixpkgs.nixlore.dev>
+In-Reply-To: <533626@nixpkgs.nixlore.dev>
+References: <533626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533901/commits/185761cc03c05b2a37eb3cf37bcf19ba353651a9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533626#issuecomment-4762014843
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/2.63.0/CHANGELOG.md
----
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index ffd8e4689248..90827f32a623 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -69,14 +69,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "sentry-sdk";
--  version = "2.61.1";
-+  version = "2.63.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     tag = finalAttrs.version;
--    hash = "sha256-+F2obD5Yu2ASE8vJTDMzo/ObgH+GHhYBuvjYFAOQ/QM=";
-+    hash = "sha256-Gvvgv6NQtzlwzXSspiu1nApHfu/o+l8SsavcTiZRiVo=";
-   };
- 
-   postPatch = ''
+well, there was an attempt.
