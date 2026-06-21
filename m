@@ -1,56 +1,56 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "kyehn" <228304369+kyehn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [25.11] sqlpage: 0.39.0 -> 0.44.1
-Date: Sun, 21 Jun 2026 10:45:07 +0000
-Message-ID: <533879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] sqlpage: 0.39.0 -> 0.39.1
+Date: Sun, 21 Jun 2026 10:45:08 +0000
+Message-ID: <533879.patch.dc8899be4ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <533879@nixpkgs.nixlore.dev>
+References: <533879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533879/commits/dc8899be4ba1bf98ebdf96150abc537de77271fa
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #462428
-Backports #477319
-Backoprts #529563 (modified)
-Backports #515947 (partially)
-Backports #533808
+Diff: https://github.com/lovasoa/SQLpage/compare/v0.39.0...v0.39.1
 
-Sqlpage now requires rust `1.95+` which wasn't available on `25.11` before.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/lovasoa/SQLpage/blob/refs/tags/v0.39.1/CHANGELOG.md
+(cherry picked from commit b9ee32bc28835c5674d26fe8cd56028b9478cf4e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533879
-base-commit: d7cbb0376a1ceeda534365b6d9ebadd1888418ce
+ pkgs/by-name/sq/sqlpage/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sq/sqlpage/package.nix b/pkgs/by-name/sq/sqlpage/package.nix
+index bef63a5b00e4..61176075f713 100644
+--- a/pkgs/by-name/sq/sqlpage/package.nix
++++ b/pkgs/by-name/sq/sqlpage/package.nix
+@@ -42,13 +42,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "sqlpage";
+-  version = "0.39.0";
++  version = "0.39.1";
+ 
+   src = fetchFromGitHub {
+     owner = "lovasoa";
+     repo = "SQLpage";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-M9WtpDc067G/EfRTJBoDxBrdXRMqOwVTdGgyXSdHlhE=";
++    hash = "sha256-Hj3tMi+3tZ4r/Jpf0PZiWykJsAPItkR/BPwFHYoEOi8=";
+   };
+ 
+   postPatch = ''
+@@ -71,9 +71,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace sqlpage/tomselect.js \
+       --replace-fail '/* !include https://cdn.jsdelivr.net/npm/tom-select@2.4.1/dist/js/tom-select.popular.min.js */' \
+       "$(cat ${tomselect})"
++    substituteInPlace build.rs \
++      --replace-fail "https://cdn.jsdelivr.net/npm/@tabler/icons-sprite@3.35.0/dist/tabler-sprite.svg" "${tablerIcons}" \
++      --replace-fail "copy_url_to_opened_file(&client, sprite_url, &mut sprite_content).await;" "sprite_content = std::fs::read(sprite_url).unwrap();"
+   '';
+ 
+-  cargoHash = "sha256-lUQ1j2f/LXpqpb6VK4Bq2NI0L9KoyEdlPkENMOKkt0w=";
++  cargoHash = "sha256-yTavtt5D0vfcMSvQnBQrIfSfssJ0Ld3O3q4lLSgrgIk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
