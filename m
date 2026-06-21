@@ -1,54 +1,52 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu: 1.12.1 -> 1.12.3
-Date: Sun, 21 Jun 2026 20:47:53 +0000
-Message-ID: <534033.patch.e78fd27d1d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <534033@nixpkgs.nixlore.dev>
-References: <534033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.2-25 -> 7.1.2-26
+Date: Sun, 21 Jun 2026 20:56:19 +0000
+Message-ID: <534034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534033/commits/e78fd27d1d9ee3ebcf608aea5b82c1b1547ac2b0
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opentofu/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-25...7.1.2-26
 
-diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
-index bb65a9ea549a..b0399e076f00 100644
---- a/pkgs/by-name/op/opentofu/package.nix
-+++ b/pkgs/by-name/op/opentofu/package.nix
-@@ -16,16 +16,16 @@
- let
-   package = buildGoModule rec {
-     pname = "opentofu";
--    version = "1.12.1";
-+    version = "1.12.3";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       tag = "v${version}";
--      hash = "sha256-zD1oYHftqBrHGgF8QDHe+2VSfuKLi8ZhocD+0pL9mlI=";
-+      hash = "sha256-/Or8+rMsGbZ9aY/oSOqHH0vMFx9Pl0ZRa9KrVJ4X8Ls=";
-     };
- 
--    vendorHash = "sha256-fsAdTkCU1C6iCKMRc+NRKqfHJ5FczUISfO+g4wGnMJw=";
-+    vendorHash = "sha256-t4RVH90TSTwxNPR2tKQsk8qd6d2OP8MmjAjgIZx7OVY=";
-     ldflags = [
-       "-s"
-       "-w"
-@@ -36,6 +36,11 @@ let
-     nativeBuildInputs = [ installShellFiles ];
-     patches = [ ./provider-path-1_12.patch ];
- 
-+    postPatch = ''
-+      substituteInPlace go.mod \
-+        --replace-fail "go 1.26.4" "go 1.26.3"
-+    '';
-+
-     passthru = {
-       inherit plugins;
-       tests = {
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534034
+base-commit: 5c4d6bb0d8be22050bab58dd8e8c8c21fa443812
