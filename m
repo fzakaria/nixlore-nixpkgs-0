@@ -1,30 +1,27 @@
-From: "samunemeth" <samunemeth@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile: reference executable with full path in desktop file
-Date: Sun, 21 Jun 2026 16:04:56 +0000
-Message-ID: <533413.rc3448696278@nixpkgs.nixlore.dev>
-In-Reply-To: <533413.rc3448262725@nixpkgs.nixlore.dev>
-References: <533413@nixpkgs.nixlore.dev> <533413.rc3448262725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.59.0 -> 2.60.0
+Date: Sun, 21 Jun 2026 16:38:53 +0000
+Message-ID: <533443.c4762616627@nixpkgs.nixlore.dev>
+In-Reply-To: <533443@nixpkgs.nixlore.dev>
+References: <533443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533413#discussion_r3448696278
-X-GitHub-Login: samunemeth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533443#issuecomment-4762616627
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-> @@ -205,7 +205,11 @@ buildPythonPackage (finalAttrs: {
->  
->    postInstall = ''
->      install resources/qtile.desktop -Dt $out/share/xsessions
-> +    substituteInPlace $out/share/xsessions/qtile.desktop \
-> +      --replace-quiet /usr/bin/qtile $out/bin/qtile
+## `nixpkgs-review` result
 
-I think you raise very good points. First of all I have to say that I got the idea for using `$out/bin/qtile` from other packages, but I prefer your suggestion of `''${!outputBin}/bin/qtile`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-This was proposed now as the change to the path broke the flake for Qtile, and we wanted to resolve it
-as swiftly as possible. On second thought, it might be a better idea to try to solve it temporarily in the flake,
-and do this change here sometime before the next version bump for Qtile. In that case, we will be able
-to use `--replace-fail` for better robustness.
+Command: `nixpkgs-review pr 533443`
+Commit: `f5860b7cf142cca8eceeefeaf4a8d4897213aaee`
 
-I will discuss with other Qtile maintainers about how we should proceed with this.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kimai
