@@ -1,15 +1,24 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux: target, buildDTBs are not overridable for generic kernels
-Date: Sun, 21 Jun 2026 14:39:14 +0000
-Message-ID: <533937.c4762308970@nixpkgs.nixlore.dev>
-In-Reply-To: <533937@nixpkgs.nixlore.dev>
-References: <533937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] ldns: 1.9.0 -> 1.9.2
+Date: Sun, 21 Jun 2026 14:40:48 +0000
+Message-ID: <533939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533937#issuecomment-4762308970
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I am aware that these should go away soon, but currently at least AFAICT we leave users with no way to make, e.g., a vmlinuz.efi linux_6_18.
+Bot-based backport to `staging-26.05`, triggered by a label in #530337.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533939
+base-commit: 64786f7b6c623d9bef3615d9bbf87d02b2c9aad7
