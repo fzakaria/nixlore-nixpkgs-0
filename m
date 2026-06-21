@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "atagen" <atagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
-Date: Sun, 21 Jun 2026 00:50:20 +0000
-Message-ID: <532778.c4760469890@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncro: init at 2.4.0; init module
+Date: Sun, 21 Jun 2026 04:22:45 +0000
+Message-ID: <533027.c4760893283@nixpkgs.nixlore.dev>
+In-Reply-To: <533027@nixpkgs.nixlore.dev>
+References: <533027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-4760469890
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533027#issuecomment-4760893283
+X-GitHub-Login: atagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://shells.darmstadt.ccc.de/~hexa/76689.html
+shouldn't module be added to modules list ?
