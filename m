@@ -1,15 +1,29 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Sun, 21 Jun 2026 22:14:28 +0000
-Message-ID: <533958.c4763450264@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eiskaltdcpp: 2.4.2 -> 2.4.2-unstable-2024-11-25
+Date: Sun, 21 Jun 2026 22:30:30 +0000
+Message-ID: <533981.rc3449156814@nixpkgs.nixlore.dev>
+In-Reply-To: <533981.patch.d7dc3587088e@nixpkgs.nixlore.dev>
+References: <533981@nixpkgs.nixlore.dev> <533981.patch.d7dc3587088e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4763450264
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533981#discussion_r3449156814
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try running something like this `LD_DEBUG=libs shotcut 2>&1 > /tmp/shotcut-debug.log` and attach that file to a comment it'll be long, I am curious to see what is loading when as I am not aware of any other open issues like this here or upstream with v26.2.26.
+> diff --git a/pkgs/by-name/ei/eiskaltdcpp/package.nix b/pkgs/by-name/ei/eiskaltdcpp/package.nix
+> @@ -18,24 +19,17 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "eiskaltdcpp";
+>      repo = "eiskaltdcpp";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-JmAopXFS6MkxW0wDQ1bC/ibRmWgOpzU0971hcqAehLU=";
+> +    rev = "697db4b03e3d9ffa48b3d4c74fd043dee7663266";
+> +    sha256 = "sha256-6ExzvfBzV/iVMjdObW76usexm9MW5xwyvTisAFPLQ6Y=";
+
+```suggestion
+    hash = "sha256-6ExzvfBzV/iVMjdObW76usexm9MW5xwyvTisAFPLQ6Y=";
+```
