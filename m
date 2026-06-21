@@ -1,296 +1,265 @@
 From: "Mynacol" <git@mynacol.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] rusty-v8: provide default set of major versions
-Date: Sun, 21 Jun 2026 14:24:43 +0000
-Message-ID: <533935.patch.1010b9a81bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] treewide: adapt update scripts to use named rusty-v8 packages
+Date: Sun, 21 Jun 2026 14:24:44 +0000
+Message-ID: <533935.patch.4d112d22c8ba@nixpkgs.nixlore.dev>
 In-Reply-To: <533935@nixpkgs.nixlore.dev>
 References: <533935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533935/commits/1010b9a81bfa3ecd1d05656a091f008ab5f7e940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533935/commits/4d112d22c8baa42db9167a1e1bb9e23ade22fad7
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates rusty-v8 to the latest minor version of each required major
-version, and adapts dependent packages to use them.
-This limits the number of rusty-v8 versions to one for each required
-major version.
+The update script will automatically create a new major rusty-v8 version
+if required.
 
 Assisted-by: opencode + deepseek-v4-flash
 ---
- pkgs/build-support/build-rusty-v8/default.nix |  2 ++
- pkgs/by-name/br/brioche/package.nix           | 14 ++------------
- pkgs/by-name/co/codex-acp/package.nix         | 14 ++------------
- pkgs/by-name/co/codex/package.nix             | 14 ++------------
- pkgs/by-name/de/deno/package.nix              | 14 ++------------
- pkgs/by-name/go/goose-cli/package.nix         | 14 ++------------
- pkgs/by-name/ru/rusty-v8_145/package.nix      | 16 ++++++++++++++++
- pkgs/by-name/ru/rusty-v8_146/package.nix      | 16 ++++++++++++++++
- pkgs/by-name/ru/rusty-v8_149/package.nix      | 16 ++++++++++++++++
- pkgs/by-name/sp/spacetimedb/package.nix       | 14 ++------------
- 10 files changed, 62 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/ru/rusty-v8_145/package.nix
- create mode 100644 pkgs/by-name/ru/rusty-v8_146/package.nix
- create mode 100644 pkgs/by-name/ru/rusty-v8_149/package.nix
+ .../build-rusty-v8/create-new-version.sh      | 75 +++++++++++++++++++
+ pkgs/by-name/br/brioche/update.sh             |  9 ++-
+ pkgs/by-name/co/codex-acp/update.sh           |  9 ++-
+ pkgs/by-name/co/codex/package.nix             |  9 +--
+ pkgs/by-name/co/codex/update.sh               | 13 ++--
+ pkgs/by-name/de/deno/update.sh                |  9 ++-
+ pkgs/by-name/go/goose-cli/update.sh           |  9 ++-
+ pkgs/by-name/sp/spacetimedb/update.sh         |  9 ++-
+ 8 files changed, 114 insertions(+), 28 deletions(-)
+ create mode 100755 pkgs/build-support/build-rusty-v8/create-new-version.sh
 
-diff --git a/pkgs/build-support/build-rusty-v8/default.nix b/pkgs/build-support/build-rusty-v8/default.nix
-index 1659b799e7db..51a897908dad 100644
---- a/pkgs/build-support/build-rusty-v8/default.nix
-+++ b/pkgs/build-support/build-rusty-v8/default.nix
-@@ -113,6 +113,8 @@ let
- 
-     inherit src cargoHash;
- 
-+    __structuredAttrs = true;
+diff --git a/pkgs/build-support/build-rusty-v8/create-new-version.sh b/pkgs/build-support/build-rusty-v8/create-new-version.sh
+new file mode 100755
+index 000000000000..337605451d24
+--- /dev/null
++++ b/pkgs/build-support/build-rusty-v8/create-new-version.sh
+@@ -0,0 +1,75 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
 +
-     nativeBuildInputs = [
-       llvmPackages.clang
-       python3
-diff --git a/pkgs/by-name/br/brioche/package.nix b/pkgs/by-name/br/brioche/package.nix
-index fb07a4cb1a02..25d96bdf76a4 100644
---- a/pkgs/by-name/br/brioche/package.nix
-+++ b/pkgs/by-name/br/brioche/package.nix
-@@ -3,24 +3,14 @@
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
--  buildRustyV8,
-+  rusty-v8_146,
-   openssl,
-   tzdata,
-   versionCheckHook,
- }:
++set -euo pipefail
++
++new_v8_major=""
++new_v8_version=""
++
++while [[ $# -gt 0 ]]; do
++    case "$1" in
++        --major)
++            new_v8_major="$2"
++            shift 2
++            ;;
++        --version)
++            new_v8_version="$2"
++            shift 2
++            ;;
++        *)
++            echo "Usage: $0 --major MAJOR --version VERSION" >&2
++            exit 1
++            ;;
++    esac
++done
++
++if [[ -z "$new_v8_major" || -z "$new_v8_version" ]]; then
++    echo "Usage: $0 --major MAJOR --version VERSION" >&2
++    exit 1
++fi
++
++SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
++REPO_ROOT="$(cd "$SCRIPT_DIR/../../.." && pwd)"
++
++# Check if rusty-v8_$new_v8_major package already exists
++if nix-instantiate --eval -A "rusty-v8_$new_v8_major" &>/dev/null 2>&1; then
++    echo "rusty-v8_$new_v8_major already exists in nixpkgs" >&2
++    exit 0
++fi
++
++echo "Creating rusty-v8_$new_v8_major package..." >&2
++
++rusty_v8_dir="$REPO_ROOT/pkgs/by-name/ru/rusty-v8_$new_v8_major"
++mkdir -p "$rusty_v8_dir"
++
++# Use distinct placeholder hashes so nix-update can tell them apart
++cat > "$rusty_v8_dir/package.nix" <<EOF
++{ buildRustyV8, fetchFromGitHub }:
++
++buildRustyV8 rec {
++  version = "0.0.0";
++  src = fetchFromGitHub {
++    owner = "denoland";
++    repo = "rusty_v8";
++    tag = "v\${version}";
++    fetchSubmodules = true;
++    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++  };
++  cargoHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB=";
++}
++EOF
++
++echo "Created $rusty_v8_dir/package.nix with placeholder version and fake hashes" >&2
++
++# Fill in version, src hash, and cargoHash using nix-update.
++# --override-filename is needed because nix-update traces 'version' to
++# build-rusty-v8/default.nix (where 'inherit version;' is) instead of
++# this package's file.
++echo "Running nix-update to fill in version, src hash, and cargoHash..." >&2
++package_nix="$rusty_v8_dir/package.nix"
++if ! nix-update -f "$REPO_ROOT/default.nix" "rusty-v8_$new_v8_major" --version "$new_v8_version" --override-filename "$package_nix" 2>&1; then
++    echo "Error: nix-update failed" >&2
++    exit 1
++fi
++
++echo "rusty-v8_$new_v8_major created with version $new_v8_version" >&2
+diff --git a/pkgs/by-name/br/brioche/update.sh b/pkgs/by-name/br/brioche/update.sh
+index d72b4a9f13d7..51347544740d 100755
+--- a/pkgs/by-name/br/brioche/update.sh
++++ b/pkgs/by-name/br/brioche/update.sh
+@@ -17,9 +17,12 @@ fi
+ new_v8_version="$(curl -sL "https://raw.githubusercontent.com/brioche-dev/brioche/refs/tags/v$new_version/Cargo.lock" | \
+   tomlq -r '.package[] | select(.name == "v8") | .version')"
  
- let
--  librusty_v8 = buildRustyV8 rec {
--    version = "146.9.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-7nmt+gQDwJS+Xz4yfbBAPlEn7gx+sxIPyTyy5BPF2tQ=";
--    };
--    cargoHash = "sha256-iqJ9xLHXsMgJu2HzIlA8/GrI9Q7bUg2NsuA/8hsNkQk=";
--  };
-+  librusty_v8 = rusty-v8_146;
- in
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
  
- rustPlatform.buildRustPackage (finalAttrs: {
-diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-index 3bc6e9fa2f8a..cf4b40d7210b 100644
---- a/pkgs/by-name/co/codex-acp/package.nix
-+++ b/pkgs/by-name/co/codex-acp/package.nix
-@@ -7,20 +7,10 @@
-   openssl,
-   libcap,
-   bubblewrap,
--  buildRustyV8,
-+  rusty-v8_146,
- }:
- let
--  librusty_v8 = buildRustyV8 rec {
--    version = "146.4.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-ABlfRtfkxyOCs8dpsSBx3UMYYRz9rUAb7N6CpQgZdMU=";
--    };
--    cargoHash = "sha256-R629/gy46x5pXR9Ig0XCcv42nGHhq0e+n/QaNDCAvXs=";
--  };
-+  librusty_v8 = rusty-v8_146;
-   # codex-acp 0.13.0 pins openai/codex rust-v0.128.0 in Cargo.lock.
-   codexRev = "e4310be51f617f5e60382038fa9cbf53a2429ca4";
-   codexHash = "sha256-v2W0eslPOPHxHX76+bnkE/f4y+MnQuopeOoAC5X16TA=";
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update brioche.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/br/brioche/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ echo "Updated brioche to $new_version with rusty-v8 $new_v8_version"
+diff --git a/pkgs/by-name/co/codex-acp/update.sh b/pkgs/by-name/co/codex-acp/update.sh
+index 2cac1c38054d..f662d0e21d68 100755
+--- a/pkgs/by-name/co/codex-acp/update.sh
++++ b/pkgs/by-name/co/codex-acp/update.sh
+@@ -22,10 +22,13 @@ cargo_lock="$(curl -sL "https://raw.githubusercontent.com/zed-industries/codex-a
+ # Extract v8 version from Cargo.lock
+ new_v8_version="$(echo "$cargo_lock" | tomlq -r '.package[] | select(.name == "v8") | .version')"
+ 
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
+ 
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update codex-acp.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/co/codex-acp/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ # Extract pinned openai/codex source from Cargo.lock (first match)
+ codex_source="$(echo "$cargo_lock" | tomlq -r 'limit(1; .package[] | select(.source // "" | contains("github.com/openai/codex")) | .source)')"
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 4adff970794c..2c8cf3d8eb9a 100644
+index 2c8cf3d8eb9a..88c16990636e 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
-@@ -10,7 +10,7 @@
-   gitMinimal,
-   libcap,
-   libclang,
--  buildRustyV8,
-+  rusty-v8_146,
+@@ -14,7 +14,6 @@
    livekit-libwebrtc,
    lld,
    makeBinaryWrapper,
-@@ -22,17 +22,7 @@
-   installShellCompletions ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
- }:
- let
--  librusty_v8 = buildRustyV8 rec {
--    version = "146.4.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-ABlfRtfkxyOCs8dpsSBx3UMYYRz9rUAb7N6CpQgZdMU=";
--    };
--    cargoHash = "sha256-R629/gy46x5pXR9Ig0XCcv42nGHhq0e+n/QaNDCAvXs=";
--  };
-+  librusty_v8 = rusty-v8_146;
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index 3371bfd2a1d3..fce181212a5f 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -9,7 +9,7 @@
-   installShellFiles,
-   makeBinaryWrapper,
-   versionCheckHook,
--  buildRustyV8,
-+  rusty-v8_149,
-   libffi,
-   sqlite,
-   lld,
-@@ -30,17 +30,7 @@
- let
-   canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
--  librusty_v8 = buildRustyV8 rec {
--    version = "149.3.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-hQfSDpdQBeQrOerXi+fI6mGCXkFH2ro90eWZX7xcwjA=";
--    };
--    cargoHash = "sha256-ROz8f+o/OVNKSm4Hp1z4eCI2pmlNTUpBZ5447uvVXUk=";
--  };
-+  librusty_v8 = rusty-v8_149;
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "deno";
-diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-index 50c925a367ff..62a5beb4335c 100644
---- a/pkgs/by-name/go/goose-cli/package.nix
-+++ b/pkgs/by-name/go/goose-cli/package.nix
-@@ -15,7 +15,7 @@
-   versionCheckHook,
-   llvmPackages,
-   makeWrapper,
--  buildRustyV8,
-+  rusty-v8_145,
- 
-   # Extension(s) Dependencies
-   python3,
-@@ -31,17 +31,7 @@
- }:
- 
- let
--  librusty_v8 = buildRustyV8 rec {
--    version = "145.0.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-uFB5Ao92c4tTTpEli5se8I9fvBrNHrDV3sbxJDokp/M=";
--    };
--    cargoHash = "sha256-YlEn1fUmIELz+80EMM4fc2BWG0y/700SIiNs8GIOtoY=";
--  };
-+  librusty_v8 = rusty-v8_145;
-   gpt-4o-tokenizer = fetchurl {
-     url = "https://huggingface.co/Xenova/gpt-4o/resolve/31376962e96831b948abe05d420160d0793a65a4/tokenizer.json";
-     hash = "sha256-Q6OtRhimqTj4wmFBVOoQwxrVOmLVaDrgsOYTNXXO8H4=";
-diff --git a/pkgs/by-name/ru/rusty-v8_145/package.nix b/pkgs/by-name/ru/rusty-v8_145/package.nix
-new file mode 100644
-index 000000000000..aa6de420539d
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-v8_145/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  buildRustyV8,
-+  fetchFromGitHub,
-+}:
-+
-+buildRustyV8 rec {
-+  version = "145.0.0";
-+  src = fetchFromGitHub {
-+    owner = "denoland";
-+    repo = "rusty_v8";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-uFB5Ao92c4tTTpEli5se8I9fvBrNHrDV3sbxJDokp/M=";
-+  };
-+  cargoHash = "sha256-YlEn1fUmIELz+80EMM4fc2BWG0y/700SIiNs8GIOtoY=";
-+}
-diff --git a/pkgs/by-name/ru/rusty-v8_146/package.nix b/pkgs/by-name/ru/rusty-v8_146/package.nix
-new file mode 100644
-index 000000000000..50c772f71fd4
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-v8_146/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  buildRustyV8,
-+  fetchFromGitHub,
-+}:
-+
-+buildRustyV8 rec {
-+  version = "146.9.0";
-+  src = fetchFromGitHub {
-+    owner = "denoland";
-+    repo = "rusty_v8";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-7nmt+gQDwJS+Xz4yfbBAPlEn7gx+sxIPyTyy5BPF2tQ=";
-+  };
-+  cargoHash = "sha256-iqJ9xLHXsMgJu2HzIlA8/GrI9Q7bUg2NsuA/8hsNkQk=";
-+}
-diff --git a/pkgs/by-name/ru/rusty-v8_149/package.nix b/pkgs/by-name/ru/rusty-v8_149/package.nix
-new file mode 100644
-index 000000000000..62aead46ad92
---- /dev/null
-+++ b/pkgs/by-name/ru/rusty-v8_149/package.nix
-@@ -0,0 +1,16 @@
-+{
-+  buildRustyV8,
-+  fetchFromGitHub,
-+}:
-+
-+buildRustyV8 rec {
-+  version = "149.4.0";
-+  src = fetchFromGitHub {
-+    owner = "denoland";
-+    repo = "rusty_v8";
-+    tag = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-n4dKtki9ov0lWBeLmMDI4Tpk8zQ8YYSf04QW6DTYisY=";
-+  };
-+  cargoHash = "sha256-bGqg/6sfBaF/JpObgXyP4Mh+4P9zfuzd454m4wjluGw=";
-+}
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index 3596ac600be4..27695a861263 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -7,20 +7,10 @@
-   perl,
+-  nix-update-script,
+   pkg-config,
    openssl,
-   versionCheckHook,
--  buildRustyV8,
-+  rusty-v8_145,
- }:
- let
--  librusty_v8 = buildRustyV8 rec {
--    version = "145.0.0";
--    src = fetchFromGitHub {
--      owner = "denoland";
--      repo = "rusty_v8";
--      tag = "v${version}";
--      fetchSubmodules = true;
--      hash = "sha256-uFB5Ao92c4tTTpEli5se8I9fvBrNHrDV3sbxJDokp/M=";
+   ripgrep,
+@@ -129,13 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   passthru = {
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--use-github-releases"
+-        "--version-regex"
+-        "^rust-v(\\d+\\.\\d+\\.\\d+)$"
+-      ];
 -    };
--    cargoHash = "sha256-YlEn1fUmIELz+80EMM4fc2BWG0y/700SIiNs8GIOtoY=";
--  };
-+  librusty_v8 = rusty-v8_145;
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spacetimedb";
++    updateScript = ./update.sh;
+     inherit librusty_v8;
+   };
+ 
+diff --git a/pkgs/by-name/co/codex/update.sh b/pkgs/by-name/co/codex/update.sh
+index 74c479fc7199..940900489ae0 100755
+--- a/pkgs/by-name/co/codex/update.sh
++++ b/pkgs/by-name/co/codex/update.sh
+@@ -14,13 +14,16 @@ if [ "$old_version" = "$new_version" ]; then
+ fi
+ 
+ # Extract v8 version from codex's Cargo.lock
+-# codex uses rust-v prefix for tags
+-new_v8_version="$(curl -sL "https://raw.githubusercontent.com/openai/codex/refs/tags/rust-v$new_version/Cargo.lock" | \
++# codex uses rust-v prefix for tags and Cargo.lock is in codex-rs/
++new_v8_version="$(curl -sL "https://raw.githubusercontent.com/openai/codex/refs/tags/rust-v$new_version/codex-rs/Cargo.lock" | \
+   tomlq -r '.package[] | select(.name == "v8") | .version')"
+ 
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
+ 
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update codex.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/co/codex/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ echo "Updated codex to $new_version with rusty-v8 $new_v8_version"
+diff --git a/pkgs/by-name/de/deno/update.sh b/pkgs/by-name/de/deno/update.sh
+index 97845924c8f6..a6c9fd6bf272 100755
+--- a/pkgs/by-name/de/deno/update.sh
++++ b/pkgs/by-name/de/deno/update.sh
+@@ -17,9 +17,12 @@ fi
+ new_v8_version="$(curl -sL "https://raw.githubusercontent.com/denoland/deno/refs/tags/v$new_version/Cargo.lock" | \
+   tomlq -r '.package[] | select(.name == "v8") | .version')"
+ 
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
+ 
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update deno.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/de/deno/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ echo "Updated deno to $new_version with rusty-v8 $new_v8_version"
+diff --git a/pkgs/by-name/go/goose-cli/update.sh b/pkgs/by-name/go/goose-cli/update.sh
+index 58e27f4550e5..e006cb9a9363 100755
+--- a/pkgs/by-name/go/goose-cli/update.sh
++++ b/pkgs/by-name/go/goose-cli/update.sh
+@@ -17,9 +17,12 @@ fi
+ new_v8_version="$(curl -sL "https://raw.githubusercontent.com/block/goose/refs/tags/v$new_version/Cargo.lock" | \
+   tomlq -r '.package[] | select(.name == "v8") | .version')"
+ 
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
+ 
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update goose-cli.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/go/goose-cli/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ echo "Updated goose-cli to $new_version with rusty-v8 $new_v8_version"
+diff --git a/pkgs/by-name/sp/spacetimedb/update.sh b/pkgs/by-name/sp/spacetimedb/update.sh
+index 62247efd654c..d7f07cdbc5fd 100755
+--- a/pkgs/by-name/sp/spacetimedb/update.sh
++++ b/pkgs/by-name/sp/spacetimedb/update.sh
+@@ -17,9 +17,12 @@ fi
+ new_v8_version="$(curl -sL "https://raw.githubusercontent.com/clockworklabs/SpacetimeDB/refs/tags/v$new_version/Cargo.lock" | \
+   tomlq -r '.package[] | select(.name == "v8") | .version')"
+ 
+-echo "Updating librusty_v8 to $new_v8_version"
++new_v8_major="$(echo "$new_v8_version" | cut -d. -f1)"
++echo "Updating librusty_v8 to $new_v8_version (rusty-v8_$new_v8_major)"
+ 
+-# Update librusty_v8 via nix-update on the passthru
+-nix-update spacetimedb.librusty_v8 "--version=$new_v8_version" --override-filename pkgs/by-name/sp/spacetimedb/package.nix
++"$(dirname "${BASH_SOURCE[0]}")/../../../../pkgs/build-support/build-rusty-v8/create-new-version.sh" --major "$new_v8_major" --version "$new_v8_version"
++
++# Update rusty-v8 import in package.nix
++sed -i "s/rusty-v8_[0-9]\+/rusty-v8_$new_v8_major/g" "$(dirname "${BASH_SOURCE[0]}")/package.nix"
+ 
+ echo "Updated spacetimedb to $new_version with rusty-v8 $new_v8_version"
