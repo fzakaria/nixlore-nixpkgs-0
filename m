@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] vicinae: 0.21.3 -> 0.21.6
-Date: Sun, 21 Jun 2026 00:04:18 +0000
-Message-ID: <533771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vicinae: 0.21.3 -> 0.21.6
+Date: Sun, 21 Jun 2026 00:04:19 +0000
+Message-ID: <533771.patch.dae377b747ce@nixpkgs.nixlore.dev>
+In-Reply-To: <533771@nixpkgs.nixlore.dev>
+References: <533771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533771/commits/dae377b747ce9856b81b55f3d8bf2e673561f604
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530041.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca12618780dc2dae9b977589796545fc86092352)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533771
-base-commit: 9f81ec86eb797f8404ec00384e282e7d2e03cb1d
+ pkgs/by-name/vi/vicinae/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vicinae/package.nix b/pkgs/by-name/vi/vicinae/package.nix
+index ae2ee689bc32..9609e32b76fa 100644
+--- a/pkgs/by-name/vi/vicinae/package.nix
++++ b/pkgs/by-name/vi/vicinae/package.nix
+@@ -21,13 +21,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vicinae";
+-  version = "0.21.3";
++  version = "0.21.6";
+ 
+   src = fetchFromGitHub {
+     owner = "vicinaehq";
+     repo = "vicinae";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MDx66Kf8TOdszkxlLUzEscvISkYZLcXuGU8Y6Ke0tqs=";
++    hash = "sha256-4Dj7joNwTKX/e6TWIt9hCK0ojW6oVcrLFqhniHKtwpc=";
+   };
+ 
+   apiDeps = fetchNpmDeps {
