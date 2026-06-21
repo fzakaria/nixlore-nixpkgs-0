@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polonium: 1.1 -> 1.2.0
-Date: Sun, 21 Jun 2026 02:25:08 +0000
-Message-ID: <533799.patch.71850eefeb69@nixpkgs.nixlore.dev>
-In-Reply-To: <533799@nixpkgs.nixlore.dev>
-References: <533799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.2.0 -> 1.3.0
+Date: Sun, 21 Jun 2026 02:30:43 +0000
+Message-ID: <533797.c4760678231@nixpkgs.nixlore.dev>
+In-Reply-To: <533797@nixpkgs.nixlore.dev>
+References: <533797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533799/commits/71850eefeb69ee0bcf5726069193ab746f7f0872
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533797#issuecomment-4760678231
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polonium/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/polonium/package.nix b/pkgs/by-name/po/polonium/package.nix
-index 339ac13fbc08..831659f414ab 100644
---- a/pkgs/by-name/po/polonium/package.nix
-+++ b/pkgs/by-name/po/polonium/package.nix
-@@ -7,17 +7,17 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "polonium";
--  version = "1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeroxoneafour";
-     repo = "polonium";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Rn6mfn1R7K36fcLfIlt89SSfDQ8r6Ck0lHcI0H/yGWI=";
-+    hash = "sha256-R50Br8GGVVkA/AtXvYazgBWSEax0KEvWwyFQv3zqWqU=";
-     fetchSubmodules = true;
-   };
- 
--  npmDepsHash = "sha256-9j5UxPRfFnaqDAW877TDNHH4rmN5QvzsUSeRVCjIz3g=";
-+  npmDepsHash = "sha256-T8dW+ctRlN8fIJtPKy0niWcCuQTd3GV5MbmaZf8CqZk=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 533797`
+Commit: [`a7e477c7210fffa563b0dcdcc656c04a8a1072a6`](https://github.com/NixOS/nixpkgs/commit/a7e477c7210fffa563b0dcdcc656c04a8a1072a6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7e477c7210fffa563b0dcdcc656c04a8a1072a6..pull/533797/head))
+Merge: [`5ea86b680205de81fe68c86bb257f450048d2d22`](https://github.com/NixOS/nixpkgs/commit/5ea86b680205de81fe68c86bb257f450048d2d22)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27890849894/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
