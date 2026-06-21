@@ -1,60 +1,54 @@
-From: "Henri Peurasaari" <henri.peurasaari@helsinki.fi>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] archon-lite: init at 9.3.85
-Date: Sun, 21 Jun 2026 23:15:29 +0000
-Message-ID: <534071.patch.ea358ade8369@nixpkgs.nixlore.dev>
-In-Reply-To: <534071@nixpkgs.nixlore.dev>
-References: <534071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [release-26.05] nocturne: 1.2.1 -> 1.3.0
+Date: Sun, 21 Jun 2026 23:15:33 +0000
+Message-ID: <534072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534071/commits/ea358ade83694da9492e8e83a7a0d93865df9d61
-X-GitHub-Login: sophiebsw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534072
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sophiebsw <sophiebsw@gmail.com>
-Co-authored-by: hekazu <henri.peurasaari@helsinki.fi>
----
- pkgs/by-name/ar/archon-lite/package.nix | 33 +++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/ar/archon-lite/package.nix
+- **nocturne: 1.2.1 -> 1.2.2**
+- **nocturne: add a gdk-pixbuf module**
+- **nocturne: 1.2.2 -> 1.3.0**
 
-diff --git a/pkgs/by-name/ar/archon-lite/package.nix b/pkgs/by-name/ar/archon-lite/package.nix
-new file mode 100644
-index 000000000000..3e340f2d8e22
---- /dev/null
-+++ b/pkgs/by-name/ar/archon-lite/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  appimageTools,
-+  fetchurl,
-+  nix-update-script,
-+}:
-+let
-+  pname = "archon-lite";
-+  version = "9.3.85";
-+  src = fetchurl {
-+    url = "https://github.com/RPGLogs/Uploaders-archon-lite/releases/download/v${version}/archon-lite-v${version}.AppImage";
-+    hash = "sha256-ooNvgbtV6HKgzRLgHZul92NLnEB8oX6fHL6iwfHajVA=";
-+  };
-+in
-+appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Application for uploading MMORPG combat logs";
-+    homepage = "https://www.archon.gg/download";
-+    downloadPage = "https://github.com/RPGLogs/Uploaders-archon-lite/releases/tag/v${version}";
-+    license = lib.licenses.unfree; # no license listed
-+    mainProgram = "archon-lite";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      hekazu
-+      sophiebsw
-+    ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+https://github.com/user-attachments/assets/cdd88c59-0ddc-4623-bcfa-8a829ef23d1c
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534072
+base-commit: 6834f028eda95d71d9f4d3137888480caddd0562
