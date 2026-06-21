@@ -1,34 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.47.0 -> 5.49.0
-Date: Sun, 21 Jun 2026 17:03:47 +0000
-Message-ID: <533427.c4762679615@nixpkgs.nixlore.dev>
-In-Reply-To: <533427@nixpkgs.nixlore.dev>
-References: <533427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.59.0 -> 2.60.0
+Date: Sun, 21 Jun 2026 17:08:37 +0000
+Message-ID: <533443.merged.1782061717@nixpkgs.nixlore.dev>
+In-Reply-To: <533443@nixpkgs.nixlore.dev>
+References: <533443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533427#issuecomment-4762679615
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533427`
-Commit: `a30c51d802a1c864d2f8e7461891910970aa09c3`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- sage
-- sageWithDoc
-
-  :white_check_mark: 3 packages built:
-
-- maxima
-- maxima-ecl
-- wxmaxima
+Merged into master as 222635fc671400ac218e9c864eedc5d6e3575c77.
