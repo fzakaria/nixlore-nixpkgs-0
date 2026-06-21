@@ -1,105 +1,50 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudachi-rs: 0.6.10 -> 0.6.11
-Date: Sun, 21 Jun 2026 20:34:40 +0000
-Message-ID: <534019.c4763213957@nixpkgs.nixlore.dev>
-In-Reply-To: <534019@nixpkgs.nixlore.dev>
-References: <534019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ticker: 5.2.1 -> 5.3.0
+Date: Sun, 21 Jun 2026 20:35:33 +0000
+Message-ID: <534030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534019#issuecomment-4763213957
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534030
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+update to 5.3.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 534019`
-Commit: [`6617de4fb8d2123bead5760e69174837da2198eb`](https://github.com/NixOS/nixpkgs/commit/6617de4fb8d2123bead5760e69174837da2198eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6617de4fb8d2123bead5760e69174837da2198eb..pull/534019/head))
-Merge: [`dd5bf2f50a9ca3712274db8c7610524d2856c776`](https://github.com/NixOS/nixpkgs/commit/dd5bf2f50a9ca3712274db8c7610524d2856c776)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27916436203
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-534019-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/kfh1s1cv02c5z3fajbaqjy1j7dhpa81n-python3.13-sudachipy-0.6.11 \
-  /nix/store/spz87r9j1pwxm0gjf7pa0bnlaz7xfkpa-python3.13-sudachipy-0.6.11-dist \
-  /nix/store/wsgcf3bcxssvpl67xc8p4wgx1miy4bqx-sudachi-rs-0.6.11
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-534019-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/4byhggnfx78wgndx6ipk29dh7q31xjkh-python3.13-sudachipy-0.6.11 \
-  /nix/store/svw9i5qh9kkk5lhqhqs71snk574y4ggw-python3.13-sudachipy-0.6.11-dist \
-  /nix/store/71wzkyr3rf8ywi5hxbs81k2qmdas25j8-sudachi-rs-0.6.11
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-534019-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/r3g5fn5j5kb3iyig2x4b4k5lvd3j0q22-python3.13-sudachipy-0.6.11 \
-  /nix/store/36drh4yyknc4q7mjm07p0krd5z95ak2l-python3.13-sudachipy-0.6.11-dist \
-  /nix/store/80ig64fcxfkfnwkcn8jccdc8n2jmlplm-sudachi-rs-0.6.11
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-534019-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/k4yahzrnnzxwvk5ygfp7axcvsch680sa-python3.13-sudachipy-0.6.11 \
-  /nix/store/sqhfvkgha3vmd0jkhh0p4vbc1552bpml-python3.13-sudachipy-0.6.11-dist \
-  /nix/store/b8wgrcbc48170lrxbdx6c1pdqr0mvl51-sudachi-rs-0.6.11
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sudachipy
-- sudachi-rs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sudachipy
-- sudachi-rs
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sudachipy
-- sudachi-rs
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sudachipy
-- sudachi-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/534030
+base-commit: c85bd78ea28b0897049f61ab816f051adc7f1865
