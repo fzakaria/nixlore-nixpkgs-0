@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.11.5 -> 1.11.8
-Date: Sun, 21 Jun 2026 19:00:41 +0000
-Message-ID: <527112.r4540140747@nixpkgs.nixlore.dev>
-In-Reply-To: <527112@nixpkgs.nixlore.dev>
-References: <527112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Sun, 21 Jun 2026 22:06:33 +0000
+Message-ID: <527401.rc3449131730@nixpkgs.nixlore.dev>
+In-Reply-To: <527401.rc3408575444@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev> <527401.rc3408575444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527112#pullrequestreview-4540140747
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3449131730
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +  pname = "waypaper-engine";
+> +  inherit version src;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [
+> +    nodejs # in case scripts are run outside of a pnpm call
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+needed for pnpm
