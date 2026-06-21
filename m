@@ -1,67 +1,44 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] detect-it-easy: 3.10 -> 3.21
-Date: Sun, 21 Jun 2026 18:00:06 +0000
-Message-ID: <533971.c4762823195@nixpkgs.nixlore.dev>
-In-Reply-To: <533971@nixpkgs.nixlore.dev>
-References: <533971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] gitea: 1.26.2 -> 1.26.4
+Date: Sun, 21 Jun 2026 18:00:55 +0000
+Message-ID: <533951.c4762825485@nixpkgs.nixlore.dev>
+In-Reply-To: <533951@nixpkgs.nixlore.dev>
+References: <533951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533971#issuecomment-4762823195
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533951#issuecomment-4762825485
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-Command: `nixpkgs-review pr 533971`
-Commit: [`3bce6363b6ca38862251c4ce4499b0cca2356c6f`](https://github.com/NixOS/nixpkgs/commit/3bce6363b6ca38862251c4ce4499b0cca2356c6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bce6363b6ca38862251c4ce4499b0cca2356c6f..pull/533971/head))
-Merge: [`9421101ab77bc2596f06e9272a6cd38d0eba49a2`](https://github.com/NixOS/nixpkgs/commit/9421101ab77bc2596f06e9272a6cd38d0eba49a2)
+Command: `nixpkgs-review pr 533951`
+Commit: [`5ecf727bd21100a964a261fa5fbdd8cc795bc724`](https://github.com/NixOS/nixpkgs/commit/5ecf727bd21100a964a261fa5fbdd8cc795bc724) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ecf727bd21100a964a261fa5fbdd8cc795bc724..pull/533951/head))
+Merge: [`1aa90b622b197e5d3a0b3b8a65e1966cdf2bca70`](https://github.com/NixOS/nixpkgs/commit/1aa90b622b197e5d3a0b3b8a65e1966cdf2bca70)
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27912034850
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27912587911/attempts/1
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-533971-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/4jsbxnl5lh5jyj6hlcfx0hkqb7ghp5k1-detect-it-easy-3.21
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-533971-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/k4h83clsca87s79q54hms1vpdff86lff-detect-it-easy-3.21
-```
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- detect-it-easy
+- gitea
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- detect-it-easy
+- gitea
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+  :white_check_mark: 1 package built:
+
+- gitea
