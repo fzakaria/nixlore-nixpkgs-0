@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcachefs: fix vmlinux path
-Date: Sun, 21 Jun 2026 13:23:24 +0000
-Message-ID: <533907.merged.1782048204@nixpkgs.nixlore.dev>
-In-Reply-To: <533907@nixpkgs.nixlore.dev>
-References: <533907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] linuxPackages.bcachefs: fix vmlinux path
+Date: Sun, 21 Jun 2026 13:24:09 +0000
+Message-ID: <533917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533907
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbb844868c374dab5a5b0e5a666cd6970e65247a.
+Bot-based backport to `release-25.11`, triggered by a label in #533907.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533917
+base-commit: c15947e5e0c1716437a8c19f9e03c9ae6e22dd9d
