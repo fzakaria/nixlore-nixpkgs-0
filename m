@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotenvx: 1.71.2 -> 1.75.1
-Date: Sun, 21 Jun 2026 03:37:24 +0000
-Message-ID: <533812.patch.0dad36bce650@nixpkgs.nixlore.dev>
-In-Reply-To: <533812@nixpkgs.nixlore.dev>
-References: <533812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: fix Darwin build
+Date: Sun, 21 Jun 2026 03:43:33 +0000
+Message-ID: <533639.rc3447863898@nixpkgs.nixlore.dev>
+In-Reply-To: <533639.rc3447113714@nixpkgs.nixlore.dev>
+References: <533639@nixpkgs.nixlore.dev> <533639.rc3447113714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533812/commits/0dad36bce6500662e7ac1c14608cc035381c3d3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533639#discussion_r3447863898
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotenvx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
+> @@ -48,8 +48,22 @@ let
+> [...]
+> +        # still eagerly initializes disabled benchmark artifacts, which probes the
+> +        # native Darwin SDK and fails in the Nix sandbox with DarwinSdkNotFound.
+> +        substituteInPlace "$ZIG_GLOBAL_CACHE_DIR"/p/ghostty-*/build.zig \
+> +          --replace-fail '    const bench = try buildpkg.GhosttyBench.init(b, &deps);' '    if (config.emit_bench) {
+> +          const bench = try buildpkg.GhosttyBench.init(b, &deps);' \
+> +          --replace-fail '    if (config.emit_bench) bench.install();' '        bench.install();
+> +      }'
+> +    ''
 
-diff --git a/pkgs/by-name/do/dotenvx/package.nix b/pkgs/by-name/do/dotenvx/package.nix
-index 2ca9efcf88e7..efbc3f010da2 100644
---- a/pkgs/by-name/do/dotenvx/package.nix
-+++ b/pkgs/by-name/do/dotenvx/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "dotenvx";
--  version = "1.71.2";
-+  version = "1.75.1";
- 
-   src = fetchFromGitHub {
-     owner = "dotenvx";
-     repo = "dotenvx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-51mmOF03j+JpyE4fyoqmZdgHtAOPhdEQiUTTATPFujM=";
-+    hash = "sha256-pcn4YyFMba8oX0gFrlHHuKucMy+F0FMtM/FaSb6ZWDE=";
-   };
- 
--  npmDepsHash = "sha256-3+Dn4XE5BH3QfeHVILLP/3ZESmhbYuzfT6IAIOLCJkQ=";
-+  npmDepsHash = "sha256-RucWpXNW1whEyqRtqtaq6NiGz9/Jh5N9N4GUP92/k44=";
- 
-   dontNpmBuild = true;
- 
+~~The diff looks fine except the indentation. But it must be fixed by upstream (ghostty) instead of nixpkgs. Are there any existing PR or issue on it?~~
