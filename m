@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.grpc-google-iam-v1: 3.31.3 -> 0.14.4
-Date: Sun, 21 Jun 2026 21:28:54 +0000
-Message-ID: <534042.closed.1782077334@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 21:28:55 +0000
+Message-ID: <534042.reopened.1782077335@nixpkgs.nixlore.dev>
 In-Reply-To: <534042@nixpkgs.nixlore.dev>
 References: <534042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
