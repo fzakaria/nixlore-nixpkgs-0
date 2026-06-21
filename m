@@ -1,36 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jq: 1.8.1 -> 1.8.2
-Date: Sun, 21 Jun 2026 22:37:30 +0000
-Message-ID: <533754.c4763503039@nixpkgs.nixlore.dev>
-In-Reply-To: <533754@nixpkgs.nixlore.dev>
-References: <533754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.kreuzwerker_docker: 4.4.0 -> 4.5.0
+Date: Sun, 21 Jun 2026 22:41:42 +0000
+Message-ID: <533891.merged.1782081702@nixpkgs.nixlore.dev>
+In-Reply-To: <533891@nixpkgs.nixlore.dev>
+References: <533891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533754#issuecomment-4763503039
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533891
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bartoostveen wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: bartoostveen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: bartoostveen is a maintainer of all touched packages on the staging branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - 7c6f434c
-> - ncfavier
-> - 06kellyjac
-> - Artturin
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 3bfeebf74d55bd5a526c154f34adeb4c70051f95.
