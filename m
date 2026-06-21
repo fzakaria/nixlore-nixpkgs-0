@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-time: 2026.6.3 -> 2026.6.16
-Date: Sun, 21 Jun 2026 17:58:35 +0000
-Message-ID: <533979.patch.e7dbb9998bf2@nixpkgs.nixlore.dev>
-In-Reply-To: <533979@nixpkgs.nixlore.dev>
-References: <533979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] detect-it-easy: 3.10 -> 3.21
+Date: Sun, 21 Jun 2026 18:00:06 +0000
+Message-ID: <533971.c4762823195@nixpkgs.nixlore.dev>
+In-Reply-To: <533971@nixpkgs.nixlore.dev>
+References: <533971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533979/commits/e7dbb9998bf275afd1c6a9a9a56a647c56e158e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533971#issuecomment-4762823195
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-time/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mc/mcp-server-time/package.nix b/pkgs/by-name/mc/mcp-server-time/package.nix
-index a2542902074f..21913f53d679 100644
---- a/pkgs/by-name/mc/mcp-server-time/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-time/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-time";
--  version = "2026.6.3";
-+  version = "2026.6.16";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = finalAttrs.version;
--    hash = "sha256-C5wE5ChDI1w4fh5LC1gV9WFuKMVfwvSnS18Fi2s+t+s=";
-+    hash = "sha256-n8l4E6S4d19GQnKWO1y2De1SuHa/R8UGlb/GMR4dbMw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/time/";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 533971`
+Commit: [`3bce6363b6ca38862251c4ce4499b0cca2356c6f`](https://github.com/NixOS/nixpkgs/commit/3bce6363b6ca38862251c4ce4499b0cca2356c6f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3bce6363b6ca38862251c4ce4499b0cca2356c6f..pull/533971/head))
+Merge: [`9421101ab77bc2596f06e9272a6cd38d0eba49a2`](https://github.com/NixOS/nixpkgs/commit/9421101ab77bc2596f06e9272a6cd38d0eba49a2)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27912034850
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-533971-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/4jsbxnl5lh5jyj6hlcfx0hkqb7ghp5k1-detect-it-easy-3.21
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-533971-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/k4h83clsca87s79q54hms1vpdff86lff-detect-it-easy-3.21
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- detect-it-easy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- detect-it-easy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
