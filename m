@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amnezia-vpn: 4.8.18.0 -> 4.8.19.0
-Date: Sun, 21 Jun 2026 10:03:23 +0000
-Message-ID: <533874.patch.bb599c3a92b6@nixpkgs.nixlore.dev>
-In-Reply-To: <533874@nixpkgs.nixlore.dev>
-References: <533874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] reaction: 2.4.1 -> 2.5.1
+Date: Sun, 21 Jun 2026 10:05:21 +0000
+Message-ID: <533857.c4761607892@nixpkgs.nixlore.dev>
+In-Reply-To: <533857@nixpkgs.nixlore.dev>
+References: <533857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533874/commits/bb599c3a92b617d9a2f29a909725d5f6ad3e0ad1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533857#issuecomment-4761607892
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amnezia-vpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
-index 6cad55ecd001..a72a875d43f4 100644
---- a/pkgs/by-name/am/amnezia-vpn/package.nix
-+++ b/pkgs/by-name/am/amnezia-vpn/package.nix
-@@ -81,7 +81,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "amnezia-vpn";
--  version = "4.8.18.0";
-+  version = "4.8.19.0";
- 
-   __structuredAttrs = true;
- 
-@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "amnezia-vpn";
-     repo = "amnezia-client";
-     tag = finalAttrs.version;
--    hash = "sha256-/A1juZzNWjdShdg41M1nfO3pMukMFzyBjQaZvZjYaJs=";
-+    hash = "sha256-kftLofCyLA6DDfEXRPyy6Zx0JiQUEzpdYpTlvPihPZg=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 533857 -a reaction.passthru.tests`
+Commit: [`46d3d8cb0af3922270836b17800da38654583e46`](https://github.com/NixOS/nixpkgs/commit/46d3d8cb0af3922270836b17800da38654583e46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/46d3d8cb0af3922270836b17800da38654583e46..pull/533857/head))
+Merge: [`4138bd81de3fe641e8837ed06ae625f86beeb340`](https://github.com/NixOS/nixpkgs/commit/4138bd81de3fe641e8837ed06ae625f86beeb340)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27900612554/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- reaction
+- reaction.passthru.tests.reaction-plugin-ipset
+- reaction.passthru.tests.reaction-plugin-nftables
+- reaction.passthru.tests.reaction-plugin-virtual
+- reaction.passthru.tests.reaction.basic
+- reaction.passthru.tests.reaction.firewall
+- reaction.passthru.tests.reaction.plugins
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- reaction.passthru.tests.reaction.basic
+- reaction.passthru.tests.reaction.firewall
+- reaction.passthru.tests.reaction.plugins
+
+  :white_check_mark: 4 packages built:
+
+- reaction
+- reaction.passthru.tests.reaction-plugin-ipset
+- reaction.passthru.tests.reaction-plugin-nftables
+- reaction.passthru.tests.reaction-plugin-virtual
