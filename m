@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pinentry-{all,curses,emacs,gnome3,gtk2,qt,qt5,tty,mac}: migrate to by-name, use finalAttrs
-Date: Sun, 21 Jun 2026 15:10:45 +0000
-Message-ID: <533941.closed.1782054645@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 15:10:46 +0000
+Message-ID: <533941.reopened.1782054646@nixpkgs.nixlore.dev>
 In-Reply-To: <533941@nixpkgs.nixlore.dev>
 References: <533941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
