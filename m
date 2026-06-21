@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tagoio-sdk: 5.1.1 -> 5.1.2
-Date: Sun, 21 Jun 2026 13:12:16 +0000
-Message-ID: <533911.patch.c27b6e9e8771@nixpkgs.nixlore.dev>
-In-Reply-To: <533911@nixpkgs.nixlore.dev>
-References: <533911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentrack: 2026.1.0-unstable-2026-06-08 -> 2026.1.0-unstable-2026-06-18
+Date: Sun, 21 Jun 2026 13:12:22 +0000
+Message-ID: <533817.c4762085803@nixpkgs.nixlore.dev>
+In-Reply-To: <533817@nixpkgs.nixlore.dev>
+References: <533817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533911/commits/c27b6e9e8771a67226d63950e82502a0ab80b420
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533817#issuecomment-4762085803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tagoio-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@nekowinston wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/tagoio-sdk/default.nix b/pkgs/development/python-modules/tagoio-sdk/default.nix
-index d110c7971dbe..095a74ccb2a5 100644
---- a/pkgs/development/python-modules/tagoio-sdk/default.nix
-+++ b/pkgs/development/python-modules/tagoio-sdk/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tagoio-sdk";
--  version = "5.1.1";
-+  version = "5.1.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tago-io";
-     repo = "sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1sPwwRgMGcT8ZCKkc6nt1XAjz4frw6guVbDN+Ydaa94=";
-+    hash = "sha256-PwybHVls5TDqCj/S2LOc8ZNIIg8DyaFZJnutKy0v+2w=";
-   };
- 
-   pythonRelaxDeps = [ "requests" ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
