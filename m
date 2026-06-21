@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-c-http: 0.10.4 -> 0.11.0, aws-c-io: 0.22.0 -> 0.27.2
-Date: Sun, 21 Jun 2026 09:19:19 +0000
-Message-ID: <531504.c4761506369@nixpkgs.nixlore.dev>
-In-Reply-To: <531504@nixpkgs.nixlore.dev>
-References: <531504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider-2: 3.1.8 -> 4.0.0
+Date: Sun, 21 Jun 2026 09:21:23 +0000
+Message-ID: <531286.rc3448187481@nixpkgs.nixlore.dev>
+In-Reply-To: <531286.patch.e447062c9714@nixpkgs.nixlore.dev>
+References: <531286@nixpkgs.nixlore.dev> <531286.patch.e447062c9714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531504#issuecomment-4761506369
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531286#discussion_r3448187481
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #533861
+> diff --git a/pkgs/by-name/ci/cider-2/package.nix b/pkgs/by-name/ci/cider-2/package.nix
+> @@ -18,11 +18,11 @@
+>  }:
+>  stdenv.mkDerivation rec {
+
+small nit, lets drop the rec and use final attrs pattern
+
+otherwise lgtm
