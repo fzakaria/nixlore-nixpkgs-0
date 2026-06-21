@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.2.0 -> 1.3.0
+Subject: Re: [PATCH 0/3] [Backport release-25.11] ci/treefmt: use wrapper from `pkgs.treefmt`
 Date: Sun, 21 Jun 2026 01:39:15 +0000
-Message-ID: <533714.merged.1782005955@nixpkgs.nixlore.dev>
-In-Reply-To: <533714@nixpkgs.nixlore.dev>
-References: <533714@nixpkgs.nixlore.dev>
+Message-ID: <533769.c4760569859@nixpkgs.nixlore.dev>
+In-Reply-To: <533769@nixpkgs.nixlore.dev>
+References: <533769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533714
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533769#issuecomment-4760569859
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3430ecc6e24e36857875f123bee5bfd270782489.
+If we want to do this with "green" CI we'll need to backport https://github.com/NixOS/nixpkgs/pull/465059 in a separate PR, as our "compare eval for pinned.json bumps" feature needs to be able to apply the relevant commit directly to the base branch:
+https://github.com/NixOS/nixpkgs/actions/runs/27889747623/job/82531197194?pr=533769#step:4:264
+
+At that point we won't need a manual backport anyway, so I'll open two bot-backport PRs instead.
