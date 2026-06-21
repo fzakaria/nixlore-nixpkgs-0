@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruijn: 0-unstable-2026-05-02 -> 0-unstable-2026-05-03
-Date: Sun, 21 Jun 2026 10:36:40 +0000
-Message-ID: <533858.merged.1782038200@nixpkgs.nixlore.dev>
-In-Reply-To: <533858@nixpkgs.nixlore.dev>
-References: <533858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantus: 0.6.7 -> 0.6.8
+Date: Sun, 21 Jun 2026 10:37:11 +0000
+Message-ID: <533810.c4761680281@nixpkgs.nixlore.dev>
+In-Reply-To: <533810@nixpkgs.nixlore.dev>
+References: <533810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533858
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533810#issuecomment-4761680281
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b39228735f32e9f426703f663721f636a177891e.
+@NixOS/nixpkgs-merge-bot merge
