@@ -1,51 +1,24 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.openai-agents: Migrate to finalAttrs
-Date: Sun, 21 Jun 2026 09:54:32 +0000
-Message-ID: <533869.patch.c9cf60793e49@nixpkgs.nixlore.dev>
-In-Reply-To: <533869@nixpkgs.nixlore.dev>
-References: <533869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] bcachefs-tools: 1.38.3 -> 1.38.5
+Date: Sun, 21 Jun 2026 09:59:10 +0000
+Message-ID: <533870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533869/commits/c9cf60793e491f11ab78f5507cfd01d5dde2f3b7
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openai-agents/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #530263.
 
-diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
-index c6dc0ed6fd75..a35a81bdad58 100644
---- a/pkgs/development/python-modules/openai-agents/default.nix
-+++ b/pkgs/development/python-modules/openai-agents/default.nix
-@@ -12,13 +12,13 @@
-   typing-extensions,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "openai-agents";
-   version = "0.17.6";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "openai_agents";
-     hash = "sha256-/tlPjPDrTFfGOomtSxB5MtdfKgttnolciPo8IX5jyCI=";
-   };
-@@ -42,10 +42,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/openai/openai-agents-python/releases/tag/${version}";
-+    changelog = "https://github.com/openai/openai-agents-python/releases/tag/v${finalAttrs.version}";
-     homepage = "https://github.com/openai/openai-agents-python";
-     description = "Lightweight, powerful framework for multi-agent workflows";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.bryanhonof ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533870
+base-commit: d7cbb0376a1ceeda534365b6d9ebadd1888418ce
