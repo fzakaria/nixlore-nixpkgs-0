@@ -1,15 +1,103 @@
-From: "daskladas" <daskladas@users.noreply.github.com>
+From: "Mahyar Mirrashed" <mah.mirr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/57] vscode-extensions.continue.continue: 1.2.22 -> 2.0.0 (#533506)
-Date: Sun, 21 Jun 2026 21:12:44 +0000
-Message-ID: <534037.patch.9d3e92d306bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/57] python3Packages.supervision: init at 0.29.0.post0
+Date: Sun, 21 Jun 2026 21:12:45 +0000
+Message-ID: <534037.patch.b3e81dcd23b7@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/9d3e92d306bb8c4515d04a2a9baae623ee43297d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/b3e81dcd23b7f5f72f0b16842bdb3a1cbc2b9946
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9d3e92d306bb8c4515d04a2a9baae623ee43297d is a merge and has no patch of its own.]
+---
+ .../python-modules/supervision/default.nix    | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/supervision/default.nix
+
+diff --git a/pkgs/development/python-modules/supervision/default.nix b/pkgs/development/python-modules/supervision/default.nix
+new file mode 100644
+index 000000000000..86ce283c7c2c
+--- /dev/null
++++ b/pkgs/development/python-modules/supervision/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  defusedxml,
++  matplotlib,
++  numpy,
++  opencv-python,
++  pillow,
++  pydeprecate,
++  pyyaml,
++  requests,
++  scipy,
++  tqdm,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "supervision";
++  version = "0.29.0.post0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "roboflow";
++    repo = "supervision";
++    tag = finalAttrs.version;
++    hash = "sha256-Pug95Srb8dv+3QctaZzF5Gz88eaOmlw4OkZWI7QFsXI=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    defusedxml
++    matplotlib
++    numpy
++    opencv-python
++    pillow
++    pydeprecate
++    pyyaml
++    requests
++    scipy
++    tqdm
++  ];
++
++  # Tests require network access and GPU/model resources.
++  doCheck = false;
++
++  pythonImportsCheck = [ "supervision" ];
++
++  meta = {
++    description = "Set of easy-to-use utils that will come in handy in any Computer Vision project";
++    homepage = "https://github.com/roboflow/supervision";
++    changelog = "https://github.com/roboflow/supervision/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mahyarmirrashed ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1d0ef73df8c5..fa35f00b421c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -19252,6 +19252,8 @@ self: super: with self; {
+ 
+   supervise-api = callPackage ../development/python-modules/supervise-api { };
+ 
++  supervision = callPackage ../development/python-modules/supervision { };
++
+   supervisor = callPackage ../development/python-modules/supervisor { };
+ 
+   sure = callPackage ../development/python-modules/sure { };
