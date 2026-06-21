@@ -1,40 +1,33 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/57] searxng: 0-unstable-2026-05-16 -> 0-unstable-2026-06-20
-Date: Sun, 21 Jun 2026 21:12:24 +0000
-Message-ID: <534037.patch.c3446dd90f2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/57] vscode-extensions.zaaack.markdown-editor: 0.1.13 -> 0.1.15
+Date: Sun, 21 Jun 2026 21:12:25 +0000
+Message-ID: <534037.patch.4095c9842f2e@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/c3446dd90f2b5be2f555f2ea33bb336402bbe9cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/4095c9842f2eda963c4a61931731e2e01c303f0e
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index d588bf630730..f46146869948 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -13,14 +13,14 @@ in
- python.pkgs.toPythonModule (
-   python.pkgs.buildPythonApplication rec {
-     pname = "searxng";
--    version = "0-unstable-2026-05-16";
-+    version = "0-unstable-2026-06-20";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "searxng";
-       repo = "searxng";
--      rev = "dce3bb69bb45519bde01c610e09e45cd42fd896c";
--      hash = "sha256-QU0LyK9avVT67soPDRpjpYAX0oWoC3zl7PnvHk/w8No=";
-+      rev = "fd42d4fda142901416038f4748ca8222d2ff7822";
-+      hash = "sha256-x88O+TuPi/BjZug0NAHLbD5jaVK4/NDoxhVkSvRXkA4=";
-     };
- 
-     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 6c2dd8cac9d9..e2c6f478b75e 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -5482,8 +5482,8 @@ let
+         mktplcRef = {
+           name = "markdown-editor";
+           publisher = "zaaack";
+-          version = "0.1.13";
+-          hash = "sha256-Si8/piNNktcyRY8o8o9my9sP9NEwrNuySVjlyadDjtU=";
++          version = "0.1.15";
++          hash = "sha256-wNGIps0Y/p5X/lutOh1gTPWXh0zpdTm5fFiccba6Pww=";
+         };
+         meta = {
+           description = "Visual Studio Code extension for WYSIWYG markdown editing";
