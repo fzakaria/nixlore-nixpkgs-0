@@ -1,36 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Sun, 21 Jun 2026 00:28:08 +0000
-Message-ID: <533774.patch.428c336ff007@nixpkgs.nixlore.dev>
-In-Reply-To: <533774@nixpkgs.nixlore.dev>
-References: <533774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ly: use setup.sh script in setup_cmd
+Date: Sun, 21 Jun 2026 00:29:51 +0000
+Message-ID: <533752.rc3447706706@nixpkgs.nixlore.dev>
+In-Reply-To: <533752.patch.d3ed55e48e27@nixpkgs.nixlore.dev>
+References: <533752@nixpkgs.nixlore.dev> <533752.patch.d3ed55e48e27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533774/commits/428c336ff0075a1afcd581a4d51799e42cad50f3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533752#discussion_r3447706706
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/ly.nix b/nixos/modules/services/display-managers/ly.nix
+> @@ -46,7 +46,7 @@ let
+>      xsessions = "${dmcfg.sessionData.desktops}/share/xsessions";
+>      xauth_cmd = lib.optionalString xcfg.enable "${pkgs.xauth}/bin/xauth";
+>      x_cmd = lib.optionalString xcfg.enable xserverWrapper;
+> -    setup_cmd = dmcfg.sessionData.wrapper;
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 1eaf3ca4cd13..e61912fb3a8e 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -43,12 +43,9 @@
-     "id": 5468470,
-     "maintainers": {},
-     "members": {
--      "aherrmann": 732652,
-       "avdv": 3471749,
--      "ethercrow": 222467,
-       "groodt": 343415,
--      "kalbasit": 87115,
--      "mboes": 51356
-+      "kalbasit": 87115
-     },
-     "name": "Bazel"
-   },
+hmm... this does some really important things on nixos...
