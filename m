@@ -1,49 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 9608 -> 9747
-Date: Sun, 21 Jun 2026 17:36:12 +0000
-Message-ID: <533974.patch.591762c5a20a@nixpkgs.nixlore.dev>
-In-Reply-To: <533974@nixpkgs.nixlore.dev>
-References: <533974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] turn-rs: 4.1.2 -> 4.1.3
+Date: Sun, 21 Jun 2026 17:38:59 +0000
+Message-ID: <533969.merged.1782063539@nixpkgs.nixlore.dev>
+In-Reply-To: <533969@nixpkgs.nixlore.dev>
+References: <533969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533974/commits/591762c5a20aa31207f53538b40e0aed6ae0bed1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533969
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index a08d157bee7c..75f00473b8d6 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -81,7 +81,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "9608";
-+  version = "9747";
- 
-   outputs = [
-     "out"
-@@ -92,7 +92,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "b${finalAttrs.version}";
--    hash = "sha256-nNQzEfSqVwusixHdiZCyAOtrQTQ7aAdV+S9qZywWWx0=";
-+    hash = "sha256-ecXJxidnlQRAyDftYIcTrER5U3+YQ+XfvAxA29pj+uI=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C "$out" rev-parse --short HEAD > $out/COMMIT
-@@ -125,7 +125,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     ++ [ openssl ];
- 
-   npmRoot = "tools/ui";
--  npmDepsHash = "sha256-pjdbI6NcZRlJVd62xhgbLhWrwFYwgsIwjORqvo1+VD8=";
-+  npmDepsHash = "sha256-0dctM/apI3ysMIEVBaBXO9hZMWskpJpNpOws1gwiOYc=";
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src patches;
+Merged into release-26.05 as 5156b2027e4c2f7ef06e7bc5724b2d44273e819f.
