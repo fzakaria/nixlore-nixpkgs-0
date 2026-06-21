@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alex Galvin" <alex.v.galvin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpprobe: 0.11.8 -> 0.12.1
+Subject: [PATCH 1/2] bcachefs-tools: 1.38.3 -> 1.38.4
 Date: Sun, 21 Jun 2026 09:59:46 +0000
-Message-ID: <533871.patch.3940227e804c@nixpkgs.nixlore.dev>
-In-Reply-To: <533871@nixpkgs.nixlore.dev>
-References: <533871@nixpkgs.nixlore.dev>
+Message-ID: <533872.patch.9c43825560b0@nixpkgs.nixlore.dev>
+In-Reply-To: <533872@nixpkgs.nixlore.dev>
+References: <533872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533871/commits/3940227e804c92220b7eeb6f9aa91705aa6a9b14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533872/commits/9c43825560b06cfe9434bcbd8440a811d67140ae
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 0af0d9f6fb5223b845bcf8ffaf5fbd8f94140b65)
 ---
- pkgs/by-name/wp/wpprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
-index 4e57a5145ad5..bcfe25faea9e 100644
---- a/pkgs/by-name/wp/wpprobe/package.nix
-+++ b/pkgs/by-name/wp/wpprobe/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index faa4c82fbc70..c1a08eeae445 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -30,18 +30,18 @@
  
- buildGoModule (finalAttrs: {
-   pname = "wpprobe";
--  version = "0.11.8";
-+  version = "0.12.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.38.3";
++  version = "1.38.4";
  
    src = fetchFromGitHub {
-     owner = "Chocapikk";
-     repo = "wpprobe";
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-OJDiTAsSqYOAzYIwYCosrGbPdrbGdldPt2I3FwSdLXE=";
-+    hash = "sha256-gvEb1l1efBlOmRYL4UrzSJqSHVx6h4P1+u85vI33dK0=";
+-    hash = "sha256-DR/aGCfqXUOubVEVmeJYOiF71rMYRYq8k23EXqluh5k=";
++    hash = "sha256-JFTs+7CfsY2Oc3Vo02cI82LBgEB4l3jUjf6a3EJSTFQ=";
    };
  
-   vendorHash = "sha256-pAKFrdja+rH0kiJH6hToZwLjE8lLBHFAUCjnCLbgxVo=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-aiLSgpK3wadrBvclrQrdCzCiSjLcxg58oeP6ijL+JbY=";
++    hash = "sha256-2MtZcil6fE/eeuh31DM68BfHKYNnKdnjepsrYooeBAY=";
+   };
+ 
+   postPatch = ''
