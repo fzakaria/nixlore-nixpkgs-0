@@ -1,68 +1,64 @@
 From: "atagen" <boss@atagen.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tack: init at 1.0.0
-Date: Sun, 21 Jun 2026 04:08:00 +0000
-Message-ID: <533815.patch.de643f257ba6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tack: init
+Date: Sun, 21 Jun 2026 04:08:01 +0000
+Message-ID: <533815.patch.74b9979f50c2@nixpkgs.nixlore.dev>
 In-Reply-To: <533815@nixpkgs.nixlore.dev>
 References: <533815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815/commits/de643f257ba6e37fd9b58e742c4f7155a0a8a446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815/commits/74b9979f50c299d1ebe22fbc40bef117c301502a
 X-GitHub-Login: atagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tack/package.nix | 43 ++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ta/tack/package.nix
+ nixos/modules/module-list.nix   |  1 +
+ nixos/modules/programs/tack.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 nixos/modules/programs/tack.nix
 
-diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0fd01c232583..036365f72b6c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -328,6 +328,7 @@
+   ./programs/sysdig.nix
+   ./programs/system-config-printer.nix
+   ./programs/systemtap.nix
++  ./programs/tack.nix
+   ./programs/tcpdump.nix
+   ./programs/television.nix
+   ./programs/throne.nix
+diff --git a/nixos/modules/programs/tack.nix b/nixos/modules/programs/tack.nix
 new file mode 100644
-index 000000000000..6b4d448cb70b
+index 000000000000..6b39c72bda4e
 --- /dev/null
-+++ b/pkgs/by-name/ta/tack/package.nix
-@@ -0,0 +1,43 @@
++++ b/nixos/modules/programs/tack.nix
+@@ -0,0 +1,26 @@
 +{
++  config,
 +  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tack";
-+  version = "1.0.0";
-+  src = fetchFromGitHub {
-+    owner = "manic-systems";
-+    repo = "tack";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KhJb0NWLhj8AkD8uWEbXt179YlFLemk0OgOltw4jEk8=";
++let
++  cfg = config.programs.tack;
++in
++{
++  options.programs.tack = {
++    enable = lib.mkEnableOption "tack, flake-like toml nix pins";
++
++    package = lib.mkPackageOption pkgs "tack" { };
++
++    nixConfTokens = lib.mkEnableOption "tack reading access tokens from nix.conf (significantly improves comparison speed)";
 +  };
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  cargoHash = "sha256-3vDMM5uTsmRso6McH/b3+RpjeKjhgQm9V1piBrnSRjk=";
-+
-+  prePatch = ''
-+    rm .cargo/config.toml
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/manic-systems/tack";
-+    description = "flake-like toml nix pins, lazily fetched and transformed";
-+    mainProgram = "tack";
-+    license = [ lib.licenses.eupl12 ];
-+    maintainers = with lib.maintainers; [
-+      amaanq
-+      atagen
-+      faukah
-+      max
-+      NotAShelf
-+    ];
++    environment.sessionVariables = lib.mkIf cfg.nixConfTokens {
++      TACK_NIX_CONF_TOKENS = "1";
++    };
 +  };
-+})
++}
