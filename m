@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cantus: 0.6.7 -> 0.6.8
-Date: Sun, 21 Jun 2026 03:10:33 +0000
-Message-ID: <533810.patch.8971561fb3f7@nixpkgs.nixlore.dev>
-In-Reply-To: <533810@nixpkgs.nixlore.dev>
-References: <533810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vicinae: 0.21.6 -> 0.21.7
+Date: Sun, 21 Jun 2026 03:14:07 +0000
+Message-ID: <533803.r4539135303@nixpkgs.nixlore.dev>
+In-Reply-To: <533803@nixpkgs.nixlore.dev>
+References: <533803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533810/commits/8971561fb3f7e0346f597e7c7bf7c183899d40e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533803#pullrequestreview-4539135303
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cantus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cantus/package.nix b/pkgs/by-name/ca/cantus/package.nix
-index aa04acf08257..104def316ece 100644
---- a/pkgs/by-name/ca/cantus/package.nix
-+++ b/pkgs/by-name/ca/cantus/package.nix
-@@ -12,16 +12,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cantus";
--  version = "0.6.7";
-+  version = "0.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "CodedNil";
-     repo = "cantus";
-     tag = finalAttrs.version;
--    hash = "sha256-JoxGn3AaILLW2vWwPZ06Dr+JF0Cc1P0X7BeJBNGJBuI=";
-+    hash = "sha256-TRqWhoRlinNzLdxODs4bR5IgJR6ELKs4SOOpvtoFNFA=";
-   };
- 
--  cargoHash = "sha256-GIB/QWBjlpkyxeTz15Hf4mr660R++mSf1J+K4JZ+YXY=";
-+  cargoHash = "sha256-YUXEgeZn0UXh34RnCaqLhhK0QSPz3Y8XJuR2oMa4rIU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+tested on x86_64-linux, seems fine.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
