@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk: 1.4.7 -> 1.4.8
-Date: Sun, 21 Jun 2026 13:25:00 +0000
-Message-ID: <533919.patch.938781d59675@nixpkgs.nixlore.dev>
-In-Reply-To: <533919@nixpkgs.nixlore.dev>
-References: <533919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] simplex-chat-desktop: 6.5.4 -> 6.5.5
+Date: Sun, 21 Jun 2026 13:26:10 +0000
+Message-ID: <533913.c4762121358@nixpkgs.nixlore.dev>
+In-Reply-To: <533913@nixpkgs.nixlore.dev>
+References: <533913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533919/commits/938781d596754158ee055fe373d0a98f52095fce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533913#issuecomment-4762121358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustdesk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@TerryGarcia wants to merge this PR.
 
-diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-index bd0e6c6883be..77266421ec8c 100644
---- a/pkgs/by-name/ru/rustdesk/package.nix
-+++ b/pkgs/by-name/ru/rustdesk/package.nix
-@@ -38,7 +38,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk";
--  version = "1.4.7";
-+  version = "1.4.8";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "rustdesk";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-k4hJjr6xN1EOPfxRoTZMAUXZCFrwod3c+jVtBbqqO0U=";
-+    hash = "sha256-SkCG/m/B0PhYHbCj5iMKMLaKwiBTx+Nk5Wv1mDRxTiM=";
-   };
- 
--  cargoHash = "sha256-vK0Z/BUlsmAIfbG8utHKNVDM3ZHPzHML+4l2tE6aU78=";
-+  cargoHash = "sha256-HAKcu4tuF6Og9jxYn8DWGQCc2Dr6taxXk5x8gFEzHJg=";
- 
-   patches = [
-     ./make-build-reproducible.patch
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: TerryGarcia is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TerryGarcia is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
