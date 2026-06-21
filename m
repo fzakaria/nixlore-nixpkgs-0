@@ -1,17 +1,15 @@
-From: "MarkusZoppelt" <MarkusZoppelt@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
-Date: Sun, 21 Jun 2026 16:40:25 +0000
-Message-ID: <517626.c4762620525@nixpkgs.nixlore.dev>
-In-Reply-To: <517626@nixpkgs.nixlore.dev>
-References: <517626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracee: 0.23.2 -> 0.24.1
+Date: Sun, 21 Jun 2026 17:30:32 +0000
+Message-ID: <518048.c4762747400@nixpkgs.nixlore.dev>
+In-Reply-To: <518048@nixpkgs.nixlore.dev>
+References: <518048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#issuecomment-4762620525
-X-GitHub-Login: MarkusZoppelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518048#issuecomment-4762747400
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaynetik 
-
-Thanks, implemented and resolved all your suggestions
+@06kellyjac Could you give this a review?
