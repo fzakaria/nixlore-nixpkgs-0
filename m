@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcslib: 8.8 -> 8.9
-Date: Sun, 21 Jun 2026 20:22:25 +0000
-Message-ID: <533909.merged.1782073345@nixpkgs.nixlore.dev>
-In-Reply-To: <533909@nixpkgs.nixlore.dev>
-References: <533909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: mark insecure
+Date: Sun, 21 Jun 2026 20:23:26 +0000
+Message-ID: <533963.c4763187760@nixpkgs.nixlore.dev>
+In-Reply-To: <533963@nixpkgs.nixlore.dev>
+References: <533963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533963#issuecomment-4763187760
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c85bd78ea28b0897049f61ab816f051adc7f1865.
+The problem with switching to the sqlite backend like this is that there is no migration process in place, so users will just observe their data magically disappear. That's very bad. Is there a reason we can't update/patch mariadb?
