@@ -1,18 +1,24 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.9 -> 0.5.10
-Date: Sun, 21 Jun 2026 08:35:34 +0000
-Message-ID: <533664.r4539377437@nixpkgs.nixlore.dev>
-In-Reply-To: <533664@nixpkgs.nixlore.dev>
-References: <533664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] reaction: 2.4.1 -> 2.5.1
+Date: Sun, 21 Jun 2026 08:37:29 +0000
+Message-ID: <533857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533664#pullrequestreview-4539377437
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533857
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-26.05`, triggered by a label in #533362.
 
-We should probably use the tag/version v0.5.10+1
-see comment for explanation
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533857
+base-commit: 33d02fa7dafc80cba68906199ce5ff64f252ab9e
