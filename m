@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "3j14" <3j14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mariadb: mark insecure
-Date: Sun, 21 Jun 2026 20:48:12 +0000
-Message-ID: <533963.c4763246430@nixpkgs.nixlore.dev>
-In-Reply-To: <533963@nixpkgs.nixlore.dev>
-References: <533963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Sun, 21 Jun 2026 20:48:21 +0000
+Message-ID: <533880.c4763246741@nixpkgs.nixlore.dev>
+In-Reply-To: <533880@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533963#issuecomment-4763246430
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#issuecomment-4763246741
+X-GitHub-Login: 3j14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I see no option but marking it insecure and removing the functionality from the NixOS test so that the test keeps working.
-Or alternatively, someone who uses akonadi steps up to become a mariadb maintainer.
+I'll have to reword my commit message as the tests are now no longer failing. However, I will wait for your feedback first and combine the rewording with other changes that may be necessary.
