@@ -1,60 +1,93 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonobuoy: 0.57.3 -> 0.57.4
-Date: Sun, 21 Jun 2026 13:39:54 +0000
-Message-ID: <533923.patch.0d785bcb40ce@nixpkgs.nixlore.dev>
-In-Reply-To: <533923@nixpkgs.nixlore.dev>
-References: <533923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realm: 2.8.0 -> 2.9.4
+Date: Sun, 21 Jun 2026 13:41:44 +0000
+Message-ID: <533920.c4762163904@nixpkgs.nixlore.dev>
+In-Reply-To: <533920@nixpkgs.nixlore.dev>
+References: <533920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533923/commits/0d785bcb40cecbe34d55b9a223947b76eb8d6697
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533920#issuecomment-4762163904
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonobuoy/package.nix | 8 ++++----
- pkgs/by-name/so/sonobuoy/update.sh   | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/sonobuoy/package.nix b/pkgs/by-name/so/sonobuoy/package.nix
-index 5c7a328cf39f..eef437621b2e 100644
---- a/pkgs/by-name/so/sonobuoy/package.nix
-+++ b/pkgs/by-name/so/sonobuoy/package.nix
-@@ -9,11 +9,11 @@
- # SHA of ${finalAttrs.version} for the tool's help output. Unfortunately this is needed in build flags.
- # The update script can update this automatically, the comment is used to find the line.
- let
--  rev = "a988242e8bbded3ef4602eda48addcfac24a1a91"; # update-commit-sha
-+  rev = "09b10f4ef2c32b3ee04ec59821ccae492e1e140d"; # update-commit-sha
- in
- buildGoModule (finalAttrs: {
-   pname = "sonobuoy";
--  version = "0.57.3"; # Do not forget to update `rev` above
-+  version = "0.57.4"; # Do not forget to update `rev` above
- 
-   ldflags =
-     let
-@@ -30,10 +30,10 @@ buildGoModule (finalAttrs: {
-     owner = "vmware-tanzu";
-     repo = "sonobuoy";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-YFItnwU08g4pVo4OOHscRmPRVXyr+R9YWYTxhSzd7iI=";
-+    hash = "sha256-LFYn7Ym1RS8/Uysm6I2HbVD48fu542TsHdqybzvLgrw=";
-   };
- 
--  vendorHash = "sha256-QjVnC6CZXuw6qLNyX9ut2g1Ws1cYO1JuT043aqqeF0Q=";
-+  vendorHash = "sha256-0PELYc2CK8FCDUvQomY6AkYd7VmhmTai64ITbpudMc4=";
- 
-   subPackages = [ "." ];
- 
-diff --git a/pkgs/by-name/so/sonobuoy/update.sh b/pkgs/by-name/so/sonobuoy/update.sh
-index 289069e1919a..e94a700623af 100755
---- a/pkgs/by-name/so/sonobuoy/update.sh
-+++ b/pkgs/by-name/so/sonobuoy/update.sh
-@@ -47,4 +47,4 @@ echo "updating commit hash of ${owner}/${repo} @ ${tag} to ${sha}" >&2
- 
- cd "$(dirname "$(readlink -f "$0")")"
- 
--sed -i "s|\".*\"; # update-commit-sha|${sha}; # update-commit-sha|" default.nix
-+sed -i "s|\".*\"; # update-commit-sha|${sha}; # update-commit-sha|" package.nix
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 533920`
+Commit: [`e81f2612d32d56c3e9258c033baa5735151667c2`](https://github.com/NixOS/nixpkgs/commit/e81f2612d32d56c3e9258c033baa5735151667c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e81f2612d32d56c3e9258c033baa5735151667c2..pull/533920/head))
+Merge: [`6b7c06dd837951e13da636a5c0587bef6da1c870`](https://github.com/NixOS/nixpkgs/commit/6b7c06dd837951e13da636a5c0587bef6da1c870)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27905851101
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-533920-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/8hxq4bj18wbspc41qajxnxh59jbyc39b-realm-2.9.4
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-533920-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/v7nl09qa0hfd2v40rbj2z84bsglabjij-realm-2.9.4
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-533920-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/rlcras5v247np7yhc2jibp02wlj4ycbn-realm-2.9.4
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-533920-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/n5qwc550k6pz13jn9lr7v0l5fanhckyh-realm-2.9.4
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- realm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- realm
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- realm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- realm
