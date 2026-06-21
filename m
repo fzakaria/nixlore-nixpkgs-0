@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdlib: 1.8.63 -> 1.8.65
-Date: Sun, 21 Jun 2026 23:39:21 +0000
-Message-ID: <534079.patch.cd3b356c4a74@nixpkgs.nixlore.dev>
-In-Reply-To: <534079@nixpkgs.nixlore.dev>
-References: <534079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lomiri.lomiri-push-qml: 0.4.0 -> 0.4.1, init qt6 variant
+Date: Sun, 21 Jun 2026 23:40:15 +0000
+Message-ID: <534080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534079/commits/cd3b356c4a744cd0cd07fc5a76ff561600e98fa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534080
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdlib/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.com/ubports/development/core/lomiri-push-qml/-/blob/0.4.1/ChangeLog
 
-diff --git a/pkgs/by-name/td/tdlib/package.nix b/pkgs/by-name/td/tdlib/package.nix
-index e44b05716674..e8a96d5ad13b 100644
---- a/pkgs/by-name/td/tdlib/package.nix
-+++ b/pkgs/by-name/td/tdlib/package.nix
-@@ -38,7 +38,7 @@ in
- 
- stdenv.mkDerivation {
-   pname = if tde2eOnly then "tde2e" else "tdlib";
--  version = "1.8.63";
-+  version = "1.8.65";
- 
-   src = fetchFromGitHub {
-     owner = "tdlib";
-@@ -47,8 +47,8 @@ stdenv.mkDerivation {
-     # The tdlib authors do not set tags for minor versions, but
-     # external programs depending on tdlib constrain the minor
-     # version, hence we set a specific commit with a known version.
--    rev = "f06b0bac65278b03d26414c096080e7bfecfef52";
--    hash = "sha256-SzUDAZqdEIrIj1qUUD0MvzbCYxKLJwoX2+T0chud/rQ=";
-+    rev = "a8f21f5230172634becc1739050ef23ecd6ea291";
-+    hash = "sha256-cCNXRyeu6ZMf/0oxipPPUyniGuLzvWFLWCvklPIYvzk=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534080
+base-commit: 46449c6b2b86161445af0d8c1093e56d905e6936
