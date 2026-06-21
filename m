@@ -1,29 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.59.0 -> 2.60.0
-Date: Sun, 21 Jun 2026 17:03:20 +0000
-Message-ID: <533443.c4762678290@nixpkgs.nixlore.dev>
-In-Reply-To: <533443@nixpkgs.nixlore.dev>
-References: <533443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maxima: 5.47.0 -> 5.49.0
+Date: Sun, 21 Jun 2026 17:03:47 +0000
+Message-ID: <533427.c4762679615@nixpkgs.nixlore.dev>
+In-Reply-To: <533427@nixpkgs.nixlore.dev>
+References: <533427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533443#issuecomment-4762678290
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533427#issuecomment-4762679615
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peat-psuwit wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: peat-psuwit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: peat-psuwit is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 533427`
+Commit: `a30c51d802a1c864d2f8e7461891910970aa09c3`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- sage
+- sageWithDoc
+
+  :white_check_mark: 3 packages built:
+
+- maxima
+- maxima-ecl
+- wxmaxima
