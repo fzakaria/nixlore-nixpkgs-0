@@ -1,29 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearboy: 3.8.6 -> 3.8.7
-Date: Sun, 21 Jun 2026 15:45:57 +0000
-Message-ID: <533530.c4762479405@nixpkgs.nixlore.dev>
-In-Reply-To: <533530@nixpkgs.nixlore.dev>
-References: <533530@nixpkgs.nixlore.dev>
+Subject: Re: captive-browser: unsupported flags
+Date: Sun, 21 Jun 2026 15:50:39 +0000
+Message-ID: <533452.c4762493257@nixpkgs.nixlore.dev>
+In-Reply-To: <533452@nixpkgs.nixlore.dev>
+References: <533452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533530#issuecomment-4762479405
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533452#issuecomment-4762493257
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nekowinston wants to merge this PR.
+https://github.com/NixOS/nixpkgs/blob/e6e263f5879e580c85c221f14aa6b31940e39332/nixos/modules/programs/captive-browser.nix#L26-L39
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+^This is the bad line within the module, to fix it, try defining the browser args again without that arg:
+```nix
+  newBrowserArgs =
+    chromium:
+    concatStringsSep " " [
+      ''env XDG_CONFIG_HOME="$PREV_CONFIG_HOME"''
+      "${chromium}/bin/chromium"
+      "--user-data-dir=\${XDG_DATA_HOME:-$HOME/.local/share}/chromium-captive"
+      ''--proxy-server="socks5://$PROXY"''
+      "--no-first-run"
+      "--new-window"
+      "--incognito"
+      "-no-default-browser-check"
+      "http://cache.nixos.org/"
+    ];
+```
+Then set
+```nix
+programs.captive-browser.browser = newBrowserArgs pkgs.chromium;
+```
+Hope it works!
