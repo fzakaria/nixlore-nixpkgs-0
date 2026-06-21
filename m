@@ -1,40 +1,93 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {lomiri,lomiri-qt6}.lomiri-app-launch: 0.1.12 -> 0.2.0
-Date: Sun, 21 Jun 2026 20:44:44 +0000
-Message-ID: <534032.patch.f7dad419d79b@nixpkgs.nixlore.dev>
-In-Reply-To: <534032@nixpkgs.nixlore.dev>
-References: <534032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 5.2.1 -> 5.3.0
+Date: Sun, 21 Jun 2026 20:45:08 +0000
+Message-ID: <534030.c4763238991@nixpkgs.nixlore.dev>
+In-Reply-To: <534030@nixpkgs.nixlore.dev>
+References: <534030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534032/commits/f7dad419d79b21d1baa11673ac61787f5d4089f6
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534030#issuecomment-4763238991
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/lomiri/development/lomiri-app-launch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-index f597587a834c..bfec47a37e61 100644
---- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-@@ -31,7 +31,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-app-launch";
--  version = "0.1.12";
-+  version = "0.2.0";
- 
-   outputs = [
-     "out"
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "ubports";
-     repo = "development/core/lomiri-app-launch";
-     tag = finalAttrs.version;
--    hash = "sha256-vlSlQJysKmoGNmRtJ34FCI3p5bL7GDc8TjOljnKSiAE=";
-+    hash = "sha256-MPBgqui3RIOdiK/lmslhg23RlMqDAjYaTQAJ53+93sU=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 534030`
+Commit: [`cef2ac97db72a1f0261377a47c792bf6cb54a5c2`](https://github.com/NixOS/nixpkgs/commit/cef2ac97db72a1f0261377a47c792bf6cb54a5c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cef2ac97db72a1f0261377a47c792bf6cb54a5c2..pull/534030/head))
+Merge: [`b985ec93c6d39cd3984b974771aa88fb91d2cf89`](https://github.com/NixOS/nixpkgs/commit/b985ec93c6d39cd3984b974771aa88fb91d2cf89)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27916712026
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-534030-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/kr1dn09yig3a7m719ril71wvvvciykgy-ticker-5.3.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-534030-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/vddpicnz5nrczhdr5ibcdbvipam1p82r-ticker-5.3.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-534030-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/csr39aw691a22ppf21d059frbkmsvncr-ticker-5.3.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-534030-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/6dbrd1rljl4xa5i8k85n6j0585g2270m-ticker-5.3.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ticker
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ticker
