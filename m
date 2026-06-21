@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.139.0 -> 0.141.0
-Date: Sun, 21 Jun 2026 18:46:51 +0000
-Message-ID: <532123.c4762943251@nixpkgs.nixlore.dev>
-In-Reply-To: <532123@nixpkgs.nixlore.dev>
-References: <532123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 45.0.1 -> 45.0.2
+Date: Sun, 21 Jun 2026 18:49:23 +0000
+Message-ID: <532237.r4540129751@nixpkgs.nixlore.dev>
+In-Reply-To: <532237@nixpkgs.nixlore.dev>
+References: <532237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532123#issuecomment-4762943251
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532237#pullrequestreview-4540129751
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are going to tackle that in another PR
+Approved.
+
+Reviewed-by: ggreif <ggreif@users.noreply.github.com>
