@@ -1,27 +1,17 @@
-From: "second2050" <second2050@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel_fw: init at 0.1.2
-Date: Sun, 21 Jun 2026 10:34:34 +0000
-Message-ID: <533567.c4761674681@nixpkgs.nixlore.dev>
-In-Reply-To: <533567@nixpkgs.nixlore.dev>
-References: <533567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantus: 0.6.7 -> 0.6.8
+Date: Sun, 21 Jun 2026 10:36:11 +0000
+Message-ID: <533810.r4539538664@nixpkgs.nixlore.dev>
+In-Reply-To: <533810@nixpkgs.nixlore.dev>
+References: <533810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533567#issuecomment-4761674681
-X-GitHub-Login: second2050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533810#pullrequestreview-4539538664
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533567`
-Commit: `086c0e89cdc30551f1056a10872050c386410c8d`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- intel_fw
+Reviewed-by: CodedNil <CodedNil@users.noreply.github.com>
