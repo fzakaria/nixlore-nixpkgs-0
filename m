@@ -1,51 +1,17 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: 0.6.0 -> 0.7.1
-Date: Sun, 21 Jun 2026 08:06:34 +0000
-Message-ID: <533851.c4761335544@nixpkgs.nixlore.dev>
-In-Reply-To: <533851@nixpkgs.nixlore.dev>
-References: <533851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: move unpackerr module announcement to the correct release notes
+Date: Sun, 21 Jun 2026 08:08:07 +0000
+Message-ID: <533744.r4539387590@nixpkgs.nixlore.dev>
+In-Reply-To: <533744@nixpkgs.nixlore.dev>
+References: <533744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533851#issuecomment-4761335544
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533744#pullrequestreview-4539387590
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
-
-Command: `nixpkgs-review pr 533851`
-Commit: [`cd87b78a4a81aa58d4cb7ab4c3c9004a60c1a8a7`](https://github.com/NixOS/nixpkgs/commit/cd87b78a4a81aa58d4cb7ab4c3c9004a60c1a8a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd87b78a4a81aa58d4cb7ab4c3c9004a60c1a8a7..pull/533851/head))
-Merge: [`9825a49cc6c5b428648634f9f36dfe637f08c903`](https://github.com/NixOS/nixpkgs/commit/9825a49cc6c5b428648634f9f36dfe637f08c903)
-
-Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/27897950597/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkl-lsp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkl-lsp
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- pkl-lsp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- pkl-lsp
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
