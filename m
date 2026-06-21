@@ -1,118 +1,36 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/57] graphify: init
-Date: Sun, 21 Jun 2026 21:12:20 +0000
-Message-ID: <534037.patch.75cbff956b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/57] wcslib: 8.8 -> 8.9
+Date: Sun, 21 Jun 2026 21:12:21 +0000
+Message-ID: <534037.patch.bf9094b95fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/75cbff956b7ffb8acba788bc0925242f0f281a41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/bf9094b95fa352332a83c0d326792525e204e700
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/graphify/package.nix | 93 ++++++++++++++++++++++++++++
- 1 file changed, 93 insertions(+)
- create mode 100644 pkgs/by-name/gr/graphify/package.nix
+ pkgs/by-name/wc/wcslib/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
-new file mode 100644
-index 000000000000..f10fdd43b441
---- /dev/null
-+++ b/pkgs/by-name/gr/graphify/package.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  python3,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  __structuredAttrs = true;
-+  pname = "graphify";
-+  version = "0.4.23";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "safishamsi";
-+    repo = "graphify";
-+    tag = "v${version}";
-+    hash = "sha256-QEzB1tFBqGhpmI7oudMRC1Ia0CDcm+GYt6AgxMA5zDo=";
-+  };
-+
-+  build-system = [
-+    python3.pkgs.setuptools
-+  ];
-+
-+  dependencies =
-+    with python3.pkgs;
-+    [
-+      networkx
-+      tree-sitter
-+    ]
-+    ++ (with python3.pkgs.tree-sitter-grammars; [
-+      tree-sitter-c
-+      tree-sitter-c-sharp
-+      tree-sitter-cpp
-+      tree-sitter-elixir
-+      tree-sitter-go
-+      tree-sitter-java
-+      tree-sitter-javascript
-+      tree-sitter-julia
-+      tree-sitter-kotlin
-+      tree-sitter-lua
-+      tree-sitter-objc
-+      tree-sitter-php
-+      tree-sitter-powershell
-+      tree-sitter-python
-+      tree-sitter-ruby
-+      tree-sitter-rust
-+      tree-sitter-scala
-+      tree-sitter-swift
-+      tree-sitter-typescript
-+      tree-sitter-verilog
-+      tree-sitter-zig
-+    ]);
-+
-+  optional-dependencies = with python3.pkgs; {
-+    leiden = [
-+      graspologic
-+    ];
-+    mcp = [
-+      mcp
-+    ];
-+    neo4j = [
-+      neo4j
-+    ];
-+    office = [
-+      openpyxl
-+      python-docx
-+    ];
-+    pdf = [
-+      html2text
-+      pypdf
-+    ];
-+    svg = [
-+      matplotlib
-+    ];
-+    video = [
-+      faster-whisper
-+      yt-dlp
-+    ];
-+    watch = [
-+      watchdog
-+    ];
-+  };
-+
-+  meta = {
-+    description = "AI coding assistant skill. Turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph.";
-+    homepage = "https://github.com/safishamsi/graphify";
-+    changelog = "https://github.com/safishamsi/graphify/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ stunkymonkey ];
-+    mainProgram = "graphify";
-+  };
-+}
+diff --git a/pkgs/by-name/wc/wcslib/package.nix b/pkgs/by-name/wc/wcslib/package.nix
+index 34cd40987cb3..9e03e267b488 100644
+--- a/pkgs/by-name/wc/wcslib/package.nix
++++ b/pkgs/by-name/wc/wcslib/package.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wcslib";
+-  version = "8.8";
++  version = "8.9";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.atnf.csiro.au/pub/software/wcslib/wcslib-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-3NW5UuaAFtDiRZ4fD5hmND54uTljXbZEKfz0eOHqS/w=";
++    hash = "sha256-gqwJzlCRsL8Gzsj1ze7B2r4dBrpd+3/yvbDBaASIgHs=";
+   };
+ 
+   # error: call to undeclared library function 'snprintf'
