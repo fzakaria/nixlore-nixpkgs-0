@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myks: 5.13.1 -> 5.13.2
+Subject: Re: [PATCH 0/1] gogup: 1.2.0 -> 1.3.0
 Date: Sun, 21 Jun 2026 01:39:15 +0000
-Message-ID: <533699.merged.1782005955@nixpkgs.nixlore.dev>
-In-Reply-To: <533699@nixpkgs.nixlore.dev>
-References: <533699@nixpkgs.nixlore.dev>
+Message-ID: <533714.merged.1782005955@nixpkgs.nixlore.dev>
+In-Reply-To: <533714@nixpkgs.nixlore.dev>
+References: <533714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533714
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e06654bd1dc9b4b33bf4402343cf5bb69133ada2.
+Merged into master as 3430ecc6e24e36857875f123bee5bfd270782489.
