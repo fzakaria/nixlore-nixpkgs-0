@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-time: 2026.6.3 -> 2026.6.16
-Date: Sun, 21 Jun 2026 18:10:18 +0000
-Message-ID: <533979.r4540086037@nixpkgs.nixlore.dev>
-In-Reply-To: <533979@nixpkgs.nixlore.dev>
-References: <533979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] reaction: 2.4.1 -> 2.5.1
+Date: Sun, 21 Jun 2026 18:11:33 +0000
+Message-ID: <533857.r4540087269@nixpkgs.nixlore.dev>
+In-Reply-To: <533857@nixpkgs.nixlore.dev>
+References: <533857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533979#pullrequestreview-4540086037
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533857#pullrequestreview-4540087269
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: ppom0 <ppom0@users.noreply.github.com>
