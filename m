@@ -1,38 +1,44 @@
-From: "fliiiix" <hi@l33t.name>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: Remove unused pcre
-Date: Sun, 21 Jun 2026 18:54:33 +0000
-Message-ID: <533990.patch.bbc252da8eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <533990@nixpkgs.nixlore.dev>
-References: <533990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.serialx: disable test that fails under load
+Date: Sun, 21 Jun 2026 18:56:00 +0000
+Message-ID: <533987.c4762965894@nixpkgs.nixlore.dev>
+In-Reply-To: <533987@nixpkgs.nixlore.dev>
+References: <533987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533990/commits/bbc252da8eb965e4b474c33863558f6831ab82b5
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533987#issuecomment-4762965894
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polybar/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 1890481c389c..50de2ab4b755 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -8,7 +8,6 @@
-   libxdmcp,
-   libpthread-stubs,
-   libxcb,
--  pcre,
-   pkg-config,
-   python3,
-   python3Packages, # sphinx-build
-@@ -68,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libxdmcp
-     libpthread-stubs
-     libxcb
--    pcre
-     python3
-     xcbproto
-     libxcb-util
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533987`
+Commit: `241b0a73cf526a3c13a4eb27ca5f37b7f83d43f8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 18 packages built:
+
+- python313Packages.aiorussound
+- python313Packages.denon-rs232
+- python313Packages.dsmr-parser
+- python313Packages.lg-rs232-tv
+- python313Packages.pysml
+- python313Packages.serialx
+- python313Packages.ultraheat-api
+- python313Packages.upb-lib
+- python313Packages.velbus-aio
+- python314Packages.aiorussound
+- python314Packages.denon-rs232
+- python314Packages.dsmr-parser
+- python314Packages.lg-rs232-tv
+- python314Packages.pysml
+- python314Packages.serialx
+- python314Packages.ultraheat-api
+- python314Packages.upb-lib
+- python314Packages.velbus-aio
