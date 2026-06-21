@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gst_all_1.gst-*: 1.26.11 -> 1.28.4
-Date: Sat, 20 Jun 2026 14:40:52 +0000
-Message-ID: <514056.r4537450895@nixpkgs.nixlore.dev>
-In-Reply-To: <514056@nixpkgs.nixlore.dev>
-References: <514056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arelle: 2.38.7 -> 2.39.10
+Date: Sun, 21 Jun 2026 16:21:50 +0000
+Message-ID: <514136.c4762573427@nixpkgs.nixlore.dev>
+In-Reply-To: <514136@nixpkgs.nixlore.dev>
+References: <514136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#pullrequestreview-4537450895
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514136#issuecomment-4762573427
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For future reference: `git merge-base origin/master origin/staging` will return a commit on which no staging-specific changes have been made. Basing your PR on that state avoids a LOT of potentially expensive compilations making testing easier. Whenever i see a staging PR, that is the first thing i do for testing. Just need to be a bit careful to also pick the libnice bump onto the branch.
+@TomaSajt / @roberth would you have a moment to give this a review?
