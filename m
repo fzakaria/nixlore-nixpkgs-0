@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coturn: 4.9.0 -> 4.13.1
-Date: Sun, 21 Jun 2026 09:49:49 +0000
-Message-ID: <533867.patch.cb2f88d2287d@nixpkgs.nixlore.dev>
-In-Reply-To: <533867@nixpkgs.nixlore.dev>
-References: <533867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] coturn: 4.9.0 -> 4.13.1
+Date: Sun, 21 Jun 2026 09:50:15 +0000
+Message-ID: <533868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533867/commits/cb2f88d2287df8561f8c41ac4cf8bdde0b2afdef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533868
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coturn/coturn/compare/4.9.0...4.13.1
+Bot-based backport to `release-26.05`, triggered by a label in #533502.
 
-Changelog: https://github.com/coturn/coturn/blob/4.13.1/ChangeLog
-(cherry picked from commit e4c209e20d2852971de6537ebcecb075d79bd185)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/co/coturn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-index 70befe6306cb..142647a7f086 100644
---- a/pkgs/by-name/co/coturn/package.nix
-+++ b/pkgs/by-name/co/coturn/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "coturn";
--  version = "4.9.0";
-+  version = "4.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     tag = finalAttrs.version;
--    hash = "sha256-NSdmz5ZkzgP+kP6iutYX8+l1b4ErgB+kicskTn6OlRE=";
-+    hash = "sha256-66bPrw/jUleEOKBBdNDa8qyxxQCiLk5saTnUQfDdTak=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/533868
+base-commit: c3a84f248c40beb45044b09c7f72db2316adc7ca
