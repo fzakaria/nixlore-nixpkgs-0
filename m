@@ -1,33 +1,53 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/57] qt6Packages.qmenumodel: init at 0.10.0
-Date: Sun, 21 Jun 2026 21:12:03 +0000
-Message-ID: <534037.patch.bd0b2fe50eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/57] codex: 0.139.0 -> 0.141.0
+Date: Sun, 21 Jun 2026 21:12:04 +0000
+Message-ID: <534037.patch.00b8fd1da960@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/bd0b2fe50eae2d8dd147bee12a01aee9786744f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/qt6-packages.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/co/codex/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 5dff670a2b98..cf3e25955e27 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -100,6 +100,10 @@ makeScopeWithSplicing' {
-       qmlbox2d = callPackage ../development/libraries/qmlbox2d { };
-       packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
+diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
+index 13a1a98bf7a9..a310f105cd68 100644
+--- a/pkgs/by-name/co/codex/package.nix
++++ b/pkgs/by-name/co/codex/package.nix
+@@ -26,18 +26,18 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "codex";
+-  version = "0.139.0";
++  version = "0.141.0";
  
-+      qmenumodel = callPackage ../development/libraries/qmenumodel {
-+        inherit (pkgs.lomiri-qt6) cmake-extras;
-+      };
-+
-       qodeassist-plugin = callPackage ../development/libraries/qodeassist-plugin { };
+   src = fetchFromGitHub {
+     owner = "openai";
+     repo = "codex";
+     tag = "rust-v${finalAttrs.version}";
+-    hash = "sha256-XjzlkBUkBey+P3tFLDYB3ae5oseUfW5tmzhLzqlqj2E=";
++    hash = "sha256-1ZOaZlwAkH6DJpxlInfbXpaqmsbOIOGrFoj2dYehBMA=";
+   };
  
-       qt6ct = callPackage ../tools/misc/qt6ct { };
+   sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ 
+-  cargoHash = "sha256-8mN4OTRJvt2mBYHQXZS55PSOChLqEIiXwPu2y+2MZ9o=";
++  cargoHash = "sha256-bQPeRKTrNYeGCO20hpu+F37sScFOGr1EPOVf1E0FU+4=";
+ 
+   __structuredAttrs = true;
+ 
+@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
+     substituteInPlace Cargo.toml \
+       --replace-fail 'lto = "thin"' "" \
+-      --replace-fail 'codegen-units = 1' ""
++      --replace-fail 'codegen-units = 4' ""
+   '';
+ 
+   nativeBuildInputs = [
