@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] proton-pass-cli: 2.1.3 -> 2.1.4
-Date: Sun, 21 Jun 2026 18:47:27 +0000
-Message-ID: <533986.c4762944768@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 18:48:26 +0000
+Message-ID: <533986.c4762947053@nixpkgs.nixlore.dev>
 In-Reply-To: <533986@nixpkgs.nixlore.dev>
 References: <533986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533986#issuecomment-4762944768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533986#issuecomment-4762947053
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Commit: [`12909097b7325064a3f3f2b5d7c101f322ca2651`](https://github.com/NixOS/ni
 Merge: [`3fab95336d83a9e54a279d0ca188ea772878b444`](https://github.com/NixOS/nixpkgs/commit/3fab95336d83a9e54a279d0ca188ea772878b444)
 
 Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/27913885077/attempts/1
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/27913885077/attempts/2
 
 ---
 ### `x86_64-linux`
