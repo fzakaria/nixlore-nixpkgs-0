@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 26.6.5 -> 26.6.7
-Date: Sun, 21 Jun 2026 07:39:51 +0000
-Message-ID: <533846.patch.3ed4f05becbc@nixpkgs.nixlore.dev>
-In-Reply-To: <533846@nixpkgs.nixlore.dev>
-References: <533846@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.rio-tiler:_9.0.6_=E2=86=92_9.3.?= =?utf-8?q?0?=
+Date: Sun, 21 Jun 2026 07:40:06 +0000
+Message-ID: <533716.c4761277864@nixpkgs.nixlore.dev>
+In-Reply-To: <533716@nixpkgs.nixlore.dev>
+References: <533716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533846/commits/3ed4f05becbc12adcf2341f05d442f80ac190b39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533716#issuecomment-4761277864
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
-index b5262ca64293..661aa1cc76b9 100644
---- a/pkgs/by-name/qo/qownnotes/package.nix
-+++ b/pkgs/by-name/qo/qownnotes/package.nix
-@@ -19,11 +19,11 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "26.6.5";
-+  version = "26.6.7";
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
--    hash = "sha256-M1Yqiyl0aUodvEva4y3fQiTthslDo2/54NNDEdcPsJY=";
-+    hash = "sha256-rfLen9yUVrDM/1brnDjLORX3VV3uE8GU4zM/q2h3jdM=";
-   };
- 
-   nativeBuildInputs = [
+aarch64-linux:
+```
+error: hash mismatch importing path '/nix/store/wwi62x4r3f138gjrqfdmj75ncm2rizll-geos-3.14.1';
+         specified: sha256:12s7wdlppjwv4hjix5cibj3r4r3pr3azhjgn3cip9z436g9kx22c
+         got:       sha256:0r8ykakbgrn3fbwvn2n4wgqjwapnm0zizpd09nx2q103lqiir7vf
+error: path '/nix/store/wwi62x4r3f138gjrqfdmj75ncm2rizll-geos-3.14.1' is required, but there is no substituter that can build it
+```
