@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/formats: Use .attrs.json where possible
-Date: Sun, 21 Jun 2026 18:35:21 +0000
-Message-ID: <524404.c4762915419@nixpkgs.nixlore.dev>
-In-Reply-To: <524404@nixpkgs.nixlore.dev>
-References: <524404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
+Date: Sun, 21 Jun 2026 19:46:24 +0000
+Message-ID: <524225.c4763098968@nixpkgs.nixlore.dev>
+In-Reply-To: <524225@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524404#issuecomment-4762915419
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4763098968
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to try to reland this now with some assertions?
+@BohdanTkachenko is it ready for review again?
