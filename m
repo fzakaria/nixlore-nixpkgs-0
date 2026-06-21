@@ -1,43 +1,50 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {lomiri,lomiri-qt6}.lomiri-download-manager: 0.3.1 -> 0.3.2
-Date: Sun, 21 Jun 2026 21:43:36 +0000
-Message-ID: <534046.patch.00f2e9ea5ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <534046@nixpkgs.nixlore.dev>
-References: <534046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lomiri.hfd-service: 0.2.3 -> 0.2.4
+Date: Sun, 21 Jun 2026 21:48:31 +0000
+Message-ID: <534047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534046/commits/00f2e9ea5ef93595137bedb5281bbece8298d9e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534047
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/services/lomiri-download-manager/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.com/ubports/development/core/hfd-service/-/blob/0.2.4/ChangeLog
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-index 774f9bf34721..2742499463ca 100644
---- a/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-download-manager/default.nix
-@@ -28,17 +28,17 @@
- }:
- 
- let
--  withQt6 = lib.strings.versionAtLeast qtbase.version "6";
-+  withQt6 = lib.versions.major qtbase.version == "6";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-download-manager";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-download-manager";
-     tag = finalAttrs.version;
--    hash = "sha256-FqpTEGbSwN+2oG/G2Zf80rSfezJP/ogtIkVdIrX4FMU=";
-+    hash = "sha256-FJcc8Y+AFAxiTj7JGLAlDkviEwMBpsDjuibJP6hgVNY=";
-   };
- 
-   outputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534047
+base-commit: 4174932bc737240f02f322dd25970163ba4adb0d
