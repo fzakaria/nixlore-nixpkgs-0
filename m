@@ -1,44 +1,31 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitea: 1.26.3 -> 1.26.4
-Date: Sun, 21 Jun 2026 17:30:09 +0000
-Message-ID: <533967.c4762746381@nixpkgs.nixlore.dev>
-In-Reply-To: <533967@nixpkgs.nixlore.dev>
-References: <533967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] turn-rs: 4.1.2 -> 4.1.3
+Date: Sun, 21 Jun 2026 17:33:31 +0000
+Message-ID: <533969.r4540048345@nixpkgs.nixlore.dev>
+In-Reply-To: <533969@nixpkgs.nixlore.dev>
+References: <533969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533967#issuecomment-4762746381
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533969#pullrequestreview-4540048345
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 533967`
-Commit: [`ea7e4d21e3357b5b61dd47add60e945ca7af74f0`](https://github.com/NixOS/nixpkgs/commit/ea7e4d21e3357b5b61dd47add60e945ca7af74f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ea7e4d21e3357b5b61dd47add60e945ca7af74f0..pull/533967/head))
-Merge: [`5dadef0c52ccc83f4fcb70154b706bc4f8b16dce`](https://github.com/NixOS/nixpkgs/commit/5dadef0c52ccc83f4fcb70154b706bc4f8b16dce)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27911796943/attempts/1
+Command: `nixpkgs-review pr 533969`
+Commit: `b4cada6e8da766d0506417d37b76c182285df2ef`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- gitea
+- turn-rs
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitea
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- gitea
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
