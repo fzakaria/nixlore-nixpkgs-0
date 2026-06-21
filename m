@@ -1,35 +1,31 @@
 From: "Alexandru Nechita" <alexandru.italia32@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] backrest: add maintainer alexandru0-dev
-Date: Sun, 21 Jun 2026 15:01:57 +0000
-Message-ID: <533942.patch.bce6a90d3f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] backrest: add maintainer phanirithvij
+Date: Sun, 21 Jun 2026 15:01:58 +0000
+Message-ID: <533942.patch.d53d3a711536@nixpkgs.nixlore.dev>
 In-Reply-To: <533942@nixpkgs.nixlore.dev>
 References: <533942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533942/commits/bce6a90d3f4a55c583a4c904250a0b76a2222541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533942/commits/d53d3a711536a94500f004377d25d721672ee0f6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fbc081aa7ac41bfb21577a66a9370db3b27ff08)
+(cherry picked from commit e8f0b963da956fcb23520b0530a041fe10d7a43e)
 ---
- pkgs/by-name/ba/backrest/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ba/backrest/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ba/backrest/package.nix b/pkgs/by-name/ba/backrest/package.nix
-index 5812ccbe6e70..a0b2e6758e24 100644
+index a0b2e6758e24..0e79b0605e0d 100644
 --- a/pkgs/by-name/ba/backrest/package.nix
 +++ b/pkgs/by-name/ba/backrest/package.nix
-@@ -188,7 +188,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/garethgeorge/backrest";
-     changelog = "https://github.com/garethgeorge/backrest/releases/tag/${finalAttrs.src.rev}";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ iedame ];
-+    maintainers = with lib.maintainers; [
-+      iedame
-+      alexandru0-dev
-+    ];
+@@ -191,6 +191,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       iedame
+       alexandru0-dev
++      phanirithvij
+     ];
      mainProgram = "backrest";
      platforms = lib.platforms.unix;
-   };
