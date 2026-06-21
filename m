@@ -1,48 +1,17 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2026.1.13570 -> 2026.1.13757
-Date: Sun, 21 Jun 2026 13:55:43 +0000
-Message-ID: <533926.patch.69d96e5ae0b3@nixpkgs.nixlore.dev>
-In-Reply-To: <533926@nixpkgs.nixlore.dev>
-References: <533926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.osxphotos: 0.75.9 -> 0.76.1
+Date: Sun, 21 Jun 2026 13:57:23 +0000
+Message-ID: <533921.r4539795586@nixpkgs.nixlore.dev>
+In-Reply-To: <533921@nixpkgs.nixlore.dev>
+References: <533921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533926/commits/69d96e5ae0b3bb58580191840f81c3e092ae0da8
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533921#pullrequestreview-4539795586
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes:
-- CVE-2026-56141
-- CVE-2026-56142
-- CVE-2026-50242
-- CVE-2026-50242
+Approved.
 
-https://youtrack.jetbrains.com/releaseNotes?q=%23JT%20%23Resolved%20Released%20in%20build:%202026.1.13757&title=YouTrack%202026.1.13757%20Release%20Notes
----
- pkgs/by-name/yo/youtrack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
-index 66eb4eba027a..93e2aa0b451a 100644
---- a/pkgs/by-name/yo/youtrack/package.nix
-+++ b/pkgs/by-name/yo/youtrack/package.nix
-@@ -10,15 +10,15 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "youtrack";
--  version = "2026.1.13570";
-+  version = "2026.1.13757";
- 
-   src = dockerTools.exportImage {
-     diskSize = 8192;
-     fromImage = dockerTools.pullImage {
-       imageName = "jetbrains/youtrack";
-       arch = "amd64";
--      imageDigest = "sha256:2ea82348ed037f91f847dd99f196e632769dbd44a00d5659ee7a50cf9774149a";
--      hash = "sha256-+GVDh4ptBQggtZDWI56pEvkPonL9QG9126amtwZS0T8=";
-+      imageDigest = "sha256:56c4d6b6cb3781e21a369857943a366931b69f22dee76c16b2173de0fd56a0a9";
-+      hash = "sha256-vWNe/1PTLX1rNR66iOZizubH2YVda8GTfXrQikWTML0=";
-     };
-   };
-   unpackPhase = ''
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
