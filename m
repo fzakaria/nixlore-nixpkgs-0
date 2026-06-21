@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
-Date: Sun, 21 Jun 2026 04:37:12 +0000
-Message-ID: <533819.closed.1782016632@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 04:37:13 +0000
+Message-ID: <533819.reopened.1782016633@nixpkgs.nixlore.dev>
 In-Reply-To: <533819@nixpkgs.nixlore.dev>
 References: <533819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
