@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.20.0 -> 1.20.1
-Date: Sun, 21 Jun 2026 14:40:50 +0000
-Message-ID: <533834.merged.1782052850@nixpkgs.nixlore.dev>
-In-Reply-To: <533834@nixpkgs.nixlore.dev>
-References: <533834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bunbun: 1.5.0 -> 1.6.1
+Date: Sun, 21 Jun 2026 14:41:32 +0000
+Message-ID: <533737.rc3448586991@nixpkgs.nixlore.dev>
+In-Reply-To: <533737.rc3448579252@nixpkgs.nixlore.dev>
+References: <533737@nixpkgs.nixlore.dev> <533737.rc3448579252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533834
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533737#discussion_r3448586991
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6da3f483a1c444e81a3131ed1023d7eaefa4bd3.
+> diff --git a/pkgs/by-name/bu/bunbun/package.nix b/pkgs/by-name/bu/bunbun/package.nix
+> @@ -8,16 +8,17 @@
+> [...]
+> +  version = "1.6.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "devraza";
+>      repo = "bunbun";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-3f/G0Vx1uXeH3QMDVUAHWi4Pf/B88/4F+4XywVsp3/4=";
+> +    # There is no 1.6.1 tag on github. This corresponds to the commit of the release.
+
+done. https://github.com/devraza/bunbun/issues/1
