@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scotch: 7.0.11 -> 7.0.12
-Date: Sun, 21 Jun 2026 06:28:33 +0000
-Message-ID: <532531.c4761131143@nixpkgs.nixlore.dev>
-In-Reply-To: <532531@nixpkgs.nixlore.dev>
-References: <532531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.deap: migrate to pyproject, enable __structuredAttrs, use finalAttrs, 1.4.3 -> 1.4.4
+Date: Sun, 21 Jun 2026 10:19:45 +0000
+Message-ID: <532326.r4539523321@nixpkgs.nixlore.dev>
+In-Reply-To: <532326@nixpkgs.nixlore.dev>
+References: <532326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532531#issuecomment-4761131143
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532326#pullrequestreview-4539523321
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LordGrimmauld scotch.tests.musl failed, I think musl build is not a stable signal for blocking scotch upgrade.
+Approved.
+
+Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
