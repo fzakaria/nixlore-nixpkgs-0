@@ -1,29 +1,19 @@
 From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eiskaltdcpp: 2.4.2 -> 2.4.2-unstable-2024-11-25
-Date: Sun, 21 Jun 2026 22:30:30 +0000
-Message-ID: <533981.rc3449156814@nixpkgs.nixlore.dev>
-In-Reply-To: <533981.patch.d7dc3587088e@nixpkgs.nixlore.dev>
-References: <533981@nixpkgs.nixlore.dev> <533981.patch.d7dc3587088e@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 22:32:57 +0000
+Message-ID: <533981.r4540359770@nixpkgs.nixlore.dev>
+In-Reply-To: <533981@nixpkgs.nixlore.dev>
+References: <533981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533981#discussion_r3449156814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533981#pullrequestreview-4540359770
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ei/eiskaltdcpp/package.nix b/pkgs/by-name/ei/eiskaltdcpp/package.nix
-> @@ -18,24 +19,17 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "eiskaltdcpp";
->      repo = "eiskaltdcpp";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-JmAopXFS6MkxW0wDQ1bC/ibRmWgOpzU0971hcqAehLU=";
-> +    rev = "697db4b03e3d9ffa48b3d4c74fd043dee7663266";
-> +    sha256 = "sha256-6ExzvfBzV/iVMjdObW76usexm9MW5xwyvTisAFPLQ6Y=";
+Approved.
 
-```suggestion
-    hash = "sha256-6ExzvfBzV/iVMjdObW76usexm9MW5xwyvTisAFPLQ6Y=";
-```
+pr title has the wrong new version string
+
+Reviewed-by: quantenzitrone <quantenzitrone@users.noreply.github.com>
