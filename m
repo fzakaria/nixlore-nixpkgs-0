@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mehdi-sy-h" <mehdi-sy-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mindustry: 155.4 -> 159.3
-Date: Sun, 21 Jun 2026 17:33:08 +0000
-Message-ID: <529629.c4762756397@nixpkgs.nixlore.dev>
-In-Reply-To: <529629@nixpkgs.nixlore.dev>
-References: <529629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] netboxPlugins: migrate to finalAttrs
+Date: Sun, 21 Jun 2026 20:29:39 +0000
+Message-ID: <529981.c4763201727@nixpkgs.nixlore.dev>
+In-Reply-To: <529981@nixpkgs.nixlore.dev>
+References: <529981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529629#issuecomment-4762756397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529981#issuecomment-4763201727
+X-GitHub-Login: mehdi-sy-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any other maintainer has an opinion on this?
+Could this be backported to 26.05? megasync stays at 100% cpu as per #529994
