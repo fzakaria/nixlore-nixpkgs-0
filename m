@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icm: 0.10.50 -> 0.10.53
-Date: Sun, 21 Jun 2026 14:05:30 +0000
-Message-ID: <533893.merged.1782050730@nixpkgs.nixlore.dev>
-In-Reply-To: <533893@nixpkgs.nixlore.dev>
-References: <533893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xpybutil: migrate to pyproject
+Date: Sun, 21 Jun 2026 14:06:22 +0000
+Message-ID: <533653.merged.1782050782@nixpkgs.nixlore.dev>
+In-Reply-To: <533653@nixpkgs.nixlore.dev>
+References: <533653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533653
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92dbc51f7eb20b31d523f55f152727539f1a4705.
+Merged into master as d38b628ff231ff5e5d3b5225177e47005c1bd17e.
