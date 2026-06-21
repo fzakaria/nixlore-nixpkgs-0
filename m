@@ -1,38 +1,24 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {lomiri,lomiri-qt6}.lomiri-ui-toolkit: 1.3.5906 -> 1.3.5907
-Date: Sun, 21 Jun 2026 22:20:24 +0000
-Message-ID: <534058.patch.a44f89d011eb@nixpkgs.nixlore.dev>
-In-Reply-To: <534058@nixpkgs.nixlore.dev>
-References: <534058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-25 -> 7.1.2-26
+Date: Sun, 21 Jun 2026 22:24:34 +0000
+Message-ID: <534059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534058/commits/a44f89d011eb20063eb495c84711bd9bc401836a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534059
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #534034.
 
-diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
-index 3d6b8bc4188b..23dea04b6b0d 100644
---- a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
-+++ b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/default.nix
-@@ -74,13 +74,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-ui-toolkit";
--  version = "1.3.5906";
-+  version = "1.3.5907";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-ui-toolkit";
-     rev = finalAttrs.version;
--    hash = "sha256-OT3XH1NRnLHP80rgPllXfuos7vG3DHX95CXWm2fvwvI=";
-+    hash = "sha256-hI04qw2r88862PB9sUJTiFi8ZM1iZ9rQXuoO9iEjViU=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534059
+base-commit: 64786f7b6c623d9bef3615d9bbf87d02b2c9aad7
