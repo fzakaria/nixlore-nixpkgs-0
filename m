@@ -1,30 +1,15 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.serialx: disable test that fails intermittently under load
-Date: Sun, 21 Jun 2026 18:49:27 +0000
-Message-ID: <533987.patch.9668ab668d5a@nixpkgs.nixlore.dev>
-In-Reply-To: <533987@nixpkgs.nixlore.dev>
-References: <533987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 2.1.3 -> 2.1.4
+Date: Sun, 21 Jun 2026 18:49:40 +0000
+Message-ID: <533986.c4762950185@nixpkgs.nixlore.dev>
+In-Reply-To: <533986@nixpkgs.nixlore.dev>
+References: <533986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533987/commits/9668ab668d5a1a7c65c280512597b88d9e88ca7b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533986#issuecomment-4762950185
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/serialx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
-index 51eb4c20331c..b07291e7a98f 100644
---- a/pkgs/development/python-modules/serialx/default.nix
-+++ b/pkgs/development/python-modules/serialx/default.nix
-@@ -75,6 +75,7 @@ buildPythonPackage (finalAttrs: {
-     # racy
-     "test_sync_readexactly_total_timeout"
-     "test_sync_read_until_total_timeout"
-+    "test_sync_readonly_partial_timeout"
-   ];
- 
-   meta = {
+@NixOS/nixpkgs-merge-bot merge
