@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] gitea: 1.26.2 -> 1.26.4
-Date: Sun, 21 Jun 2026 17:54:54 +0000
-Message-ID: <533951.r4540070561@nixpkgs.nixlore.dev>
-In-Reply-To: <533951@nixpkgs.nixlore.dev>
-References: <533951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vite-plus: init at 1.1.0
+Date: Sun, 21 Jun 2026 17:56:51 +0000
+Message-ID: <533925.c4762815271@nixpkgs.nixlore.dev>
+In-Reply-To: <533925@nixpkgs.nixlore.dev>
+References: <533925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533951#pullrequestreview-4540070561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533925#issuecomment-4762815271
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+New packages couldn't be added without a maintainer, see pkgs/Readme.md
