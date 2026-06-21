@@ -1,37 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Sun, 21 Jun 2026 00:48:10 +0000
-Message-ID: <533778.patch.24377bca369d@nixpkgs.nixlore.dev>
-In-Reply-To: <533778@nixpkgs.nixlore.dev>
-References: <533778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
+Date: Sun, 21 Jun 2026 00:48:35 +0000
+Message-ID: <533779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533778/commits/24377bca369d1ab8f6dfd68d5bddc163c4205d48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533779
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 428c336ff0075a1afcd581a4d51799e42cad50f3)
----
- maintainers/github-teams.json | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533774.
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index 1eaf3ca4cd13..e61912fb3a8e 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -43,12 +43,9 @@
-     "id": 5468470,
-     "maintainers": {},
-     "members": {
--      "aherrmann": 732652,
-       "avdv": 3471749,
--      "ethercrow": 222467,
-       "groodt": 343415,
--      "kalbasit": 87115,
--      "mboes": 51356
-+      "kalbasit": 87115
-     },
-     "name": "Bazel"
-   },
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533779
+base-commit: 9f81ec86eb797f8404ec00384e282e7d2e03cb1d
