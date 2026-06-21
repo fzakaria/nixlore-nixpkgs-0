@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: 0.44.0 -> 0.44.1
-Date: Sun, 21 Jun 2026 08:30:21 +0000
-Message-ID: <533808.merged.1782030621@nixpkgs.nixlore.dev>
-In-Reply-To: <533808@nixpkgs.nixlore.dev>
-References: <533808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-06-11 -> 0-unstable-2026-06-20
+Date: Sun, 21 Jun 2026 08:32:53 +0000
+Message-ID: <533786.c4761397338@nixpkgs.nixlore.dev>
+In-Reply-To: <533786@nixpkgs.nixlore.dev>
+References: <533786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533808
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533786#issuecomment-4761397338
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e08f7a21c663c086f80d5ce677f83537e728caf.
+@NixOS/nixpkgs-merge-bot merge
