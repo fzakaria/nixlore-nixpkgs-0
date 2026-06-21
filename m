@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppcheck: 2.21.0 -> 2.21.1
-Date: Sun, 21 Jun 2026 13:06:45 +0000
-Message-ID: <533908.patch.ac2d89df8e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <533908@nixpkgs.nixlore.dev>
-References: <533908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher64: 1.0.17 -> 1.1.20
+Date: Sun, 21 Jun 2026 13:09:57 +0000
+Message-ID: <533592.c4762079884@nixpkgs.nixlore.dev>
+In-Reply-To: <533592@nixpkgs.nixlore.dev>
+References: <533592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533908/commits/ac2d89df8e7c9e1797cbd213078f1e33ce47a352
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533592#issuecomment-4762079884
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cppcheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
-index 2af1ab22eff4..79042f948c70 100644
---- a/pkgs/by-name/cp/cppcheck/package.nix
-+++ b/pkgs/by-name/cp/cppcheck/package.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cppcheck";
--  version = "2.21.0";
-+  version = "2.21.1";
- 
-   outputs = [
-     "out"
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cppcheck-opensource";
-     repo = "cppcheck";
-     tag = finalAttrs.version;
--    hash = "sha256-y7P25ThLC54IwuMIc4UGt9bz1HoafB0/b2rus28GcGo=";
-+    hash = "sha256-kpolGzSk+1lY8EXFciAimhUlv7we3bMbu2/Y0DlO4YU=";
-   };
- 
-   nativeBuildInputs = [
+x86_64-linux seems to be working so far and I'm looking into aarch64-darwin which needs some more changes such as moltenvk and cargo bundle.
