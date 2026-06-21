@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.9 -> 0.5.10
-Date: Sun, 21 Jun 2026 22:11:18 +0000
-Message-ID: <533664.c4763443029@nixpkgs.nixlore.dev>
-In-Reply-To: <533664@nixpkgs.nixlore.dev>
-References: <533664@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut: Fails to launch
+Date: Sun, 21 Jun 2026 22:14:28 +0000
+Message-ID: <533958.c4763450264@nixpkgs.nixlore.dev>
+In-Reply-To: <533958@nixpkgs.nixlore.dev>
+References: <533958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533664#issuecomment-4763443029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4763450264
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534055
+Can you try running something like this `LD_DEBUG=libs shotcut 2>&1 > /tmp/shotcut-debug.log` and attach that file to a comment it'll be long, I am curious to see what is loading when as I am not aware of any other open issues like this here or upstream with v26.2.26.
