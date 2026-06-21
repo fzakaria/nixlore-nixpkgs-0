@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm-astronaut: 0-unstable-2026-05-12 -> 0-unstable-2026-06-17
-Date: Sun, 21 Jun 2026 21:48:56 +0000
-Message-ID: <534048.patch.95dea559d420@nixpkgs.nixlore.dev>
-In-Reply-To: <534048@nixpkgs.nixlore.dev>
-References: <534048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-subunit: rename from subunit
+Date: Sun, 21 Jun 2026 21:49:59 +0000
+Message-ID: <534049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534048/commits/95dea559d42045af7d6c04795a87d048425bbf5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534049
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sddm-astronaut/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The project name (e.g. on PyPI) is python-subunit.
 
-diff --git a/pkgs/by-name/sd/sddm-astronaut/package.nix b/pkgs/by-name/sd/sddm-astronaut/package.nix
-index 546d4bace4b1..2edd6e5bb093 100644
---- a/pkgs/by-name/sd/sddm-astronaut/package.nix
-+++ b/pkgs/by-name/sd/sddm-astronaut/package.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenvNoCC.mkDerivation {
-   pname = "sddm-astronaut";
--  version = "0-unstable-2026-05-12";
-+  version = "0-unstable-2026-06-17";
- 
-   src = fetchFromGitHub {
-     owner = "Keyitdev";
-     repo = "sddm-astronaut-theme";
--    rev = "8c85b9c8d00ce70e39320f77071dca2040544f19";
--    hash = "sha256-+Z1igZ4BxRqXr/lxfHEr3I4n/sX8+AIwUr6JFO9yoWs=";
-+    rev = "cd46736b4135a71700d2225d60eb8e85917585eb";
-+    hash = "sha256-5ys3pP5GgkrIua/4II8KiQbWCwK8PZK6Sj3lCMe9q1c=";
-   };
- 
-   dontWrapQtApps = true;
+relevant for https://github.com/NixOS/nixpkgs/pull/532778
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534049
+base-commit: 4174932bc737240f02f322dd25970163ba4adb0d
