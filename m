@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "EndCredits" <EndCredits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] poppler: 25.10.0 -> 26.06.0
-Date: Sat, 20 Jun 2026 18:54:56 +0000
-Message-ID: <521663.c4759670740@nixpkgs.nixlore.dev>
-In-Reply-To: <521663@nixpkgs.nixlore.dev>
-References: <521663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trimal: Add support for building on darwin platform
+Date: Sun, 21 Jun 2026 00:38:44 +0000
+Message-ID: <521645.c4760444859@nixpkgs.nixlore.dev>
+In-Reply-To: <521645@nixpkgs.nixlore.dev>
+References: <521645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521663#issuecomment-4759670740
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521645#issuecomment-4760444859
+X-GitHub-Login: EndCredits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed build of `libreoffice*` and `inkscape` which should be the most important ones for now.
+Sorry but can someone review this?
