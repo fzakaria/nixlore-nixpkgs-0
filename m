@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: 1.38.3 -> 1.38.5
-Date: Sun, 21 Jun 2026 09:59:47 +0000
-Message-ID: <530263.c4761595513@nixpkgs.nixlore.dev>
-In-Reply-To: <530263@nixpkgs.nixlore.dev>
-References: <530263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldns: 1.9.0 -> 1.9.2
+Date: Sun, 21 Jun 2026 14:30:56 +0000
+Message-ID: <530337.r4539840310@nixpkgs.nixlore.dev>
+In-Reply-To: <530337@nixpkgs.nixlore.dev>
+References: <530337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530263#issuecomment-4761595513
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530337#pullrequestreview-4539840310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533872
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
