@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove aherrmann
-Date: Sun, 21 Jun 2026 14:46:37 +0000
-Message-ID: <531341.c4762327504@nixpkgs.nixlore.dev>
-In-Reply-To: <531341@nixpkgs.nixlore.dev>
-References: <531341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Sun, 21 Jun 2026 15:48:10 +0000
+Message-ID: <531455.rc3448674781@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.rc3415819816@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.rc3415819816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531341#issuecomment-4762327504
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3448674781
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533940
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -364,59 +642,54 @@ in
+> [...]
+> +                "${cfg.bind}"
+> +                "--pythonpath"
+> +                "${finalPackage}/opt/netbox/netbox"
+> +              ]
+> +              ++ cfg.gunicornArgs
+> +            );
+>              PrivateTmp = true;
+> +            RuntimeDirectory = "netbox";
+
+I have missed that. Looks good to me :)
