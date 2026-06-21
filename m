@@ -1,21 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Mutasem-mk4" <Mutasem-mk4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/artifacts: backend-agnostic secret management interface
-Date: Sun, 21 Jun 2026 13:24:07 +0000
-Message-ID: <519619.r4539754559@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 13:43:37 +0000
+Message-ID: <519619.c4762168482@nixpkgs.nixlore.dev>
 In-Reply-To: <519619@nixpkgs.nixlore.dev>
 References: <519619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519619#pullrequestreview-4539754559
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519619#issuecomment-4762168482
+X-GitHub-Login: Mutasem-mk4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hi @SigmaSquadron,
 
-I don't think anyone was planning on merging this, but I'm blocking this just in case:
+Thanks for the catch and for calling out the policy violation. You're right—I relied too heavily on an LLM to bootstrap this, and I messed up by replacing the PR template and not disclosing it. That's on me, and I apologize.
 
-This is AI slop. Although NixOS allows LLM-generated contributions into the tree, our automation policy clearly states that LLMs are only to be used as a way to hasten human programming, not do the entirety of the development. We need a capable human in the loop whenever an LLM makes changes, and it's clear from your commits that you are not the one developing this, and neither you nor your AI model really know how to make a working NixOS module. You must also disclose LLM usage whenever it is required by the automation policy, which your commits and PR description fail to do.
+I'm actually very interested in getting this backend-agnostic interface right. I'm going to take a step back, dig into the NixOS module system properly, and rewrite/fix the broken parts myself.
 
-Finally, please do not replace the PR description template.
+I’ll restore and update the PR description template right now to be transparent about the tools used, and I won't ask for another review until I've thoroughly tested everything locally and made sure the implementation is solid.
+
+Appreciate your patience and feedback.
