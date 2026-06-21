@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenwallet: 4.4.1 -> 4.10.0
-Date: Sun, 21 Jun 2026 22:09:40 +0000
-Message-ID: <534053.patch.9fe971ec519e@nixpkgs.nixlore.dev>
-In-Reply-To: <534053@nixpkgs.nixlore.dev>
-References: <534053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] matrix-continuwuity: 0.5.9 -> 0.5.10
+Date: Sun, 21 Jun 2026 22:10:40 +0000
+Message-ID: <534054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534053/commits/9fe971ec519e0473ddc54760d6d236832e7f2edc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534054
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22f85ff472d149cd8d2642e955676d69fc4c14db)
----
- pkgs/by-name/ei/eigenwallet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #533664.
 
-diff --git a/pkgs/by-name/ei/eigenwallet/package.nix b/pkgs/by-name/ei/eigenwallet/package.nix
-index 5444253ec88f..a49e95b8b1a1 100644
---- a/pkgs/by-name/ei/eigenwallet/package.nix
-+++ b/pkgs/by-name/ei/eigenwallet/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eigenwallet";
--  version = "4.4.1";
-+  version = "4.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/eigenwallet/core/releases/download/${finalAttrs.version}/eigenwallet_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-iwnDAF3iWol7wOc8HWVi/E8hgf0EcVE7RcUtm11JpOs=";
-+    hash = "sha256-hH4XdPQ5Q6mFbEcln/eA/ayxPjGbGSKYvTBa4qxD8Cc=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534054
+base-commit: a480977be26bbbc6369b95613078af7e11a98ab3
