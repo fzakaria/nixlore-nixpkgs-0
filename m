@@ -1,47 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shellbar: init at 1.9.0
-Date: Sun, 21 Jun 2026 00:55:01 +0000
-Message-ID: <533670.rc3447728432@nixpkgs.nixlore.dev>
-In-Reply-To: <533670.patch.9b4956d2f728@nixpkgs.nixlore.dev>
-References: <533670@nixpkgs.nixlore.dev> <533670.patch.9b4956d2f728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Sun, 21 Jun 2026 00:58:09 +0000
+Message-ID: <533778.merged.1782003489@nixpkgs.nixlore.dev>
+In-Reply-To: <533778@nixpkgs.nixlore.dev>
+References: <533778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533670#discussion_r3447728432
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533778
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shellbar/package.nix b/pkgs/by-name/sh/shellbar/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +, pango
-> +, gdk-pixbuf
-> +, graphene
-> +, harfbuzz
-> +, vulkan-headers
-> +, vulkan-loader
-> +, glib
-> +, wrapGAppsHook4
-
-```suggestion
-{
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  cmake,
-  ninja,
-  pkg-config,
-  zig,
-  gtk4,
-  libadwaita,
-  cairo,
-  pango,
-  gdk-pixbuf,
-  graphene,
-  harfbuzz,
-  vulkan-headers,
-  vulkan-loader,
-  glib,
-  wrapGAppsHook4,
-```
+Merged into release-25.11 as a57091fc0d6f38b074656bbf1f6e9c3c1dcdfd2f.
