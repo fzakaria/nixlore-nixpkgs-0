@@ -1,12 +1,12 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_python3Packages.openai-agents:_0.6.9_=E2=86=92_0.17?= =?utf-8?q?.6?=
-Date: Sun, 21 Jun 2026 09:54:31 +0000
-Message-ID: <533869.patch.9f4df694e5b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.openai-agents: Migrate to finalAttrs
+Date: Sun, 21 Jun 2026 09:54:32 +0000
+Message-ID: <533869.patch.c9cf60793e49@nixpkgs.nixlore.dev>
 In-Reply-To: <533869@nixpkgs.nixlore.dev>
 References: <533869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533869/commits/9f4df694e5b05a13059e1db13ae98d297ac05b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533869/commits/c9cf60793e491f11ab78f5507cfd01d5dde2f3b7
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,40 +17,35 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
-index c09e4bb7db4f..c6dc0ed6fd75 100644
+index c6dc0ed6fd75..a35a81bdad58 100644
 --- a/pkgs/development/python-modules/openai-agents/default.nix
 +++ b/pkgs/development/python-modules/openai-agents/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchPypi,
-   hatchling,
--  griffe,
-+  griffelib,
-   mcp,
-   openai,
-   pydantic,
-@@ -14,13 +14,13 @@
+@@ -12,13 +12,13 @@
+   typing-extensions,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "openai-agents";
--  version = "0.6.9";
-+  version = "0.17.6";
+   version = "0.17.6";
    pyproject = true;
  
    src = fetchPypi {
-     inherit version;
+-    inherit version;
++    inherit (finalAttrs) version;
      pname = "openai_agents";
--    hash = "sha256-5VYjgntKGxHWbsAIS9K56ixtYPIz4EVHgDr0M5Z+L9s=";
-+    hash = "sha256-/tlPjPDrTFfGOomtSxB5MtdfKgttnolciPo8IX5jyCI=";
+     hash = "sha256-/tlPjPDrTFfGOomtSxB5MtdfKgttnolciPo8IX5jyCI=";
    };
- 
-   build-system = [
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+@@ -42,10 +42,10 @@ buildPythonPackage rec {
    ];
  
-   dependencies = [
--    griffe
-+    griffelib
-     mcp
-     openai
-     pydantic
+   meta = {
+-    changelog = "https://github.com/openai/openai-agents-python/releases/tag/${version}";
++    changelog = "https://github.com/openai/openai-agents-python/releases/tag/v${finalAttrs.version}";
+     homepage = "https://github.com/openai/openai-agents-python";
+     description = "Lightweight, powerful framework for multi-agent workflows";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.bryanhonof ];
+   };
+-}
++})
