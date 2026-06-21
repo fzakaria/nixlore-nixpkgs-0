@@ -1,29 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaa: 1.1.1 -> 2.1.0
-Date: Sat, 20 Jun 2026 12:53:01 +0000
-Message-ID: <495905.c4757944434@nixpkgs.nixlore.dev>
-In-Reply-To: <495905@nixpkgs.nixlore.dev>
-References: <495905@nixpkgs.nixlore.dev>
+Subject: Re: wrapQtAppsHook: Discussion: Qt apps crash in gnome-session when file open dialog is requested, fix wrapQtAppsHook instead of all packages?
+Date: Sun, 21 Jun 2026 19:58:38 +0000
+Message-ID: <495741.c4763126904@nixpkgs.nixlore.dev>
+In-Reply-To: <495741@nixpkgs.nixlore.dev>
+References: <495741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495905#issuecomment-4757944434
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495741#issuecomment-4763126904
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@asciimoth wants to merge this PR.
+This still happens BTW.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: asciimoth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: asciimoth is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Unless I build XYZ program on a local nixpkgs repo and run it from there
