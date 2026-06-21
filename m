@@ -1,66 +1,38 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk: 1.4.7 -> 1.4.8
-Date: Sun, 21 Jun 2026 13:58:04 +0000
-Message-ID: <533919.c4762203075@nixpkgs.nixlore.dev>
-In-Reply-To: <533919@nixpkgs.nixlore.dev>
-References: <533919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopher64: 1.0.17 -> 1.1.20
+Date: Sun, 21 Jun 2026 13:59:00 +0000
+Message-ID: <533592.c4762205206@nixpkgs.nixlore.dev>
+In-Reply-To: <533592@nixpkgs.nixlore.dev>
+References: <533592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533919#issuecomment-4762203075
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533592#issuecomment-4762205206
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
-
-Command: `nixpkgs-review pr 533919`
-Commit: [`938781d596754158ee055fe373d0a98f52095fce`](https://github.com/NixOS/nixpkgs/commit/938781d596754158ee055fe373d0a98f52095fce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/938781d596754158ee055fe373d0a98f52095fce..pull/533919/head))
-Merge: [`b4d616110ed6b535789f9f41ab8904ebaafb0e22`](https://github.com/NixOS/nixpkgs/commit/b4d616110ed6b535789f9f41ab8904ebaafb0e22)
-
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27906058556/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/8427b8i704pdk3l1sxv5yzv2dcb2h59z-rustdesk-1.4.8
+If you don't apply `volk-linking-order.patch`, then you'll see errors like this:
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/lb9dx95fcgsc5dryni3mr7xg6jrgpi0f-rustdesk-1.4.8
+error: linking with `/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/cc` failed: exit status: 1
+  |
+  = note:  "/nix/store/788mx070y81zjlg5ipcl0cra3afviw9k-gcc-wrapper-15.2.0/bin/cc" "-m64" "<1834 object files omitted>" "-Wl,--as-needed" "-Wl,-Bstatic" "-lvolk" "-lparallel-rdp" "-Wl,-Bdynamic" "-lstdc++" "-Wl,-Bstatic" "-lretroachievements" "/build/source/target/x86_64-unknown-linux-gnu/release/deps/rustcrLpdXO/{libaws_lc_sys-7436eefd5ad18c2b,liblibmimalloc_sys-571838b91a12f439,libskia_bindings-d193818a78d61371}.rlib" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-*.rlib" "-Wl,-Bdynamic" "-lSDL3_ttf" "-lzstd" "-lSDL3" "-lstdc++" "-lfontconfig" "-lfreetype" "-ldl" "-lfontconfig" "-lfreetype" "-ldl" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-L" "/build/source/target/x86_64-unknown-linux-gnu/release/deps/rustcrLpdXO/raw-dylibs" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/build/source/target/x86_64-unknown-linux-gnu/release/build/gopher64-c1b6a396225f9120/out" "-L" "/build/source/target/x86_64-unknown-linux-gnu/release/build/libmimalloc-sys-72fafc61e7dc0ed9/out" "-L" "/build/source/target/x86_64-unknown-linux-gnu/release/build/aws-lc-sys-d2a3d78296207e33/out" "-L" "/build/source/target/x86_64-unknown-linux-gnu/release/build/skia-bindings-17e490eae955d355/out/skia" "-L" "/nix/store/48krja1dqwpsa0i3yw9v47hbcxn7agrh-fontconfig-2.17.1-lib/lib" "-L" "/nix/store/a9n3345hndg2z6iwbi7m59gvkwcd264j-freetype-2.14.2/lib" "-L" "/nix/store/gd74vdpqzq0qmmikvmrf3r3kghhhnf50-zstd-1.5.7/lib" "-L" "<sysroot>/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/build/source/target/x86_64-unknown-linux-gnu/release/deps/gopher64-ab9cde9b2cab83de" "-Wl,--gc-sections" "-pie" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-nodefaultlibs" "/build/source/target/x86_64-unknown-linux-gnu/release/deps/gopher64_audit_data.o" "-Wl,--undefined=AUDITABLE_VERSION_INFO"
+  = note: some arguments are omitted. use `--verbose` to show all linker arguments
+  = note: /nix/store/s2946bl9ciwzhafd66jhansrmxq9xhqm-binutils-2.46/bin/ld.bfd: /build/source/target/x86_64-unknown-linux-gnu/release/build/gopher64-c1b6a396225f9120/out/libparallel-rdp.a(749f916d91d84692-command_buffer.o): in function `Vulkan::CommandBuffer::begin_region(char const*, float const*)':
+          command_buffer.cpp:(.text._ZN6Vulkan13CommandBuffer12begin_regionEPKcPKf+0x26): undefined reference to `vkCmdBeginDebugUtilsLabelEXT'
+          ...
+          collect2: error: ld returned 1 exit status
+          
+  = note: some `extern` functions couldn't be found; some native libraries may need to be installed or have their path specified
+  = note: use the `-l` flag to specify native libraries to link
+  = note: use the `cargo:rustc-link-lib` directive to specify the native libraries to link with Cargo (see https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-link-lib)
+
+error: could not compile `gopher64` (bin "gopher64") due to 1 previous error
 ```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+Which contains `"-lvolk" "-lparallel-rdp" "-lretroachievements"` (in this order), so I thought maybe it's related to how these dependencies are specified in `build.rs`:
 
-- rustdesk
+https://github.com/gopher64/gopher64/blob/v1.1.20/build.rs#L158-L160
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+As these lines seems to be the ones that actually compiles the code, so I tried to swap the lines.
 
-- rustdesk
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I don't know much about build.rs so I'm not sure how `build.rs` know to link to volk_build .  But it works so I didn't bother digging further.
