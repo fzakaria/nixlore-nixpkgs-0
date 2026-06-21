@@ -1,29 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] matrix-continuwuity: 0.5.9 -> 0.5.10
-Date: Sun, 21 Jun 2026 22:37:44 +0000
-Message-ID: <534054.c4763503540@nixpkgs.nixlore.dev>
-In-Reply-To: <534054@nixpkgs.nixlore.dev>
-References: <534054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
+Date: Sun, 21 Jun 2026 22:38:25 +0000
+Message-ID: <534051.rc3449165624@nixpkgs.nixlore.dev>
+In-Reply-To: <534051.rc3449130917@nixpkgs.nixlore.dev>
+References: <534051@nixpkgs.nixlore.dev> <534051.rc3449130917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534054#issuecomment-4763503540
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#discussion_r3449165624
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bartoostveen wants to merge this PR.
+> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+> @@ -82,6 +86,17 @@ lib.extendMkDerivation {
+> [...]
+> +          + lib.optionalString disallowOCamlReferences ''
+> +            for output in $outputs; do
+> +              [ -d "''${!output}" ] || continue
+> +              find "''${!output}" -type f \( -name '*.cmt' -o -name '*.cmti' \) -exec remove-references-to -t ${ocaml} {} +
+> +            done
+> +          '';
+> +
+> +        disallowedReferences = [ ocaml ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: bartoostveen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bartoostveen is a maintainer of all touched packages on the release-25.11 branch.
+even with optional guard, this seem to break every ocaml pkg with binary output that needs bytecode interpreter (?), need to manually set `disallowOCamlReferences = false` on all of them (which i think its a bad idea)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+i think it might be better to not do the reference check strictly, and move the stripping to findlib hook (consumed by all ocaml builds)
