@@ -1,37 +1,59 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] perlPackages.IOCompress: 2.206 -> 2.220
-Date: Sun, 21 Jun 2026 19:10:10 +0000
-Message-ID: <533994.patch.49ddf0f4771b@nixpkgs.nixlore.dev>
-In-Reply-To: <533994@nixpkgs.nixlore.dev>
-References: <533994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/qui: configure via environment variables
+Date: Sun, 21 Jun 2026 19:12:48 +0000
+Message-ID: <533995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533994/commits/49ddf0f4771be205fc7c422420890269a7a24114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533995
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d9110dc7a91b96b87f225c2f6b530a022049ef3b)
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Supersedes #525437, implementing the approach discussed in that thread.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 59c1a46dab6c..170773d13ea1 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17519,10 +17519,10 @@ with self;
- 
-   IOCompress = buildPerlPackage {
-     pname = "IO-Compress";
--    version = "2.206";
-+    version = "2.220";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.206.tar.gz";
--      hash = "sha256-fTBiuaSU91fo0GFPIg2D8icxu9oa6198/w5yqD9DPTU=";
-+      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.220.tar.gz";
-+      hash = "sha256-nZbqKR8sVO82fHOWuFfZO6GsHEsvG84T7Yo+Xz7rtic=";
-     };
-     propagatedBuildInputs = [
-       CompressRawBzip2
+- qui is now configured through `QUI__*` environment variables instead of a `config.toml` rendered into the Nix store and installed into the state directory on each start.
+- Config now supports simultaneous declarative Nix settings and imperative UI settings, with Nix taking precedence.
+- The module seeds a default config once with qui's `generate-config` subcommand, but otherwise does not touch the `config.toml`.
+- `services.qui.secretFile` is renamed to `services.qui.settings.sessionSecretFile`. The `config.toml` does not support a file-path variant of `sessionSecret`, but qui does bind `QUI__SESSION_SECRET_FILE`. The relocation better comports with upstream docs and prevents collisions between the two locations.
+- `services.qui.settings.sessionSecretFile` is now optional. If unset, `generate-config` generates a persistent random session secret.
+- Tests are rewritten to cover the new environment variable configuration delivery and session secret delivery vs. self-generation.
+
+One thing worth discussing: now that the session secret is passed directly via `QUI__SESSION_SECRET_FILE`, the `LoadCredential=` machinery might be more trouble than it's worth. I kept it for now, and it works as-is, but it's a bit clunky. Pointing directly at a configured path (and letting users set `LoadCredential=` themselves if desired) might be a better solution, at the expense of sandboxing by default.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533995
+base-commit: 9cbd54c4ff9a1127e93893949458f88d783f2284
