@@ -1,93 +1,50 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: 5.2.1 -> 5.3.0
-Date: Sun, 21 Jun 2026 20:45:08 +0000
-Message-ID: <534030.c4763238991@nixpkgs.nixlore.dev>
-In-Reply-To: <534030@nixpkgs.nixlore.dev>
-References: <534030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentofu: 1.12.1 -> 1.12.3
+Date: Sun, 21 Jun 2026 20:47:52 +0000
+Message-ID: <534033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534030#issuecomment-4763238991
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534033
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+update to 1.12.3
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 534030`
-Commit: [`cef2ac97db72a1f0261377a47c792bf6cb54a5c2`](https://github.com/NixOS/nixpkgs/commit/cef2ac97db72a1f0261377a47c792bf6cb54a5c2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cef2ac97db72a1f0261377a47c792bf6cb54a5c2..pull/534030/head))
-Merge: [`b985ec93c6d39cd3984b974771aa88fb91d2cf89`](https://github.com/NixOS/nixpkgs/commit/b985ec93c6d39cd3984b974771aa88fb91d2cf89)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27916712026
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-534030-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/kr1dn09yig3a7m719ril71wvvvciykgy-ticker-5.3.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-534030-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/vddpicnz5nrczhdr5ibcdbvipam1p82r-ticker-5.3.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-534030-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/csr39aw691a22ppf21d059frbkmsvncr-ticker-5.3.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-534030-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/6dbrd1rljl4xa5i8k85n6j0585g2270m-ticker-5.3.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ticker
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ticker
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ticker
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ticker
+GitHub: https://github.com/NixOS/nixpkgs/pull/534033
+base-commit: c85bd78ea28b0897049f61ab816f051adc7f1865
