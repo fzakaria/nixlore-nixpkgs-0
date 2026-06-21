@@ -1,27 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopher64: 1.0.17 -> 1.1.20
-Date: Sun, 21 Jun 2026 13:20:37 +0000
-Message-ID: <533592.rc3448477668@nixpkgs.nixlore.dev>
-In-Reply-To: <533592.patch.229d459e140e@nixpkgs.nixlore.dev>
-References: <533592@nixpkgs.nixlore.dev> <533592.patch.229d459e140e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mumble: 1.5.857 -> 1.5.901
+Date: Sun, 21 Jun 2026 13:21:00 +0000
+Message-ID: <533912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533592#discussion_r3448477668
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533912
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gopher64/package.nix b/pkgs/by-name/go/gopher64/package.nix
-> @@ -1,100 +1,116 @@
-> [...]
-> +        chmod -R +w $out
-> +        ln -s ${externals} $out/third_party/externals
-> +      '';
-> +
-> +    SKIA_GN_COMMAND = lib.getExe gn;
-> +    SKIA_NINJA_COMMAND = lib.getExe ninja;
-> +
-> +    LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
+Bot-based backport to `release-26.05`, triggered by a label in #523052.
 
-AFAICT `rustPlatform.bindgenHook` basically does this. I don't know which is better.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533912
+base-commit: 2b6ffc33757c2f591937d385d188ec9554877ea8
