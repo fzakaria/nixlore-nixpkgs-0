@@ -1,17 +1,16 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 19.1.1 -> 19.2.1
-Date: Fri, 19 Jun 2026 14:41:43 +0000
-Message-ID: <530039.r4533643772@nixpkgs.nixlore.dev>
-In-Reply-To: <530039@nixpkgs.nixlore.dev>
-References: <530039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.21.3 -> 0.21.6
+Date: Sun, 21 Jun 2026 00:04:20 +0000
+Message-ID: <530041.c4760370000@nixpkgs.nixlore.dev>
+In-Reply-To: <530041@nixpkgs.nixlore.dev>
+References: <530041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530039#pullrequestreview-4533643772
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530041#issuecomment-4760370000
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gabyx <gabyx@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #533771
