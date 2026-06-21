@@ -1,15 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
-Date: Sun, 21 Jun 2026 19:46:24 +0000
-Message-ID: <524225.c4763098968@nixpkgs.nixlore.dev>
-In-Reply-To: <524225@nixpkgs.nixlore.dev>
-References: <524225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docker-sbx: init at 0.34.0
+Date: Sun, 21 Jun 2026 20:51:20 +0000
+Message-ID: <524195.rc3449046982@nixpkgs.nixlore.dev>
+In-Reply-To: <524195.rc3431678844@nixpkgs.nixlore.dev>
+References: <524195@nixpkgs.nixlore.dev> <524195.rc3431678844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-4763098968
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524195#discussion_r3449046982
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@BohdanTkachenko is it ready for review again?
+> diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    lz4
+> +    zlib
+> +    zstd
+> +    xxhash
+> +    gccForLibs
+> +  ];
+> +
+> +  env.HOME = "/build";
+
+@erics118 let me know if this fix worked
