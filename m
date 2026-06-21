@@ -1,16 +1,24 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: 0.44.0 -> 0.44.1
-Date: Sun, 21 Jun 2026 09:27:40 +0000
-Message-ID: <533808.c4761526358@nixpkgs.nixlore.dev>
-In-Reply-To: <533808@nixpkgs.nixlore.dev>
-References: <533808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] whichllm: 0.5.7 -> 0.5.9
+Date: Sun, 21 Jun 2026 09:39:48 +0000
+Message-ID: <533863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533808#issuecomment-4761526358
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the [changelog](https://github.com/sqlpage/SQLpage/blob/v0.44.1/CHANGELOG.md).
-> An AI-assisted security audit found three vulnerabilities: one authentication bypass that is high severity for affected OIDC deployments, and two lower-severity issues. It also led to three hardening changes. Upgrade now if you use custom OIDC protected paths.
+Bot-based backport to `release-26.05`, triggered by a label in #530607.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533863
+base-commit: c3a84f248c40beb45044b09c7f72db2316adc7ca
