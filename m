@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid: 7.5 -> 7.6
-Date: Sun, 21 Jun 2026 23:17:07 +0000
-Message-ID: <533090.c4763595699@nixpkgs.nixlore.dev>
-In-Reply-To: <533090@nixpkgs.nixlore.dev>
-References: <533090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
+Date: Sun, 21 Jun 2026 23:35:11 +0000
+Message-ID: <533428.c4763638007@nixpkgs.nixlore.dev>
+In-Reply-To: <533428@nixpkgs.nixlore.dev>
+References: <533428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533090#issuecomment-4763595699
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#issuecomment-4763638007
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534076
+I'm not even sure if SELinux would be affected either.
