@@ -1,15 +1,15 @@
-From: "aSapien" <aSapien@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ly: v1.1.x fails to launch with error `etc/ly/setup.sh doesn't exist`
-Date: Sat, 20 Jun 2026 22:33:15 +0000
-Message-ID: <438679.c4760182421@nixpkgs.nixlore.dev>
-In-Reply-To: <438679@nixpkgs.nixlore.dev>
-References: <438679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: rewrite and cleanup
+Date: Sun, 21 Jun 2026 06:26:13 +0000
+Message-ID: <438851.closed.1782023173@nixpkgs.nixlore.dev>
+In-Reply-To: <438851@nixpkgs.nixlore.dev>
+References: <438851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/438679#issuecomment-4760182421
-X-GitHub-Login: aSapien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/438851
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Vonfry thanks. I validated that setting the `setup_cmd` fixes the issue. Issued PR linked above
+Closed without merging.
