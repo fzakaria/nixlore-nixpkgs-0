@@ -1,27 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
-Date: Sun, 21 Jun 2026 22:05:48 +0000
-Message-ID: <534051.rc3449130917@nixpkgs.nixlore.dev>
-In-Reply-To: <534051.patch.1406fe92840c@nixpkgs.nixlore.dev>
-References: <534051@nixpkgs.nixlore.dev> <534051.patch.1406fe92840c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] eigenwallet: 4.4.1 -> 4.10.0
+Date: Sun, 21 Jun 2026 22:09:39 +0000
+Message-ID: <534053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#discussion_r3449130917
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534053
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -82,6 +86,17 @@ lib.extendMkDerivation {
-> [...]
-> +          + lib.optionalString disallowOCamlReferences ''
-> +            for output in $outputs; do
-> +              [ -d "''${!output}" ] || continue
-> +              find "''${!output}" -type f \( -name '*.cmt' -o -name '*.cmti' \) -exec remove-references-to -t ${ocaml} {} +
-> +            done
-> +          '';
-> +
-> +        disallowedReferences = [ ocaml ];
+Bot-based backport to `release-26.05`, triggered by a label in #514341.
 
-this seem to break a lot of stuff
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534053
+base-commit: 916298746962a1379ebb47d84ae96074c9d0edc8
