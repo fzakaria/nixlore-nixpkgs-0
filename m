@@ -1,35 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/57] hydralauncher: 3.9.9 -> 4.0.2
-Date: Sun, 21 Jun 2026 21:12:18 +0000
-Message-ID: <534037.patch.eeba556a16ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/57] tree-sitter-grammars.tree-sitter-objc: init
+Date: Sun, 21 Jun 2026 21:12:19 +0000
+Message-ID: <534037.patch.ac971060582f@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/eeba556a16eaad5eea2bea24e44fb5c4c0411dd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/ac971060582f840c158adc5c669e9a14f7830605
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tr/tree-sitter/grammars/grammar-sources.nix      | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index 099a9105b57b..de34f1a9289b 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "3.9.9";
-+  version = "4.0.2";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-ZdrsEyJkenQbWTYEsgSaiMPx3JksHwjwti3HSb21iOw=";
-+    hash = "sha256-kb6tIP0xfbF23yg7aa9jmBFiApEPeKks2ZuWuEM4hGQ=";
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 178561f27088..d2a78b5b174b 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -1778,6 +1778,18 @@
+     };
    };
  
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
++  objc = {
++    version = "3.0.2";
++    url = "github:tree-sitter-grammars/tree-sitter-objc";
++    hash = "sha256-aK8Cf8F05NzlXnYS47jPjSyouaajsr1H+vRg2aXsPrs=";
++    meta = {
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [
++        stunkymonkey
++      ];
++    };
++  };
++
+   ocaml = {
+     version = "0.24.2";
+     url = "github:tree-sitter/tree-sitter-ocaml";
