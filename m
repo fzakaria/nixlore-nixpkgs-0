@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] worldpainter: 2.26.1 -> 2.26.2
-Date: Sun, 21 Jun 2026 07:36:43 +0000
-Message-ID: <533822.merged.1782027403@nixpkgs.nixlore.dev>
-In-Reply-To: <533822@nixpkgs.nixlore.dev>
-References: <533822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartgit: 24.1.5 -> 26.1.038
+Date: Sun, 21 Jun 2026 07:36:49 +0000
+Message-ID: <533558.r4539348841@nixpkgs.nixlore.dev>
+In-Reply-To: <533558@nixpkgs.nixlore.dev>
+References: <533558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533558#pullrequestreview-4539348841
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4627b99d1fe81fd5fca750593c2c4108b9921e43.
+Approved.
+
+Looks good to me.
+
+Reviewed-by: tmssngr <tmssngr@users.noreply.github.com>
