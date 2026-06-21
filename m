@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: 4.9.0 -> 4.13.1
-Date: Sun, 21 Jun 2026 09:50:17 +0000
-Message-ID: <533502.c4761575484@nixpkgs.nixlore.dev>
-In-Reply-To: <533502@nixpkgs.nixlore.dev>
-References: <533502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attyx: 0.4.5 -> 0.4.7
+Date: Sun, 21 Jun 2026 10:09:16 +0000
+Message-ID: <533240.c4761617290@nixpkgs.nixlore.dev>
+In-Reply-To: <533240@nixpkgs.nixlore.dev>
+References: <533240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533502#issuecomment-4761575484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533240#issuecomment-4761617290
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533868
+@aaronjheng why?
