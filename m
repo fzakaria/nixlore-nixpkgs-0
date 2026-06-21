@@ -1,50 +1,75 @@
-From: "luna-the-tuna" <luna-the-tuna@users.noreply.github.com>
+From: "Luna Heyman" <contact@luna.fish>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update luna-the-tuna email and username
-Date: Sun, 21 Jun 2026 12:03:20 +0000
-Message-ID: <533894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update luna-the-tuna email and username
+Date: Sun, 21 Jun 2026 12:03:21 +0000
+Message-ID: <533894.patch.23a6ea784fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <533894@nixpkgs.nixlore.dev>
+References: <533894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533894/commits/23a6ea784fa631f32d05bf0005197a356f3e0e83
 X-GitHub-Login: luna-the-tuna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed my GitHub username and email address, so I updated my entry in the maintainer-list file and the two packages I'm a maintainer of to match.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533894
-base-commit: 60a3d867f7dcc93a961691ff97d7aa17166813ec
+ maintainers/maintainer-list.nix        | 12 ++++++------
+ pkgs/by-name/cr/crosspatch/package.nix |  2 +-
+ pkgs/by-name/dt/dtsfmt/package.nix     |  2 +-
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 17cab5afc5c2..f4d40a0af8ce 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16375,6 +16375,12 @@
+     githubId = 80571430;
+     name = "Luminar Leaf";
+   };
++  luna-the-tuna = {
++    email = "contact@luna.fish";
++    github = "luna-the-tuna";
++    githubId = 112084382;
++    name = "Luna Heyman";
++  };
+   luna_1024 = {
+     email = "contact@luna.computer";
+     github = "luna-1024";
+@@ -28252,12 +28258,6 @@
+     githubId = 38566841;
+     name = "Anthony Butt";
+   };
+-  toodeluna = {
+-    email = "luna@toodeluna.net";
+-    github = "toodeluna";
+-    githubId = 112084382;
+-    name = "Luna Heyman";
+-  };
+   toonn = {
+     email = "nixpkgs@toonn.io";
+     matrix = "@toonn:matrix.org";
+diff --git a/pkgs/by-name/cr/crosspatch/package.nix b/pkgs/by-name/cr/crosspatch/package.nix
+index 1ae388c7cf83..5cae0918db02 100644
+--- a/pkgs/by-name/cr/crosspatch/package.nix
++++ b/pkgs/by-name/cr/crosspatch/package.nix
+@@ -67,6 +67,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/NickPlayzGITHUB/CrossPatch";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ toodeluna ];
++    maintainers = with lib.maintainers; [ luna-the-tuna ];
+   };
+ }
+diff --git a/pkgs/by-name/dt/dtsfmt/package.nix b/pkgs/by-name/dt/dtsfmt/package.nix
+index be7b41f01ce4..6f78fc072789 100644
+--- a/pkgs/by-name/dt/dtsfmt/package.nix
++++ b/pkgs/by-name/dt/dtsfmt/package.nix
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Auto formatter for device tree files";
+     homepage = "https://github.com/mskelton/dtsfmt";
+     license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ toodeluna ];
++    maintainers = with lib.maintainers; [ luna-the-tuna ];
+     mainProgram = "dtsfmt";
+   };
+ })
