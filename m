@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prototools: init at 0.2.0
-Date: Sat, 20 Jun 2026 21:55:09 +0000
-Message-ID: <525997.rc3447553960@nixpkgs.nixlore.dev>
-In-Reply-To: <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
-References: <525997@nixpkgs.nixlore.dev> <525997.patch.d5a18920720a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mozillavpn: 2.36.0 -> 2.37.0
+Date: Sun, 21 Jun 2026 00:17:13 +0000
+Message-ID: <525853.c4760398086@nixpkgs.nixlore.dev>
+In-Reply-To: <525853@nixpkgs.nixlore.dev>
+References: <525853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525997#discussion_r3447553960
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525853#issuecomment-4760398086
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fdp-scan/default.nix b/pkgs/development/python-modules/fdp-scan/default.nix
-
-Have you tried the default install behavior? Set `pyproject = true`, set `sourceRoot = "${finalAttrs.src.name}/fdp-scan-pyo3" and add `hatchlings` to `build-system`. It should work.
+@NixOS/nixpkgs-merge-bot merge
