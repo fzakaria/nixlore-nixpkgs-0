@@ -1,27 +1,23 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
-Date: Sun, 21 Jun 2026 05:24:48 +0000
-Message-ID: <533428.rc3447949595@nixpkgs.nixlore.dev>
-In-Reply-To: <533428.patch.fe3a14252133@nixpkgs.nixlore.dev>
-References: <533428@nixpkgs.nixlore.dev> <533428.patch.fe3a14252133@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 06:58:00 +0000
+Message-ID: <533428.c4761188321@nixpkgs.nixlore.dev>
+In-Reply-To: <533428@nixpkgs.nixlore.dev>
+References: <533428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#discussion_r3447949595
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#issuecomment-4761188321
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-> @@ -363,21 +362,27 @@ in
+> * Given that this may really be a BPF issue to begin with, an alternative approach could be to load BPF last instead, something like:
+>
 > [...]
-> 
-> -          profile incusd ${lib.getExe' config.virtualisation.incus.package "incusd"} flags=(unconfined) {
-> -            userns,
-> -
-> -            include "/var/lib/incus/security/apparmor/cache"
-> -
-> -            # Site-specific additions and overrides. See local/README for details.
-> -            include if exists <local/incusd>
+>
+> This would also leave room for other security modules that might run into similar issues, such as SELinux down the line, to be loaded before BPF as well.
 
-CC @MakiseKurisu : will users be upset if this `local/incusd` include goes away? this code was added in https://github.com/NixOS/nixpkgs/pull/386060, unfortunately i'm not sure how to follow the "See local/README" reference to find those details.
+cc  @RossComputerGuy is this a problem with SEL too?
+
+I can confirm the `(lib.mkAfter ["bpf"]) ` fix, and to me that sounds like it'd be more appropriate. But will wait for Ross to take a look.
