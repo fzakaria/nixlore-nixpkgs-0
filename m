@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panicrune" <panicrune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporal: 1.30.4 -> 1.30.5
-Date: Sun, 21 Jun 2026 08:00:38 +0000
-Message-ID: <533854.patch.fbc413dbedd3@nixpkgs.nixlore.dev>
-In-Reply-To: <533854@nixpkgs.nixlore.dev>
-References: <533854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-continuwuity: 0.5.9 -> 0.5.10
+Date: Sun, 21 Jun 2026 08:01:31 +0000
+Message-ID: <533664.rc3448100722@nixpkgs.nixlore.dev>
+In-Reply-To: <533664.patch.47d2fffb5b40@nixpkgs.nixlore.dev>
+References: <533664@nixpkgs.nixlore.dev> <533664.patch.47d2fffb5b40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533854/commits/fbc413dbedd3c8593b79c5a63c7cd0d2c0b15653
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533664#discussion_r3448100722
+X-GitHub-Login: panicrune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/temporal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
+> @@ -38,17 +38,17 @@ let
+>  in
+>  rustPlatform.buildRustPackage (finalAttrs: {
+>    pname = "matrix-continuwuity";
+> -  version = "0.5.9";
+> +  version = "0.5.10";
 
-diff --git a/pkgs/by-name/te/temporal/package.nix b/pkgs/by-name/te/temporal/package.nix
-index 290d970d2809..13f51d2a3278 100644
---- a/pkgs/by-name/te/temporal/package.nix
-+++ b/pkgs/by-name/te/temporal/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "temporal";
--  version = "1.30.4";
-+  version = "1.30.5";
- 
-   src = fetchFromGitHub {
-     owner = "temporalio";
-     repo = "temporal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qC4SMy8ypeSJlqqTtMb27d869bLP1dcGilqU50Fen60=";
-+    hash = "sha256-Uw1E1GcLtIo1XZea/tb1TnbIk9O4Mf2NaCpDwUIfSak=";
-   };
- 
--  vendorHash = "sha256-YJbovD2woypOiYfn9axO8lshIg/6gO9Sa8a3DIt8QFg=";
-+  vendorHash = "sha256-5++ETJgWDVveUxb2QZL5AUQG8/8QNVx5iS/NBjoacCY=";
- 
-   overrideModAttrs = old: {
-     # netdb.go allows /etc/protocols and /etc/services to not exist and happily proceeds, but it panic()s if they exist but return permission denied.
+```suggestion
+  version = "0.5.10+1";
+```
+
+In the continuwuity Announcements channel on matrix there was a notice to use the tag 0.5.10+1 because of an allegedly broken nix workflow.
+I haven't tested 0.5.10, but 0.5.10+1 is currently running on my matrix instance and is working as expected.
+I think this one should be used instead. (I included the required hash changes below in the next comment)
+
+Excerpt from the official announcement (#announcements:continuwuity.org)
+```
+If you are running Nix, you should instead update to v0.5.10+1 (the tag).
+The new Nix workflow was broken and it was only noticed after v0.5.10 was tagged,
+so v0.5.10+1 was tagged later to include the fixed workflow.
+```
