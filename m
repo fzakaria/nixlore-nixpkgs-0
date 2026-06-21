@@ -1,24 +1,15 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qelectrotech
-Date: Sat, 20 Jun 2026 23:24:49 +0000
-Message-ID: <532690.c4760288308@nixpkgs.nixlore.dev>
-In-Reply-To: <532690@nixpkgs.nixlore.dev>
-References: <532690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.42.1 -> 2.42.2
+Date: Sun, 21 Jun 2026 00:09:32 +0000
+Message-ID: <532934.merged.1782000572@nixpkgs.nixlore.dev>
+In-Reply-To: <532934@nixpkgs.nixlore.dev>
+References: <532934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532690#issuecomment-4760288308
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532934
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(keeping `kdePackages` added to the inputs and)
-adding `kdePackages.plasma5support` to `buildInputs` (both with and without `kdePackages.kwidgetsaddons` or `kdePackages.kwidgetsaddons.dev`)
-results in
-```
-Error: detected mismatched Qt dependencies:
-    /nix/store/wzvm2pvf98a71v0scgfhmi01lqcxahfr-qtbase-6.11.0
-    /nix/store/r5n68l3iwrlzfl9vcpdig8ynrh96pzja-qtbase-5.15.18-dev
-```
-
-(the description “Support components for porting from KF5/Qt5 to KF6/Qt6” didn't sound that likely to work, but figured it was worth a go)
+Merged into staging as 3957b87329b774807602f7c4c618e172552431a6.
