@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fittrackee: 0.11.2 -> 1.3.3
-Date: Sat, 20 Jun 2026 05:30:31 +0000
-Message-ID: <444673.c4756600065@nixpkgs.nixlore.dev>
-In-Reply-To: <444673@nixpkgs.nixlore.dev>
-References: <444673@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 22:03:02 +0000
+Message-ID: <444673.rc3449127883@nixpkgs.nixlore.dev>
+In-Reply-To: <444673.rc3445517975@nixpkgs.nixlore.dev>
+References: <444673@nixpkgs.nixlore.dev> <444673.rc3445517975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#issuecomment-4756600065
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673#discussion_r3449127883
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pythonModules.flask-dramatiq
+> diff --git a/doc/release-notes/rl-2605.section.md b/doc/release-notes/rl-2605.section.md
 
-That should be python3Packages.flask-dramatiq.
+Yes. The PR has been searching for approval since September 2025. I’ll move it again.
