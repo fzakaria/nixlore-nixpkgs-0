@@ -1,15 +1,15 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mozillavpn: 2.37.0 -> 2.38.0
-Date: Sun, 21 Jun 2026 02:11:50 +0000
-Message-ID: <533738.c4760635898@nixpkgs.nixlore.dev>
-In-Reply-To: <533738@nixpkgs.nixlore.dev>
-References: <533738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: remove deepfire
+Date: Sun, 21 Jun 2026 02:14:16 +0000
+Message-ID: <533723.c4760641190@nixpkgs.nixlore.dev>
+In-Reply-To: <533723@nixpkgs.nixlore.dev>
+References: <533723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533738#issuecomment-4760635898
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533723#issuecomment-4760641190
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+you can add me as maintainer to `aurulent-sans` :D
