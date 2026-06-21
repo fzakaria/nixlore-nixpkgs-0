@@ -1,15 +1,58 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.30.0 -> 0.31.1
-Date: Sun, 21 Jun 2026 19:18:39 +0000
-Message-ID: <533566.merged.1782069519@nixpkgs.nixlore.dev>
-In-Reply-To: <533566@nixpkgs.nixlore.dev>
-References: <533566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy: disable flaky race-driven mock test
+Date: Sun, 21 Jun 2026 19:22:34 +0000
+Message-ID: <533992.c4763034820@nixpkgs.nixlore.dev>
+In-Reply-To: <533992@nixpkgs.nixlore.dev>
+References: <533992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533566
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533992#issuecomment-4763034820
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9230c679116b22effe1dac381141c70e6c5dda45.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533992`
+Commit: `f2e14e8f5cb7f0bc377bf16842903d1aba39801e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 32 packages built:
+
+- home-assistant-custom-components.xiaomi_gateway3
+- python313Packages.bellows
+- python313Packages.universal-silabs-flasher
+- python313Packages.zha
+- python313Packages.zha-quirks
+- python313Packages.zigpy
+- python313Packages.zigpy-cc
+- python313Packages.zigpy-deconz
+- python313Packages.zigpy-xbee
+- python313Packages.zigpy-zboss
+- python313Packages.zigpy-zigate
+- python313Packages.zigpy-znp
+- python314Packages.bellows
+- python314Packages.universal-silabs-flasher
+- python314Packages.zha
+- python314Packages.zha-quirks
+- python314Packages.zigpy
+- python314Packages.zigpy-cc
+- python314Packages.zigpy-deconz
+- python314Packages.zigpy-xbee
+- python314Packages.zigpy-zboss
+- python314Packages.zigpy-zigate
+- python314Packages.zigpy-znp
+- tests.home-assistant-components.hassio
+- tests.home-assistant-components.homeassistant_connect_zbt2
+- tests.home-assistant-components.homeassistant_green
+- tests.home-assistant-components.homeassistant_hardware
+- tests.home-assistant-components.homeassistant_sky_connect
+- tests.home-assistant-components.homeassistant_yellow
+- tests.home-assistant-components.otbr
+- tests.home-assistant-components.zha
+- zigpy-cli
