@@ -1,13 +1,13 @@
-From: "blemouzy" <blemouzy@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netwatch: init at 0.11.1
-Date: Wed, 17 Jun 2026 13:39:56 +0000
-Message-ID: <510347.closed.1781703596@nixpkgs.nixlore.dev>
-In-Reply-To: <510347@nixpkgs.nixlore.dev>
-References: <510347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyadjoint-ad: 2025.10.1 -> 2026.4.1
+Date: Sun, 21 Jun 2026 07:27:20 +0000
+Message-ID: <510153.closed.1782026840@nixpkgs.nixlore.dev>
+In-Reply-To: <510153@nixpkgs.nixlore.dev>
+References: <510153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510347
-X-GitHub-Login: blemouzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510153
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
