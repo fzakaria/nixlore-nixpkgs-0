@@ -1,33 +1,24 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ketch: init at 0.9.3
-Date: Sun, 21 Jun 2026 00:02:22 +0000
-Message-ID: <533656.rc3447681571@nixpkgs.nixlore.dev>
-In-Reply-To: <533656.patch.d2db8c7399fb@nixpkgs.nixlore.dev>
-References: <533656@nixpkgs.nixlore.dev> <533656.patch.d2db8c7399fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vicinae: 0.21.3 -> 0.21.6
+Date: Sun, 21 Jun 2026 00:04:18 +0000
+Message-ID: <533771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533656#discussion_r3447681571
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533771
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/ketch/package.nix b/pkgs/by-name/ke/ketch/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fetchFromGitHub,
-> +  versionCheckHook,
-> +  nix-update-script,
-> +}:
-> +buildGoModule rec {
-> +  pname = "ketch";
-> +  version = "0.9.3";
-> +
+Bot-based backport to `release-26.05`, triggered by a label in #530041.
 
-```suggestion
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-  __structuredAttrs = true;
-  strictDeps = true;
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-```
-This is another thing we try to include on all new packages.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533771
+base-commit: 9f81ec86eb797f8404ec00384e282e7d2e03cb1d
