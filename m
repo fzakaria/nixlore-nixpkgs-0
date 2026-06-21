@@ -1,92 +1,38 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lomiri.mediascanner2: 0.200 -> 0.201
-Date: Sun, 21 Jun 2026 21:15:03 +0000
-Message-ID: <534039.patch.19f2b69e3078@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lomiri-qt6.mediascanner2: init at 0.201
+Date: Sun, 21 Jun 2026 21:15:04 +0000
+Message-ID: <534039.patch.9a48e2f706c0@nixpkgs.nixlore.dev>
 In-Reply-To: <534039@nixpkgs.nixlore.dev>
 References: <534039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534039/commits/19f2b69e3078e3da2626b2d4414a5766f763d3c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534039/commits/9a48e2f706c07aa29dc8753278bffe19e674d7bb
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lomiri/services/mediascanner2/default.nix | 23 ++++++++++---------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/desktops/lomiri/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/lomiri/services/mediascanner2/default.nix b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-index fa17efbedac3..3a15ca477b7f 100644
---- a/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-+++ b/pkgs/desktops/lomiri/services/mediascanner2/default.nix
-@@ -27,15 +27,18 @@
-   wrapQtAppsHook,
- }:
- 
-+let
-+  withQt6 = lib.versions.major qtbase.version == "6";
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mediascanner2";
--  version = "0.200";
-+  version = "0.201";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/mediascanner2";
-     tag = finalAttrs.version;
--    hash = "sha256-tTEbH5gXK+0y3r1LCxsZ6vr1FVyXWZaNAXaR6jcIP0Y=";
-+    hash = "sha256-Z57ptFR+/W80sPquM5hgaqnCjd9pWYheq2VnkR+fGSY=";
-   };
- 
-   outputs = [
-@@ -46,12 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     substituteInPlace src/qml/MediaScanner.*/CMakeLists.txt \
-       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
--  ''
--  # https://gitlab.com/ubports/development/core/mediascanner2/-/commit/4268b8c0a7e99c1d12f43599b1ae76b5b27572ec
--  # Remove when version > 0.200
--  + ''
--    substituteInPlace src/extractor/CMakeLists.txt src/qml/MediaScanner.0.1/CMakeLists.txt \
--      --replace-fail 'msg(' 'message('
-   '';
- 
-   strictDeps = true;
-@@ -86,10 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
-     gst-plugins-good
-   ]);
- 
-+  nativeCheckInputs = [ dbus ];
-+
-   checkInputs = [ gtest ];
- 
-   cmakeFlags = [
--    (lib.cmakeBool "ENABLE_QT6" (lib.strings.versionAtLeast qtbase.version "6"))
-+    (lib.cmakeBool "ENABLE_QT6" withQt6)
-     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-   ];
- 
-@@ -97,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preCheck = ''
-     export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
-+    export QML2_IMPORT_PATH=${lib.getBin qtdeclarative}/${qtbase.qtQmlPrefix}
-     export XDG_DATA_DIRS=${shared-mime-info}/share:$XDG_DATA_DIRS
-   '';
- 
-@@ -109,10 +109,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = {
-+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    }
-+    // lib.optionalAttrs (!withQt6) {
-       # music app needs mediascanner to work properly, so it can find files
-       music-app = nixosTests.lomiri-music-app;
--
--      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 830934908149..722e06d6b6f6 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -53,6 +53,7 @@ let
+       lomiri-indicator-network = callPackage ./services/lomiri-indicator-network { };
+       lomiri-thumbnailer = callPackage ./services/lomiri-thumbnailer { };
+       lomiri-url-dispatcher = callPackage ./services/lomiri-url-dispatcher { };
++      mediascanner2 = callPackage ./services/mediascanner2 { };
+     }
+     // lib.optionalAttrs useQt6 {
+       #### Core Apps
+@@ -98,7 +99,6 @@ let
+       lomiri-indicator-datetime = ayatana-indicator-datetime.override { enableLomiriFeatures = true; };
+       lomiri-polkit-agent = callPackage ./services/lomiri-polkit-agent { };
+       lomiri-telephony-service = callPackage ./services/lomiri-telephony-service { };
+-      mediascanner2 = callPackage ./services/mediascanner2 { };
      };
-     updateScript = gitUpdater { };
-   };
+ in
+ lib.makeScope qtPackages.newScope packages
