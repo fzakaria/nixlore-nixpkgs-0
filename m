@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofu: unstable-2023-04-25 -> 2026.2
-Date: Sun, 21 Jun 2026 17:37:19 +0000
-Message-ID: <532377.merged.1782063439@nixpkgs.nixlore.dev>
-In-Reply-To: <532377@nixpkgs.nixlore.dev>
-References: <532377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] wasmtime: 44.0.1 -> 45.0.0
+Date: Sun, 21 Jun 2026 18:03:39 +0000
+Message-ID: <532290.r4540079102@nixpkgs.nixlore.dev>
+In-Reply-To: <532290@nixpkgs.nixlore.dev>
+References: <532290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532290#pullrequestreview-4540079102
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f3cf81782931df3c62bf2da45d95859292f1d03.
+Approved.
+
+Yeah the builds seem fine
+
+Let's merge that, issues via nixpkgs-review can be dealt with later on
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
