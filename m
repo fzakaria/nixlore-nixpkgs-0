@@ -1,53 +1,44 @@
-From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/57] codex: 0.139.0 -> 0.141.0
-Date: Sun, 21 Jun 2026 21:12:04 +0000
-Message-ID: <534037.patch.00b8fd1da960@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/57] function-runner: 9.1.2 -> 9.2.0
+Date: Sun, 21 Jun 2026 21:12:05 +0000
+Message-ID: <534037.patch.328734fe26ae@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/00b8fd1da9607df3e3c90fdb4ea2b1c3a371ec09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/328734fe26aec5638de5a7044f6f1b77fed1bf7f
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/codex/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/fu/function-runner/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 13a1a98bf7a9..a310f105cd68 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -26,18 +26,18 @@
- }:
+diff --git a/pkgs/by-name/fu/function-runner/package.nix b/pkgs/by-name/fu/function-runner/package.nix
+index 76e0fbeea0c9..4810ce602426 100644
+--- a/pkgs/by-name/fu/function-runner/package.nix
++++ b/pkgs/by-name/fu/function-runner/package.nix
+@@ -9,7 +9,7 @@
+ 
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.139.0";
-+  version = "0.141.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-XjzlkBUkBey+P3tFLDYB3ae5oseUfW5tmzhLzqlqj2E=";
-+    hash = "sha256-1ZOaZlwAkH6DJpxlInfbXpaqmsbOIOGrFoj2dYehBMA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-8mN4OTRJvt2mBYHQXZS55PSOChLqEIiXwPu2y+2MZ9o=";
-+  cargoHash = "sha256-bQPeRKTrNYeGCO20hpu+F37sScFOGr1EPOVf1E0FU+4=";
+   pname = "function-runner";
+-  version = "9.1.2";
++  version = "9.2.0";
  
    __structuredAttrs = true;
  
-@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
-     substituteInPlace Cargo.toml \
-       --replace-fail 'lto = "thin"' "" \
--      --replace-fail 'codegen-units = 1' ""
-+      --replace-fail 'codegen-units = 4' ""
-   '';
+@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Shopify";
+     repo = "function-runner";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KvReKvmF3i4zlfM8uj3KHamjfudcrhqrKGfK8O5tMpE=";
++    hash = "sha256-+y4XQ4Oq4RdAMAD2mNtBAVb+8TqDbCNalXNo56UUOD4=";
+   };
+ 
+-  cargoHash = "sha256-gnEps/o+C8UpukO1oRF4qlhNsoAmyUmxMKGAgSykNY0=";
++  cargoHash = "sha256-2XkfABzi55J/uO/2zO5QLLNx8pIb+YqowNPdJeMNdDI=";
  
    nativeBuildInputs = [
+     pkg-config
