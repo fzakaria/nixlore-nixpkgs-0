@@ -1,42 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coturn: 4.9.0 -> 4.13.1
-Date: Sun, 21 Jun 2026 09:50:16 +0000
-Message-ID: <533868.patch.998ba0600d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <533868@nixpkgs.nixlore.dev>
-References: <533868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] whichllm: 0.5.7 -> 0.5.9
+Date: Sun, 21 Jun 2026 09:50:35 +0000
+Message-ID: <533863.merged.1782035435@nixpkgs.nixlore.dev>
+In-Reply-To: <533863@nixpkgs.nixlore.dev>
+References: <533863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533868/commits/998ba0600d6c614629d1e86493c1c047fcb6ed46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533863
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coturn/coturn/compare/4.9.0...4.13.1
-
-Changelog: https://github.com/coturn/coturn/blob/4.13.1/ChangeLog
-(cherry picked from commit e4c209e20d2852971de6537ebcecb075d79bd185)
----
- pkgs/by-name/co/coturn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-index 70befe6306cb..142647a7f086 100644
---- a/pkgs/by-name/co/coturn/package.nix
-+++ b/pkgs/by-name/co/coturn/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "coturn";
--  version = "4.9.0";
-+  version = "4.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     tag = finalAttrs.version;
--    hash = "sha256-NSdmz5ZkzgP+kP6iutYX8+l1b4ErgB+kicskTn6OlRE=";
-+    hash = "sha256-66bPrw/jUleEOKBBdNDa8qyxxQCiLk5saTnUQfDdTak=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as cd1bc909f03df9818b71a793e33fb7fd94c83909.
