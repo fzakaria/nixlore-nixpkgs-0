@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] backrest: 1.10.1 -> 1.13.0
-Date: Sun, 21 Jun 2026 17:04:53 +0000
-Message-ID: <533942.r4540018195@nixpkgs.nixlore.dev>
-In-Reply-To: <533942@nixpkgs.nixlore.dev>
-References: <533942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.8 -> 1.4.10
+Date: Sun, 21 Jun 2026 17:08:54 +0000
+Message-ID: <533892.merged.1782061734@nixpkgs.nixlore.dev>
+In-Reply-To: <533892@nixpkgs.nixlore.dev>
+References: <533892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533942#pullrequestreview-4540018195
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 7efc7e3bb286675ef3e2f4d8789c83685d18ecfc.
