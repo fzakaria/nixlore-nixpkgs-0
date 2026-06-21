@@ -1,19 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: reintroduce `--test-script` flag
-Date: Sun, 21 Jun 2026 18:40:44 +0000
-Message-ID: <533984.r4540117747@nixpkgs.nixlore.dev>
-In-Reply-To: <533984@nixpkgs.nixlore.dev>
-References: <533984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: mark insecure
+Date: Sun, 21 Jun 2026 18:41:28 +0000
+Message-ID: <533963.r4540118615@nixpkgs.nixlore.dev>
+In-Reply-To: <533963@nixpkgs.nixlore.dev>
+References: <533963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533984#pullrequestreview-4540117747
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533963#pullrequestreview-4540118615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This also forces the KDE PIM module to throw an error which is per default enabled for KDE Plasma and fails nixosTests.plasma6. I am not sure how to best proceed here. So this definitely blocks the channel in multiple ways and cannot be merged as is.
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/kde-pim.nix
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+cc @k900
