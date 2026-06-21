@@ -1,48 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mapproxy:_6.0.1_=E2=86=92_6.1.1?=
-Date: Sun, 21 Jun 2026 07:24:13 +0000
-Message-ID: <533841.c4761243107@nixpkgs.nixlore.dev>
-In-Reply-To: <533841@nixpkgs.nixlore.dev>
-References: <533841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleini: 4.25 -> 4.26
+Date: Sun, 21 Jun 2026 07:30:44 +0000
+Message-ID: <533596.c4761256922@nixpkgs.nixlore.dev>
+In-Reply-To: <533596@nixpkgs.nixlore.dev>
+References: <533596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533841#issuecomment-4761243107
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533596#issuecomment-4761256922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@MiniHarinn wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 533841`
-Commit: [`b9c942930621edbc69e6971885bd2025aae4dcab`](https://github.com/NixOS/nixpkgs/commit/b9c942930621edbc69e6971885bd2025aae4dcab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9c942930621edbc69e6971885bd2025aae4dcab..pull/533841/head))
-Merge: [`3ad825f508990ec88659e6e43dc5442258c1dc8b`](https://github.com/NixOS/nixpkgs/commit/3ad825f508990ec88659e6e43dc5442258c1dc8b)
-
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/27897051750
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mapproxy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- mapproxy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- mapproxy
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
