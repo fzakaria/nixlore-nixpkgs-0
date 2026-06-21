@@ -1,56 +1,24 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.geojson:_3.2.0_=E2=86=92_3.3.0?=
-Date: Sun, 21 Jun 2026 12:45:36 +0000
-Message-ID: <533902.patch.a8c571232585@nixpkgs.nixlore.dev>
-In-Reply-To: <533902@nixpkgs.nixlore.dev>
-References: <533902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: 1.38.5 -> 1.38.6
+Date: Sun, 21 Jun 2026 12:45:39 +0000
+Message-ID: <533903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533902/commits/a8c57123258521907e65dddb89c439e9851476ac
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533903
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geojson/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #532937.
 
-diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
-index f5883c7efff4..9646f9cfb421 100644
---- a/pkgs/development/python-modules/geojson/default.nix
-+++ b/pkgs/development/python-modules/geojson/default.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  fetchpatch,
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
-@@ -9,24 +8,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "geojson";
--  version = "3.2.0";
-+  version = "3.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = "geojson";
-     tag = finalAttrs.version;
--    hash = "sha256-0p8FW9alcWCSdi66wanS/F9IgO714WIRQIXvg3f9op8=";
-+    hash = "sha256-Gz+hiv0CxitE+upLsiln+H8TtWezpUDaPH80UM7VHTA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "allow-install-python314";
--      url = "https://github.com/jazzband/geojson/commit/2584c0de5651bd694499449f9da5321b15597270.patch";
--      hash = "sha256-64LPEwC1qc83wF48878fH31CVFn2txTmSxxr0cnQbRg=";
--    })
--  ];
--
-   build-system = [ setuptools ];
- 
-   pythonImportsCheck = [ "geojson" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533903
+base-commit: 2758e465468ec7164b58a4aa0825a9f1ba9a0e84
