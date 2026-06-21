@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bbot: 2.7.2 -> 2.8.6
-Date: Sun, 21 Jun 2026 19:20:13 +0000
-Message-ID: <533082.closed.1782069613@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 19:20:14 +0000
+Message-ID: <533082.reopened.1782069614@nixpkgs.nixlore.dev>
 In-Reply-To: <533082@nixpkgs.nixlore.dev>
 References: <533082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
