@@ -1,15 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fenics-ufl: 2025.2.1 -> 2026.1.0
-Date: Sun, 21 Jun 2026 06:21:23 +0000
-Message-ID: <511390.closed.1782022883@nixpkgs.nixlore.dev>
-In-Reply-To: <511390@nixpkgs.nixlore.dev>
-References: <511390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphify,tree-sitter-grammars.tree-sitter-objc: init
+Date: Sun, 21 Jun 2026 10:26:54 +0000
+Message-ID: <511402.rc3448257281@nixpkgs.nixlore.dev>
+In-Reply-To: <511402.rc3439429181@nixpkgs.nixlore.dev>
+References: <511402@nixpkgs.nixlore.dev> <511402.rc3439429181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511390
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402#discussion_r3448257281
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/grammar-sources.nix
+
+yes. fixed now
