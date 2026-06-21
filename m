@@ -1,46 +1,54 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/57] mongodb-7_0: 7.0.34 -> 7.0.37
-Date: Sun, 21 Jun 2026 21:12:06 +0000
-Message-ID: <534037.patch.a6c97676a9a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/57] vscode-extensions.continue.continue: 1.2.22 -> 2.0.0
+Date: Sun, 21 Jun 2026 21:12:07 +0000
+Message-ID: <534037.patch.aee61b1cfcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/a6c97676a9a8a4ef1fa8b9414ffb88dd33f3bf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/aee61b1cfcdf23a0eee3b184380615926cd4ebd3
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/
-
-Fixes: CVE-2026-9741
-Fixes: CVE-2026-9746
-Fixes: CVE-2026-9747
-Fixes: CVE-2026-9748
-Fixes: CVE-2026-9749
-Fixes: CVE-2026-9750
-Fixes: CVE-2026-9751
-Fixes: CVE-2026-9752
-Fixes: CVE-2026-9753
-Fixes: CVE-2026-9740
-Fixes: CVE-2026-11933
 ---
- pkgs/servers/nosql/mongodb/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../vscode/extensions/continue.continue/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/nosql/mongodb/7.0.nix b/pkgs/servers/nosql/mongodb/7.0.nix
-index ce62a058ec82..3104b048a6e8 100644
---- a/pkgs/servers/nosql/mongodb/7.0.nix
-+++ b/pkgs/servers/nosql/mongodb/7.0.nix
-@@ -21,8 +21,8 @@ let
- in
- buildMongoDB {
-   inherit avxSupport;
--  version = "7.0.34";
--  hash = "sha256-T6TvgDf8LfOb/Licf1Z4mTxPrRjUypU9ytw9DthqGfM=";
-+  version = "7.0.37";
-+  hash = "sha256-oDBNZTeM3UkXIfhG9IHnZYECVq4+n7pLUtYa8a5ki7E=";
-   patches = [
-     # ModuleNotFoundError: No module named 'mongo_tooling_metrics':
-     # NameError: name 'SConsToolingMetrics' is not defined:
+diff --git a/pkgs/applications/editors/vscode/extensions/continue.continue/default.nix b/pkgs/applications/editors/vscode/extensions/continue.continue/default.nix
+index 7b6bb870f2a9..96c4d7441c5f 100644
+--- a/pkgs/applications/editors/vscode/extensions/continue.continue/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/continue.continue/default.nix
+@@ -11,26 +11,26 @@ vscode-utils.buildVscodeMarketplaceExtension {
+       sources = {
+         "x86_64-linux" = {
+           arch = "linux-x64";
+-          hash = "sha256-/D6d0qfgl8+cTEQ5ZeMjGgo1/Uzw5BxwBdM2m0fBjNU=";
++          hash = "sha256-4GiTNT+UPdTth9VDhHTXfqhQ5gM6vfLAaU5Cy3VMTCI=";
+         };
+         "x86_64-darwin" = {
+           arch = "darwin-x64";
+-          hash = "sha256-jIyFt1ZLNPS4DbQLnZJ3p30AnPJz3qNFDj/rL6EdnKw=";
++          hash = "sha256-XJfDXWYpxYV5YHIBINqNJdyVho7Xd9OGMu11WE0LENM=";
+         };
+         "aarch64-linux" = {
+           arch = "linux-arm64";
+-          hash = "sha256-6At96R7jSDAjvC7Bugpg4L/aHgHFQmBOdKcOTa3Y940=";
++          hash = "sha256-QngCharrjiDKrY7RgWtKzIJxjXazuRvpuHVUAxknWfA=";
+         };
+         "aarch64-darwin" = {
+           arch = "darwin-arm64";
+-          hash = "sha256-GB/QLRmtY/cVs4lrU8OFnWgztJSF8e07VADIra/et2s=";
++          hash = "sha256-QPRZG7/Pjo9uboJl/RH0cdNf+zGM+ZRxdaMULxl34Jk=";
+         };
+       };
+     in
+     {
+       name = "continue";
+       publisher = "Continue";
+-      version = "1.2.22";
++      version = "2.0.0";
+     }
+     // sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
