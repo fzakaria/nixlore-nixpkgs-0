@@ -1,55 +1,29 @@
-From: "patka" <patka@patka.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeswitch: 1.10.12 -> 1.11.1
-Date: Sun, 21 Jun 2026 11:30:40 +0000
-Message-ID: <533889.patch.34bf0414d5fc@nixpkgs.nixlore.dev>
-In-Reply-To: <533889@nixpkgs.nixlore.dev>
-References: <533889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.14.2 -> 0.14.8
+Date: Sun, 21 Jun 2026 11:30:48 +0000
+Message-ID: <533668.c4761800768@nixpkgs.nixlore.dev>
+In-Reply-To: <533668@nixpkgs.nixlore.dev>
+References: <533668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533889/commits/34bf0414d5fc6ea5e158dcda3fffbe71f9b07197
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533668#issuecomment-4761800768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freeswitch/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/fr/freeswitch/package.nix b/pkgs/by-name/fr/freeswitch/package.nix
-index c80de735f401..f8a2d2e02dc9 100644
---- a/pkgs/by-name/fr/freeswitch/package.nix
-+++ b/pkgs/by-name/fr/freeswitch/package.nix
-@@ -12,7 +12,7 @@
-   sqlite,
-   libjpeg,
-   speex,
--  pcre,
-+  pcre2,
-   libuuid,
-   ldns,
-   libedit,
-@@ -109,12 +109,12 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freeswitch";
--  version = "1.10.12";
-+  version = "1.11.1";
-   src = fetchFromGitHub {
-     owner = "signalwire";
-     repo = "freeswitch";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uOO+TpKjJkdjEp4nHzxcHtZOXqXzpkIF3dno1AX17d8=";
-+    hash = "sha256-uXn5MLEsGPfRzTQJ/v3Tq1yXVIWZQwNQIyvZulMxSqU=";
-   };
- 
-   postPatch = ''
-@@ -146,7 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
-     readline
-     libjpeg
-     sqlite
--    pcre
-+    pcre2
-     speex
-     ldns
-     libedit
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
