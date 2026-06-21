@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
-Date: Sun, 21 Jun 2026 14:39:03 +0000
-Message-ID: <533880.rc3448583727@nixpkgs.nixlore.dev>
-In-Reply-To: <533880.rc3448583258@nixpkgs.nixlore.dev>
-References: <533880@nixpkgs.nixlore.dev> <533880.rc3448583258@nixpkgs.nixlore.dev>
+Subject: Re: linux: target, buildDTBs are not overridable for generic kernels
+Date: Sun, 21 Jun 2026 14:39:14 +0000
+Message-ID: <533937.c4762308970@nixpkgs.nixlore.dev>
+In-Reply-To: <533937@nixpkgs.nixlore.dev>
+References: <533937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3448583727
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533937#issuecomment-4762308970
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    pytest-xdist
-> +  ];
-> +
-> +  dontUseSetuptoolsCheck = true;
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    QT_QPA_PLATFORM=offscreen
-> +    ${python3Packages.python.interpreter} test.py || true
-
-`|| true` makes checkPhase pointless.
+Note that I am aware that these should go away soon, but currently at least AFAICT we leave users with no way to make, e.g., a vmlinuz.efi linux_6_18.
