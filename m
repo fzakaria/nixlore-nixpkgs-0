@@ -1,39 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.semchunk: 4.0.0 -> 4.1.0
-Date: Sun, 21 Jun 2026 05:35:28 +0000
-Message-ID: <533828.patch.38ce74ebc3b4@nixpkgs.nixlore.dev>
-In-Reply-To: <533828@nixpkgs.nixlore.dev>
-References: <533828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-06-09 -> 0-unstable-2026-06-18
+Date: Sun, 21 Jun 2026 05:42:03 +0000
+Message-ID: <533827.c4761041447@nixpkgs.nixlore.dev>
+In-Reply-To: <533827@nixpkgs.nixlore.dev>
+References: <533827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533828/commits/38ce74ebc3b4b63d94d841d7beefe911aaaaa2af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533827#issuecomment-4761041447
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/semchunk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/semchunk/default.nix b/pkgs/development/python-modules/semchunk/default.nix
-index ea7bcd6cb0b5..6faf02c19f14 100644
---- a/pkgs/development/python-modules/semchunk/default.nix
-+++ b/pkgs/development/python-modules/semchunk/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "semchunk";
--  version = "4.0.0";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "isaacus-dev";
-     repo = "semchunk";
-     tag = "v${version}";
--    hash = "sha256-8bceOMMnQ4JsbX7zU5zAoyP8esTm83m/a3VwwnUzCAA=";
-+    hash = "sha256-jQQNb5E/EarsN9OwlF6l8huX06kM2EChfUYW+MM5uxA=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533827`
+Commit: [`c96daf0658bed262e3bf31dfa31d0c249652d48a`](https://github.com/NixOS/nixpkgs/commit/c96daf0658bed262e3bf31dfa31d0c249652d48a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c96daf0658bed262e3bf31dfa31d0c249652d48a..pull/533827/head))
+Merge: [`02b3e3e656dfccfa37068c831f38d6b8ea128d10`](https://github.com/NixOS/nixpkgs/commit/02b3e3e656dfccfa37068c831f38d6b8ea128d10)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27894748674/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/sicjx4lmg1pm46kg3ya1gjz6cri4razm-seconlay-0-unstable-2026-06-18
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/4v8livkxapwznxymadlgq8ipk6l46qvk-seconlay-0-unstable-2026-06-18
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- seconlay
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- seconlay
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
