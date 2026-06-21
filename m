@@ -1,15 +1,27 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] wivrn: 26.2.3 -> 26.6.1
-Date: Sun, 21 Jun 2026 14:37:38 +0000
-Message-ID: <533875.c4762304777@nixpkgs.nixlore.dev>
-In-Reply-To: <533875@nixpkgs.nixlore.dev>
-References: <533875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Sun, 21 Jun 2026 14:38:14 +0000
+Message-ID: <533880.rc3448582727@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533875#issuecomment-4762304777
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3448582727
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    pytest-qt
+> +    pytest-xdist
+> +  ];
+> +
+> +  dontUseSetuptoolsCheck = true;
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    QT_QPA_PLATFORM=offscreen
+
+This is doing absolutely nothing.
