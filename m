@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ibm-cloud_ibm: 2.2.2 -> 2.3.0
-Date: Sun, 21 Jun 2026 10:13:03 +0000
-Message-ID: <533798.merged.1782036783@nixpkgs.nixlore.dev>
-In-Reply-To: <533798@nixpkgs.nixlore.dev>
-References: <533798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] whichllm: 0.5.9 -> 0.5.12
+Date: Sun, 21 Jun 2026 10:13:37 +0000
+Message-ID: <533873.c4761627375@nixpkgs.nixlore.dev>
+In-Reply-To: <533873@nixpkgs.nixlore.dev>
+References: <533873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533798
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533873#issuecomment-4761627375
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fcd5fe5103f8708287e939d4d9ae5f178158e4d.
+@NixOS/nixpkgs-merge-bot merge
