@@ -1,100 +1,130 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pgadmin4: 9.14 -> 9.16
-Date: Sun, 21 Jun 2026 09:40:19 +0000
-Message-ID: <533864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pgadmin4: 9.14 -> 9.15
+Date: Sun, 21 Jun 2026 09:40:20 +0000
+Message-ID: <533864.patch.74f64be82815@nixpkgs.nixlore.dev>
+In-Reply-To: <533864@nixpkgs.nixlore.dev>
+References: <533864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533864/commits/74f64be82815979d27910dfcc4103ef2f8aa4e12
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pgadmin-org/pgadmin4/compare/REL-9_14...REL-9_16
-Changelog: https://www.pgadmin.org/docs/pgadmin4/9.15/release_notes_9_16.html
+Diff: https://github.com/pgadmin-org/pgadmin4/compare/REL-9_14...REL-9_15
+Changelog: https://www.pgadmin.org/docs/pgadmin4/9.15/release_notes_9_15.html
 
-This update requires at least yarn 4.15. It includes a patch to increase the version manifest, which is needed for yarn 4.16.
+This update requires at least yarn 4.15. It includes a patch to
+increase the version manifest, which is needed for yarn 4.16.
 
-Both yarn versions are not yet updated in nixpkgs, but the current version 4.14 leads to a build failure during linking:
-```
-Building the web frontend...
-Executing yarnBerryConfigHook
-Validating consistency between /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/source/web/yarn.lock and /nix/store/j80hfrs2jk9vjbn862r5ny9lxpmp0fic-offline/yarn.lock
-Validating consistency of missing-hashes.json
-➤ YN0000: Successfully set enableTelemetry to false
-➤ YN0000: Successfully set enableGlobalCache to false
-➤ YN0000: · Yarn 4.14.1
-➤ YN0000: ┌ Resolution step
-➤ YN0000: └ Completed
-➤ YN0000: ┌ Post-resolution validation
-➤ YN0060: │ react is listed by your project with version 19.2.5 (p63559e), which doesn't satisfy what react-aspen and other dependencies request (but they have non-overlapping ranges!).
-➤ YN0060: │ react-dom is listed by your project with version 19.2.5 (p3e1e2e), which doesn't satisfy what react-aspen and other dependencies request (but they have non-overlapping ranges!).
-➤ YN0002: │ root-workspace-0b6124@workspace:. doesn't provide @mui/system (p235ee2), requested by @mui/x-date-pickers.
-➤ YN0002: │ root-workspace-0b6124@workspace:. doesn't provide aspen-core (p9254ff), requested by aspen-decorations.
-➤ YN0002: │ root-workspace-0b6124@workspace:. doesn't provide eve (pb7aebf), requested by snapsvg-cjs.
-➤ YN0086: │ Some peer dependencies are incorrectly met by your project; run yarn explain peer-requirements <hash> for details, where <hash> is the six-letter p-prefixed code.
-➤ YN0086: │ Some peer dependencies are incorrectly met by dependencies; run yarn explain peer-requirements for details.
-➤ YN0000: └ Completed
-➤ YN0000: ┌ Fetch step
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT Packing react-data-grid@https://github.com/pgadmin-org/react-data-grid.git#commit=8ddaa7bed99c8329e39b8ff37ba156f7fc8e85d4 from sources
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT No package manager configuration detected; defaulting to Yarn
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: CHANGELOG.md
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: LICENSE
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: README.md
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/bundle.js
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/bundle.js.map
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/index.d.ts
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/index.js
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/index.js.map
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/styles.css
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: lib/styles.css.map
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: package.json
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: Package archive generated in /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006/package.tgz
-➤ YN0000: │ /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/xfs-162cc006 STDOUT ➤ YN0000: Done in 0s 62ms
-(node:69170) Warning: File descriptor 20 closed but not opened in unmanaged mode
-(Use `node --trace-warnings ...` to show where the warning was created)
-➤ YN0000: └ Completed in 2s 41ms
-➤ YN0000: ┌ Link step
-➤ YN0001: │ Error: While persisting /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/source/web/.yarn/cache/react-new-window-npm-1.0.1-6d12ce3785-1a4367d6ff.zip/node_modules/react-new-window/ -> /nix/var/nix/b/4r01xzaakpzm5s1ikcdzbi7zd8/source/web/node_modules/react-new-window EBADF: bad file descriptor, close
-➤ YN0000: └ Completed in 4s 881ms
-➤ YN0000: · Failed with errors in 7s 95ms
-```
-See yarn update: https://github.com/NixOS/nixpkgs/pull/524710
+Bith yarn versions are not yet updated in nixpkgs, but the
+current version 4.14 leads to a build failure during linking.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533864
-base-commit: 78bec45d29ee3dfb8a7444673b978ac909dc7b63
+ pkgs/by-name/pg/pgadmin4/package.nix          | 10 +++-----
+ pkgs/by-name/pg/pgadmin4/update.sh            |  2 ++
+ .../pg/pgadmin4/yarn-4.14-support.patch       | 25 -------------------
+ .../pg/pgadmin4/yarn-4.16-support.patch       | 12 +++++++++
+ 4 files changed, 18 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
+ create mode 100644 pkgs/by-name/pg/pgadmin4/yarn-4.16-support.patch
+
+diff --git a/pkgs/by-name/pg/pgadmin4/package.nix b/pkgs/by-name/pg/pgadmin4/package.nix
+index 5c15cf400ab3..079972b259f0 100644
+--- a/pkgs/by-name/pg/pgadmin4/package.nix
++++ b/pkgs/by-name/pg/pgadmin4/package.nix
+@@ -15,18 +15,17 @@
+ 
+ let
+   pname = "pgadmin";
+-  version = "9.14";
+-  yarnHash = "sha256-mJa5L8N40JWogQ8/LllSdX/uJHMzKULCow9+e5gFe/A=";
++  version = "9.15";
++  yarnHash = "sha256-ey3JyQy4L6R6UqzRTT9qY9Z6Se62UGrX75hpNEOQxTU=";
+ 
+   src = fetchFromGitHub {
+     owner = "pgadmin-org";
+     repo = "pgadmin4";
+     rev = "REL-${lib.versions.major version}_${lib.versions.minor version}";
+-    hash = "sha256-NQe1ZN8jQEJE5qSpL5MjgLwWLGrGXCIHaCd8zLpsx3s=";
++    hash = "sha256-a8DacMPXgDP633T0zRX45vHTrkb+2ys74XPErLPMz3E=";
+   };
+ 
+-  # Remove after https://github.com/pgadmin-org/pgadmin4/commit/79e490c5fa6031af7baa83f04f751bdc790dc408 is released
+-  yarnPatch = ./yarn-4.14-support.patch;
++  yarnPatch = ./yarn-4.16-support.patch;
+ 
+   # keep the scope, as it is used throughout the derivation and tests
+   # this also makes potential future overrides easier
+@@ -66,7 +65,6 @@ pythonPackages.buildPythonApplication rec {
+     ./expose-setup.py.patch
+     # check for permission of /etc/pgadmin/config_system and don't fail
+     ./check-system-config-dir.patch
+-
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/by-name/pg/pgadmin4/update.sh b/pkgs/by-name/pg/pgadmin4/update.sh
+index 3f66e5b9848b..04aac8097c6b 100755
+--- a/pkgs/by-name/pg/pgadmin4/update.sh
++++ b/pkgs/by-name/pg/pgadmin4/update.sh
+@@ -42,6 +42,8 @@ wget -c $url
+ tar -xzf "pgadmin4-$newest_version.tar.gz"
+ cd "pgadmin4-$newest_version/web"
+ 
++git apply ${scriptDir}/yarn-4.16-support.patch
++
+ printf "Will now generate the hash. This will download the packages to the nix store and also take some time\n"
+ yarn-berry-fetcher missing-hashes yarn.lock > missing-hashes.json
+ if [[ $(wc -l <missing-hashes.json) -ge 2 ]]; then
+diff --git a/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch b/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
+deleted file mode 100644
+index 62b859642205..000000000000
+--- a/pkgs/by-name/pg/pgadmin4/yarn-4.14-support.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/.yarnrc.yml b/.yarnrc.yml
+---- a/.yarnrc.yml
+-+++ b/.yarnrc.yml
+-@@ -1,5 +1,10 @@
+-+approvedGitRepositories:
+-+  - "**"
+-+
+- checksumBehavior: update
+- 
+-+enableScripts: true
+-+
+- logFilters:
+-   - code: YN0013
+-     level: discard
+-diff --git a/yarn.lock b/yarn.lock
+---- a/yarn.lock
+-+++ b/yarn.lock
+-@@ -2,6 +2,6 @@
+- # Manual changes might be lost - proceed with caution!
+- 
+- __metadata:
+--  version: 8
+-+  version: 9
+-   cacheKey: 10c0
+- 
+diff --git a/pkgs/by-name/pg/pgadmin4/yarn-4.16-support.patch b/pkgs/by-name/pg/pgadmin4/yarn-4.16-support.patch
+new file mode 100644
+index 000000000000..9a8fc3ec6582
+--- /dev/null
++++ b/pkgs/by-name/pg/pgadmin4/yarn-4.16-support.patch
+@@ -0,0 +1,12 @@
++diff --git a/yarn.lock b/yarn.lock
++--- a/yarn.lock
+++++ b/yarn.lock
++@@ -2,7 +2,7 @@
++ # Manual changes might be lost - proceed with caution!
++ 
++ __metadata:
++-  version: 9
+++  version: 10
++   cacheKey: 10c0
++ 
++ "@adobe/css-tools@npm:^4.4.0":
