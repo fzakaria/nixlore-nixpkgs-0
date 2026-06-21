@@ -1,15 +1,33 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Sun, 21 Jun 2026 00:47:14 +0000
-Message-ID: <533774.merged.1782002834@nixpkgs.nixlore.dev>
-In-Reply-To: <533774@nixpkgs.nixlore.dev>
-References: <533774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shellbar: init at 1.9.0
+Date: Sun, 21 Jun 2026 00:47:19 +0000
+Message-ID: <533670.rc3447721927@nixpkgs.nixlore.dev>
+In-Reply-To: <533670.patch.9b4956d2f728@nixpkgs.nixlore.dev>
+References: <533670@nixpkgs.nixlore.dev> <533670.patch.9b4956d2f728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533774
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533670#discussion_r3447721927
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6137523eb9d1bd9afd8fa2abaa6595f07023258.
+> diff --git a/pkgs/by-name/sh/shellbar/package.nix b/pkgs/by-name/sh/shellbar/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +, glib
+> +, wrapGAppsHook4
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "shellbar";
+> +  version = "1.9.0";
+> +
+
+```suggestion
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
+```
+We typically add these to all new packages.
