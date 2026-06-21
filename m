@@ -1,49 +1,56 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.geojson:_3.2.0_=E2=86=92_3.3.0?=
-Date: Sun, 21 Jun 2026 12:45:35 +0000
-Message-ID: <533902@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python3Packages.geojson:_3.2.0_=E2=86=92_3.3.0?=
+Date: Sun, 21 Jun 2026 12:45:36 +0000
+Message-ID: <533902.patch.a8c571232585@nixpkgs.nixlore.dev>
+In-Reply-To: <533902@nixpkgs.nixlore.dev>
+References: <533902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533902/commits/a8c57123258521907e65dddb89c439e9851476ac
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jazzband/geojson/blob/3.3.0/CHANGELOG.rst
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533902
-base-commit: be201abf1d26ecaf6e40ddb5058b5592415650b0
+ pkgs/development/python-modules/geojson/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/geojson/default.nix b/pkgs/development/python-modules/geojson/default.nix
+index f5883c7efff4..9646f9cfb421 100644
+--- a/pkgs/development/python-modules/geojson/default.nix
++++ b/pkgs/development/python-modules/geojson/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  fetchpatch,
+   buildPythonPackage,
+   fetchFromGitHub,
+   setuptools,
+@@ -9,24 +8,16 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "geojson";
+-  version = "3.2.0";
++  version = "3.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jazzband";
+     repo = "geojson";
+     tag = finalAttrs.version;
+-    hash = "sha256-0p8FW9alcWCSdi66wanS/F9IgO714WIRQIXvg3f9op8=";
++    hash = "sha256-Gz+hiv0CxitE+upLsiln+H8TtWezpUDaPH80UM7VHTA=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "allow-install-python314";
+-      url = "https://github.com/jazzband/geojson/commit/2584c0de5651bd694499449f9da5321b15597270.patch";
+-      hash = "sha256-64LPEwC1qc83wF48878fH31CVFn2txTmSxxr0cnQbRg=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   pythonImportsCheck = [ "geojson" ];
