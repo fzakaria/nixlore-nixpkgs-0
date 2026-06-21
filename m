@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mozillavpn: 2.36.0 -> 2.37.0
-Date: Sun, 21 Jun 2026 01:33:48 +0000
-Message-ID: <525852.c4760558862@nixpkgs.nixlore.dev>
-In-Reply-To: <525852@nixpkgs.nixlore.dev>
-References: <525852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mozillavpn: 2.36.0 -> 2.37.0
+Date: Sun, 21 Jun 2026 01:33:51 +0000
+Message-ID: <525853.c4760558946@nixpkgs.nixlore.dev>
+In-Reply-To: <525853@nixpkgs.nixlore.dev>
+References: <525853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525852#issuecomment-4760558862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525853#issuecomment-4760558946
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: andersk is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: andersk is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
