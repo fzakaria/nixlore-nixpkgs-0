@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lynatic1337" <lynatic1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: 0-unstable-2026-05-20 -> latest-unstable-2026-08-10
-Date: Sun, 21 Jun 2026 15:45:38 +0000
-Message-ID: <526985.c4762478652@nixpkgs.nixlore.dev>
-In-Reply-To: <526985@nixpkgs.nixlore.dev>
-References: <526985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_7_0.tsme-test: 7.0.10-unstable-2022-12-07 -> 7.0.10-unstable-2026-02-09
+Date: Sun, 21 Jun 2026 16:39:33 +0000
+Message-ID: <526591.r4539984553@nixpkgs.nixlore.dev>
+In-Reply-To: <526591@nixpkgs.nixlore.dev>
+References: <526591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526985#issuecomment-4762478652
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526591#pullrequestreview-4539984553
+X-GitHub-Login: lynatic1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MangoIV wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :x: PR is not a draft
-- :white_check_mark: MangoIV is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MangoIV is a maintainer of all touched packages on the master branch.
+builds and works well on my machine, lgtm!
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: lynatic1337 <lynatic1337@users.noreply.github.com>
