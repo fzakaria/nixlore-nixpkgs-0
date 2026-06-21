@@ -1,27 +1,24 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modular-services: add portable `process.environment`
-Date: Sat, 20 Jun 2026 10:44:10 +0000
-Message-ID: <518860.rc3446009598@nixpkgs.nixlore.dev>
-In-Reply-To: <518860.rc3404480855@nixpkgs.nixlore.dev>
-References: <518860@nixpkgs.nixlore.dev> <518860.rc3404480855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.38.2 -> 1.38.3
+Date: Sun, 21 Jun 2026 09:55:17 +0000
+Message-ID: <518937.c4761586036@nixpkgs.nixlore.dev>
+In-Reply-To: <518937@nixpkgs.nixlore.dev>
+References: <518937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518860#discussion_r3446009598
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518937#issuecomment-4761586036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/service/systemd/test.nix b/nixos/modules/system/service/systemd/test.nix
-> @@ -137,6 +171,22 @@ runCommand "test-modular-service-systemd-units"
-> [...]
-> +      grep -F 'Environment="FOO=from-systemd"' ${toplevel}/etc/systemd/system/envvars-override.service >/dev/null
-> +      ! grep -F 'FOO=from-process' ${toplevel}/etc/systemd/system/envvars-override.service
-> +
-> +      # process.environment null uses unexport wrapper for true unset, even when
-> +      # the systemd layer has an Environment= entry for the same key.
-> +      grep -F 'Environment="FOO=leaked"' ${toplevel}/etc/systemd/system/envvars-unset.service >/dev/null
-> +      grep 'ExecStart=.*unexport.*FOO' ${toplevel}/etc/systemd/system/envvars-unset.service >/dev/null
-> +
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-sounds good, i can switch to that once it lands
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-518937-to-release-25.11 origin/release-25.11
+cd .worktree/backport-518937-to-release-25.11
+git switch --create backport-518937-to-release-25.11
+git cherry-pick -x 3f846e0169178e89bf366a0e7f08e3407462941f
+```
