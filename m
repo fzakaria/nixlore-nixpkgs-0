@@ -1,44 +1,47 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/57] rustdesk: 1.4.7 -> 1.4.8
-Date: Sun, 21 Jun 2026 21:12:22 +0000
-Message-ID: <534037.patch.938781d59675@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/57] dua: 2.35.0 -> 2.37.0
+Date: Sun, 21 Jun 2026 21:12:23 +0000
+Message-ID: <534037.patch.2bfc10fe302c@nixpkgs.nixlore.dev>
 In-Reply-To: <534037@nixpkgs.nixlore.dev>
 References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/938781d596754158ee055fe373d0a98f52095fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037/commits/2bfc10fe302ce7acec70e197b60a1ae4bc4d53ce
 X-GitHub-Login: daskladas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ru/rustdesk/package.nix | 6 +++---
+ pkgs/by-name/du/dua/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
-index bd0e6c6883be..77266421ec8c 100644
---- a/pkgs/by-name/ru/rustdesk/package.nix
-+++ b/pkgs/by-name/ru/rustdesk/package.nix
-@@ -38,7 +38,7 @@
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+index e538551b9fd6..fee10265a306 100644
+--- a/pkgs/by-name/du/dua/package.nix
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -8,13 +8,13 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustdesk";
--  version = "1.4.7";
-+  version = "1.4.8";
-   __structuredAttrs = true;
+   pname = "dua";
+-  version = "2.35.0";
++  version = "2.37.0";
  
    src = fetchFromGitHub {
-@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "rustdesk";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-k4hJjr6xN1EOPfxRoTZMAUXZCFrwod3c+jVtBbqqO0U=";
-+    hash = "sha256-SkCG/m/B0PhYHbCj5iMKMLaKwiBTx+Nk5Wv1mDRxTiM=";
+     owner = "Byron";
+     repo = "dua-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dlm8jp7Bh0DgUN4ztalE6uPSzeJy+JDfai39xZKiptw=";
++    hash = "sha256-vEc41MspD4Z8E8oFwPw52CiOguqgHQKUZ9Q8GooXPRA=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
    };
  
--  cargoHash = "sha256-vK0Z/BUlsmAIfbG8utHKNVDM3ZHPzHML+4l2tE6aU78=";
-+  cargoHash = "sha256-HAKcu4tuF6Og9jxYn8DWGQCc2Dr6taxXk5x8gFEzHJg=";
+-  cargoHash = "sha256-620Emfkuzyc8/LVr8codB1/IAemxDBOnhS/rL6gR8R8=";
++  cargoHash = "sha256-0ZdQ9ocl62SR74HlVqTYtGxAyf3HGUFCZinPbLBPPbw=";
  
-   patches = [
-     ./make-build-reproducible.patch
+   checkFlags = [
+     # Skip interactive tests
