@@ -1,24 +1,51 @@
-From: "zhjie" <zhjie@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: fix Darwin build
-Date: Sun, 21 Jun 2026 09:41:21 +0000
-Message-ID: <533825.c4761556428@nixpkgs.nixlore.dev>
-In-Reply-To: <533825@nixpkgs.nixlore.dev>
-References: <533825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [26.05] sqlpage: 0.41.0 -> 0.44.1
+Date: Sun, 21 Jun 2026 09:43:38 +0000
+Message-ID: <533865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533825#issuecomment-4761556428
-X-GitHub-Login: zhjie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533865
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ref: #533639 (please add this reference to the PR body, since the discussion there adds relevant context)
+Backoprts #529563
+Backports #533808
 
+## Things done
 
-Thanks for the feedback. 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Fixing the Zig compiler infrastructure in nixpkgs to support swift/xcodebuild is a widespread issue that is beyond the scope of this PR. The reality is that without this patch, this package remains completely broken on macOS. 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-This PR is a practical workaround to make it buildable for macOS users today. Regarding #533639, I chose not to engage in that thread due to the dismissive and unconstructive tone of the discussion there, which does not foster a welcoming environment for contributors trying to fix long-standing bugs.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-Since I do not have the bandwidth to dive into the deep nixpkgs-wide Zig compiler infrastructure changes, I will leave this PR here as a working stopgap for anyone who needs this package on macOS immediately. If the maintainers prefer to wait for a perfect upstream compiler fix and leave the package broken in the meantime, feel free to close this PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533865
+base-commit: c3a84f248c40beb45044b09c7f72db2316adc7ca
