@@ -1,15 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] turn-rs: 4.1.2 -> 4.1.3
-Date: Sun, 21 Jun 2026 17:38:59 +0000
-Message-ID: <533969.merged.1782063539@nixpkgs.nixlore.dev>
-In-Reply-To: <533969@nixpkgs.nixlore.dev>
-References: <533969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libhsts: bump hsts list
+Date: Sun, 21 Jun 2026 17:39:50 +0000
+Message-ID: <533975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533969
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5156b2027e4c2f7ef06e7bc5724b2d44273e819f.
+Bot-based backport to `release-26.05`, triggered by a label in #531482.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533975
+base-commit: 5156b2027e4c2f7ef06e7bc5724b2d44273e819f
