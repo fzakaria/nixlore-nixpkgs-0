@@ -1,29 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] whichllm: 0.5.7 -> 0.5.9
-Date: Sun, 21 Jun 2026 09:45:21 +0000
-Message-ID: <533863.c4761565145@nixpkgs.nixlore.dev>
-In-Reply-To: <533863@nixpkgs.nixlore.dev>
-References: <533863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindfs: 1.18.1 -> 1.18.4
+Date: Sun, 21 Jun 2026 09:46:46 +0000
+Message-ID: <533862.c4761568111@nixpkgs.nixlore.dev>
+In-Reply-To: <533862@nixpkgs.nixlore.dev>
+References: <533862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533863#issuecomment-4761565145
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533862#issuecomment-4761568111
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jaredmontoya wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 533862`
+Commit: `5147d81a5c5813b08631af9f8235d950b7c444b7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bindfs
+- waydroid-helper
