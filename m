@@ -1,49 +1,47 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mapproxy:_6.0.1_=E2=86=92_6.1.1?=
-Date: Sun, 21 Jun 2026 07:17:05 +0000
-Message-ID: <533841@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mapproxy:_6.0.1_=E2=86=92_6.1.1?=
+Date: Sun, 21 Jun 2026 07:17:06 +0000
+Message-ID: <533841.patch.b9c942930621@nixpkgs.nixlore.dev>
+In-Reply-To: <533841@nixpkgs.nixlore.dev>
+References: <533841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533841/commits/b9c942930621edbc69e6971885bd2025aae4dcab
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mapproxy/mapproxy/blob/6.1.1/CHANGES.txt
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533841
-base-commit: f213e56aadbf0b6d2c946c5da5e7127a14a8575f
+ pkgs/by-name/ma/mapproxy/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mapproxy/package.nix b/pkgs/by-name/ma/mapproxy/package.nix
+index e3393bc17036..84d035bf607c 100644
+--- a/pkgs/by-name/ma/mapproxy/package.nix
++++ b/pkgs/by-name/ma/mapproxy/package.nix
+@@ -7,14 +7,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mapproxy";
+-  version = "6.0.1";
++  version = "6.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mapproxy";
+     repo = "mapproxy";
+     tag = finalAttrs.version;
+-    hash = "sha256-1LDN0vfnJlINHCIagQWhai4uJP+Fidi/9seBoJIlLl0=";
++    hash = "sha256-uEnmYL6dzjR5p6MVXW23IJY1tJqfMhCjbHBDnlvaYrE=";
+   };
+ 
+   prePatch = ''
+@@ -34,6 +34,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     python-dateutil
+     pyyaml
+     pyproj
++    requests
+     shapely
+     gdal
+     lxml
