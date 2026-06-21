@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-vet: 0.3.2 -> 0.3.3
-Date: Sun, 21 Jun 2026 15:09:42 +0000
-Message-ID: <533944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-vet: 0.3.2 -> 0.3.3
+Date: Sun, 21 Jun 2026 15:09:43 +0000
+Message-ID: <533944.patch.60f399e2721b@nixpkgs.nixlore.dev>
+In-Reply-To: <533944@nixpkgs.nixlore.dev>
+References: <533944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533944/commits/60f399e2721bc57968796d23f11c35bd7ba681ee
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,42 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/NixOS/nixpkgs-vet/compare/v0.3.2...v0.3.3
 
 Changelog: https://github.com/NixOS/nixpkgs-vet/blob/refs/tags/v0.3.3/CHANGELOG.md
-
-PR tracker: https://nixpk.gs/pr-tracker.html?pr=533944
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/533944
-base-commit: cee28028862beb8faaa72a50bc2d532163648ada
+ pkgs/by-name/ni/nixpkgs-vet/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixpkgs-vet/package.nix b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+index 2901878e9a94..69a65f20052d 100644
+--- a/pkgs/by-name/ni/nixpkgs-vet/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-vet/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nixpkgs-vet";
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "nixpkgs-vet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GJhN77zLtV2fUEL5wxjcybtDqUa6ODg39d3UxuOrapo=";
++    hash = "sha256-vOKZ5Da6PMI39WlOS7CXDME3oCvJw64dQDEfaCsDL0A=";
+   };
+ 
+-  cargoHash = "sha256-zTh18jec0trJP4q3rYheHZz01lbkhpDaotuPbvgzMpo=";
++  cargoHash = "sha256-9XQvmYO4bw57NoKsXTY281fMQE0vjV3pvoRlrUaRX3o=";
+ 
+   doCheck = false;
+ 
