@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbot: 2.7.2 -> 2.8.6
-Date: Sun, 21 Jun 2026 19:20:14 +0000
-Message-ID: <533082.reopened.1782069614@nixpkgs.nixlore.dev>
-In-Reply-To: <533082@nixpkgs.nixlore.dev>
-References: <533082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.wakatime.vscode-wakatime: 30.2.0 -> 30.2.1
+Date: Sun, 21 Jun 2026 19:22:10 +0000
+Message-ID: <533507.merged.1782069730@nixpkgs.nixlore.dev>
+In-Reply-To: <533507@nixpkgs.nixlore.dev>
+References: <533507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533082
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533507
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 85d5099302b3859e3e19b40f3190e904aa386739.
