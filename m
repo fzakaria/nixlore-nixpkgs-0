@@ -1,15 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 2.2.2 -> 2.2.3
-Date: Sun, 21 Jun 2026 10:55:49 +0000
-Message-ID: <533646.merged.1782039349@nixpkgs.nixlore.dev>
-In-Reply-To: <533646@nixpkgs.nixlore.dev>
-References: <533646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha-agent: 2.2.2 -> 2.2.3
+Date: Sun, 21 Jun 2026 10:59:19 +0000
+Message-ID: <533881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533646
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a9e2ce6f5e515c5c51a05b8df82d1448e20e34d.
+Bot-based backport to `release-26.05`, triggered by a label in #533646.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533881
+base-commit: 964eff3baeff6f03ea854bce37da05f026f534b0
