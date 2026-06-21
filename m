@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tracee: 0.23.2 -> 0.24.1
-Date: Sun, 21 Jun 2026 18:30:56 +0000
-Message-ID: <518048.rc3448873207@nixpkgs.nixlore.dev>
-In-Reply-To: <518048.patch.590bde50b3fd@nixpkgs.nixlore.dev>
-References: <518048@nixpkgs.nixlore.dev> <518048.patch.590bde50b3fd@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 19:29:59 +0000
+Message-ID: <518048.rc3448948063@nixpkgs.nixlore.dev>
+In-Reply-To: <518048.rc3448873207@nixpkgs.nixlore.dev>
+References: <518048@nixpkgs.nixlore.dev> <518048.rc3448873207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518048#discussion_r3448873207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518048#discussion_r3448948063
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      repo = "tracee";
 >      # project has branches and tags of the same name
 
-```suggestion
-```
+thank you!
