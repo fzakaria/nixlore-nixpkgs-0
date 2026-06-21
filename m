@@ -1,15 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datalad-gooey: unstable-2024-02-20 -> 0.2.0
-Date: Sun, 21 Jun 2026 05:15:13 +0000
-Message-ID: <533800.closed.1782018913@nixpkgs.nixlore.dev>
-In-Reply-To: <533800@nixpkgs.nixlore.dev>
-References: <533800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.71.2 -> 1.75.1
+Date: Sun, 21 Jun 2026 05:17:18 +0000
+Message-ID: <533812.r4539230464@nixpkgs.nixlore.dev>
+In-Reply-To: <533812@nixpkgs.nixlore.dev>
+References: <533812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533800
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533812#pullrequestreview-4539230464
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
