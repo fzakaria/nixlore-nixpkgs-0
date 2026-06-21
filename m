@@ -1,42 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mistune: 3.2.1 -> 3.3.2
-Date: Sun, 21 Jun 2026 16:03:10 +0000
-Message-ID: <533952.patch.b0983d5f06ae@nixpkgs.nixlore.dev>
-In-Reply-To: <533952@nixpkgs.nixlore.dev>
-References: <533952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] gitea: 1.26.2 -> 1.26.4
+Date: Sun, 21 Jun 2026 16:06:27 +0000
+Message-ID: <533951.r4539950404@nixpkgs.nixlore.dev>
+In-Reply-To: <533951@nixpkgs.nixlore.dev>
+References: <533951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533952/commits/b0983d5f06aede186c051e938b31d01b141afaa7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533951#pullrequestreview-4539950404
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/mistune/compare/v3.2.1...v3.3.2
+Approved.
 
-Changelog: https://github.com/lepture/mistune/blob/v3.3.2/docs/changes.rst
----
- pkgs/development/python-modules/mistune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
-index 8cdfa4023ded..99f3922ee0fa 100644
---- a/pkgs/development/python-modules/mistune/default.nix
-+++ b/pkgs/development/python-modules/mistune/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mistune";
--  version = "3.2.1";
-+  version = "3.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "mistune";
-     tag = "v${version}";
--    hash = "sha256-8AEEh/SWAk/Esq0jAoZGLw1FIQUw6C5Xq8CgnI2fjv0=";
-+    hash = "sha256-uyOJFtDvVn0Y3VypphOXsSW3pX5XVCcfQ7dtFiL/5qY=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
