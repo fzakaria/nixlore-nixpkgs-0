@@ -1,15 +1,15 @@
-From: "mehdi-sy-h" <mehdi-sy-h@users.noreply.github.com>
+From: "KiyoNetcat" <KiyoNetcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] netboxPlugins: migrate to finalAttrs
-Date: Sun, 21 Jun 2026 20:29:39 +0000
-Message-ID: <529981.c4763201727@nixpkgs.nixlore.dev>
-In-Reply-To: <529981@nixpkgs.nixlore.dev>
-References: <529981@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vvvvvv
+Date: Sun, 21 Jun 2026 20:47:43 +0000
+Message-ID: <529759.c4763245301@nixpkgs.nixlore.dev>
+In-Reply-To: <529759@nixpkgs.nixlore.dev>
+References: <529759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529981#issuecomment-4763201727
-X-GitHub-Login: mehdi-sy-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529759#issuecomment-4763245301
+X-GitHub-Login: KiyoNetcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be backported to 26.05? megasync stays at 100% cpu as per #529994
+just tested on my end, seems like it works now! i suppose we can close this issue now; still wonder why it happened in the first place or if it'll occur again...
