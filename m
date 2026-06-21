@@ -1,25 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cef-binary: 147.0.10 -> 149.0.5
-Date: Sun, 21 Jun 2026 14:38:09 +0000
-Message-ID: <522930.c4762306120@nixpkgs.nixlore.dev>
-In-Reply-To: <522930@nixpkgs.nixlore.dev>
-References: <522930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
+Date: Sun, 21 Jun 2026 18:02:49 +0000
+Message-ID: <522774.r4540078249@nixpkgs.nixlore.dev>
+In-Reply-To: <522774@nixpkgs.nixlore.dev>
+References: <522774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522930#issuecomment-4762306120
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774#pullrequestreview-4540078249
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it ? There seems to be a lot of the same kind of issues in the CEF forum regarding the path of `icudtl.dat`.
+Yeah the builds seem fine
 
-At least looking through other packages in nixpkgs that consume cef-binary, FWICT only those that depend on cef-rs do similar path wrangling.
+Let's merge that, issues via nixpkgs-review can be dealt with later on
 
-> And by the way, I tried with `symlinkJoin` which was a failure, CEF traverses symlinks and wants the original file in the same folder as `libcef.so`. My final fix was to keep the package as is, and copy what I want to `$out` in the `installPhase`, cf https://github.com/xaltsc/jellyfin-desktop/blob/efe327683a34349ece54a9eb4be3d276b1fde95b/dev/nix/package/_package.nix#L61
-
-Good to know, that might be a recent cef-rs change. https://github.com/tauri-apps/cef-rs/pull/408 maybe?
-
-> Also, unrelated, and I don't know if it's Rust issue rather than a Nix one, but `libcef.so.1` can't find the `libGL.so.1` it depends on in this package. You seem to have a fix in Streamio for that (`wrapGappsSomething (--prefix LD_LIBRARY_PATH {libGL}`), which I copied.
-
-Yes, I guess that's because we don't actually build CEF ourselves but download pre-built binaries. Looks like the patchelf stuff in the cef-binary derivation doesn't catch all dependencies on libGL.
+Edit: this was for the backport PR :)
