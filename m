@@ -1,46 +1,52 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] kdePackages.calligra: fix build with poppler 26.04.0
-Date: Sun, 21 Jun 2026 16:25:00 +0000
-Message-ID: <533956.patch.86c847009910@nixpkgs.nixlore.dev>
-In-Reply-To: <533956@nixpkgs.nixlore.dev>
-References: <533956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taskflow: 4.0.0 -> 4.1.0
+Date: Sun, 21 Jun 2026 16:28:53 +0000
+Message-ID: <533957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533956/commits/86c8470099101cd3f4e9f753b4bcb529859bc17c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533957
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 356c27549af413b6a5cf842a9b133d09868ad980)
----
- pkgs/kde/gear/calligra/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Diff: https://github.com/taskflow/taskflow/compare/v4.0.0...v4.1.0
 
-diff --git a/pkgs/kde/gear/calligra/default.nix b/pkgs/kde/gear/calligra/default.nix
-index 4e816b99551e..cbd17e8fc688 100644
---- a/pkgs/kde/gear/calligra/default.nix
-+++ b/pkgs/kde/gear/calligra/default.nix
-@@ -1,6 +1,7 @@
- {
-   mkKdeDerivation,
-   lib,
-+  fetchpatch,
-   boost,
-   eigen,
-   gsl,
-@@ -26,6 +27,14 @@
- mkKdeDerivation {
-   pname = "calligra";
- 
-+  patches = [
-+    # Fix build with Poppler 26.04
-+    (fetchpatch {
-+      url = "https://invent.kde.org/office/calligra/-/commit/e9aae90db47ca87d639b8f2b17ec75c1b6093e27.patch";
-+      hash = "sha256-V21Bw0xV/E4a9v8Yrt0vZ3AU1LJFHul1k92u+nsp85I=";
-+    })
-+  ];
-+
-   extraBuildInputs = [
-     boost
-     eigen
+Changelog: https://taskflow.github.io/taskflow/release-4-1-0.html
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/533957
+base-commit: 2ce242dc5b7a65fa88cb9ec1579ef5e8d2630740
