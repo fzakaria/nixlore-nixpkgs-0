@@ -1,78 +1,58 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
-Date: Sun, 21 Jun 2026 12:24:46 +0000
-Message-ID: <533665.c4761953564@nixpkgs.nixlore.dev>
-In-Reply-To: <533665@nixpkgs.nixlore.dev>
-References: <533665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-rpxy: 0.13.0 -> 0.13.2
+Date: Sun, 21 Jun 2026 12:25:04 +0000
+Message-ID: <533888.c4761954322@nixpkgs.nixlore.dev>
+In-Reply-To: <533888@nixpkgs.nixlore.dev>
+References: <533888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665#issuecomment-4761953564
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533888#issuecomment-4761954322
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-Command: `nixpkgs-review pr 533665`
-Commit: `980774206d5df719d3277b681c79708b50dd207d`
+Command: `nixpkgs-review pr 533888`
+Commit: [`c1b4acfe475026e454d3d44b60c8627b252155dc`](https://github.com/NixOS/nixpkgs/commit/c1b4acfe475026e454d3d44b60c8627b252155dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1b4acfe475026e454d3d44b60c8627b252155dc..pull/533888/head))
+Merge: [`fdf862bf997c72ad290dfd31bae6518f59b20752`](https://github.com/NixOS/nixpkgs/commit/fdf862bf997c72ad290dfd31bae6518f59b20752)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27903803947/attempts/1
+
+Download packages from cache:
+
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/2a02cfqm1w5134wlg60djl952d0djnya-rust-rpxy-0.13.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/pq4k88gxy4c2cki5mivzwyxf3p193ffm-rust-rpxy-0.13.2
+```
+---
+### `x86_64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- rust-rpxy
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
 
-  :x: 2 packages failed to build:
-
-- python313Packages.pysfcgal
-- python314Packages.pysfcgal
-
-  :white_check_mark: 1 package built:
-
-- sfcgal
-
----
-
-python313Packages.pysfcgal
-<pre>
-tests/test_boundary.py:34: AssertionError
-=============================== warnings summary ===============================
-tests/test_rotate.py::test_rotate_around_2d_point[coordinates0-1.5707963267948966-center_coordinates0-expected_coordinates0]
-  /build/source/tests/test_rotate.py:58: DeprecationWarning: rotate_around_2d_point() is deprecated. Use rotate() instead.
-    rotated_point = point.rotate_around_2d_point(angle, *center_coordinates)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_boundary.py::test_boundary[MultiLineString] - assert &lt;pysfcgal.geo...xfffff4154fc0&gt; == &lt;pysfcgal.geo...xfffff4154d60&gt;
-=========== 1 failed, 645 passed, 1 deselected, 1 warning in 18.99s ============
-During centroid(A):  with A: LINESTRING Z (0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: MULTILINESTRING Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: MULTIPOLYGON Z (((0/1 0/1 0/1,10/1 10/1 0/1,10/1 10/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: POLYGON Z ((0/1 0/1 0/1,10/1 10/1 0/1,10/1 10/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: SOLID Z ((((0/1 0/1 0/1,0/1 10/1 0/1,10/1 10/1 0/1,10/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 10/1,10/1 0/1 10/1,10/1 10/1 10/1,0/1 10/1 10/1,0/1 0/1 10/1)),((0/1 0/1 0/1,0/1 0/1 10/1,0/1 10/1 10/1,0/1 10/1 0/1,0/1 0/1 0/1)),((0/1 10/1 0/1,0/1 10/1 10/1,10/1 10/1 10/1,10/1 10/1 0/1,0/1 10/1 0/1)),((10/1 10/1 0/1,10/1 10/1 10/1,10/1 0/1 10/1,10/1 0/1 0/1,10/1 10/1 0/1)),((10/1 0/1 0/1,10/1 0/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1,10/1 0/1 0/1))))SFCGAL::algorithm::Centroid of Solid failed at shell 0 with cause:
-SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.function is not fully implemented (orientation, covering and intersections of interior shells missingDuring centroid(A):  with A: SOLID Z ((((0/1 0/1 0/1,0/1 10/1 0/1,10/1 10/1 0/1,10/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 10/1,10/1 0/1 10/1,10/1 10/1 10/1,0/1 10/1 10/1,0/1 0/1 10/1)),((0/1 0/1 0/1,0/1 0/1 10/1,0/1 10/1 10/1,0/1 10/1 0/1,0/1 0/1 0/1)),((0/1 10/1 0/1,0/1 10/1 10/1,10/1 10/1 10/1,10/1 10/1 0/1,0/1 10/1 0/1)),((10/1 10/1 0/1,10/1 10/1 10/1,10/1 0/1 10/1,10/1 0/1 0/1,10/1 10/1 0/1)),((10/1 0/1 0/1,10/1 0/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1,10/1 0/1 0/1))))SFCGAL::algorithm::Centroid of Solid failed at shell 0 with cause:
-SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.unsupported type GeometryCollection in boundary operationunsupported type Solid in boundary operationunsupported type MultiSolid in boundary operationDuring centroid(A):  with A: GEOMETRYCOLLECTION Z (POINT Z (0/1 0/1 0/1),LINESTRING Z (0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1),POLYGON Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: POLYHEDRALSURFACE Z (((0/1 0/1 0/1,1/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 0/1 1/1,1/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)),((1/1 0/1 0/1,0/1 0/1 1/1,0/1 1/1 0/1,1/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.WKT parse error ())During centroid(A):  with A: TIN Z (((0/1 0/1 0/1,1/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 0/1 1/1,1/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)),((1/1 0/1 0/1,0/1 0/1 1/1,0/1 1/1 0/1,1/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Triangle without 2D area is not valid.During centroid(A):  with A: TRIANGLE Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of Triangle without 2D area is not valid.</pre>
-
-python314Packages.pysfcgal
-<pre>
-tests/test_boundary.py:34: AssertionError
-=============================== warnings summary ===============================
-tests/test_rotate.py::test_rotate_around_2d_point[coordinates0-1.5707963267948966-center_coordinates0-expected_coordinates0]
-  /build/source/tests/test_rotate.py:58: DeprecationWarning: rotate_around_2d_point() is deprecated. Use rotate() instead.
-    rotated_point = point.rotate_around_2d_point(angle, *center_coordinates)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_boundary.py::test_boundary[MultiLineString] - assert &lt;pysfcgal.geo...xfffff36276f0&gt; == &lt;pysfcgal.geo...xfffff3627950&gt;
-=========== 1 failed, 645 passed, 1 deselected, 1 warning in 19.28s ============
-During centroid(A):  with A: LINESTRING Z (0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: MULTILINESTRING Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: MULTIPOLYGON Z (((0/1 0/1 0/1,10/1 10/1 0/1,10/1 10/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: POLYGON Z ((0/1 0/1 0/1,10/1 10/1 0/1,10/1 10/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: SOLID Z ((((0/1 0/1 0/1,0/1 10/1 0/1,10/1 10/1 0/1,10/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 10/1,10/1 0/1 10/1,10/1 10/1 10/1,0/1 10/1 10/1,0/1 0/1 10/1)),((0/1 0/1 0/1,0/1 0/1 10/1,0/1 10/1 10/1,0/1 10/1 0/1,0/1 0/1 0/1)),((0/1 10/1 0/1,0/1 10/1 10/1,10/1 10/1 10/1,10/1 10/1 0/1,0/1 10/1 0/1)),((10/1 10/1 0/1,10/1 10/1 10/1,10/1 0/1 10/1,10/1 0/1 0/1,10/1 10/1 0/1)),((10/1 0/1 0/1,10/1 0/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1,10/1 0/1 0/1))))SFCGAL::algorithm::Centroid of Solid failed at shell 0 with cause:
-SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.function is not fully implemented (orientation, covering and intersections of interior shells missingDuring centroid(A):  with A: SOLID Z ((((0/1 0/1 0/1,0/1 10/1 0/1,10/1 10/1 0/1,10/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 10/1,10/1 0/1 10/1,10/1 10/1 10/1,0/1 10/1 10/1,0/1 0/1 10/1)),((0/1 0/1 0/1,0/1 0/1 10/1,0/1 10/1 10/1,0/1 10/1 0/1,0/1 0/1 0/1)),((0/1 10/1 0/1,0/1 10/1 10/1,10/1 10/1 10/1,10/1 10/1 0/1,0/1 10/1 0/1)),((10/1 10/1 0/1,10/1 10/1 10/1,10/1 0/1 10/1,10/1 0/1 0/1,10/1 10/1 0/1)),((10/1 0/1 0/1,10/1 0/1 10/1,0/1 0/1 10/1,0/1 0/1 0/1,10/1 0/1 0/1))))SFCGAL::algorithm::Centroid of Solid failed at shell 0 with cause:
-SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.unsupported type GeometryCollection in boundary operationunsupported type Solid in boundary operationunsupported type MultiSolid in boundary operationDuring centroid(A):  with A: GEOMETRYCOLLECTION Z (POINT Z (0/1 0/1 0/1),LINESTRING Z (0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1),POLYGON Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.During centroid(A):  with A: POLYHEDRALSURFACE Z (((0/1 0/1 0/1,1/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 0/1 1/1,1/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)),((1/1 0/1 0/1,0/1 0/1 1/1,0/1 1/1 0/1,1/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Polygon failed at ring 0 with cause:
-SFCGAL::algorithm::Centroid of LineString without 2D area is not valid.WKT parse error ())During centroid(A):  with A: TIN Z (((0/1 0/1 0/1,1/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 0/1 1/1,1/1 0/1 0/1,0/1 0/1 0/1)),((0/1 0/1 0/1,0/1 1/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1)),((1/1 0/1 0/1,0/1 0/1 1/1,0/1 1/1 0/1,1/1 0/1 0/1)))SFCGAL::algorithm::Centroid of Triangle without 2D area is not valid.During centroid(A):  with A: TRIANGLE Z ((0/1 0/1 0/1,1/1 0/1 0/1,0/1 0/1 1/1,0/1 0/1 0/1))SFCGAL::algorithm::Centroid of Triangle without 2D area is not valid.</pre>
+- rust-rpxy
