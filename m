@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/netbox: uplift
-Date: Sun, 21 Jun 2026 00:25:43 +0000
-Message-ID: <531455.rc3447702535@nixpkgs.nixlore.dev>
-In-Reply-To: <531455.rc3423970362@nixpkgs.nixlore.dev>
-References: <531455@nixpkgs.nixlore.dev> <531455.rc3423970362@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 00:26:56 +0000
+Message-ID: <531455.rc3447703820@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.rc3415819816@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.rc3415819816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3447702535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3447703820
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-> @@ -586,55 +589,54 @@ in
+> @@ -364,59 +642,54 @@ in
 > [...]
-> +                "netbox.wsgi"
-> +                "--bind"
 > +                "${cfg.bind}"
 > +                "--pythonpath"
 > +                "${finalPackage}/opt/netbox/netbox"
 > +              ]
 > +              ++ cfg.gunicornArgs
 > +            );
+>              PrivateTmp = true;
+> +            RuntimeDirectory = "netbox";
 
-Indeed, went with lib.cli.toCommandLineGNU.
+Enabling `services.netbox.nginx.enable` will add the `nginx.service` to the netbox group.
