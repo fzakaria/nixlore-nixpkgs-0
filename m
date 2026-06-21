@@ -1,32 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.owslib:_0.35.0_=E2=86=92_0.36.0?=
-Date: Sun, 21 Jun 2026 12:09:15 +0000
-Message-ID: <533843.c4761897128@nixpkgs.nixlore.dev>
-In-Reply-To: <533843@nixpkgs.nixlore.dev>
-References: <533843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Sun, 21 Jun 2026 12:09:59 +0000
+Message-ID: <533880.rc3448382054@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533843#issuecomment-4761897128
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3448382054
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  git,
+> +  qt6,
+> +  imagemagick,
+> +  cacert,
+> +  hicolor-icon-theme,
+> +  nix-update-script,
+> +  withPygments ? true,
+> +  withMfusepy ? false,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think this should be both `true` by default since upstream AppImage include both features.
 
-Command: `nixpkgs-review pr 533843`
-Commit: `d8d93dcde73c2fbceb75c32b9aeb86b2280fcdd3`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.cartopy
-- python313Packages.owslib
-- python314Packages.cartopy
-- python314Packages.owslib
-- qgis
-- qgis-ltr
+https://github.com/jorio/gitfourchette/blob/f641beb75c9987f599c03466abce3f901a94501f/pkg/appimage/build-appimage.sh#L26
