@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.3 -> 0.14.5
-Date: Sun, 21 Jun 2026 21:00:19 +0000
-Message-ID: <533577.c4763275020@nixpkgs.nixlore.dev>
-In-Reply-To: <533577@nixpkgs.nixlore.dev>
-References: <533577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] gitea: 1.26.2 -> 1.26.4
+Date: Sun, 21 Jun 2026 21:03:34 +0000
+Message-ID: <533951.r4540278672@nixpkgs.nixlore.dev>
+In-Reply-To: <533951@nixpkgs.nixlore.dev>
+References: <533951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533577#issuecomment-4763275020
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533951#pullrequestreview-4540278672
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-533577-to-release-26.05 origin/release-26.05
-cd .worktree/backport-533577-to-release-26.05
-git switch --create backport-533577-to-release-26.05
-git cherry-pick -x b14417e49a4ce2b2e17fd887c4e23ed44f0026fa
-```
+Thanks:)
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
