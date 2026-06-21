@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonobus: 1.7.2 -> ios_1.7.3
-Date: Sun, 21 Jun 2026 14:16:32 +0000
-Message-ID: <533933.patch.d702d90b9fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <533933@nixpkgs.nixlore.dev>
-References: <533933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Sun, 21 Jun 2026 14:18:15 +0000
+Message-ID: <533880.rc3448555636@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533933/commits/d702d90b9fc5b702c5d0544aa2deecd2923d40cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3448555636
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sonobus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      pygit2
+> +      pyqt6
+> +    ]
+> +    ++ lib.optional withPygments pygments
+> +    ++ lib.optional withMfusepy mfusepy;
+> +
+> +  nativeCheckInputs = with python3Packages; [
+> +    pytestCheckHook
 
-diff --git a/pkgs/by-name/so/sonobus/package.nix b/pkgs/by-name/so/sonobus/package.nix
-index 7ad0b14b6e66..a725be839348 100644
---- a/pkgs/by-name/so/sonobus/package.nix
-+++ b/pkgs/by-name/so/sonobus/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sonobus";
--  version = "1.7.2";
-+  version = "ios_1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "sonosaurus";
-     repo = "sonobus";
-     tag = finalAttrs.version;
--    hash = "sha256-NOdmHFKrV7lb8XbeG5GdLKYZ0c/vcz3fcqYj9JvE+/Q=";
-+    hash = "sha256-kC0VB7dDKJbBmIyENMedGImRQwLqM3mss1VGDStNvGE=";
-     fetchSubmodules = true;
-   };
- 
+This will ended up doing nothing because you have overwritten the `checkPhase`.
