@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yvesf" <yvesf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.lerobot: unbreak tests on darwin
-Date: Sun, 21 Jun 2026 21:49:09 +0000
-Message-ID: <533703.c4763391494@nixpkgs.nixlore.dev>
-In-Reply-To: <533703@nixpkgs.nixlore.dev>
-References: <533703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
+Date: Sun, 21 Jun 2026 22:01:16 +0000
+Message-ID: <533961.c4763418601@nixpkgs.nixlore.dev>
+In-Reply-To: <533961@nixpkgs.nixlore.dev>
+References: <533961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533703#issuecomment-4763391494
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4763418601
+X-GitHub-Login: yvesf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have sandbox on and am confused, marking draft to investigate more later. 😨
-
-I would recommend to just set `__darwinAllowLocalNetworking` and move on. It failing on my system my just be because of conflicting processes.
+@geri1701 please have a look at https://github.com/NixOS/nixpkgs/pull/513691
+My first impression (after having very quick look only) is that this PR reverts these changes.
+My understanding there was that we are waiting for KF6 update in qelectrotech because we don't want KF5 in NixOS. Alternatively, qelectrotech also has a non-Kde Framework build option, which was unfortunely broken when i checked.
