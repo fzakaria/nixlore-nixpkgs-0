@@ -1,35 +1,29 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.buildDunePackage: enable structured attrs and disable dune cache
-Date: Sun, 21 Jun 2026 21:54:04 +0000
-Message-ID: <534051.patch.1406fe92840c@nixpkgs.nixlore.dev>
-In-Reply-To: <534051@nixpkgs.nixlore.dev>
-References: <534051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sddm-astronaut: 0-unstable-2026-05-12 -> 0-unstable-2026-06-17
+Date: Sun, 21 Jun 2026 21:54:22 +0000
+Message-ID: <534048.c4763403042@nixpkgs.nixlore.dev>
+In-Reply-To: <534048@nixpkgs.nixlore.dev>
+References: <534048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051/commits/1406fe92840c74fb52aa6b6b6956d44a0991b76c
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534048#issuecomment-4763403042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/ocaml/dune.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-index cbd1957dc2a8..8e73c4f4e2b6 100644
---- a/pkgs/build-support/ocaml/dune.nix
-+++ b/pkgs/build-support/ocaml/dune.nix
-@@ -42,8 +42,12 @@ lib.extendMkDerivation {
-       {
-         name = "ocaml${ocaml.version}-${pname}-${version}";
- 
-+        __structuredAttrs = true;
-+
-         strictDeps = true;
- 
-+        env.DUNE_CACHE = "disabled";
-+
-         inherit enableParallelBuilding;
-         dontAddStaticConfigureFlags = true;
-         configurePlatforms = [ ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
