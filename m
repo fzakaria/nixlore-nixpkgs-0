@@ -1,50 +1,38 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "Eman Resu" <78693624+quatquatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] lib.cli: performance refactors
-Date: Sun, 21 Jun 2026 20:23:17 +0000
-Message-ID: <534026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lib.cli.toCommandLine: share let variables for a single optionFormat
+Date: Sun, 21 Jun 2026 20:23:18 +0000
+Message-ID: <534026.patch.101fd9ad1536@nixpkgs.nixlore.dev>
+In-Reply-To: <534026@nixpkgs.nixlore.dev>
+References: <534026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534026/commits/101fd9ad153674a222ecccd3410503d8b3877981
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before I recommended someone use this in a project of mine, I wanted to give the file a once-over.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534026
-base-commit: c85bd78ea28b0897049f61ab816f051adc7f1865
+ lib/cli.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/cli.nix b/lib/cli.nix
+index 37f9e270a313..94e54a672a29 100644
+--- a/lib/cli.nix
++++ b/lib/cli.nix
+@@ -421,7 +421,7 @@
+     - `lib.cli.toCommandLineShellGNU`
+   */
+   toCommandLine =
+-    optionFormat: attrs:
++    optionFormat:
+     let
+       handlePair =
+         k: v:
+@@ -458,5 +458,5 @@
+               arg
+             ];
+     in
+-    builtins.concatLists (lib.mapAttrsToList handlePair attrs);
++    attrs: builtins.concatLists (lib.mapAttrsToList handlePair attrs);
+ }
