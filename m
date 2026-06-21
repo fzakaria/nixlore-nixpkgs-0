@@ -1,55 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-pass-cli: 2.1.3 -> 2.1.4
-Date: Sun, 21 Jun 2026 18:38:24 +0000
-Message-ID: <533986.patch.12909097b732@nixpkgs.nixlore.dev>
-In-Reply-To: <533986@nixpkgs.nixlore.dev>
-References: <533986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mariadb: mark insecure
+Date: Sun, 21 Jun 2026 18:39:18 +0000
+Message-ID: <533963.c4762924909@nixpkgs.nixlore.dev>
+In-Reply-To: <533963@nixpkgs.nixlore.dev>
+References: <533963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533986/commits/12909097b7325064a3f3f2b5d7c101f322ca2651
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533963#issuecomment-4762924909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-pass-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proton-pass-cli/package.nix b/pkgs/by-name/pr/proton-pass-cli/package.nix
-index 05acd775adef..078a41a7b8e0 100644
---- a/pkgs/by-name/pr/proton-pass-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-pass-cli/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "proton-pass-cli";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -57,19 +57,19 @@ stdenv.mkDerivation (finalAttrs: {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-aarch64";
--        hash = "sha256-pQihDrFG3w5LVbcAqT8MT7cJlhhcfIAgHwD/oyPLcEM=";
-+        hash = "sha256-i1eb9FLDRtpXNJpecsODnEZuBkF5uTg/SB7vv6imWkQ=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-aarch64";
--        hash = "sha256-90rHOiapg8RfmLzD7kyqiaaiabnuQ60X95iR1sBV8gg=";
-+        hash = "sha256-YNVEVnJjeNgJF94OBdLhAml+4EO35CCjTVXIQ3ztifI=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-macos-x86_64";
--        hash = "sha256-nC1OKcCqCQq972VWlkOCcv4zCYqVRFbg+X9yP1zwqMU=";
-+        hash = "sha256-7g9B06HCYCLj+Zr/byKA7D4PDhxEPCxYZSwm00VtwjU=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://proton.me/download/pass-cli/${finalAttrs.version}/pass-cli-linux-x86_64";
--        hash = "sha256-2/v/4cIHf50o2G6yxgCunbGgBMYE7CZwpA5iT2rpBHo=";
-+        hash = "sha256-jWN6x0PG7TlEfVbJyyijoV+uwhv/yr5EwhG8Pk/qtGA=";
-       };
-     };
-     updateScript = writeShellScript "update-proton-pass-cli" ''
+This needs adjustment for:
+https://github.com/NixOS/nixpkgs/blob/639d639aa2cf117afabf9da9927ee30c7a21cbaa/nixos/release-small.nix#L100
+https://github.com/NixOS/nixpkgs/blob/639d639aa2cf117afabf9da9927ee30c7a21cbaa/pkgs/top-level/release.nix#L128
