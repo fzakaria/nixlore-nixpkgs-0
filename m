@@ -1,15 +1,15 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantus: 0.6.7 -> 0.6.8
-Date: Sun, 21 Jun 2026 10:53:36 +0000
-Message-ID: <533810.merged.1782039216@nixpkgs.nixlore.dev>
-In-Reply-To: <533810@nixpkgs.nixlore.dev>
-References: <533810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.57.0 -> 1.57.1
+Date: Sun, 21 Jun 2026 10:54:29 +0000
+Message-ID: <533791.merged.1782039269@nixpkgs.nixlore.dev>
+In-Reply-To: <533791@nixpkgs.nixlore.dev>
+References: <533791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533791
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77078c60778b9f31b99c209e700f8283ded9ea98.
+Merged into master as 071229ac7cd2580696044c2f6d56d0cb3549ecbc.
