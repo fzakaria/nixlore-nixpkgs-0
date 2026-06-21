@@ -1,60 +1,27 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jack-client: init at 0.5.5
-Date: Sun, 21 Jun 2026 05:04:29 +0000
-Message-ID: <533115.rc3447933903@nixpkgs.nixlore.dev>
-In-Reply-To: <533115.rc3445714600@nixpkgs.nixlore.dev>
-References: <533115@nixpkgs.nixlore.dev> <533115.rc3445714600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
+Date: Sun, 21 Jun 2026 05:24:48 +0000
+Message-ID: <533428.rc3447949595@nixpkgs.nixlore.dev>
+In-Reply-To: <533428.patch.fe3a14252133@nixpkgs.nixlore.dev>
+References: <533428@nixpkgs.nixlore.dev> <533428.patch.fe3a14252133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533115#discussion_r3447933903
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#discussion_r3447949595
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -363,21 +362,27 @@ in
 > [...]
-> +  pname = "jack-client";
-> +  version = "0.5.5";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.7";
-> +
-> +  # Sources are also available here:
-> +  # https://github.com/spatialaudio/jackclient-python/
+> 
+> -          profile incusd ${lib.getExe' config.virtualisation.incus.package "incusd"} flags=(unconfined) {
+> -            userns,
+> -
+> -            include "/var/lib/incus/security/apparmor/cache"
+> -
+> -            # Site-specific additions and overrides. See local/README for details.
+> -            include if exists <local/incusd>
 
-@thunze I added the test hook too. I had to add a dummy JACK server in the check phase so the tests can be performed:
-
-``` nix
-  nativeCheckInputs = [
-    pytestCheckHook
-    jack2 # jackd
-    jack-example-tools # jack_lsp
-  ];
-
-  preCheck = ''
-    export JACK_NO_AUDIO_RESERVATION=1
-    export JACK_PROMISCUOUS_SERVER=1
-    export JACK_DEFAULT_SERVER=nix-build
-
-    cleanup() {
-      if [[ -n "''${jackd_pid:-}" ]]; then
-        kill -- "$jackd_pid" || true
-        wait -- "$jackd_pid" || true
-      fi
-    }
-
-    trap cleanup EXIT
-
-    # Starting a dummy JACK server for the tests
-    jackd --no-realtime -n "$JACK_DEFAULT_SERVER" -d dummy -r 48000 -p 1024 &
-    jackd_pid=$!
-
-    # Wait until JACK server is accepting JACK clients.
-    for i in {0..100}; do
-      if jack_lsp &>/dev/null; then break; fi
-      sleep .1s
-    done
-  '';
-```
+CC @MakiseKurisu : will users be upset if this `local/incusd` include goes away? this code was added in https://github.com/NixOS/nixpkgs/pull/386060, unfortunately i'm not sure how to follow the "See local/README" reference to find those details.
