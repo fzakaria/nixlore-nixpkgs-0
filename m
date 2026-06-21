@@ -1,27 +1,17 @@
-From: "Yoquec" <Yoquec@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smithy-language-server: init at 0.9.0
-Date: Sun, 21 Jun 2026 20:54:29 +0000
-Message-ID: <523679.rc3449050451@nixpkgs.nixlore.dev>
-In-Reply-To: <523679.rc3448497783@nixpkgs.nixlore.dev>
-References: <523679@nixpkgs.nixlore.dev> <523679.rc3448497783@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jun 2026 22:24:57 +0000
+Message-ID: <523679.c4763473640@nixpkgs.nixlore.dev>
+In-Reply-To: <523679@nixpkgs.nixlore.dev>
+References: <523679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#discussion_r3449050451
-X-GitHub-Login: Yoquec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523679#issuecomment-4763473640
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smithy-language-server/package.nix b/pkgs/by-name/sm/smithy-language-server/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    modules = [
-> +      "java.logging"
-> +      "java.naming"
-> +      "java.xml"
-> +      "jdk.crypto.ec"
-> +    ];
-> +    jdk = jre_headless;
-> +  };
+> what's the preference here?
 
-btw, should we update the manual after this PR? Encourage using the standard `jre` for wrapper scripts, or at least, discouraging overriding `jre_minimal` unless strictly necessary?
+I... Don't know. The structuredAttrs ratchet is terribly implemented IMO. I'm inclined to manually override that check, but ask on the development channel on matrix if whoever's responsible for it knows what to do here.
