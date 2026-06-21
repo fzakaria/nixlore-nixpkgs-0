@@ -1,54 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Leon Schoorl" <leon@qbaylogic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar: fix crash reporter
-Date: Sun, 21 Jun 2026 22:50:46 +0000
-Message-ID: <534068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar: fix crash reporter
+Date: Sun, 21 Jun 2026 22:50:47 +0000
+Message-ID: <534068.patch.378022ee108b@nixpkgs.nixlore.dev>
+In-Reply-To: <534068@nixpkgs.nixlore.dev>
+References: <534068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534068/commits/378022ee108b416354e03254065fb9a397e0c3e3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just concluded a three week long crunch, and open github to find a patch just sitting there ready to ship https://github.com/NixOS/nixpkgs/issues/532987#issuecomment-4746133660
-
-@leonschoorl, i set you as author, considering you did all the work :+1: :rocket:
-
-fixes https://github.com/NixOS/nixpkgs/issues/532987
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534068
-base-commit: d31059554b3b7ff6d7aefb75bbed0569d428dc70
+ pkgs/by-name/pu/pulsar/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pu/pulsar/package.nix b/pkgs/by-name/pu/pulsar/package.nix
+index aae58f5cd2ad..63455c752aa4 100644
+--- a/pkgs/by-name/pu/pulsar/package.nix
++++ b/pkgs/by-name/pu/pulsar/package.nix
+@@ -166,6 +166,8 @@ stdenv.mkDerivation (finalAttrs: {
+       $opt/resources/app/ppm/bin/node
+     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+       $opt/resources/app.asar.unpacked/node_modules/symbol-provider-ctags/vendor/ctags-linux
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++      $opt/chrome_crashpad_handler
+ 
+     # Replace the bundled git with the one from nixpkgs
+     dugite=$opt/resources/app.asar.unpacked/node_modules/dugite
