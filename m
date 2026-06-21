@@ -1,15 +1,29 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 4.8.18.0 -> 4.8.19.0
-Date: Sun, 21 Jun 2026 10:20:39 +0000
-Message-ID: <533874.c4761644202@nixpkgs.nixlore.dev>
-In-Reply-To: <533874@nixpkgs.nixlore.dev>
-References: <533874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal: 1.30.4 -> 1.30.5
+Date: Sun, 21 Jun 2026 10:23:16 +0000
+Message-ID: <533854.c4761650114@nixpkgs.nixlore.dev>
+In-Reply-To: <533854@nixpkgs.nixlore.dev>
+References: <533854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533874#issuecomment-4761644202
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533854#issuecomment-4761650114
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@jpds wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
