@@ -1,55 +1,39 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nocturne: add a gdk-pixbuf module
-Date: Sun, 21 Jun 2026 23:15:35 +0000
-Message-ID: <534072.patch.ea043f1ce4a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nocturne: 1.2.2 -> 1.3.0
+Date: Sun, 21 Jun 2026 23:15:36 +0000
+Message-ID: <534072.patch.3fd910f9dafc@nixpkgs.nixlore.dev>
 In-Reply-To: <534072@nixpkgs.nixlore.dev>
 References: <534072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534072/commits/ea043f1ce4a2c6d0f179684c9543a206420a4406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534072/commits/3fd910f9dafcdeaa5ee19e850a60bb83a898829b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94bf14f66474dbb50ea4534e7a7a363f5495ed77)
+(cherry picked from commit 187f1439f795f284db84a2a796c268b66544b67e)
 ---
- pkgs/by-name/no/nocturne/package.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/by-name/no/nocturne/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/no/nocturne/package.nix b/pkgs/by-name/no/nocturne/package.nix
-index b4e28a603185..5bb0c476b0e1 100644
+index 5bb0c476b0e1..da8977cebee9 100644
 --- a/pkgs/by-name/no/nocturne/package.nix
 +++ b/pkgs/by-name/no/nocturne/package.nix
-@@ -21,6 +21,11 @@
-   libsecret,
-   gst_all_1,
-   xdg-user-dirs,
-+  gnome,
-+  librsvg,
-+  webp-pixbuf-loader,
-+  libavif,
-+  libheif,
- }:
+@@ -30,13 +30,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -78,6 +83,19 @@ stdenv.mkDerivation (finalAttrs: {
-     python3Packages.pillow
-   ];
+   pname = "nocturne";
+-  version = "1.2.2";
++  version = "1.3.0";
  
-+  preInstall = ''
-+    export GDK_PIXBUF_MODULE_FILE="${
-+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-+        extraLoaders = [
-+          librsvg
-+          webp-pixbuf-loader
-+          libavif
-+          libheif.lib
-+        ];
-+      }
-+    }"
-+  '';
-+
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
+   src = fetchFromGitHub {
+     owner = "Jeffser";
+     repo = "Nocturne";
+     tag = finalAttrs.version;
+-    hash = "sha256-2UtlOdxXFdWoGeEwb89qI5Xp8FES2I3Eno8DIbhkBhI=";
++    hash = "sha256-z7E4PVSp7HDarnJeQFrJ/HznxUT+b6xTF0QTm5ffvTQ=";
+   };
+ 
+   __structuredAttrs = true;
