@@ -1,27 +1,15 @@
-From: "weriomat" <weriomat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos/netbox: uplift
-Date: Sun, 21 Jun 2026 15:48:10 +0000
-Message-ID: <531455.rc3448674781@nixpkgs.nixlore.dev>
-In-Reply-To: <531455.rc3415819816@nixpkgs.nixlore.dev>
-References: <531455@nixpkgs.nixlore.dev> <531455.rc3415819816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.aws-sam-translator: 1.106.0 -> 1.110.0; python314Packages.chalice: allow on 3.14
+Date: Sun, 21 Jun 2026 17:38:03 +0000
+Message-ID: <531539.merged.1782063483@nixpkgs.nixlore.dev>
+In-Reply-To: <531539@nixpkgs.nixlore.dev>
+References: <531539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3448674781
-X-GitHub-Login: weriomat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531539
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-> @@ -364,59 +642,54 @@ in
-> [...]
-> +                "${cfg.bind}"
-> +                "--pythonpath"
-> +                "${finalPackage}/opt/netbox/netbox"
-> +              ]
-> +              ++ cfg.gunicornArgs
-> +            );
->              PrivateTmp = true;
-> +            RuntimeDirectory = "netbox";
-
-I have missed that. Looks good to me :)
+Merged into staging as 0dc01cb3f721de95c5c078ac1dac50c330419382.
