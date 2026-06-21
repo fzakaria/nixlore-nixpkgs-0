@@ -1,40 +1,40 @@
 From: "Kiran Rubin" <xor@vavakado.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] moarvm: 2026.02 -> 2026.07
-Date: Sun, 21 Jun 2026 13:44:55 +0000
-Message-ID: <533924.patch.0ab85ca2c20a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nqp: 2026.02 -> 2026.07
+Date: Sun, 21 Jun 2026 13:44:56 +0000
+Message-ID: <533924.patch.7dcca9078551@nixpkgs.nixlore.dev>
 In-Reply-To: <533924@nixpkgs.nixlore.dev>
 References: <533924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533924/commits/0ab85ca2c20ad3c21cd0868bdba48e71ea6e036c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533924/commits/7dcca90785516cc01ca0bd0e9b22bf090dfbdf88
 X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
-index 81b9c8be8c33..5839dd9389a7 100644
---- a/pkgs/development/interpreters/rakudo/moarvm.nix
-+++ b/pkgs/development/interpreters/rakudo/moarvm.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
+index 0cb4d508e641..0698070342ba 100644
+--- a/pkgs/development/interpreters/rakudo/nqp.nix
++++ b/pkgs/development/interpreters/rakudo/nqp.nix
+@@ -9,7 +9,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "moarvm";
+   pname = "nqp";
 -  version = "2026.02";
 +  version = "2026.07";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     repo = "MoarVM";
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "nqp";
      tag = finalAttrs.version;
      fetchSubmodules = true;
--    hash = "sha256-vxEtNiQH7XQ3gDlETJsjsSZ2cVJrjFb5TtoNKVB8F0U=";
-+    hash = "sha256-zdmBlDtu5y54iwfXAcx79amfhee+Jw94sIAfdF6rfSk=";
+-    hash = "sha256-zEnUbVLrWCkRq28L6LFc7ryEZS6tFMy8sGnVlDTwkj8=";
++    hash = "sha256-Uw6oOqMKf36iVANC0wjG75ry/L9iNNyvGu3+pOAM+z8=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   configureScript = "${lib.getExe perl} ./Configure.pl";
