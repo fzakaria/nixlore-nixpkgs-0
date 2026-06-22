@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.udtools: 0.2.7 -> 0.2.8; enable tests
+Subject: Re: [PATCH 0/1] python3Packages.stanza: 1.12.2 -> 1.13.0
 Date: Mon, 22 Jun 2026 23:31:52 +0000
-Message-ID: <533186.c4774091352@nixpkgs.nixlore.dev>
-In-Reply-To: <533186@nixpkgs.nixlore.dev>
-References: <533186@nixpkgs.nixlore.dev>
+Message-ID: <533453.c4774091410@nixpkgs.nixlore.dev>
+In-Reply-To: <533453@nixpkgs.nixlore.dev>
+References: <533453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533186#issuecomment-4774091352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533453#issuecomment-4774091410
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
