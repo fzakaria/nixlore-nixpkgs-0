@@ -1,17 +1,17 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] detect-it-easy: 3.10 -> 3.21
-Date: Mon, 22 Jun 2026 12:55:02 +0000
-Message-ID: <533971.r4544215967@nixpkgs.nixlore.dev>
-In-Reply-To: <533971@nixpkgs.nixlore.dev>
-References: <533971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pyotb:_2.1.0_=E2=86=92_2.2.1?=
+Date: Mon, 22 Jun 2026 13:00:13 +0000
+Message-ID: <533755.c4768544705@nixpkgs.nixlore.dev>
+In-Reply-To: <533755@nixpkgs.nixlore.dev>
+References: <533755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533971#pullrequestreview-4544215967
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533755#issuecomment-4768544705
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Ideally if we can just relax the pyotb dependency check for numpy then it should build fine for NumPy version > 2, we probably then don't need to fix it to numpy version to 1.x.x and disable it for python 3.13. However I might be missing some context let me know what you think.
 
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+Done, thanks
