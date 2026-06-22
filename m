@@ -1,17 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openstackclient: create server fails with latest version
-Date: Mon, 22 Jun 2026 11:26:58 +0000
-Message-ID: <532596.c4767765077@nixpkgs.nixlore.dev>
-In-Reply-To: <532596@nixpkgs.nixlore.dev>
-References: <532596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] perlPackages: bulk security updates
+Date: Mon, 22 Jun 2026 12:26:41 +0000
+Message-ID: <533010.r4543979547@nixpkgs.nixlore.dev>
+In-Reply-To: <533010@nixpkgs.nixlore.dev>
+References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532596#issuecomment-4767765077
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010#pullrequestreview-4543979547
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did we not fix that hash already somewhere? I thought so ... but that might have been something else.
+Approved.
 
-I thought the same, but turns out it was for oslo-metrics #528927
+All ikiwiki tests pass, so I'm happy with this update.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>
