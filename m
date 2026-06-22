@@ -1,57 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
-Date: Mon, 22 Jun 2026 15:17:21 +0000
-Message-ID: <534207.c4769868354@nixpkgs.nixlore.dev>
-In-Reply-To: <534207@nixpkgs.nixlore.dev>
-References: <534207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] mailpit: 1.30.0 -> 1.30.1
+Date: Mon, 22 Jun 2026 15:17:32 +0000
+Message-ID: <534275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#issuecomment-4769868354
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534275
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(created by https://github.com/jian-lin/niriga)
+Bot-based backport to `release-25.11`, triggered by a label in #528049.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 534207 --package emacs.pkgs.ghostel`
-Commit: `a820ef46e60e7ecb3d26951cb8f10a07ae9580cf`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- emacs.pkgs.ghostel
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534207 --package emacs.pkgs.ghostel`
-Commit: `a820ef46e60e7ecb3d26951cb8f10a07ae9580cf`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- emacs.pkgs.ghostel
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534207 --package emacs.pkgs.ghostel`
-Commit: `a820ef46e60e7ecb3d26951cb8f10a07ae9580cf`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- emacs.pkgs.ghostel
+GitHub: https://github.com/NixOS/nixpkgs/pull/534275
+base-commit: f89e47451ce6777ce5b94df75551d18e8501bfde
