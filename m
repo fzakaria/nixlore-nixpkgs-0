@@ -1,17 +1,29 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
-Date: Mon, 22 Jun 2026 23:33:13 +0000
-Message-ID: <534195.r4548860504@nixpkgs.nixlore.dev>
-In-Reply-To: <534195@nixpkgs.nixlore.dev>
-References: <534195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motrix-next: 3.9.4 -> 3.9.6
+Date: Mon, 22 Jun 2026 23:33:16 +0000
+Message-ID: <534351.c4774098166@nixpkgs.nixlore.dev>
+In-Reply-To: <534351@nixpkgs.nixlore.dev>
+References: <534351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195#pullrequestreview-4548860504
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534351#issuecomment-4774098166
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ccicnce113424 wants to merge this PR.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: ccicnce113424 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ccicnce113424 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
