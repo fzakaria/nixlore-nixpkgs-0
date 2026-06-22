@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zabenn" <zabenn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-newt: 1.12.4 -> 1.13.0
-Date: Mon, 22 Jun 2026 18:08:08 +0000
-Message-ID: <533360.merged.1782151688@nixpkgs.nixlore.dev>
-In-Reply-To: <533360@nixpkgs.nixlore.dev>
-References: <533360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
+Date: Mon, 22 Jun 2026 18:11:37 +0000
+Message-ID: <533148.c4771385380@nixpkgs.nixlore.dev>
+In-Reply-To: <533148@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533360
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#issuecomment-4771385380
+X-GitHub-Login: zabenn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f1754a409bac8044e0466789ab7b868ea130ba.
+> did [e2ad9c0](https://github.com/NixOS/nixpkgs/pull/533148/commits/e2ad9c010cb98c0d5887753eb8521ab1b188c18f) get in here by mistake?
+
+Yes, thanks for catching it. I haven't used interactive rebase enough times haha
