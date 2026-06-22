@@ -1,49 +1,48 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.woodblock: migrate to pyproject
-Date: Mon, 22 Jun 2026 17:16:33 +0000
-Message-ID: <534317.patch.6a3e0f353b6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.woodblock: modernize
+Date: Mon, 22 Jun 2026 17:16:34 +0000
+Message-ID: <534317.patch.d2be576cc600@nixpkgs.nixlore.dev>
 In-Reply-To: <534317@nixpkgs.nixlore.dev>
 References: <534317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534317/commits/6a3e0f353b6b8200a390b40a57eaacd14782628f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534317/commits/d2be576cc600fc6b3d8f84c9ef37638efe2c0be1
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/woodblock/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/woodblock/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/woodblock/default.nix b/pkgs/development/python-modules/woodblock/default.nix
-index 14e28aff13fb..476f04b1d941 100644
+index 476f04b1d941..3046ca43ea2c 100644
 --- a/pkgs/development/python-modules/woodblock/default.nix
 +++ b/pkgs/development/python-modules/woodblock/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   click,
+@@ -7,14 +7,16 @@
    multimethod,
    numpy,
-@@ -9,14 +10,16 @@
- buildPythonPackage rec {
+ }:
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "woodblock";
    version = "0.1.7";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
-     sha256 = "c0347ece920b7009d94551983a01f42db02920ca8d7b0ff36d24a337e2c937f7";
+-    inherit pname version;
+-    sha256 = "c0347ece920b7009d94551983a01f42db02920ca8d7b0ff36d24a337e2c937f7";
++    inherit (finalAttrs) pname version;
++    hash = "sha256-wDR+zpILcAnZRVGYOgH0LbApIMqNew/zbSSjN+LJN/c=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     click
-     multimethod
-     numpy
+   build-system = [ setuptools ];
+@@ -37,4 +39,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
