@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pulsar: fix crash reporter
-Date: Mon, 22 Jun 2026 21:32:30 +0000
-Message-ID: <534153.merged.1782163950@nixpkgs.nixlore.dev>
-In-Reply-To: <534153@nixpkgs.nixlore.dev>
-References: <534153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.54.0 -> 0.55.0
+Date: Mon, 22 Jun 2026 21:32:40 +0000
+Message-ID: <534271.merged.1782163960@nixpkgs.nixlore.dev>
+In-Reply-To: <534271@nixpkgs.nixlore.dev>
+References: <534271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534153
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534271
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 911f9a10e17d64d1a9048c0406b312d4aba3a000.
+Merged into master as 61e757c1adf65d56ee97e0bc4f4ae5c810ef60c7.
