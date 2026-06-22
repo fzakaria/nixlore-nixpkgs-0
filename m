@@ -1,17 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "3j14" <3j14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: fix Darwin build
-Date: Mon, 22 Jun 2026 11:08:21 +0000
-Message-ID: <533825.c4767624424@nixpkgs.nixlore.dev>
-In-Reply-To: <533825@nixpkgs.nixlore.dev>
-References: <533825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Mon, 22 Jun 2026 11:09:47 +0000
+Message-ID: <533880.rc3451736532@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.rc3450024055@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.rc3450024055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533825#issuecomment-4767624424
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3451736532
+X-GitHub-Login: 3j14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I managed to find some spare time for this and already have a working patch which is simpler and less fragile. Will create a PR later.
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    qt6.qtsvg
+> +  ];
+> +  nativeBuildInputs = [
+> +    qt6.wrapQtAppsHook
+> +    qt6.qtbase
+> +    imagemagick
+> +    cacert
+> +    gitMinimal
 
-Here is the PR: #534207
+Thank you, that was a very good read! I'll implement your suggestions later today.
