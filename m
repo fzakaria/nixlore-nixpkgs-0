@@ -1,29 +1,48 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests: Load root profile in nspawn tests
-Date: Mon, 22 Jun 2026 16:46:11 +0000
-Message-ID: <534299.rc3453966936@nixpkgs.nixlore.dev>
-In-Reply-To: <534299.rc3453884819@nixpkgs.nixlore.dev>
-References: <534299@nixpkgs.nixlore.dev> <534299.rc3453884819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: (linux) 1.2.90.451.gb094aab0 -> 1.2.92.147.g5b8f9367
+Date: Mon, 22 Jun 2026 16:46:51 +0000
+Message-ID: <534310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534299#discussion_r3453966936
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534310
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/container-root-profile.nix b/nixos/tests/container-root-profile.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  testScript = ''
-> +    start_all()
-> +    machine.wait_for_unit("multi-user.target")
-> +    noprofile.wait_for_unit("multi-user.target")
-> +    machine.succeed("hello")
-> +    machine.execute("sleep 3600")
+## Things done
 
-'Twas all in jest, good sir.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-`sleep` has been removed.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534310
+base-commit: 481b09ed41115b17629928a6226cf7d8b3065231
