@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.30.1 -> 1.30.2
-Date: Mon, 22 Jun 2026 19:20:29 +0000
-Message-ID: <534304.c4772139146@nixpkgs.nixlore.dev>
-In-Reply-To: <534304@nixpkgs.nixlore.dev>
-References: <534304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.1 -> 1.30.2
+Date: Mon, 22 Jun 2026 19:20:32 +0000
+Message-ID: <534305.c4772139725@nixpkgs.nixlore.dev>
+In-Reply-To: <534305@nixpkgs.nixlore.dev>
+References: <534305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534304#issuecomment-4772139146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534305#issuecomment-4772139725
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-25.11 branch.
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the release-26.05 branch.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
