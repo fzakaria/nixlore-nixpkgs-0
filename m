@@ -1,15 +1,15 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
-Date: Mon, 22 Jun 2026 17:16:27 +0000
-Message-ID: <530059.c4770946439@nixpkgs.nixlore.dev>
-In-Reply-To: <530059@nixpkgs.nixlore.dev>
-References: <530059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] telegram-desktop: 6.8.2 -> 6.9.3, _64gram: 1.2.2 -> 1.2.5
+Date: Mon, 22 Jun 2026 17:42:18 +0000
+Message-ID: <530553.c4771151609@nixpkgs.nixlore.dev>
+In-Reply-To: <530553@nixpkgs.nixlore.dev>
+References: <530553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#issuecomment-4770946439
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530553#issuecomment-4771151609
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NovaViper CI is failing! You need to lint or something :)
+Merging, I've been using this for days.
