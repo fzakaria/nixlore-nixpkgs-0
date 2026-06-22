@@ -1,15 +1,24 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.267 -> 0.0.271
-Date: Mon, 22 Jun 2026 18:23:24 +0000
-Message-ID: <534324.c4771505321@nixpkgs.nixlore.dev>
-In-Reply-To: <534324@nixpkgs.nixlore.dev>
-References: <534324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] temporal: 1.30.4 -> 1.30.5
+Date: Mon, 22 Jun 2026 18:25:45 +0000
+Message-ID: <534334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534324#issuecomment-4771505321
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534334
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #533854.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534334
+base-commit: 8bfd45505779ea5f6b2e0421ed5dc0a4ce9e652b
