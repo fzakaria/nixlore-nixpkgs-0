@@ -1,45 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/86] python3Packages.starlette: 0.52.1 -> 1.1.0
-Date: Mon, 22 Jun 2026 12:58:59 +0000
-Message-ID: <534248.patch.96f63700bc85@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/86] python3Packages.fastapi: 0.135.3 -> 0.136.3
+Date: Mon, 22 Jun 2026 12:59:00 +0000
+Message-ID: <534248.patch.f8562c72832b@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/96f63700bc8536004e18405ee9326a3e2e46a8cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/f8562c72832be386cec783ba2ab5959668d3af82
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.starlette.io/release-notes/#110
-https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr
-
-Fixes: CVE-2026-48710
-(cherry picked from commit 83ece5c3a1e6340a1d9b9b40db3d5c50e9e05672)
-(cherry picked from commit a416d0dc4ff922c0ba1f72c0d5ed53bef01f4ed7)
+https://github.com/fastapi/fastapi/releases/tag/0.136.0
+https://github.com/fastapi/fastapi/releases/tag/0.136.1
+https://github.com/fastapi/fastapi/releases/tag/0.136.2
+https://github.com/fastapi/fastapi/releases/tag/0.136.3
+(cherry picked from commit b481729faf5004e2da0fa3b932a6f2696b4cc98c)
+(cherry picked from commit bab01dc06d12e17407068fc3ebba0ac81947592b)
 ---
- pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ pkgs/development/python-modules/fastapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 219ce1e8b7a7..e66a5cf7a80d 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 9d5aea8559e5..3e29f81a9da2 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -45,14 +45,14 @@
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.52.1";
-+  version = "1.1.0";
+   pname = "fastapi";
+-  version = "0.135.3";
++  version = "0.136.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "encode";
-     repo = "starlette";
+     owner = "tiangolo";
+     repo = "fastapi";
      tag = version;
--    hash = "sha256-XPAeRnh9a0A1/5VGZzzGQBhlBsih1VR8QmFdkxG5cQE=";
-+    hash = "sha256-9iQXlpA1VDGw1c7X1zJPmJ3Dub46PwqrVIX1+fWOZ7M=";
+-    hash = "sha256-sE5d+MgmP9L+MUosRBsR+KSJkcC9i2EOOtKHq0sXjRM=";
++    hash = "sha256-lfmk8ZveKPukEEfwWq2mKtWmOHAtVzGuE5BsOskDzh0=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ pdm-backend ];
