@@ -1,52 +1,50 @@
-From: "Benedikt Ritter" <beneritter@gmail.com>
+From: "benjaminbugl" <benjaminbugl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jchempaint: 3.4-SNAPSHOT-2025-10-15 -> 3.4-SNAPSHOT-2026-04-24
-Date: Mon, 22 Jun 2026 11:59:00 +0000
-Message-ID: <534230.patch.13ea45c841b0@nixpkgs.nixlore.dev>
-In-Reply-To: <534230@nixpkgs.nixlore.dev>
-References: <534230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix segger jlink update script and update
+Date: Mon, 22 Jun 2026 11:59:14 +0000
+Message-ID: <534231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534230/commits/13ea45c841b0d249283f6a78f6dd9c3f29daae29
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534231
+X-GitHub-Login: benjaminbugl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previously pinned nightly depended on org.openscience.cdk:*:2.12-SNAPSHOT
-artifacts, which are no longer published in the upstream Sonatype snapshots
-repository, so the fetchedMavenDeps fixed-output derivation could no longer
-resolve them and the build failed.
+The update.py script was slightly broken. It could not parse the provided webpage correctly because there was a typo in the text it was searching for. Therefore the version was really far behind. So I fixed the script and updated the version.
 
-The current nightly bumped CDK to the released 2.12 (available on Maven
-Central), so the dependency set is now stable and the build is reproducible.
+## Things done
 
-Assisted-by: Claude Code (Claude Opus 4.8)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/jc/jchempaint/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/jc/jchempaint/package.nix b/pkgs/by-name/jc/jchempaint/package.nix
-index 179f52abcb5b..f3cc48097538 100644
---- a/pkgs/by-name/jc/jchempaint/package.nix
-+++ b/pkgs/by-name/jc/jchempaint/package.nix
-@@ -13,16 +13,16 @@
- 
- maven.buildMavenPackage {
-   pname = "jchempaint";
--  version = "3.4-SNAPSHOT-2025-10-15"; # "3.4-SNAPSHOT" is the version given in the pom.xml
-+  version = "3.4-SNAPSHOT-2026-04-24"; # "3.4-SNAPSHOT" is the version given in the pom.xml
- 
-   src = fetchFromGitHub {
-     owner = "JChemPaint";
-     repo = "jchempaint";
--    rev = "de023b6ddc1a13f5af48fa2acc8a2633c36a30fa";
--    hash = "sha256-1wcJ1qP8yZg1qe4YkpCRGidHUXc1/1eUabR3NoM6kjc=";
-+    rev = "f128d0d15be1bac4d324463f269cf130d2211253";
-+    hash = "sha256-pcHX6PdnD/jkLxAMSV/Ts8VVrK9xy2NWiMVVJ7jTrQc=";
-   };
- 
--  mvnHash = "sha256-AGDyXyEEDMjPHMlbcxninkciZ7V/ALMUS/OkgBnni18=";
-+  mvnHash = "sha256-VpYSTN5u9IhCakak48HhbwnT3FhMpPKlwRZztiNGEIw=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+GitHub: https://github.com/NixOS/nixpkgs/pull/534231
+base-commit: 1b67c7f4a6c7ca5db30b67fbac97b8fa64334a39
