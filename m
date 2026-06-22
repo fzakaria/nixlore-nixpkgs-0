@@ -1,50 +1,33 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeInitrd{,NG}: fix lz4 executable path
-Date: Mon, 22 Jun 2026 09:56:54 +0000
-Message-ID: <534198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeInitrd{,NG}: fix lz4 executable path
+Date: Mon, 22 Jun 2026 09:56:55 +0000
+Message-ID: <534198.patch.c13a446bc056@nixpkgs.nixlore.dev>
+In-Reply-To: <534198@nixpkgs.nixlore.dev>
+References: <534198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534198/commits/c13a446bc0563c622e478996aef5cd7466bf3278
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs.lz4 has "dev" listed first in its outputs, so the substituted executable path didn't exist.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+pkgs.lz4 has "dev" listed first in its outputs, so the substituted
+executable path didn't exist.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534198
-base-commit: 6f7dde8641ad9a1b6c08431bcfe2ea395c3faec0
+ pkgs/build-support/kernel/initrd-compressor-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/kernel/initrd-compressor-meta.nix b/pkgs/build-support/kernel/initrd-compressor-meta.nix
+index 728b9291627f..c09f62a75b7d 100644
+--- a/pkgs/build-support/kernel/initrd-compressor-meta.nix
++++ b/pkgs/build-support/kernel/initrd-compressor-meta.nix
+@@ -29,7 +29,7 @@ rec {
+     extension = ".lzma";
+   };
+   lz4 = {
+-    executable = pkgs: "${pkgs.lz4}/bin/lz4";
++    executable = pkgs: pkgs.lib.getExe pkgs.lz4;
+     defaultArgs = [ "-l" ];
+     extension = ".lz4";
+   };
