@@ -1,27 +1,15 @@
-From: "limeytexan" <limeytexan@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3: 1.0.9 -> 1.1.0
-Date: Mon, 22 Jun 2026 18:18:00 +0000
-Message-ID: <532611.rc3454494047@nixpkgs.nixlore.dev>
-In-Reply-To: <532611.rc3427616603@nixpkgs.nixlore.dev>
-References: <532611@nixpkgs.nixlore.dev> <532611.rc3427616603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folly: fix x86_64-darwin build
+Date: Mon, 22 Jun 2026 19:39:13 +0000
+Message-ID: <532997.c4772300898@nixpkgs.nixlore.dev>
+In-Reply-To: <532997@nixpkgs.nixlore.dev>
+References: <532997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532611#discussion_r3454494047
-X-GitHub-Login: limeytexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532997#issuecomment-4772300898
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/t3/t3/package.nix b/pkgs/by-name/t3/t3/package.nix
-> @@ -8,13 +8,14 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "flox";
->      repo = "t3";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-42T0qQ3zK1jTRU+gcBzEet5rHZ6QuknCbPdbGPNlETI=";
-> +    hash = "sha256-49nmFvyA5HtX0rTqG4vrCdQPo78HMF7wIN4StItShB4=";
-> +    postFetch = "rm -f $out/.flox/env/manifest.lock";
->    };
-
-FTR I discussed with @ysndr and he was able to reproduce the error that I saw when including the lockfile in the `src` FOD. Resolving conversation.
+We’re about to remove `x86_64-darwin` support on `staging`; I don’t think it makes sense for us to carry a non‐upstreamed patch for a platform we already announced we’re dropping this release.
