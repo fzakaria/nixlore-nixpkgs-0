@@ -1,45 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/86] python3Packages.fastapi: 0.135.3 -> 0.136.3
-Date: Mon, 22 Jun 2026 12:59:00 +0000
-Message-ID: <534248.patch.f8562c72832b@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/86] systemd: fix tmpfiles errors when mount is noatime
+Date: Mon, 22 Jun 2026 12:59:01 +0000
+Message-ID: <534248.patch.a7d2d596aff1@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/f8562c72832be386cec783ba2ab5959668d3af82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/a7d2d596aff1c30c3a752c678f1be62f30a59dfa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fastapi/fastapi/releases/tag/0.136.0
-https://github.com/fastapi/fastapi/releases/tag/0.136.1
-https://github.com/fastapi/fastapi/releases/tag/0.136.2
-https://github.com/fastapi/fastapi/releases/tag/0.136.3
-(cherry picked from commit b481729faf5004e2da0fa3b932a6f2696b4cc98c)
-(cherry picked from commit bab01dc06d12e17407068fc3ebba0ac81947592b)
----
- pkgs/development/python-modules/fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fixes #520485
 
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 9d5aea8559e5..3e29f81a9da2 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -45,14 +45,14 @@
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.135.3";
-+  version = "0.136.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tiangolo";
-     repo = "fastapi";
-     tag = version;
--    hash = "sha256-sE5d+MgmP9L+MUosRBsR+KSJkcC9i2EOOtKHq0sXjRM=";
-+    hash = "sha256-lfmk8ZveKPukEEfwWq2mKtWmOHAtVzGuE5BsOskDzh0=";
-   };
- 
-   build-system = [ pdm-backend ];
+(cherry picked from commit d28f57cdff13598302f9cbebf024a02530893d03)
+(cherry picked from commit 6c3ff740324716f92fba901032bd2511dd9af7f5)
+---
+ pkgs/os-specific/linux/systemd/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index f0fb666cd8de..1ca295d5b138 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -5,6 +5,7 @@
+   pkgsCross,
+   testers,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPackages,
+   makeBinaryWrapper,
+   ninja,
+@@ -237,6 +238,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0003-add-rootprefix-to-lookup-dir-paths.patch
+     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
+     ./0005-core-don-t-taint-on-unmerged-usr.patch
++
++    # TODO: remove the following patch when systemd v261 is released.
++    # see upstream PR: https://github.com/systemd/systemd/pull/41232
++    (fetchpatch {
++      url = "https://github.com/systemd/systemd/commit/df45055942330fcd2b77389e449905e7f6ca34ec.patch";
++      hash = "sha256-PDh4mP9rYGCglp25346nExU2v6P0WYPfLZgu+YwzZ9c=";
++    })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
