@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min: 0.45.0 -> 0.48.1
-Date: Mon, 22 Jun 2026 05:31:52 +0000
-Message-ID: <534145.c4765212702@nixpkgs.nixlore.dev>
-In-Reply-To: <534145@nixpkgs.nixlore.dev>
-References: <534145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: inherit meta from ha-mcp
+Date: Mon, 22 Jun 2026 05:33:19 +0000
+Message-ID: <534099.r4541366720@nixpkgs.nixlore.dev>
+In-Reply-To: <534099@nixpkgs.nixlore.dev>
+References: <534099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534145#issuecomment-4765212702
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534099#pullrequestreview-4541366720
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Prince213, have you sent the author an email? If not I intend to.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
