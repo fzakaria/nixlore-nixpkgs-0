@@ -1,19 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jchempaint: 3.4-SNAPSHOT-2025-10-15 -> 3.4-SNAPSHOT-2026-04-24
-Date: Mon, 22 Jun 2026 14:31:53 +0000
-Message-ID: <534230.r4545068626@nixpkgs.nixlore.dev>
-In-Reply-To: <534230@nixpkgs.nixlore.dev>
-References: <534230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Date: Mon, 22 Jun 2026 14:32:02 +0000
+Message-ID: <534254.c4769409151@nixpkgs.nixlore.dev>
+In-Reply-To: <534254@nixpkgs.nixlore.dev>
+References: <534254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534230#pullrequestreview-4545068626
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254#issuecomment-4769409151
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+well reasonable :)
 
-Seems to work. Only tested some basic things.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I use mariadb so never thought about that :D
