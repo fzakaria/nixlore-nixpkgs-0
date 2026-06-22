@@ -1,34 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 13:14:07 +0000
-Message-ID: <534075.rc3452470442@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 13:16:00 +0000
+Message-ID: <534075.rc3452483479@nixpkgs.nixlore.dev>
 In-Reply-To: <534075.patch.aade615d9246@nixpkgs.nixlore.dev>
 References: <534075@nixpkgs.nixlore.dev> <534075.patch.aade615d9246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452470442
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452483479
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-> @@ -30,6 +32,13 @@
+> @@ -202,13 +214,20 @@ stdenv.mkDerivation (
 > [...]
->    lua = if lib.meta.availableOn stdenv.hostPlatform luajit then luajit else lua5_1;
-> +  treeSitterForNeovim =
-> +    if wasmSupport then
-> +      tree-sitter.override {
-> +        wasmSupport = true;
-> +      }
-> +    else
-> +      tree-sitter;
+> -      sed -i src/nvim/po/CMakeLists.txt \
+> -        -e "s|\$<TARGET_FILE:nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
+> -    '';
+> +    postPatch =
+> +      lib.optionalString wasmSupport ''
+> +        substituteInPlace src/nvim/CMakeLists.txt \
+> +          --replace-fail \
+> +            'find_package(Wasmtime 36.0.6 EXACT REQUIRED)' \
 
-quibble: why not:
-
-
-```suggestion
-  treeSitterForNeovim = tree-sitter.override {
-    inherit wasmSupport;
-  };
-```
+I am not knowledgeable in the area but I have a hinch that this could be very version-aware, can we override wasm to be the neovim version instead ?
