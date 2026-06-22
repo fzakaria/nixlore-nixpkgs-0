@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.11.4 -> 0.11.12
-Date: Mon, 22 Jun 2026 02:04:28 +0000
-Message-ID: <534050.r4540671297@nixpkgs.nixlore.dev>
-In-Reply-To: <534050@nixpkgs.nixlore.dev>
-References: <534050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] mdbook: 0.5.2 -> 0.5.3
+Date: Mon, 22 Jun 2026 02:17:37 +0000
+Message-ID: <534037.closed.1782094657@nixpkgs.nixlore.dev>
+In-Reply-To: <534037@nixpkgs.nixlore.dev>
+References: <534037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534050#pullrequestreview-4540671297
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Closed without merging.
