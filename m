@@ -1,19 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 6.0.3 -> 7.2.0
-Date: Mon, 22 Jun 2026 07:24:55 +0000
-Message-ID: <531318.r4541929677@nixpkgs.nixlore.dev>
-In-Reply-To: <531318@nixpkgs.nixlore.dev>
-References: <531318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: fix missing preview
+Date: Mon, 22 Jun 2026 07:25:13 +0000
+Message-ID: <531346.c4765885606@nixpkgs.nixlore.dev>
+In-Reply-To: <531346@nixpkgs.nixlore.dev>
+References: <531346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531318#pullrequestreview-4541929677
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531346#issuecomment-4765885606
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Is there a reason to merge this over updating the package to [v2.4.0](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v2.4.0)
 
-No. It seems a breaking change that some people complain about: https://central.owncloud.org/t/desktop-app-upgraded-to-7-1-and-your-owncloud-server-account-stopped-working-heres-how-to-go-back-to-6-x/94694
+Yes, the reason was because v2.4.0 was not out yet. I agree we should just update to it.
 
-⚠️ Please don't merge until further investigation. ⚠️
+Even if this does not get merged, great work @iynaix.
