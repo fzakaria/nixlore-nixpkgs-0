@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zabenn" <zabenn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yargy: migrate to pyproject
-Date: Mon, 22 Jun 2026 21:57:01 +0000
-Message-ID: <533516.merged.1782165421@nixpkgs.nixlore.dev>
-In-Reply-To: <533516@nixpkgs.nixlore.dev>
-References: <533516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
+Date: Mon, 22 Jun 2026 22:15:55 +0000
+Message-ID: <533148.rc3455764846@nixpkgs.nixlore.dev>
+In-Reply-To: <533148.rc3442845221@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev> <533148.rc3442845221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533516
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3455764846
+X-GitHub-Login: zabenn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b39e3d8a6cf6022678e2058f5ab4500baccb7fc.
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -400,10 +408,15 @@ let
+> [...]
+> -        preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -          export HOME=$(mktemp -d)
+> -        '';
+> +        # Godot 4.7+ with system HarfBuzz needs explicit raster linkage,
+> +        # and darwin needs $HOME/.cache/clang/ModuleCache.
+> +        preBuild =
+> +          lib.optionalString (!withBuiltins && lib.versionAtLeast version "4.7") ''
+> +            export NIX_LDFLAGS="$NIX_LDFLAGS -lharfbuzz-raster"
+
+https://github.com/godotengine/godot/issues/120559
