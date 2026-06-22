@@ -1,76 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/86] bzip2: patch CVE-2026-42250
-Date: Mon, 22 Jun 2026 12:59:28 +0000
-Message-ID: <534248.patch.e40d42cbb7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/86] libgcrypt: 1.11.2 -> 1.12.2
+Date: Mon, 22 Jun 2026 12:59:29 +0000
+Message-ID: <534248.patch.15c74e4f1ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/e40d42cbb7d42823e752693d1e951da7f234fe26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/15c74e4f1eccd9cd6fcfc6d58ae83aca761557c4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a7b6fa34c1c4955920c50349475f41c2581981b8)
-(cherry picked from commit 2f092df439722bc95d790d0a2c734e637ff08006)
----
- pkgs/tools/compression/bzip2/default.nix      |  3 ++
- .../bzip2/patches/CVE-2026-42250.patch        | 34 +++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch
+1.12.0: https://dev.gnupg.org/T7643, https://lists.gnupg.org/pipermail/gnupg-announce/2026q1/000502.html
+1.12.1: https://dev.gnupg.org/T8067
+1.12.2: https://dev.gnupg.org/T8114, https://lists.gnupg.org/pipermail/gnupg-announce/2026q2/000503.html
 
-diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
-index de15b36aef1c..11d964fd2f06 100644
---- a/pkgs/tools/compression/bzip2/default.nix
-+++ b/pkgs/tools/compression/bzip2/default.nix
-@@ -30,6 +30,9 @@ stdenv.mkDerivation (
-     patchFlags = [ "-p0" ];
+(cherry picked from commit 5131deab4ec023f576cd4e6b0519c282dab8206d)
+(cherry picked from commit 3cfb42b48e77a9ae29b846f9146402dc47692ced)
+---
+ pkgs/by-name/li/libgcrypt/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 9317da7494fd..08fa5886de73 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -17,11 +17,11 @@ assert enableCapabilities -> stdenv.hostPlatform.isLinux;
  
-     patches = [
-+      # https://sourceware.org/cgit/bzip2/patch/?id=35d122a3df8b0cc4082a4d89fdc6ee99f375fe67
-+      ./patches/CVE-2026-42250.patch
-+
-       ./patches/bzip2-1.0.6.2-autoconfiscated.patch
-     ];
-     # Fix up hardcoded version from the above patch, e.g. seen in bzip2.pc or libbz2.so.1.0.N
-diff --git a/pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch b/pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch
-new file mode 100644
-index 000000000000..db16326cdeb7
---- /dev/null
-+++ b/pkgs/tools/compression/bzip2/patches/CVE-2026-42250.patch
-@@ -0,0 +1,34 @@
-+From 35d122a3df8b0cc4082a4d89fdc6ee99f375fe67 Mon Sep 17 00:00:00 2001
-+From: Mark Wielaard <mark@klomp.org>
-+Date: Thu, 28 May 2026 16:15:45 +0200
-+Subject: bzip2recover: Make sure to not process more than
-+ BZ_MAX_HANDLED_BLOCKS
-+
-+There is an off-by-one in the check before calling tooManyBlocks. This
-+causes the scanning loop to run one more time and cause a possible
-+read or write one past the global bStart, bEnd, rbStart and rbEnd
-+buffers. There are no known exploits of this issue and you will need
-+to compile with something like gcc -fsanitize=address (ASAN
-+AddressSanitizer) to observe the faulty read/write.
-+
-+This has been assigned CVE-2026-42250.
-+---
-+ bzip2recover.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git bzip2recover.c bzip2recover.c
-+index a8131e0..4b1c219 100644
-+--- bzip2recover.c
-++++ bzip2recover.c
-+@@ -402,7 +402,7 @@ Int32 main ( Int32 argc, Char** argv )
-+             rbEnd[rbCtr] = bEnd[currBlock];
-+             rbCtr++;
-+          }
-+-         if (currBlock >= BZ_MAX_HANDLED_BLOCKS)
-++         if (currBlock >= BZ_MAX_HANDLED_BLOCKS - 1)
-+             tooManyBlocks(BZ_MAX_HANDLED_BLOCKS);
-+          currBlock++;
-+ 
-+-- 
-+cgit 
-+
+ stdenv.mkDerivation rec {
+   pname = "libgcrypt";
+-  version = "1.11.2";
++  version = "1.12.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgcrypt/${pname}-${version}.tar.bz2";
+-    hash = "sha256-a6Wd0ZInDowdIt20GgfZXc28Hw+wLQPEtUsjWBQzCqw=";
++    hash = "sha256-fOM8JJIiGgQ2+WqFACFenz49y1/SanV81BXnqEO6vV4=";
+   };
+ 
+   outputs = [
+@@ -73,17 +73,6 @@ stdenv.mkDerivation rec {
+   postConfigure = ''
+     sed -i configure \
+         -e 's/NOEXECSTACK_FLAGS=$/NOEXECSTACK_FLAGS="-Wa,--noexecstack"/'
+-  ''
+-  # The cipher/simd-common-riscv.h wasn't added to the release tarball, please remove this hack on next version update
+-  # https://dev.gnupg.org/T7647
+-  + lib.optionalString stdenv.hostPlatform.isRiscV ''
+-    cp ${
+-      fetchurl {
+-        url = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=blob_plain;f=cipher/simd-common-riscv.h;h=8381000f9ac148c60a6963a1d9ec14a3fee1c576;hb=81ce5321b1b79bde6dfdc3c164efb40c13cf656b";
+-        hash = "sha256-Toe15YLAOYULnLc2fGMMv/xzs/q1t3LsyiqtL7imc+8=";
+-        name = "simd-common-riscv.h";
+-      }
+-    } cipher/simd-common-riscv.h
+   '';
+ 
+   enableParallelBuilding = true;
