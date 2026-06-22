@@ -1,22 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: gcc is in closure
-Date: Tue, 02 Jun 2026 18:27:25 +0000
-Message-ID: <480383.c4605834258@nixpkgs.nixlore.dev>
-In-Reply-To: <480383@nixpkgs.nixlore.dev>
-References: <480383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
+Date: Mon, 22 Jun 2026 05:52:43 +0000
+Message-ID: <480094.c4765308876@nixpkgs.nixlore.dev>
+In-Reply-To: <480094@nixpkgs.nixlore.dev>
+References: <480094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480383#issuecomment-4605834258
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480094#issuecomment-4765308876
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of current master (973d9e68535b86ef67bc82e31a0b86d648844fa8), `diffoscope` seems to have `gcc` in its closure through:
-- fpc
-- ghc
-- rpm
-- R
-
-But it is true that `diffoscopeMinimal` only has `gcc` in its closure through `rpm`.
-More precisely, out of `997.71 MiB` of  `diffoscopeMinimal`'s closure,  `473.05 MiB` are referenced exclusively by `rpm`, which, among other things, depends on `systemd` and `gcc`.
+Superceeded by https://github.com/NixOS/nixpkgs/pull/534150.
