@@ -1,71 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "findus" <findus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.web-cache: migrate to pyproject
-Date: Mon, 22 Jun 2026 16:14:15 +0000
-Message-ID: <534291.c4770431451@nixpkgs.nixlore.dev>
-In-Reply-To: <534291@nixpkgs.nixlore.dev>
-References: <534291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshd: PasswordAuthentication documented Match clause edge case
+Date: Mon, 22 Jun 2026 16:15:04 +0000
+Message-ID: <534296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534291#issuecomment-4770431451
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534296
+X-GitHub-Login: findus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Just a small documentation adjustment to warn users that want to use password authentication in a match clause, as described here: https://github.com/NixOS/nixpkgs/issues/12867
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 534291`
-Commit: [`382e0db1ee76d680490ae723b69d4d98dbfc1563`](https://github.com/NixOS/nixpkgs/commit/382e0db1ee76d680490ae723b69d4d98dbfc1563) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/382e0db1ee76d680490ae723b69d4d98dbfc1563..pull/534291/head))
-Merge: [`6530990dc98f25d98b7c9cee58754d37ee35763f`](https://github.com/NixOS/nixpkgs/commit/6530990dc98f25d98b7c9cee58754d37ee35763f)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27966400612
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.web-cache
-- python313Packages.web-cache.dist
-- python314Packages.web-cache
-- python314Packages.web-cache.dist
-- sacad
-- sacad.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.web-cache
-- python313Packages.web-cache.dist
-- python314Packages.web-cache
-- python314Packages.web-cache.dist
-- sacad
-- sacad.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.web-cache
-- python313Packages.web-cache.dist
-- python314Packages.web-cache
-- python314Packages.web-cache.dist
-- sacad
-- sacad.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.web-cache
-- python313Packages.web-cache.dist
-- python314Packages.web-cache
-- python314Packages.web-cache.dist
-- sacad
-- sacad.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/534296
+base-commit: 81e392d09ad8bd5dfd5ea4b5334ffbcc92592210
