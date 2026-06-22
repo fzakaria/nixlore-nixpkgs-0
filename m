@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.30.1 -> 1.30.2
-Date: Mon, 22 Jun 2026 16:50:44 +0000
-Message-ID: <534304.c4770739387@nixpkgs.nixlore.dev>
-In-Reply-To: <534304@nixpkgs.nixlore.dev>
-References: <534304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.1 -> 1.30.2
+Date: Mon, 22 Jun 2026 16:50:45 +0000
+Message-ID: <534305.c4770739446@nixpkgs.nixlore.dev>
+In-Reply-To: <534305@nixpkgs.nixlore.dev>
+References: <534305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534304#issuecomment-4770739387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534305#issuecomment-4770739446
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Command: `nixpkgs-review pr 534304 -a mailpit.passthru.tests`
-Commit: [`614a8502406a77eeb7eb170da5a6bc7f298dd0df`](https://github.com/NixOS/nixpkgs/commit/614a8502406a77eeb7eb170da5a6bc7f298dd0df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/614a8502406a77eeb7eb170da5a6bc7f298dd0df..pull/534304/head))
-Merge: [`140eb6adc18185ff879f16b6ace6e935eecd6807`](https://github.com/NixOS/nixpkgs/commit/140eb6adc18185ff879f16b6ace6e935eecd6807)
+Command: `nixpkgs-review pr 534305 -a mailpit.passthru.tests`
+Commit: [`2b65d7539a0014f0d826e57fcbd5c0d1921efc53`](https://github.com/NixOS/nixpkgs/commit/2b65d7539a0014f0d826e57fcbd5c0d1921efc53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b65d7539a0014f0d826e57fcbd5c0d1921efc53..pull/534305/head))
+Merge: [`55629213202c7e2c979a48b0f6a6a2f9c8ca65dc`](https://github.com/NixOS/nixpkgs/commit/55629213202c7e2c979a48b0f6a6a2f9c8ca65dc)
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27968339438/attempts/1
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27968370956/attempts/1
 
 ---
 ### `x86_64-linux`
