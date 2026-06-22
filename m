@@ -1,77 +1,79 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale-gui: 1.92.3 -> 1.98.5
-Date: Mon, 22 Jun 2026 16:17:40 +0000
-Message-ID: <534297.patch.f077693004c9@nixpkgs.nixlore.dev>
-In-Reply-To: <534297@nixpkgs.nixlore.dev>
-References: <534297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wavedrom: migrate to pyproject
+Date: Mon, 22 Jun 2026 16:18:34 +0000
+Message-ID: <534292.c4770470735@nixpkgs.nixlore.dev>
+In-Reply-To: <534292@nixpkgs.nixlore.dev>
+References: <534292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534297/commits/f077693004c97f1b0d3cb1d7edc0bf885cec5125
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534292#issuecomment-4770470735
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tailscale-gui/package.nix | 28 ++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ta/tailscale-gui/package.nix b/pkgs/by-name/ta/tailscale-gui/package.nix
-index 214d6a6d3137..2bdeb434acbc 100644
---- a/pkgs/by-name/ta/tailscale-gui/package.nix
-+++ b/pkgs/by-name/ta/tailscale-gui/package.nix
-@@ -5,15 +5,20 @@
-   xar,
-   cpio,
-   pbzx,
-+  writeShellApplication,
-+  cacert,
-+  curl,
-+  jq,
-+  common-updater-scripts,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tailscale-gui";
--  version = "1.92.3";
-+  version = "1.98.5";
- 
-   src = fetchurl {
-     url = "https://pkgs.tailscale.com/stable/Tailscale-${finalAttrs.version}-macos.pkg";
--    hash = "sha256-K5tJHyFhqnxV4KHzr7YOHRoH33vk+dq+EVWyUo88nuI=";
-+    hash = "sha256-r7e8aKNWaX1psI0a3sohTUv8xmUv8oebH/ndjeHLoVA=";
-   };
- 
-   dontUnpack = true;
-@@ -39,13 +44,30 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "tailscale-gui-update-script";
-+    runtimeInputs = [
-+      cacert
-+      curl
-+      jq
-+      common-updater-scripts
-+    ];
-+    text = ''
-+      version=$(curl --silent "https://pkgs.tailscale.com/stable/?mode=json&os=darwin" | jq -r '.MacZipsVersion')
-+      update-source-version tailscale-gui "$version"
-+    '';
-+  });
-+
-   meta = {
-     description = "Tailscale GUI client for macOS";
-     homepage = "https://tailscale.com";
-     changelog = "https://tailscale.com/changelog#client";
-     license = lib.licenses.unfree;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ anish ];
-+    maintainers = with lib.maintainers; [
-+      anish
-+      Br1ght0ne
-+    ];
-     platforms = lib.platforms.darwin;
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 534292`
+Commit: [`9c498c29608fd8588f5674985e5f979d42bb604a`](https://github.com/NixOS/nixpkgs/commit/9c498c29608fd8588f5674985e5f979d42bb604a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c498c29608fd8588f5674985e5f979d42bb604a..pull/534292/head))
+Merge: [`9fcccb336413511e3f54672a6ee9d23a0609fb68`](https://github.com/NixOS/nixpkgs/commit/9fcccb336413511e3f54672a6ee9d23a0609fb68)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27966555541
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.sphinxcontrib-wavedrom
+- python313Packages.sphinxcontrib-wavedrom.dist
+- python313Packages.wavedrom
+- python313Packages.wavedrom.dist
+- python314Packages.sphinxcontrib-wavedrom
+- python314Packages.sphinxcontrib-wavedrom.dist
+- python314Packages.wavedrom
+- python314Packages.wavedrom.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.sphinxcontrib-wavedrom
+- python313Packages.sphinxcontrib-wavedrom.dist
+- python313Packages.wavedrom
+- python313Packages.wavedrom.dist
+- python314Packages.sphinxcontrib-wavedrom
+- python314Packages.sphinxcontrib-wavedrom.dist
+- python314Packages.wavedrom
+- python314Packages.wavedrom.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.sphinxcontrib-wavedrom
+- python313Packages.sphinxcontrib-wavedrom.dist
+- python313Packages.wavedrom
+- python313Packages.wavedrom.dist
+- python314Packages.sphinxcontrib-wavedrom
+- python314Packages.sphinxcontrib-wavedrom.dist
+- python314Packages.wavedrom
+- python314Packages.wavedrom.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.sphinxcontrib-wavedrom
+- python313Packages.sphinxcontrib-wavedrom.dist
+- python313Packages.wavedrom
+- python313Packages.wavedrom.dist
+- python314Packages.sphinxcontrib-wavedrom
+- python314Packages.sphinxcontrib-wavedrom.dist
+- python314Packages.wavedrom
+- python314Packages.wavedrom.dist
