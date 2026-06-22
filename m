@@ -1,27 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
-Date: Mon, 22 Jun 2026 08:29:35 +0000
-Message-ID: <533880.rc3450783342@nixpkgs.nixlore.dev>
-In-Reply-To: <533880.rc3450024055@nixpkgs.nixlore.dev>
-References: <533880@nixpkgs.nixlore.dev> <533880.rc3450024055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rdme: 1.5.1 -> 2.0.0
+Date: Mon, 22 Jun 2026 08:34:37 +0000
+Message-ID: <533833.merged.1782117277@nixpkgs.nixlore.dev>
+In-Reply-To: <533833@nixpkgs.nixlore.dev>
+References: <533833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3450783342
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    qt6.qtsvg
-> +  ];
-> +  nativeBuildInputs = [
-> +    qt6.wrapQtAppsHook
-> +    qt6.qtbase
-> +    imagemagick
-> +    cacert
-> +    gitMinimal
-
-Yes, exactly (not on the system `PATH`, but wrapping the build product with an extra `PATH` entry).
+Merged into master as 9eed253ef7ce4ea07567f0db37356d56d9e01c18.
