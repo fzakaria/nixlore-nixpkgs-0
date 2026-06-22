@@ -1,24 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
-Date: Mon, 22 Jun 2026 16:41:56 +0000
-Message-ID: <534307.rc3453943748@nixpkgs.nixlore.dev>
-In-Reply-To: <534307.patch.77e9387bcc48@nixpkgs.nixlore.dev>
-References: <534307@nixpkgs.nixlore.dev> <534307.patch.77e9387bcc48@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 16:43:00 +0000
+Message-ID: <534307.r4546222042@nixpkgs.nixlore.dev>
+In-Reply-To: <534307@nixpkgs.nixlore.dev>
+References: <534307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#discussion_r3453943748
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#pullrequestreview-4546222042
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-> @@ -153,7 +153,9 @@ in
->  
->        extraOptions = mkOption {
->          type = types.lines;
-> -        default = "";
-> +        default = ''
-> +          !include /etc/nix/provision.conf
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Happy to bikeshed on a name here.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
