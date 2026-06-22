@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] halloy: 2026.7.1 -> 2026.7.2
-Date: Mon, 22 Jun 2026 03:17:51 +0000
-Message-ID: <534114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halloy: 2026.7.1 -> 2026.7.2
+Date: Mon, 22 Jun 2026 03:17:52 +0000
+Message-ID: <534114.patch.3f17a9749bbe@nixpkgs.nixlore.dev>
+In-Reply-To: <534114@nixpkgs.nixlore.dev>
+References: <534114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534114/commits/3f17a9749bbe092e4757017771d5f85f6e49b04a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #530021.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/squidowl/halloy/blob/2026.7.2/CHANGELOG.md
+(cherry picked from commit 1e48be37a045651d3e2e06ed63534490c7ea8e3d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534114
-base-commit: cbdd7e11a344cb596774f966f3bee4526c45215a
+ pkgs/by-name/ha/halloy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ha/halloy/package.nix b/pkgs/by-name/ha/halloy/package.nix
+index 3ac327c34c34..801d6b1cf473 100644
+--- a/pkgs/by-name/ha/halloy/package.nix
++++ b/pkgs/by-name/ha/halloy/package.nix
+@@ -21,16 +21,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "halloy";
+-  version = "2026.7.1";
++  version = "2026.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "squidowl";
+     repo = "halloy";
+     tag = finalAttrs.version;
+-    hash = "sha256-AFDx4gmYWUMcvpJi+/2xd0s4gAygwss2XrmCFsd6uKs=";
++    hash = "sha256-+qFHwlwRxVN4W9DG+gY5N6um+JARD+3EiLlsD7R9Tpc=";
+   };
+ 
+-  cargoHash = "sha256-hrYWF5WNhLqKMFJJlir7tumxNZqgGm+gK+RI1iDPatM=";
++  cargoHash = "sha256-/nFtOJXpusIlc7orGv013qzad8fdfQr32c8DAlccHIA=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
