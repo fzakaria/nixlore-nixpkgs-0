@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/86] libaec: 1.1.6 -> 1.1.7
-Date: Mon, 22 Jun 2026 12:59:04 +0000
-Message-ID: <534248.patch.8b70ffa9d004@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/86] e2fsprogs: 1.47.3 -> 1.47.4
+Date: Mon, 22 Jun 2026 12:59:05 +0000
+Message-ID: <534248.patch.f4dff6b5f92f@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/8b70ffa9d004dc1bfc8fda5719a380fc7d21243d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/f4dff6b5f92f72ed287a272ddbd3b10a81c0ca6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a792a71bfd22611ad167767298bee9244d5c339)
-(cherry picked from commit 8d7f1c326fedc792e8e3cb12345f1cba1625537f)
+Changelog: https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.4
+(cherry picked from commit ec681ffc8f0d1277b5f5a19ad844c5a7d3fda2b1)
+(cherry picked from commit 4940e8201b0b1a632f629256a28637d89764f39f)
 ---
- pkgs/by-name/li/libaec/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/e2/e2fsprogs/package.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/li/libaec/package.nix b/pkgs/by-name/li/libaec/package.nix
-index c9824823b669..3b7b1768c93b 100644
---- a/pkgs/by-name/li/libaec/package.nix
-+++ b/pkgs/by-name/li/libaec/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
+index ceb394b1c433..970ea64682c5 100644
+--- a/pkgs/by-name/e2/e2fsprogs/package.nix
++++ b/pkgs/by-name/e2/e2fsprogs/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   buildPackages,
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   libuuid,
+   gettext,
+@@ -20,25 +19,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libaec";
--  version = "1.1.6";
-+  version = "1.1.7";
+ stdenv.mkDerivation rec {
+   pname = "e2fsprogs";
+-  version = "1.47.3";
++  version = "1.47.4";
  
-   src = fetchFromGitHub {
-     owner = "Deutsches-Klimarechenzentrum";
-     repo = "libaec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cxDP+JNwokxgzH9hO2zw+rIcz8XG7E8ujbAbWpgUEW8=";
-+    hash = "sha256-aBm+CXCq7sdJb6Qq9sNuTzNj0nRwTJI20HsqUg1Qi/8=";
+   __structuredAttrs = true;
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/tytso/e2fsprogs/v${version}/e2fsprogs-${version}.tar.xz";
+-    hash = "sha256-hX5u+AD+qiu0V4+8gQIUvl08iLBy6lPFOEczqWVzcyk=";
++    hash = "sha256-/VvziMvb4Aaj07MY2YOylIOCRArMhah/Hn0QhlPo2ws=";
    };
  
-   nativeBuildInputs = [
+-  patches = [
+-    # Upstream patch that fixes musl build (and probably others).
+-    # Should be included in next release after 1.47.3.
+-    (fetchpatch {
+-      name = "stdio-portability.patch";
+-      url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=f79abd8554e600eacc2a7c864a8332b670c9e262";
+-      hash = "sha256-zZ7zmSMTwGyS3X3b/D/mVG0bV2ul5xtY5DJx9YUvQO8=";
+-    })
+-  ];
+-
+   # fuse2fs adds 14mb of dependencies
+   outputs = [
+     "bin"
