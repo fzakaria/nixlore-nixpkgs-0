@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "selfuryon" <selfuryon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 8.0.4033.46 -> 8.0.4033.50
-Date: Mon, 22 Jun 2026 11:03:37 +0000
-Message-ID: <534214.patch.a691fe2b1d67@nixpkgs.nixlore.dev>
-In-Reply-To: <534214@nixpkgs.nixlore.dev>
-References: <534214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl: 0.12.3 -> 0.12.4
+Date: Mon, 22 Jun 2026 11:04:00 +0000
+Message-ID: <534155.rc3451704879@nixpkgs.nixlore.dev>
+In-Reply-To: <534155.patch.22b2a5912313@nixpkgs.nixlore.dev>
+References: <534155@nixpkgs.nixlore.dev> <534155.patch.22b2a5912313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534214/commits/a691fe2b1d672c3011ab9e28c335ecc6ff40df22
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534155#discussion_r3451704879
+X-GitHub-Login: selfuryon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index c6f5afcebf4f..de2af51620bc 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -67,7 +67,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "8.0.4033.46";
-+  version = "8.0.4033.50";
- 
-   suffix =
-     {
-@@ -80,8 +80,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-Eq6dH65FY8u0OyeoqiCjx+c37Vt//CTVm245OMzxbdk=";
--        x86_64-linux = "sha256-1rvqwRIRHbGo5vYCIeDFYdOQVMW8K2mshoju75H46qE=";
-+        aarch64-linux = "sha256-5n5+DY03lRDKLWX/WPX17Wg7IeTl4MDKEWOZEYHaPDE=";
-+        x86_64-linux = "sha256-IVytlw5NzxV1TwLHeX81AgWEHHVzksVC3a0S/WuWEaA=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Without that change I can't pass the check, in a new version `kcl` requires to use `run` command
+```suggestion
+    $out/bin/kcl run <(echo 'hello = "KCL"') | grep "hello: KCL"
+```
