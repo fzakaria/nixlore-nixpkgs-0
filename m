@@ -1,15 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.loro: 1.10.3 -> 1.13.1
-Date: Mon, 22 Jun 2026 03:14:35 +0000
-Message-ID: <533055.merged.1782098075@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 03:15:36 +0000
+Message-ID: <533055.c4764387929@nixpkgs.nixlore.dev>
 In-Reply-To: <533055@nixpkgs.nixlore.dev>
 References: <533055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533055
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533055#issuecomment-4764387929
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79af4d5fc1c41bf8571af9a5e7e18462fbc363ab.
+Successfully created backport PR for `release-26.05`:
+- #534112
