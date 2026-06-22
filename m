@@ -1,67 +1,29 @@
-From: "Pasquale Di Maria" <pk93@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kate-code: init at 0-unstable-2026-03-07
-Date: Mon, 22 Jun 2026 22:07:07 +0000
-Message-ID: <534405.patch.4a17b56d8e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <534405@nixpkgs.nixlore.dev>
-References: <534405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.54.0 -> 0.55.0
+Date: Mon, 22 Jun 2026 22:14:27 +0000
+Message-ID: <534389.c4773547142@nixpkgs.nixlore.dev>
+In-Reply-To: <534389@nixpkgs.nixlore.dev>
+References: <534389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534405/commits/4a17b56d8e6e8ca9901ca80e589433586b921122
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534389#issuecomment-4773547142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kate-code/package.nix | 42 +++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ka/kate-code/package.nix
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/ka/kate-code/package.nix b/pkgs/by-name/ka/kate-code/package.nix
-new file mode 100644
-index 000000000000..b27cf4c91f04
---- /dev/null
-+++ b/pkgs/by-name/ka/kate-code/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kdePackages,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "kate-code";
-+  version = "0-unstable-2026-03-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "undefinedopcode";
-+    repo = "kate-code";
-+    rev = "e422f681e205d24ff69d75acf28fad2f7c3d6a9a";
-+    hash = "sha256-pxQN47GrqRpGjS2TPCtWmjCMqhJ3qlODuEln17aLkvA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kdePackages.ktexteditor
-+    kdePackages.ki18n
-+    kdePackages.kcoreaddons
-+    kdePackages.qtwebengine
-+    kdePackages.kpty
-+    kdePackages.kxmlgui
-+  ];
-+
-+  meta = {
-+    description = "A Claude Code plugin for the Kate Editor leveraging Zed Industries claude-code-acp";
-+    homepage = "https://github.com/undefinedopcode/kate-code";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pasqui23 ];
-+    mainProgram = "kate-code";
-+    platforms = lib.platforms.all;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
