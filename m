@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint: 10.4.1 -> 10.5.0
-Date: Mon, 22 Jun 2026 22:01:29 +0000
-Message-ID: <532517.c4773464343@nixpkgs.nixlore.dev>
-In-Reply-To: <532517@nixpkgs.nixlore.dev>
-References: <532517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.17.4 -> 0.19.13
+Date: Mon, 22 Jun 2026 22:06:53 +0000
+Message-ID: <532384.c4773499994@nixpkgs.nixlore.dev>
+In-Reply-To: <532384@nixpkgs.nixlore.dev>
+References: <532384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532517#issuecomment-4773464343
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532384#issuecomment-4773499994
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 532517`
-Commit: `64a461278c048c4a1f0247e8a71742ea4133e219`
+Command: `nixpkgs-review pr 532384`
+Commit: `172333a57c1ab567774e5b9fcf6d56b6fc1baa63`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- eslint
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eslint
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- eslint
+- nak
