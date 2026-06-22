@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-rdme: 1.5.1 -> 2.0.0
-Date: Mon, 22 Jun 2026 08:28:54 +0000
-Message-ID: <533833.c4766362963@nixpkgs.nixlore.dev>
-In-Reply-To: <533833@nixpkgs.nixlore.dev>
-References: <533833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Mon, 22 Jun 2026 08:29:35 +0000
+Message-ID: <533880.rc3450783342@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.rc3450024055@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.rc3450024055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533833#issuecomment-4766362963
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3450783342
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chrjabs wants to merge this PR.
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    qt6.qtsvg
+> +  ];
+> +  nativeBuildInputs = [
+> +    qt6.wrapQtAppsHook
+> +    qt6.qtbase
+> +    imagemagick
+> +    cacert
+> +    gitMinimal
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: chrjabs is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Yes, exactly (not on the system `PATH`, but wrapping the build product with an extra `PATH` entry).
