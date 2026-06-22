@@ -1,40 +1,17 @@
-From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fontconfig: Fix cross building
-Date: Mon, 22 Jun 2026 18:50:52 +0000
-Message-ID: <534344.patch.ce5d29c0b708@nixpkgs.nixlore.dev>
-In-Reply-To: <534344@nixpkgs.nixlore.dev>
-References: <534344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
+Date: Mon, 22 Jun 2026 18:51:47 +0000
+Message-ID: <534339.c4771805744@nixpkgs.nixlore.dev>
+In-Reply-To: <534339@nixpkgs.nixlore.dev>
+References: <534339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534344/commits/ce5d29c0b708cfa69eeb63c625e419c54f2f7281
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#issuecomment-4771805744
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fontconfig autotools build attempts to check for va_copy with a
-test program. This doesn't work cross, but we can hardcode the result.
+This isn't really the right place for such a fixup. autopatchelf is about patching pre-built binaries (elf files from github releases and such), and telling it where to find libraries in the nix store. Not about fixing up all binaries to be independent of store dir location. 
 
-It may be best to use meson in the future.
----
- pkgs/development/libraries/fontconfig/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 9e4c1fb36057..515e31901db1 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -67,11 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "--with-arch=${stdenv.hostPlatform.parsed.cpu.name}"
-+    "ac_cv_va_copy=C99"
-   ];
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   installFlags = [
-     # Don't try to write to /var/cache/fontconfig at install time.
+Such a change like this should either be its own hook, or part of the patchelf fixup hook.
