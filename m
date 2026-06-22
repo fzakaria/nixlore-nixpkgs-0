@@ -1,80 +1,82 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgrok: 1.5.0 -> 1.7.0
-Date: Mon, 22 Jun 2026 06:20:40 +0000
-Message-ID: <534156.patch.ad97c22f57c9@nixpkgs.nixlore.dev>
-In-Reply-To: <534156@nixpkgs.nixlore.dev>
-References: <534156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kvrocks: 2.15.0 -> 2.16.0
+Date: Mon, 22 Jun 2026 06:22:19 +0000
+Message-ID: <534139.c4765480739@nixpkgs.nixlore.dev>
+In-Reply-To: <534139@nixpkgs.nixlore.dev>
+References: <534139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534156/commits/ad97c22f57c97a9e86f9ce608e0dac25e0ed7dc2
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534139#issuecomment-4765480739
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgrok/package.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pg/pgrok/package.nix b/pkgs/by-name/pg/pgrok/package.nix
-index 231fbb265f68..7a8bef55ef44 100644
---- a/pkgs/by-name/pg/pgrok/package.nix
-+++ b/pkgs/by-name/pg/pgrok/package.nix
-@@ -11,12 +11,12 @@
- 
- let
-   pname = "pgrok";
--  version = "1.5.0";
-+  version = "1.7.0";
-   src = fetchFromGitHub {
-     owner = "pgrok";
-     repo = "pgrok";
-     tag = "v${version}";
--    hash = "sha256-arPFccclBie3XOBt0q6UC96fPaPc7NmgQDMsd2H2bhI=";
-+    hash = "sha256-uMHeVxAGmAEIOfCK9SEFsL7GZZIUNMYdoV8XeHjXmWc=";
-   };
- in
- 
-@@ -34,6 +34,18 @@ buildGoModule {
-     pnpm_9
-   ];
- 
-+  postPatch = ''
-+    # Rename directories to avoid binary naming conflicts (both would be named "cli")
-+    mv pgrok/cli pgrok/pgrok
-+    mv pgrokd/cli pgrokd/pgrokd
-+
-+    # Update references in Go code and web app package.json to match renamed directory
-+    substituteInPlace pgrokd/pgrokd/main.go \
-+      --replace-fail "github.com/pgrok/pgrok/pgrokd/cli/internal/web" "github.com/pgrok/pgrok/pgrokd/pgrokd/internal/web"
-+    substituteInPlace pgrokd/web/package.json \
-+      --replace-fail "../cli/internal/web/dist" "../pgrokd/internal/web/dist"
-+  '';
-+
-   env.pnpmDeps = fetchPnpmDeps {
-     inherit
-       pname
-@@ -42,10 +54,10 @@ buildGoModule {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-D8UZoN0ZnjB8CXQiHmBZwBEt57XGb5SDLg61xxSqNus=";
-+    hash = "sha256-O3bDxnxeRO20FsRNpgXfz4UweYJmeU6zgrrPJ05fgWo=";
-   };
- 
--  vendorHash = "sha256-ob8s1jYL2+JGaqjCsM10jgirPiEyTY4U3IVVlHVdoGQ=";
-+  vendorHash = "sha256-fhyyyXHUJsIWiCZbqtLZZRuIG9hb0LAkSo7lKW0i8Sk";
- 
-   ldflags = [
-     "-s"
-@@ -66,10 +78,6 @@ buildGoModule {
-     pnpm run build
- 
-     popd
--
--    # rename packages due to naming conflict
--    mv pgrok/cli/ pgrok/pgrok/
--    mv pgrokd/cli/ pgrokd/pgrokd/
-   '';
- 
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 534139`
+Commit: [`f6526ce18135eb0afa2e84d60bd2ccc908d77949`](https://github.com/NixOS/nixpkgs/commit/f6526ce18135eb0afa2e84d60bd2ccc908d77949) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6526ce18135eb0afa2e84d60bd2ccc908d77949..pull/534139/head))
+Merge: [`3b0a3cab21fbf0fa9ad0177ff36095ff7d1ac3d3`](https://github.com/NixOS/nixpkgs/commit/3b0a3cab21fbf0fa9ad0177ff36095ff7d1ac3d3)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/27932986324/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/0av03rd8gzaab5bi5qkhf64g2a4fdzgc-prometheus-kvrocks-exporter-1.0.9 \
+  /nix/store/fz86kf8bzc8j3n9yaddn6yfcxyia4w46-kvrocks-2.16.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/yjdmwv1fws8rjmx1ibpxs7f836jccrvz-kvrocks-2.16.0 \
+  /nix/store/jgsc40p5bzf64agrl04pn0n56lsm1017-prometheus-kvrocks-exporter-1.0.9
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/y8ymdy17r85z7dha6q84kvdbj18rb4an-prometheus-kvrocks-exporter-1.0.9 \
+  /nix/store/xjjxjlb1zjd21gsass7vc55d11qilkc8-kvrocks-2.16.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kvrocks
+- prometheus-kvrocks-exporter
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- kvrocks
+- prometheus-kvrocks-exporter
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- kvrocks
+- prometheus-kvrocks-exporter
