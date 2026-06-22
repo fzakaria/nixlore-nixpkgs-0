@@ -1,71 +1,29 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: 0.20.1 -> 0.20.2
-Date: Mon, 22 Jun 2026 13:23:16 +0000
-Message-ID: <534252.patch.8aac9be20f04@nixpkgs.nixlore.dev>
-In-Reply-To: <534252@nixpkgs.nixlore.dev>
-References: <534252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
+Date: Mon, 22 Jun 2026 13:23:40 +0000
+Message-ID: <534075.rc3452534237@nixpkgs.nixlore.dev>
+In-Reply-To: <534075.rc3452483479@nixpkgs.nixlore.dev>
+References: <534075@nixpkgs.nixlore.dev> <534075.rc3452483479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534252/commits/8aac9be20f0471255d85d3d64c3d6c4f482796ec
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452534237
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.20.2
----
- pkgs/by-name/el/element-call/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+> @@ -202,13 +214,20 @@ stdenv.mkDerivation (
+> [...]
+> -      sed -i src/nvim/po/CMakeLists.txt \
+> -        -e "s|\$<TARGET_FILE:nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
+> -    '';
+> +    postPatch =
+> +      lib.optionalString wasmSupport ''
+> +        substituteInPlace src/nvim/CMakeLists.txt \
+> +          --replace-fail \
+> +            'find_package(Wasmtime 36.0.6 EXACT REQUIRED)' \
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 1eb2861f3c5b..8ae64d5d77ac 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -16,20 +16,20 @@ let
-   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
-   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
-     pname = "matrix-js-sdk";
--    version = "41.7.0-rc.3";
-+    version = "41.8.0-rc.0";
- 
-     src = fetchFromGitHub {
-       owner = "matrix-org";
-       repo = "matrix-js-sdk";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-KD+AbMGVAaGEU5h2JB5JyQtwG0SYejdADjJ7TrxqVrY=";
-+      hash = "sha256-1e6nWeHNAhVynxv2R7GY5NRCBN0BriRjA3zLK0D5O9g=";
-     };
- 
-     pnpmDeps = fetchPnpmDeps {
-       inherit (finalAttrs) pname version src;
-       inherit pnpm;
-       fetcherVersion = 4;
--      hash = "sha256-mWtzWAV/lyaCZEIiGmOLUkhwwMouNAWoYJWL7Srr/bM=";
-+      hash = "sha256-Me76t/wl4HtmbQ+FzUNLEpOM6aYbzTl68tuDSEh+Hq4=";
-     };
- 
-     nativeBuildInputs = [
-@@ -58,20 +58,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.20.1";
-+  version = "0.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g71b0GVpe181iNum5i6z1bTAbCykyoYUy300Ebeds1Q=";
-+    hash = "sha256-paUcZhjcLbJOpQOR8gRpGe0LzSaKtWsTzE1svzQaVZY=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-K+ccoUDNYdmeVyVSYLP1UsvdsAgD1aH80HIubZY4Mf8=";
-+    hash = "sha256-JOpKxtElmNKepx3W+1LIolcrYrevsCEq7+Aoh0kwZEw=";
-   };
- 
-   inherit matrix-js-sdk;
+https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3449293662 
+
+Just going to be around for this version would rather not keep our 36 on a version with CVE's atm. I didn't add an inline comment about it just because it will fail to apply on the next neovim version bump and then get removed there. I can add a comment if it makes it easier though for the next person to know it can just be ripped out.
