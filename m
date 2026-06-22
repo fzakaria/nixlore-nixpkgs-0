@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stripe: 15.2.0 -> 15.2.1
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 2.1.0 -> 2.1.3
 Date: Mon, 22 Jun 2026 19:46:39 +0000
-Message-ID: <533380.merged.1782157599@nixpkgs.nixlore.dev>
-In-Reply-To: <533380@nixpkgs.nixlore.dev>
-References: <533380@nixpkgs.nixlore.dev>
+Message-ID: <533389.merged.1782157599@nixpkgs.nixlore.dev>
+In-Reply-To: <533389@nixpkgs.nixlore.dev>
+References: <533389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533389
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb0527039d9d9532f356580a04ba0b0c3530bb02.
+Merged into master as 22bec5878bf029909f49e47e3dfc6de9df7b8e8d.
