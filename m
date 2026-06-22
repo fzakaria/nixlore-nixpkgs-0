@@ -1,61 +1,19 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfding: 1.8.0 -> 1.9.0
-Date: Mon, 22 Jun 2026 07:10:54 +0000
-Message-ID: <534165.patch.c41121df426d@nixpkgs.nixlore.dev>
-In-Reply-To: <534165@nixpkgs.nixlore.dev>
-References: <534165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] TMP: staging-next experiment - DO NOT MERGE, ever
+Date: Mon, 22 Jun 2026 07:10:59 +0000
+Message-ID: <534162.r4541839644@nixpkgs.nixlore.dev>
+In-Reply-To: <534162@nixpkgs.nixlore.dev>
+References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534165/commits/c41121df426d389447529131f731042ab62b5cc0
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162#pullrequestreview-4541839644
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mrmn2/PdfDing/releases/tag/v1.9.0
+Changes requested.
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
----
- pkgs/by-name/pd/pdfding/frontend.nix | 1 -
- pkgs/by-name/pd/pdfding/package.nix  | 5 ++---
- 2 files changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/pd/pdfding/frontend.nix b/pkgs/by-name/pd/pdfding/frontend.nix
-index 63ef34ace23c..2f561bf59dd6 100644
---- a/pkgs/by-name/pd/pdfding/frontend.nix
-+++ b/pkgs/by-name/pd/pdfding/frontend.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   fetchNpmDeps,
-   fetchzip,
--  fetchFromGitHub,
-   npmHooks,
- 
-   tailwindcss_4,
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index 8529f23bd20e..76dbeefde5a5 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -12,12 +12,12 @@ let
- in
- python.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "pdfding";
--  version = "1.8.0";
-+  version = "1.9.0";
-   src = fetchFromGitHub {
-     owner = "mrmn2";
-     repo = "PdfDing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ITOsKABToGMJDdCiWH3+nTuuTW5ZuMXcQYv0QyMb19I=";
-+    hash = "sha256-r3hO92iriQ/0KDl+D/0j5RoneTTCDmt8m4e7ugzyOPs=";
-   };
-   pyproject = true;
- 
-@@ -132,7 +132,6 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-   '';
- 
-   pythonRelaxDeps = [
--    "django-allauth"
-     "gunicorn"
-     "huey"
-     "nh3"
+The PR's base branch is set to `release-26.05`, but this PR causes 19640 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
