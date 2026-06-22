@@ -1,84 +1,54 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xmldiff: 2.7.0 -> 3.0
-Date: Mon, 22 Jun 2026 08:54:58 +0000
-Message-ID: <534177.c4766555202@nixpkgs.nixlore.dev>
-In-Reply-To: <534177@nixpkgs.nixlore.dev>
-References: <534177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mistral-vibe: 2.16.1 -> 2.17.1
+Date: Mon, 22 Jun 2026 08:59:45 +0000
+Message-ID: <534184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534177#issuecomment-4766555202
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534184
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 534177`
-Commit: `e66aaa55c5dfae759d2e96036d7608c50086a5ca`
+Diff: https://github.com/mistralai/mistral-vibe/compare/v2.16.1...v2.17.1
+Changelog: https://github.com/mistralai/mistral-vibe/blob/v2.17.1/CHANGELOG.md
+
+cc @shikanime @mana-byte
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- checkov
-
-  :white_check_mark: 54 packages built:
-
-- adscan
-- atomic-operator
-- cyclonedx-python
-- evil-winrm-py
-- fira-math
-- fontbakery (python313Packages.fontbakery)
-- jetbrains-mono
-- knowsmore
-- netexec
-- pip-audit
-- pixel-code
-- python313Packages.babelfont
-- python313Packages.bumpfontversion
-- python313Packages.collidoscope
-- python313Packages.cyclonedx-python-lib
-- python313Packages.diffenator2
-- python313Packages.fontfeatures
-- python313Packages.fontmake
-- python313Packages.foundrytools
-- python313Packages.gftools
-- python313Packages.glyphsets
-- python313Packages.glyphslib
-- python313Packages.glyphtools
-- python313Packages.notobuilder
-- python313Packages.psrpcore
-- python313Packages.py-serializable
-- python313Packages.pypsrp
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-files
-- python313Packages.skytemple-ssb-debugger
-- python313Packages.sphinxcontrib-wavedrom
-- python313Packages.ufo-extractor
-- python313Packages.ufomerge
-- python313Packages.wavedrom
-- python313Packages.xmldiff
-- python314Packages.bumpfontversion
-- python314Packages.cyclonedx-python-lib
-- python314Packages.diffenator2
-- python314Packages.fontmake
-- python314Packages.glyphsets
-- python314Packages.glyphslib
-- python314Packages.glyphtools
-- python314Packages.psrpcore
-- python314Packages.py-serializable
-- python314Packages.pypsrp
-- python314Packages.skytemple-dtef
-- python314Packages.skytemple-files
-- python314Packages.skytemple-ssb-debugger
-- python314Packages.sphinxcontrib-wavedrom
-- python314Packages.wavedrom
-- python314Packages.xmldiff
-- skytemple
-- smc-chilanka
-- smc-manjari
+GitHub: https://github.com/NixOS/nixpkgs/pull/534184
+base-commit: b3c092d3c36d91e2f61f3dfb39a159f180a56659
