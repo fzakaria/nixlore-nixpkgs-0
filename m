@@ -1,31 +1,17 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
-Date: Mon, 22 Jun 2026 12:31:51 +0000
-Message-ID: <533439.rc3452199387@nixpkgs.nixlore.dev>
-In-Reply-To: <533439.patch.692ed3eced94@nixpkgs.nixlore.dev>
-References: <533439@nixpkgs.nixlore.dev> <533439.patch.692ed3eced94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
+Date: Mon, 22 Jun 2026 12:32:15 +0000
+Message-ID: <533148.c4768307370@nixpkgs.nixlore.dev>
+In-Reply-To: <533148@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#discussion_r3452199387
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#issuecomment-4768307370
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-> @@ -137,10 +137,18 @@ let
-> [...]
-> -      ${pkgs.libcap.out}/bin/setcap "cap_setpcap,${capabilities}" "$wrapperDir/${program}"
-> +      ${lib.optionalString (!config.boot.isNspawnContainer) ''
-> +        # Set desired capabilities on the file plus cap_setpcap so
-> +        # the wrapper program can elevate the capabilities set on
-> +        # its file into the Ambient set.
-> +        ${pkgs.libcap.out}/bin/setcap "cap_setpcap,${capabilities}" "$wrapperDir/${program}"
-> +      ''}
-> +      # Inside a systemd-nspawn test container the build sandbox's user namespace
+[38f98ff](https://github.com/NixOS/nixpkgs/pull/533148/commits/38f98ff2a48aac37f1e21e6e0a4b1b260c4c206e) should have a standard style commit message
 
-```suggestion
-      # Inside a systemd-nspawn container the build sandbox's user namespace
-```
-
-Theoretically this is not limited to tests, but to any case where there is an nspawn container running in the sandbox.
+[99e3cec](https://github.com/NixOS/nixpkgs/pull/533148/commits/99e3cecf81300896870fc0dbd86196413c7c4421) should be squashed into the parent
