@@ -1,15 +1,17 @@
-From: "flashonfire" <flashonfire@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] python3Packages.mypy: fix cross compilation
-Date: Sun, 21 Jun 2026 22:54:40 +0000
-Message-ID: <530139.c4763541944@nixpkgs.nixlore.dev>
-In-Reply-To: <530139@nixpkgs.nixlore.dev>
-References: <530139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
+Date: Mon, 22 Jun 2026 06:25:22 +0000
+Message-ID: <530405.c4765499706@nixpkgs.nixlore.dev>
+In-Reply-To: <530405@nixpkgs.nixlore.dev>
+References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530139#issuecomment-4763541944
-X-GitHub-Login: flashonfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#issuecomment-4765499706
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @onny since you added the backport tag to the original pr :)
+> @sheepforce all good? If so, can you give an approval pls?
+
+I will have a look in the afternoon 😇
