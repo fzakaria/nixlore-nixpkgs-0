@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.6.10 -> 2026.6.17
-Date: Mon, 22 Jun 2026 08:15:05 +0000
-Message-ID: <534123.c4766257935@nixpkgs.nixlore.dev>
-In-Reply-To: <534123@nixpkgs.nixlore.dev>
-References: <534123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfding: 1.8.0 -> 1.9.0
+Date: Mon, 22 Jun 2026 08:19:09 +0000
+Message-ID: <534165.merged.1782116349@nixpkgs.nixlore.dev>
+In-Reply-To: <534165@nixpkgs.nixlore.dev>
+References: <534165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534123#issuecomment-4766257935
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534165
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- @NixOS/nixpkgs-merge-bot merge
+Merged into master as d9e7a53a44cece59d503a24a64563a414ffc6e1e.
