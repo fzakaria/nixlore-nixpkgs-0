@@ -1,26 +1,34 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 13:48:46 +0000
-Message-ID: <534075.rc3452707158@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.rc3452493359@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.rc3452493359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.24.1 -> 1.24.2
+Date: Mon, 22 Jun 2026 13:51:03 +0000
+Message-ID: <534121.c4769006396@nixpkgs.nixlore.dev>
+In-Reply-To: <534121@nixpkgs.nixlore.dev>
+References: <534121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452707158
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534121#issuecomment-4769006396
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-> @@ -196,6 +221,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # test result: FAILED. 120 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
->    doCheck = false;
->  
-> +  # CMake builds libtree-sitter with wasm support; cargo still builds the CLI.
-> +  ${if wasmSupport then "configurePhase" else null} = ''
-> +    cmakeConfigurePhase
-> +    cd ..
-> +  '';
+## `nixpkgs-review` result
 
-Wondering if i should add an inline comment since it came up by a couple people in review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534121`
+Commit: `2523e8c86d141289f62589e8513f7900e5f97fc1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- changie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- changie
