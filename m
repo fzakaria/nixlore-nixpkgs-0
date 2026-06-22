@@ -1,37 +1,52 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 13:17:36 +0000
-Message-ID: <534075.rc3452493359@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.patch.a4ad2cc8d6fe@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.patch.a4ad2cc8d6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.slowapi: backport starlette 1.0 compat
+Date: Mon, 22 Jun 2026 13:18:11 +0000
+Message-ID: <534251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452493359
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534251
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-> @@ -196,6 +221,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # test result: FAILED. 120 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
->    doCheck = false;
->  
-> +  # CMake builds libtree-sitter with wasm support; cargo still builds the CLI.
-> +  ${if wasmSupport then "configurePhase" else null} = ''
-> +    cmakeConfigurePhase
-> +    cd ..
-> +  '';
+Fixes slowapi with new starlette and therefore frigate.
 
-issue: missing pre/post hooks.
+(cherry picked from commit 3385604a842cf64eb946c2e4e224a26575865e47)
 
-```suggestion
-  ${if wasmSupport then "configurePhase" else null} = ''
-    runHook preConfigure
-    
-    cmakeConfigurePhase
-    cd ..
-    
-    runHook postConfigure
-  '';
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534251
+base-commit: b834173e7deaae44ee8124b99da972154f79d7c0
