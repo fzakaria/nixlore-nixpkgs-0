@@ -1,13 +1,13 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltex-ls-plus: 18.6.1 -> 18.7.0
-Date: Mon, 22 Jun 2026 07:46:00 +0000
-Message-ID: <534170.c4766028520@nixpkgs.nixlore.dev>
-In-Reply-To: <534170@nixpkgs.nixlore.dev>
-References: <534170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.55 -> 0.0.56
+Date: Mon, 22 Jun 2026 07:46:05 +0000
+Message-ID: <534167.c4766029086@nixpkgs.nixlore.dev>
+In-Reply-To: <534167@nixpkgs.nixlore.dev>
+References: <534167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534170#issuecomment-4766028520
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534167#issuecomment-4766029086
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 534170`
-Commit: `1a247910d693f2bb6e9f4bfcfba96be9c0769e05`
+Command: `nixpkgs-review pr 534167`
+Commit: `3b6289388b5f382ef5a84d2149896385e1fd7d93`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- ltex-ls-plus
+- sandbox-runtime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
