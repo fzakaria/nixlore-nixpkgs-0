@@ -1,76 +1,92 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/86] rustPlatform.fetchCargoVendor: de-duplicate git sources by selector
-Date: Mon, 22 Jun 2026 12:59:43 +0000
-Message-ID: <534248.patch.7b8f0d2c39d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 79/86] freetype: add patches for four vulnerabilities from project zero
+Date: Mon, 22 Jun 2026 12:59:44 +0000
+Message-ID: <534248.patch.cd50997cecd9@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/7b8f0d2c39d3ebe39e044576e6cf80e392648a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/cd50997cecd9082dc6ba715231b9e6cc68df1139
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 100e23324c871a3b9210bd50c59d4f22e6cc452c)
-(cherry picked from commit 28fe7e5b4d263e339b52c304e1aa34a3e06b1cef)
----
- .../rust/fetch-cargo-vendor-util.py           | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+- https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1419 /
+  https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1420
+- https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1421
+- https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1423
+- https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1425
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index 5dc789c93ad9..825f07b175ee 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -292,6 +292,7 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
-     lockfile_version = get_lockfile_version(cargo_lock_toml)
+(cherry picked from commit a06fb593b6facc51ec4348cfb4f105536e319739)
+(cherry picked from commit ff252bdb2913aa7a371e51f665cded93345ecb7c)
+---
+ pkgs/by-name/fr/freetype/package.nix | 48 ++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+
+diff --git a/pkgs/by-name/fr/freetype/package.nix b/pkgs/by-name/fr/freetype/package.nix
+index 1eb213ab71f1..2f5f6ccef0a8 100644
+--- a/pkgs/by-name/fr/freetype/package.nix
++++ b/pkgs/by-name/fr/freetype/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   buildPackages,
+   pkgsHostHost,
+   pkg-config,
+@@ -69,6 +70,53 @@ stdenv.mkDerivation (finalAttrs: {
  
-     source_to_ind: dict[str, str] = {}
-+    selector_to_ind: dict[tuple, str] = {}
-     source_config = {}
-     next_registry_ind = 0
-     next_git_ind = 0
-@@ -327,24 +328,35 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
-             continue
+   patches = [
+     ./enable-table-validation.patch
++
++    # https://project-zero.issues.chromium.org/issues/505355061
++    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1419
++    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1420
++    (fetchpatch {
++      name = "truetype-shz-limit-heap-buffer-overflow-part1.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/1803559c4ee407d0bcbf2a67dbe96690cee869d2.patch";
++      hash = "sha256-zxtJ2pJz8pNofgYrJ6c8/eZqRvxTotanF2IdU9ckpM4=";
++    })
++    (fetchpatch {
++      name = "truetype-shz-limit-heap-buffer-overflow-part2.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/7d600a022e1d813e85a8c94ffd395f6135872267.patch";
++      hash = "sha256-aHE11C9Cr23D2lqNmTVUDA5E07xxUm+AcYdWJG9zLFs=";
++    })
++
++    # https://project-zero.issues.chromium.org/issues/505357209
++    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1421
++    (fetchpatch {
++      name = "truetype-iup-integer-overflow.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/7974be74d8b5a2fbf99aa88f0461d1f80af51cee.patch";
++      hash = "sha256-b5Px0ALsnC5K1+601YioAjCLkLVXNnvTIZ1aQtCeNoQ=";
++    })
++
++    # https://project-zero.issues.chromium.org/issues/506902245
++    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1423
++    # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/428
++    (fetchpatch {
++      name = "truetype-variation-handling-signednes-mismatch.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/0d45c7f1911bc6db0bf072eea0c8cdccd77bc6b3.patch";
++      hash = "sha256-bw/9O86sZQa+vwdgx2MTqxWi6vjMcRTyC42ba9CaZ3I=";
++    })
++
++    # prerequisite for the below to apply, since this changes formatting of
++    # affected code.
++    (fetchpatch {
++      name = "ftobjs-formatting.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/590b77014bd920d0bdf64c039fddbce89a288b83.patch";
++      hash = "sha256-govOzLBzQMAjSKABVFryDnSn2by2f/W9BgGG3o+qSuE=";
++    })
++
++    # https://project-zero.issues.chromium.org/issues/507321912
++    # https://gitlab.freedesktop.org/freetype/freetype/-/work_items/1425
++    (fetchpatch {
++      name = "sub-byte-bitmaps-heap-buffer-over-read.patch";
++      url = "https://gitlab.freedesktop.org/freetype/freetype/-/commit/cbe12767ea73d1006edc75fcd61c0b0d2a88f34e.patch";
++      hash = "sha256-jMeqY9uX7Ryfdd8icGDT4kEKl6aGRWafSN8GzOhGW7g=";
++    })
+   ]
+   ++ lib.optional useEncumberedCode ./enable-subpixel-rendering.patch;
  
-         if source.startswith("git+"):
--            ind = f"git-{next_git_ind}"
--            next_git_ind += 1
-             source_info = parse_git_source(source, lockfile_version)
-             selector = make_git_source_selector(source_info)
-+            selector_key = (source_info["url"], source_info["type"], source_info["value"])
-+            if selector_key in selector_to_ind:
-+                ind = selector_to_ind[selector_key]
-+            else:
-+                ind = f"git-{next_git_ind}"
-+                next_git_ind += 1
-+                selector_to_ind[selector_key] = ind
-+                add_source_replacement(
-+                    orig_key=f"original-source-{ind}",
-+                    orig_selector=selector,
-+                    vendored_key=f"vendored-source-{ind}",
-+                    vendored_dir=f"@vendor@/source-{ind}"
-+                )
-         elif source.startswith("registry+") or source.startswith("sparse+"):
-             ind = f"registry-{next_registry_ind}"
-             next_registry_ind += 1
-             selector = make_registry_source_selector(source)
-+            add_source_replacement(
-+                orig_key=f"original-source-{ind}",
-+                orig_selector=selector,
-+                vendored_key=f"vendored-source-{ind}",
-+                vendored_dir=f"@vendor@/source-{ind}"
-+            )
-         else:
-             raise Exception(f"Can't process source: {source}.")
- 
-         source_to_ind[source] = ind
--        add_source_replacement(
--            orig_key=f"original-source-{ind}",
--            orig_selector=selector,
--            vendored_key=f"vendored-source-{ind}",
--            vendored_dir=f"@vendor@/source-{ind}"
--        )
- 
-     config_path = out_dir / ".cargo" / "config.toml"
-     config_path.parent.mkdir()
