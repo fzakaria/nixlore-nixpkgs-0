@@ -1,50 +1,79 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solana-agave, solana-cli: 3.0.12 -> 4.0.3
-Date: Mon, 22 Jun 2026 18:49:01 +0000
-Message-ID: <534343@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solana-agave, solana-cli: 3.0.12 -> 4.0.3
+Date: Mon, 22 Jun 2026 18:49:02 +0000
+Message-ID: <534343.patch.15ecb81b1701@nixpkgs.nixlore.dev>
+In-Reply-To: <534343@nixpkgs.nixlore.dev>
+References: <534343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534343/commits/15ecb81b17014035efd5b90a6317bebdc5bb94a3
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anza-xyz/agave/releases/tag/v4.0.3 - latest stable release
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534343
-base-commit: e8b7e0e6610dc36997b91bfd1a502326fe2f3383
+ pkgs/by-name/so/solana-agave/package.nix | 9 ++++++---
+ pkgs/by-name/so/solana-cli/package.nix   | 6 +++---
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/so/solana-agave/package.nix b/pkgs/by-name/so/solana-agave/package.nix
+index d3eb6798699a..c77197951cc4 100644
+--- a/pkgs/by-name/so/solana-agave/package.nix
++++ b/pkgs/by-name/so/solana-agave/package.nix
+@@ -18,20 +18,21 @@
+   llvm,
+   llvmPackages,
+   rocksdb,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "solana-agave";
+-  version = "3.1.14";
++  version = "4.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "anza-xyz";
+     repo = "agave";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yi71jUtFJhv6gvWQC9YrEqhe4cB6QU+hokn3hTLww30=";
++    hash = "sha256-lbkuywAuLeTIoe/5zbKmxCbnNcEx96BiX6ftNJHutZE=";
+   };
+ 
+-  cargoHash = "sha256-klcpQRrPvCVgfbhnK/MsZB3m4u2rg7qIq7YeBL3+ajw=";
++  cargoHash = "sha256-lQl8q0xMpXOmUirqL3Eyb4JcmYGSZK6pPMxQHOav9Zk=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -93,4 +94,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ];
+     mainProgram = "agave";
+   };
++
++  passthru.updateScript = nix-update-script { };
+ })
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index b8ee40307883..210abdb785c8 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -37,8 +37,8 @@
+   ],
+ }:
+ let
+-  version = "3.0.12";
+-  hash = "sha256-Zubu7cTSJrJFSuguCo3msdas/QshFpo1+T6DVQyqrhY=";
++  version = "4.0.3";
++  hash = "sha256-lbkuywAuLeTIoe/5zbKmxCbnNcEx96BiX6ftNJHutZE=";
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "solana-cli";
+@@ -51,7 +51,7 @@ rustPlatform.buildRustPackage rec {
+     inherit hash;
+   };
+ 
+-  cargoHash = "sha256-qnZbFkyzE2hdy/ynZQZmCs5kCeTUMci9f/pVKID/mRQ=";
++  cargoHash = "sha256-lQl8q0xMpXOmUirqL3Eyb4JcmYGSZK6pPMxQHOav9Zk=";
+ 
+   strictDeps = true;
+   cargoBuildFlags = map (n: "--bin=${n}") solanaPkgs;
