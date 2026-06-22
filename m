@@ -1,27 +1,27 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.4.5 -> 0.4.7
-Date: Mon, 22 Jun 2026 17:19:37 +0000
-Message-ID: <533242.c4770970907@nixpkgs.nixlore.dev>
-In-Reply-To: <533242@nixpkgs.nixlore.dev>
-References: <533242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
+Date: Mon, 22 Jun 2026 17:22:42 +0000
+Message-ID: <533439.rc3454164537@nixpkgs.nixlore.dev>
+In-Reply-To: <533439.rc3452419953@nixpkgs.nixlore.dev>
+References: <533439@nixpkgs.nixlore.dev> <533439.rc3452419953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533242#issuecomment-4770970907
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#discussion_r3454164537
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/nspawn-activation.nix b/nixos/tests/nspawn-activation.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +      machine.start()
+> +      machine.wait_for_unit("multi-user.target", timeout=120)
+> +
+> +      # A real deploy runs `switch-to-configuration`; `test` triggers the same
+> +      # activation scripts (`suid-sgid-wrappers`, `resolvconf`) without needing a
+> +      # second generation. Drive the booted toplevel's own switcher inside the
+> +      # container the way a deploy would. Bounded so a wedged activation fails
+> +      # fast rather than hanging the run.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 533242`
-Commit: `25b02e1a0b37d57f5b501027e3f403b61709bea1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rio
+an activation that got stuck - i shortened this to remove it now
