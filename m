@@ -1,39 +1,44 @@
-From: "Lisanna Dettwyler" <lisanna.dettwyler@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/86] rsync: skip chgrp test
-Date: Mon, 22 Jun 2026 12:59:10 +0000
-Message-ID: <534248.patch.46b00f0ee0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/86] python3Packages.mistune: 3.2.0 -> 3.2.1
+Date: Mon, 22 Jun 2026 12:59:11 +0000
+Message-ID: <534248.patch.88fbe351f206@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/46b00f0ee0ef0d8373f2b29655dd5724628991b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/88fbe351f206444955adad33486d7e453223f516
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test fails when built in a chroot store.
+Diff: https://github.com/lepture/mistune/compare/v3.2.0...v3.2.1
 
-Signed-off-by: Lisanna Dettwyler <lisanna.dettwyler@gmail.com>
-(cherry picked from commit 9d229c780ed441cda7dcf943718cc8aa3aa53492)
-(cherry picked from commit 87aae16c78154ea23b8021d3c38538b8288de95b)
+Changelog: https://github.com/lepture/mistune/blob/v3.2.1/docs/changes.rst
+(cherry picked from commit efdf5458bd1bbff0bb38dba4b05ac1766ecd9590)
+(cherry picked from commit 70c873b54906f9d82f329a6f6e5679ca180e0933)
 ---
- pkgs/by-name/rs/rsync/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/mistune/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-index 90380b486916..ce2e35c17684 100644
---- a/pkgs/by-name/rs/rsync/package.nix
-+++ b/pkgs/by-name/rs/rsync/package.nix
-@@ -86,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
+index a130857e1a71..8cdfa4023ded 100644
+--- a/pkgs/development/python-modules/mistune/default.nix
++++ b/pkgs/development/python-modules/mistune/default.nix
+@@ -8,14 +8,14 @@
  
-   passthru.tests = { inherit (nixosTests) rsyncd; };
+ buildPythonPackage rec {
+   pname = "mistune";
+-  version = "3.2.0";
++  version = "3.2.1";
+   pyproject = true;
  
-+  # Test fails when built in a chroot store
-+  preCheck = ''
-+    rm testsuite/chgrp.test
-+  '';
-+
-   doCheck = true;
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "mistune";
+     tag = "v${version}";
+-    hash = "sha256-rUEZNVuMT5+GsMakrkK6rshKSKtTTN72kK92AmQ8bl8=";
++    hash = "sha256-8AEEh/SWAk/Esq0jAoZGLw1FIQUw6C5Xq8CgnI2fjv0=";
+   };
  
-   __darwinAllowLocalNetworking = true;
+   build-system = [ setuptools ];
