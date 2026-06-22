@@ -1,126 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.blastdns: init at 1.9.1-unstable-2026-04-15
-Date: Mon, 22 Jun 2026 21:32:10 +0000
-Message-ID: <534386.patch.36cca9061f0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] baddns: 1.12.294 -> 2.4.1
+Date: Mon, 22 Jun 2026 21:32:11 +0000
+Message-ID: <534386.patch.3d4eab4c4199@nixpkgs.nixlore.dev>
 In-Reply-To: <534386@nixpkgs.nixlore.dev>
 References: <534386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534386/commits/36cca9061f0e7450648689dc06a8b3c3661bd63e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534386/commits/3d4eab4c41992e02a59e8ee47a8eed889472eeca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ultra-fast DNS resolver
-
-https://github.com/blacklanternsecurity/blastdns
+Changelog: https://github.com/blacklanternsecurity/baddns/releases/tag/2.4.1
 ---
- .../python-modules/blastdns/default.nix       | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/blastdns/default.nix
+ pkgs/by-name/ba/baddns/package.nix | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blastdns/default.nix b/pkgs/development/python-modules/blastdns/default.nix
-new file mode 100644
-index 000000000000..77c7ea11b3ac
---- /dev/null
-+++ b/pkgs/development/python-modules/blastdns/default.nix
-@@ -0,0 +1,84 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cargo,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  orjson,
-+  pydantic,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  rustc,
-+  rustPlatform,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "blastdns";
-+  version = "1.9.1-unstable-2026-04-15";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "blacklanternsecurity";
-+    repo = "blastdns";
-+    rev = "a35704b0ec2f6d800da8f85505bfff1893172869";
-+    hash = "sha256-N0IbnKz/JdZogJhRHMNaZhhMt2LM9Vhs1ETLqeksE2k=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-wBC/T/XUSfxurujQy/B8zXxZthpUWczKT9qdnG4BK7w=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  dependencies = [
-+    orjson
-+    pydantic
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  # Run tests outside the source package path so imports resolve to the
-+  # installed wheel, which contains the compiled _native extension.
-+  preCheck = ''
-+    cd "$TMPDIR"
-+    cp -r /build/source/blastdns/tests ./tests
-+  '';
-+
-+  pytestFlags = [
-+    "--import-mode=importlib"
-+    "tests"
-+  ];
-+
-+  disabledTests = [
-+    # Tests requires host system DNS config files that are absent in sandboxed builds.
-+    "test_get_system_resolvers"
-+    "test_client_resolve"
-+    "test_mock_matches_real_client"
-+    "test_zone_transfer_success"
-+    "test_zone_transfer_nonexistent_zone"
-+  ];
-+
-+  pythonImportsCheck = [ "blastdns" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Ultra-fast DNS resolver";
-+    homepage = "https://github.com/blacklanternsecurity/blastdns";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 83f0e6b08cdb..0a7fe3a0c65c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2144,6 +2144,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ba/baddns/package.nix b/pkgs/by-name/ba/baddns/package.nix
+index b51f8750124b..260ec8e05a65 100644
+--- a/pkgs/by-name/ba/baddns/package.nix
++++ b/pkgs/by-name/ba/baddns/package.nix
+@@ -7,26 +7,24 @@
  
-   blake3 = callPackage ../development/python-modules/blake3 { };
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "baddns";
+-  version = "1.12.294";
++  version = "2.4.1";
+   pyproject = true;
  
-+  blastdns = callPackage ../development/python-modules/blastdns { };
-+
-   blasthttp = callPackage ../development/python-modules/blasthttp { };
+   src = fetchFromGitHub {
+     owner = "blacklanternsecurity";
+     repo = "baddns";
+     tag = finalAttrs.version;
+-    hash = "sha256-HAVoCyI7yxCdAR4qq7yXJz3YxkPnhBdeXLJZmzZpwF4=";
++    hash = "sha256-3SKR94/KBjTxk7swPKaIn2zzAjYMSEqqLALeCBjwMFg=";
+   };
  
-   ble-serial = callPackage ../development/python-modules/ble-serial { };
+-  pythonRelaxDeps = true;
+-
+-  build-system = with python3.pkgs; [
+-    poetry-core
+-    poetry-dynamic-versioning
+-  ];
++  build-system = with python3.pkgs; [ hatchling ];
+ 
+   dependencies = with python3.pkgs; [
+     colorama
++    cloudcheck
+     dnspython
++    blastdns
++    blasthttp
+     httpx
+     python-dateutil
+     python-whois
+@@ -49,15 +47,26 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   disabledTests = [
+     # Tests require network access
+     "test_cli_cname_http"
++    "test_cli_cname_nxdomain"
+     "test_cli_direct"
+     "test_cli_validation_customnameservers_valid"
+     "test_cname_http_bigcartel_match"
+     "test_cname_whois_unregistered_baddata"
+     "test_cname_whois_unregistered_match"
+     "test_cname_whois_unregistered_missingdata"
++    "test_custom_signatures_dir"
++    "test_debug_mode"
++    "test_default_resolver"
++    "test_dmarc"
++    "test_min_confidence_confirmed_excludes_high"
++    "test_min_confidence_filters_findings"
++    "test_min_severity_critical_excludes_medium"
++    "test_min_severity_low_includes_medium"
+     "test_modules_customnameservers"
+     "test_references_cname_css"
+     "test_references_cname_js"
++    "test_silent_mode"
++    "test_spf"
+   ];
+ 
+   meta = {
