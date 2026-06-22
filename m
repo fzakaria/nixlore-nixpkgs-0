@@ -1,42 +1,42 @@
 From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/86] libheif: 1.21.2 -> 1.22.2
-Date: Mon, 22 Jun 2026 12:59:19 +0000
-Message-ID: <534248.patch.dc108799c259@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/86] python3Packages.pillow-heif: disable tests that abuse spec and break in libheif 1.22.0, disable version check for libheif
+Date: Mon, 22 Jun 2026 12:59:20 +0000
+Message-ID: <534248.patch.96a47e2cd89c@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/dc108799c2593f6847ae4ea10b79afff0e3cd6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/96a47e2cd89ca225a4434fbcb6d9cc605b061cd1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fd4f3737156ff8f2aa524f07771581c3b29ca103)
-(cherry picked from commit bd4354a482ba98e5912e25686242d4c99736bcc3)
+(cherry picked from commit 37ff020c2fefcccc4a354c0f8a193da9b700aea0)
+(cherry picked from commit 37bd922bf9ef88c748c37e1080bf458d861d110c)
 ---
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pillow-heif/default.nix            | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index 7d4912e77598..a24d7986b884 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.21.2";
-+  version = "1.22.2";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
-+    hash = "sha256-z5vTfZATfwDn8Zwqt3piS7PaOQQ3UG+u20sR6j+dsUg=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index eea442596817..cc00832bb662 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -77,6 +77,17 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Time sensitive speed test, not reproducible
+     "test_decode_threads"
++    # Tests failing with libheif 1.22.0. To be removed in the next release
++    # https://github.com/bigcat88/pillow_heif/issues/424
++    # these check what happens when the ispe is not valid
++    "test_numpy_array_invalid_ispe"
++    "test_allow_incorrect_headers"
++    "test_invalid_ispe_ok"
++    "test_invalid_ispe_allow"
++    "test_invalid_ispe_stride"
++    "test_invalid_ispe_stride_pillow"
++    # disable version check for libheif
++    "test_libheif_info"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # https://github.com/bigcat88/pillow_heif/issues/89
