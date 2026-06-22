@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ghapi: 1.0.13 -> 1.0.14
-Date: Mon, 22 Jun 2026 18:16:08 +0000
-Message-ID: <534332.patch.9742a3f65724@nixpkgs.nixlore.dev>
-In-Reply-To: <534332@nixpkgs.nixlore.dev>
-References: <534332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] irpf: 2026-1.4 -> 2026-1.5
+Date: Mon, 22 Jun 2026 18:17:21 +0000
+Message-ID: <534328.c4771443438@nixpkgs.nixlore.dev>
+In-Reply-To: <534328@nixpkgs.nixlore.dev>
+References: <534328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534332/commits/9742a3f65724bf21113649f45777f79a9d909c27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534328#issuecomment-4771443438
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ghapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ghapi/default.nix b/pkgs/development/python-modules/ghapi/default.nix
-index 69c5b1bf9d52..e0ff98a9d3a7 100644
---- a/pkgs/development/python-modules/ghapi/default.nix
-+++ b/pkgs/development/python-modules/ghapi/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "ghapi";
--  version = "1.0.13";
-+  version = "1.0.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fastai";
-     repo = "ghapi";
-     tag = finalAttrs.version;
--    hash = "sha256-Xv48jY5PW8JdzdWktNOtWAUmn5voWlNv1TqcNmc09zE=";
-+    hash = "sha256-vVGVX8mWzEenaoDYGd4RjD/u2k/N9Ajm/pheKHPNEWM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534328`
+Commit: `3b20c8b6cdf3bc5e508caf3e8f85f8e2547a9052`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- irpf
