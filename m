@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.47.0 -> 5.49.0
-Date: Mon, 22 Jun 2026 13:17:40 +0000
-Message-ID: <533427.c4768704021@nixpkgs.nixlore.dev>
-In-Reply-To: <533427@nixpkgs.nixlore.dev>
-References: <533427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove chaduffy
+Date: Mon, 22 Jun 2026 13:20:34 +0000
+Message-ID: <533415.r4544417382@nixpkgs.nixlore.dev>
+In-Reply-To: <533415@nixpkgs.nixlore.dev>
+References: <533415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533427#issuecomment-4768704021
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533415#pullrequestreview-4544417382
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a patch, but I don't have a machine to run nixpkgs-review on at the moment. I can do in ~8 hours, but feel free to run it yourself if you can do it earlier. If Sage fails, please paste the list of failing doctests, as some are known intermittent timeouts.
+Approved.
+
+Reviewed-by: charles-dyfis-net <charles-dyfis-net@users.noreply.github.com>
