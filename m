@@ -1,19 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmtime: 44.0.1 -> 45.0.0
-Date: Sun, 21 Jun 2026 18:02:49 +0000
-Message-ID: <522774.r4540078249@nixpkgs.nixlore.dev>
-In-Reply-To: <522774@nixpkgs.nixlore.dev>
-References: <522774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/phosh: move out of x11
+Date: Mon, 22 Jun 2026 22:04:04 +0000
+Message-ID: <523022.c4773481555@nixpkgs.nixlore.dev>
+In-Reply-To: <523022@nixpkgs.nixlore.dev>
+References: <523022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522774#pullrequestreview-4540078249
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523022#issuecomment-4773481555
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the builds seem fine
-
-Let's merge that, issues via nixpkgs-review can be dealt with later on
-
-Edit: this was for the backport PR :)
+This makes a lot of sense to me, but shouldn't the changes also be noted in the release notes?
