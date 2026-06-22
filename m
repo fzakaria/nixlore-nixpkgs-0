@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] cherry-studio: 1.9.9 -> 1.9.11
+Subject: Re: [PATCH 000/100] TMP: staging-next experiment - DO NOT MERGE, ever
 Date: Mon, 22 Jun 2026 07:03:05 +0000
-Message-ID: <534162.patch.4c5fd5ac81ed@nixpkgs.nixlore.dev>
+Message-ID: <534162.r4541793831@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/4c5fd5ac81ed3f63654e295d49552ca1dbc65447
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162#pullrequestreview-4541793831
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/cherry-studio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ch/cherry-studio/package.nix b/pkgs/by-name/ch/cherry-studio/package.nix
-index 4c824f3544b7..62eaa2812c3f 100644
---- a/pkgs/by-name/ch/cherry-studio/package.nix
-+++ b/pkgs/by-name/ch/cherry-studio/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cherry-studio";
--  version = "1.9.9";
-+  version = "1.9.11";
- 
-   src = fetchFromGitHub {
-     owner = "CherryHQ";
-     repo = "cherry-studio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TFmzQmZlRFTJa7KaHVj370n2YZuwXy8mCRFrKsf0w24=";
-+    hash = "sha256-NbjFPHMh8LSqUv3wpXI/hBU9aJFe76l5UyoZ2XqX0hg=";
-   };
- 
-   postPatch = ''
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-wJPiEjIOReB/JCer6pdODnDfQ12zm9vPv79iaiyTp3I=";
-+    hash = "sha256-9Vx4WzQjwNxPAkz+FjjqnMQxJviP4e0EhkQBN9Y+ujo=";
-   };
- 
-   nativeBuildInputs = [
+The PR's base branch is set to `release-26.05`, but at least 10000 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `release-26.05` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/release-26.05 HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 68208ae4132d24e02e55460eec4ac1a2d38ab6e5 9e5fbcf68aa01bcf57a04bf4175762e6b597c703
+  git push --force-with-lease
+  ```
