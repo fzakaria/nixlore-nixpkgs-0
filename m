@@ -1,17 +1,19 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkl-lsp: 0.6.0 -> 0.7.1
-Date: Mon, 22 Jun 2026 06:32:36 +0000
-Message-ID: <533851.r4541620832@nixpkgs.nixlore.dev>
-In-Reply-To: <533851@nixpkgs.nixlore.dev>
-References: <533851@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.owslib:_0.35.0_=E2=86=92_0.36.0?=
+Date: Mon, 22 Jun 2026 06:47:12 +0000
+Message-ID: <533843.r4541692984@nixpkgs.nixlore.dev>
+In-Reply-To: <533843@nixpkgs.nixlore.dev>
+References: <533843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533851#pullrequestreview-4541620832
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533843#pullrequestreview-4541692984
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: matdibu <matdibu@users.noreply.github.com>
+Thanks @sikmir
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
