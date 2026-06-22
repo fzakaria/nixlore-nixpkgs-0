@@ -1,15 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cine: 1.4.1 -> 1.5.4
-Date: Mon, 22 Jun 2026 19:48:35 +0000
-Message-ID: <534353.c4772373398@nixpkgs.nixlore.dev>
-In-Reply-To: <534353@nixpkgs.nixlore.dev>
-References: <534353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: update email and matrix for koi
+Date: Mon, 22 Jun 2026 19:49:13 +0000
+Message-ID: <534356.r4547620879@nixpkgs.nixlore.dev>
+In-Reply-To: <534356@nixpkgs.nixlore.dev>
+References: <534356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534353#issuecomment-4772373398
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534356#pullrequestreview-4547620879
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh no, of course this opened right as I merged the other one :/ I don't think I can fix the merge conflict myself, hopefully the bot will rebase itself (?)
+Approved.
+
+meow
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
