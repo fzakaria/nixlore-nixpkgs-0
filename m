@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "sestrella" <sestrella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.stac-validator:_4.1.0_=E2=86=92?= =?utf-8?q?_4.4.0?=
-Date: Mon, 22 Jun 2026 06:56:19 +0000
-Message-ID: <533666.merged.1782111379@nixpkgs.nixlore.dev>
-In-Reply-To: <533666@nixpkgs.nixlore.dev>
-References: <533666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semantic-release: 25.0.2 -> 25.0.5
+Date: Mon, 22 Jun 2026 07:43:50 +0000
+Message-ID: <533886.r4542049776@nixpkgs.nixlore.dev>
+In-Reply-To: <533886@nixpkgs.nixlore.dev>
+References: <533886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533666
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533886#pullrequestreview-4542049776
+X-GitHub-Login: sestrella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b2d0826c5e0b5c25b15a867973a245419950de.
+Approved.
+
+Reviewed-by: sestrella <sestrella@users.noreply.github.com>
