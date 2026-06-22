@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashell: 0.8.0 -> 0.9.0, added nix-update-script
-Date: Fri, 19 Jun 2026 22:28:49 +0000
-Message-ID: <529541.c4755158257@nixpkgs.nixlore.dev>
-In-Reply-To: <529541@nixpkgs.nixlore.dev>
-References: <529541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: 1.16.6 -> 1.18.0
+Date: Mon, 22 Jun 2026 20:52:36 +0000
+Message-ID: <529532.merged.1782161556@nixpkgs.nixlore.dev>
+In-Reply-To: <529532@nixpkgs.nixlore.dev>
+References: <529532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529541#issuecomment-4755158257
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529532
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533450
+Merged into master as 46ba4d921287e0003e6f9425f1ac67a5fb3a7df9.
