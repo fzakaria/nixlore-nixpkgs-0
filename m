@@ -1,27 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana-cli: fix build for 4.0.3
-Date: Mon, 22 Jun 2026 22:56:36 +0000
-Message-ID: <534410.c4773883638@nixpkgs.nixlore.dev>
-In-Reply-To: <534410@nixpkgs.nixlore.dev>
-References: <534410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mujoco: simplify preConfigure phase
+Date: Mon, 22 Jun 2026 22:57:03 +0000
+Message-ID: <534300.r4548714914@nixpkgs.nixlore.dev>
+In-Reply-To: <534300@nixpkgs.nixlore.dev>
+References: <534300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534410#issuecomment-4773883638
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534300#pullrequestreview-4548714914
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534410`
-Commit: `d73b884cf13de36ff43403ba1345b5f3b26f3de5`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- solana-cli
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
