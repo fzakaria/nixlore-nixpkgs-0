@@ -1,17 +1,15 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deskflow: 1.25.0 -> 1.26.0
-Date: Sun, 21 Jun 2026 23:53:38 +0000
-Message-ID: <503256.c4763682143@nixpkgs.nixlore.dev>
-In-Reply-To: <503256@nixpkgs.nixlore.dev>
-References: <503256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.marimo: 0.21.0 -> 0.21.1
+Date: Mon, 22 Jun 2026 01:49:42 +0000
+Message-ID: <503450.closed.1782092982@nixpkgs.nixlore.dev>
+In-Reply-To: <503450@nixpkgs.nixlore.dev>
+References: <503450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503256#issuecomment-4763682143
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503450
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd argue #518292 is a duplicate of this one, given this PR was created first.
-
-Thanks for pointing that out. I'm not sure what happened 😅. I may have accidentally commented here instead of on the other duplicate pull request.
+Closed without merging.
