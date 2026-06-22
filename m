@@ -1,48 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/86] python3Packages.django_5: 5.2.14 -> 5.2.15
-Date: Mon, 22 Jun 2026 12:59:32 +0000
-Message-ID: <534248.patch.360c80e28179@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/86] xvfb: 21.1.22 -> 21.1.23, drop rebuild avoidance
+Date: Mon, 22 Jun 2026 12:59:33 +0000
+Message-ID: <534248.patch.1cf8084a61a0@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/360c80e28179890828262156e12ab51ac816f79e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/1cf8084a61a0a5033b77feb7293dce3ff8941255
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.2/releases/5.2.15/
-https://www.djangoproject.com/weblog/2026/jun/03/security-releases/
+xorg announcement: https://lists.x.org/archives/xorg-announce/2026-June/003703.html
+xorg advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
 
-Fixes:
-CVE-2026-6873, CVE-2026-7666, CVE-2026-8404, CVE-2026-35193,
-CVE-2026-48587
-
-(cherry picked from commit 3b5d44bff532312e311282d9768c5204fc8d601a)
-(cherry picked from commit 32ff989879ca372003d44ee8421d81f3353c8ac0)
+(cherry picked from commit 8310c133b7c8dfd173a135bdb9ac0b7a7fc6b5e6)
+(cherry picked from commit 128add25cfb35e89a5e101480ce15aaef73a6f43)
 ---
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/xv/xvfb/package.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 3a7274793a2b..273b61da19c9 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -41,14 +41,14 @@
+diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
+index d14e35338776..934fade5a795 100644
+--- a/pkgs/by-name/xv/xvfb/package.nix
++++ b/pkgs/by-name/xv/xvfb/package.nix
+@@ -38,13 +38,7 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xvfb";
  
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.2.14";
-+  version = "5.2.15";
-   pyproject = true;
+-  # TODO: rebuild avoidance. revert on staging.
+-  # inherit (xorg-server) src version;
+-  version = "21.1.22";
+-  src = fetchurl {
+-    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
+-  };
++  inherit (xorg-server) src version;
  
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = "django";
-     tag = version;
--    hash = "sha256-gb/4WL2VLoqRucpXuKyPsMSwKZ6gaxy5JA7QTeeazjk=";
-+    hash = "sha256-K9yFHr3IkVNMqoeumESszVlju2fW2r8hS8z6M2OdVpE=";
-   };
+   strictDeps = true;
  
-   patches = [
