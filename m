@@ -1,50 +1,67 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neard: 0.19-unstable-2024-07-02 -> 0.20
-Date: Mon, 22 Jun 2026 21:40:58 +0000
-Message-ID: <534392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neard: 0.19-unstable-2024-07-02 -> 0.20
+Date: Mon, 22 Jun 2026 21:40:59 +0000
+Message-ID: <534392.patch.978ebe0ff8f8@nixpkgs.nixlore.dev>
+In-Reply-To: <534392@nixpkgs.nixlore.dev>
+References: <534392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392/commits/978ebe0ff8f85312f9f02c37a14e3143a8070cb7
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/linux-nfc/neard/blob/v0.20/ChangeLog
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534392
-base-commit: 68d270955128d6f97ebed5c7c437e2dbecf76c9b
+ pkgs/by-name/ne/neard/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neard/package.nix b/pkgs/by-name/ne/neard/package.nix
+index 963168dfd6fc..01b7e8a29e49 100644
+--- a/pkgs/by-name/ne/neard/package.nix
++++ b/pkgs/by-name/ne/neard/package.nix
+@@ -13,9 +13,9 @@
+   python3Packages,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "neard";
+-  version = "0.19-unstable-2024-07-02";
++  version = "0.20";
+ 
+   outputs = [
+     "out"
+@@ -25,8 +25,8 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "linux-nfc";
+     repo = "neard";
+-    rev = "a0a7d4d677800a39346f0c89d93d0fe43a95efad";
+-    hash = "sha256-6BgX7cJwxX+1RX3wU+HY/PIBgzomzOKemnl0SDLJNro=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ty2jXaSuaI+ZuRBSpdh36Yi3V5nd8jGI43Jc9cLkMW4=";
+   };
+ 
+   postPatch = ''
+@@ -50,7 +50,6 @@ stdenv.mkDerivation {
+     "--enable-tools"
+     "--with-sysconfdir=/etc"
+     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
+-    "--with-systemduserunitdir=${placeholder "out"}/lib/systemd/user"
+   ];
+ 
+   buildInputs = [
+@@ -76,10 +75,11 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/linux-nfc/neard/blob/${finalAttrs.src.tag}/ChangeLog";
+     description = "Near Field Communication manager";
+     homepage = "https://01.org/linux-nfc";
+     license = lib.licenses.gpl2Only;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})
