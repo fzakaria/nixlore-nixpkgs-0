@@ -1,42 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/86] xvfb: 21.1.22 -> 21.1.23, drop rebuild avoidance
-Date: Mon, 22 Jun 2026 12:59:33 +0000
-Message-ID: <534248.patch.1cf8084a61a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/86] ghostscript: 10.07.0 -> 10.07.1
+Date: Mon, 22 Jun 2026 12:59:34 +0000
+Message-ID: <534248.patch.e4f8aa8b230b@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/1cf8084a61a0a5033b77feb7293dce3ff8941255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/e4f8aa8b230b279b57f1025b88a1fe206fb3507a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xorg announcement: https://lists.x.org/archives/xorg-announce/2026-June/003703.html
-xorg advisory: https://lists.x.org/archives/xorg-announce/2026-June/003702.html
-
-(cherry picked from commit 8310c133b7c8dfd173a135bdb9ac0b7a7fc6b5e6)
-(cherry picked from commit 128add25cfb35e89a5e101480ce15aaef73a6f43)
+Changelog: https://ghostscript.readthedocs.io/en/gs10.07.1/News.html
+(cherry picked from commit 6f5cb5357ce5f049e4571c5fe16afbdb3644e971)
+(cherry picked from commit cab7cf2acdb2294def13bbce083d9807dd95530b)
 ---
- pkgs/by-name/xv/xvfb/package.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/by-name/gh/ghostscript/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xv/xvfb/package.nix b/pkgs/by-name/xv/xvfb/package.nix
-index d14e35338776..934fade5a795 100644
---- a/pkgs/by-name/xv/xvfb/package.nix
-+++ b/pkgs/by-name/xv/xvfb/package.nix
-@@ -38,13 +38,7 @@
+diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+index 36b9ced6f56b..6cd7c4b18ed1 100644
+--- a/pkgs/by-name/gh/ghostscript/package.nix
++++ b/pkgs/by-name/gh/ghostscript/package.nix
+@@ -67,13 +67,13 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xvfb";
+   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
+-  version = "10.07.0";
++  version = "10.07.1";
  
--  # TODO: rebuild avoidance. revert on staging.
--  # inherit (xorg-server) src version;
--  version = "21.1.22";
--  src = fetchurl {
--    url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
--    hash = "sha256-GiQsiRfEm6KczB9gIWE9iiuYBd0NJxpmrp0J9LC7BrM=";
--  };
-+  inherit (xorg-server) src version;
+   src = fetchurl {
+     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }/ghostscript-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-3azk4XIflnpVA5uv9WSEAiXguqHU9UMiR8oczRRzt8E=";
++    hash = "sha256-HNt2bejbjx5YnIF/CcWFXqX2XfyFQORlpprBTBhBYCU=";
+   };
  
-   strictDeps = true;
+   patches = [
+@@ -233,6 +233,7 @@ stdenv.mkDerivation (finalAttrs: {
  
+   meta = {
+     homepage = "https://www.ghostscript.com/";
++    changelog = "https://ghostscript.readthedocs.io/en/gs${finalAttrs.version}/News.html";
+     description = "PostScript interpreter (mainline version)";
+     longDescription = ''
+       Ghostscript is the name of a set of tools that provides (i) an
