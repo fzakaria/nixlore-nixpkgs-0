@@ -1,29 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 12:38:50 +0000
-Message-ID: <534075.rc3452247462@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.rc3450395283@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.rc3450395283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] orca-slicer: 2.3.2 -> 2.4.0
+Date: Mon, 22 Jun 2026 12:39:24 +0000
+Message-ID: <534163.rc3452251348@nixpkgs.nixlore.dev>
+In-Reply-To: <534163.patch.40b5e243dd42@nixpkgs.nixlore.dev>
+References: <534163@nixpkgs.nixlore.dev> <534163.patch.40b5e243dd42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452247462
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163#discussion_r3452251348
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-> @@ -10,23 +10,39 @@
+> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+> @@ -36,16 +36,15 @@
 > [...]
->    enableShared ? !stdenv.hostPlatform.isStatic,
->    enableStatic ? stdenv.hostPlatform.isStatic,
-> +  majorVersion ? "45",
+>    withSystemd ? stdenv.hostPlatform.isLinux,
+>    withNvidiaGLWorkaround ? false,
 >  }:
-> +let
-> +  sources = {
-> +    "36" = {
-> +      version = "36.0.11";
+>  let
+>    wxGTK' =
+> -    (wxwidgets_3_1.override {
+> -      withCurl = true;
+> +    (wxwidgets_3_3.override {
 
-I checked this and `nix-update` works for updating the selected version and hashes.
-
-The one issue was the new versioned package inheriting the broad updater, so I restricted `wasmtime_36` to only consider `36.x` releases. That keeps patch updates automatic without letting the pinned package jump to a newer major.
+It might be a good idea to reverse the order of the commits.  Currently the first commit fails to eval this package because of `withPrivateFonts`.
