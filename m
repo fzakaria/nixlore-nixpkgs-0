@@ -1,31 +1,34 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python314Packages.osc-lib: fix hash which was forgotten to be updated
-Date: Mon, 22 Jun 2026 10:12:33 +0000
-Message-ID: <534202.patch.d4d028a336f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python314Packages.python-openstackclient: remove no longer failing tests
+Date: Mon, 22 Jun 2026 10:12:34 +0000
+Message-ID: <534202.patch.c456aeab2321@nixpkgs.nixlore.dev>
 In-Reply-To: <534202@nixpkgs.nixlore.dev>
 References: <534202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534202/commits/d4d028a336f6e7094a67ca72c24f65693efd9dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534202/commits/c456aeab232173fb04da342d54ce5e53cf804780
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/osc-lib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/python-openstackclient/default.nix        | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
-index d36ea86e78f5..bc8801c50dbe 100644
---- a/pkgs/development/python-modules/osc-lib/default.nix
-+++ b/pkgs/development/python-modules/osc-lib/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "openstack";
-     repo = "osc-lib";
-     tag = version;
--    hash = "sha256-HYRm3GdgGUZqi7sqe2wmni2t0t7Ox3qJAukGABKPoyY=";
-+    hash = "sha256-XwOJSd3k/74FvSZGveSTjH+KGLlQ2jNbk8GrTzFhbL0=";
-   };
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index b22d3b4ed7df..5a008c978161 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -82,11 +82,6 @@ buildPythonPackage (finalAttrs: {
+     stestrCheckHook
+   ];
  
-   patches = [
+-  disabledTestsRegex = [
+-    "openstackclient.tests.unit.common.test_module.TestModuleList*"
+-    "openstackclient.tests.unit.common.test_clientmanager.TestClientManager*"
+-  ];
+-
+   pythonImportsCheck = [
+     "openstackclient"
+     "openstackclient.api"
