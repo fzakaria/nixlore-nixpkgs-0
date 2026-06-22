@@ -1,15 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] gitea: 1.26.2 -> 1.26.3 (#533761)
-Date: Mon, 22 Jun 2026 07:03:28 +0000
-Message-ID: <534162.patch.3fdce90b8fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] dua: 2.35.0 -> 2.37.0
+Date: Mon, 22 Jun 2026 07:03:29 +0000
+Message-ID: <534162.patch.2bfc10fe302c@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/3fdce90b8fc7334a669f36c87a323ce8c8dffe1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/2bfc10fe302ce7acec70e197b60a1ae4bc4d53ce
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3fdce90b8fc7334a669f36c87a323ce8c8dffe1d is a merge and has no patch of its own.]
+---
+ pkgs/by-name/du/dua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+index e538551b9fd6..fee10265a306 100644
+--- a/pkgs/by-name/du/dua/package.nix
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -8,13 +8,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dua";
+-  version = "2.35.0";
++  version = "2.37.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "dua-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dlm8jp7Bh0DgUN4ztalE6uPSzeJy+JDfai39xZKiptw=";
++    hash = "sha256-vEc41MspD4Z8E8oFwPw52CiOguqgHQKUZ9Q8GooXPRA=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-620Emfkuzyc8/LVr8codB1/IAemxDBOnhS/rL6gR8R8=";
++  cargoHash = "sha256-0ZdQ9ocl62SR74HlVqTYtGxAyf3HGUFCZinPbLBPPbw=";
+ 
+   checkFlags = [
+     # Skip interactive tests
