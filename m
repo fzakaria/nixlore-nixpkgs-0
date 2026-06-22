@@ -1,41 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "limeytexan" <limeytexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-graphics-compiler: 2.34.4 -> 2.36.3
-Date: Mon, 22 Jun 2026 17:18:50 +0000
-Message-ID: <532799.c4770964979@nixpkgs.nixlore.dev>
-In-Reply-To: <532799@nixpkgs.nixlore.dev>
-References: <532799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3: 1.0.9 -> 1.1.0
+Date: Mon, 22 Jun 2026 18:18:00 +0000
+Message-ID: <532611.rc3454494047@nixpkgs.nixlore.dev>
+In-Reply-To: <532611.rc3427616603@nixpkgs.nixlore.dev>
+References: <532611@nixpkgs.nixlore.dev> <532611.rc3427616603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532799#issuecomment-4770964979
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532611#discussion_r3454494047
+X-GitHub-Login: limeytexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/t3/t3/package.nix b/pkgs/by-name/t3/t3/package.nix
+> @@ -8,13 +8,14 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "flox";
+>      repo = "t3";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-42T0qQ3zK1jTRU+gcBzEet5rHZ6QuknCbPdbGPNlETI=";
+> +    hash = "sha256-49nmFvyA5HtX0rTqG4vrCdQPo78HMF7wIN4StItShB4=";
+> +    postFetch = "rm -f $out/.flox/env/manifest.lock";
+>    };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
-
-Command: `nixpkgs-review pr 532799`
-Commit: [`5d2fc21e63c69370c91ec2542ed900b295d0dc19`](https://github.com/NixOS/nixpkgs/commit/5d2fc21e63c69370c91ec2542ed900b295d0dc19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d2fc21e63c69370c91ec2542ed900b295d0dc19..pull/532799/head))
-Merge: [`b54e2766d207d08f97abde7e6041fa38cc8eb090`](https://github.com/NixOS/nixpkgs/commit/b54e2766d207d08f97abde7e6041fa38cc8eb090)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27951712147/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- intel-compute-runtime
-- intel-graphics-compiler
-- intel-llvm
-- intelLlvmStdenv
-- onedpl
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- intel-graphics-compiler
+FTR I discussed with @ysndr and he was able to reproduce the error that I saw when including the lockfile in the `src` FOD. Resolving conversation.
