@@ -1,77 +1,112 @@
-From: "pmoieni" <pmoieni@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amnezia-vpn: xray protocol not working
-Date: Mon, 22 Jun 2026 01:10:02 +0000
-Message-ID: <534095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pycaption: 2.2.22 -> 2.2.23
+Date: Mon, 22 Jun 2026 01:15:35 +0000
+Message-ID: <534073.c4763931166@nixpkgs.nixlore.dev>
+In-Reply-To: <534073@nixpkgs.nixlore.dev>
+References: <534073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534095
-X-GitHub-Login: pmoieni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534073#issuecomment-4763931166
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-### Describe the bug
+Command: `nixpkgs-review pr 534073`
+Commit: [`50b5699942899861b77cfe652241babce606de53`](https://github.com/NixOS/nixpkgs/commit/50b5699942899861b77cfe652241babce606de53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50b5699942899861b77cfe652241babce606de53..pull/534073/head))
+Merge: [`2aa5215b19e9a66e8b0996eb5ef3c8492456c8ac`](https://github.com/NixOS/nixpkgs/commit/2aa5215b19e9a66e8b0996eb5ef3c8492456c8ac)
 
-the app shows "connected" but nothing works. AmneziaWG2.0 works fine. the same xray config works fine on mobile and on the same device but on Fedora linux.
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27923568863/attempts/1
 
-### Steps to reproduce
+Download packages from cache:
 
-- install amnezia-vpn on nixos 26.04 or later
-- try to connect with xray
-
-### Expected behaviour
-
-xray connection should work like on other devices.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/ca52h0k8zrn7cn8r0krxjh5vv6kllrjl-python3.13-pycaption-2.2.23-dist \
+  /nix/store/0gnmci60766w1a303zrazwjmnxakbcmq-gnomecast-unstable-2022-04-23-dist \
+  /nix/store/1wrb40lr66zrdi7rvagi6adzsj9i7vg7-python3.14-pycaption-2.2.23-dist \
+  /nix/store/38ygfq3sbkkdxzv78km080milcx0a6v1-gnomecast-unstable-2022-04-23 \
+  /nix/store/n35k41by4h389f932fy7qr2ci98sah0m-python3.14-pycaption-2.2.23 \
+  /nix/store/azd2g4dspihyvpgl65k6vydc573b6qyl-python3.13-pycaption-2.2.23
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/ch2lyp3z44c3iq7r008cy5blrqq26wnn-python3.13-pycaption-2.2.23 \
+  /nix/store/pxwwkvxprgfmsrgmwlc655qyn73vj87h-python3.13-pycaption-2.2.23-dist \
+  /nix/store/86ww0bqz5rj87qk5vpxlsnx28n8md2zk-python3.14-pycaption-2.2.23-dist \
+  /nix/store/f2658il5j8vi3cjbcjdgk6i07283jra9-gnomecast-unstable-2022-04-23-dist \
+  /nix/store/v1m6qbqg0ms6k761v4y0mg527d59zx65-gnomecast-unstable-2022-04-23 \
+  /nix/store/j4d6m3ln3b31l63vp6csdsgr0rzkjpnb-python3.14-pycaption-2.2.23
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/wvg3xf6fvalfw37pcw1a3l7xhsxaqflz-python3.13-pycaption-2.2.23 \
+  /nix/store/bcx910zc3rh0am1l3zkw47kvpprv3y20-python3.14-pycaption-2.2.23 \
+  /nix/store/22zxfl747d2dkz4k5jcymcsn8g3ylnfg-python3.14-pycaption-2.2.23-dist \
+  /nix/store/vz8ffbzy4ia1yjd9h88qazlx3n3zz1zm-python3.13-pycaption-2.2.23-dist
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/qh748i60k97nwf8h5s11kz1sl08g4ysw-python3.14-pycaption-2.2.23-dist \
+  /nix/store/f0djhvaxmndgmqpv044q3995gphyj7jh-python3.13-pycaption-2.2.23-dist \
+  /nix/store/nxbqwh9ldg1v0qdc1b40isq3b1f253y7-python3.14-pycaption-2.2.23 \
+  /nix/store/mkvb630yhhbrwii43hqkl9a0sikvvkz5-python3.13-pycaption-2.2.23
+```
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
 
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.35, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - nixpkgs: `/nix/store/pfwrb65dsv8phlsf1m98bvz11cvgb290-source`
-
-### Notify maintainers
-
-@sund3RRR 
+- gnomecast
+- python313Packages.pycaption
+- python314Packages.pycaption
 
 ---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- gnomecast
+- python313Packages.pycaption
+- python314Packages.pycaption
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/534095
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.pycaption
+- python314Packages.pycaption
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.pycaption
+- python314Packages.pycaption
