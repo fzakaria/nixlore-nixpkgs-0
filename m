@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.geequlim.godot-tools: 2.6.1 -> 2.7.1
-Date: Mon, 22 Jun 2026 19:41:06 +0000
-Message-ID: <533036.merged.1782157266@nixpkgs.nixlore.dev>
-In-Reply-To: <533036@nixpkgs.nixlore.dev>
-References: <533036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: 9.14 -> 9.16
+Date: Mon, 22 Jun 2026 19:46:39 +0000
+Message-ID: <532950.merged.1782157599@nixpkgs.nixlore.dev>
+In-Reply-To: <532950@nixpkgs.nixlore.dev>
+References: <532950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533036
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532950
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 787164036526e405cdf820b30b98707dbe870b1d.
+Merged into master as 0981587ebd8a7fe9ceddbab6b6528582ab742629.
