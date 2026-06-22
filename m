@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/systemd: add many Varlink APIs since v260
-Date: Mon, 22 Jun 2026 12:09:15 +0000
-Message-ID: <533730.r4543850621@nixpkgs.nixlore.dev>
-In-Reply-To: <533730@nixpkgs.nixlore.dev>
-References: <533730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 17.0.7 -> 17.0.8
+Date: Mon, 22 Jun 2026 12:10:18 +0000
+Message-ID: <533702.r4543859681@nixpkgs.nixlore.dev>
+In-Reply-To: <533702@nixpkgs.nixlore.dev>
+References: <533702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533730#pullrequestreview-4543850621
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533702#pullrequestreview-4543859681
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to see this test also *call* the respective units.
+Approved.
 
-e.g. I don't think `systemd-mute-console@.service`  works as is. It expects `systemd-mute-console` to be in `ExecSearchPath` which I do not think is true atm?
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
