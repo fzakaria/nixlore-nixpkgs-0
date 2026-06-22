@@ -1,49 +1,51 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] surge: fix build with glibc 2.41
+Subject: [PATCH 0/2] orca-slicer: 2.3.2 -> 2.4.0
 Date: Mon, 22 Jun 2026 07:02:46 +0000
-Message-ID: <534162.patch.49c3b62b248f@nixpkgs.nixlore.dev>
-In-Reply-To: <534162@nixpkgs.nixlore.dev>
-References: <534162@nixpkgs.nixlore.dev>
+Message-ID: <534163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/49c3b62b248f6403bd63dcccd81ed5386542e00c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generated ScalablePiggy.S has no .note.GNU-stack section, so the
-linker marks the LV2/VST3 plugin .so as requiring an executable stack.
-Since glibc 2.41, dlopen() refuses to load such objects, which breaks
-the post-build LV2 step that dlopen()s the freshly built plugin to
-generate its .ttl manifest:
+Changelog : https://github.com/SoftFever/OrcaSlicer/releases/tag/v2.4.0
+Diff : https://github.com/OrcaSlicer/OrcaSlicer/compare/v2.3.2...v2.4.0
 
-    OSError: .../Surge.lv2/Surge.so: cannot enable executable stack as
-    shared object requires: Invalid argument
+## Things done
 
-Force a non-executable stack at link time with -z noexecstack.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Fixes #533882
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/su/surge/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/by-name/su/surge/package.nix b/pkgs/by-name/su/surge/package.nix
-index 505c2755f0c4..d8f039bf1e12 100644
---- a/pkgs/by-name/su/surge/package.nix
-+++ b/pkgs/by-name/su/surge/package.nix
-@@ -73,6 +73,14 @@ stdenv.mkDerivation (finalAttrs: {
-   # Fix build with gcc 15
-   env.NIX_CFLAGS_COMPILE = "-Wno-deprecated";
- 
-+  # The generated ScalablePiggy.S has no .note.GNU-stack section, so the linker
-+  # marks the LV2/VST3 plugin .so as requiring an executable stack. Since glibc
-+  # 2.41 dlopen() refuses to load such objects ("cannot enable executable stack
-+  # as shared object requires"). This breaks the post-build step that dlopens
-+  # the freshly built LV2 plugin to generate its .ttl manifest. Force a
-+  # non-executable stack at link time.
-+  env.NIX_LDFLAGS = "-z noexecstack";
-+
-   postPatch = ''
-     substituteInPlace src/common/SurgeStorage.cpp \
-       --replace "/usr/share/Surge" "$out/share/surge"
+GitHub: https://github.com/NixOS/nixpkgs/pull/534163
+base-commit: 2ca2b09ef294aae2f3935a568b9a228bfd5ac05f
