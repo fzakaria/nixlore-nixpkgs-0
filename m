@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-drive: 0.5.0 -> 0.6.1
-Date: Mon, 22 Jun 2026 06:38:06 +0000
-Message-ID: <504095.r4541650061@nixpkgs.nixlore.dev>
-In-Reply-To: <504095@nixpkgs.nixlore.dev>
-References: <504095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-otcextensions: 0.32.29 -> 0.34.1
+Date: Mon, 22 Jun 2026 09:31:36 +0000
+Message-ID: <504218.c4766865330@nixpkgs.nixlore.dev>
+In-Reply-To: <504218@nixpkgs.nixlore.dev>
+References: <504218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504095#pullrequestreview-4541650061
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504218#issuecomment-4766865330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Already done in #522035
