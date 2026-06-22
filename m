@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-mit: 6.1.0 -> 6.4.3
-Date: Mon, 22 Jun 2026 13:54:35 +0000
-Message-ID: <534238.c4769038020@nixpkgs.nixlore.dev>
-In-Reply-To: <534238@nixpkgs.nixlore.dev>
-References: <534238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyanglianwater: 3.2.1 -> 3.2.2
+Date: Mon, 22 Jun 2026 13:59:31 +0000
+Message-ID: <534223.merged.1782136771@nixpkgs.nixlore.dev>
+In-Reply-To: <534223@nixpkgs.nixlore.dev>
+References: <534223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534238#issuecomment-4769038020
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534223
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as be18e3d5fc8357d4f21d3d3f6922b9a812ac9b1f.
