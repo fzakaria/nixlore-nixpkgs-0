@@ -1,15 +1,15 @@
-From: "KAction" <KAction@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jujutsu: build offline documentation
-Date: Sun, 21 Jun 2026 19:52:53 +0000
-Message-ID: <515917.c4763113425@nixpkgs.nixlore.dev>
-In-Reply-To: <515917@nixpkgs.nixlore.dev>
-References: <515917@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacsPackages.ghostel
+Date: Mon, 22 Jun 2026 15:23:09 +0000
+Message-ID: <515993.c4769927717@nixpkgs.nixlore.dev>
+In-Reply-To: <515993@nixpkgs.nixlore.dev>
+References: <515993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515917#issuecomment-4763113425
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515993#issuecomment-4769927717
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen Can you please review?
+Here is a fix: #534207.  Tests are welcome.
