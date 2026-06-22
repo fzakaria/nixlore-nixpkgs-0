@@ -1,56 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.cloudcheck: 7.2.11 -> 11.0.0
-Date: Mon, 22 Jun 2026 21:47:29 +0000
-Message-ID: <534386.c4773376772@nixpkgs.nixlore.dev>
-In-Reply-To: <534386@nixpkgs.nixlore.dev>
-References: <534386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] ffmpeg_4: 4.4.6 -> 4.4.8
+Date: Mon, 22 Jun 2026 21:48:18 +0000
+Message-ID: <534397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534386#issuecomment-4773376772
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534397
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 534386`
-Commit: `89c414872004253a625c727d8d416a17fb9b38b2`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- bbot
-
-  :white_check_mark: 2 packages built:
-
-- cloudcheck (python313Packages.cloudcheck)
-- python314Packages.cloudcheck
-
----
-
-bbot
-<pre>Running phase: buildPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
-Executing pypaBuildPhase
-Setting POETRY_DYNAMIC_VERSIONING_BYPASS to 2.7.2
-Creating a wheel...
-pypa build flags: --no-isolation --outdir dist/ --wheel
-* Getting build dependencies for wheel...
-* Building wheel...
-Successfully built bbot-2.7.2-py3-none-any.whl
-Finished creating a wheel...
-/build/bbot-2.7.2/dist /build/bbot-2.7.2
-Unpacking to: unpacked/bbot-2.7.2...OK
-Repacking wheel as ./bbot-2.7.2-py3-none-any.whl...OK
-/build/bbot-2.7.2
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for bbot-2.7.2-py3-none-any.whl
-  - cloudcheck&lt;8.0.0,&gt;=7.2.11 not satisfied by version 11.0.0</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/534397
+base-commit: fd3cb10e4bbfc252b586061f9f8fd18d5e0d3c35
