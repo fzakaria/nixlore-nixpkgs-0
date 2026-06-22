@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkradiant: drop
-Date: Mon, 22 Jun 2026 00:17:50 +0000
-Message-ID: <533081.c4763763483@nixpkgs.nixlore.dev>
-In-Reply-To: <533081@nixpkgs.nixlore.dev>
-References: <533081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.resvg-py: 0.3.2 -> 0.3.3
+Date: Mon, 22 Jun 2026 00:53:47 +0000
+Message-ID: <533545.merged.1782089627@nixpkgs.nixlore.dev>
+In-Reply-To: <533545@nixpkgs.nixlore.dev>
+References: <533545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533081#issuecomment-4763763483
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533545
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, gotcha
+Merged into master as 860573bc0dfff49a9646d3c3ab46a2d142d85785.
