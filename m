@@ -1,27 +1,22 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: keep nspawn notify socket drained after boot
-Date: Mon, 22 Jun 2026 13:31:04 +0000
-Message-ID: <533429.rc3452581780@nixpkgs.nixlore.dev>
-In-Reply-To: <533429.patch.4a9210e1ec3e@nixpkgs.nixlore.dev>
-References: <533429@nixpkgs.nixlore.dev> <533429.patch.4a9210e1ec3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] staging-nixos-25.11 merge for 2026-06-19
+Date: Mon, 22 Jun 2026 13:31:07 +0000
+Message-ID: <533282.c4768824026@nixpkgs.nixlore.dev>
+In-Reply-To: <533282@nixpkgs.nixlore.dev>
+References: <533282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533429#discussion_r3452581780
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282#issuecomment-4768824026
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nspawn-daemon-reexec-dbus.nix b/nixos/tests/nspawn-daemon-reexec-dbus.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +              check_return=False,
-> +              timeout=45,
-> +          )
-> +          broken, status, out = bus_broken()
-> +          machine.log(f"[reexec {i}] status={status} out={out.strip()!r}")
-> +          if broken:
-> +              broke_at = i
-> +              break
+> (Expecting /nix/store/v8n13z1y0h9psm1v0pl7mg9817z8xwnd-linux-6.12.94/Image)
 
-I like how these lines read like poetry.
+I built 6.12.94 on 25.11 locally, `Image` exists and the tests pass.
+
+```
+ls /nix/store/v8n13z1y0h9psm1v0pl7mg9817z8xwnd-linux-6.12.94
+dtbs  Image  System.map
+```
