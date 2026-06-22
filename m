@@ -1,46 +1,15 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatpak: 1.16.6 -> 1.18.0
-Date: Mon, 22 Jun 2026 20:55:31 +0000
-Message-ID: <534376.patch.a2019da0f403@nixpkgs.nixlore.dev>
-In-Reply-To: <534376@nixpkgs.nixlore.dev>
-References: <534376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_container_0.12.3_=E2=86=92_1.0.0?=
+Date: Mon, 22 Jun 2026 20:55:42 +0000
+Message-ID: <534370.c4772963848@nixpkgs.nixlore.dev>
+In-Reply-To: <534370@nixpkgs.nixlore.dev>
+References: <534370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534376/commits/a2019da0f403edbbaa9ae252b85143cb56e60ec8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534370#issuecomment-4772963848
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/flatpak/flatpak/releases/tag/1.18.0
-Full diff: https://github.com/flatpak/flatpak/compare/1.16.6...1.18.0
-
-IMHO we should backport this.
-
-(cherry picked from commit 667699c78af08351fd7717aa1484512b72613d3b)
----
- pkgs/by-name/fl/flatpak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
-index 5e9a0b3b2cff..54f07a4a6c8b 100644
---- a/pkgs/by-name/fl/flatpak/package.nix
-+++ b/pkgs/by-name/fl/flatpak/package.nix
-@@ -80,7 +80,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flatpak";
--  version = "1.16.6";
-+  version = "1.18.0";
- 
-   # TODO: split out lib once we figure out what to do with triggerdir
-   outputs = [
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/flatpak/flatpak/releases/download/${finalAttrs.version}/flatpak-${finalAttrs.version}.tar.xz";
--    hash = "sha256-HmPn8/5EtgLzTZKm/kb9ijvGvpRgwDwmgeV5dsZY7sM=";
-+    hash = "sha256-pYV6ZsQDndoF2SvcsrAz14jNJYlhAWfw7F8OyNT6xvI=";
-   };
- 
-   patches = [
+Being done in #529773.
