@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gitoxide: 0.54.0 -> 0.55.0
-Date: Mon, 22 Jun 2026 21:34:17 +0000
-Message-ID: <534389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitoxide: 0.54.0 -> 0.55.0
+Date: Mon, 22 Jun 2026 21:34:18 +0000
+Message-ID: <534389.patch.7ce824400029@nixpkgs.nixlore.dev>
+In-Reply-To: <534389@nixpkgs.nixlore.dev>
+References: <534389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534389/commits/7ce82440002989af7f0d3f8c314978fe1fc1a959
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534271.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2f4bef8a7c94988ab9b518730beb5dfcca83ba5e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534389
-base-commit: 911f9a10e17d64d1a9048c0406b312d4aba3a000
+ pkgs/by-name/gi/gitoxide/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitoxide/package.nix b/pkgs/by-name/gi/gitoxide/package.nix
+index b857ac360b24..9de996c6ec18 100644
+--- a/pkgs/by-name/gi/gitoxide/package.nix
++++ b/pkgs/by-name/gi/gitoxide/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitoxide";
+-  version = "0.54.0";
++  version = "0.55.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GitoxideLabs";
+     repo = "gitoxide";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MkOmxvACroJAB1nQZT1pcJ/Fn9gWNFwKiwVNb9iUlgY=";
++    hash = "sha256-UtdXlIvX82UUhc4RWZZTBV5kz4YqfOTd4D/pGhDUfSI=";
+   };
+ 
+-  cargoHash = "sha256-bYgGQa8Gym4dzkuTrOSu3NwUhYdZNtq7ACwVwhdKQRI=";
++  cargoHash = "sha256-Kv0NKA3OdHBn2M8DmcGyjcN2acGJYOdbczOb/nRsvDs=";
+ 
+   nativeBuildInputs = [
+     cmake
