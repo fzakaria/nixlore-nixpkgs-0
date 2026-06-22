@@ -1,17 +1,17 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendataloader-pdf: 2.2.1 -> 2.4.7
-Date: Mon, 22 Jun 2026 15:30:14 +0000
-Message-ID: <534204.c4770004724@nixpkgs.nixlore.dev>
-In-Reply-To: <534204@nixpkgs.nixlore.dev>
-References: <534204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-qube-heatpump: 1.11.0 -> 1.11.2
+Date: Mon, 22 Jun 2026 15:33:40 +0000
+Message-ID: <534237.r4545681966@nixpkgs.nixlore.dev>
+In-Reply-To: <534237@nixpkgs.nixlore.dev>
+References: <534237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534204#issuecomment-4770004724
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534237#pullrequestreview-4545681966
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this is fixing https://github.com/NixOS/nixpkgs/pull/523611 ?
+Approved.
 
-Yes, I've closed that one.
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
