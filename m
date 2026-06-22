@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coturn: 4.13.1 -> 4.14.0
-Date: Mon, 22 Jun 2026 13:36:02 +0000
-Message-ID: <534255.patch.b925c2875d21@nixpkgs.nixlore.dev>
-In-Reply-To: <534255@nixpkgs.nixlore.dev>
-References: <534255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.49.0 -> 1.50.0
+Date: Mon, 22 Jun 2026 13:38:02 +0000
+Message-ID: <534175.merged.1782135482@nixpkgs.nixlore.dev>
+In-Reply-To: <534175@nixpkgs.nixlore.dev>
+References: <534175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534255/commits/b925c2875d2148e346d4ffc7b610456ca5dfad86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534175
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coturn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-index 142647a7f086..538434419732 100644
---- a/pkgs/by-name/co/coturn/package.nix
-+++ b/pkgs/by-name/co/coturn/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "coturn";
--  version = "4.13.1";
-+  version = "4.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     tag = finalAttrs.version;
--    hash = "sha256-66bPrw/jUleEOKBBdNDa8qyxxQCiLk5saTnUQfDdTak=";
-+    hash = "sha256-fgO7FYJLg6hAbcHkgzeWonzJruCEMF8U1JjBqECdM2s=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 30bed707fe5ab24bd981efb5b126e0653bad297c.
