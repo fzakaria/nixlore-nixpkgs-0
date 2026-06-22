@@ -1,51 +1,17 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.web-cache: modernize
-Date: Mon, 22 Jun 2026 16:04:22 +0000
-Message-ID: <534291.patch.382e0db1ee76@nixpkgs.nixlore.dev>
-In-Reply-To: <534291@nixpkgs.nixlore.dev>
-References: <534291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wsgiproxy2: migrate to pyproject
+Date: Mon, 22 Jun 2026 16:06:32 +0000
+Message-ID: <534288.r4545945166@nixpkgs.nixlore.dev>
+In-Reply-To: <534288@nixpkgs.nixlore.dev>
+References: <534288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534291/commits/382e0db1ee76d680490ae723b69d4d98dbfc1563
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534288#pullrequestreview-4545945166
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/web-cache/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/web-cache/default.nix b/pkgs/development/python-modules/web-cache/default.nix
-index 1daca71ca2a4..aaa4ec066e94 100644
---- a/pkgs/development/python-modules/web-cache/default.nix
-+++ b/pkgs/development/python-modules/web-cache/default.nix
-@@ -6,16 +6,19 @@
-   isPy3k,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "web-cache";
-   version = "1.1.0";
-   pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "web_cache";
--    sha256 = "1d8f1s3i0s3h1jqvjq6cp639hhbbpxvyq7cf9dwzrvvvr0s0m8fm";
-+    hash = "sha256-1aEKNMh77/x5S44d7He/a0GYhrnMYLmxDHBoEIcODrU=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -31,4 +34,4 @@ buildPythonPackage rec {
-     license = lib.licenses.lgpl2Plus;
-     maintainers = with lib.maintainers; [ moni ];
-   };
--}
-+})
+The PR's base branch is set to `master`, but this PR causes 1937 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
