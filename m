@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yggdrasil: 0.5.13 -> 0.5.14
-Date: Mon, 22 Jun 2026 20:19:22 +0000
-Message-ID: <533467.r4547809829@nixpkgs.nixlore.dev>
-In-Reply-To: <533467@nixpkgs.nixlore.dev>
-References: <533467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reframe: 1.17.0 -> 1.17.1
+Date: Mon, 22 Jun 2026 20:19:54 +0000
+Message-ID: <533469.r4547813300@nixpkgs.nixlore.dev>
+In-Reply-To: <533469@nixpkgs.nixlore.dev>
+References: <533469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533467#pullrequestreview-4547809829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533469#pullrequestreview-4547813300
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
