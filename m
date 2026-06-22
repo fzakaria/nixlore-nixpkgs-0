@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Mon, 22 Jun 2026 20:57:24 +0000
-Message-ID: <534374.c4772979628@nixpkgs.nixlore.dev>
-In-Reply-To: <534374@nixpkgs.nixlore.dev>
-References: <534374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Date: Mon, 22 Jun 2026 20:57:42 +0000
+Message-ID: <534254.c4772982855@nixpkgs.nixlore.dev>
+In-Reply-To: <534254@nixpkgs.nixlore.dev>
+References: <534254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#issuecomment-4772979628
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254#issuecomment-4772982855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh, historically this was done on master, will rebase upon staging then.
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-Please rebase on `git merge-base master staging` instead. That makes it easier to test the builds locally.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-534254-to-release-25.11 origin/release-25.11
+cd .worktree/backport-534254-to-release-25.11
+git switch --create backport-534254-to-release-25.11
+git cherry-pick -x 1d6947077ee22cd86c0fb7df112f8cfa211ab374
+```
