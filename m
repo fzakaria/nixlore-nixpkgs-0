@@ -1,26 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 13:20:45 +0000
-Message-ID: <534075.rc3452515023@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.rc3452493359@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.rc3452493359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
+Date: Mon, 22 Jun 2026 13:20:57 +0000
+Message-ID: <534195.c4768734625@nixpkgs.nixlore.dev>
+In-Reply-To: <534195@nixpkgs.nixlore.dev>
+References: <534195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452515023
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195#issuecomment-4768734625
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-> @@ -196,6 +221,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    # test result: FAILED. 120 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
->    doCheck = false;
->  
-> +  # CMake builds libtree-sitter with wasm support; cargo still builds the CLI.
-> +  ${if wasmSupport then "configurePhase" else null} = ''
-> +    cmakeConfigurePhase
-> +    cd ..
-> +  '';
-
-https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452246779
+I think these packages should be added to python-aliases.
+- python3Packages.mpire
+- python3Packages.sphinx-versions
+- python3Packages.sphinxcontrib-images
