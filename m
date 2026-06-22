@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Mon, 22 Jun 2026 20:48:46 +0000
-Message-ID: <534374.c4772911584@nixpkgs.nixlore.dev>
-In-Reply-To: <534374@nixpkgs.nixlore.dev>
-References: <534374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reticulum-go: 0.9.5 -> 0.9.6
+Date: Mon, 22 Jun 2026 20:50:24 +0000
+Message-ID: <534279.closed.1782161424@nixpkgs.nixlore.dev>
+In-Reply-To: <534279@nixpkgs.nixlore.dev>
+References: <534279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#issuecomment-4772911584
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534279
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, historically this was done on master, will rebase upon staging then. I probably do not have the cycles to run this on staging though
+Closed without merging.
