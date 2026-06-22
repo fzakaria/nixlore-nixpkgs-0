@@ -1,30 +1,24 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
-Date: Mon, 22 Jun 2026 12:27:00 +0000
-Message-ID: <533439.rc3452164861@nixpkgs.nixlore.dev>
-In-Reply-To: <533439.patch.692ed3eced94@nixpkgs.nixlore.dev>
-References: <533439@nixpkgs.nixlore.dev> <533439.patch.692ed3eced94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
+Date: Mon, 22 Jun 2026 12:28:51 +0000
+Message-ID: <533148.rc3452177237@nixpkgs.nixlore.dev>
+In-Reply-To: <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev> <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#discussion_r3452164861
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3452177237
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
-> @@ -200,6 +200,15 @@ in
->            ${lib.getExe cfg.package} -u
->            chgrp resolvconf ${lib.escapeShellArgs cfg.subscriberFiles}
->            chmod g=u ${lib.escapeShellArgs cfg.subscriberFiles}
-> +        ''
-> +        # Inside a systemd-nspawn test container the tmpfs backing `/run` is
-> +        # effectively `noacl`, so `setfacl` fails with ENOTSUP and activation
-> +        # exits 4/NOPERMISSION. The ACL only grants the `resolvconf` group write
-> +        # access to `/run/resolvconf`; skipping it in-test costs multi-user
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+> @@ -675,8 +690,14 @@ let
+>                  --replace-fail "Godot Engine" "Godot Engine ${
+>                    lib.versions.majorMinor version + lib.optionalString withMono " (Mono)"
+>                  }"
+> -              cp icon.svg "$out/share/icons/hicolor/scalable/apps/godot.svg"
+> -              cp icon.png "$out/share/icons/godot.png"
+> +              ${lib.optionalString (lib.versionOlder version "4.7") ''
 
-I find the wording of this comment a bit hard to understand (especially the "costs multi-user resolvconf fidelity but not activation correctness" part). 
-
-Can we reformulate it for more clarity?
-
-I think the last sentence is not needed.
+Could you use an if/else here, just to make it clear that it's a one vs. the other thing, rather than two separate version dependent blocks?
