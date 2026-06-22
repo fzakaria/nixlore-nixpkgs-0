@@ -1,17 +1,15 @@
-From: "smissingham" <smissingham@users.noreply.github.com>
+From: "CodedNil" <CodedNil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filen-desktop: refactor
-Date: Sun, 21 Jun 2026 21:49:35 +0000
-Message-ID: <483392.r4540322448@nixpkgs.nixlore.dev>
-In-Reply-To: <483392@nixpkgs.nixlore.dev>
-References: <483392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/teamspeak3: Harden ts3 systemd service
+Date: Mon, 22 Jun 2026 18:41:12 +0000
+Message-ID: <483477.c4771688357@nixpkgs.nixlore.dev>
+In-Reply-To: <483477@nixpkgs.nixlore.dev>
+References: <483477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483392#pullrequestreview-4540322448
-X-GitHub-Login: smissingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483477#issuecomment-4771688357
+X-GitHub-Login: CodedNil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest master & re-ran nixpkgs-review.
-
-Should be good for merge.
+@Shados Please could you review?
