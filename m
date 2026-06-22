@@ -1,19 +1,34 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.11.4 -> 0.11.12
-Date: Mon, 22 Jun 2026 10:27:53 +0000
-Message-ID: <534050.r4543193399@nixpkgs.nixlore.dev>
-In-Reply-To: <534050@nixpkgs.nixlore.dev>
-References: <534050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
+Date: Mon, 22 Jun 2026 10:36:57 +0000
+Message-ID: <534051.c4767390626@nixpkgs.nixlore.dev>
+In-Reply-To: <534051@nixpkgs.nixlore.dev>
+References: <534051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534050#pullrequestreview-4543193399
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4767390626
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+since this will already trigger a mass rebuild why not enable structuredAttrs in dune build support as well ;)
 
-I sadly can't build this locally at the moment so I can't test it, but diff LGTM.
+ref https://github.com/NixOS/nixpkgs/issues/205690
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+also there's
+
+```console
+ocamlformat> Running phase: buildPhase
+ocamlformat> Warning: Cache directories could not be created: Permission denied; disabling
+ocamlformat> cache
+ocamlformat> Hint: Make sure the directory /homeless-shelter/.cache/dune/db/temp can be
+ocamlformat> created
+ocamlformat> Running phase: installPhase
+ocamlformat> Warning: Cache directories could not be created: Permission denied; disabling
+ocamlformat> cache
+ocamlformat> Hint: Make sure the directory /homeless-shelter/.cache/dune/db/temp can be
+ocamlformat> created
+```
+
+maybe we can also set `env.DUNE_CACHE = "disabled"` unconditionally
