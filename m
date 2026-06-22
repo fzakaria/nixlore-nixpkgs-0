@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_7: 7.1.4 -> 7.1.5
-Date: Mon, 22 Jun 2026 21:57:15 +0000
-Message-ID: <534379.c4773436251@nixpkgs.nixlore.dev>
-In-Reply-To: <534379@nixpkgs.nixlore.dev>
-References: <534379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg_7: 7.1.4 -> 7.1.5
+Date: Mon, 22 Jun 2026 21:57:54 +0000
+Message-ID: <534400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534379#issuecomment-4773436251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534400
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-26.05`, triggered by a label in #534379.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-534379-to-release-25.11 origin/release-25.11
-cd .worktree/backport-534379-to-release-25.11
-git switch --create backport-534379-to-release-25.11
-git cherry-pick -x bdc801e3c9e818beaa66cb15f759e4a1917a2b0a
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534400
+base-commit: 650a3d687b5538f46561442f5f4a454456b569c9
