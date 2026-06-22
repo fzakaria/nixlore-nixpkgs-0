@@ -1,40 +1,61 @@
 From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/86] python3Packages.paramiko: invoke is a required dependency
-Date: Mon, 22 Jun 2026 12:58:51 +0000
-Message-ID: <534248.patch.8806b112de55@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/86] duplicity: remove invoke from dependencies
+Date: Mon, 22 Jun 2026 12:58:52 +0000
+Message-ID: <534248.patch.5eaef1532890@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/8806b112de554ae6b991712b53f08396010c78a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/5eaef1532890d5a1ba2f4707c15fbc95ce6c3964
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9088b3d1674994911e0d24c851fb46cca48871a0)
-(cherry picked from commit f5ae9c36bfc691af8af70232640a43b0a703e067)
----
- pkgs/development/python-modules/paramiko/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+invoke is not a required dependency of duplicity.
+It does not appear in upstream's requirements.txt nor pyproject.toml:
+- https://gitlab.com/duplicity/duplicity/-/blob/dev/requirements.txt
+- https://gitlab.com/duplicity/duplicity/-/blob/dev/pyproject.toml
 
-diff --git a/pkgs/development/python-modules/paramiko/default.nix b/pkgs/development/python-modules/paramiko/default.nix
-index 156fae9d96d0..6350ba2e5a8a 100644
---- a/pkgs/development/python-modules/paramiko/default.nix
-+++ b/pkgs/development/python-modules/paramiko/default.nix
-@@ -30,6 +30,7 @@ buildPythonPackage rec {
-   dependencies = [
-     bcrypt
-     cryptography
-+    invoke
-     pynacl
-   ];
- 
-@@ -39,7 +40,6 @@ buildPythonPackage rec {
-       gssapi
+(cherry picked from commit b6254c48df9b757515242f80d7f78a598333b941)
+(cherry picked from commit 747ba2d3768790a11db05c5fd33706e238f6f4e1)
+---
+ pkgs/by-name/du/duplicity/package.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
+index 7cdb8eff47f2..8e7b8698a1a4 100644
+--- a/pkgs/by-name/du/duplicity/package.nix
++++ b/pkgs/by-name/du/duplicity/package.nix
+@@ -75,20 +75,17 @@ let
+       glib
      ];
-     ed25519 = [ ];
--    invoke = [ invoke ];
-   };
  
-   nativeCheckInputs = [
+-    pythonPath =
+-      with python3.pkgs;
+-      [
+-        b2sdk
+-        boto3
+-        idna
+-        pygobject3
+-        fasteners
+-        paramiko
+-        pexpect
+-        # Currently marked as broken.
+-        # pydrive2
+-      ]
+-      ++ paramiko.optional-dependencies.invoke;
++    pythonPath = with python3.pkgs; [
++      b2sdk
++      boto3
++      idna
++      pygobject3
++      fasteners
++      paramiko
++      pexpect
++      # Currently marked as broken.
++      # pydrive2
++    ];
+ 
+     nativeCheckInputs = [
+       gnupg # Add 'gpg' to PATH.
