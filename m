@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_container_0.12.3_=E2=86=92_1.0.0?=
-Date: Mon, 22 Jun 2026 20:55:42 +0000
-Message-ID: <534370.c4772963848@nixpkgs.nixlore.dev>
-In-Reply-To: <534370@nixpkgs.nixlore.dev>
-References: <534370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Date: Mon, 22 Jun 2026 20:56:49 +0000
+Message-ID: <534254.merged.1782161809@nixpkgs.nixlore.dev>
+In-Reply-To: <534254@nixpkgs.nixlore.dev>
+References: <534254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534370#issuecomment-4772963848
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being done in #529773.
+Merged into master as 4aed47116a8734922763cd8f477467b0a0bcd6d7.
