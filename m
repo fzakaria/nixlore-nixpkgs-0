@@ -1,15 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0-rolling-2026-06-10_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-06-17?=
-Date: Mon, 22 Jun 2026 10:19:03 +0000
-Message-ID: <532274.merged.1782123543@nixpkgs.nixlore.dev>
-In-Reply-To: <532274@nixpkgs.nixlore.dev>
-References: <532274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli: 7.22.0 -> 7.23.0
+Date: Mon, 22 Jun 2026 10:19:31 +0000
+Message-ID: <532169.c4767256790@nixpkgs.nixlore.dev>
+In-Reply-To: <532169@nixpkgs.nixlore.dev>
+References: <532169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532169#issuecomment-4767256790
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f3ebcf2991f38ac2ed28e30879c2f35ef827c2b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532169 --additional-package openapi-generator-cli.passthru.tests`
+Commit: `0edba6153bfc7d5471a57b12223d9c68616b54ce`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- authentik
+- warpgate
+
+  :white_check_mark: 5 packages built:
+
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- authentik
+- warpgate
+
+  :white_check_mark: 5 packages built:
+
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- warpgate
+
+  :white_check_mark: 2 packages built:
+
+- openapi-generator-cli
+- openapi-generator-cli.passthru.tests.example
