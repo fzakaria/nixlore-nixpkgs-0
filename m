@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltex-ls-plus: 18.6.1 -> 18.7.0
-Date: Mon, 22 Jun 2026 07:40:22 +0000
-Message-ID: <534170.patch.1a247910d693@nixpkgs.nixlore.dev>
-In-Reply-To: <534170@nixpkgs.nixlore.dev>
-References: <534170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] bcachefs-tools: mark as working on kernel 7.1
+Date: Mon, 22 Jun 2026 07:44:06 +0000
+Message-ID: <534171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534170/commits/1a247910d693f2bb6e9f4bfcfba96be9c0769e05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534171
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltex-ls-plus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #531909.
 
-diff --git a/pkgs/by-name/lt/ltex-ls-plus/package.nix b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-index 39ee4352f089..49f095779428 100644
---- a/pkgs/by-name/lt/ltex-ls-plus/package.nix
-+++ b/pkgs/by-name/lt/ltex-ls-plus/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "ltex-ls-plus";
--  version = "18.6.1";
-+  version = "18.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ltex-plus/ltex-ls-plus/releases/download/${version}/ltex-ls-plus-${version}.tar.gz";
--    sha256 = "sha256-YhuT1ZKpecysA4DuMrgko77L0t0Ve9VanXWHbX8p3qo=";
-+    sha256 = "sha256-z15a7ilSVw43QMB4YO8qQ8mS6GkxQkaZhdMrIYh6xlg=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534171
+base-commit: 05f18fa77b8ea772a1912388f283edd8f2b9af8e
