@@ -1,15 +1,16 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: fix message on failure to determine mmap ASLR entropy
-Date: Mon, 22 Jun 2026 09:34:39 +0000
-Message-ID: <533249.merged.1782120879@nixpkgs.nixlore.dev>
-In-Reply-To: <533249@nixpkgs.nixlore.dev>
-References: <533249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] staging-nixos-25.11 merge for 2026-06-19
+Date: Mon, 22 Jun 2026 09:57:42 +0000
+Message-ID: <533282.c4767071391@nixpkgs.nixlore.dev>
+In-Reply-To: <533282@nixpkgs.nixlore.dev>
+References: <533282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533249
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282#issuecomment-4767071391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 1015b12ba54dc58570dbd7dfc5d9805a89dced3d.
+This merge is blocking -small via these failures (aarch64 only):
+https://hydra.nixos.org/eval/1826487
