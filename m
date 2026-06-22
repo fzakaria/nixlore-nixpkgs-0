@@ -1,44 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/86] python3Packages.aiodns: 4.0.3 -> 4.0.4
-Date: Mon, 22 Jun 2026 12:58:46 +0000
-Message-ID: <534248.patch.8e3eb65c3ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/86] kdePackages.plasma-workspace: backport patch for Qt 6.11.1 regression
+Date: Mon, 22 Jun 2026 12:58:47 +0000
+Message-ID: <534248.patch.c5cd03ad0d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/8e3eb65c3ca2bc14678edf33a304378a119a6e28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/c5cd03ad0d9e333731b36d2c627661614ad35214
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/saghul/aiodns/compare/v4.0.3...v4.0.4
-
-Changelog: https://github.com/saghul/aiodns/releases/tag/v4.0.4
-(cherry picked from commit a53c6a389758b5517c67c2481d49656191a20880)
-(cherry picked from commit 10cf133bbf1f994932c9544c80c0efd62be8203e)
+(cherry picked from commit 66adfb9dab823f579f9d45ee241731a10fb4e7eb)
+(cherry picked from commit 7a4e6649b6583df4d70a99c27c50e06ae5a12f6f)
 ---
- pkgs/development/python-modules/aiodns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/kde/plasma/plasma-workspace/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
-index 1a147d54fa04..21251500362e 100644
---- a/pkgs/development/python-modules/aiodns/default.nix
-+++ b/pkgs/development/python-modules/aiodns/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
+index d7a60c785318..26211754685f 100644
+--- a/pkgs/kde/plasma/plasma-workspace/default.nix
++++ b/pkgs/kde/plasma/plasma-workspace/default.nix
+@@ -25,6 +25,7 @@
+   libqalculate,
+   pipewire,
+   gpsd,
++  fetchpatch,
+ }:
+ mkKdeDerivation {
+   pname = "plasma-workspace";
+@@ -42,6 +43,12 @@ mkKdeDerivation {
  
- buildPythonPackage (finalAttrs: {
-   pname = "aiodns";
--  version = "4.0.3";
-+  version = "4.0.4";
-   pyproject = true;
+     # stop accidentally duplicating fontconfig configs
+     ./fontconfig.patch
++
++    # backport qt 6.11.1 regression workaround
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/plasma-workspace/-/commit/31a64dfa1a71ab1b6a495f2f44132c86858acb8f.diff";
++      hash = "sha256-j+AEdDlutDuXmYdK8BJH8bgDF9gieCkbFJK8di+9nxk=";
++    })
+   ];
  
-   src = fetchFromGitHub {
-     owner = "saghul";
-     repo = "aiodns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a26n8n/nxq/LxgPCQJNFjU4yVSCL7YK1lBkiDdVDo2w=";
-+    hash = "sha256-TLiiSRhZaEbHeyrQPk8uvj10VEttRanYEgkBy7DxH4Y=";
-   };
- 
-   build-system = [ setuptools ];
+   outputs = [
