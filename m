@@ -1,15 +1,19 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] corefonts: refactor
-Date: Mon, 22 Jun 2026 19:58:50 +0000
-Message-ID: <534354.c4772447688@nixpkgs.nixlore.dev>
-In-Reply-To: <534354@nixpkgs.nixlore.dev>
-References: <534354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beets-minimal: 2.11.0 -> 2.12.0
+Date: Mon, 22 Jun 2026 19:59:10 +0000
+Message-ID: <534362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354#issuecomment-4772447688
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534362
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's potentially more that could be done (finalattrs probably would be nice) but I'll leave it here for now, I didn't want to disturb the unpackPhase too much.
+Draft due to:
+
+- https://github.com/nix-community/nixpkgs-update/issues/437
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534362
+base-commit: b30a7cd03f311856bd3c6d1736868242c19c8071
