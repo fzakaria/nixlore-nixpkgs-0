@@ -1,38 +1,46 @@
-From: "ckruse" <ckruse@users.noreply.github.com>
+From: "Christian Kruse" <cjk@defunct.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitte: 0.7.2 -> 0.8.0
-Date: Mon, 22 Jun 2026 17:23:03 +0000
-Message-ID: <534318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitte: 0.7.2 -> 0.8.0
+Date: Mon, 22 Jun 2026 17:23:04 +0000
+Message-ID: <534318.patch.899fcfd53bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <534318@nixpkgs.nixlore.dev>
+References: <534318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534318/commits/899fcfd53bc68ecd3f78c49884928d6fd7d9f3e9
 X-GitHub-Login: ckruse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump Gitte from 0.7.2 to 0.8.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534318
-base-commit: 33e41f7d041d3048ad61d7b946b2cb73795f4dc8
+ pkgs/by-name/gi/gitte/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitte/package.nix b/pkgs/by-name/gi/gitte/package.nix
+index 2daf9cd2d8df..6d441da9c7d2 100644
+--- a/pkgs/by-name/gi/gitte/package.nix
++++ b/pkgs/by-name/gi/gitte/package.nix
+@@ -22,7 +22,7 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gitte";
+-  version = "0.7.2";
++  version = "0.8.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ckruse";
+     repo = "Gitte";
+     tag = finalAttrs.version;
+-    hash = "sha256-ZnJhObVZgseUz4cb/poaUmxfV+v11SC4xlNQDkff/fs=";
++    hash = "sha256-niVICk2RtDFA0/NK4cP+CU4uII/LcYjB+ZV60IHmr40=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Ouz9foDYXzK3UH6mjrM2T55U63FqOLLgCljNKSKIA/E=";
++    hash = "sha256-hJlO4GXPg6LWBCSKTQAwAawgWwN+OckvV2t9svTsaj4=";
+   };
+ 
+   strictDeps = true;
