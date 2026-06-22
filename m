@@ -1,19 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-mit: 6.1.0 -> 6.4.3
-Date: Mon, 22 Jun 2026 13:54:19 +0000
-Message-ID: <534238.r4544698198@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 13:54:35 +0000
+Message-ID: <534238.c4769038020@nixpkgs.nixlore.dev>
 In-Reply-To: <534238@nixpkgs.nixlore.dev>
 References: <534238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534238#pullrequestreview-4544698198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534238#issuecomment-4769038020
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
