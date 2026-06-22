@@ -1,41 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/86] libde265: 1.0.18 -> 1.0.19
-Date: Mon, 22 Jun 2026 12:58:58 +0000
-Message-ID: <534248.patch.752123aaa9a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/86] python3Packages.starlette: 0.52.1 -> 1.1.0
+Date: Mon, 22 Jun 2026 12:58:59 +0000
+Message-ID: <534248.patch.96f63700bc85@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/752123aaa9a161eba848be49162de3deb6e1e4c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/96f63700bc8536004e18405ee9326a3e2e46a8cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8aa7c75b47254ac38ee2470c3ad42a7d6af5bb99)
-(cherry picked from commit a14161da713e1511cdffa409d62ee71adc34c509)
+https://www.starlette.io/release-notes/#110
+https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr
+
+Fixes: CVE-2026-48710
+(cherry picked from commit 83ece5c3a1e6340a1d9b9b40db3d5c50e9e05672)
+(cherry picked from commit a416d0dc4ff922c0ba1f72c0d5ed53bef01f4ed7)
 ---
- pkgs/by-name/li/libde265/package.nix | 4 ++--
+ pkgs/development/python-modules/starlette/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index 51e24c6ed5ac..65121864428c 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -15,14 +15,14 @@
- }:
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index 219ce1e8b7a7..e66a5cf7a80d 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -27,14 +27,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.0.18";
-+  version = "1.0.19";
-   pname = "libde265";
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.52.1";
++  version = "1.1.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-N6K82ElrzrMSNKfPTDsc5onrxucIJ8niwFgbaEPPd2I=";
-+    hash = "sha256-77OIclR2TwOigo/k5ps9S0TrDNvEjf290PqZyqBcydo=";
+     owner = "encode";
+     repo = "starlette";
+     tag = version;
+-    hash = "sha256-XPAeRnh9a0A1/5VGZzzGQBhlBsih1VR8QmFdkxG5cQE=";
++    hash = "sha256-9iQXlpA1VDGw1c7X1zJPmJ3Dub46PwqrVIX1+fWOZ7M=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ hatchling ];
