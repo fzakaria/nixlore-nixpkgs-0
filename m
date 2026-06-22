@@ -1,23 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "gradientvera" <gradientvera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
-Date: Mon, 22 Jun 2026 18:48:11 +0000
-Message-ID: <533961.c4771764904@nixpkgs.nixlore.dev>
-In-Reply-To: <533961@nixpkgs.nixlore.dev>
-References: <533961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smartgit: 24.1.5 -> 26.1.038
+Date: Mon, 22 Jun 2026 18:57:08 +0000
+Message-ID: <533558.rc3454746385@nixpkgs.nixlore.dev>
+In-Reply-To: <533558.rc3449604227@nixpkgs.nixlore.dev>
+References: <533558@nixpkgs.nixlore.dev> <533558.rc3449604227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4771764904
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533558#discussion_r3454746385
+X-GitHub-Login: gradientvera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The change fixes the compilation for me. I18n is broken, but I suspect this is not related this change:
+> diff --git a/pkgs/by-name/sm/smartgit/package.nix b/pkgs/by-name/sm/smartgit/package.nix
+> @@ -16,13 +16,13 @@ let
+> [...]
+>  
+>    src = fetchurl {
+> -    url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${
+> +    url = "https://download.smartgit.dev/smartgit/smartgit-${
+>        builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+> -    }.tar.gz";
+> -    hash = "sha256-YqueTbwA9KcXEJG5TeWkPzzNyAnnJQ1+VQYsqZKS2/I=";
+> +    }-linux-amd64.tar.gz";
 
-   Thanks for testing.
-
-   I can reproduce the i18n/resource path issue too. It looks unrelated to this build fix:
- qelectrotech is compiled with upstream's default `/usr/local/share/qelectrotech/...` paths
- while nixpkgs installs the resources under `$out/share/qelectrotech/...`.
-
-   I'd keep this PR scoped to the build fix.
+Seems better yeah, I changed the src to that one and added git to the PATH as well so it can find it
