@@ -1,33 +1,31 @@
 From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] petsc: 3.24.6 -> 3.25.2; bulk upgrade of petsc related packages
-Date: Sun, 21 Jun 2026 14:06:52 +0000
-Message-ID: <519873.c4762225740@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 02:59:21 +0000
+Message-ID: <519873.c4764303804@nixpkgs.nixlore.dev>
 In-Reply-To: <519873@nixpkgs.nixlore.dev>
 References: <519873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873#issuecomment-4762225740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873#issuecomment-4764303804
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 519873`
-Commit: [`383e038e0bda3a899772886e56f33616c12326b0`](https://github.com/NixOS/nixpkgs/commit/383e038e0bda3a899772886e56f33616c12326b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/383e038e0bda3a899772886e56f33616c12326b0..pull/519873/head))
-Merge: [`6a9f7d668f8e4553fe287769a5e0e9ecca0a1505`](https://github.com/NixOS/nixpkgs/commit/6a9f7d668f8e4553fe287769a5e0e9ecca0a1505)
-
-Logs: https://github.com/qbisi/nixpkgs-review-gha/actions/runs/27904474870/attempts/1
+Commit: `383e038e0bda3a899772886e56f33616c12326b0`
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-linux`
 
-  :white_check_mark: 32 packages built:
+  :white_check_mark: 33 packages built:
 
 - dolfinx
+- getdp
 - libsupermesh
 - petsc
 - pflotran
