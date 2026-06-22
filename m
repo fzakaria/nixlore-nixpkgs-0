@@ -1,43 +1,22 @@
-From: "Grant Yang" <38170305+ROTARTSI82@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mathematica: 14.3.0 -> 15 https://writings.stephenwolfram.com/2026/06/launching-version-15-of-wolfram-language-mathematica-built-in-useful-ai-lots-of-new-core-functionality/
-Date: Mon, 22 Jun 2026 23:09:28 +0000
-Message-ID: <534415.patch.fd0954029a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <534415@nixpkgs.nixlore.dev>
-References: <534415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sourceHighlight: rename to source-highlight, cleanup
+Date: Mon, 22 Jun 2026 23:09:48 +0000
+Message-ID: <534382.r4548778035@nixpkgs.nixlore.dev>
+In-Reply-To: <534382@nixpkgs.nixlore.dev>
+References: <534382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534415/commits/fd0954029a6b8f525702458a6d070142d0865649
-X-GitHub-Login: ROTARTSI82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534382#pullrequestreview-4548778035
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mathematica/versions.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/pkgs/by-name/ma/mathematica/versions.nix b/pkgs/by-name/ma/mathematica/versions.nix
-index 67ae0e5d3086..5fbd2ecd61b0 100644
---- a/pkgs/by-name/ma/mathematica/versions.nix
-+++ b/pkgs/by-name/ma/mathematica/versions.nix
-@@ -4,6 +4,20 @@
-     nix --extra-experimental-features nix-command hash file <installer-file>
- */
- [
-+  {
-+    version = "15.0.0";
-+    lang = "en";
-+    language = "English";
-+    hash = "sha256-3xEWSCe4g8utJre7h6pr3uADh0VrDN+gh4Ye7eREyLw=";
-+    installer = "Wolfram_15_LIN.sh";
-+  }
-+  {
-+    version = "15.0.0";
-+    lang = "en";
-+    language = "English";
-+    hash = "sha256-5GulP3FM7p/RBKJskVzywPGJMS90GNATpczcceKmUKo=";
-+    installer = "Wolfram_15.sh";
-+  }
-   {
-     version = "14.3.0";
-     lang = "en";
+The PR's base branch is set to `master`, but 1383 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 88521e24722e1ee78fc0b571bf644972e632e2fb 721c3f8247b2e5ab8ab7bd27c89dda3c95cab4c0
+  git push --force-with-lease
+  ```
