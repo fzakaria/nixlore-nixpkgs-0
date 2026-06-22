@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-subunit: rename from subunit
-Date: Mon, 22 Jun 2026 17:36:29 +0000
-Message-ID: <534049.merged.1782149789@nixpkgs.nixlore.dev>
-In-Reply-To: <534049@nixpkgs.nixlore.dev>
-References: <534049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.grpc-google-iam-v1: 3.31.3 -> 0.14.4
+Date: Mon, 22 Jun 2026 17:37:01 +0000
+Message-ID: <534042.merged.1782149821@nixpkgs.nixlore.dev>
+In-Reply-To: <534042@nixpkgs.nixlore.dev>
+References: <534042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534042
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7476fccabd351ab17ede70bdbd247fdea9283cb6.
+Merged into staging as b04f8401f3ff60137460aab1dabd2878445b119e.
