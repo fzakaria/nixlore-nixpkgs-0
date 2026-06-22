@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 3.10.0 -> 3.13.0
-Date: Mon, 22 Jun 2026 17:32:35 +0000
-Message-ID: <534321.patch.9b90c5da7fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <534321@nixpkgs.nixlore.dev>
-References: <534321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wfview: 2.11 -> 2.23
+Date: Mon, 22 Jun 2026 17:34:45 +0000
+Message-ID: <534308.c4771092500@nixpkgs.nixlore.dev>
+In-Reply-To: <534308@nixpkgs.nixlore.dev>
+References: <534308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534321/commits/9b90c5da7fd88b75de0075f289e377900b7d6c39
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534308#issuecomment-4771092500
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 15be16873943..5ee10e29eb8f 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.10.0";
-+  version = "3.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-nVk4KjNOIQQRRRvyPdSodL4s3yarIb1p2t2fBNcMps4=";
-+    hash = "sha256-tPVGMAP45x/4NTL8px9jEbW6hQyhiOYiZp0tuDdfYL8=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-IMUbBYFiSS0AfsenPvxoC5HHHW7Lhxfd5DaysgV+vBU=";
-+  npmDepsHash = "sha256-0/tHzfJrotlCxhiiVC6yddlj62Ef6IAeaZf/xufFiWU=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 534308`
+Commit: [`33b007b0d5be0f48d73cd877fea7f633a1c0b234`](https://github.com/NixOS/nixpkgs/commit/33b007b0d5be0f48d73cd877fea7f633a1c0b234) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33b007b0d5be0f48d73cd877fea7f633a1c0b234..pull/534308/head))
+Merge: [`7ef4c837bd235d4c2d5fae19d2e2bff0e61c9cae`](https://github.com/NixOS/nixpkgs/commit/7ef4c837bd235d4c2d5fae19d2e2bff0e61c9cae)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27971259291/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wfview
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wfview
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- wfview
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- wfview
