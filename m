@@ -1,15 +1,17 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.csv2md: 1.6.0 -> 1.7.1
-Date: Mon, 22 Jun 2026 23:31:49 +0000
-Message-ID: <534093.c4774091181@nixpkgs.nixlore.dev>
-In-Reply-To: <534093@nixpkgs.nixlore.dev>
-References: <534093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
+Date: Mon, 22 Jun 2026 23:33:13 +0000
+Message-ID: <534195.r4548860504@nixpkgs.nixlore.dev>
+In-Reply-To: <534195@nixpkgs.nixlore.dev>
+References: <534195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534093#issuecomment-4774091181
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195#pullrequestreview-4548860504
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
