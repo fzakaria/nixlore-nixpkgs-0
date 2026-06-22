@@ -1,46 +1,48 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pdfding: 1.8.0 -> 1.9.0
-Date: Mon, 22 Jun 2026 10:59:30 +0000
-Message-ID: <534182.c4767557290@nixpkgs.nixlore.dev>
-In-Reply-To: <534182@nixpkgs.nixlore.dev>
-References: <534182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] server-box: 1.0.1409 -> 1.0.1426
+Date: Mon, 22 Jun 2026 11:02:05 +0000
+Message-ID: <534212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534182#issuecomment-4767557290
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534212
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 534182 -p pdfding -p pdfding.passthru.tests.basic -p pdfding.passthru.tests.s3-backups -p pdfding.passthru.tests.postgres`
-Commit: [`d59901a886279707503fa03cf7195b37fbfc8901`](https://github.com/NixOS/nixpkgs/commit/d59901a886279707503fa03cf7195b37fbfc8901) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d59901a886279707503fa03cf7195b37fbfc8901..pull/534182/head))
-Merge: [`354d180d0190f7743a66cddc0237aff8387c5973`](https://github.com/NixOS/nixpkgs/commit/354d180d0190f7743a66cddc0237aff8387c5973)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27946189164/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pdfding.passthru.tests.postgres
-
-  :white_check_mark: 3 packages built:
-
-- pdfding
-- pdfding.passthru.tests.basic
-- pdfding.passthru.tests.s3-backups
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- pdfding
-- pdfding.passthru.tests.basic
-- pdfding.passthru.tests.postgres
-- pdfding.passthru.tests.s3-backups
+GitHub: https://github.com/NixOS/nixpkgs/pull/534212
+base-commit: 6f7dde8641ad9a1b6c08431bcfe2ea395c3faec0
