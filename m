@@ -1,44 +1,144 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/86] python3Packages.mistune: 3.2.0 -> 3.2.1
-Date: Mon, 22 Jun 2026 12:59:11 +0000
-Message-ID: <534248.patch.88fbe351f206@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/86] rsync: 3.4.1 -> 3.4.3
+Date: Mon, 22 Jun 2026 12:59:12 +0000
+Message-ID: <534248.patch.1ed273b4fe75@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/88fbe351f206444955adad33486d7e453223f516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/1ed273b4fe75c4bbc50228fee8132abfa607d128
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lepture/mistune/compare/v3.2.0...v3.2.1
-
-Changelog: https://github.com/lepture/mistune/blob/v3.2.1/docs/changes.rst
-(cherry picked from commit efdf5458bd1bbff0bb38dba4b05ac1766ecd9590)
-(cherry picked from commit 70c873b54906f9d82f329a6f6e5679ca180e0933)
+https://download.samba.org/pub/rsync/NEWS.html#3.4.2
+https://download.samba.org/pub/rsync/NEWS.html#3.4.3
+(cherry picked from commit 6f04e4e7027cb6ecb7d696cacc31ef785a142021)
+(cherry picked from commit b63badda2293d801ec9e59867c4db91458b90a61)
 ---
- pkgs/development/python-modules/mistune/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../rsync/fix-tests-in-darwin-sandbox.patch   | 56 -------------------
+ pkgs/by-name/rs/rsync/package.nix             | 23 ++++----
+ 2 files changed, 10 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/by-name/rs/rsync/fix-tests-in-darwin-sandbox.patch
 
-diff --git a/pkgs/development/python-modules/mistune/default.nix b/pkgs/development/python-modules/mistune/default.nix
-index a130857e1a71..8cdfa4023ded 100644
---- a/pkgs/development/python-modules/mistune/default.nix
-+++ b/pkgs/development/python-modules/mistune/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/rs/rsync/fix-tests-in-darwin-sandbox.patch b/pkgs/by-name/rs/rsync/fix-tests-in-darwin-sandbox.patch
+deleted file mode 100644
+index d9209a97c1ed..000000000000
+--- a/pkgs/by-name/rs/rsync/fix-tests-in-darwin-sandbox.patch
++++ /dev/null
+@@ -1,56 +0,0 @@
+-From 9b104ed9859f17b6ed4c4ad01806c75a0c197dd7 Mon Sep 17 00:00:00 2001
+-From: Emily <hello@emily.moe>
+-Date: Tue, 5 Aug 2025 15:55:24 +0100
+-Subject: [PATCH] Allow `ls(1)` to fail in test setup
+-
+-This can happen when the tests are unable to `stat(2)` some files in
+-`/etc`, `/bin`, or `/`, due to Unix permissions or other sandboxing. We
+-still guard against serious errors, which use exit code 2.
+----
+- testsuite/longdir.test | 4 ++--
+- testsuite/rsync.fns    | 8 ++++----
+- 2 files changed, 6 insertions(+), 6 deletions(-)
+-
+-diff --git a/testsuite/longdir.test b/testsuite/longdir.test
+-index 8d66bb5f..26747292 100644
+---- a/testsuite/longdir.test
+-+++ b/testsuite/longdir.test
+-@@ -16,9 +16,9 @@ makepath "$longdir" || test_skipped "unable to create long directory"
+- touch "$longdir/1" || test_skipped "unable to create files in long directory"
+- date > "$longdir/1"
+- if [ -r /etc ]; then
+--    ls -la /etc >"$longdir/2"
+-+    ls -la /etc >"$longdir/2" || [ $? -eq 1 ]
+- else
+--    ls -la / >"$longdir/2"
+-+    ls -la / >"$longdir/2" || [ $? -eq 1 ]
+- fi
+- checkit "$RSYNC --delete -avH '$fromdir/' '$todir'" "$fromdir/" "$todir"
+- 
+-diff --git a/testsuite/rsync.fns b/testsuite/rsync.fns
+-index 2ab97b69..f7da363f 100644
+---- a/testsuite/rsync.fns
+-+++ b/testsuite/rsync.fns
+-@@ -195,15 +195,15 @@ hands_setup() {
+-     echo some data > "$fromdir/dir/subdir/foobar.baz"
+-     mkdir "$fromdir/dir/subdir/subsubdir"
+-     if [ -r /etc ]; then
+--	ls -ltr /etc > "$fromdir/dir/subdir/subsubdir/etc-ltr-list"
+-+	ls -ltr /etc > "$fromdir/dir/subdir/subsubdir/etc-ltr-list" || [ $? -eq 1 ]
+-     else
+--	ls -ltr / > "$fromdir/dir/subdir/subsubdir/etc-ltr-list"
+-+	ls -ltr / > "$fromdir/dir/subdir/subsubdir/etc-ltr-list" || [ $? -eq 1 ]
+-     fi
+-     mkdir "$fromdir/dir/subdir/subsubdir2"
+-     if [ -r /bin ]; then
+--	ls -lt /bin > "$fromdir/dir/subdir/subsubdir2/bin-lt-list"
+-+	ls -lt /bin > "$fromdir/dir/subdir/subsubdir2/bin-lt-list" || [ $? -eq 1 ]
+-     else
+--	ls -lt / > "$fromdir/dir/subdir/subsubdir2/bin-lt-list"
+-+	ls -lt / > "$fromdir/dir/subdir/subsubdir2/bin-lt-list" || [ $? -eq 1 ]
+-     fi
+- 
+- #      echo testing head:
+--- 
+-2.50.1
+-
+diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+index ce2e35c17684..c8137c8cf3c3 100644
+--- a/pkgs/by-name/rs/rsync/package.nix
++++ b/pkgs/by-name/rs/rsync/package.nix
+@@ -1,12 +1,11 @@
+ {
+   lib,
+   stdenv,
+-  fetchpatch,
+   fetchurl,
  
- buildPythonPackage rec {
-   pname = "mistune";
--  version = "3.2.0";
-+  version = "3.2.1";
-   pyproject = true;
+   updateAutotoolsGnuConfigScriptsHook,
+   perl,
+-
++  python3,
+   libiconv,
+   zlib,
+   popt,
+@@ -29,23 +28,17 @@
  
-   src = fetchFromGitHub {
-     owner = "lepture";
-     repo = "mistune";
-     tag = "v${version}";
--    hash = "sha256-rUEZNVuMT5+GsMakrkK6rshKSKtTTN72kK92AmQ8bl8=";
-+    hash = "sha256-8AEEh/SWAk/Esq0jAoZGLw1FIQUw6C5Xq8CgnI2fjv0=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rsync";
+-  version = "3.4.1";
++  version = "3.4.3";
+ 
+   src = fetchurl {
+     # signed with key 9FEF 112D CE19 A0DC 7E88  2CB8 1BB2 4997 A853 5F6F
+     url = "mirror://samba/rsync/src/rsync-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-KSS8s6Hti1UfwQH3QLnw/gogKxFQJ2R89phQ1l/YjFI=";
++    hash = "sha256-xy5jyjAhy8gLqG7DAQJ3P0xWMfvEkrUudzs5WPgqU9M=";
    };
  
-   build-system = [ setuptools ];
+-  patches = [
+-    # See: <https://github.com/RsyncProject/rsync/pull/790>
+-    ./fix-tests-in-darwin-sandbox.patch
+-    # fix compilation with gcc15
+-    (fetchpatch {
+-      url = "https://github.com/RsyncProject/rsync/commit/a4b926dcdce96b0f2cc0dc7744e95747b233500a.patch";
+-      hash = "sha256-UiEQJ+p2gtIDYNJqnxx4qKgItKIZzCpkHnvsgoxBmSE=";
+-    })
+-  ];
++  preBuild = ''
++    patchShebangs ./runtests.py
++  '';
+ 
+   nativeBuildInputs = [
+     updateAutotoolsGnuConfigScriptsHook
+@@ -86,6 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.tests = { inherit (nixosTests) rsyncd; };
+ 
++  nativeCheckInputs = [
++    python3
++  ];
++
+   # Test fails when built in a chroot store
+   preCheck = ''
+     rm testsuite/chgrp.test
