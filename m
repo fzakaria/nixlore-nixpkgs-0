@@ -1,48 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: inherit meta from ha-mcp
-Date: Mon, 22 Jun 2026 01:43:44 +0000
-Message-ID: <534099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.ha_mcp_tools: inherit meta from ha-mcp
+Date: Mon, 22 Jun 2026 01:43:45 +0000
+Message-ID: <534099.patch.d7e5ca853c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <534099@nixpkgs.nixlore.dev>
+References: <534099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534099/commits/d7e5ca853c3ed73f0273dab248211e0bf3629ccb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534099
-base-commit: 42342cbe4e6f9fdf22afb69b611f803c9c5dab67
+ .../custom-components/ha_mcp_tools/package.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
+index 493d480c4d8a..17f633b41ba7 100644
+--- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
+@@ -6,7 +6,7 @@
+   ruamel-yaml,
+ }:
+ 
+-buildHomeAssistantComponent rec {
++buildHomeAssistantComponent {
+   domain = "ha_mcp_tools";
+   inherit (ha-mcp) version src;
+   inherit (ha-mcp.src) owner;
+@@ -23,10 +23,12 @@ buildHomeAssistantComponent rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/homeassistant-ai/ha-mcp/releases/tag/v${version}";
++    inherit (ha-mcp.meta)
++      changelog
++      homepage
++      license
++      maintainers
++      ;
+     description = "Home Assistant custom component for the MCP (Model Context Protocol) server";
+-    homepage = "https://github.com/homeassistant-ai/ha-mcp";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.jamiemagee ];
+   };
+ }
