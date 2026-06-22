@@ -1,57 +1,73 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "tbutterbot" <tbutterbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-vandelay: 1.0.3 -> 1.0.4
-Date: Mon, 22 Jun 2026 21:57:59 +0000
-Message-ID: <534401.patch.644f4d86cbeb@nixpkgs.nixlore.dev>
-In-Reply-To: <534401@nixpkgs.nixlore.dev>
-References: <534401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-polaris: 10.1.7 -> 10.2.5
+Date: Mon, 22 Jun 2026 22:00:15 +0000
+Message-ID: <534396.c4773456462@nixpkgs.nixlore.dev>
+In-Reply-To: <534396@nixpkgs.nixlore.dev>
+References: <534396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534401/commits/644f4d86cbeb61bf09df202d65d454b826bde069
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534396#issuecomment-4773456462
+X-GitHub-Login: tbutterbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* add `passthru.updateScript` attr
-* diff: https://github.com/stalwartlabs/vandelay/compare/v1.0.3...v1.0.4
-* changelog: https://github.com/stalwartlabs/vandelay/releases/tag/v1.0.4
----
- pkgs/by-name/st/stalwart-vandelay/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-index 7bd07b062b84..e3ff46155964 100644
---- a/pkgs/by-name/st/stalwart-vandelay/package.nix
-+++ b/pkgs/by-name/st/stalwart-vandelay/package.nix
-@@ -2,19 +2,20 @@
-   lib,
-   cacert,
-   fetchFromGitHub,
-+  nix-update-script,
-   rustPlatform,
-   versionCheckHook,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vandelay";
--  version = "1.0.3";
-+  version = "1.0.4";
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "vandelay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-khEK+uB/CrNBv4syDO9smDx9CbQ2BeDLZQn3wBuuA1g=";
-+    hash = "sha256-5ByuCsKi0fFHwSWsYgjJcVo072buHiCFKHodAdF6Mrw=";
-   };
--  cargoHash = "sha256-i0MtrOIguU4bXeTqvyJjwvJwherib2vCnW7hTFB0aNk=";
-+  cargoHash = "sha256-BI5O55KeHhQ9dFjLkRX4cK7DWaPJx6/NYH/F6IXec7E=";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-   # called `Result::unwrap()` on an `Err` value: Tls("rustls platform verifier: unexpected error: No CA certificates were loaded from the system")
-@@ -23,6 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-+  passthru.updateScript = nix-update-script { };
-   meta = {
-     description = "JMAP importer-exporter (and backup tool)";
-     longDescription = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 534396`
+Commit: [`1c79df227717ba207d2bd6a18e3037ea4d3bdd16`](https://github.com/NixOS/nixpkgs/commit/1c79df227717ba207d2bd6a18e3037ea4d3bdd16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c79df227717ba207d2bd6a18e3037ea4d3bdd16..pull/534396/head))
+Merge: [`c936e011370d3efc2c41f65d3695c731ee96ecab`](https://github.com/NixOS/nixpkgs/commit/c936e011370d3efc2c41f65d3695c731ee96ecab)
+
+Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/27986223732/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/95mg9b7dslq3j8ysb26vgfrxccf7jrfr-kubernetes-polaris-10.2.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
+  ' \
+  /nix/store/j1c6k94g1camqp69qngfn21d7kiys4bn-kubernetes-polaris-10.2.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubernetes-polaris
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kubernetes-polaris
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- kubernetes-polaris
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- kubernetes-polaris
