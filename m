@@ -1,46 +1,50 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.waybackpy: modernize
-Date: Mon, 22 Jun 2026 16:03:46 +0000
-Message-ID: <534290.patch.ad297ac4c9d8@nixpkgs.nixlore.dev>
-In-Reply-To: <534290@nixpkgs.nixlore.dev>
-References: <534290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.web-cache: migrate to pyproject
+Date: Mon, 22 Jun 2026 16:04:20 +0000
+Message-ID: <534291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534290/commits/ad297ac4c9d8fc668ee198ab66a2a3467946b3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534291
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/waybackpy/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+- #515974 (Part Of)
 
-diff --git a/pkgs/development/python-modules/waybackpy/default.nix b/pkgs/development/python-modules/waybackpy/default.nix
-index 6b8924e0d4e3..f95c25cf6976 100644
---- a/pkgs/development/python-modules/waybackpy/default.nix
-+++ b/pkgs/development/python-modules/waybackpy/default.nix
-@@ -8,13 +8,15 @@
-   requests,
-   pytest,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "waybackpy";
-   version = "3.0.6";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-SXo3F1arp2ROt62g69TtsVy4xTvBNMyXO/AjoSyv+D8=";
-   };
- 
-@@ -36,4 +38,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ chpatrick ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534291
+base-commit: 3cdc8d1165a768c020acfead666b09cb147f6d89
