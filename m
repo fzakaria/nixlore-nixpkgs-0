@@ -1,34 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.55 -> 0.0.56
-Date: Mon, 22 Jun 2026 07:58:21 +0000
-Message-ID: <534167.c4766129837@nixpkgs.nixlore.dev>
-In-Reply-To: <534167@nixpkgs.nixlore.dev>
-References: <534167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.6.10 -> 2026.6.17
+Date: Mon, 22 Jun 2026 07:58:30 +0000
+Message-ID: <534123.r4542139715@nixpkgs.nixlore.dev>
+In-Reply-To: <534123@nixpkgs.nixlore.dev>
+References: <534123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534167#issuecomment-4766129837
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534123#pullrequestreview-4542139715
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 534167`
-Commit: `3b6289388b5f382ef5a84d2149896385e1fd7d93`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sandbox-runtime
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- sandbox-runtime
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
