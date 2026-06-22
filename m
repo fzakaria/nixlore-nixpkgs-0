@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] waypaper: 2.7-unstable-2026-01-13 -> 2.8
-Date: Mon, 22 Jun 2026 03:32:35 +0000
-Message-ID: <534116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waypaper: 2.7-unstable-2026-01-13 -> 2.8
+Date: Mon, 22 Jun 2026 03:32:36 +0000
+Message-ID: <534116.patch.6281e0d2a2e6@nixpkgs.nixlore.dev>
+In-Reply-To: <534116@nixpkgs.nixlore.dev>
+References: <534116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534116/commits/6281e0d2a2e6c32f5294c1d45c0d48bd2858866d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #496004.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cc368c6adc589bcffdbd75f388ba5bc06926b6f2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534116
-base-commit: cbdd7e11a344cb596774f966f3bee4526c45215a
+ pkgs/by-name/wa/waypaper/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/wa/waypaper/package.nix b/pkgs/by-name/wa/waypaper/package.nix
+index e9c842d436e9..94fe078ea704 100644
+--- a/pkgs/by-name/wa/waypaper/package.nix
++++ b/pkgs/by-name/wa/waypaper/package.nix
+@@ -10,7 +10,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "waypaper";
+-  version = "2.7-unstable-2026-01-13";
++  version = "2.8";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
