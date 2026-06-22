@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: properly tokenize udev rule
-Date: Mon, 22 Jun 2026 14:57:01 +0000
-Message-ID: <533673.c4769651776@nixpkgs.nixlore.dev>
-In-Reply-To: <533673@nixpkgs.nixlore.dev>
-References: <533673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pocket-id: clarify 'secrets' option
+Date: Mon, 22 Jun 2026 15:07:07 +0000
+Message-ID: <533966.r4545401634@nixpkgs.nixlore.dev>
+In-Reply-To: <533966@nixpkgs.nixlore.dev>
+References: <533966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533673#issuecomment-4769651776
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533966#pullrequestreview-4545401634
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534270
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
