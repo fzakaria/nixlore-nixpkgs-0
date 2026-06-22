@@ -1,65 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
-Date: Mon, 22 Jun 2026 18:02:05 +0000
-Message-ID: <534195.c4771305319@nixpkgs.nixlore.dev>
-In-Reply-To: <534195@nixpkgs.nixlore.dev>
-References: <534195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trex: init at 2.0.0
+Date: Mon, 22 Jun 2026 18:02:32 +0000
+Message-ID: <534313.merged.1782151352@nixpkgs.nixlore.dev>
+In-Reply-To: <534313@nixpkgs.nixlore.dev>
+References: <534313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195#issuecomment-4771305319
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534313
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534195`
-Commit: `26222d00c1a94917bd25dcf51c444e221c94b80e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.deepsearch-toolkit
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.semchunk
-- python314Packages.deepsearch-toolkit
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.semchunk
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.deepsearch-toolkit
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.semchunk
-- python314Packages.deepsearch-toolkit
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.semchunk
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- python313Packages.deepsearch-toolkit
-- python313Packages.docling-core
-- python313Packages.docling-ibm-models
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.semchunk
-- python314Packages.deepsearch-toolkit
-- python314Packages.docling-core
-- python314Packages.docling-ibm-models
-- python314Packages.semchunk
+Merged into master as 55d1b1b32f6e5fb307c3473db94d03714f3fdef0.
