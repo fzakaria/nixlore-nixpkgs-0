@@ -1,34 +1,22 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "marijanp" <marijanp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
-Date: Mon, 22 Jun 2026 10:36:57 +0000
-Message-ID: <534051.c4767390626@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 12:03:59 +0000
+Message-ID: <534051.c4768058038@nixpkgs.nixlore.dev>
 In-Reply-To: <534051@nixpkgs.nixlore.dev>
 References: <534051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4767390626
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4768058038
+X-GitHub-Login: marijanp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this will already trigger a mass rebuild why not enable structuredAttrs in dune build support as well ;)
-
-ref https://github.com/NixOS/nixpkgs/issues/205690
-
-also there's
-
-```console
-ocamlformat> Running phase: buildPhase
-ocamlformat> Warning: Cache directories could not be created: Permission denied; disabling
-ocamlformat> cache
-ocamlformat> Hint: Make sure the directory /homeless-shelter/.cache/dune/db/temp can be
-ocamlformat> created
-ocamlformat> Running phase: installPhase
-ocamlformat> Warning: Cache directories could not be created: Permission denied; disabling
-ocamlformat> cache
-ocamlformat> Hint: Make sure the directory /homeless-shelter/.cache/dune/db/temp can be
-ocamlformat> created
+@stepbrobd yesterday I started working on splitting the compiler from `stdlib`, and I got a working build.
 ```
+$ nix path-info -Sh ./result
+/nix/store/97z8hi6jiny21g3r9nqi57i6vmm7cccf-ocaml5.4.1-lwt-6.1.2	  43.1 MiB
+```
+However, right now I in `buildDunePackage` I had to manually remove `cmt`/`cmti` files. I'm now working on adding another output `dev` in `buildDunePackage`, to achieve more granularity and retain the data for people who need that.
 
-maybe we can also set `env.DUNE_CACHE = "disabled"` unconditionally
+Do you have any thoughts on that approach?
