@@ -1,51 +1,53 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluux-messenger: 0.16.1 -> 0.16.2
-Date: Mon, 22 Jun 2026 09:52:51 +0000
-Message-ID: <534194.patch.fbf798320103@nixpkgs.nixlore.dev>
-In-Reply-To: <534194@nixpkgs.nixlore.dev>
-References: <534194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
+Date: Mon, 22 Jun 2026 09:52:57 +0000
+Message-ID: <534195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534194/commits/fbf79832010395d92fec0ade3cb1207e0eece870
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluux-messenger/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- **python3Packages.semchunk: 4.0.0 -> 4.1.0**
+- **python3Packages.mpire: remove**
+- **python3Packages.sphinx-versions: remove**
+- **python3Packages.sphinxcontrib-images: remove**
 
-diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
-index 7d34624a1e49..43e12c6d985b 100644
---- a/pkgs/by-name/fl/fluux-messenger/package.nix
-+++ b/pkgs/by-name/fl/fluux-messenger/package.nix
-@@ -18,7 +18,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fluux-messenger";
--  version = "0.16.1";
-+  version = "0.16.2";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -26,16 +26,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "processone";
-     repo = "fluux-messenger";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-os6zEB1E3D4WSRfru/UCDY0mgZxy0Zu/YcjhMbXt47g=";
-+    hash = "sha256-G5VDcFHp+mIYBXh7Vju/8bGB3CPD1dyZKq8zAOKn3UY=";
-   };
- 
-   cargoRoot = "apps/fluux/src-tauri";
--  cargoHash = "sha256-V6iDPPBpdJQV5PA/isRy+Gz6NdwUUEj3mf9PM/nX10s=";
-+  cargoHash = "sha256-/jaEpC0f6B1zTxN7MHv/DESFnRTSAd3qi9rrnXurcPQ=";
- 
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-iMkb7QZZrKjzmTzvWGbw8reF1nX4Avd1XKzyybz3q00=";
-+    hash = "sha256-XAzE4I13GN4Gfi6g4VX5ZwM2DhVycKz7cGBQroAFvf8=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534195
+base-commit: 5e8ca42db8804dbe70af4d4d3fcd1c71e8409e60
