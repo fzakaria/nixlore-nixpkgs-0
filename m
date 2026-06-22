@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] vscode-extensions.zaaack.markdown-editor: 0.1.13 -> 0.1.15
-Date: Mon, 22 Jun 2026 07:03:55 +0000
-Message-ID: <534162.patch.4095c9842f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.osxphotos: 0.75.9 -> 0.76.1 (#533921)
+Date: Mon, 22 Jun 2026 07:03:56 +0000
+Message-ID: <534162.patch.2ed4cd7175d6@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/4095c9842f2eda963c4a61931731e2e01c303f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/2ed4cd7175d6783d4744109259de1cf768f87c80
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 6c2dd8cac9d9..e2c6f478b75e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5482,8 +5482,8 @@ let
-         mktplcRef = {
-           name = "markdown-editor";
-           publisher = "zaaack";
--          version = "0.1.13";
--          hash = "sha256-Si8/piNNktcyRY8o8o9my9sP9NEwrNuySVjlyadDjtU=";
-+          version = "0.1.15";
-+          hash = "sha256-wNGIps0Y/p5X/lutOh1gTPWXh0zpdTm5fFiccba6Pww=";
-         };
-         meta = {
-           description = "Visual Studio Code extension for WYSIWYG markdown editing";
+[nixlore: commit 2ed4cd7175d6783d4744109259de1cf768f87c80 is a merge and has no patch of its own.]
