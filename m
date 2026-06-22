@@ -1,73 +1,55 @@
 From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] libre-bodoni: switch to googlefonts version, use installFonts
-Date: Mon, 22 Jun 2026 22:29:12 +0000
-Message-ID: <534408.patch.6b8e516b8eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libre-bodoni: build from source
+Date: Mon, 22 Jun 2026 22:29:13 +0000
+Message-ID: <534408.patch.0329fb62829c@nixpkgs.nixlore.dev>
 In-Reply-To: <534408@nixpkgs.nixlore.dev>
 References: <534408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534408/commits/6b8e516b8eac37300f71bbd93e4e1a797cdcc913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534408/commits/0329fb62829cd13512d2260c2cd774628ddd1241
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libre-bodoni/package.nix | 30 +++++++++++++++---------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ pkgs/by-name/li/libre-bodoni/package.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libre-bodoni/package.nix b/pkgs/by-name/li/libre-bodoni/package.nix
-index dfe7cc5c3491..686b24e4a24a 100644
+index 686b24e4a24a..04529fd86bf6 100644
 --- a/pkgs/by-name/li/libre-bodoni/package.nix
 +++ b/pkgs/by-name/li/libre-bodoni/package.nix
-@@ -2,26 +2,34 @@
-   lib,
+@@ -3,6 +3,7 @@
    stdenvNoCC,
    fetchFromGitHub,
-+  installFonts,
+   installFonts,
++  python3Packages,
  }:
  
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "libre-bodoni";
--  version = "2.000";
-+  version = "2.005-unstable-2023-02-08";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -22,7 +23,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-wqdeJ0prag8BbT3hhXmSUk4X170ytSwPaJHBHMQH7bo=";
+   };
+ 
+-  nativeBuildInputs = [ installFonts ];
++  env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
 +
-+  outputs = [
-+    "out"
-+    "webfont"
-+    "doc"
++  nativeBuildInputs = [
++    python3Packages.gftools
++    installFonts
 +  ];
- 
-   src = fetchFromGitHub {
--    owner = "impallari";
-+    owner = "googlefonts";
-     repo = "Libre-Bodoni";
--    rev = "995a40e8d6b95411d660cbc5bb3f726ffd080c7d";
--    hash = "sha256-yfqVeT/JiAT+fsqkXUxqlz4sEEFwEJUdvFTAzuqejtk=";
-+    rev = "37d048938a8a32e6ba3992072cb3857659a7828f";
-+    hash = "sha256-wqdeJ0prag8BbT3hhXmSUk4X170ytSwPaJHBHMQH7bo=";
-   };
- 
--  installPhase = ''
--    runHook preInstall
-+  nativeBuildInputs = [ installFonts ];
- 
--    install -m444 -Dt $out/share/fonts/opentype */v2000\ -\ initial\ glyphs\ migration/OTF/*.otf
--    install -m444 -Dt $out/share/doc/${pname}-${version} README.md FONTLOG.txt
-+  preInstall = ''
-+    rm -r old
++
++  buildPhase = ''
++    runHook preBuild
++    # clean out the prebuilt files
++    rm -r fonts
++    gftools builder sources/config.yaml
++    runHook postBuild
 +  '';
++
++  dontUseNinjaBuild = true;
++  dontUseNinjaInstall = true;
  
--    runHook postInstall
-+  postInstall = ''
-+    install -Dm444 README.md FONTLOG.txt -t $doc/share/doc/${finalAttrs.pname}-${finalAttrs.version}
-   '';
- 
-   meta = {
-@@ -42,4 +50,4 @@ stdenvNoCC.mkDerivation rec {
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+   preInstall = ''
+     rm -r old
