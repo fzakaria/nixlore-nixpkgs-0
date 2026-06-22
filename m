@@ -1,20 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix missing preview
-Date: Mon, 22 Jun 2026 10:21:55 +0000
-Message-ID: <531346.c4767275462@nixpkgs.nixlore.dev>
-In-Reply-To: <531346@nixpkgs.nixlore.dev>
-References: <531346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubelify: 1.25.11 -> 1.25.13
+Date: Mon, 22 Jun 2026 10:32:14 +0000
+Message-ID: <531403.c4767354277@nixpkgs.nixlore.dev>
+In-Reply-To: <531403@nixpkgs.nixlore.dev>
+References: <531403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531346#issuecomment-4767275462
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531403#issuecomment-4767354277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+@yunfachi wants to merge this PR.
 
-Anyone can try : https://github.com/NixOS/nixpkgs/pull/534163
-Before merge this PR ?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yunfachi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yunfachi is a maintainer of all touched packages on the master branch.
 
-Best Regards
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
