@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.biocutils: 0.4.0 -> 0.4.1
-Date: Mon, 22 Jun 2026 21:03:34 +0000
-Message-ID: <533972.merged.1782162214@nixpkgs.nixlore.dev>
-In-Reply-To: <533972@nixpkgs.nixlore.dev>
-References: <533972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boring: 0.15.0 -> 0.16.0
+Date: Mon, 22 Jun 2026 21:03:52 +0000
+Message-ID: <533840.merged.1782162232@nixpkgs.nixlore.dev>
+In-Reply-To: <533840@nixpkgs.nixlore.dev>
+References: <533840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533840
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b7f438f5aa57a7e1e9f942eacc51e8e51de33ee.
+Merged into master as 37b065f0994a26b7db88b5ce9e21d50a01ace9c9.
