@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tcl: fix mingw build
-Date: Mon, 22 Jun 2026 22:35:35 +0000
-Message-ID: <534407.closed.1782167735@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 22:35:36 +0000
+Message-ID: <534407.reopened.1782167736@nixpkgs.nixlore.dev>
 In-Reply-To: <534407@nixpkgs.nixlore.dev>
 References: <534407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
