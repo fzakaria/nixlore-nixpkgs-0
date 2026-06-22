@@ -1,22 +1,17 @@
-From: "LisaScheers" <LisaScheers@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Mon, 22 Jun 2026 02:49:56 +0000
-Message-ID: <523484.rc3449548482@nixpkgs.nixlore.dev>
-In-Reply-To: <523484.rc3449384766@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev> <523484.rc3449384766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsplug: init at 7
+Date: Mon, 22 Jun 2026 08:11:07 +0000
+Message-ID: <523472.c4766224280@nixpkgs.nixlore.dev>
+In-Reply-To: <523472@nixpkgs.nixlore.dev>
+References: <523472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3449548482
-X-GitHub-Login: LisaScheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523472#issuecomment-4766224280
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -150,6 +142,7 @@ let
->      ];
->  
->      buildPhase = ''
-> +      chmod -R +w ..
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-fixed
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7109
