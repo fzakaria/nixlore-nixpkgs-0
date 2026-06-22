@@ -1,24 +1,29 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] mdbook: 0.5.2 -> 0.5.3
-Date: Mon, 22 Jun 2026 02:18:15 +0000
-Message-ID: <534037.r4540709327@nixpkgs.nixlore.dev>
-In-Reply-To: <534037@nixpkgs.nixlore.dev>
-References: <534037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix{d,f,t}: migrate to by-name
+Date: Mon, 22 Jun 2026 02:20:21 +0000
+Message-ID: <534012.rc3449487110@nixpkgs.nixlore.dev>
+In-Reply-To: <534012.patch.0a536cc4bc24@nixpkgs.nixlore.dev>
+References: <534012@nixpkgs.nixlore.dev> <534012.patch.0a536cc4bc24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534037#pullrequestreview-4540709327
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534012#discussion_r3449487110
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ni/nixf/package.nix b/pkgs/by-name/ni/nixf/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  version = "2.9.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nix-community";
+> +    repo = "nixd";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-S/E16Yf3Qh098qXxl0pimSy/5gkkd1n/Os6B9REWleg=";
+> +  };
 
-The PR's base branch is set to `staging`, but 56 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 6e7f01b46bc2d02e4293f113384e830bafe244ac c85bd78ea28b0897049f61ab816f051adc7f1865
-  git push --force-with-lease
-  ```
+```suggestion
+  inherit (nixd) version src;
+```
