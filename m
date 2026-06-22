@@ -1,45 +1,52 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdns-scanner: 0.27.1 -> 0.27.2
-Date: Mon, 22 Jun 2026 15:46:25 +0000
-Message-ID: <534282.patch.bf763f0eed1f@nixpkgs.nixlore.dev>
-In-Reply-To: <534282@nixpkgs.nixlore.dev>
-References: <534282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast-beta: 0.60.0.0 -> 0.65.1.0
+Date: Mon, 22 Jun 2026 15:46:28 +0000
+Message-ID: <534283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534282/commits/bf763f0eed1fa78c5c348aa79c0cd42a187ec2d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534283
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 535651229c38468a11fa045d5c503d346c400283)
----
- pkgs/by-name/md/mdns-scanner/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+https://www.raycast.com/changelog/macos-beta
+## Things done
+- updated version
+- updated homepage, added changelog
+- added myself as maintainer
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index eb5165259143..886ee73438fe 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -7,16 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.27.1";
-+  version = "0.27.2";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-90+VBCxb4bbmGCpBLmqzhUJ0/9GAH8Fnju61kq7sx+A=";
-+    hash = "sha256-oqU7lpDD2umCBAcPYKjo+5kdsCu3gjBiP5MPNvH2fhs=";
-   };
- 
--  cargoHash = "sha256-LTL5nlT75Y/cALKVLVBWlMZZn9DewZfCbTAO1QsAfXI=";
-+  cargoHash = "sha256-TqTN9qXnfvP067kh+bfdXlU1lKaZistIvq1qJsgmJ8o=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534283
+base-commit: c2bfe62bbd3392a01450b9206eeba411e5c95d91
