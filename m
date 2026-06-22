@@ -1,17 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildNimPackage: enable structuredAttrs by default
-Date: Mon, 22 Jun 2026 22:00:52 +0000
-Message-ID: <534352.r4548389589@nixpkgs.nixlore.dev>
-In-Reply-To: <534352@nixpkgs.nixlore.dev>
-References: <534352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] .github: drop `x86_64-darwin`
+Date: Mon, 22 Jun 2026 22:00:54 +0000
+Message-ID: <534385.merged.1782165654@nixpkgs.nixlore.dev>
+In-Reply-To: <534385@nixpkgs.nixlore.dev>
+References: <534385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534352#pullrequestreview-4548389589
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534385
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+Merged into release-26.05 as bf2296dccfbc868093772a655188f93accbda087.
