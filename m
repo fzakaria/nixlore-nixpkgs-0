@@ -1,17 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Mon, 22 Jun 2026 22:31:49 +0000
-Message-ID: <534409.r4548575315@nixpkgs.nixlore.dev>
-In-Reply-To: <534409@nixpkgs.nixlore.dev>
-References: <534409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix mingw build
+Date: Mon, 22 Jun 2026 22:35:35 +0000
+Message-ID: <534407.closed.1782167735@nixpkgs.nixlore.dev>
+In-Reply-To: <534407@nixpkgs.nixlore.dev>
+References: <534407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534409#pullrequestreview-4548575315
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534407
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
+Closed without merging.
