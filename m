@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] archon-lite: init at 9.3.85
-Date: Mon, 22 Jun 2026 19:40:26 +0000
-Message-ID: <534358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archon-lite: init at 9.3.85
+Date: Mon, 22 Jun 2026 19:40:27 +0000
+Message-ID: <534071.c4772309670@nixpkgs.nixlore.dev>
+In-Reply-To: <534071@nixpkgs.nixlore.dev>
+References: <534071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534071#issuecomment-4772309670
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534071.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/534358
-base-commit: 0b4154c21e1bf9b56edd2df32d23462cfd95beff
+Successfully created backport PR for `release-26.05`:
+- #534358
