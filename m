@@ -1,61 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/86] e2fsprogs: 1.47.3 -> 1.47.4
-Date: Mon, 22 Jun 2026 12:59:05 +0000
-Message-ID: <534248.patch.f4dff6b5f92f@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/86] libadwaita: 1.9.0 -> 1.9.1
+Date: Mon, 22 Jun 2026 12:59:06 +0000
+Message-ID: <534248.patch.880289462edf@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/f4dff6b5f92f72ed287a272ddbd3b10a81c0ca6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/880289462edf18d93c7b52d97ed9eac2708c7fb5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://e2fsprogs.sourceforge.net/e2fsprogs-release.html#1.47.4
-(cherry picked from commit ec681ffc8f0d1277b5f5a19ad844c5a7d3fda2b1)
-(cherry picked from commit 4940e8201b0b1a632f629256a28637d89764f39f)
----
- pkgs/by-name/e2/e2fsprogs/package.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.9.0...1.9.1
 
-diff --git a/pkgs/by-name/e2/e2fsprogs/package.nix b/pkgs/by-name/e2/e2fsprogs/package.nix
-index ceb394b1c433..970ea64682c5 100644
---- a/pkgs/by-name/e2/e2fsprogs/package.nix
-+++ b/pkgs/by-name/e2/e2fsprogs/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPackages,
-   fetchurl,
--  fetchpatch,
-   pkg-config,
-   libuuid,
-   gettext,
-@@ -20,25 +19,15 @@
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.1/NEWS
+(cherry picked from commit d2a5f7f0cafe93df429883d62a6365ec7f4db78c)
+(cherry picked from commit 27504c8f0df600820cc88797834ab8c8a1011309)
+---
+ pkgs/by-name/li/libadwaita/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index 0d1ed0da7e85..8f289c6e4977 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -23,7 +23,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "e2fsprogs";
--  version = "1.47.3";
-+  version = "1.47.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libadwaita";
+-  version = "1.9.0";
++  version = "1.9.1";
  
-   __structuredAttrs = true;
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/tytso/e2fsprogs/v${version}/e2fsprogs-${version}.tar.xz";
--    hash = "sha256-hX5u+AD+qiu0V4+8gQIUvl08iLBy6lPFOEczqWVzcyk=";
-+    hash = "sha256-/VvziMvb4Aaj07MY2YOylIOCRArMhah/Hn0QhlPo2ws=";
+   outputs = [
+     "out"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "libadwaita";
+     tag = finalAttrs.version;
+-    hash = "sha256-JAKP8CjLCKGZvHoB26ih/J3xAru4wiVf/ObG0L8r4pY=";
++    hash = "sha256-Oy3WcsymNbbmAacm5hEOrorI1wKXjSp063mh4jCJRAE=";
    };
  
--  patches = [
--    # Upstream patch that fixes musl build (and probably others).
--    # Should be included in next release after 1.47.3.
--    (fetchpatch {
--      name = "stdio-portability.patch";
--      url = "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git/patch/?id=f79abd8554e600eacc2a7c864a8332b670c9e262";
--      hash = "sha256-zZ7zmSMTwGyS3X3b/D/mVG0bV2ul5xtY5DJx9YUvQO8=";
--    })
--  ];
--
-   # fuse2fs adds 14mb of dependencies
-   outputs = [
-     "bin"
+   depsBuildBuild = [
