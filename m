@@ -1,17 +1,15 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] halloy: 2026.7.1 -> 2026.7.2
-Date: Sun, 21 Jun 2026 22:50:18 +0000
-Message-ID: <530021.r4540379613@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 03:17:02 +0000
+Message-ID: <530021.merged.1782098222@nixpkgs.nixlore.dev>
 In-Reply-To: <530021@nixpkgs.nixlore.dev>
 References: <530021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530021#pullrequestreview-4540379613
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530021
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+Merged into master as 020d752b127312be36661f44aa12e590fc8443ee.
