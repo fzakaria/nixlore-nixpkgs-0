@@ -1,20 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig: Fix cross building
-Date: Mon, 22 Jun 2026 19:14:28 +0000
-Message-ID: <534344.r4547384629@nixpkgs.nixlore.dev>
-In-Reply-To: <534344@nixpkgs.nixlore.dev>
-References: <534344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-agave, solana-cli: 3.0.12 -> 4.0.3
+Date: Mon, 22 Jun 2026 19:15:13 +0000
+Message-ID: <534343.merged.1782155713@nixpkgs.nixlore.dev>
+In-Reply-To: <534343@nixpkgs.nixlore.dev>
+References: <534343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534344#pullrequestreview-4547384629
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534343
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Huh, that is strange as I thought this was done automatically. But if it works, it works. 
-https://github.com/NixOS/nixpkgs/blob/f1afceb25093dd506341712a1a4a6d1a252b96c4/pkgs/stdenv/generic/make-derivation.nix#L464
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Merged into master as d88f5db98a1cfa272cf2bf311fb6af8fe1727df7.
