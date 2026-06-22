@@ -1,17 +1,28 @@
-From: "fengmk2" <fengmk2@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vite-plus: init at 1.1.0
-Date: Mon, 22 Jun 2026 02:28:46 +0000
-Message-ID: <533925.rc3449504880@nixpkgs.nixlore.dev>
-In-Reply-To: <533925.rc3449449232@nixpkgs.nixlore.dev>
-References: <533925@nixpkgs.nixlore.dev> <533925.rc3449449232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byterover-cli: init at 3.16.1
+Date: Mon, 22 Jun 2026 02:29:47 +0000
+Message-ID: <533625.rc3449507275@nixpkgs.nixlore.dev>
+In-Reply-To: <533625.patch.05e303e5c0b0@nixpkgs.nixlore.dev>
+References: <533625@nixpkgs.nixlore.dev> <533625.patch.05e303e5c0b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533925#discussion_r3449504880
-X-GitHub-Login: fengmk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533625#discussion_r3449507275
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vite-plus/npm/package-lock.json b/pkgs/by-name/vi/vite-plus/npm/package-lock.json
+> diff --git a/pkgs/by-name/by/byterover-cli/package.nix b/pkgs/by-name/by/byterover-cli/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    stdenv.cc.cc.lib
+> +    # oclif bundles Node.js 24.13.1 — pin to same major version
+> +    nodejs_24
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-Directly using [pnpm-lock.yaml](https://github.com/voidzero-dev/vite-plus/blob/main/pnpm-lock.yaml) is currently not feasible, as it is the lock file of the vite-plus monorepo rather than the lock file of [packages/cli](https://github.com/voidzero-dev/vite-plus/blob/main/packages/cli) after publication.
+nit: most of the time, we want the order in the file to follow the actual execution order. 
+`InstallCheckPhase` runs after `installPhase`.
