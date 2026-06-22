@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.55 -> 0.0.56
-Date: Mon, 22 Jun 2026 08:01:59 +0000
-Message-ID: <534167.r4542161856@nixpkgs.nixlore.dev>
-In-Reply-To: <534167@nixpkgs.nixlore.dev>
-References: <534167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.temporalio: 1.28.0 -> 1.29.0
+Date: Mon, 22 Jun 2026 08:02:37 +0000
+Message-ID: <534102.r4542165667@nixpkgs.nixlore.dev>
+In-Reply-To: <534102@nixpkgs.nixlore.dev>
+References: <534102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534167#pullrequestreview-4542161856
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534102#pullrequestreview-4542165667
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: jpds <jpds@users.noreply.github.com>
