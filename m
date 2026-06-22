@@ -1,26 +1,35 @@
-From: "fengmk2" <fengmk2@users.noreply.github.com>
+From: "MK" <fengmk2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add fengmk2
-Date: Mon, 22 Jun 2026 01:32:52 +0000
-Message-ID: <534097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add fengmk2
+Date: Mon, 22 Jun 2026 01:32:53 +0000
+Message-ID: <534097.patch.134497c86116@nixpkgs.nixlore.dev>
+In-Reply-To: <534097@nixpkgs.nixlore.dev>
+References: <534097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534097/commits/134497c86116c025999eff2a00e16d2f18f3fe60
 X-GitHub-Login: fengmk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds myself to the maintainer list so I can maintain `vite-plus` (#533925), which (correctly) can't be merged without a maintainer.
-
-## Things done
-- [x] Added the entry to `maintainers/maintainer-list.nix`, sorted alphabetically; `nix-instantiate --eval` resolves `lib.maintainers.fengmk2`.
-
-
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Assisted-by: Claude Code (Claude Opus 4.8)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/534097
-base-commit: 5f8432cf20edf551ec13c72d9c0ed3ec75cd9d92
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bd8fccd0479a..cded638649c6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8907,6 +8907,12 @@
+       { fingerprint = "7E08 6842 0934 AA1D 6821  1F2A 671E 39E6 744C 807D"; }
+     ];
+   };
++  fengmk2 = {
++    email = "fengmk2@gmail.com";
++    github = "fengmk2";
++    githubId = 156269;
++    name = "MK";
++  };
+   fernsehmuell = {
+     email = "fernsehmuel@googlemail.com";
+     matrix = "@fernsehmuell:matrix.org";
