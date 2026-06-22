@@ -1,61 +1,112 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darktable: 5.4.1 -> 5.6.0
-Date: Mon, 22 Jun 2026 16:51:38 +0000
-Message-ID: <534312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darktable: 5.4.1 -> 5.6.0
+Date: Mon, 22 Jun 2026 16:51:39 +0000
+Message-ID: <534312.patch.b8ada0d7b05d@nixpkgs.nixlore.dev>
+In-Reply-To: <534312@nixpkgs.nixlore.dev>
+References: <534312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534312/commits/b8ada0d7b05d90b8784b203519f3499322536cc7
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update darktable from 5.4.1 to 5.6.0.
+Add potrace as a build input required by the 5.6.0 build.
 
- Changelog: https://github.com/darktable-org/darktable/releases/tag/release-5.6.0
+Add a withAi package parameter defaulting to false, allowing users to opt in to the optional upstream AI subsystem without enabling it in the default build.
 
-Adds `potrace` as a build input required by the 5.6.0 build.
+Closes #534268
 
-Also adds `withAi ? false` opt-in support for upstream's optional AI subsystem. The default build keeps AI disabled; users can enable it with `darktable.override { withAi = true; }`, which uses nixpkgs `onnxruntime` with `ONNXRUNTIME_OFFLINE=ON`.
-
- Closes #534268
-
- Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
-
- ## Things done
-
- - Built on platform:
-   - [x] x86_64-linux
-   - [ ] aarch64-linux
-   - [ ] x86_64-darwin
-   - [ ] aarch64-darwin
- - Tested, as applicable:
-   - [ ] [NixOS tests] in [nixos/tests].
-   - [ ] [Package tests] at `passthru.tests`.
-   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
- - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
- - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
- - Nixpkgs Release Notes
-   - [ ] Package update: when the change is major or breaking.
- - NixOS Release Notes
-   - [ ] Module addition: when adding a new NixOS module.
-   - [ ] Module update: when the change is significant.
- - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
- - [x] Follows the [automation/AI policy].
-
- [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
- [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
- [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
- [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
- [automation/AI policy]:
- https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
- [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
- [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
- [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
- [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
- [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534312
-base-commit: 94ae3b6683917eda355d74e2346b71a6b09f7381
+ pkgs/by-name/da/darktable/package.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/da/darktable/package.nix b/pkgs/by-name/da/darktable/package.nix
+index 822b15d3f2ca..c954ded2f1f6 100644
+--- a/pkgs/by-name/da/darktable/package.nix
++++ b/pkgs/by-name/da/darktable/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  withAi ? false,
+ 
+   # nativeBuildInputs
+   cmake,
+@@ -34,6 +35,7 @@
+   lensfun,
+   lerc,
+   libaom,
++  libarchive,
+   libavif,
+   libdatrie,
+   libepoxy,
+@@ -53,12 +55,14 @@
+   libwebp,
+   libxml2,
+   lua5_4,
++  onnxruntime,
+   util-linux,
+   openexr,
+   openjpeg,
+   osm-gps-map,
+   pcre2,
+   portmidi,
++  potrace,
+   pugixml,
+   sqlite,
+   # Linux only
+@@ -81,12 +85,12 @@ let
+   pugixml-shared = pugixml.override { shared = true; };
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.4.1";
++  version = "5.6.0";
+   pname = "darktable";
+ 
+   src = fetchurl {
+     url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
+-    hash = "sha256-r9x8iKM4qM0vrDHIRQ0Hbtv3PpVuQwcmDIPrwZX4ReQ=";
++    hash = "sha256-FX1tOEevivyr54lERUeG9zqIbgilBLS9YRTCBl/gBuQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -144,9 +148,14 @@ stdenv.mkDerivation rec {
+     osm-gps-map
+     pcre2
+     portmidi
++    potrace
+     pugixml-shared
+     sqlite
+   ]
++  ++ lib.optionals withAi [
++    libarchive
++    onnxruntime
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     alsa-lib
+     colord
+@@ -166,6 +175,10 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DBUILD_USERMANUAL=False"
+   ]
++  ++ lib.optionals withAi [
++    (lib.cmakeBool "USE_AI" true)
++    (lib.cmakeBool "ONNXRUNTIME_OFFLINE" true)
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "-DUSE_COLORD=OFF"
+     "-DUSE_KWALLET=OFF"
+@@ -179,7 +192,9 @@ stdenv.mkDerivation rec {
+     let
+       libPathEnvVar = if stdenv.hostPlatform.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+       libPathPrefix =
+-        "$out/lib/darktable" + lib.optionalString stdenv.hostPlatform.isLinux ":${ocl-icd}/lib";
++        "$out/lib/darktable"
++        + lib.optionalString (withAi && stdenv.hostPlatform.isLinux) ":${lib.getLib onnxruntime}/lib"
++        + lib.optionalString stdenv.hostPlatform.isLinux ":${ocl-icd}/lib";
+     in
+     ''
+       for f in $out/share/darktable/kernels/*.cl; do
