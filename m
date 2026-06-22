@@ -1,19 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yfklog: init at 0.7.0
-Date: Sun, 21 Jun 2026 21:15:07 +0000
-Message-ID: <529899.r4540289756@nixpkgs.nixlore.dev>
-In-Reply-To: <529899@nixpkgs.nixlore.dev>
-References: <529899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] alps: 2022-10-18 -> 1
+Date: Mon, 22 Jun 2026 09:40:40 +0000
+Message-ID: <529858.rc3451192707@nixpkgs.nixlore.dev>
+In-Reply-To: <529858.rc3420312966@nixpkgs.nixlore.dev>
+References: <529858@nixpkgs.nixlore.dev> <529858.rc3420312966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529899#pullrequestreview-4540289756
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529858#discussion_r3451192707
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -1,151 +1,106 @@
+> [...]
+> +  imports = [
+> +    (lib.mkRemovedOptionModule [ "services" "alps" "port" ] ''
+> +      Use `services.alps.settings.server.addr` instead.
+> +    '')
+> +    (lib.mkRemovedOptionModule [ "services" "alps" "bindIP" ] ''
+> +      Use `services.alps.settings.server.addr` instead.
+> +    '')
+> +    (lib.mkRemovedOptionModule [ "services" "alps" "theme" ] "")
 
-😎 👍
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Ping @Prince213
