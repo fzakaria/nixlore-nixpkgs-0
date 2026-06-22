@@ -1,47 +1,67 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "Pasquale Di Maria" <pk93@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kate-code: init at 0-unstable-2026-03-07
-Date: Mon, 22 Jun 2026 22:07:06 +0000
-Message-ID: <534405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kate-code: init at 0-unstable-2026-03-07
+Date: Mon, 22 Jun 2026 22:07:07 +0000
+Message-ID: <534405.patch.4a17b56d8e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <534405@nixpkgs.nixlore.dev>
+References: <534405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534405/commits/4a17b56d8e6e8ca9901ca80e589433586b921122
 X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534405
-base-commit: c29324f8a30a120593f361d3413565c157ce6006
+ pkgs/by-name/ka/kate-code/package.nix | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kate-code/package.nix
+
+diff --git a/pkgs/by-name/ka/kate-code/package.nix b/pkgs/by-name/ka/kate-code/package.nix
+new file mode 100644
+index 000000000000..b27cf4c91f04
+--- /dev/null
++++ b/pkgs/by-name/ka/kate-code/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kate-code";
++  version = "0-unstable-2026-03-07";
++
++  src = fetchFromGitHub {
++    owner = "undefinedopcode";
++    repo = "kate-code";
++    rev = "e422f681e205d24ff69d75acf28fad2f7c3d6a9a";
++    hash = "sha256-pxQN47GrqRpGjS2TPCtWmjCMqhJ3qlODuEln17aLkvA=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kdePackages.ktexteditor
++    kdePackages.ki18n
++    kdePackages.kcoreaddons
++    kdePackages.qtwebengine
++    kdePackages.kpty
++    kdePackages.kxmlgui
++  ];
++
++  meta = {
++    description = "A Claude Code plugin for the Kate Editor leveraging Zed Industries claude-code-acp";
++    homepage = "https://github.com/undefinedopcode/kate-code";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pasqui23 ];
++    mainProgram = "kate-code";
++    platforms = lib.platforms.all;
++  };
++})
