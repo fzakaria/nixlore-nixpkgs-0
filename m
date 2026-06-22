@@ -1,25 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoclaw: add picoclaw-launcher frontend
-Date: Mon, 22 Jun 2026 12:13:17 +0000
-Message-ID: <534211.rc3452084189@nixpkgs.nixlore.dev>
-In-Reply-To: <534211.patch.82e2f3b1774a@nixpkgs.nixlore.dev>
-References: <534211@nixpkgs.nixlore.dev> <534211.patch.82e2f3b1774a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
+Date: Mon, 22 Jun 2026 12:13:36 +0000
+Message-ID: <534207.rc3452086454@nixpkgs.nixlore.dev>
+In-Reply-To: <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
+References: <534207@nixpkgs.nixlore.dev> <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534211#discussion_r3452084189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#discussion_r3452086454
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/picoclaw/package.nix b/pkgs/by-name/pi/picoclaw/package.nix
-> @@ -49,6 +60,11 @@ buildGoModule (finalAttrs: {
->      in
->      [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
->  
-> +  passthru = {
-> +    frontend = callPackage ./frontend.nix { picoclaw = finalAttrs; };
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
 
 ```suggestion
-    frontend = callPackage ./frontend.nix { picoclaw = finalAttrs.finalPackage; };
+    (:defaults "etc" "ghostel-module${libExt}" "ghostel-module.version")
 ```
