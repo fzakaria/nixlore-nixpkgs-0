@@ -1,36 +1,56 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/86] Revert "groff: only apply the latest patch on linux for now"
-Date: Mon, 22 Jun 2026 12:58:27 +0000
-Message-ID: <534248.patch.412b051db6b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/86] audit: 4.1.2-unstable-2025-09-06 -> 4.1.4
+Date: Mon, 22 Jun 2026 12:58:28 +0000
+Message-ID: <534248.patch.2102ac377de6@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/412b051db6b2f5f49b1a0ddbc414bde79a9f0619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/2102ac377de6caaba3a6e86a23577fbaebcaa32f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 37a9427fd325fd4f815f4717a6280a7b076a173f.
+Upstream diff: https://github.com/linux-audit/audit-userspace/compare/cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4...v4.1.4
 
-(cherry picked from commit b2e8b0c6028f84faa0cf2b959732f30591c7f18f)
-(cherry picked from commit e682a0e50ac6a972e00b2347abfdc0d907e5e433)
+Adds support for io_uring and syscalls of Linux 7.0 kernels.
+
+(cherry picked from commit 2b8ed1fe219eb6783afc4081e3ab62e8ee99ee39)
+(cherry picked from commit 5aece021f4b248331fa6813c13255bab33dfa220)
 ---
- pkgs/by-name/gr/groff/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/au/audit/package.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
-index a824d9a82f02..083b1493dcf6 100644
---- a/pkgs/by-name/gr/groff/package.nix
-+++ b/pkgs/by-name/gr/groff/package.nix
-@@ -48,8 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-dOKBl5W2r/QxrqyYPWOpyJaO6roqLrp9+LpMe0Hnz9g=";
+diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+index 197df3501597..3b2389e7843c 100644
+--- a/pkgs/by-name/au/audit/package.nix
++++ b/pkgs/by-name/au/audit/package.nix
+@@ -30,13 +30,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "audit";
+-  version = "4.1.2-unstable-2025-09-06"; # fixes to non-static builds right after 4.1.2 release
++  version = "4.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-audit";
+     repo = "audit-userspace";
+-    rev = "cb13fe75ee2c36d5c525ed9de22aae10dbc8caf4";
+-    hash = "sha256-NX0TWA+LtcZgbM9aQfokWv2rGNAAb3ksGqAH8URAkYM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-GdJ9nzlDAdOazOHH/YWuEoELrJh+G5ZJUKwIqAKAzpo=";
    };
  
--  patches = lib.optionals stdenv.isLinux [
--    # TODO: apply everywhere on rebuild
-+  patches = [
-     # This revert a upstream refactor in continuous rendering mode, but this
-     # causes a big performance regression for big manpages like
-     # `man 5 configuration.nix`.
+   postPatch = ''
+@@ -132,10 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+   # Instead, we load audit rules in a dedicated module.
+   postFixup = ''
+     moveToOutput bin/augenrules $scripts
+-    substituteInPlace $scripts/bin/augenrules \
+-      --replace-fail "/sbin/auditctl -R" "$bin/bin/auditctl -R" \
+-      --replace-fail "auditctl -s" "$bin/bin/auditctl -s" \
+-      --replace-fail "/bin/ls" "ls"
+     wrapProgram $scripts/bin/augenrules \
+       --prefix PATH : ${
+         lib.makeBinPath [
