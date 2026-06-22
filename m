@@ -1,52 +1,80 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinny{-unwrapped,-desktop}: 4.12.2 -> 4.12.3
-Date: Mon, 22 Jun 2026 14:49:23 +0000
-Message-ID: <534269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny{-unwrapped,-desktop}: 4.12.2 -> 4.12.3
+Date: Mon, 22 Jun 2026 14:49:24 +0000
+Message-ID: <534269.patch.97344aef12c9@nixpkgs.nixlore.dev>
+In-Reply-To: <534269@nixpkgs.nixlore.dev>
+References: <534269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534269/commits/97344aef12c9a96c17f4a0ba077ddfcbf8105404
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/cinnyapp/cinny/releases/tag/v4.12.3
-
-This is a security release and should be backported.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534269
-base-commit: b1ef643f07c065ba63d723fc59d7188119403881
+ pkgs/by-name/ci/cinny-desktop/package.nix   | 8 ++++----
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index c37b2a3b6025..9d9f2391da93 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -21,18 +21,18 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cinny-desktop";
+   # We have to be using the same version as cinny-web or this isn't going to work.
+-  version = "4.12.2";
++  version = "4.12.3";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gaTgNTn0/HHzULHRL03+t73MEUOGdqcEyqaIt8CWA0k=";
++    hash = "sha256-dvpEARibisQg5cevuCrQhVrsjT/bRoJurCTSoie6GYM=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
+ 
+-  cargoHash = "sha256-x7rpnhTz454Ftolu4x50NSGKdg8NfenUwdhPY4a+lbA=";
++  cargoHash = "sha256-y5y5hQbBBUMCdhxvKvTURgRp7imXpFznHkRxuStEH5M=";
+ 
+   postPatch =
+     let
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     in
+     ''
+       ${lib.getExe jq} \
+-        'del(.plugins.tauri.updater) | .build.frontendDist = "${cinny'}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' tauri.conf.json \
++        'del(.plugins.updater) | .build.frontendDist = "${cinny'}" | del(.build.beforeBuildCommand) | .bundle.createUpdaterArtifacts = false' tauri.conf.json \
+         | ${lib.getExe' moreutils "sponge"} tauri.conf.json
+     '';
+ 
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index add2f7191cc7..f8b00f00cf07 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -7,17 +7,17 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "cinny-unwrapped";
+   # Remember to update cinny-desktop when bumping this version.
+-  version = "4.12.2";
++  version = "4.12.3";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UF5MwV02G0oYIXtvyzHn+DifYM8PFlyb9DZ4w1fuyDE=";
++    hash = "sha256-RjPdq9xNvUbJESV7CqxmgfqAx+MoKZbhUtJNTcH9aUk=";
+   };
+ 
+-  npmDepsHash = "sha256-8SyUFv1wgnqfSyBlykmeGI8RAmFt5Q5uS6OFLi+qPPY=";
++  npmDepsHash = "sha256-CU8AVRuMFOGI0/LbN0LGysBk+qc2XQYxQGfrrH72stc=";
+ 
+   # Skip rebuilding native modules since they're not needed for the web app
+   npmRebuildFlags = [
