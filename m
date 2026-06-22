@@ -1,17 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backrest: 1.10.1 -> 1.13.0
-Date: Sun, 21 Jun 2026 22:44:35 +0000
-Message-ID: <491229.c4763519457@nixpkgs.nixlore.dev>
-In-Reply-To: <491229@nixpkgs.nixlore.dev>
-References: <491229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qemu_ga: init -> Alias to qemu:ga, dropping ~1700 requisites for QEMU guest agent
+Date: Mon, 22 Jun 2026 11:31:58 +0000
+Message-ID: <491484.c4767802177@nixpkgs.nixlore.dev>
+In-Reply-To: <491484@nixpkgs.nixlore.dev>
+References: <491484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491229#issuecomment-4763519457
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491484#issuecomment-4767802177
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you so much @GaetanLepage, very much appreciate your thorough feedback and quick merges.
+> Alias to qemu:ga
 
-Glad to help out :)
+I don't see any alias.
+
+I see value in building ga separately to the rest of QEMU, but in that case shouldn't we also stop building it as part of the main QEMU build, like we did when we separated out wayland-scanner from wayland?
