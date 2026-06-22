@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pnpmConfigHook: allow opt-out
-Date: Mon, 22 Jun 2026 14:41:12 +0000
-Message-ID: <534242.closed.1782139272@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 14:41:14 +0000
+Message-ID: <534242.reopened.1782139274@nixpkgs.nixlore.dev>
 In-Reply-To: <534242@nixpkgs.nixlore.dev>
 References: <534242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
