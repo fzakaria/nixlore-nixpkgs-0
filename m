@@ -1,51 +1,67 @@
-From: "tgi74" <tgi74@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bellepoule: 5.5 -> 5.7
-Date: Mon, 22 Jun 2026 16:11:04 +0000
-Message-ID: <534294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.waybackpy: migrate to pyproject
+Date: Mon, 22 Jun 2026 16:11:05 +0000
+Message-ID: <534290.c4770402549@nixpkgs.nixlore.dev>
+In-Reply-To: <534290@nixpkgs.nixlore.dev>
+References: <534290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534294
-X-GitHub-Login: tgi74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534290#issuecomment-4770402549
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+## `nixpkgs-review` result
 
-- Updated bellepoule to 5.7
-  - of note here, upstream repo did not tag the 5.7 release. So [the ref](https://git.launchpad.net/bellepoule/commit/?h=5.0/master&id=06516d698fde9662d95cf6a8758eb1fbcc89e983) is used instead.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Command: `nixpkgs-review pr 534290`
+Commit: [`ad297ac4c9d8fc668ee198ab66a2a3467946b3a5`](https://github.com/NixOS/nixpkgs/commit/ad297ac4c9d8fc668ee198ab66a2a3467946b3a5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad297ac4c9d8fc668ee198ab66a2a3467946b3a5..pull/534290/head))
+Merge: [`091c923b6d45068e95b4066620016e354f0946ac`](https://github.com/NixOS/nixpkgs/commit/091c923b6d45068e95b4066620016e354f0946ac)
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27966362042
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534294
-base-commit: 3cdc8d1165a768c020acfead666b09cb147f6d89
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linkding
+- linkding.dist
+- python313Packages.waybackpy
+- python313Packages.waybackpy.dist
+- python314Packages.waybackpy
+- python314Packages.waybackpy.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- linkding
+- linkding.dist
+- python313Packages.waybackpy
+- python313Packages.waybackpy.dist
+- python314Packages.waybackpy
+- python314Packages.waybackpy.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waybackpy
+- python313Packages.waybackpy.dist
+- python314Packages.waybackpy
+- python314Packages.waybackpy.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.waybackpy
+- python313Packages.waybackpy.dist
+- python314Packages.waybackpy
+- python314Packages.waybackpy.dist
