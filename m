@@ -1,27 +1,27 @@
-From: "3j14" <3j14@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
-Date: Mon, 22 Jun 2026 08:06:48 +0000
-Message-ID: <533880.rc3450663403@nixpkgs.nixlore.dev>
-In-Reply-To: <533880.rc3449992000@nixpkgs.nixlore.dev>
-References: <533880@nixpkgs.nixlore.dev> <533880.rc3449992000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rdme: 1.5.1 -> 2.0.0
+Date: Mon, 22 Jun 2026 08:09:20 +0000
+Message-ID: <533833.c4766210220@nixpkgs.nixlore.dev>
+In-Reply-To: <533833@nixpkgs.nixlore.dev>
+References: <533833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3450663403
-X-GitHub-Login: 3j14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533833#issuecomment-4766210220
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    # Setting CI increases the timeout of some test to 20 seconds.
-> +    export CI=1
-> +    export QT_PLUGIN_PATH="${
-> +      lib.makeSearchPath qt6.qtbase.qtPluginPrefix [
-> +        qt6.qtbase
+## `nixpkgs-review` result
 
-Here I can't really follow, sorry :( What do you mean by `qtbase` should do the plumbing for us?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533833`
+Commit: `ff71f4761379f24bf1cf210899befffe1fc8bdac`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-rdme
