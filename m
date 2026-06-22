@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routedns: 0.1.208 -> 0.1.209
-Date: Mon, 22 Jun 2026 20:58:14 +0000
-Message-ID: <533985.merged.1782161894@nixpkgs.nixlore.dev>
-In-Reply-To: <533985@nixpkgs.nixlore.dev>
-References: <533985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 23.0.2 -> 23.0.3
+Date: Mon, 22 Jun 2026 21:02:08 +0000
+Message-ID: <533934.merged.1782162128@nixpkgs.nixlore.dev>
+In-Reply-To: <533934@nixpkgs.nixlore.dev>
+References: <533934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533934
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 611c9b5c1bc4f599829adfd2c68c0fcc88ab06e1.
+Merged into master as bfdcef2461610eb676766a2ef03ff543ac12d198.
