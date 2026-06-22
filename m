@@ -1,31 +1,57 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codexbar: fix nixpkgs-vet
-Date: Mon, 22 Jun 2026 16:50:27 +0000
-Message-ID: <534311.patch.8b81a06a5e64@nixpkgs.nixlore.dev>
-In-Reply-To: <534311@nixpkgs.nixlore.dev>
-References: <534311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.30.1 -> 1.30.2
+Date: Mon, 22 Jun 2026 16:50:44 +0000
+Message-ID: <534304.c4770739387@nixpkgs.nixlore.dev>
+In-Reply-To: <534304@nixpkgs.nixlore.dev>
+References: <534304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534311/commits/8b81a06a5e6441a75cc362d760e0b0d3043a0f02
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534304#issuecomment-4770739387
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codexbar/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/codexbar/package.nix b/pkgs/by-name/co/codexbar/package.nix
-index d947f1d754c2..85f6342d1802 100644
---- a/pkgs/by-name/co/codexbar/package.nix
-+++ b/pkgs/by-name/co/codexbar/package.nix
-@@ -9,6 +9,8 @@
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "codexbar";
-   version = "0.37.2";
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/steipete/CodexBar/releases/download/v${finalAttrs.version}/CodexBar-macos-universal-${finalAttrs.version}.zip";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 534304 -a mailpit.passthru.tests`
+Commit: [`614a8502406a77eeb7eb170da5a6bc7f298dd0df`](https://github.com/NixOS/nixpkgs/commit/614a8502406a77eeb7eb170da5a6bc7f298dd0df) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/614a8502406a77eeb7eb170da5a6bc7f298dd0df..pull/534304/head))
+Merge: [`140eb6adc18185ff879f16b6ace6e935eecd6807`](https://github.com/NixOS/nixpkgs/commit/140eb6adc18185ff879f16b6ace6e935eecd6807)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/27968339438/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
