@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "juk0de" <juk0de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 22 Jun 2026 06:45:30 +0000
-Message-ID: <531744.r4541680666@nixpkgs.nixlore.dev>
-In-Reply-To: <531744@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev>
+Subject: Re: Gimp 3.2.4 crashes during startup (NixOS unstable)
+Date: Mon, 22 Jun 2026 06:47:05 +0000
+Message-ID: <532005.c4765624637@nixpkgs.nixlore.dev>
+In-Reply-To: <532005@nixpkgs.nixlore.dev>
+References: <532005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#pullrequestreview-4541680666
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532005#issuecomment-4765624637
+X-GitHub-Login: juk0de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks @Gliczy. How can I check when the fix will land in `nixos-unstable` (or if it already did)? I've reverted to latest `3.0` as a workaround.
