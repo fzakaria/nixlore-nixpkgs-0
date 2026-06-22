@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deck: 1.62.1 -> 1.63.0
-Date: Mon, 22 Jun 2026 21:42:50 +0000
-Message-ID: <534393.patch.00f1c197e0d3@nixpkgs.nixlore.dev>
-In-Reply-To: <534393@nixpkgs.nixlore.dev>
-References: <534393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: 4.4.7 -> 4.4.8
+Date: Mon, 22 Jun 2026 21:43:25 +0000
+Message-ID: <534377.c4773348588@nixpkgs.nixlore.dev>
+In-Reply-To: <534377@nixpkgs.nixlore.dev>
+References: <534377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534393/commits/00f1c197e0d3dc7f5277392045f3273daf2a485e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534377#issuecomment-4773348588
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deck/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/de/deck/package.nix b/pkgs/by-name/de/deck/package.nix
-index fa168150fb57..c06bc72fb5f1 100644
---- a/pkgs/by-name/de/deck/package.nix
-+++ b/pkgs/by-name/de/deck/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "deck";
--  version = "1.62.1";
-+  version = "1.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kong";
-     repo = "deck";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-14M0MTfELHvCmkGhzghXTSg1n2gl7S6a4yoGgjLfHzI=";
-+    hash = "sha256-WmzjFMOOyx65EGnHdn9pWItFh1HVIp1DbNNwtQrPnPQ=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-   ];
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-pUA8GhDX6oQ1z1VvuAZyRf0trDFip5BfqnNcc37tAng=";
-+  vendorHash = "sha256-YJ8Q/m+yL9x5CYnIOtYWNYcVUy4lHm/IYSm7kNZqqt4=";
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd deck \
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-534377-to-release-25.11 origin/release-25.11
+cd .worktree/backport-534377-to-release-25.11
+git switch --create backport-534377-to-release-25.11
+git cherry-pick -x 88c44b00d7fe33692e5c0da0b7f4fad95174a012
+```
