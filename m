@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_awscc: 1.88.0 -> 1.89.0
-Date: Mon, 22 Jun 2026 04:53:51 +0000
-Message-ID: <534136.patch.08080439e0d5@nixpkgs.nixlore.dev>
-In-Reply-To: <534136@nixpkgs.nixlore.dev>
-References: <534136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kvrocks: 2.15.0 -> 2.16.0
+Date: Mon, 22 Jun 2026 04:56:26 +0000
+Message-ID: <534113.c4765031300@nixpkgs.nixlore.dev>
+In-Reply-To: <534113@nixpkgs.nixlore.dev>
+References: <534113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534136/commits/08080439e0d53c5a144c56da533ca932c4f6c9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534113#issuecomment-4765031300
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2d9a6c83d0f9..e21861d9e989 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -517,13 +517,13 @@
-     "vendorHash": "sha256-Msl/Mn0GK3D+QyLnSFU3m9ux/ThkwDCDh85b0Yzpnjo="
-   },
-   "hashicorp_awscc": {
--    "hash": "sha256-/4NhHZs/8LwrL+TXoOGyszvHZcKps5tDu7uewKeNmb4=",
-+    "hash": "sha256-ZQaBYZTsF68IjbRYa3Z7VRqKfaHCvOtMkJHsybJn+ec=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-awscc",
--    "rev": "v1.88.0",
-+    "rev": "v1.89.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vTJI/71O8u6DqAF3E7pde1Z1qsoyTTJMNen3AvRomls="
-+    "vendorHash": "sha256-9FzpBgb3BzIVhx8kqhyDJw/liH6X8jUhFmwtbic4uVw="
-   },
-   "hashicorp_azuread": {
-     "hash": "sha256-BkQwLkGu8Xmb4laoXOLDbSPyya5v8HBBNIya5hUBlV8=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 534113 -p kvrocks.tests`
+Commit: [`ed5704a9aca3a245a3954f4a70138bc872fd8f68`](https://github.com/NixOS/nixpkgs/commit/ed5704a9aca3a245a3954f4a70138bc872fd8f68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed5704a9aca3a245a3954f4a70138bc872fd8f68..pull/534113/head))
+Merge: [`a08800467e38098816120b87432da7e6e09c4bda`](https://github.com/NixOS/nixpkgs/commit/a08800467e38098816120b87432da7e6e09c4bda)
+
+Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/27930418262/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/61g5ss3257pvw73yri80vm5lal5g5x2j-kvrocks-test-hook-test
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/8qspzix5vbvhg9371kqph53i1h4x8ia2-kvrocks-test-hook-test
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
+  ' \
+  /nix/store/brk8svx9487bxm3h349dvh9zv4a8ww67-kvrocks-test-hook-test
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kvrocks.tests.hook
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kvrocks.tests.hook
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- kvrocks.tests.hook
