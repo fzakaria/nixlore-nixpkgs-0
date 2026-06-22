@@ -1,44 +1,50 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.7.1_=E2=86=92_1.8.1?=
-Date: Mon, 22 Jun 2026 09:55:15 +0000
-Message-ID: <534144.c4767050479@nixpkgs.nixlore.dev>
-In-Reply-To: <534144@nixpkgs.nixlore.dev>
-References: <534144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makeInitrd{,NG}: fix lz4 executable path
+Date: Mon, 22 Jun 2026 09:56:54 +0000
+Message-ID: <534198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534144#issuecomment-4767050479
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534198
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+pkgs.lz4 has "dev" listed first in its outputs, so the substituted executable path didn't exist.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+## Things done
 
-Command: `nixpkgs-review pr 534144`
-Commit: [`d585bffcc551e8c69f7fcccddafd0cdc559bd7fd`](https://github.com/NixOS/nixpkgs/commit/d585bffcc551e8c69f7fcccddafd0cdc559bd7fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d585bffcc551e8c69f7fcccddafd0cdc559bd7fd..pull/534144/head))
-Merge: [`4e0f4ef64533dc4a55298732f17a6fb2fd8ce0fc`](https://github.com/NixOS/nixpkgs/commit/4e0f4ef64533dc4a55298732f17a6fb2fd8ce0fc)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/27944191762/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixtamal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nixtamal
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nixtamal
+GitHub: https://github.com/NixOS/nixpkgs/pull/534198
+base-commit: 6f7dde8641ad9a1b6c08431bcfe2ea395c3faec0
