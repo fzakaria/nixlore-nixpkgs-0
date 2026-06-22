@@ -1,27 +1,29 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
-Date: Mon, 22 Jun 2026 17:56:13 +0000
-Message-ID: <533961.r4546740463@nixpkgs.nixlore.dev>
-In-Reply-To: <533961@nixpkgs.nixlore.dev>
-References: <533961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2026-1.4 -> 2026-1.5
+Date: Mon, 22 Jun 2026 18:02:39 +0000
+Message-ID: <533844.c4771309583@nixpkgs.nixlore.dev>
+In-Reply-To: <533844@nixpkgs.nixlore.dev>
+References: <533844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#pullrequestreview-4546740463
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533844#issuecomment-4771309583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@rafaelrc7 wants to merge this PR.
 
-The change fixes the compilation for me.
-I18n is broken, but I suspect this is not related this change:
-```
-$ /nix/store/dln78cvs4ggz503hg9adxf6gjj10gb4f-qelectrotech-0.100/bin/qelectrotech 2>&1  | grep lang
-failed to load qet_en "/usr/local/share/qelectrotech/lang/" ( /build/source/sources/qetapp.cpp 239 setLanguage )
-19:54:29.905 Info:  OS System language: "en_US" 
-19:54:29.905 Info:  System language defined in QET configuration: "de" 
-19:54:29.905 Info:  language Path: "/usr/local/share/qelectrotech/lang/" 
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: rafaelrc7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rafaelrc7 is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: yvesf <yvesf@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
