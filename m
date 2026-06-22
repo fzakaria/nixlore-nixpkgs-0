@@ -1,15 +1,15 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
-Date: Mon, 22 Jun 2026 13:20:38 +0000
-Message-ID: <525187.c4768731603@nixpkgs.nixlore.dev>
-In-Reply-To: <525187@nixpkgs.nixlore.dev>
-References: <525187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
+Date: Mon, 22 Jun 2026 14:03:04 +0000
+Message-ID: <525323.c4769115870@nixpkgs.nixlore.dev>
+In-Reply-To: <525323@nixpkgs.nixlore.dev>
+References: <525323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4768731603
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4769115870
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is that appimageTools.wrapType2 itself doesn't pass strictDeps/__structuredAttrs through to the derivation it produces. Could we bypass the CI? @SuperSandro2000 @ktor
+Waiting does not help (medium term) for packages that are not going to be updated, e.g., Rocq 9.2.
