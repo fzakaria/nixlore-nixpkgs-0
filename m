@@ -1,15 +1,15 @@
-From: "twoneis" <twoneis@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.7.2
-Date: Mon, 22 Jun 2026 17:38:50 +0000
-Message-ID: <534196.c4771124965@nixpkgs.nixlore.dev>
-In-Reply-To: <534196@nixpkgs.nixlore.dev>
-References: <534196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrfconnect: 5.2.1 -> 5.3.1
+Date: Mon, 22 Jun 2026 17:40:45 +0000
+Message-ID: <534241.merged.1782150045@nixpkgs.nixlore.dev>
+In-Reply-To: <534241@nixpkgs.nixlore.dev>
+References: <534241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534196#issuecomment-4771124965
-X-GitHub-Login: twoneis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534241
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@panicrune I can add a comment for sure. But I would not have time until at least Wednesday to look at automatically pulling the correct version from libwebrtc_version.ini. If you can figure out how to do that before then, please do.
+Merged into master as 0613c8981572f8f06fdf40900a60f467f6f9c03d.
