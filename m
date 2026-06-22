@@ -1,19 +1,17 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beadwork: 0.13.1 -> 0.13.2
-Date: Mon, 22 Jun 2026 05:41:03 +0000
-Message-ID: <534105.r4541396993@nixpkgs.nixlore.dev>
-In-Reply-To: <534105@nixpkgs.nixlore.dev>
-References: <534105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] min: 0.45.0 -> 0.48.1
+Date: Mon, 22 Jun 2026 05:42:27 +0000
+Message-ID: <534145.c4765262650@nixpkgs.nixlore.dev>
+In-Reply-To: <534145@nixpkgs.nixlore.dev>
+References: <534145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534105#pullrequestreview-4541396993
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534145#issuecomment-4765262650
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> cc @Prince213, have you sent the author an email? If not I intend to.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
+Not yet, feel free to do so.
