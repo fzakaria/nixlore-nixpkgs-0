@@ -1,15 +1,17 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_amule_2.3.3_=E2=86=92_3.0.0?=
-Date: Mon, 22 Jun 2026 14:40:12 +0000
-Message-ID: <532849.closed.1782139212@nixpkgs.nixlore.dev>
-In-Reply-To: <532849@nixpkgs.nixlore.dev>
-References: <532849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/nixos-render-docs: introduce sidebar navigation
+Date: Mon, 22 Jun 2026 15:03:41 +0000
+Message-ID: <532914.r4545364130@nixpkgs.nixlore.dev>
+In-Reply-To: <532914@nixpkgs.nixlore.dev>
+References: <532914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532849
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532914#pullrequestreview-4545364130
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: friedow <friedow@users.noreply.github.com>
