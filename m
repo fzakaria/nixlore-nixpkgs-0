@@ -1,29 +1,21 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
-Date: Mon, 22 Jun 2026 11:06:57 +0000
-Message-ID: <534207.rc3451721045@nixpkgs.nixlore.dev>
-In-Reply-To: <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
-References: <534207@nixpkgs.nixlore.dev> <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixosTests: remove deprecated config attribute access
+Date: Mon, 22 Jun 2026 11:09:50 +0000
+Message-ID: <534209.r4543475352@nixpkgs.nixlore.dev>
+In-Reply-To: <534209@nixpkgs.nixlore.dev>
+References: <534209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#discussion_r3451721045
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534209#pullrequestreview-4543475352
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -47,6 +48,16 @@ let
-> [...]
-> +    # upstream issue: https://github.com/dakra/ghostel/issues/446
-> +    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      substituteInPlace build.zig \
-> +        --replace-fail '.macos => "../ghostel-module.dylib",' \
-> +                       '.macos => "ghostel-module.dylib",' \
-> +        --replace-fail 'addInstallFile(version_file, "../ghostel-module.version")' \
-> +                       'addInstallFile(version_file, "ghostel-module.version")'
-> +    '';
+Approved.
 
-I have tested it on darwin.
+There is an extra file `nixos/tests/dhparams.nix` which was removed in master. 94a36f74d0d78bcf7392157bea7bda12f941fdb1
 
-@Vonfry Could you help test it on linux after removing the condition `lib.optionalString stdenv.hostPlatform.isDarwin`?
+Still LGTM.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
