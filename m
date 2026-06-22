@@ -1,23 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpmConfigHook: allow opt-out
-Date: Mon, 22 Jun 2026 15:42:20 +0000
-Message-ID: <534242.rc3453575791@nixpkgs.nixlore.dev>
-In-Reply-To: <534242.rc3453519323@nixpkgs.nixlore.dev>
-References: <534242@nixpkgs.nixlore.dev> <534242.rc3453519323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] image-analyzer: 3.3.0 -> 3.3.1
+Date: Mon, 22 Jun 2026 15:42:33 +0000
+Message-ID: <534281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534242#discussion_r3453575791
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-> @@ -118,4 +118,6 @@ pnpmConfigHook() {
->      echo "Finished pnpmConfigHook"
->  }
->  
-> -postConfigureHooks+=(pnpmConfigHook)
-> +if [ -z "${dontPnpmConfigure-}" ]; then
+Bot-based backport to `release-26.05`, triggered by a label in #534277.
 
-Looks like the phase is only checked before overriding a phase, not when adding pre/post hooks, ignore this.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534281
+base-commit: e19832a27f7760bef9296d968c25e24765e8a679
