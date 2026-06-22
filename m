@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yacreader: use libarchive decompression backend for RAR5 support
-Date: Mon, 22 Jun 2026 14:26:23 +0000
-Message-ID: <532829.c4769347226@nixpkgs.nixlore.dev>
-In-Reply-To: <532829@nixpkgs.nixlore.dev>
-References: <532829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_amule_2.3.3_=E2=86=92_3.0.0?=
+Date: Mon, 22 Jun 2026 14:40:12 +0000
+Message-ID: <532849.closed.1782139212@nixpkgs.nixlore.dev>
+In-Reply-To: <532849@nixpkgs.nixlore.dev>
+References: <532849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532829#issuecomment-4769347226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532849
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7112
+Closed.
