@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 12:38:45 +0000
-Message-ID: <534075.rc3452246779@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.rc3450386920@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.rc3450386920@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 12:38:49 +0000
+Message-ID: <534075.rc3452247211@nixpkgs.nixlore.dev>
+In-Reply-To: <534075.rc3450390183@nixpkgs.nixlore.dev>
+References: <534075@nixpkgs.nixlore.dev> <534075.rc3450390183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452246779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3452247211
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    cmakeConfigurePhase
 > +    cd ..
 
-I checked the CMake setup hook and `cmakeConfigurePhase` already runs both `preConfigure` and `postConfigure`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/cm/cmake/setup-hook.sh#L8-L121
-
-So calling `cmakeConfigurePhase` here should still preserve those hooks.
+Done, moved it above `passthru` / `meta`.
