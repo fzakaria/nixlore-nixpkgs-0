@@ -1,19 +1,16 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] perlPackages: bulk security updates
-Date: Mon, 22 Jun 2026 12:26:41 +0000
-Message-ID: <533010.r4543979547@nixpkgs.nixlore.dev>
-In-Reply-To: <533010@nixpkgs.nixlore.dev>
-References: <533010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 26.1.2 -> 26.1.3
+Date: Mon, 22 Jun 2026 12:56:27 +0000
+Message-ID: <532968.c4768510836@nixpkgs.nixlore.dev>
+In-Reply-To: <532968@nixpkgs.nixlore.dev>
+References: <532968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010#pullrequestreview-4543979547
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532968#issuecomment-4768510836
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-All ikiwiki tests pass, so I'm happy with this update.
-
-Reviewed-by: wentasah <wentasah@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #534247
