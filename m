@@ -1,49 +1,82 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] viddy: add versionCheckHook
-Date: Mon, 22 Jun 2026 14:28:06 +0000
-Message-ID: <534266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viddy: add versionCheckHook
+Date: Mon, 22 Jun 2026 14:28:07 +0000
+Message-ID: <534266.patch.587e146b5779@nixpkgs.nixlore.dev>
+In-Reply-To: <534266@nixpkgs.nixlore.dev>
+References: <534266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534266/commits/587e146b57791963df056d99273b6c94899d8f16
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- fix update date by re-running updateScript
+- tag -> rev
+- fix changelog url
+- add __structuredAttrs
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534266
-base-commit: c07c6dce3fe78c6d38a0e2fb50921e13dfcae016
+ pkgs/by-name/vi/viddy/package.nix | 26 ++++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/vi/viddy/package.nix b/pkgs/by-name/vi/viddy/package.nix
+index def486b62e13..b27c75d4a0fe 100644
+--- a/pkgs/by-name/vi/viddy/package.nix
++++ b/pkgs/by-name/vi/viddy/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -11,26 +12,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "sachaos";
+     repo = "viddy";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-RyPG8OAg3i9N2Fq5Hij48wMvfQuTNmJFpatvB3HbXKg=";
+   };
+ 
+   cargoHash = "sha256-P+TtxV2kuHeBHr8GQeJ0VWPkjimfcAtBUFt0z79ML6A=";
+ 
+-  env.VERGEN_BUILD_DATE = "2024-11-28"; # managed via the update script
+-  env.VERGEN_GIT_DESCRIBE = "Nixpkgs";
++  __structuredAttrs = true;
+ 
+-  passthru.updateScript.command = [ ./update.sh ];
++  env = {
++    VERGEN_BUILD_DATE = "2026-06-14"; # managed via the update script
++    VERGEN_GIT_DESCRIBE = "Nixpkgs";
++  };
++
++  doInstallCheck = true;
++  versionCheckProgramArg = "-V";
++  versionCheckKeepEnvironment = [ "VIDDY_DATA" ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  preInstallCheck = ''
++    export VIDDY_DATA="$PWD";
++  '';
++
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
++    changelog = "https://github.com/sachaos/viddy/releases/tag/${finalAttrs.src.rev}";
+     description = "Modern `watch` command";
+-    changelog = "https://github.com/sachaos/viddy/releases";
+     homepage = "https://github.com/sachaos/viddy";
+     license = lib.licenses.mit;
++    mainProgram = "viddy";
+     maintainers = with lib.maintainers; [
+       j-hui
+       phanirithvij
+     ];
+-    mainProgram = "viddy";
+   };
+ })
