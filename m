@@ -1,19 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
-Date: Mon, 22 Jun 2026 13:10:45 +0000
-Message-ID: <533439.r4543982276@nixpkgs.nixlore.dev>
-In-Reply-To: <533439@nixpkgs.nixlore.dev>
-References: <533439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_vlang_0.5_=E2=86=92_0.5.1?=
+Date: Mon, 22 Jun 2026 13:14:48 +0000
+Message-ID: <533146.closed.1782134088@nixpkgs.nixlore.dev>
+In-Reply-To: <533146@nixpkgs.nixlore.dev>
+References: <533146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439#pullrequestreview-4543982276
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533146
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think the comments would profit from more concision and clarity.
-
-Does this change allow us to use and activate `specialisations` in container tests? If so, there should be a test for that and the docs on the (dis)advantages of test containers should be updated in `nixos/doc/manual/development/writing-nixos-tests.section.md`.
+Closed.
