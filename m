@@ -1,15 +1,16 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-cli: all versions pre 0.14.5 broken
-Date: Sun, 21 Jun 2026 20:58:38 +0000
-Message-ID: <531775.closed.1782075518@nixpkgs.nixlore.dev>
-In-Reply-To: <531775@nixpkgs.nixlore.dev>
-References: <531775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: mark as working on kernel 7.1
+Date: Mon, 22 Jun 2026 04:46:02 +0000
+Message-ID: <531909.c4764974470@nixpkgs.nixlore.dev>
+In-Reply-To: <531909@nixpkgs.nixlore.dev>
+References: <531909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531775
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531909#issuecomment-4764974470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #534135
