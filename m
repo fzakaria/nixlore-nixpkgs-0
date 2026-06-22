@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.kaiju: 260309 -> 260608
-Date: Mon, 22 Jun 2026 20:17:44 +0000
-Message-ID: <533589.merged.1782159464@nixpkgs.nixlore.dev>
-In-Reply-To: <533589@nixpkgs.nixlore.dev>
-References: <533589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
+Date: Mon, 22 Jun 2026 20:19:00 +0000
+Message-ID: <533961.c4772686918@nixpkgs.nixlore.dev>
+In-Reply-To: <533961@nixpkgs.nixlore.dev>
+References: <533961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533589
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4772686918
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d6a90c5eacbd5ed6d7b291cc1e9c994547af9fc.
+Small update: I folded the resource-path fix into this PR as well.
+
+I initially suggested keeping this scoped to the build fix, but since `qelectrotech` currently does not build on `master`, a separate fix for #534359 would have to be stacked on this branch anyway.
