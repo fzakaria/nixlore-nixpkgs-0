@@ -1,61 +1,46 @@
-From: "znaniye" <zn4niye@proton.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/86] duplicity: remove invoke from dependencies
-Date: Mon, 22 Jun 2026 12:58:52 +0000
-Message-ID: <534248.patch.5eaef1532890@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/86] simdjson: 4.6.0 -> 4.6.4
+Date: Mon, 22 Jun 2026 12:58:53 +0000
+Message-ID: <534248.patch.ba90fa78f87b@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/5eaef1532890d5a1ba2f4707c15fbc95ce6c3964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/ba90fa78f87b021f29e9625497230f019b9cbf83
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-invoke is not a required dependency of duplicity.
-It does not appear in upstream's requirements.txt nor pyproject.toml:
-- https://gitlab.com/duplicity/duplicity/-/blob/dev/requirements.txt
-- https://gitlab.com/duplicity/duplicity/-/blob/dev/pyproject.toml
+Changes:
+- https://github.com/simdjson/simdjson/releases/tag/v4.6.1
+- https://github.com/simdjson/simdjson/releases/tag/v4.6.2
+- https://github.com/simdjson/simdjson/releases/tag/v4.6.3
+- https://github.com/simdjson/simdjson/releases/tag/v4.6.4
 
-(cherry picked from commit b6254c48df9b757515242f80d7f78a598333b941)
-(cherry picked from commit 747ba2d3768790a11db05c5fd33706e238f6f4e1)
+(cherry picked from commit 3803be5263c98b9e52d0e6f791272137f5e1e193)
+(cherry picked from commit c0e4b6b891525ce5bb2ace1fb2f277277e8edaba)
 ---
- pkgs/by-name/du/duplicity/package.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/by-name/si/simdjson/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/du/duplicity/package.nix b/pkgs/by-name/du/duplicity/package.nix
-index 7cdb8eff47f2..8e7b8698a1a4 100644
---- a/pkgs/by-name/du/duplicity/package.nix
-+++ b/pkgs/by-name/du/duplicity/package.nix
-@@ -75,20 +75,17 @@ let
-       glib
-     ];
+diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
+index 575f604ca34c..3cb507297c47 100644
+--- a/pkgs/by-name/si/simdjson/package.nix
++++ b/pkgs/by-name/si/simdjson/package.nix
+@@ -7,13 +7,13 @@
  
--    pythonPath =
--      with python3.pkgs;
--      [
--        b2sdk
--        boto3
--        idna
--        pygobject3
--        fasteners
--        paramiko
--        pexpect
--        # Currently marked as broken.
--        # pydrive2
--      ]
--      ++ paramiko.optional-dependencies.invoke;
-+    pythonPath = with python3.pkgs; [
-+      b2sdk
-+      boto3
-+      idna
-+      pygobject3
-+      fasteners
-+      paramiko
-+      pexpect
-+      # Currently marked as broken.
-+      # pydrive2
-+    ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "simdjson";
+-  version = "4.6.0";
++  version = "4.6.4";
  
-     nativeCheckInputs = [
-       gnupg # Add 'gpg' to PATH.
+   src = fetchFromGitHub {
+     owner = "simdjson";
+     repo = "simdjson";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VGErBWAHk63XMv8yC+Na+gXHByhYhtIEMSBySwIDlXk=";
++    hash = "sha256-8oQzsR7DSaNTN9su1uI9tRQ9HvOwXShPwSrnQj8+lGM=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
