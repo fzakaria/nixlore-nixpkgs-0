@@ -1,44 +1,44 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/86] openapv: 0.2.1.2 -> 0.2.1.3
-Date: Mon, 22 Jun 2026 12:58:35 +0000
-Message-ID: <534248.patch.ab6adf5c8246@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/86] python3Packages.aiodns: 4.0.0 -> 4.0.3
+Date: Mon, 22 Jun 2026 12:58:36 +0000
+Message-ID: <534248.patch.49d2ce082a07@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/ab6adf5c8246eff91b48479823125cb44a5da12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/49d2ce082a0796988ecd7d1bbe9ec013c0f0ef6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/AcademySoftwareFoundation/openapv/releases/tag/v0.2.1.3-fix
-
-diff: https://github.com/AcademySoftwareFoundation/openapv/compare/v0.2.1.2...v0.2.1.3-fix
-(cherry picked from commit 02d2fdd686118eed0091ea82b41310dc74e571fd)
-(cherry picked from commit ce58349f07ce81aa3d1562ace68ad03a6d841438)
+https://github.com/saghul/aiodns/releases/tag/v4.0.1
+https://github.com/saghul/aiodns/releases/tag/v4.0.2
+https://github.com/saghul/aiodns/releases/tag/v4.0.3
+(cherry picked from commit 78f51bc5bcc5037966c06d952debc2e3c05f65ba)
+(cherry picked from commit aea1edbd625ce6297297b665a8d3a645dbceeb26)
 ---
- pkgs/by-name/op/openapv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiodns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openapv/package.nix b/pkgs/by-name/op/openapv/package.nix
-index b153552d6f17..27d31127a004 100644
---- a/pkgs/by-name/op/openapv/package.nix
-+++ b/pkgs/by-name/op/openapv/package.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openapv";
--  version = "0.2.1.2";
-+  version = "0.2.1.3";
+diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+index 54b67a88be19..1a147d54fa04 100644
+--- a/pkgs/development/python-modules/aiodns/default.nix
++++ b/pkgs/development/python-modules/aiodns/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "aiodns";
+-  version = "4.0.0";
++  version = "4.0.3";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "AcademySoftwareFoundation";
-     repo = "openapv";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-wxncN7j5p0GXpWhOx4Ix0oTgGK2sIrfJgQ45fFwmQBI=";
-+    tag = "v${finalAttrs.version}-fix"; # Remove the `-fix` suffix after the next version
-+    hash = "sha256-lc/x2dWh6T8c63siHB32ka+SPVYTTyaO4YrQ12EbGqw=";
+     owner = "saghul";
+     repo = "aiodns";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/iYkhzN01+NaUfMXaM39IvlEKfoKc29+f0S4y0y3GG8=";
++    hash = "sha256-a26n8n/nxq/LxgPCQJNFjU4yVSCL7YK1lBkiDdVDo2w=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
