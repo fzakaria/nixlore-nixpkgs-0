@@ -1,29 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zettlr: 4.5.0 -> 4.6.0
-Date: Mon, 22 Jun 2026 10:32:41 +0000
-Message-ID: <534180.c4767357590@nixpkgs.nixlore.dev>
-In-Reply-To: <534180@nixpkgs.nixlore.dev>
-References: <534180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeInitrd{,NG}: fix lz4 executable path
+Date: Mon, 22 Jun 2026 10:37:26 +0000
+Message-ID: <534198.rc3451551003@nixpkgs.nixlore.dev>
+In-Reply-To: <534198.patch.c13a446bc056@nixpkgs.nixlore.dev>
+References: <534198@nixpkgs.nixlore.dev> <534198.patch.c13a446bc056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534180#issuecomment-4767357590
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534198#discussion_r3451551003
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maj0e wants to merge this PR.
+> diff --git a/pkgs/build-support/kernel/initrd-compressor-meta.nix b/pkgs/build-support/kernel/initrd-compressor-meta.nix
+> @@ -29,7 +34,7 @@ rec {
+>      extension = ".lzma";
+>    };
+>    lz4 = {
+> -    executable = pkgs: "${pkgs.lz4}/bin/lz4";
+> +    executable = getExe'' "lz4" "lz4";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: maj0e is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: maj0e is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    executable = pkgs: pkgs.lib.getExe pkgs.lz4;
+```
+Plain `lib.getExe` works even on this unusual case, and I don't think the extra utility function is worth having.
