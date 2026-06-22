@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Mon, 22 Jun 2026 22:29:50 +0000
-Message-ID: <534409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg_8: 8.1.1 -> 8.1.2
+Date: Mon, 22 Jun 2026 22:29:51 +0000
+Message-ID: <534409.patch.4e1f3e695ed2@nixpkgs.nixlore.dev>
+In-Reply-To: <534409@nixpkgs.nixlore.dev>
+References: <534409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534409/commits/4e1f3e695ed273e2bba6e1e47e2e8911a52ed654
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #534374.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1db0dc7c1bb5513b987682782b3c474451c6fe53)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534409
-base-commit: f335d723f0260c65d0912933fbdc894c329d44f4
+ pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index acfedac85f4d..d5f1e1922186 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -30,8 +30,8 @@ let
+     hash = "sha256-GDN0+tJY8Nap9UkNUfzqT9cGV1IVCuy5Du/64G+8QdE=";
+   };
+   v8 = {
+-    version = "8.1.1";
+-    hash = "sha256-WPGfjTZjsgpR5QiANRWF4g6LF2ejGzFQUrLjhzw9cfQ=";
++    version = "8.1.2";
++    hash = "sha256-wJ3c8VVo/tK84K7bKYs/UWcln4mSO+tf/w5NLNjKhiI=";
+   };
+ in
+ 
