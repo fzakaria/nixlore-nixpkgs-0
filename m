@@ -1,21 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dune_3: 3.21.1 -> 3.24.0
-Date: Mon, 22 Jun 2026 11:43:08 +0000
-Message-ID: <525323.c4767884164@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 11:45:06 +0000
+Message-ID: <525323.c4767898668@nixpkgs.nixlore.dev>
 In-Reply-To: <525323@nixpkgs.nixlore.dev>
 References: <525323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4767884164
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525323#issuecomment-4767898668
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the wrong information then, and thanks for the clarification. So things are worse than what I remembered.
+> This is not true. They should be the same version.
 
-Yes, Dune 3.23 is in. The regressions have not been addressed, just worked around by pinning **globally** dune to 3.21 for Coq 8.20. I’m not sure this particular issue can be solved at the packaging level: as Rodolphe mentioned on the dune issue, the feature has been removed.
+In that case we could do the same plan, but on a separate branch. And merge it with master when we finish updating all packages.
 
-> I would like to be able to use updated version
-
-This is easy to do: just override locally and voilà.
+Although I realized that it might likely make things easier if we postpone updating to 3.24.0 for a few months. Some of the upstreams might move from `use coq` to `use rocq` without nixpkgs maintainers having to do anything. (As the best way to solve the problem is to do nothing and wait for it to solve by itself).
