@@ -1,17 +1,15 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.epitran: 1.35.1 -> 1.35.2
-Date: Mon, 22 Jun 2026 06:58:15 +0000
-Message-ID: <534160.r4541762944@nixpkgs.nixlore.dev>
-In-Reply-To: <534160@nixpkgs.nixlore.dev>
-References: <534160@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] TMP: staging-next experiment - DO NOT MERGE, ever
+Date: Mon, 22 Jun 2026 07:02:28 +0000
+Message-ID: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534160#pullrequestreview-4541762944
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534162
+base-commit: 68208ae4132d24e02e55460eec4ac1a2d38ab6e5
