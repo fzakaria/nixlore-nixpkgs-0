@@ -1,55 +1,51 @@
-From: "Gautier DI FOLCO" <foss@difolco.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snip: 0.15.0 -> 0.20.0
-Date: Mon, 22 Jun 2026 21:13:27 +0000
-Message-ID: <534383.patch.31dd67110e77@nixpkgs.nixlore.dev>
-In-Reply-To: <534383@nixpkgs.nixlore.dev>
-References: <534383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 8.14.0 -> 8.15.0
+Date: Mon, 22 Jun 2026 21:15:38 +0000
+Message-ID: <534350.c4773152715@nixpkgs.nixlore.dev>
+In-Reply-To: <534350@nixpkgs.nixlore.dev>
+References: <534350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534383/commits/31dd67110e771ac993075e9f317ab8a11b79c41a
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534350#issuecomment-4773152715
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/edouard-claude/snip/releases/tag/v0.20.0
+## :white_check_mark: `nixpkgs-review` result
 
-Added git to nativeCheckInputs to satisfy TestRunCommandHelpAfterSeparator,
-which shells out to `git --help`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
 
-Assisted-by: Z.Ai/GLM-5.2
+Command: `nixpkgs-review pr 534350`
+Commit: [`7bd21b94071b4a48e76c6b6fb0fca33bc09de3fd`](https://github.com/NixOS/nixpkgs/commit/7bd21b94071b4a48e76c6b6fb0fca33bc09de3fd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bd21b94071b4a48e76c6b6fb0fca33bc09de3fd..pull/534350/head))
+Merge: [`604d4f738bbfecdeed9bc0b4562a5b897d8c856e`](https://github.com/NixOS/nixpkgs/commit/604d4f738bbfecdeed9bc0b4562a5b897d8c856e)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/27979137577/attempts/1
+
 ---
- pkgs/by-name/sn/snip/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/sn/snip/package.nix b/pkgs/by-name/sn/snip/package.nix
-index 563d66d02c57..6091c029014a 100644
---- a/pkgs/by-name/sn/snip/package.nix
-+++ b/pkgs/by-name/sn/snip/package.nix
-@@ -2,21 +2,24 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  gitMinimal,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "snip";
--  version = "0.15.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "edouard-claude";
-     repo = "snip";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pRYxTHNdR2NGiE+RdThcmz3zVP5rKVRbt+IEILIgavk=";
-+    hash = "sha256-u6Jc9U4tb5Y/evtWR/Nw535xVh09ChcKN0Dm+l3bjvA=";
-   };
- 
-   vendorHash = "sha256-2MxFZqjNuLzcuu+bsLyOyHIakCxh7j0FUx8LsjZRhrY=";
- 
-+  nativeCheckInputs = [ gitMinimal ];
-+
-   ldflags = [
-     "-s"
-     "-w"
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
