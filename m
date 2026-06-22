@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mocha: 11.7.6 -> 11.7.7
-Date: Mon, 22 Jun 2026 20:13:20 +0000
-Message-ID: <533492.r4547769073@nixpkgs.nixlore.dev>
-In-Reply-To: <533492@nixpkgs.nixlore.dev>
-References: <533492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.27.0 -> 2.27.1
+Date: Mon, 22 Jun 2026 20:13:38 +0000
+Message-ID: <533493.r4547771087@nixpkgs.nixlore.dev>
+In-Reply-To: <533493@nixpkgs.nixlore.dev>
+References: <533493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533492#pullrequestreview-4547769073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533493#pullrequestreview-4547771087
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
