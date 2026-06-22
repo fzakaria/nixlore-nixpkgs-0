@@ -1,50 +1,35 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valgrind: backport x86_64-unknown-linux-musl fix
-Date: Mon, 22 Jun 2026 20:17:17 +0000
-Message-ID: <534368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valgrind: backport x86_64-unknown-linux-musl fix
+Date: Mon, 22 Jun 2026 20:17:18 +0000
+Message-ID: <534368.patch.7ac506e79fd1@nixpkgs.nixlore.dev>
+In-Reply-To: <534368@nixpkgs.nixlore.dev>
+References: <534368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534368/commits/7ac506e79fd11a772a8326c4cd40478508bb032e
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes: 4f72341536ca ("valgrind: 3.26.0 -> 3.27.0")
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534368
-base-commit: 1f2a60a8e63fa2d6ad3f86579b2661f79c9f5ec5
+ pkgs/by-name/va/valgrind/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/va/valgrind/package.nix b/pkgs/by-name/va/valgrind/package.nix
+index 4d09b6c7acd8..25bc383f0ecb 100644
+--- a/pkgs/by-name/va/valgrind/package.nix
++++ b/pkgs/by-name/va/valgrind/package.nix
+@@ -30,6 +30,11 @@ stdenv.mkDerivation rec {
+       url = "https://bugsfiles.kde.org/attachment.cgi?id=186451";
+       hash = "sha256-IGmyHwwGoy00hcz3XxQSDcwcU8zHLBJ9dfqTvWDQ520=";
+     })
++    (fetchpatch {
++      name = "reallocarray-test-musl.patch";
++      url = "https://sourceware.org/git/?p=valgrind.git;a=patch;h=991961ece87e4cdc0771a05c956c55baa437bb07";
++      hash = "sha256-U16384rLXMhLE5Em9z8FKYbshPlnq8l9ejC2+epL7M4=";
++    })
+ 
+     # Fix build on armv7l.
+     # see also https://bugs.kde.org/show_bug.cgi?id=454346
