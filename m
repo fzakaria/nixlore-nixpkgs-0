@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/darwin/stdenv-bootstrap-tools: drop `x86_64-darwin` special case
-Date: Mon, 22 Jun 2026 23:46:24 +0000
-Message-ID: <492105.r4548910593@nixpkgs.nixlore.dev>
-In-Reply-To: <492105@nixpkgs.nixlore.dev>
-References: <492105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] top-level: add error for `x86_64-darwin` deprecation
+Date: Mon, 22 Jun 2026 23:51:47 +0000
+Message-ID: <492189.r4548926515@nixpkgs.nixlore.dev>
+In-Reply-To: <492189@nixpkgs.nixlore.dev>
+References: <492189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492105#pullrequestreview-4548910593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/492189#pullrequestreview-4548926515
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +14,6 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM.
+LGTM
 
 Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
