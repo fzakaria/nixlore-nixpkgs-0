@@ -1,15 +1,15 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: keep nspawn notify socket drained after boot
-Date: Mon, 22 Jun 2026 13:33:30 +0000
-Message-ID: <533429.r4544380476@nixpkgs.nixlore.dev>
-In-Reply-To: <533429@nixpkgs.nixlore.dev>
-References: <533429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] staging-nixos-25.11 merge for 2026-06-19
+Date: Mon, 22 Jun 2026 13:36:45 +0000
+Message-ID: <533282.c4768875276@nixpkgs.nixlore.dev>
+In-Reply-To: <533282@nixpkgs.nixlore.dev>
+References: <533282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533429#pullrequestreview-4544380476
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533282#issuecomment-4768875276
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix looks good to me. The comments could profit from some editing.
+So the naming of that file is somehow non-deterministic / non-reproducible?
