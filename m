@@ -1,40 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.sentry-sdk: 2.61.1 -> 2.63.0
-Date: Mon, 22 Jun 2026 07:02:35 +0000
-Message-ID: <534162.patch.185761cc03c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] cppcheck: 2.21.0 -> 2.21.1
+Date: Mon, 22 Jun 2026 07:02:36 +0000
+Message-ID: <534162.patch.ac2d89df8e7c@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/185761cc03c05b2a37eb3cf37bcf19ba353651a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/ac2d89df8e7c9e1797cbd213078f1e33ce47a352
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/2.63.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 4 ++--
+ pkgs/by-name/cp/cppcheck/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index ffd8e4689248..90827f32a623 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -69,14 +69,14 @@
+diff --git a/pkgs/by-name/cp/cppcheck/package.nix b/pkgs/by-name/cp/cppcheck/package.nix
+index 2af1ab22eff4..79042f948c70 100644
+--- a/pkgs/by-name/cp/cppcheck/package.nix
++++ b/pkgs/by-name/cp/cppcheck/package.nix
+@@ -21,7 +21,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "sentry-sdk";
--  version = "2.61.1";
-+  version = "2.63.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cppcheck";
+-  version = "2.21.0";
++  version = "2.21.1";
  
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
+   outputs = [
+     "out"
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "cppcheck-opensource";
+     repo = "cppcheck";
      tag = finalAttrs.version;
--    hash = "sha256-+F2obD5Yu2ASE8vJTDMzo/ObgH+GHhYBuvjYFAOQ/QM=";
-+    hash = "sha256-Gvvgv6NQtzlwzXSspiu1nApHfu/o+l8SsavcTiZRiVo=";
+-    hash = "sha256-y7P25ThLC54IwuMIc4UGt9bz1HoafB0/b2rus28GcGo=";
++    hash = "sha256-kpolGzSk+1lY8EXFciAimhUlv7we3bMbu2/Y0DlO4YU=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
