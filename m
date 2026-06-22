@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
-Date: Mon, 22 Jun 2026 16:43:00 +0000
-Message-ID: <534307.r4546222042@nixpkgs.nixlore.dev>
-In-Reply-To: <534307@nixpkgs.nixlore.dev>
-References: <534307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: Load root profile in nspawn tests
+Date: Mon, 22 Jun 2026 16:43:51 +0000
+Message-ID: <534299.rc3453954030@nixpkgs.nixlore.dev>
+In-Reply-To: <534299.rc3453883907@nixpkgs.nixlore.dev>
+References: <534299@nixpkgs.nixlore.dev> <534299.rc3453883907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#pullrequestreview-4546222042
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534299#discussion_r3453954030
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> diff --git a/nixos/tests/nixos-test-driver/container-root-profile.nix b/nixos/tests/nixos-test-driver/container-root-profile.nix
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+I moved it into the `simple-container` test even if that test loses its eponymous simplicity in the process. Thought about whether to move it into the `nixos-test-driver.containers` test, but that one requires `/dev/net` and won't be run on Hydra.
