@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mujoco: simplify preConfigure phase
-Date: Mon, 22 Jun 2026 23:03:14 +0000
-Message-ID: <534300.merged.1782169394@nixpkgs.nixlore.dev>
-In-Reply-To: <534300@nixpkgs.nixlore.dev>
-References: <534300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.16.1 -> 2.17.1
+Date: Mon, 22 Jun 2026 23:04:37 +0000
+Message-ID: <534184.merged.1782169477@nixpkgs.nixlore.dev>
+In-Reply-To: <534184@nixpkgs.nixlore.dev>
+References: <534184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534300
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534184
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c5ea657eb5906b707f57366f2dc36fb3dc095da.
+Merged into master as a5f168fbeaa5837ee63e84a6b7ed6a150bec0043.
