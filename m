@@ -1,51 +1,69 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <github@brightone.cloud>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solana-cli: fix build for 4.0.3
-Date: Mon, 22 Jun 2026 22:41:06 +0000
-Message-ID: <534410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solana-cli: fix build for 4.0.3
+Date: Mon, 22 Jun 2026 22:41:07 +0000
+Message-ID: <534410.patch.d73b884cf13d@nixpkgs.nixlore.dev>
+In-Reply-To: <534410@nixpkgs.nixlore.dev>
+References: <534410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534410/commits/d73b884cf13de36ff43403ba1345b5f3b26f3de5
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I accidentally ran the wrong command while updating to 4.0.3 and didn't run the build.
-I removed the deprecated/removed packages and added a dependency on `libusb1`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534410
-base-commit: 0a6cb89ffee045e2095dfd97d1a3eefddf88e013
+ pkgs/by-name/so/solana-cli/package.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index 210abdb785c8..7a76280783b9 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   lib,
+   rustPlatform,
++  darwin,
+   udev,
+   protobuf,
+   installShellFiles,
+@@ -12,20 +13,15 @@
+   versionCheckHook,
+   clang,
+   libclang,
++  libusb1,
+   rocksdb,
+-  # Taken from https://github.com/anza-xyz/agave/blob/master/scripts/cargo-install-all.sh#L84
++  # Taken from https://github.com/anza-xyz/agave/blob/master/scripts/agave-build-lists.sh
+   solanaPkgs ? [
+-    "cargo-build-sbf"
+-    "cargo-test-sbf"
+     "solana"
+-    "solana-bench-tps"
+     "solana-faucet"
+     "solana-gossip"
+     "agave-install"
+     "solana-keygen"
+-    "agave-ledger-tool"
+-    "solana-dos"
+-    "solana-net-shaper"
+     "agave-validator"
+     "solana-test-validator"
+     "agave-watchtower"
+@@ -84,11 +80,14 @@ rustPlatform.buildRustPackage rec {
+     installShellFiles
+     protobuf
+     pkg-config
+-  ];
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
++
+   buildInputs = [
+     openssl
+     clang
+     libclang
++    libusb1
+     rustPlatform.bindgenHook
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
