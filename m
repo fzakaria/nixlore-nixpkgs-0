@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bcachefs-tools: mark as working on kernel 7.1
-Date: Mon, 22 Jun 2026 04:48:56 +0000
-Message-ID: <534135.c4764994904@nixpkgs.nixlore.dev>
-In-Reply-To: <534135@nixpkgs.nixlore.dev>
-References: <534135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnmixer: remove unused pcre dependency
+Date: Mon, 22 Jun 2026 04:49:29 +0000
+Message-ID: <534134.c4764999438@nixpkgs.nixlore.dev>
+In-Reply-To: <534134@nixpkgs.nixlore.dev>
+References: <534134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534135#issuecomment-4764994904
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534134#issuecomment-4764999438
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream supported kernel 7.1 since 1.38.1:
+## `nixpkgs-review` result
 
-We have 1.38.3 in here now, so I expect this is fine to just merge.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534134`
+Commit: `70849de9e76bd0dc594ecad8e2f6145f2298c4d3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pnmixer
