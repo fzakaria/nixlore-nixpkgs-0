@@ -1,32 +1,67 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/86] curl: set structuredAttrs
-Date: Mon, 22 Jun 2026 12:59:08 +0000
-Message-ID: <534248.patch.fbaac14681bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/86] fftw: 3.3.10 -> 3.3.11
+Date: Mon, 22 Jun 2026 12:59:09 +0000
+Message-ID: <534248.patch.eac01b30609b@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/fbaac14681bf6af3fc619693fbddd485be293295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/eac01b30609bc7ee045ee13c1ddaf9b860f80523
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 160ca6558e44577004c7660a41e6cf50557d7661)
-(cherry picked from commit 9ea380a822df127898e92ebe6c5af1b8c8cff4e0)
+Changelog: https://github.com/FFTW/fftw3/blob/fftw-3.3.11/NEWS
+(cherry picked from commit 07e44fb25f474a24adf65c976ff72677ad637a4a)
+(cherry picked from commit 546ea47450680b3f5aa4947632d7937d6997d873)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ff/fftw/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 28220181cba0..6edda92e8609 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
+diff --git a/pkgs/by-name/ff/fftw/package.nix b/pkgs/by-name/ff/fftw/package.nix
+index 0d9736335f68..a706799bf693 100644
+--- a/pkgs/by-name/ff/fftw/package.nix
++++ b/pkgs/by-name/ff/fftw/package.nix
+@@ -1,6 +1,5 @@
+ {
+   fetchurl,
+-  fetchpatch,
+   stdenv,
+   lib,
+   gfortran,
+@@ -22,24 +21,16 @@ assert lib.elem precision [
  
-   strictDeps = true;
-+  __structuredAttrs = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fftw-${precision}";
+-  version = "3.3.10";
++  version = "3.3.11";
  
-   env = {
-     CXX = "${stdenv.cc.targetPrefix}c++";
+   src = fetchurl {
+     urls = [
+       "https://fftw.org/fftw-${finalAttrs.version}.tar.gz"
+       "ftp://ftp.fftw.org/pub/fftw/fftw-${finalAttrs.version}.tar.gz"
+     ];
+-    hash = "sha256-VskyVJhSzdz6/as4ILAgDHdCZ1vpIXnlnmIVs0DiZGc=";
++    hash = "sha256-VjDCTN6zOxMWEvfrSxqZNCNHVPnziP+GF0WNC+byOaE=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "remove_missing_FFTW3LibraryDepends.patch";
+-      url = "https://github.com/FFTW/fftw3/pull/338/commits/f69fef7aa546d4477a2a3fd7f13fa8b2f6c54af7.patch";
+-      hash = "sha256-lzX9kAHDMY4A3Td8necXwYLcN6j8Wcegi3A7OIECKeU=";
+-    })
+-  ];
+-
+   outputs = [
+     "out"
+     "dev"
+@@ -107,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   meta = {
++    changelog = "https://github.com/FFTW/fftw3/blob/fftw-${finalAttrs.version}/NEWS";
+     description = "Fastest Fourier Transform in the West library";
+     homepage = "https://www.fftw.org/";
+     license = lib.licenses.gpl2Plus;
