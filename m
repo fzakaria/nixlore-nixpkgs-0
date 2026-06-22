@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] mcp-server-git: 2026.6.3 -> 2026.6.16
-Date: Mon, 22 Jun 2026 07:03:52 +0000
-Message-ID: <534162.patch.0dedac315047@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] searxng: 0-unstable-2026-05-16 -> 0-unstable-2026-06-20
+Date: Mon, 22 Jun 2026 07:03:53 +0000
+Message-ID: <534162.patch.c3446dd90f2b@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/0dedac315047efcf680422fc9ebee6bb3cee1959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/c3446dd90f2b5be2f555f2ea33bb336402bbe9cc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mc/mcp-server-git/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/se/searxng/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mc/mcp-server-git/package.nix b/pkgs/by-name/mc/mcp-server-git/package.nix
-index 2d36a3921180..91e4468ac00a 100644
---- a/pkgs/by-name/mc/mcp-server-git/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-git/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index d588bf630730..f46146869948 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -13,14 +13,14 @@ in
+ python.pkgs.toPythonModule (
+   python.pkgs.buildPythonApplication rec {
+     pname = "searxng";
+-    version = "0-unstable-2026-05-16";
++    version = "0-unstable-2026-06-20";
+     pyproject = true;
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-server-git";
--  version = "2026.6.3";
-+  version = "2026.6.16";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "searxng";
+       repo = "searxng";
+-      rev = "dce3bb69bb45519bde01c610e09e45cd42fd896c";
+-      hash = "sha256-QU0LyK9avVT67soPDRpjpYAX0oWoC3zl7PnvHk/w8No=";
++      rev = "fd42d4fda142901416038f4748ca8222d2ff7822";
++      hash = "sha256-x88O+TuPi/BjZug0NAHLbD5jaVK4/NDoxhVkSvRXkA4=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = finalAttrs.version;
--    hash = "sha256-C5wE5ChDI1w4fh5LC1gV9WFuKMVfwvSnS18Fi2s+t+s=";
-+    hash = "sha256-n8l4E6S4d19GQnKWO1y2De1SuHa/R8UGlb/GMR4dbMw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/git/";
+     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
