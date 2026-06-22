@@ -1,41 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/86] publicsuffix-list: 0-unstable-2026-03-26 -> 0-unstable-2026-05-13
-Date: Mon, 22 Jun 2026 12:59:18 +0000
-Message-ID: <534248.patch.1526af39b965@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/86] libheif: 1.21.2 -> 1.22.2
+Date: Mon, 22 Jun 2026 12:59:19 +0000
+Message-ID: <534248.patch.dc108799c259@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/1526af39b965a485e88ff6ad5a4d3ead9a792c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/dc108799c2593f6847ae4ea10b79afff0e3cd6d7
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 963f597bc3ffcf2c03004e6df66537a0741b5036)
-(cherry picked from commit 379e54dd196bfd9aa89c5566cbc0878aa6e9cdca)
+(cherry picked from commit fd4f3737156ff8f2aa524f07771581c3b29ca103)
+(cherry picked from commit bd4354a482ba98e5912e25686242d4c99736bcc3)
 ---
- pkgs/by-name/pu/publicsuffix-list/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/libheif/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pu/publicsuffix-list/package.nix b/pkgs/by-name/pu/publicsuffix-list/package.nix
-index 72c500777df2..ea3f3d9fa1e4 100644
---- a/pkgs/by-name/pu/publicsuffix-list/package.nix
-+++ b/pkgs/by-name/pu/publicsuffix-list/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 7d4912e77598..a24d7986b884 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -24,7 +24,7 @@
  
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2026-03-26";
-+  version = "0-unstable-2026-05-13";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.21.2";
++  version = "1.22.2";
  
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "d333b72b39575da1ce6932b01d7c421a4107c620";
--    hash = "sha256-LWnvQrIyj+iq96T1u9WEq+HGOZ5sJYN5nCintEr6sBk=";
-+    rev = "e452c7058d6946bd76952b128c12f5ce87a5acb8";
-+    hash = "sha256-5D4RZAyJOL4hMU32Rmp3SYmjgqEtF36mZJr4YBG0k7E=";
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-odkJ0wZSGoZ7mX9fkaNREDpMvQuQA9HKaf3so1dYrbc=";
++    hash = "sha256-z5vTfZATfwDn8Zwqt3piS7PaOQQ3UG+u20sR6j+dsUg=";
    };
  
-   dontBuild = true;
+   nativeBuildInputs = [
