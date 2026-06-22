@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] holo-daemon: 0.8.0 -> 0.9.0; init modular service
-Date: Sat, 20 Jun 2026 09:49:34 +0000
-Message-ID: <498536.c4757223109@nixpkgs.nixlore.dev>
-In-Reply-To: <498536@nixpkgs.nixlore.dev>
-References: <498536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raphael-xiv: init at 0.28.6
+Date: Mon, 22 Jun 2026 19:36:56 +0000
+Message-ID: <498518.c4772284405@nixpkgs.nixlore.dev>
+In-Reply-To: <498518@nixpkgs.nixlore.dev>
+References: <498518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498536#issuecomment-4757223109
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498518#issuecomment-4772284405
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #533562
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3115
