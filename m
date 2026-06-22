@@ -1,26 +1,25 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
-Date: Mon, 22 Jun 2026 12:13:07 +0000
-Message-ID: <534207.rc3452082787@nixpkgs.nixlore.dev>
-In-Reply-To: <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
-References: <534207@nixpkgs.nixlore.dev> <534207.patch.a820ef46e60e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picoclaw: add picoclaw-launcher frontend
+Date: Mon, 22 Jun 2026 12:13:17 +0000
+Message-ID: <534211.rc3452084189@nixpkgs.nixlore.dev>
+In-Reply-To: <534211.patch.82e2f3b1774a@nixpkgs.nixlore.dev>
+References: <534211@nixpkgs.nixlore.dev> <534211.patch.82e2f3b1774a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#discussion_r3452082787
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534211#discussion_r3452084189
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ghostel/package.nix
-> @@ -47,6 +48,16 @@ let
+> diff --git a/pkgs/by-name/pi/picoclaw/package.nix b/pkgs/by-name/pi/picoclaw/package.nix
+> @@ -49,6 +60,11 @@ buildGoModule (finalAttrs: {
+>      in
+>      [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
 >  
->      zigBuildFlags = finalAttrs.zigCheckFlags;
->  
-> +    # FIXME do it unconditionally?
-> +    # upstream issue: https://github.com/dakra/ghostel/issues/446
-> +    postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +  passthru = {
+> +    frontend = callPackage ./frontend.nix { picoclaw = finalAttrs; };
 
 ```suggestion
-    postPatch = ''
+    frontend = callPackage ./frontend.nix { picoclaw = finalAttrs.finalPackage; };
 ```
