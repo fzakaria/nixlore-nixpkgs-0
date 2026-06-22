@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aln730" <aln730@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipinfo: 3.3.1 -> 3.3.2
-Date: Mon, 22 Jun 2026 12:34:27 +0000
-Message-ID: <534240.patch.47cccb233ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <534240@nixpkgs.nixlore.dev>
-References: <534240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archon-lite: init at 9.3.85
+Date: Mon, 22 Jun 2026 12:37:43 +0000
+Message-ID: <534071.rc3452240107@nixpkgs.nixlore.dev>
+In-Reply-To: <534071.rc3449471053@nixpkgs.nixlore.dev>
+References: <534071@nixpkgs.nixlore.dev> <534071.rc3449471053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534240/commits/47cccb233ae7740de25f3ef9c70c2bd44996d1e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534071#discussion_r3452240107
+X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipinfo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ar/archon-lite/package.nix b/pkgs/by-name/ar/archon-lite/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  lib,
+> +  appimageTools,
+> +  fetchurl,
+> +  stdenvNoCC,
+> +  nix-update-script,
+> +}:
+> +
+> +# this is a workaround due to appimageTools.wrapType2 not passing strictDeps/__structuredAttrs
 
-diff --git a/pkgs/by-name/ip/ipinfo/package.nix b/pkgs/by-name/ip/ipinfo/package.nix
-index 037732247e4b..c536cd9ac917 100644
---- a/pkgs/by-name/ip/ipinfo/package.nix
-+++ b/pkgs/by-name/ip/ipinfo/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "ipinfo";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "ipinfo";
-     repo = "cli";
-     tag = "${pname}-${version}";
--    hash = "sha256-sdQdCP2NotrdeqYrSd9c6sExFeuX54I4fxJfEyULPuk=";
-+    hash = "sha256-/0n6DhJlRvTpS7ed0IM9mcKTLuXPx9Y4TMM4xjijKck=";
-   };
- 
-   vendorHash = null;
+@dotlambda I don't think so AFAIK
