@@ -1,56 +1,140 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sbom-compliance-tool: init at 0.0.11
-Date: Mon, 22 Jun 2026 11:02:14 +0000
-Message-ID: <534213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {python3Packages.,}:lookup-license: init at 0.1.30
+Date: Mon, 22 Jun 2026 11:02:15 +0000
+Message-ID: <534213.patch.55a0bf7a853f@nixpkgs.nixlore.dev>
+In-Reply-To: <534213@nixpkgs.nixlore.dev>
+References: <534213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534213/commits/55a0bf7a853f3ffd474f05aa2e02d494cb8cd21c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[`sbom-compliance`](https://codeberg.org/software-compliance-org/sbom-compliance-tool) is a tool to assist compliance work with SBoM.
-
-Tracking: https://github.com/ngi-nix/projects/issues/1029
-Closes: https://github.com/ngi-nix/projects/issues/1104
-
-> [!NOTE]
-> Work done as part of the [Nix@NGI](https://nixos.org/community/teams/ngi) packaging effort
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: nix-init
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534213
-base-commit: 6f7dde8641ad9a1b6c08431bcfe2ea395c3faec0
+ pkgs/by-name/lo/lookup-license/package.nix    |  3 +
+ .../python-modules/lookup-license/default.nix | 89 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/lo/lookup-license/package.nix
+ create mode 100644 pkgs/development/python-modules/lookup-license/default.nix
+
+diff --git a/pkgs/by-name/lo/lookup-license/package.nix b/pkgs/by-name/lo/lookup-license/package.nix
+new file mode 100644
+index 000000000000..0504ccaa5769
+--- /dev/null
++++ b/pkgs/by-name/lo/lookup-license/package.nix
+@@ -0,0 +1,3 @@
++{ python3Packages }:
++
++python3Packages.toPythonApplication python3Packages.lookup-license
+diff --git a/pkgs/development/python-modules/lookup-license/default.nix b/pkgs/development/python-modules/lookup-license/default.nix
+new file mode 100644
+index 000000000000..611425b902de
+--- /dev/null
++++ b/pkgs/development/python-modules/lookup-license/default.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  appdirs,
++  cachetools,
++  diskcache,
++  foss-flame,
++  license-expression,
++  packageurl-python,
++  python-magic,
++  requests,
++  scancode-toolkit,
++  xmltodict,
++
++  # tests
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "lookup-license";
++  version = "0.1.30";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "hesa";
++    repo = "lookup-license";
++    tag = finalAttrs.version;
++    hash = "sha256-zFDqh62bjYkO3Duze3suS8LlrlzuqQes7ZaH+9G+yQ4=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    appdirs
++    cachetools
++    diskcache
++    foss-flame
++    license-expression
++    packageurl-python
++    python-magic
++    requests
++    scancode-toolkit
++    xmltodict
++  ];
++
++  pythonRelaxDeps = [
++    "requests"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  disabledTests = [
++    # UnboundLocalError: cannot access local variable 'ret' where it is not associated with a value
++    "test_lookup_license_url_bad"
++    "test_lookup_license_url_good"
++  ];
++
++  pythonImportsCheck = [
++    "lookup_license"
++  ];
++
++  meta = {
++    description = "Python tool to identify license from license text";
++    homepage = "https://github.com/hesa/lookup-license";
++    changelog = "https://github.com/hesa/lookup-license/releases/tag/${finalAttrs.src.tag}";
++    mainProgram = "lookup-license";
++    license = with lib.licenses; [
++      gpl3Only
++      asl20
++      cc-by-40
++      gpl3Plus
++    ];
++    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c08a84cbf5c..0469c8e63a26 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9514,6 +9514,8 @@ self: super: with self; {
+ 
+   london-tube-status = callPackage ../development/python-modules/london-tube-status { };
+ 
++  lookup-license = callPackage ../development/python-modules/lookup-license { };
++
+   lookyloo-models = callPackage ../development/python-modules/lookyloo-models { };
+ 
+   loompy = callPackage ../development/python-modules/loompy { };
