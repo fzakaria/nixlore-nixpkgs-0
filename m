@@ -1,21 +1,24 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.7.2
-Date: Mon, 22 Jun 2026 10:42:54 +0000
-Message-ID: <534196.r4543292042@nixpkgs.nixlore.dev>
-In-Reply-To: <534196@nixpkgs.nixlore.dev>
-References: <534196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] nixosTests: remove deprecated config attribute access
+Date: Mon, 22 Jun 2026 10:44:16 +0000
+Message-ID: <534208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534196#pullrequestreview-4543292042
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534208
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny, I was just working on this myself.
-You beat me to it. 👍 
-- Change looks good to me
-- build x86_64-linux works
-- basic functionality confirmed working
+Bot-based backport to `release-25.11`, triggered by a label in #534082.
 
-There was just a 2.7.1 update, maybe we jump directly to that?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534208
+base-commit: 31091d25911d8d9ff83bbdc66775b833e44b2051
