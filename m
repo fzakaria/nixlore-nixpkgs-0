@@ -1,45 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/86] libadwaita: 1.9.0 -> 1.9.1
-Date: Mon, 22 Jun 2026 12:59:06 +0000
-Message-ID: <534248.patch.880289462edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/86] imagemagick: 7.1.2-23 -> 7.1.2-24
+Date: Mon, 22 Jun 2026 12:59:07 +0000
+Message-ID: <534248.patch.664ed12255eb@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/880289462edf18d93c7b52d97ed9eac2708c7fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/664ed12255eb5f8bca3f5b01e6fc4abf105b00ea
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.9.0...1.9.1
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-23...7.1.2-24
 
-Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.9.1/NEWS
-(cherry picked from commit d2a5f7f0cafe93df429883d62a6365ec7f4db78c)
-(cherry picked from commit 27504c8f0df600820cc88797834ab8c8a1011309)
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
+(cherry picked from commit 4a101f0ce85487c821f8cd07e0a9715e4a1389d6)
+(cherry picked from commit 99cd697f9ff2c21f137236bf26955f510bd93b10)
 ---
- pkgs/by-name/li/libadwaita/package.nix | 4 ++--
+ pkgs/by-name/im/imagemagick/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
-index 0d1ed0da7e85..8f289c6e4977 100644
---- a/pkgs/by-name/li/libadwaita/package.nix
-+++ b/pkgs/by-name/li/libadwaita/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index 40d518373564..ffce265c53e0 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -89,13 +89,13 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libadwaita";
--  version = "1.9.0";
-+  version = "1.9.1";
+   pname = "imagemagick";
+-  version = "7.1.2-23";
++  version = "7.1.2-24";
  
-   outputs = [
-     "out"
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "libadwaita";
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
      tag = finalAttrs.version;
--    hash = "sha256-JAKP8CjLCKGZvHoB26ih/J3xAru4wiVf/ObG0L8r4pY=";
-+    hash = "sha256-Oy3WcsymNbbmAacm5hEOrorI1wKXjSp063mh4jCJRAE=";
+-    hash = "sha256-zYk75q+EyWq5g/AHFU6v8a7gye0aDAEe/ZZvjqR9ZTc=";
++    hash = "sha256-oSH0dsQ3cuFNYJIIr6LHbv82FbFxxcmkjQ5csTNsYCA=";
    };
  
-   depsBuildBuild = [
+   outputs = [
