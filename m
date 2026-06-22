@@ -1,17 +1,17 @@
-From: "Zirconium419122" <Zirconium419122@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openfoam: init at 2512
-Date: Mon, 22 Jun 2026 20:27:42 +0000
-Message-ID: <524003.rc3455235232@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 20:32:53 +0000
+Message-ID: <524003.rc3455262914@nixpkgs.nixlore.dev>
 In-Reply-To: <524003.rc3455147986@nixpkgs.nixlore.dev>
 References: <524003@nixpkgs.nixlore.dev> <524003.rc3455147986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524003#discussion_r3455235232
-X-GitHub-Login: Zirconium419122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524003#discussion_r3455262914
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/op/openfoam-unwrapped/package.nix b/pkgs/by-name/op/openfoam-unwrapped/package.nix
 
-I could move it to the wrapped derivation or I could add `openmpi` and presumably `flex` to `nativeBuildInputs` instead.
+up to you
