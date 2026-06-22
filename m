@@ -1,17 +1,17 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.1.3 -> 1.1.5
-Date: Mon, 22 Jun 2026 14:50:04 +0000
-Message-ID: <534249.r4545229271@nixpkgs.nixlore.dev>
-In-Reply-To: <534249@nixpkgs.nixlore.dev>
-References: <534249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.attrsets.concatMapAttrs: rewrite for efficiency
+Date: Mon, 22 Jun 2026 14:50:54 +0000
+Message-ID: <534062.c4769590904@nixpkgs.nixlore.dev>
+In-Reply-To: <534062@nixpkgs.nixlore.dev>
+References: <534062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534249#pullrequestreview-4545229271
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534062#issuecomment-4769590904
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Changing it will almost certainly break someone's use-case, even that's an out-of-tree useage. Or at least cause undefined changes in behaviour. The question is whether or not that is a problem; I'm unclear on whether these kinda undocumented behaviours are considered a "stable API" for out-of-tree users?
 
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+For now, I'd prefer to keep the reverseList, and consider dropping it in a future PR.
