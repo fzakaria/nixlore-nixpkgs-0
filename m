@@ -1,38 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enzyme: 0.0.267 -> 0.0.271
-Date: Mon, 22 Jun 2026 17:46:05 +0000
-Message-ID: <534324.patch.52a5eb34e443@nixpkgs.nixlore.dev>
-In-Reply-To: <534324@nixpkgs.nixlore.dev>
-References: <534324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xmodem: migrate to pyproject
+Date: Mon, 22 Jun 2026 17:46:29 +0000
+Message-ID: <534322.c4771181755@nixpkgs.nixlore.dev>
+In-Reply-To: <534322@nixpkgs.nixlore.dev>
+References: <534322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534324/commits/52a5eb34e443944f4d4099364b8086058293f0ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534322#issuecomment-4771181755
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/enzyme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
-index d398f361793c..60df13ea76ef 100644
---- a/pkgs/by-name/en/enzyme/package.nix
-+++ b/pkgs/by-name/en/enzyme/package.nix
-@@ -7,13 +7,13 @@
- }:
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "enzyme";
--  version = "0.0.267";
-+  version = "0.0.271";
- 
-   src = fetchFromGitHub {
-     owner = "EnzymeAD";
-     repo = "Enzyme";
-     rev = "v${version}";
--    hash = "sha256-FoL4m7dxGS05f4fksOYmVyFoS9tlFTc6/v+lB497hog=";
-+    hash = "sha256-R3hdy6VSTHBe2ei4aysJhrc++ptQioVe88p/c2CuUP4=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 534322`
+Commit: [`a70772a6a4e3f5961c211fbfcdb2611d9e1916f0`](https://github.com/NixOS/nixpkgs/commit/a70772a6a4e3f5961c211fbfcdb2611d9e1916f0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a70772a6a4e3f5961c211fbfcdb2611d9e1916f0..pull/534322/head))
+Merge: [`6d6ecdce1488404f0a5b24531114f8c003f361b0`](https://github.com/NixOS/nixpkgs/commit/6d6ecdce1488404f0a5b24531114f8c003f361b0)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/27971910002
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.labgrid
+- python313Packages.labgrid.dist
+- python313Packages.xmodem
+- python313Packages.xmodem.dist
+- python314Packages.labgrid
+- python314Packages.labgrid.dist
+- python314Packages.xmodem
+- python314Packages.xmodem.dist
+- snagboot
+- snagboot.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.labgrid
+- python313Packages.labgrid.dist
+- python313Packages.xmodem
+- python313Packages.xmodem.dist
+- python314Packages.labgrid
+- python314Packages.labgrid.dist
+- python314Packages.xmodem
+- python314Packages.xmodem.dist
+- snagboot
+- snagboot.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.xmodem
+- python313Packages.xmodem.dist
+- python314Packages.xmodem
+- python314Packages.xmodem.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.xmodem
+- python313Packages.xmodem.dist
+- python314Packages.xmodem
+- python314Packages.xmodem.dist
