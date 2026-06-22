@@ -1,17 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.47.0 -> 5.49.0
-Date: Mon, 22 Jun 2026 20:35:12 +0000
-Message-ID: <533427.r4547901234@nixpkgs.nixlore.dev>
-In-Reply-To: <533427@nixpkgs.nixlore.dev>
-References: <533427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendir: 0.45.4 -> 0.46.0
+Date: Mon, 22 Jun 2026 20:35:28 +0000
+Message-ID: <533495.merged.1782160528@nixpkgs.nixlore.dev>
+In-Reply-To: <533495@nixpkgs.nixlore.dev>
+References: <533495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533427#pullrequestreview-4547901234
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533495
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: collares <collares@users.noreply.github.com>
+Merged into master as d1b67bb579999632d4c9f0548b955cfe78d2da7c.
