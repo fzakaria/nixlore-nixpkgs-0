@@ -1,49 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.beets: 2.11.0 -> 2.12.0
-Date: Mon, 22 Jun 2026 15:53:00 +0000
-Message-ID: <534285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.beets: 2.11.0 -> 2.12.0
+Date: Mon, 22 Jun 2026 15:53:01 +0000
+Message-ID: <534285.patch.59a92f1a1952@nixpkgs.nixlore.dev>
+In-Reply-To: <534285@nixpkgs.nixlore.dev>
+References: <534285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534285/commits/59a92f1a19522afa0086ddeb74f883bde4e74b6f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/beetbox/beets/compare/v2.11.0...v2.12.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534285
-base-commit: 68439b2129ebfa6c64b0c24992b8d69f5f825015
+ pkgs/development/python-modules/beets/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beets/default.nix b/pkgs/development/python-modules/beets/default.nix
+index e0eb7ef3f293..6507544714d6 100644
+--- a/pkgs/development/python-modules/beets/default.nix
++++ b/pkgs/development/python-modules/beets/default.nix
+@@ -113,12 +113,12 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "beets";
+-  version = "2.11.0";
++  version = "2.12.0";
+   src = fetchFromGitHub {
+     owner = "beetbox";
+     repo = "beets";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fi6D0P2GtEO41VL6UKAArRedZVxw97yqDUAoilktUho=";
++    hash = "sha256-u2qoZ0/qWq9YUcwbOpsqtIjX5BZ2z2wj00X59Pf+/fk=";
+   };
+   pyproject = true;
+ 
