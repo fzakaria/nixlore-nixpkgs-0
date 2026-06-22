@@ -1,50 +1,46 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/86] rsync: fix test failure on darwin
-Date: Mon, 22 Jun 2026 12:59:47 +0000
-Message-ID: <534248.patch.98d05b721ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/86] libressl: fix Darwin build
+Date: Mon, 22 Jun 2026 12:59:48 +0000
+Message-ID: <534248.patch.df10d00b617c@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/98d05b721ff8c8d2ab03099bb7c8702629235298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/df10d00b617c6428938d3a1b14205ae72c679718
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: Guarded to darwin, will remove guard on staging/staging-26.05
-(cherry picked from commit c10ba493e0f242454a78fdde32fce0956065222c)
+https://hydra.nixos.org/build/331199232
+(cherry picked from commit 3b6967c20926a7c6423ebd9875a6cd18a7f254d5)
+(cherry picked from commit ffc75d7b6e066c3d06fc8e07c4ef19cbb6faba9b)
 ---
- pkgs/by-name/rs/rsync/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/li/libressl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-index a6d869ad44da..a102ff36cc15 100644
---- a/pkgs/by-name/rs/rsync/package.nix
-+++ b/pkgs/by-name/rs/rsync/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
+diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+index 4ccc79407ba7..4bf139efc381 100644
+--- a/pkgs/by-name/li/libressl/default.nix
++++ b/pkgs/by-name/li/libressl/default.nix
+@@ -61,6 +61,10 @@ let
  
-   updateAutotoolsGnuConfigScriptsHook,
-   perl,
-@@ -36,6 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-vYjPgvplPaMjFPsikTZAfFyQ+A0XWNj0sJF2eHfY+pY=";
-   };
- 
-+  patches = lib.optionals (stdenv.hostPlatform.isDarwin) [
-+    # Fixes test failure on darwin
-+    (fetchpatch {
-+      url = "https://github.com/RsyncProject/rsync/commit/e1c5f0e93a75dd45f32f3b92ba221ef158ac2e5f.patch";
-+      hash = "sha256-pg65K9BCTq/WvS5icK6KT28ARccFKedp2445wLYdRsE=";
-+      excludes = [
-+        ".github/workflows/cygwin-build.yml"
-+      ];
-+    })
-+  ];
-+
-   preBuild = ''
-     patchShebangs ./runtests.py
-   '';
+       doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
+       preCheck = ''
++        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
++        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
++      ''
++      + lib.optionalString stdenv.hostPlatform.isElf ''
+         # Bail if any shared object has executable stack enabled. This can
+         # happen when an object produced from an assmbly file in libcrypto is
+         # missing a .note.GNU-stack section. An executable stack is dangerous
+@@ -76,9 +80,6 @@ let
+           }
+           END { exit res }
+         '
+-
+-        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
+-        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
+       '';
+       postCheck = ''
+         export ${ldLibPathEnvName}=$PREVIOUS_${ldLibPathEnvName}
