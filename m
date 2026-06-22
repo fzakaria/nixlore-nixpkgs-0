@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: keep nspawn notify socket drained after boot
-Date: Mon, 22 Jun 2026 11:54:40 +0000
-Message-ID: <533429.c4767967430@nixpkgs.nixlore.dev>
-In-Reply-To: <533429@nixpkgs.nixlore.dev>
-References: <533429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maxima: 5.47.0 -> 5.49.0
+Date: Mon, 22 Jun 2026 12:21:21 +0000
+Message-ID: <533427.c4768217205@nixpkgs.nixlore.dev>
+In-Reply-To: <533427@nixpkgs.nixlore.dev>
+References: <533427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533429#issuecomment-4767967430
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533427#issuecomment-4768217205
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix looks correct to me.  If you are not runnig systemd-nspawn inside a unit and disabling transient unit spawning too then you are indeed responsible for draining the notification socket continuously.
+I was thinking of reporting this to the upstream sage issue tracker, but I don't understand well the sage Nix expressions to help them reproduce the issue. Maybe the sage team would like to help? @timokau @7c6f434c @collares
