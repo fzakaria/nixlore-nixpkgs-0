@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: eddie: eddie-cli fails to elevate: "Unexpected path mismatch"
-Date: Mon, 22 Jun 2026 23:12:08 +0000
-Message-ID: <532507.closed.1782169928@nixpkgs.nixlore.dev>
-In-Reply-To: <532507@nixpkgs.nixlore.dev>
-References: <532507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eddie: fix path mismatch error
+Date: Mon, 22 Jun 2026 23:13:02 +0000
+Message-ID: <532511.c4773994697@nixpkgs.nixlore.dev>
+In-Reply-To: <532511@nixpkgs.nixlore.dev>
+References: <532511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532507
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532511#issuecomment-4773994697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #534416
