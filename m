@@ -1,64 +1,56 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-polaris: 10.1.7 -> 10.2.5
-Date: Mon, 22 Jun 2026 21:46:29 +0000
-Message-ID: <534396.patch.705d6da16185@nixpkgs.nixlore.dev>
-In-Reply-To: <534396@nixpkgs.nixlore.dev>
-References: <534396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cloudcheck: 7.2.11 -> 11.0.0
+Date: Mon, 22 Jun 2026 21:47:29 +0000
+Message-ID: <534386.c4773376772@nixpkgs.nixlore.dev>
+In-Reply-To: <534386@nixpkgs.nixlore.dev>
+References: <534386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534396/commits/705d6da16185f01fe8c8bf595927a26aee510a88
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534386#issuecomment-4773376772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubernetes-polaris/package.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubernetes-polaris/package.nix b/pkgs/by-name/ku/kubernetes-polaris/package.nix
-index 5ab1d74f6189..dd88cd04f856 100644
---- a/pkgs/by-name/ku/kubernetes-polaris/package.nix
-+++ b/pkgs/by-name/ku/kubernetes-polaris/package.nix
-@@ -1,23 +1,23 @@
- {
-   lib,
-   stdenv,
--  buildGoModule,
-+  buildGo127Module,
-   fetchFromGitHub,
-   installShellFiles,
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "kubernetes-polaris";
--  version = "10.1.7";
-+  version = "10.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "polaris";
--    rev = finalAttrs.version;
--    sha256 = "sha256-0uz5Q7RvPTDIo6R6YIsK2jr1UIq1OJN0+IjyWciyA28=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-SY7w7ltpoQNEA76ONqSSsDmkcK5s82NIpB/g3DQoCqs=";
-   };
- 
--  vendorHash = "sha256-M+/Jtw+SiLY+G3UKtRCFX1j6tH35FIQMX33YgacJAec=";
-+  vendorHash = "sha256-MRNqMINPdc1ifhl6fiLb6sO34m50/QsBrCEjy8CiMdA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -28,6 +28,11 @@ buildGoModule (finalAttrs: {
-     "-X main.Commit=${finalAttrs.version}"
-   ];
- 
-+  # These tests don't work in the build sandbox.
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "-skip=^TestConfig(FromURL|NoServerError)$"
-+  ];
-+
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd polaris \
-       --bash <($out/bin/polaris completion bash) \
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534386`
+Commit: `89c414872004253a625c727d8d416a17fb9b38b2`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- bbot
+
+  :white_check_mark: 2 packages built:
+
+- cloudcheck (python313Packages.cloudcheck)
+- python314Packages.cloudcheck
+
+---
+
+bbot
+<pre>Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Setting POETRY_DYNAMIC_VERSIONING_BYPASS to 2.7.2
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built bbot-2.7.2-py3-none-any.whl
+Finished creating a wheel...
+/build/bbot-2.7.2/dist /build/bbot-2.7.2
+Unpacking to: unpacked/bbot-2.7.2...OK
+Repacking wheel as ./bbot-2.7.2-py3-none-any.whl...OK
+/build/bbot-2.7.2
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for bbot-2.7.2-py3-none-any.whl
+  - cloudcheck&lt;8.0.0,&gt;=7.2.11 not satisfied by version 11.0.0</pre>
