@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] eddie: fix path mismatch error
-Date: Mon, 22 Jun 2026 23:13:00 +0000
-Message-ID: <534416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eddie: fix path mismatch error
+Date: Mon, 22 Jun 2026 23:13:01 +0000
+Message-ID: <534416.patch.2a0c78cf3ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <534416@nixpkgs.nixlore.dev>
+References: <534416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534416/commits/2a0c78cf3ec616f7bec88ad0bf4f8c765e24dcbf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532511.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e3de906b81a090be0ae841ac5cd6a53e0c999f52)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534416
-base-commit: 799251f7d69dcdbba4140668e210af4e1ef43a65
+ pkgs/by-name/ed/eddie/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ed/eddie/package.nix b/pkgs/by-name/ed/eddie/package.nix
+index 977c49caeff9..0054a2a59c73 100644
+--- a/pkgs/by-name/ed/eddie/package.nix
++++ b/pkgs/by-name/ed/eddie/package.nix
+@@ -107,7 +107,7 @@ buildDotnetModule (finalAttrs: {
+     cp src/Lib.Platform.Linux.Native/bin/libLib.Platform.Linux.Native.so $out/lib/eddie-ui
+     cp src/App.Forms.Linux.Tray/bin/eddie-tray $out/lib/eddie-ui
+ 
+-    ln -s $out/lib/eddie-ui/eddie-cli-elevated $out/lib/eddie/eddie-cli-elevated
++    cp $out/lib/eddie-ui/eddie-cli-elevated $out/lib/eddie/eddie-cli-elevated
+     ln -s $out/lib/eddie-ui/libLib.Platform.Linux.Native.so $out/lib/eddie/Lib.Platform.Linux.Native.so
+ 
+     cp -r src/App.Forms.Linux/bin/*/Release/* $out/lib/eddie-ui
