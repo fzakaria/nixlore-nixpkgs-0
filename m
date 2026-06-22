@@ -1,66 +1,72 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.dissect-evidence: 3.12 -> 3.13
-Date: Mon, 22 Jun 2026 20:12:45 +0000
-Message-ID: <534366.patch.19a238fe7048@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dissect-hypervisor: 3.20 -> 3.21
+Date: Mon, 22 Jun 2026 20:12:46 +0000
+Message-ID: <534366.patch.a0846573edc9@nixpkgs.nixlore.dev>
 In-Reply-To: <534366@nixpkgs.nixlore.dev>
 References: <534366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534366/commits/19a238fe70487d5c4ffec2c610fdd92ac84d7a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534366/commits/a0846573edc9b8b2371e9fce9e9e2be7c491b17d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.evidence/compare/3.12...3.13
+Diff: https://github.com/fox-it/dissect.hypervisor/compare/3.20...3.21
 
-Changelog: https://github.com/fox-it/dissect.evidence/releases/tag/3.13
+Changelog: https://github.com/fox-it/dissect.hypervisor/releases/tag/3.21
 ---
- .../python-modules/dissect-evidence/default.nix   | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../python-modules/dissect-hypervisor/default.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-evidence/default.nix b/pkgs/development/python-modules/dissect-evidence/default.nix
-index 253a991d42cc..fea4795c904e 100644
---- a/pkgs/development/python-modules/dissect-evidence/default.nix
-+++ b/pkgs/development/python-modules/dissect-evidence/default.nix
-@@ -6,20 +6,22 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+index 36b8aaff867c..20cbe6c97997 100644
+--- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
++++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  backports-zstd,
+   buildPythonPackage,
+   defusedxml,
+   dissect-cstruct,
+@@ -10,18 +11,20 @@
+   pytestCheckHook,
    setuptools,
    setuptools-scm,
-+  pycryptodome,
-   pytestCheckHook,
-   pythonAtLeast,
++  zstandard,
  }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "dissect-evidence";
--  version = "3.12";
-+  version = "3.13";
+   pname = "dissect-hypervisor";
+-  version = "3.20";
++  version = "3.21";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.evidence";
+     repo = "dissect.hypervisor";
      tag = finalAttrs.version;
--    hash = "sha256-kSM2fXaK3H6os/RexwOGg2d8UptoAlHnYK7FlMTg2bI=";
+-    hash = "sha256-/b/7u3b0G3XRqXxjyhHn5dYzueQOPoacYGeDYv21I0w=";
 +    fetchLFS = true;
-+    hash = "sha256-oix0CSsVqBM5udzePa/leabw5sOB8VfLFTB9e46sTD0=";
++    hash = "sha256-T6dv8TtGTwjOVoGplgBJgRmFRst4Q0EMYgPheGSAEU4=";
    };
  
-   build-system = [
-@@ -32,7 +34,14 @@ buildPythonPackage (finalAttrs: {
-     dissect-util
-   ];
+   patches = [
+@@ -51,11 +54,15 @@ buildPythonPackage (finalAttrs: {
+ 
+   optional-dependencies = {
+     full = [
++      backports-zstd
+       pycryptodome
+     ];
+   };
  
 -  nativeCheckInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    full = [ pycryptodome ];
-+  };
-+
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ]
 +  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   disabledTests = lib.optionals (pythonAtLeast "3.14") [
-     # https://github.com/fox-it/dissect.evidence/issues/46
+   pythonImportsCheck = [ "dissect.hypervisor" ];
+ 
