@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.disposable-email-domains: 0.0.201 -> 0.0.207
-Date: Mon, 22 Jun 2026 07:03:10 +0000
-Message-ID: <534162.patch.2e828c3b3a41@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_python3Packages.openai-agents:_0.6.9_=E2=86=92_?= =?utf-8?q?0.17.6?=
+Date: Mon, 22 Jun 2026 07:03:11 +0000
+Message-ID: <534162.patch.9f4df694e5b0@nixpkgs.nixlore.dev>
 In-Reply-To: <534162@nixpkgs.nixlore.dev>
 References: <534162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/2e828c3b3a419fd483bcae75e6d61bd53e7cea6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534162/commits/9f4df694e5b05a13059e1db13ae98d297ac05b5c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/openai-agents/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index bd91ae04f67e..c24cd7022bf1 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/openai-agents/default.nix b/pkgs/development/python-modules/openai-agents/default.nix
+index c09e4bb7db4f..c6dc0ed6fd75 100644
+--- a/pkgs/development/python-modules/openai-agents/default.nix
++++ b/pkgs/development/python-modules/openai-agents/default.nix
+@@ -3,7 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   hatchling,
+-  griffe,
++  griffelib,
+   mcp,
+   openai,
+   pydantic,
+@@ -14,13 +14,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "disposable-email-domains";
--  version = "0.0.201";
-+  version = "0.0.207";
+ buildPythonPackage rec {
+   pname = "openai-agents";
+-  version = "0.6.9";
++  version = "0.17.6";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
    src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit (finalAttrs) version;
--    hash = "sha256-8YA/GzaB3wo67/lrK+tM4wCuu9BIDGdB1ZzIP8bQIAA=";
-+    hash = "sha256-5A7a3ubEDfBmr2opUjpz5C/kEwbvGwLIEl1tT+NORqo=";
+     inherit version;
+     pname = "openai_agents";
+-    hash = "sha256-5VYjgntKGxHWbsAIS9K56ixtYPIz4EVHgDr0M5Z+L9s=";
++    hash = "sha256-/tlPjPDrTFfGOomtSxB5MtdfKgttnolciPo8IX5jyCI=";
    };
  
    build-system = [
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    griffe
++    griffelib
+     mcp
+     openai
+     pydantic
