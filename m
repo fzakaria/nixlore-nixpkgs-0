@@ -1,13 +1,13 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gst_all_1.gst-*: 1.26.11 -> 1.28.4
-Date: Mon, 22 Jun 2026 11:41:37 +0000
-Message-ID: <514056.rc3451903410@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 12:18:50 +0000
+Message-ID: <514056.rc3452117643@nixpkgs.nixlore.dev>
 In-Reply-To: <514056.rc3446488579@nixpkgs.nixlore.dev>
 References: <514056@nixpkgs.nixlore.dev> <514056.rc3446488579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#discussion_r3451903410
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#discussion_r3452117643
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -  version = "0.14.4";
 > +  version = "0.15.2";
 
-I am a bit clueless regarding the test failures. I've simply disabled the tests for now (also since I'm not sure how there custom Rust/Meson build system handles exclusion/selection of specific tests), but I'm not happy about it.
-I could also move the `gst-plugins-rs` update to a separate PR (I think building the previous version against a newer GStreamer release should work), but I'm not sure whether that would improve things.
+I still seem to get issues here:
+```
+gst-plugins-rs> Installing gst-webrtc-signalling-server to /nix/store/mgpyc7698lhblk66535wyadnriyg6j0q-gst-plugins-rs-0.15.2/bin
+gst-plugins-rs> install: missing file operand
+gst-plugins-rs> Try 'install --help' for more information.
+```
+rerunning to make sure this wasn't a flake, but gst-rs is indeed being very weird. Splitting it out might help to get this PR unblocked, i am currently looking into the python test.
