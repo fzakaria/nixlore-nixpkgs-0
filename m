@@ -1,27 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nspawn-container: add `virtualisation.writableStore`
-Date: Mon, 22 Jun 2026 18:08:53 +0000
-Message-ID: <528685.rc3454430844@nixpkgs.nixlore.dev>
-In-Reply-To: <528685.rc3454118044@nixpkgs.nixlore.dev>
-References: <528685@nixpkgs.nixlore.dev> <528685.rc3454118044@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 18:31:03 +0000
+Message-ID: <528685.rc3454582450@nixpkgs.nixlore.dev>
+In-Reply-To: <528685.rc3454136091@nixpkgs.nixlore.dev>
+References: <528685@nixpkgs.nixlore.dev> <528685.rc3454136091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528685#discussion_r3454430844
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528685#discussion_r3454582450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
-> @@ -63,6 +63,24 @@ in
+> diff --git a/nixos/tests/nixos-test-driver/nspawn-writable-store.nix b/nixos/tests/nixos-test-driver/nspawn-writable-store.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +        writable at `/nix/store`. This lets a deployment push new paths into
-> +        the running container (e.g. via `nix-copy-closure --to`) at the cost of
-> +        the read-only bind's efficiency.
+> +{
+> +  name = "nspawn-writable-store";
 > +
-> +        A writable overlayfs (the approach `qemu-vm.nix` uses) is not viable
-> +        here: the kernel rejects an overlay upper inside the nested user
-> +        namespaces of the Nix build sandbox, where these containers run.
-> +      '';
+> +  meta.maintainers = with lib.maintainers; [ kiara ];
+> +  # nspawn containers rely upon sandbox features (auto-allocate-uids,
+> +  # cgroups, uid-range) that are currently unavailable in hydra, matching
+> +  # `containers.nix`.
+> +  meta.hydraPlatforms = [ ];
 
-thanks, i moved it to a comment now
+The features mentioned in the comment are enabled on h.n.o, but they are not default-enabled in nix or lix.
