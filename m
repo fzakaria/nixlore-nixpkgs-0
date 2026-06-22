@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumbpipe: 0.33.0 -> 0.39.0
-Date: Mon, 22 Jun 2026 22:08:23 +0000
-Message-ID: <532081.c4773508913@nixpkgs.nixlore.dev>
-In-Reply-To: <532081@nixpkgs.nixlore.dev>
-References: <532081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.17.4 -> 0.19.13
+Date: Mon, 22 Jun 2026 22:12:29 +0000
+Message-ID: <532384.merged.1782166349@nixpkgs.nixlore.dev>
+In-Reply-To: <532384@nixpkgs.nixlore.dev>
+References: <532384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532081#issuecomment-4773508913
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532384
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 532081`
-Commit: `2d6a7efdea229e6b14135238ac2d7594e5b0e6af`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dumbpipe
+Merged into master as 46709509570dacf63b0666aaf941fb0b88513232.
