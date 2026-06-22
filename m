@@ -1,45 +1,49 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/86] assimp: 6.0.4 -> 6.0.5
-Date: Mon, 22 Jun 2026 12:58:55 +0000
-Message-ID: <534248.patch.9756eaf1f856@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/86] libcaca: apply patch for CVE-2026-42046
+Date: Mon, 22 Jun 2026 12:58:56 +0000
+Message-ID: <534248.patch.bd2d251cdce3@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/9756eaf1f856e108847e8cf0b1f484635dbc5b07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/bd2d251cdce34631a6ffeafd4d439a0ac8e84cfe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/assimp/assimp/blob/master/CHANGES.md
+Fixes https://github.com/NixOS/nixpkgs/issues/519387
 
-diff: https://github.com/assimp/assimp/compare/v6.0.4...v6.0.5
-(cherry picked from commit b0af552236ff2e10d2fd7c3de4819079062c8055)
-(cherry picked from commit cfdafe68e00b10563e924aaf36d03363cb7ff6e3)
+(cherry picked from commit 00cd8e646c7da669125ae26acf4b47079826e1f0)
+(cherry picked from commit 8513d19d4f92c99ec7403755360bbb225d681aa7)
 ---
- pkgs/by-name/as/assimp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libcaca/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/as/assimp/package.nix b/pkgs/by-name/as/assimp/package.nix
-index 717fd1a0746f..24769c4a231c 100644
---- a/pkgs/by-name/as/assimp/package.nix
-+++ b/pkgs/by-name/as/assimp/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "assimp";
--  version = "6.0.4";
-+  version = "6.0.5";
-   outputs = [
-     "out"
-     "lib"
-@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "assimp";
-     repo = "assimp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ryTgsN0z9BZBz7i9aUMKuneN5oqfxpduwJlb+Q0q3Mk=";
-+    hash = "sha256-QWBi1pl5C76UtPhB6SmFipm9oEdnfhELMT3MqfV6oxg=";
+diff --git a/pkgs/by-name/li/libcaca/package.nix b/pkgs/by-name/li/libcaca/package.nix
+index 689257d7ff8e..d233cdabfe87 100644
+--- a/pkgs/by-name/li/libcaca/package.nix
++++ b/pkgs/by-name/li/libcaca/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   autoreconfHook,
+   imlib2,
+   libxext,
+@@ -23,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
    };
  
-   postPatch = ''
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-42046.patch";
++      url = "https://github.com/cacalabs/libcaca/commit/fb77acff9ba6bb01d53940da34fb10f20b156a23.patch";
++      hash = "sha256-AdpiE5Gw/CVET//7TTYZCb0glW5HY+T8xZkYs1XCBvY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
