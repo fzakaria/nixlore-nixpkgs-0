@@ -1,67 +1,45 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/86] valkey: 9.0.4 -> 9.1.0
-Date: Mon, 22 Jun 2026 12:59:16 +0000
-Message-ID: <534248.patch.29e701ec567f@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/86] rust-cbindgen: 0.29.2 -> 0.29.3
+Date: Mon, 22 Jun 2026 12:59:17 +0000
+Message-ID: <534248.patch.b7a103e1c957@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/29e701ec567f38e3318ecd1344b56a9552c676f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/b7a103e1c957affe138090e1c0a8bbbbc9a31f04
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/valkey-io/valkey/releases/tag/9.1.0
-
-diff: https://github.com/valkey-io/valkey/compare/9.0.4...9.1.0
-(cherry picked from commit 51f6d0a44cbf2051f267b101abd331b4fd372915)
-(cherry picked from commit 09c98d00a43ad8ed5420af2885ecc846fe71c9b1)
+https://github.com/mozilla/cbindgen/blob/v0.29.3/CHANGES
+(cherry picked from commit a2e41bb76c7f3b1fca68f135e4029254225c5aa9)
+(cherry picked from commit b8a547de99897e9ca171f207cfe9da97dadd5f87)
 ---
- pkgs/by-name/va/valkey/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ru/rust-cbindgen/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-index 81a40f68bf21..82e625efe933 100644
---- a/pkgs/by-name/va/valkey/package.nix
-+++ b/pkgs/by-name/va/valkey/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   lua,
-   jemalloc,
-   pkg-config,
-@@ -25,13 +24,13 @@
+diff --git a/pkgs/by-name/ru/rust-cbindgen/package.nix b/pkgs/by-name/ru/rust-cbindgen/package.nix
+index 14374532ff52..88bb855e800b 100644
+--- a/pkgs/by-name/ru/rust-cbindgen/package.nix
++++ b/pkgs/by-name/ru/rust-cbindgen/package.nix
+@@ -14,16 +14,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "valkey";
--  version = "9.0.4";
-+  version = "9.1.0";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-cbindgen";
+-  version = "0.29.2";
++  version = "0.29.3";
  
    src = fetchFromGitHub {
-     owner = "valkey-io";
-     repo = "valkey";
-     rev = finalAttrs.version;
--    hash = "sha256-FDm6i6G6h9WapMTj7ke4YtOjZ4rwIJZGONunQi0v7CE=";
-+    hash = "sha256-RMZz83fycpOTPWB1dIXU0/hdh4ZGC+6JhCws8htAQ5E=";
+     owner = "mozilla";
+     repo = "cbindgen";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-P2A+XSLrcuYsI48gnZSNNs5qX+EatiuEJSEJbMvMSxg=";
++    hash = "sha256-d0rY7Sk37s8HEZlQq9Sbjj1P+DgygD0Yjx8cXlFKEIA=";
    };
  
-   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
-@@ -94,13 +93,14 @@ stdenv.mkDerivation (finalAttrs: {
-     fi
+-  cargoHash = "sha256-DbmlpjiOraLWPh5RgJqCIGIYzE1h82MH2S6gpLH+CIQ=";
++  cargoHash = "sha256-UeierkQpfCiB5ES9ZW9hO+0AcI9Ip8qSJ/Nd+I1xrmQ=";
  
-     # Skip some more flaky tests.
--    # Skip test requiring custom jemalloc (unit/memefficiency).
-+    # Skip test requiring custom jemalloc (unit/memefficiency, unit/type/string).
-     ./runtest \
-       --no-latency \
-       --timeout 2000 \
-       --clients "$CLIENTS" \
-       --tags -leaks \
-       --skipunit unit/memefficiency \
-+      --skipunit unit/type/string \
-       --skipunit integration/failover \
-       --skipunit integration/aof-multi-part
- 
+   nativeCheckInputs = [
+     cmake
