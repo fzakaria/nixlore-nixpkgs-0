@@ -1,27 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archon-lite: init at 9.3.85
+Subject: [PATCH 4/4] corefonts: set strictDeps
 Date: Mon, 22 Jun 2026 19:34:54 +0000
-Message-ID: <534071.c4772266957@nixpkgs.nixlore.dev>
-In-Reply-To: <534071@nixpkgs.nixlore.dev>
-References: <534071@nixpkgs.nixlore.dev>
+Message-ID: <534354.patch.a797b22169c0@nixpkgs.nixlore.dev>
+In-Reply-To: <534354@nixpkgs.nixlore.dev>
+References: <534354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534071#issuecomment-4772266957
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354/commits/a797b22169c0d41d65c4eb8baa45789c2cef7b69
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534071`
-Commit: `ea358ade83694da9492e8e83a7a0d93865df9d61`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/co/corefonts/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-  :white_check_mark: 1 package built:
-
-- archon-lite
+diff --git a/pkgs/by-name/co/corefonts/package.nix b/pkgs/by-name/co/corefonts/package.nix
+index 2e7d65b6c42b..daefc0bf66a9 100644
+--- a/pkgs/by-name/co/corefonts/package.nix
++++ b/pkgs/by-name/co/corefonts/package.nix
+@@ -146,6 +146,7 @@ stdenvNoCC.mkDerivation {
+   '';
+ 
+   __structuredAttrs = true;
++  strictDeps = true;
+ 
+   meta = {
+     homepage = "https://corefonts.sourceforge.net/";
