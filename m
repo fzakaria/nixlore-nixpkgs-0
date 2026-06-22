@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 1.0.141 -> 1.0.143
-Date: Mon, 22 Jun 2026 10:51:03 +0000
-Message-ID: <533616.c4767492983@nixpkgs.nixlore.dev>
-In-Reply-To: <533616@nixpkgs.nixlore.dev>
-References: <533616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: fix Darwin build
+Date: Mon, 22 Jun 2026 11:08:21 +0000
+Message-ID: <533825.c4767624424@nixpkgs.nixlore.dev>
+In-Reply-To: <533825@nixpkgs.nixlore.dev>
+References: <533825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533616#issuecomment-4767492983
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533825#issuecomment-4767624424
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> I managed to find some spare time for this and already have a working patch which is simpler and less fragile. Will create a PR later.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-533616-to-release-26.05 origin/release-26.05
-cd .worktree/backport-533616-to-release-26.05
-git switch --create backport-533616-to-release-26.05
-git cherry-pick -x 4f71495cda64a70e8110aa65e960b8c801eb4ce0
-```
+Here is the PR: #534207
