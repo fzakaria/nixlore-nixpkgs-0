@@ -1,19 +1,27 @@
-From: "maxammann" <maxammann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ariang
-Date: Mon, 22 Jun 2026 09:31:35 +0000
-Message-ID: <523144.c4766865263@nixpkgs.nixlore.dev>
-In-Reply-To: <523144@nixpkgs.nixlore.dev>
-References: <523144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
+Date: Mon, 22 Jun 2026 18:54:40 +0000
+Message-ID: <523484.rc3454731958@nixpkgs.nixlore.dev>
+In-Reply-To: <523484.patch.8169ae0e9f09@nixpkgs.nixlore.dev>
+References: <523484@nixpkgs.nixlore.dev> <523484.patch.8169ae0e9f09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523144#issuecomment-4766865263
-X-GitHub-Login: maxammann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3454731958
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imo `nodejs = nodejs_22;` is the correct fix. That's the latest supported version by the upstream.
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -128,31 +121,42 @@ let
+> [...]
+> +      runHook preBuild
+> +
+> +      cache=$npmDeps
+> +      if [ -n "''${makeCacheWritable-}" ]; then
+> +        cp -r $npmDeps ./cache
+> +        chmod -R u+w ./cache
+> +        cache=./cache
+> +      fi
 
-If that gets removed from nixpkgs, then this package should be removed aswell and a fork/binary release should be added.
-
-That might suck, but imo its the right thing to do. If the upstream project is longer not compatible with NixOS it should be removed and alternative packages be created.
+I don't get what this is supposed to do. If you don't use the existing `makeCacheWritable` functionality there's no point in setting it.
