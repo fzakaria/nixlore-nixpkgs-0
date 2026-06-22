@@ -1,19 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "janck76" <janck76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Symlinked elements.ini to prevent crash when VESTA binary is called
-Date: Mon, 22 Jun 2026 11:12:31 +0000
-Message-ID: <534201.c4767657049@nixpkgs.nixlore.dev>
-In-Reply-To: <534201@nixpkgs.nixlore.dev>
-References: <534201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl: 0.12.3 -> 0.12.4
+Date: Mon, 22 Jun 2026 11:13:09 +0000
+Message-ID: <534155.rc3451753047@nixpkgs.nixlore.dev>
+In-Reply-To: <534155.rc3451704879@nixpkgs.nixlore.dev>
+References: <534155@nixpkgs.nixlore.dev> <534155.rc3451704879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534201#issuecomment-4767657049
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534155#discussion_r3451753047
+X-GitHub-Login: janck76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still cannot reproduce the crash. I tried the following: use `nix profile install` and then run `VESTA`; use `nix-shell` and then run `VESTA`; and use `nix-build` and then run `result/bin/VESTA`.
+> diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
 
-I tried running `strace VESTA 2>&1 | grep elements.ini` to see where it is looking for the file, but the output is empty.
-
-Could you compare `env` for the good and bad cases? Maybe there is some environment variables that make the difference.
+Applied — added the `run` subcommand in the installCheckPhase. Thanks for catching this!
