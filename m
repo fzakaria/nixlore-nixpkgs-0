@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 26.5.2 -> 26.6.1
-Date: Mon, 22 Jun 2026 22:19:01 +0000
-Message-ID: <534406.patch.2ec82cb80277@nixpkgs.nixlore.dev>
-In-Reply-To: <534406@nixpkgs.nixlore.dev>
-References: <534406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.3 -> 1.0.4
+Date: Mon, 22 Jun 2026 22:19:29 +0000
+Message-ID: <534401.c4773587162@nixpkgs.nixlore.dev>
+In-Reply-To: <534401@nixpkgs.nixlore.dev>
+References: <534401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534406/commits/2ec82cb802771299fb4962aecd315974607fc423
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534401#issuecomment-4773587162
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/trezor-suite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
-index bd56ac80932e..c3932955f3fb 100644
---- a/pkgs/by-name/tr/trezor-suite/package.nix
-+++ b/pkgs/by-name/tr/trezor-suite/package.nix
-@@ -10,7 +10,7 @@
- 
- let
-   pname = "trezor-suite";
--  version = "26.5.2";
-+  version = "26.6.1";
- 
-   suffix =
-     {
-@@ -24,8 +24,8 @@ let
-     hash =
-       {
-         # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--        aarch64-linux = "sha512-miO4eoar5u4Lgx4ixFVJa9fxqbIThMhk8ibPAO4EKWYAEAJ9RcNw2HTtVHgNlGDM9BTZZcfL4N1BUD+XdEcSAw==";
--        x86_64-linux = "sha512-Wd6H010Wd5chjjwURQkKIKK70UPqUKl+Wb6LRcoXW1wbFAY5gLVnrTtuS4EqBy7/pvVPS2ImdS/Err0fSrqNPg==";
-+        aarch64-linux = "sha512-okUyoPX7ZzIRNiGW2OiLIi+tg2HIVqfyyGOC5caIX3D7STOcYmoEN6MO5VXTWizF422gwvHn2YKuL2eDkFC7Pw==";
-+        x86_64-linux = "sha512-JNcPST+HP63v4FcxS0NIWhQ5FsXMUxetd5g4KpHyipTUBUwtLdNIg7K6t5GI+w2XdAGEkSvCGmwL0gJ+/DMQRA==";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 534401`
+Commit: [`644f4d86cbeb61bf09df202d65d454b826bde069`](https://github.com/NixOS/nixpkgs/commit/644f4d86cbeb61bf09df202d65d454b826bde069) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/644f4d86cbeb61bf09df202d65d454b826bde069..pull/534401/head))
+Merge: [`b7a8cd0734c4bae6268f1c2719220ed1e848dde7`](https://github.com/NixOS/nixpkgs/commit/b7a8cd0734c4bae6268f1c2719220ed1e848dde7)
+
+Triggered by @debtquity (225436867)
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/27986814067/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stalwart-vandelay
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- stalwart-vandelay
