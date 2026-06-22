@@ -1,46 +1,46 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/86] libressl: fix Darwin build
-Date: Mon, 22 Jun 2026 12:59:48 +0000
-Message-ID: <534248.patch.df10d00b617c@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/86] python3Packages.valkey: fix valkey 9.1 compat
+Date: Mon, 22 Jun 2026 12:59:49 +0000
+Message-ID: <534248.patch.07f0989d40f5@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/df10d00b617c6428938d3a1b14205ae72c679718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/07f0989d40f587fe482cb766318804457a2cbd5d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/331199232
-(cherry picked from commit 3b6967c20926a7c6423ebd9875a6cd18a7f254d5)
-(cherry picked from commit ffc75d7b6e066c3d06fc8e07c4ef19cbb6faba9b)
+(cherry picked from commit 28e20e77fc5109649ddd16d7ad5aa459dba93186)
+(cherry picked from commit 653b43f22f8c9c1bc452eedaa19c234313f00212)
 ---
- pkgs/by-name/li/libressl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/valkey/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
-index 4ccc79407ba7..4bf139efc381 100644
---- a/pkgs/by-name/li/libressl/default.nix
-+++ b/pkgs/by-name/li/libressl/default.nix
-@@ -61,6 +61,10 @@ let
+diff --git a/pkgs/development/python-modules/valkey/default.nix b/pkgs/development/python-modules/valkey/default.nix
+index 5674542e9016..dcccacb7d569 100644
+--- a/pkgs/development/python-modules/valkey/default.nix
++++ b/pkgs/development/python-modules/valkey/default.nix
+@@ -40,11 +40,20 @@ buildPythonPackage rec {
+   };
  
-       doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
-       preCheck = ''
-+        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
-+        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
-+      ''
-+      + lib.optionalString stdenv.hostPlatform.isElf ''
-         # Bail if any shared object has executable stack enabled. This can
-         # happen when an object produced from an assmbly file in libcrypto is
-         # missing a .note.GNU-stack section. An executable stack is dangerous
-@@ -76,9 +80,6 @@ let
-           }
-           END { exit res }
-         '
--
--        export PREVIOUS_${ldLibPathEnvName}=$${ldLibPathEnvName}
--        export ${ldLibPathEnvName}="$${ldLibPathEnvName}:$(realpath tls/):$(realpath ssl/):$(realpath crypto/)"
-       '';
-       postCheck = ''
-         export ${ldLibPathEnvName}=$PREVIOUS_${ldLibPathEnvName}
+   patches = [
++    # valkey 9.0 compat
+     (fetchpatch {
+-      # valkey 9.0 compat
+       url = "https://github.com/valkey-io/valkey-py/commit/c01505e547f614f278b882a016557b6ed652bb9f.patch";
+       hash = "sha256-rvA65inIioqdc+QV4KaaUv1I/TMZUq0TWaFJcJiy8NU=";
+     })
++    # valkey 9.1 compat
++    (fetchpatch {
++      url = "https://github.com/valkey-io/valkey-py/commit/df5c44903dc8e2dda733e5576324ba0ff8c4c6a0.patch";
++      hash = "sha256-0wsWuaOYWBgf6BjlJuciZYRbugYfchTU2khQX7rtRJg=";
++    })
++    (fetchpatch {
++      url = "https://github.com/valkey-io/valkey-py/commit/046c7fb9e8260c2d69d05141b1519903c4e40efe.patch";
++      hash = "sha256-/yN1y0hbmBR6o6ab4h0qkn/qhU6jASOIeqWhxUi5w/I=";
++    })
+   ];
+ 
+   build-system = [ setuptools ];
