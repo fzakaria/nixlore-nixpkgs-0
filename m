@@ -1,15 +1,17 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Mon, 22 Jun 2026 20:43:37 +0000
-Message-ID: <534374.c4772874535@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 20:47:51 +0000
+Message-ID: <534374.r4547973629@nixpkgs.nixlore.dev>
 In-Reply-To: <534374@nixpkgs.nixlore.dev>
 References: <534374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#issuecomment-4772874535
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#pullrequestreview-4547973629
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will build and test on x86_64-linux in a sec
+The PR's base branch is set to `master`, but this PR causes 14276 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
