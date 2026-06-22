@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "state-plumber" <state-plumber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.4.3 -> 1.5.2
-Date: Mon, 22 Jun 2026 11:44:33 +0000
-Message-ID: <534225.patch.7c695ca91c52@nixpkgs.nixlore.dev>
-In-Reply-To: <534225@nixpkgs.nixlore.dev>
-References: <534225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meta: compare allowed and blocked licenses as strings
+Date: Mon, 22 Jun 2026 11:45:59 +0000
+Message-ID: <534226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534225/commits/7c695ca91c523e0614f2ed876f283451c1fc76fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534226
+X-GitHub-Login: state-plumber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/runc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reduce the "allowlistedLicenses" and "blocklistedLicenses" config options to lists of string identifiers and compare with package licenses using the same reduction.
 
-diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
-index a70f8cb683b0..f1c05d3b0d6c 100644
---- a/pkgs/by-name/ru/runc/package.nix
-+++ b/pkgs/by-name/ru/runc/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "runc";
--  version = "1.4.3";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-I9DruagoSWjrEBB4n+w5rzali5wvD/q3tVQFWPDnLAI=";
-+    hash = "sha256-DOEnEK/1KlMCzJHW5bWCVChfBUzWOgbgPJn7GMatwAc=";
-   };
- 
-   vendorHash = null;
+This allows these options to be used without pre-importing Nixpkgs to get a license definition. It also makes it simpler to define policy for licenses that are not defined within Nixpkgs.
+
+---
+
+This PR is to prevent tedious PRs about missing licenses that might be used somewhere out-of-tree.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534226
+base-commit: 2ceb68f6d7031aaaf975cb55691bda737f77592a
