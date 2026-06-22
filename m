@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacezero: init at 0.86.01
-Date: Mon, 22 Jun 2026 19:57:45 +0000
-Message-ID: <534278.rc3455067687@nixpkgs.nixlore.dev>
-In-Reply-To: <534278.patch.6c53b59ed3f3@nixpkgs.nixlore.dev>
-References: <534278@nixpkgs.nixlore.dev> <534278.patch.6c53b59ed3f3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_panache_2.54.0_=E2=86=92_2.57.0?=
+Date: Mon, 22 Jun 2026 19:57:53 +0000
+Message-ID: <534293.c4772440376@nixpkgs.nixlore.dev>
+In-Reply-To: <534293@nixpkgs.nixlore.dev>
+References: <534293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534278#discussion_r3455067687
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534293#issuecomment-4772440376
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacezero/package.nix b/pkgs/by-name/sp/spacezero/package.nix
-
-Is this patch submitted upstream? Nixpkgs tries not to carry patches forever.
+Alright, thanks!
