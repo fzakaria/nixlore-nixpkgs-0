@@ -1,15 +1,15 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: 2026-1.4 -> 2026-1.5
-Date: Mon, 22 Jun 2026 17:26:57 +0000
-Message-ID: <533844.c4771027500@nixpkgs.nixlore.dev>
-In-Reply-To: <533844@nixpkgs.nixlore.dev>
-References: <533844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove midchildan
+Date: Mon, 22 Jun 2026 17:38:21 +0000
+Message-ID: <533728.c4771121211@nixpkgs.nixlore.dev>
+In-Reply-To: <533728@nixpkgs.nixlore.dev>
+References: <533728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533844#issuecomment-4771027500
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533728#issuecomment-4771121211
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I haven't been able to participate as much as I'd like recently, but I still intend to keep maintaining those packages.
