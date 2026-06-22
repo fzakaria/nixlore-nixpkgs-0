@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graphify,tree-sitter-grammars.tree-sitter-objc: init
-Date: Sun, 21 Jun 2026 19:07:53 +0000
-Message-ID: <511402.merged.1782068873@nixpkgs.nixlore.dev>
-In-Reply-To: <511402@nixpkgs.nixlore.dev>
-References: <511402@nixpkgs.nixlore.dev>
+Subject: Re: gimp: crash "fatal error: Aborted" in splash/start screen
+Date: Mon, 22 Jun 2026 06:17:34 +0000
+Message-ID: <511297.c4765449643@nixpkgs.nixlore.dev>
+In-Reply-To: <511297@nixpkgs.nixlore.dev>
+References: <511297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511402
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511297#issuecomment-4765449643
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5290e22f6965bd101c7521a7423279692b6a14c0.
+I'm experiencing this bug too, I cannot start GIMP.
