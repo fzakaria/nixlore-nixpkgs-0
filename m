@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 2026.06.12-19-59-36-f6aba9a -> 2026.06.19-20-24-33-653a7fb
-Date: Mon, 22 Jun 2026 14:56:09 +0000
-Message-ID: <534127.merged.1782140169@nixpkgs.nixlore.dev>
-In-Reply-To: <534127@nixpkgs.nixlore.dev>
-References: <534127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] nixos/test-driver: properly tokenize udev rule
+Date: Mon, 22 Jun 2026 14:56:59 +0000
+Message-ID: <534270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534270
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8bba9e94f4f3e6a62e1e5b1c7e018eae805d43.
+Bot-based backport to `release-26.05`, triggered by a label in #533673.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534270
+base-commit: d8c7d2fb987e60088a45510a1d8108d5e1121821
