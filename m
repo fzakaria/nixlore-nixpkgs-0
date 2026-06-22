@@ -1,15 +1,65 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codexbar: init at 0.37.2
-Date: Mon, 22 Jun 2026 18:01:51 +0000
-Message-ID: <534311.merged.1782151311@nixpkgs.nixlore.dev>
-In-Reply-To: <534311@nixpkgs.nixlore.dev>
-References: <534311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.semchunk: 4.0.0 -> 4.1.0; python3Packages.{mpire,sphinx-versions,sphinxcontrib-images}: remove
+Date: Mon, 22 Jun 2026 18:02:05 +0000
+Message-ID: <534195.c4771305319@nixpkgs.nixlore.dev>
+In-Reply-To: <534195@nixpkgs.nixlore.dev>
+References: <534195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534311
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534195#issuecomment-4771305319
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ba07eb88482e6893a13e60d6e3f379a732e12ba.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534195`
+Commit: `26222d00c1a94917bd25dcf51c444e221c94b80e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.semchunk
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.semchunk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.semchunk
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.semchunk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.deepsearch-toolkit
+- python313Packages.docling-core
+- python313Packages.docling-ibm-models
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.semchunk
+- python314Packages.deepsearch-toolkit
+- python314Packages.docling-core
+- python314Packages.docling-ibm-models
+- python314Packages.semchunk
