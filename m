@@ -1,47 +1,19 @@
 From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] wasmtime: 45.0.0 -> 45.0.2
-Date: Mon, 22 Jun 2026 16:01:05 +0000
-Message-ID: <534119.c4770312697@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 16:01:06 +0000
+Message-ID: <534119.r4545907021@nixpkgs.nixlore.dev>
 In-Reply-To: <534119@nixpkgs.nixlore.dev>
 References: <534119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534119#issuecomment-4770312697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534119#pullrequestreview-4545907021
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 534119`
-Commit: `8f2a610ebe969028421d35047f6a47e2dd910988`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- python313Packages.itkwasm
-- python313Packages.itkwasm-downsample
-- python313Packages.itkwasm-downsample-emscripten
-- python313Packages.itkwasm-downsample-wasi
-- python313Packages.itkwasm-image-io
-- python313Packages.itkwasm-image-io-emscripten
-- python313Packages.itkwasm-image-io-wasi
-- python313Packages.multiscale-spatial-image
-- python313Packages.ngff-zarr
-- python313Packages.wasmtime
-- python314Packages.itkwasm
-- python314Packages.itkwasm-downsample
-- python314Packages.itkwasm-downsample-emscripten
-- python314Packages.itkwasm-downsample-wasi
-- python314Packages.itkwasm-image-io
-- python314Packages.itkwasm-image-io-emscripten
-- python314Packages.itkwasm-image-io-wasi
-- python314Packages.multiscale-spatial-image
-- python314Packages.ngff-zarr
-- python314Packages.wasmtime
-- wasmtime
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
