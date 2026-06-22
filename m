@@ -1,48 +1,120 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: add smoke passthru test
-Date: Mon, 22 Jun 2026 09:23:45 +0000
-Message-ID: <534190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-unittest: add smoke passthru test
+Date: Mon, 22 Jun 2026 09:23:46 +0000
+Message-ID: <534190.patch.9d1bd7016c53@nixpkgs.nixlore.dev>
+In-Reply-To: <534190@nixpkgs.nixlore.dev>
+References: <534190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534190/commits/9d1bd7016c5321eaa3135da107415408e35d60af
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: gpt-5.5 xhigh
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534190
-base-commit: 9778ed56742b4080a2cbe033c0ba2ad1732a6ce3
+ .../cluster/helm/plugins/helm-unittest.nix    | 28 +++++++++++++++++--
+ .../tests/helm-unittest/smoke/Chart.yaml      |  3 ++
+ .../smoke/templates/configmap.yaml            |  6 ++++
+ .../smoke/tests/configmap_test.yaml           | 11 ++++++++
+ 4 files changed, 46 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/Chart.yaml
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/templates/configmap.yaml
+ create mode 100644 pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/tests/configmap_test.yaml
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
+index 983890fbc3c0..08d653227f02 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-unittest.nix
+@@ -1,14 +1,18 @@
+ {
+   buildGoModule,
+   fetchFromGitHub,
++  kubernetes-helm,
+   lib,
+   nix-update-script,
++  runCommand,
++  wrapHelm,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+ let
+   version = "1.1.1";
+ in
+-buildGoModule {
++buildGoModule (finalAttrs: {
+   pname = "helm-unittest";
+   inherit version;
+ 
+@@ -46,6 +50,26 @@ buildGoModule {
+   '';
+ 
+   passthru = {
++    tests.smoke =
++      let
++        helm = wrapHelm kubernetes-helm {
++          plugins = [ finalAttrs.finalPackage ];
++        };
++      in
++      runCommand "helm-unittest-plugin-smoke"
++        {
++          nativeBuildInputs = [
++            helm
++            writableTmpDirAsHomeHook
++          ];
++        }
++        ''
++          cp -r ${./tests/helm-unittest/smoke} chart
++          chmod -R u+w chart
++          helm unittest chart
++          touch $out
++        '';
++
+     updateScript = nix-update-script { };
+   };
+ 
+@@ -58,4 +82,4 @@ buildGoModule {
+       yurrriq
+     ];
+   };
+-}
++})
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/Chart.yaml b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/Chart.yaml
+new file mode 100644
+index 000000000000..fe0d4f805044
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/Chart.yaml
+@@ -0,0 +1,3 @@
++apiVersion: v2
++name: smoke
++version: 0.1.0
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/templates/configmap.yaml b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/templates/configmap.yaml
+new file mode 100644
+index 000000000000..25dff3db6797
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/templates/configmap.yaml
+@@ -0,0 +1,6 @@
++apiVersion: v1
++kind: ConfigMap
++metadata:
++  name: "{{ .Release.Name }}-smoke"
++data:
++  value: "{{ .Values.value }}"
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/tests/configmap_test.yaml b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/tests/configmap_test.yaml
+new file mode 100644
+index 000000000000..ce6b1ac74dec
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/helm/plugins/tests/helm-unittest/smoke/tests/configmap_test.yaml
+@@ -0,0 +1,11 @@
++suite: configmap
++templates:
++  - templates/configmap.yaml
++tests:
++  - it: renders the configured value
++    set:
++      value: ok
++    asserts:
++      - equal:
++          path: data.value
++          value: ok
