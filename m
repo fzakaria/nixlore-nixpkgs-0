@@ -1,28 +1,36 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byterover-cli: init at 3.16.1
-Date: Mon, 22 Jun 2026 02:29:47 +0000
-Message-ID: <533625.rc3449507275@nixpkgs.nixlore.dev>
-In-Reply-To: <533625.patch.05e303e5c0b0@nixpkgs.nixlore.dev>
-References: <533625@nixpkgs.nixlore.dev> <533625.patch.05e303e5c0b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: Remove unused pcre
+Date: Mon, 22 Jun 2026 02:30:05 +0000
+Message-ID: <533990.c4764198342@nixpkgs.nixlore.dev>
+In-Reply-To: <533990@nixpkgs.nixlore.dev>
+References: <533990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533625#discussion_r3449507275
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533990#issuecomment-4764198342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/by/byterover-cli/package.nix b/pkgs/by-name/by/byterover-cli/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    stdenv.cc.cc.lib
-> +    # oclif bundles Node.js 24.13.1 — pin to same major version
-> +    nodejs_24
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
+## `nixpkgs-review` result
 
-nit: most of the time, we want the order in the file to follow the actual execution order. 
-`InstallCheckPhase` runs after `installPhase`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533990`
+Commit: `bbc252da8eb965e4b474c33863558f6831ab82b5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- polybar
+- polybarFull
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- polybar
+- polybarFull
