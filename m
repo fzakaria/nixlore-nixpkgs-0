@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "panicrune" <panicrune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests: remove deprecated config attribute access
-Date: Mon, 22 Jun 2026 10:42:36 +0000
-Message-ID: <534082.merged.1782124956@nixpkgs.nixlore.dev>
-In-Reply-To: <534082@nixpkgs.nixlore.dev>
-References: <534082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.7.2
+Date: Mon, 22 Jun 2026 10:42:54 +0000
+Message-ID: <534196.r4543292042@nixpkgs.nixlore.dev>
+In-Reply-To: <534196@nixpkgs.nixlore.dev>
+References: <534196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534082
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534196#pullrequestreview-4543292042
+X-GitHub-Login: panicrune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 171e56fa41784cdd8a9efab3bfc94d0e777dde8a.
+Funny, I was just working on this myself.
+You beat me to it. 👍 
+- Change looks good to me
+- build x86_64-linux works
+- basic functionality confirmed working
+
+There was just a 2.7.1 update, maybe we jump directly to that?
