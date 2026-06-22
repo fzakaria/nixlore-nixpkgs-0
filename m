@@ -1,23 +1,27 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mirth: init at 0-unstable-2026-05-28
-Date: Mon, 22 Jun 2026 13:30:23 +0000
-Message-ID: <531744.rc3452577498@nixpkgs.nixlore.dev>
-In-Reply-To: <531744.rc3450256570@nixpkgs.nixlore.dev>
-References: <531744@nixpkgs.nixlore.dev> <531744.rc3450256570@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jun 2026 13:35:11 +0000
+Message-ID: <531744.rc3452608040@nixpkgs.nixlore.dev>
+In-Reply-To: <531744.rc3452529604@nixpkgs.nixlore.dev>
+References: <531744@nixpkgs.nixlore.dev> <531744.rc3452529604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3452577498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531744#discussion_r3452608040
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/mi/mirth/package.nix b/pkgs/by-name/mi/mirth/package.nix
-> @@ -34,6 +34,19 @@ stdenv.mkDerivation {
->    nativeBuildInputs = [ makeBinaryWrapper ];
->  
->    postPatch = ''
-> +    ${lib.optionalString (with stdenv.buildPlatform; isAarch64 && isLinux) /* sh */ ''
-> +      # st_mode offset in struct stat differs by architecture on Linux glibc:
+> @@ -0,0 +1,122 @@
+> [...]
+> +      substituteInPlace bin/mirth0.c \
+> +        --replace-fail "WRAP_I63(24LL);" "WRAP_I63(16LL);"
+> +
+> +      # Without the substitution cross-compilation worked, but real hardware &
+> +      # tests, Mirth failed to compile. Add aarch64 Linux struct stat offset
+> +      # handling, mirroring the existing macOS aarch64 pattern.
+> +      substituteInPlace lib/std/world.mth \
+> +        --replace-fail "Linux -> 24u," "Linux -> running-arch Arch.ARM64 = if(16u, 24u),"
 
-@mrcjkb I left a link to the bug report… I’m still unsure if they accept patches as there is no mailing list mentioned, personal email, or even a `{HACKING,CONTRIBUTING}.txt` file. I used detective work (`git log`) to find an email but I haven’t gotten a response back from the maker after a week on whether or not patches are welcome.
+okay, done
