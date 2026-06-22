@@ -1,46 +1,36 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/86] expat: 2.8.0 -> 2.8.1
-Date: Mon, 22 Jun 2026 12:58:26 +0000
-Message-ID: <534248.patch.e866333c7bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/86] Revert "groff: only apply the latest patch on linux for now"
+Date: Mon, 22 Jun 2026 12:58:27 +0000
+Message-ID: <534248.patch.412b051db6b2@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/e866333c7bce3204862ca7432833a0f89b0d9792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/412b051db6b2f5f49b1a0ddbc414bde79a9f0619
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/libexpat/libexpat/blob/R_2_8_1/expat/Changes
-Diff: https://github.com/libexpat/libexpat/compare/R_2_8_0...R_2_8_1
+This reverts commit 37a9427fd325fd4f815f4717a6280a7b076a173f.
 
-Fixes: CVE-2026-45186
-(cherry picked from commit fe1ca2c575fa37169ccb114ffc9a5581aa44860d)
-(cherry picked from commit d7c0b19df27ef7951010f5d16df235638e98af83)
+(cherry picked from commit b2e8b0c6028f84faa0cf2b959732f30591c7f18f)
+(cherry picked from commit e682a0e50ac6a972e00b2347abfdc0d907e5e433)
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gr/groff/package.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index cf55e71a2037..78ff9e9253b0 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.8.0";
-+  version = "2.8.1";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-o3v64KqXdb2FIevYXcRW1Ibw/zETj2yR/ZAupzJiRUI=";
-+    hash = "sha256-ELGV7ngWCpCDiBgKj+NgPU6aEvR1X79fOBayOp11DaA=";
+diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
+index a824d9a82f02..083b1493dcf6 100644
+--- a/pkgs/by-name/gr/groff/package.nix
++++ b/pkgs/by-name/gr/groff/package.nix
+@@ -48,8 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-dOKBl5W2r/QxrqyYPWOpyJaO6roqLrp9+LpMe0Hnz9g=";
    };
  
-   strictDeps = true;
+-  patches = lib.optionals stdenv.isLinux [
+-    # TODO: apply everywhere on rebuild
++  patches = [
+     # This revert a upstream refactor in continuous rendering mode, but this
+     # causes a big performance regression for big manpages like
+     # `man 5 configuration.nix`.
