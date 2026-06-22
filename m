@@ -1,84 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parla: init at 0.5.6
-Date: Mon, 22 Jun 2026 19:17:26 +0000
-Message-ID: <534349.patch.3e3cbaecb4e3@nixpkgs.nixlore.dev>
-In-Reply-To: <534349@nixpkgs.nixlore.dev>
-References: <534349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.29.2 -> 0.29.4
+Date: Mon, 22 Jun 2026 19:20:06 +0000
+Message-ID: <534158.c4772135668@nixpkgs.nixlore.dev>
+In-Reply-To: <534158@nixpkgs.nixlore.dev>
+References: <534158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534349/commits/3e3cbaecb4e3bee803b1a7123000a43df316186c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534158#issuecomment-4772135668
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parla/package.nix | 59 +++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/pa/parla/package.nix
+@konradmalik wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/parla/package.nix b/pkgs/by-name/pa/parla/package.nix
-new file mode 100644
-index 000000000000..e8c7fb906534
---- /dev/null
-+++ b/pkgs/by-name/pa/parla/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  deltachat-rpc-server,
-+  fetchFromGitHub,
-+  glib,
-+  gtk4,
-+  json-glib,
-+  lib,
-+  libadwaita,
-+  meson,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  stdenv,
-+  vala,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "parla";
-+  version = "0.5.6";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "trufae";
-+    repo = "parla";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ZCIEjpsGh4WjzTRapoUoZTt5ld4K/SranfLIUWM0htk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+  ];
-+
-+  mesonFlags = [
-+    "-Drpc_server_path=${lib.getExe deltachat-rpc-server}"
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    json-glib
-+    libadwaita
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/trufae/parla/releases/tag/${finalAttrs.src.tag}";
-+    description = "Native Gnome DeltaChat client";
-+    homepage = "https://github.com/trufae/parla";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "parla";
-+    maintainers = [ lib.maintainers.dotlambda ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
