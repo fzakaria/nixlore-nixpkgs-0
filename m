@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-xlib: rename from xlib
-Date: Mon, 22 Jun 2026 00:27:52 +0000
-Message-ID: <534038.merged.1782088072@nixpkgs.nixlore.dev>
-In-Reply-To: <534038@nixpkgs.nixlore.dev>
-References: <534038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.183 -> 2.1.185
+Date: Mon, 22 Jun 2026 01:16:56 +0000
+Message-ID: <534041.r4540573981@nixpkgs.nixlore.dev>
+In-Reply-To: <534041@nixpkgs.nixlore.dev>
+References: <534041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534038
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534041#pullrequestreview-4540573981
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f0e7a8aac3aff217288fef238b33e2a485d3ce.
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
