@@ -1,17 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
-Date: Mon, 22 Jun 2026 20:30:21 +0000
-Message-ID: <534254.r4547871664@nixpkgs.nixlore.dev>
-In-Reply-To: <534254@nixpkgs.nixlore.dev>
-References: <534254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.16.11 -> 1.16.12
+Date: Mon, 22 Jun 2026 20:30:30 +0000
+Message-ID: <534369.c4772782436@nixpkgs.nixlore.dev>
+In-Reply-To: <534369@nixpkgs.nixlore.dev>
+References: <534369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254#pullrequestreview-4547871664
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534369#issuecomment-4772782436
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534369`
+Commit: `b97f36bef2b1b5a3730e19f188fb20bab4604df7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- liferea
