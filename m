@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aoli-al" <aoli-al@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
-Date: Mon, 22 Jun 2026 15:28:27 +0000
-Message-ID: <530405.rc3453473717@nixpkgs.nixlore.dev>
-In-Reply-To: <530405.rc3451958204@nixpkgs.nixlore.dev>
-References: <530405@nixpkgs.nixlore.dev> <530405.rc3451958204@nixpkgs.nixlore.dev>
+Subject: Re: jetbrains.jdk: Wrong popup positions with 25.0.2-b432.48
+Date: Mon, 22 Jun 2026 16:06:34 +0000
+Message-ID: <530364.c4770359034@nixpkgs.nixlore.dev>
+In-Reply-To: <530364@nixpkgs.nixlore.dev>
+References: <530364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#discussion_r3453473717
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530364#issuecomment-4770359034
+X-GitHub-Login: aoli-al
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xtb/package.nix b/pkgs/by-name/xt/xtb/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    multicharge
-> +    numsa
-> +    simple-dftd3
-> +    tblite
-> +    test-drive
-> +    toml-f
-> +  ];
-> +
+@NotLebedev  No worries, and thanks for testing and for the clarification! 
 
-Done! Needed to patch something, but now tests pass.
+It's still worth updating JBR to keep in sync with upstream. I'm watching the issue and will bump JBR again once a fix is released.
