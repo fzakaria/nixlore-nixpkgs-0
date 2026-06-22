@@ -1,17 +1,71 @@
-From: "aoli-al" <aoli-al@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.jdk: Wrong popup positions with 25.0.2-b432.48
-Date: Mon, 22 Jun 2026 16:06:34 +0000
-Message-ID: <530364.c4770359034@nixpkgs.nixlore.dev>
-In-Reply-To: <530364@nixpkgs.nixlore.dev>
-References: <530364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
+Date: Mon, 22 Jun 2026 16:08:27 +0000
+Message-ID: <530405.c4770377487@nixpkgs.nixlore.dev>
+In-Reply-To: <530405@nixpkgs.nixlore.dev>
+References: <530405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530364#issuecomment-4770359034
-X-GitHub-Login: aoli-al
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#issuecomment-4770377487
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NotLebedev  No worries, and thanks for testing and for the clarification! 
+## `nixpkgs-review` result
 
-It's still worth updating JBR to keep in sync with upstream. I'm watching the issue and will bump JBR again once a fix is released.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530405`
+Commit: `fdbf749ab66e125cda4e0572881f3211374b0c8c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- cp2k
+- cpcm-x
+- dftd4
+- jonquil
+- mctc-lib
+- mstore
+- multicharge
+- numsa
+- python313Packages.dftd4
+- python313Packages.simple-dftd3
+- python313Packages.sirius
+- python313Packages.tblite
+- python314Packages.dftd4
+- python314Packages.simple-dftd3
+- python314Packages.sirius
+- python314Packages.tblite
+- simple-dftd3
+- sirius
+- tblite
+- toml-f
+- xtb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- cpcm-x
+- dftd4
+- jonquil
+- mctc-lib
+- mstore
+- multicharge
+- numsa
+- python313Packages.dftd4
+- python313Packages.sirius
+- python313Packages.tblite
+- python314Packages.dftd4
+- python314Packages.sirius
+- python314Packages.tblite
+- simple-dftd3
+- sirius
+- tblite
+- toml-f
+- xtb
