@@ -1,50 +1,48 @@
-From: "wladerer" <wladerer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Symlinked elements.ini to prevent crash when VESTA binary is called
-Date: Mon, 22 Jun 2026 10:54:52 +0000
-Message-ID: <534201.c4767521343@nixpkgs.nixlore.dev>
-In-Reply-To: <534201@nixpkgs.nixlore.dev>
-References: <534201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.16.1 -> 2.17.1
+Date: Mon, 22 Jun 2026 10:55:01 +0000
+Message-ID: <534184.c4767522642@nixpkgs.nixlore.dev>
+In-Reply-To: <534184@nixpkgs.nixlore.dev>
+References: <534184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534201#issuecomment-4767521343
-X-GitHub-Login: wladerer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534184#issuecomment-4767522642
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. 
+## `nixpkgs-review` result
 
-Try 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```bash
-nix profile install nixpkgs#vesta-viewer
-```
+Command: `nixpkgs-review pr 534184`
+Commit: `75ef131c0863540a8538a6535e35f49bbe2500f1`
 
-and then run on any supported structure file
+---
+### `x86_64-linux`
 
-```bash
-VESTA FMa.cif
-```
+  :white_check_mark: 1 package built:
 
-or just 
+- mistral-vibe
 
-```bash 
-VESTA
-```
+---
+### `aarch64-linux`
 
-I get the following error
+  :white_check_mark: 1 package built:
 
-```
-The file (/nix/store/divs0jkiw9rrvpsjz88h4rgwrfn3w1sw-vesta-viewer-3.5.8/bin/elements.ini) was not opened.
-```
+- mistral-vibe
 
-Strangely, this is not an issue when I run 
+---
+### `x86_64-darwin`
 
-```bash
-nix-shell -p vesta-viewer
-VESTA
-```
+  :white_check_mark: 1 package built:
 
-I'm not sure why running it with nix-shell is fine but having vesta-viewer in my configuration.nix is not. My guess is that nix-shell -p puts the packages bin in the path where a rebuild does not do that 
+- mistral-vibe
 
-Edit: I am using home manager and it seems that this might be contributing to the issue
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
