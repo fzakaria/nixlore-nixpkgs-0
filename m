@@ -1,53 +1,34 @@
-From: "zwang20" <zwang20@users.noreply.github.com>
+From: "Michael Wang" <michael_wzq@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calcmysky: fix i686-linux tests
-Date: Mon, 22 Jun 2026 12:10:16 +0000
-Message-ID: <534233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calcmysky: fix i686-linux tests
+Date: Mon, 22 Jun 2026 12:10:17 +0000
+Message-ID: <534233.patch.0920d74f8b6c@nixpkgs.nixlore.dev>
+In-Reply-To: <534233@nixpkgs.nixlore.dev>
+References: <534233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534233/commits/0920d74f8b6cea73b073dd321e6ca8956534ed6d
 X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix i686-linux tests
-  - this pull request fixes the i686-linux tests, which fixes the i686-linux build
-  - closes https://github.com/NixOS/nixpkgs/issues/533620
-
-## Things done
-
-- Built on platform:
-  - [X] i686-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534233
-base-commit: 214bd8ab97ca0233e15b44f2aaf879b8f0298fb4
+ pkgs/by-name/ca/calcmysky/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ca/calcmysky/package.nix b/pkgs/by-name/ca/calcmysky/package.nix
+index aa0f2562fcf8..a0d3dd718cd2 100644
+--- a/pkgs/by-name/ca/calcmysky/package.nix
++++ b/pkgs/by-name/ca/calcmysky/package.nix
+@@ -30,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6.qtbase
+   ];
+ 
++  env = lib.optionalAttrs stdenv.hostPlatform.isi686 {
++    CFLAGS = "-mfpmath=sse -msse2";
++    CXXFLAGS = "-mfpmath=sse -msse2";
++  };
++
+   cmakeFlags = [ "-DQT_VERSION=6" ];
+ 
+   doCheck = true;
