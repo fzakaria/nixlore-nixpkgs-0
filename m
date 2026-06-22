@@ -1,44 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 80/86] libde265: 1.1.0 -> 1.1.1
-Date: Mon, 22 Jun 2026 12:59:45 +0000
-Message-ID: <534248.patch.b036a47ec700@nixpkgs.nixlore.dev>
+Subject: [PATCH 81/86] rsync: 3.4.3 -> 3.4.4
+Date: Mon, 22 Jun 2026 12:59:46 +0000
+Message-ID: <534248.patch.ba1d85c8a9a4@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/b036a47ec700ef1494de4e38c5737196e778ee08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/ba1d85c8a9a45b3cd2013bbcdbd9ba573711270e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/strukturag/libde265/compare/v1.1.0...v1.1.1
+https://github.com/RsyncProject/rsync/releases/tag/v3.4.4
 
-Changelog: https://github.com/strukturag/libde265/releases/tag/v1.1.1
-(cherry picked from commit 80edf6a63022180fcf57ad25c4255dfefda2f65c)
-(cherry picked from commit 1706cb9fb147f760580d6cb50bd77da6e5abef63)
+(cherry picked from commit ff0334da83c1a0e1ecb3864fcb84dd24dbcaecc5)
+(cherry picked from commit a97ae27e15acefdb3a2374b27a16db0e9d46545a)
 ---
- pkgs/by-name/li/libde265/package.nix | 4 ++--
+ pkgs/by-name/rs/rsync/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index 80293886a1e1..771b9e336634 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -15,14 +15,14 @@
- }:
+diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+index c8137c8cf3c3..a6d869ad44da 100644
+--- a/pkgs/by-name/rs/rsync/package.nix
++++ b/pkgs/by-name/rs/rsync/package.nix
+@@ -28,12 +28,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
--  version = "1.1.0";
-+  version = "1.1.1";
-   pname = "libde265";
+   pname = "rsync";
+-  version = "3.4.3";
++  version = "3.4.4";
  
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QhBi23HttVdIJCueSeKj3ZKwqX1iFcuAX7GmnMRCyN8=";
-+    hash = "sha256-ZHfPC86oylqt2bwWMJRWVjdMEEmX6UOKR7XkR0HPyok=";
+   src = fetchurl {
+     # signed with key 9FEF 112D CE19 A0DC 7E88  2CB8 1BB2 4997 A853 5F6F
+     url = "mirror://samba/rsync/src/rsync-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-xy5jyjAhy8gLqG7DAQJ3P0xWMfvEkrUudzs5WPgqU9M=";
++    hash = "sha256-vYjPgvplPaMjFPsikTZAfFyQ+A0XWNj0sJF2eHfY+pY=";
    };
  
-   nativeBuildInputs = [
+   preBuild = ''
