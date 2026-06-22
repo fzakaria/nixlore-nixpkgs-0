@@ -1,17 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm_10: 10.34.0 -> 10.34.4
-Date: Sun, 21 Jun 2026 22:49:41 +0000
-Message-ID: <525381.c4763531025@nixpkgs.nixlore.dev>
-In-Reply-To: <525381@nixpkgs.nixlore.dev>
-References: <525381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: Write all pam.d config in a single derivation
+Date: Mon, 22 Jun 2026 04:17:45 +0000
+Message-ID: <525102.c4764741251@nixpkgs.nixlore.dev>
+In-Reply-To: <525102@nixpkgs.nixlore.dev>
+References: <525102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525381#issuecomment-4763531025
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525102#issuecomment-4764741251
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [pnpm/pnpm@`v11.8.0` (release)](https://github.com/pnpm/pnpm/releases/tag/v11.8.0) released 3 days ago, will this be updated to that?
+I found this through profiling my own NixOS configuration.
 
-This is for pnpm 10.x.x, for pnpm 11.x.x see https://github.com/NixOS/nixpkgs/pull/532347
+> causing a significant performance problem
+
+Non-performant Nix code is pervasive in nixpkgs, and not everything needs to have huge impacts to be worthwhile.
+Many tiny improvements add up.
+
+this is not just eval performance: Scheduling a bunch of small builds is also not free.
