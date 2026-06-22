@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-rust-analyzer: 0-unstable-2026-06-09 -> 0-unstable-2026-06-16
-Date: Mon, 22 Jun 2026 20:25:29 +0000
-Message-ID: <533767.r4547844149@nixpkgs.nixlore.dev>
-In-Reply-To: <533767@nixpkgs.nixlore.dev>
-References: <533767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-table-other: 5.1.6 -> 5.1.7
+Date: Mon, 22 Jun 2026 20:25:39 +0000
+Message-ID: <533609.merged.1782159939@nixpkgs.nixlore.dev>
+In-Reply-To: <533609@nixpkgs.nixlore.dev>
+References: <533609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533767#pullrequestreview-4547844149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533609
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c12f10a4fa3d59f4dd9573ec37afaa481635a2f5.
