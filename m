@@ -1,41 +1,73 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/86] unbound: 1.25.0 -> 1.25.1
-Date: Mon, 22 Jun 2026 12:58:41 +0000
-Message-ID: <534248.patch.8861a6b46619@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/86] python3Packages.python-multipart: 0.0.22 -> 0.0.29
+Date: Mon, 22 Jun 2026 12:58:42 +0000
+Message-ID: <534248.patch.dcbc584e5525@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/8861a6b466194c3b4604d1ccb01398ac2fad8f66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/dcbc584e5525348077f7c8b31d12efa6596e4769
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 0c98395be2ba98874b055e6ed709c385446bfe06)
-(cherry picked from commit 71959781635822ba5e52066008b014781350fb5a)
----
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/Kludex/python-multipart/compare/0.0.22...0.0.29
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 45cdc57ff0a8..935818521103 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -57,13 +57,13 @@
+Changelog: https://github.com/Kludex/python-multipart/blob/0.0.29/CHANGELOG.md
+(cherry picked from commit 83594b903142a5f02015987a98b706416e4161ec)
+(cherry picked from commit 5010b8e892a3e3d0a514051904f89e330c7252f9)
+---
+ .../python-modules/python-multipart/default.nix  | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
+index 4781d391f0a2..ed476d568dd8 100644
+--- a/pkgs/development/python-modules/python-multipart/default.nix
++++ b/pkgs/development/python-modules/python-multipart/default.nix
+@@ -2,10 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   hatchling,
+   pytestCheckHook,
+-  mock,
+   pyyaml,
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.25.0";
-+  version = "1.25.1";
+   # for passthru.tests
+@@ -18,32 +16,22 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "python-multipart";
+-  version = "0.0.22";
++  version = "0.0.29";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-BAqGNi5lfYYTQd7CPH0lssLc5/AkeuKSVEFcrF/cNyc=";
-+    hash = "sha256-1PXnxCPxoB5IrVBQIsrxiWAq+IoH7Ma9T1TTJsoTJc4=";
+     owner = "Kludex";
+     repo = "python-multipart";
+     tag = finalAttrs.version;
+-    hash = "sha256-UegnwGxiXQalbp18t1dl2JOQH6BY975cpBa9uo3SOuk=";
++    hash = "sha256-1aV7gWLuulINesm3L8Wm3+prmeD9+OY/ihm36rtQPRs=";
    };
  
-   outputs = [
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2026-40347-part-1.patch";
+-      url = "https://github.com/Kludex/python-multipart/commit/6a7b76dd2653d99d8e5981d7ff09a4a047750b37.patch";
+-      hash = "sha256-W1nyYMMoaf+lsNze3ppPeAXN+swG1dScDibazePSt+k=";
+-    })
+-    ./CVE-2026-40347-part-2.patch
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   pythonImportsCheck = [ "python_multipart" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    mock
+     pyyaml
+   ];
+ 
