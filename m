@@ -1,15 +1,34 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.24.2 -> 3.25.0
-Date: Mon, 22 Jun 2026 11:18:49 +0000
-Message-ID: <530341.c4767705373@nixpkgs.nixlore.dev>
-In-Reply-To: <530341@nixpkgs.nixlore.dev>
-References: <530341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] xtb: init at 6.7.1
+Date: Mon, 22 Jun 2026 11:51:42 +0000
+Message-ID: <530405.rc3451958204@nixpkgs.nixlore.dev>
+In-Reply-To: <530405.patch.fdbf749ab66e@nixpkgs.nixlore.dev>
+References: <530405@nixpkgs.nixlore.dev> <530405.patch.fdbf749ab66e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530341#issuecomment-4767705373
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530405#discussion_r3451958204
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/xt/xtb/package.nix b/pkgs/by-name/xt/xtb/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    multicharge
+> +    numsa
+> +    simple-dftd3
+> +    tblite
+> +    test-drive
+> +    toml-f
+> +  ];
+> +
+
+```suggestion
+  doCheck = true;
+  preCheck = ''
+    export OMP_NUM_THREADS=2
+  '';
+```
+
+Please enable tests for xTB. It's numerically often brittle.
