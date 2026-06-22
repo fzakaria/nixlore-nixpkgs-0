@@ -1,17 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Mon, 22 Jun 2026 15:38:53 +0000
-Message-ID: <534075.rc3453551917@nixpkgs.nixlore.dev>
-In-Reply-To: <534075.rc3452490651@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev> <534075.rc3452490651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpmConfigHook: allow opt-out
+Date: Mon, 22 Jun 2026 15:39:26 +0000
+Message-ID: <534242.rc3453555472@nixpkgs.nixlore.dev>
+In-Reply-To: <534242.rc3453519323@nixpkgs.nixlore.dev>
+References: <534242@nixpkgs.nixlore.dev> <534242.rc3453519323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#discussion_r3453551917
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534242#discussion_r3453555472
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -118,4 +118,6 @@ pnpmConfigHook() {
+>      echo "Finished pnpmConfigHook"
+>  }
+>  
+> -postConfigureHooks+=(pnpmConfigHook)
+> +if [ -z "${dontPnpmConfigure-}" ]; then
 
-thanks for providing a plan of action/how this would work.
+Added.
