@@ -1,27 +1,17 @@
-From: "zabenn" <zabenn@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
-Date: Mon, 22 Jun 2026 18:11:53 +0000
-Message-ID: <533148.rc3454450476@nixpkgs.nixlore.dev>
-In-Reply-To: <533148.rc3442845221@nixpkgs.nixlore.dev>
-References: <533148@nixpkgs.nixlore.dev> <533148.rc3442845221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix-build on musl
+Date: Mon, 22 Jun 2026 18:49:05 +0000
+Message-ID: <533444.c4771773662@nixpkgs.nixlore.dev>
+In-Reply-To: <533444@nixpkgs.nixlore.dev>
+References: <533444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3454450476
-X-GitHub-Login: zabenn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533444#issuecomment-4771773662
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-> @@ -400,10 +408,15 @@ let
-> [...]
-> -        preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> -          export HOME=$(mktemp -d)
-> -        '';
-> +        # Godot 4.7+ with system HarfBuzz needs explicit raster linkage,
-> +        # and darwin needs $HOME/.cache/clang/ModuleCache.
-> +        preBuild =
-> +          lib.optionalString (!withBuiltins && lib.versionAtLeast version "4.7") ''
-> +            export NIX_LDFLAGS="$NIX_LDFLAGS -lharfbuzz-raster"
+Hi all, just submitted 1/7 of the patches upstream, will hopefully follow with the rest in the next couple days/weeks, I agree that this is the better path to take.
 
-Will do
+https://phabricator.services.mozilla.com/D308106
