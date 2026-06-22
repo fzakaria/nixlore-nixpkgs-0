@@ -1,127 +1,50 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] katvan: init at 0.12.1
-Date: Mon, 22 Jun 2026 17:02:28 +0000
-Message-ID: <534314.patch.ebe133d0c583@nixpkgs.nixlore.dev>
-In-Reply-To: <534314@nixpkgs.nixlore.dev>
-References: <534314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tinymist: 0.15.0 -> 0.15.2
+Date: Mon, 22 Jun 2026 17:05:08 +0000
+Message-ID: <534315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534314/commits/ebe133d0c583282fd34eaa59ab3883516d1b3006
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534315
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/IgKh/katvan
+Changelog: https://github.com/Myriad-Dreamin/tinymist/releases/tag/v0.15.2
+Diff: https://github.com/Myriad-Dreamin/tinymist/compare/v0.15.0...v0.15.2
 
-Assisted-by: nix-init
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ka/katvan/package.nix | 99 ++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ka/katvan/package.nix
-
-diff --git a/pkgs/by-name/ka/katvan/package.nix b/pkgs/by-name/ka/katvan/package.nix
-new file mode 100644
-index 000000000000..371d8880ca77
---- /dev/null
-+++ b/pkgs/by-name/ka/katvan/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+
-+  # nativeBuildInputs
-+  cmake,
-+  pkg-config,
-+  python3,
-+  rustPlatform,
-+  rustc,
-+  cargo,
-+
-+  # buildInputs
-+  qt6,
-+  libarchive,
-+  corrosion,
-+  hunspell,
-+
-+  # checkInputs
-+  gtest,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "katvan";
-+  version = "0.12.1";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "IgKh";
-+    repo = "katvan";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WyPiRj/5So/1vjAytnXoldwYMG++tuLl0B0v31BeJxY=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      cargoRoot
-+      ;
-+    hash = "sha256-p5cMFCuDy17uMoy99R8l+e6iQcbNXSavFj0sBRRsMwo=";
-+  };
-+
-+  # The CMakeLists files used by upstream issue a `cargo install` command to
-+  # install a rust tool (cxxbridge-cmd) that is supposed to be included in the Cargo.toml's and
-+  # `Cargo.lock` files of upstream. Setting CARGO_HOME like that helps `cargo
-+  # install` find the dependencies we prefetched. See also:
-+  # https://github.com/GothenburgBitFactory/taskwarrior/issues/3705
-+  postUnpack = ''
-+    export CARGO_HOME=$PWD/.cargo
-+  '';
-+
-+  cargoRoot = "typstdriver/rust";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+    qt6.qttools
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    cargo
-+    (python3.withPackages (ps: [
-+      ps.mistletoe
-+    ]))
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    libarchive
-+    corrosion
-+    hunspell
-+  ];
-+
-+  checkInputs = [
-+    gtest
-+  ];
-+
-+  cmakeFlags = [
-+    # Don't set this to an absolute path, as it breaks upstream rpath settings
-+    # for the final executable, see: https://github.com/IgKh/katvan/issues/46
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "bare-bones editor for Typst files, with a bias for Right-to-Left editing";
-+    homepage = "https://github.com/IgKh/katvan";
-+    changelog = "https://github.com/IgKh/katvan/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-+    mainProgram = "katvan";
-+    platforms = lib.platforms.all;
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/534315
+base-commit: 89570f24e97e614aa34aa9ab1c927b6578a43775
