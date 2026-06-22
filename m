@@ -1,43 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/86] imagemagick: 7.1.2-23 -> 7.1.2-24
-Date: Mon, 22 Jun 2026 12:59:07 +0000
-Message-ID: <534248.patch.664ed12255eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/86] curl: set structuredAttrs
+Date: Mon, 22 Jun 2026 12:59:08 +0000
+Message-ID: <534248.patch.fbaac14681bf@nixpkgs.nixlore.dev>
 In-Reply-To: <534248@nixpkgs.nixlore.dev>
 References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/664ed12255eb5f8bca3f5b01e6fc4abf105b00ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248/commits/fbaac14681bf6af3fc619693fbddd485be293295
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-23...7.1.2-24
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 4a101f0ce85487c821f8cd07e0a9715e4a1389d6)
-(cherry picked from commit 99cd697f9ff2c21f137236bf26955f510bd93b10)
+(cherry picked from commit 160ca6558e44577004c7660a41e6cf50557d7661)
+(cherry picked from commit 9ea380a822df127898e92ebe6c5af1b8c8cff4e0)
 ---
- pkgs/by-name/im/imagemagick/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cu/curlMinimal/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
-index 40d518373564..ffce265c53e0 100644
---- a/pkgs/by-name/im/imagemagick/package.nix
-+++ b/pkgs/by-name/im/imagemagick/package.nix
-@@ -89,13 +89,13 @@ in
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 28220181cba0..6edda92e8609 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -115,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
+   enableParallelBuilding = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.2-23";
-+  version = "7.1.2-24";
+   strictDeps = true;
++  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     tag = finalAttrs.version;
--    hash = "sha256-zYk75q+EyWq5g/AHFU6v8a7gye0aDAEe/ZZvjqR9ZTc=";
-+    hash = "sha256-oSH0dsQ3cuFNYJIIr6LHbv82FbFxxcmkjQ5csTNsYCA=";
-   };
- 
-   outputs = [
+   env = {
+     CXX = "${stdenv.cc.targetPrefix}c++";
