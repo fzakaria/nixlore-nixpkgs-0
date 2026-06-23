@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.giturlparse: 0.14.0 -> 0.15.0
-Date: Tue, 23 Jun 2026 20:40:55 +0000
-Message-ID: <534674.r4556944330@nixpkgs.nixlore.dev>
-In-Reply-To: <534674@nixpkgs.nixlore.dev>
-References: <534674@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Backport_to_Stable:_hyprland_0.55.3_=E2=86=92_0.55.4?=
+Date: Tue, 23 Jun 2026 20:41:00 +0000
+Message-ID: <534732.c4783274001@nixpkgs.nixlore.dev>
+In-Reply-To: <534732@nixpkgs.nixlore.dev>
+References: <534732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534674#pullrequestreview-4556944330
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534732#issuecomment-4783274001
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/534734
