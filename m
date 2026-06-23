@@ -1,34 +1,59 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stremio-linux-shell: improve `meta`
-Date: Tue, 23 Jun 2026 19:21:01 +0000
-Message-ID: <534711.patch.d50a0fb98860@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stremio-linux-shell: 1.0.0 -> 1.0.2
+Date: Tue, 23 Jun 2026 19:21:02 +0000
+Message-ID: <534711.patch.cfe4459f97d8@nixpkgs.nixlore.dev>
 In-Reply-To: <534711@nixpkgs.nixlore.dev>
 References: <534711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534711/commits/d50a0fb988607b05bde3051083299eca0ee1c34a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534711/commits/cfe4459f97d8b93d46ef4bdca47adb1043e93dad
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog:
+
+- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.0.1
+- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.0.2
+
+Diff: https://github.com/Stremio/stremio-linux-shell/compare/v1.0.0...v1.0.2
 ---
- pkgs/by-name/st/stremio-linux-shell/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/st/stremio-linux-shell/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
-index 17ded49ee4a1..2ef8b4b9edbd 100644
+index 2ef8b4b9edbd..c93dffdd91e9 100644
 --- a/pkgs/by-name/st/stremio-linux-shell/package.nix
 +++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
-@@ -95,8 +95,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -26,7 +26,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "stremio-linux-shell";
+-  version = "1.0.0";
++  version = "1.0.2";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "Stremio";
+     repo = "stremio-linux-shell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iCX2YOF+I5oqnpOLnBKI5l7wRk4Ij8st2RTix5byu5c=";
++    hash = "sha256-NbzUAv/L8xzdepqn677nlROumjlliZIHzPXIToHHeTU=";
    };
  
-   meta = {
--    description = "Modern media center that gives you the freedom to watch everything you want";
-+    description = "Client for Stremio on Linux";
-     homepage = "https://www.stremio.com/";
-+    downloadPage = "https://github.com/Stremio/stremio-linux-shell";
-+    changelog = "https://github.com/Stremio/stremio-linux-shell/releases/tag/${finalAttrs.src.tag}";
-     license =
-       with lib.licenses;
-       AND [
+-  cargoHash = "sha256-4hioDrZAlZbi7ilUvfZJAVJoFAJmrErhxuemkmpKeCM=";
++  cargoHash = "sha256-yafkD7D0E+lbFV7MlLwQM4iWC8Glo/Tn2F+TFff6GoM=";
+ 
+   postPatch = ''
+     substituteInPlace data/com.stremio.Stremio.service \
+@@ -83,6 +83,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     wrapGApp $out/bin/stremio \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}" \
+       --prefix PATH : "${lib.makeBinPath [ nodejs ]}" \
++      --prefix ANV_DEBUG : "video-decode,video-encode" \
++      --prefix LC_NUMERIC : "C" \
+       --prefix SERVER_PATH : "$out/libexec/stremio/server.js"
+   '';
+ 
