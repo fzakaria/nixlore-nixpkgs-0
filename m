@@ -1,50 +1,47 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "Sapi" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headscale: 0.28.0 -> 0.29.1
-Date: Tue, 23 Jun 2026 21:44:13 +0000
-Message-ID: <534746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.28.0 -> 0.29.1
+Date: Tue, 23 Jun 2026 21:44:14 +0000
+Message-ID: <534746.patch.fa7f6cdcf9d7@nixpkgs.nixlore.dev>
+In-Reply-To: <534746@nixpkgs.nixlore.dev>
+References: <534746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534746/commits/fa7f6cdcf9d729e8b574653d7bff2db2c9cbf3cc
 X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/juanfont/headscale/releases/tag/v0.29.1
-Built with https://github.com/NixOS/nixpkgs/pull/527289.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534746
-base-commit: d138aed209d3259717ad3ab59413c8108e4b19e5
+ pkgs/by-name/he/headscale/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 6eb54176001a..2322eb46f773 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "headscale";
+-  version = "0.28.0";
++  version = "0.29.1";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gR5kOFv4/+87mOhMYjejBMhZlrwYhABZpG0zjIL5vtI=";
++    hash = "sha256-b8/QaQTRNR9ruzF8RCjU1YGtxUirBYr3Hy4eb+dSU90=";
+   };
+ 
+   postPatch = ''
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
+   '';
+ 
+-  vendorHash = "sha256-jkeB9XUTEGt58fPOMpE4/e3+JQoMQTgf0RlthVBmfG0=";
++  vendorHash = "sha256-fzKyXNMw/2yAEhaTZu0n1NXatPO2IP0HFA2ey1vZIYM=";
+ 
+   subPackages = [ "cmd/headscale" ];
+ 
