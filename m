@@ -1,12 +1,12 @@
 From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 149.0.4022.69 -> 149.0.4022.80
-Date: Tue, 23 Jun 2026 19:34:52 +0000
-Message-ID: <534708.r4556514936@nixpkgs.nixlore.dev>
-In-Reply-To: <534708@nixpkgs.nixlore.dev>
-References: <534708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 149.0.4022.69 -> 149.0.4022.80
+Date: Tue, 23 Jun 2026 19:35:01 +0000
+Message-ID: <534710.r4556515976@nixpkgs.nixlore.dev>
+In-Reply-To: <534710@nixpkgs.nixlore.dev>
+References: <534710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534708#pullrequestreview-4556514936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534710#pullrequestreview-4556515976
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
