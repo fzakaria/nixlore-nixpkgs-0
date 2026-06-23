@@ -1,26 +1,28 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Tue, 23 Jun 2026 19:52:59 +0000
-Message-ID: <534609.rc3462536738@nixpkgs.nixlore.dev>
-In-Reply-To: <534609.rc3461616266@nixpkgs.nixlore.dev>
-References: <534609@nixpkgs.nixlore.dev> <534609.rc3461616266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 3.4.2 -> 3.5.0
+Date: Tue, 23 Jun 2026 19:57:40 +0000
+Message-ID: <534669.c4782947459@nixpkgs.nixlore.dev>
+In-Reply-To: <534669@nixpkgs.nixlore.dev>
+References: <534669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3462536738
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534669#issuecomment-4782947459
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/configobj/generate.py b/pkgs/pkgs-lib/formats/configobj/generate.py
-> @@ -1,7 +1,8 @@
->  import json
-> +import os
->  import sys
->  from configobj import ConfigObj
->  
->  config = ConfigObj(interpolation=False, encoding="UTF8")
-> -config.update(json.load(sys.stdin))
-> +config.update(json.load(open(os.environ["NIX_ATTRS_JSON_FILE"])).get("valuesJSON"))
+## `nixpkgs-review` result
 
-Yep, went the more explicit route, except "value" instead of "attrs".
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534669`
+Commit: `7419ed4c7a2792459684bf883eab0139ea5c8ca8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli
