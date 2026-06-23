@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.winsspi: migrate to pyproject
-Date: Tue, 23 Jun 2026 20:22:18 +0000
-Message-ID: <534501.r4556826282@nixpkgs.nixlore.dev>
-In-Reply-To: <534501@nixpkgs.nixlore.dev>
-References: <534501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.183 -> 2.1.186
+Date: Tue, 23 Jun 2026 20:22:37 +0000
+Message-ID: <534478.r4556828671@nixpkgs.nixlore.dev>
+In-Reply-To: <534478@nixpkgs.nixlore.dev>
+References: <534478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534501#pullrequestreview-4556826282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534478#pullrequestreview-4556828671
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
