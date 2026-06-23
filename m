@@ -1,31 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
-Date: Tue, 23 Jun 2026 19:35:23 +0000
-Message-ID: <533376.rc3462433077@nixpkgs.nixlore.dev>
-In-Reply-To: <533376.patch.7cc4d7dea884@nixpkgs.nixlore.dev>
-References: <533376@nixpkgs.nixlore.dev> <533376.patch.7cc4d7dea884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyfmt: 0.13.0 -> 0.14.1
+Date: Tue, 23 Jun 2026 19:36:42 +0000
+Message-ID: <533483.merged.1782243402@nixpkgs.nixlore.dev>
+In-Reply-To: <533483@nixpkgs.nixlore.dev>
+References: <533483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376#discussion_r3462433077
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533483
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -58,6 +58,32 @@ let
-> [...]
-> +            '';
-> +          };
-> +        }
-> +      );
-> +      internal = true;
-> +      default = [ ];
-> +      description = ''
-> +        List of attribute paths to disallow from internal use.
-
-Maybe we could be more explicit here?
-
-```suggestion
-        List of attribute paths that may not be used by other packages in Nixpkgs.
-```
+Merged into master as 9f533f4f988c4f43bf867d20bd8528687e68f783.
