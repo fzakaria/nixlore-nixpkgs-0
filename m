@@ -1,15 +1,15 @@
-From: "jsiegel-supplyframe" <jsiegel-supplyframe@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Tue, 23 Jun 2026 18:25:23 +0000
-Message-ID: <534657.c4782228081@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/systemd-repart: fix factory-reset test for systemd 261
+Date: Tue, 23 Jun 2026 18:25:53 +0000
+Message-ID: <534571.merged.1782239153@nixpkgs.nixlore.dev>
+In-Reply-To: <534571@nixpkgs.nixlore.dev>
+References: <534571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4782228081
-X-GitHub-Login: jsiegel-supplyframe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534571
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense to me. Helps align contributions directly to the CONTRIBUTING.md. Keeps repo in line the current reality of contributions.
+Merged into master as b71d29068d5764b584c1599d56c9825a35716f7d.
