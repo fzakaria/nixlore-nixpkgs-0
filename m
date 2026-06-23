@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-unwrapped, tree-sitter: add optional wasmtime support
-Date: Tue, 23 Jun 2026 11:10:48 +0000
-Message-ID: <534075.r4552627717@nixpkgs.nixlore.dev>
-In-Reply-To: <534075@nixpkgs.nixlore.dev>
-References: <534075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrok: 1.5.0 -> 1.7.0
+Date: Tue, 23 Jun 2026 11:11:00 +0000
+Message-ID: <534156.merged.1782213060@nixpkgs.nixlore.dev>
+In-Reply-To: <534156@nixpkgs.nixlore.dev>
+References: <534156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534075#pullrequestreview-4552627717
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534156
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Very nice one Austin!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 2da4400db22b2f6d6f197b8d1053219605f178e7.
