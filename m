@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stable-diffusion-cpp: master-703-bb90bfa -> master-719-f440ad9
-Date: Tue, 23 Jun 2026 15:45:35 +0000
-Message-ID: <534628.patch.29d2893ca38d@nixpkgs.nixlore.dev>
-In-Reply-To: <534628@nixpkgs.nixlore.dev>
-References: <534628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.137 -> 0.9.138
+Date: Tue, 23 Jun 2026 15:45:41 +0000
+Message-ID: <534579.c4780919694@nixpkgs.nixlore.dev>
+In-Reply-To: <534579@nixpkgs.nixlore.dev>
+References: <534579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534628/commits/29d2893ca38dd3efa838d1d4e1eb9336fa11ac4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534579#issuecomment-4780919694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stable-diffusion-cpp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-index db590a7f7fdf..3e72bad4ad3b 100644
---- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-+++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
-@@ -42,7 +42,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "stable-diffusion-cpp";
--  version = "master-703-bb90bfa";
-+  version = "master-719-f440ad9";
- 
-   outputs = [
-     "out"
-@@ -52,8 +52,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "leejet";
-     repo = "stable-diffusion.cpp";
--    rev = "master-703-bb90bfa";
--    hash = "sha256-5XRz7yO6N3Y7SN73smvuw/B1fhm2NrftKbL0W/lZrtE=";
-+    rev = "master-719-f440ad9";
-+    hash = "sha256-GkaEqBz5PR5hk1vMAVEAM32dYroHlZ0Qg/fISkhA8qs=";
-     fetchSubmodules = true;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
