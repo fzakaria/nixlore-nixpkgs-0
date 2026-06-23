@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-compiler: 6.3.2 -> 6.4.0
-Date: Tue, 23 Jun 2026 09:48:03 +0000
-Message-ID: <534002.reopened.1782208083@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 09:53:07 +0000
+Message-ID: <534002.r4552030924@nixpkgs.nixlore.dev>
 In-Reply-To: <534002@nixpkgs.nixlore.dev>
 References: <534002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534002#pullrequestreview-4552030924
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The PR's base branch is set to `master`, and this PR causes 582 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
