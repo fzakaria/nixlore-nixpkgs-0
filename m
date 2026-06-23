@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complexipy: init at 5.6.1
-Date: Tue, 23 Jun 2026 18:59:36 +0000
-Message-ID: <534673.r4556236920@nixpkgs.nixlore.dev>
-In-Reply-To: <534673@nixpkgs.nixlore.dev>
-References: <534673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghciwatch: 1.4.1 -> 1.4.2
+Date: Tue, 23 Jun 2026 19:04:32 +0000
+Message-ID: <534633.c4782538266@nixpkgs.nixlore.dev>
+In-Reply-To: <534633@nixpkgs.nixlore.dev>
+References: <534633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534673#pullrequestreview-4556236920
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534633#issuecomment-4782538266
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks pretty good. Couple fixes.
+@NixOS/nixpkgs-merge-bot merge
