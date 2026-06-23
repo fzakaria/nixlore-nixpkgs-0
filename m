@@ -1,48 +1,40 @@
-From: "NateWright" <NateWright@users.noreply.github.com>
+From: "nwright" <nathanwrightbusiness@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sanoid: write config to standard location
-Date: Tue, 23 Jun 2026 22:37:22 +0000
-Message-ID: <534756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sanoid: write config to standard location
+Date: Tue, 23 Jun 2026 22:37:23 +0000
+Message-ID: <534756.patch.8f0f15a2cd38@nixpkgs.nixlore.dev>
+In-Reply-To: <534756@nixpkgs.nixlore.dev>
+References: <534756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534756/commits/8f0f15a2cd385cecdbfc083cdb81bf769e1f6275
 X-GitHub-Login: NateWright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Modified sanoid service to write configuration to a default location. This allows the use of sanoid command line such as `sanoid --monitor-health` and `sanoid --monitor-snapshots`
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534756
-base-commit: 6d4033f6a8b2f512827401952dd8d4ff3f766ce4
+ nixos/modules/services/backup/sanoid.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+index b8b64075b1d5..ff033e0e2a94 100644
+--- a/nixos/modules/services/backup/sanoid.nix
++++ b/nixos/modules/services/backup/sanoid.nix
+@@ -275,7 +275,7 @@ in
+             "${cfg.package}/bin/sanoid"
+             "--cron"
+             "--configdir"
+-            (pkgs.writeTextDir "sanoid.conf" configFile)
++            "/etc/sanoid"
+           ]
+           ++ cfg.extraArgs
+         );
+@@ -290,6 +290,8 @@ in
+       after = [ "zfs.target" ];
+       startAt = cfg.interval;
+     };
++
++    environment.etc."sanoid/sanoid.conf".text = configFile;
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ lopsided98 ];
