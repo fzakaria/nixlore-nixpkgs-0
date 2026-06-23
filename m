@@ -1,15 +1,19 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.5.0 -> 13.6.0
-Date: Tue, 23 Jun 2026 10:46:32 +0000
-Message-ID: <534419.c4778366018@nixpkgs.nixlore.dev>
-In-Reply-To: <534419@nixpkgs.nixlore.dev>
-References: <534419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildNimPackage: enable structuredAttrs by default
+Date: Tue, 23 Jun 2026 10:50:00 +0000
+Message-ID: <534352.r4552446106@nixpkgs.nixlore.dev>
+In-Reply-To: <534352@nixpkgs.nixlore.dev>
+References: <534352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534419#issuecomment-4778366018
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534352#pullrequestreview-4552446106
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+I don't have comments on the `structuredAttrs` changes (I just learned what they are), however the `auto-editor` changes LGTM (I'm a maintainer).
+
+Reviewed-by: utopiatopia <utopiatopia@users.noreply.github.com>
