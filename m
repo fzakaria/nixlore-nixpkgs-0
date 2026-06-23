@@ -1,48 +1,37 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] ruff: 0.15.17 -> 0.15.18
-Date: Tue, 23 Jun 2026 12:30:12 +0000
-Message-ID: <534570.patch.494b92013764@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] bind: 9.20.23 -> 9.20.24
+Date: Tue, 23 Jun 2026 12:30:13 +0000
+Message-ID: <534570.patch.bc7d3e5dda98@nixpkgs.nixlore.dev>
 In-Reply-To: <534570@nixpkgs.nixlore.dev>
 References: <534570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534570/commits/494b92013764b1e576cdcc4231c31140c949adc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534570/commits/bc7d3e5dda98e8bb1a813b817f327372cb26f5a1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.18
-Diff: https://github.com/astral-sh/ruff/compare/0.15.17...0.15.18
+Changes: https://bind9.readthedocs.io/en/bind-9.20/notes.html#notes-for-bind-9-20-24
 ---
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bind/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index 8aa8f51b8273..ca5d02475508 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
+index 2f12ebf30ea0..c47a0cb1433e 100644
+--- a/pkgs/by-name/bi/bind/package.nix
++++ b/pkgs/by-name/bi/bind/package.nix
+@@ -29,11 +29,11 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruff";
--  version = "0.15.17";
-+  version = "0.15.18";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bind";
+-  version = "9.20.23";
++  version = "9.20.24";
  
-   __structuredAttrs = true;
- 
-@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = finalAttrs.version;
--    hash = "sha256-+UsKRBe+lp/LdsmK/W11wCt2RypEryA5eBPb01OKCJw=";
-+    hash = "sha256-DH00tENXdCdNcGPXPGzZsU3RVYQ0VBe1QLvbgEg/G6k=";
+   src = fetchurl {
+     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-XUR1rtP55QDvVUsrFNlyvbg9M94hSps76SkY6kaQg3E=";
++    hash = "sha256-mJ/vH8iOpZ0EzYb4VNylpGFqIKmWi83ePBo2aKs2vgg=";
    };
  
-   cargoBuildFlags = [ "--package=ruff" ];
- 
--  cargoHash = "sha256-y1sKf+KXya/K+WUiIE357U6DXh/d+AQgj0SQIi1gpUw=";
-+  cargoHash = "sha256-RmK14NMPbhoRVLwIF5GXdGQg2AnMH20JGx7XF4HO+wY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   outputs = [
