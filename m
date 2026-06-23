@@ -1,50 +1,94 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kikit: fix version
-Date: Tue, 23 Jun 2026 11:33:22 +0000
-Message-ID: <534557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kikit: fix version
+Date: Tue, 23 Jun 2026 11:33:23 +0000
+Message-ID: <534557.patch.a4086e61ac7f@nixpkgs.nixlore.dev>
+In-Reply-To: <534557@nixpkgs.nixlore.dev>
+References: <534557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534557/commits/a4086e61ac7f294b034a1dc217bdd1ba6014782f
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postPatch` doesn't help here, maybe the behavior changed but the versioneer step runs and overwrites the overwritten `_version.py` with `0+unknown`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-  - No llms used
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534557
-base-commit: c5eb3665248bb692552e36fa97a2be060c5be536
+ pkgs/by-name/ki/kikit/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
+index 40d312da3d57..9e9e61ca60d3 100644
+--- a/pkgs/by-name/ki/kikit/default.nix
++++ b/pkgs/by-name/ki/kikit/default.nix
+@@ -2,8 +2,9 @@
+   bc,
+   zip,
+   lib,
+-  fetchFromGitHub,
+   bats,
++  fetchFromGitHub,
++  python,
+   buildPythonApplication,
+   callPackage,
+   kicad,
+@@ -19,6 +20,7 @@
+   versioneer,
+   shapely,
+   setuptools,
++  versionCheckHook,
+   nix-update-script,
+ }:
+ let
+@@ -36,7 +38,10 @@ buildPythonApplication (finalAttrs: {
+     hash = "sha256-QhtdQgMgHaB0xj2hQ4MCptr5DDgCOfRClUSyYzrFQis=";
+     # Upstream uses versioneer, which relies on gitattributes substitution.
+     # This leads to non-reproducible archives on GitHub.
+-    # See https://github.com/NixOS/nixpkgs/issues/84312
++    # See
++    # https://github.com/NixOS/nixpkgs/issues/84312
++    # https://github.com/NixOS/nixpkgs/pull/395213
++    # https://github.com/python-versioneer/python-versioneer/issues/217
+     postFetch = ''
+       rm "$out/kikit/_version.py"
+     '';
+@@ -72,6 +77,7 @@ buildPythonApplication (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    versionCheckHook
+     bats
+   ];
+ 
+@@ -79,9 +85,10 @@ buildPythonApplication (finalAttrs: {
+     "kikit"
+   ];
+ 
+-  postPatch = ''
+-    # Recreate _version.py, deleted at fetch time due to non-reproducibility.
+-    echo 'def get_versions(): return {"version": "${finalAttrs.version}"}' > kikit/_version.py
++  # Recreate _version.py, deleted at fetch time due to non-reproducibility.
++  # should be done in postInstall to overwrite what versioneer generates again during the build phase
++  postInstall = ''
++    echo 'def get_versions(): return {"version": "${finalAttrs.version}"}' > $out/${python.sitePackages}/kikit/_version.py
+   '';
+ 
+   preCheck = ''
+@@ -96,14 +103,15 @@ buildPythonApplication (finalAttrs: {
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
++    changelog = "https://github.com/yaqwsx/KiKit/releases/tag/${finalAttrs.src.tag}";
+     description = "Automation for KiCAD boards";
+     homepage = "https://github.com/yaqwsx/KiKit/";
+-    changelog = "https://github.com/yaqwsx/KiKit/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    mainProgram = "kikit";
+     maintainers = with lib.maintainers; [
+       jfly
+       matusf
+     ];
+     teams = with lib.teams; [ ngi ];
+-    license = lib.licenses.mit;
+   };
+ })
