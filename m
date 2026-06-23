@@ -1,61 +1,47 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rumdl: 0.2.16 -> 0.2.21
-Date: Tue, 23 Jun 2026 16:57:48 +0000
-Message-ID: <534634.r4555420804@nixpkgs.nixlore.dev>
-In-Reply-To: <534634@nixpkgs.nixlore.dev>
-References: <534634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_22: 22.23.0 -> 22.23.1
+Date: Tue, 23 Jun 2026 16:57:50 +0000
+Message-ID: <534659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534634#pullrequestreview-4555420804
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534659
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-```console
-> ls -la /nix/store/xai7n7s0izcbnvjzpw9ysgcnlc7qnl0p-rumdl-0.2.21/bin
-total 18656
-dr-xr-xr-x 2 root root     4096 Jan  1  1970 .
-dr-xr-xr-x 4 root root     4096 Jan  1  1970 ..
--r-xr-xr-x 1 root root 19092744 Jan  1  1970 rumdl
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-> git checkout 4282c0e2838fa8c8adbbc63a379b27ad966dbdac
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> /nix/store/xai7n7s0izcbnvjzpw9ysgcnlc7qnl0p-rumdl-0.2.21/bin/rumdl check | head -5
-doc/hooks/nodejs-install-executables.section.md:8:1: [MD051] Link anchor '#npm-build-hook-example-snippet' does not exist in document headings
-doc/hooks/nodejs-install-executables.section.md:16:30: [MD051] Link anchor '#fun-makeWrapper' does not exist in document headings
-.github/PULL_REQUEST_TEMPLATE.md:9:1: [MD041] First line in file should be a level 1 heading
-.github/PULL_REQUEST_TEMPLATE.md:28:81: [MD013] Line length 90 exceeds 80 characters
-doc/contributing/submitting-changes.chapter.md:33:81: [MD013] Line length 142 exceeds 80 characters
-```
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534634`
-Commit: `bc7c27399f7c1e304760ec05025c3b6d08370e5e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rumdl
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/534659
+base-commit: 4282c0e2838fa8c8adbbc63a379b27ad966dbdac
