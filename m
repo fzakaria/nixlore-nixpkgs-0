@@ -1,15 +1,39 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] virtualbox: 7.2.8 -> 7.2.10
+Subject: [PATCH 1/1] linux-firmware: 20260519 -> 20260622
 Date: Tue, 23 Jun 2026 07:40:26 +0000
-Message-ID: <534185.merged.1782200426@nixpkgs.nixlore.dev>
-In-Reply-To: <534185@nixpkgs.nixlore.dev>
-References: <534185@nixpkgs.nixlore.dev>
+Message-ID: <534505.patch.a7466627e66d@nixpkgs.nixlore.dev>
+In-Reply-To: <534505@nixpkgs.nixlore.dev>
+References: <534505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534185
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534505/commits/a7466627e66d3afa5d488cade90860e619a790c2
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 062d7a06f9b0bb9f4e121672f87ba42b39543ab5.
+Diff: https://gitlab.com/kernel-firmware/linux-firmware/-/compare/20260519...20260622
+---
+ pkgs/by-name/li/linux-firmware/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/linux-firmware/package.nix b/pkgs/by-name/li/linux-firmware/package.nix
+index f26f8e593019..6019480aed92 100644
+--- a/pkgs/by-name/li/linux-firmware/package.nix
++++ b/pkgs/by-name/li/linux-firmware/package.nix
+@@ -23,13 +23,13 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20260519";
++  version = "20260622";
+ 
+   src = fetchFromGitLab {
+     owner = "kernel-firmware";
+     repo = "linux-firmware";
+     tag = version;
+-    hash = "sha256-vyrnHNnyNko7m/fZ3fXgLvvasYyJ/pzs5be/Ele+6vY=";
++    hash = "sha256-nSoJhgI4hAxtNmnj5M6ticzuBSt9uNAYcmc1VR/yXxE=";
+   };
+ 
+   postUnpack = ''
