@@ -1,32 +1,36 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update treesitter org and org-nvim grammars to maintained fork
-Date: Mon, 22 Jun 2026 18:29:50 +0000
-Message-ID: <530059.rc3454573684@nixpkgs.nixlore.dev>
-In-Reply-To: <530059@nixpkgs.nixlore.dev>
-References: <530059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
+Date: Tue, 23 Jun 2026 01:59:56 +0000
+Message-ID: <530138.rc3456541148@nixpkgs.nixlore.dev>
+In-Reply-To: <530138.patch.731003ec4078@nixpkgs.nixlore.dev>
+References: <530138@nixpkgs.nixlore.dev> <530138.patch.731003ec4078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530059#discussion_r3454573684
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#discussion_r3456541148
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2234,6 +2234,7 @@ mapAliases {
->    transmission_4-qt = transmission_4-qt5; # Added 2026-06-05
->    travis = throw "'travis' has been removed because upstream has stopped maintaining it, and it contains dependencies with security vulnerabilities."; # Added 2026-02-14
->    treefmt2 = throw "'treefmt2' has been renamed to/replaced by 'treefmt'"; # Converted to throw 2025-10-27
-> +  tree-sitter-grammars.tree-sitter-org-nvim = throw "'tree-sitter-grammars.tree-sitter-org-nvim' has been renamed to/replaced by 'tree-sitter-grammars.tree-sitter-org'"; # Converted to throw 2026-06-18
+> diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ProtonDriveApps";
+> +    repo = "sdk";
+> +    tag = "cli/v${finalAttrs.version}";
 
-@aciceri Ah.. it looks like it didn't like what I did for the top-level aliases. Issue is I'm not exactly sure how I can implement this top-level alias without [completely rewriting the larger tree-sitter grammar declaration](https://github.com/NixOS/nixpkgs/blob/e8b7e0e6610dc36997b91bfd1a502326fe2f3383/pkgs/top-level/all-packages.nix#L5444) 😬 
-```
-       … while calling the 'abort' builtin
-         at /home/runner/work/nixpkgs/nixpkgs/nixpkgs/untrusted/pkgs/top-level/aliases.nix:214:38:
-          213|     n: alias:
-          214|     if builtins.hasAttr n super then abort "Alias ${n} is still in all-packages.nix" else alias;
-             |                                      ^
-          215|
+It looks to me like they completely broke the repo at tag 0.4.6... there's no code. [Browsing the tag](https://github.com/ProtonDriveApps/sdk/tree/cli/v0.4.6) currently shows only markdown files
 
-       error: evaluation aborted with the following error message: 'Alias tree-sitter-grammars is still in all-packages.nix'
+```console
+❯ git rev-parse cli/v0.4.6
+e16bd06162f11c5411f03f9252aed6456b268e28
 ```
+
+[Permalink](https://github.com/ProtonDriveApps/sdk/tree/e16bd06162f11c5411f03f9252aed6456b268e28) in case they mutate the tag or something.
+
+Compare with [`main`](https://github.com/ProtonDriveApps/sdk/tree/a3fc5e54984011da9f4b73ae63fd9701830842df) (again permalink), which has like... ya know... code.
