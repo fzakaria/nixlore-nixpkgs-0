@@ -1,51 +1,41 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xinit: make --with-xserver path configurable
-Date: Tue, 23 Jun 2026 00:06:05 +0000
-Message-ID: <534421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xinit: make --with-xserver path configurable
+Date: Tue, 23 Jun 2026 00:06:06 +0000
+Message-ID: <534421.patch.807cc2779258@nixpkgs.nixlore.dev>
+In-Reply-To: <534421@nixpkgs.nixlore.dev>
+References: <534421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534421/commits/807cc2779258a3d13be127f085bab97285603580
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-unfortunately my `nvidia` card will not perform adequately with 3d games under `wayland` so i am stuck with `xorg` on my htpc system :face_exhaling:
-
-for those running systems without `elogind` this PR enables traditional `setuid` operation with the `X` binary
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534421
-base-commit: ec2e31469a704695b8aeceacf22a183098e5f7d4
+ pkgs/by-name/xi/xinit/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/xi/xinit/package.nix b/pkgs/by-name/xi/xinit/package.nix
+index af3c4a7ccdb3..4e191c5328d2 100644
+--- a/pkgs/by-name/xi/xinit/package.nix
++++ b/pkgs/by-name/xi/xinit/package.nix
+@@ -12,6 +12,9 @@
+   xauth,
+   xorg-server,
+   nix-update-script,
++
++  # path to the X server binary to use - override for setuid, for example: "/run/wrappers/bin/X"
++  xserverPath ? "${xorg-server.out}/bin/X",
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xinit";
+@@ -53,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   configureFlags = [
+-    "--with-xserver=${xorg-server.out}/bin/X"
++    "--with-xserver=${xserverPath}"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "--with-launchd=yes"
