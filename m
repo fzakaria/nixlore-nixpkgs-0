@@ -1,40 +1,27 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-ucm-conf-asahi: 8 -> 9
-Date: Tue, 23 Jun 2026 08:55:12 +0000
-Message-ID: <534522.patch.779c8b826c58@nixpkgs.nixlore.dev>
-In-Reply-To: <534522@nixpkgs.nixlore.dev>
-References: <534522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: add systemd credential support
+Date: Tue, 23 Jun 2026 08:56:04 +0000
+Message-ID: <534307.rc3458356130@nixpkgs.nixlore.dev>
+In-Reply-To: <534307.patch.77e9387bcc48@nixpkgs.nixlore.dev>
+References: <534307@nixpkgs.nixlore.dev> <534307.patch.77e9387bcc48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534522/commits/779c8b826c58c129ed18e28dfc5a05bc7040f8ea
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534307#discussion_r3458356130
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/AsahiLinux/alsa-ucm-conf-asahi/releases/tag/v9
-Diff: https://github.com/AsahiLinux/alsa-ucm-conf-asahi/compare/v8...v9
----
- pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -373,5 +375,20 @@ in
+> [...]
+> +    };
+> +
+> +    systemd.services.systemd-tmpfiles-resetup = {
+> +      serviceConfig.ImportCredential = [ "org.nixos.nix.settings" ];
+> +    };
+> +
+> +    systemd.tmpfiles.settings."nix-provision"."/etc/nix/provision.conf"."f^" = {
+> +      user = "root";
 
-diff --git a/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
-index ba4df31df4ea..f52781a1dbe2 100644
---- a/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
-+++ b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
-@@ -9,13 +9,13 @@
- let
-   alsa-ucm-conf-asahi = stdenvNoCC.mkDerivation (finalAttrs: {
-     pname = "alsa-ucm-conf-asahi";
--    version = "8";
-+    version = "9";
- 
-     src = fetchFromGitHub {
-       owner = "AsahiLinux";
-       repo = "alsa-ucm-conf-asahi";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-FPrAzscc1ICSCQSqULaGLqG4UCq8GZU9XLV7TUSBBRM=";
-+      hash = "sha256-F+NiEP4EKLUVV2oHSVY+fkXlzXcLyywNOolUy9DO8sI=";
-     };
- 
-     installPhase = ''
+0444? Or not owned by root but the nix-daemon user? (if not root)
