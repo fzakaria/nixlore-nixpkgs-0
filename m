@@ -1,24 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-docs{,-frontend,-collaboration-server}: 5.2.1 -> 5.3.0
-Date: Tue, 23 Jun 2026 15:36:21 +0000
-Message-ID: <534566.c4780833151@nixpkgs.nixlore.dev>
-In-Reply-To: <534566@nixpkgs.nixlore.dev>
-References: <534566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jitsi-meet: make excalidraw and secureDomain usable independently of each other
+Date: Tue, 23 Jun 2026 15:37:38 +0000
+Message-ID: <534624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534566#issuecomment-4780833151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534624
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-26.05`, triggered by a label in #464111.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-534566-to-release-26.05 origin/release-26.05
-cd .worktree/backport-534566-to-release-26.05
-git switch --create backport-534566-to-release-26.05
-git cherry-pick -x 445965aad65566e65a45d269ddd115044450cc36
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534624
+base-commit: 647b7bfce7dc8fedf076dfe4a5b7b6b8ac4a246d
