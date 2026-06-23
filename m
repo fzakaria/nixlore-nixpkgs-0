@@ -1,17 +1,15 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tuwunel: added environmentFile option
-Date: Tue, 23 Jun 2026 11:30:29 +0000
-Message-ID: <521402.r4552768727@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 11:36:13 +0000
+Message-ID: <521402.merged.1782214573@nixpkgs.nixlore.dev>
 In-Reply-To: <521402@nixpkgs.nixlore.dev>
 References: <521402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402#pullrequestreview-4552768727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521402
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Merged into master as 43f5df88ab98735e4c7b58a8cb30ed09ced0f244.
