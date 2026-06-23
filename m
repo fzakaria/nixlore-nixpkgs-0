@@ -1,61 +1,31 @@
-From: "sgiath" <sgiath@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_factorio-experimental_2.0.76_=E2=86=92_2.1.7?=
-Date: Tue, 23 Jun 2026 17:06:58 +0000
-Message-ID: <534662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
+Date: Tue, 23 Jun 2026 17:07:02 +0000
+Message-ID: <534652.rc3461547300@nixpkgs.nixlore.dev>
+In-Reply-To: <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
+References: <534652@nixpkgs.nixlore.dev> <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534662
-X-GitHub-Login: sgiath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r3461547300
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/ci/github-script/stale-conflict.js b/ci/github-script/stale-conflict.js
+> @@ -0,0 +1,143 @@
+> [...]
+> +  if (typeof item.draft === 'boolean') return item.draft
+> +
+> +  const last = [...events]
+> +    .filter(({ event }) =>
+> +      ['convert_to_draft', 'ready_for_review'].includes(event),
+> +    )
+> +    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+> +    .at(-1)
 
-- Unstable (26.11)
+Q: why are we using event history here, instead of just reading current state?
 
-### Package name
+Is this fallback logic and `return item.draft` is the usual codepath?
 
-factorio-experimental
-
-### Upstream version
-
-2.1.7
-
-### Nixpkgs version
-
-2.0.76
-
-### Changelog
-
-https://factorio.com/download/experimental
-
-### Additional context
-
-Also `factorio-space-age-experimental` and `factorio-headless-experimental` should be updated
-
-### Notify maintainers
-
-@Baughn @priegger @lukegb 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/534662
+Why not fall back to getting a PR payload from the "get PR by id" or "get PR by number" endpoints? Or a graphql request?
