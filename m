@@ -1,29 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 149.0.4022.69 -> 149.0.4022.80
-Date: Tue, 23 Jun 2026 19:59:44 +0000
-Message-ID: <534710.c4782963189@nixpkgs.nixlore.dev>
-In-Reply-To: <534710@nixpkgs.nixlore.dev>
-References: <534710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 3.4.2 -> 3.5.0
+Date: Tue, 23 Jun 2026 19:59:57 +0000
+Message-ID: <534669.c4782964710@nixpkgs.nixlore.dev>
+In-Reply-To: <534669@nixpkgs.nixlore.dev>
+References: <534669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534710#issuecomment-4782963189
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534669#issuecomment-4782964710
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Daholli wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Daholli is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+I don't have my Darwin machine with me on vacation so I'll leave this PR up for a bit and see if anyone wants to confirm things build on Darwin. Otherwise, it's good to go.
