@@ -1,20 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mealie: 3.16.0 -> 3.19.3
-Date: Tue, 23 Jun 2026 15:07:31 +0000
-Message-ID: <529500.r4554540004@nixpkgs.nixlore.dev>
-In-Reply-To: <529500@nixpkgs.nixlore.dev>
-References: <529500@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 16:00:53 +0000
+Message-ID: <529500.rc3461138215@nixpkgs.nixlore.dev>
+In-Reply-To: <529500.patch.6c1076f48007@nixpkgs.nixlore.dev>
+References: <529500@nixpkgs.nixlore.dev> <529500.patch.6c1076f48007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529500#pullrequestreview-4554540004
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529500#discussion_r3461138215
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
 
-Thanks for the update.
-Any special reason why you merged the frontend into the base package file ?
-
-Reviewed-by: litchipi <litchipi@users.noreply.github.com>
+Sorry, I should have caught this earlier, please use `finalAttrs.passthru.frontend` here, to make overrides easier.
