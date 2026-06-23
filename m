@@ -1,27 +1,27 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Tue, 23 Jun 2026 20:01:03 +0000
-Message-ID: <534609.rc3462580075@nixpkgs.nixlore.dev>
-In-Reply-To: <534609.rc3461671618@nixpkgs.nixlore.dev>
-References: <534609@nixpkgs.nixlore.dev> <534609.rc3461671618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] c3nav: init at 39c3; nixos/c3nav: init
+Date: Tue, 23 Jun 2026 20:03:34 +0000
+Message-ID: <534671.rc3462593400@nixpkgs.nixlore.dev>
+In-Reply-To: <534671.patch.ec0a0af8da38@nixpkgs.nixlore.dev>
+References: <534671@nixpkgs.nixlore.dev> <534671.patch.ec0a0af8da38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3462580075
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534671#discussion_r3462593400
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -146,14 +146,14 @@ optionalAttrs allowAliases aliases
+> diff --git a/pkgs/by-name/c3/c3nav/package.nix b/pkgs/by-name/c3/c3nav/package.nix
+> @@ -0,0 +1,130 @@
 > [...]
->                nativeBuildInputs = [ jq ];
-> -              value = toJSON value;
-> +              inherit value;
->                preferLocalBuild = true;
->                __structuredAttrs = true;
->              }
-> +            # if value is null, it won't be present in $NIX_ATTRS_JSON_FILE, but jq returns null in that case
-> +            # jsonNull test keeps this in check
+> +    hash = "sha256-OOF635TkCUYsBQyfvo3twnyV25O3eyqs6Nd1mgSF1rg=";
+> +  };
+> +
+> +  __structuredAttrs = true;
+> +
+> +  nativeBuildInputs = [
+> +    gettext
+> +    (pythonPackages.python.withPackages (_: dependencies))
 
-I like yours better, applied.
+What sort of contraption is this? And why are we pulling dependencies out into the let block?
