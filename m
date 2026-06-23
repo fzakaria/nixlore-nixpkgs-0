@@ -1,19 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] complexipy: init at 5.6.1
-Date: Tue, 23 Jun 2026 18:58:14 +0000
-Message-ID: <534673.rc3462199718@nixpkgs.nixlore.dev>
-In-Reply-To: <534673.patch.9392f894ee8f@nixpkgs.nixlore.dev>
-References: <534673@nixpkgs.nixlore.dev> <534673.patch.9392f894ee8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.13.2 -> 6.14.2
+Date: Tue, 23 Jun 2026 18:58:31 +0000
+Message-ID: <534697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534673#discussion_r3462199718
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/complexipy/default.nix b/pkgs/development/python-modules/complexipy/default.nix
+Bot-based backport to `release-25.11`, triggered by a label in #534423.
 
-```suggestion
-buildPythonPackage (finalAttrs: {
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534697
+base-commit: c2122ddfa40d6a1e3f6d70dc450785cad626ccfe
