@@ -1,29 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
-Date: Tue, 23 Jun 2026 20:55:11 +0000
-Message-ID: <533961.c4783388950@nixpkgs.nixlore.dev>
-In-Reply-To: <533961@nixpkgs.nixlore.dev>
-References: <533961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salmon: 1.11.4 -> 1.12.1
+Date: Tue, 23 Jun 2026 21:20:52 +0000
+Message-ID: <533707.c4783568577@nixpkgs.nixlore.dev>
+In-Reply-To: <533707@nixpkgs.nixlore.dev>
+References: <533707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4783388950
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533707#issuecomment-4783568577
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yvesf wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: yvesf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: yvesf is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 533707`
+Commit: [`e03a013c18b162c708539252481d905dc314f4c4`](https://github.com/NixOS/nixpkgs/commit/e03a013c18b162c708539252481d905dc314f4c4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e03a013c18b162c708539252481d905dc314f4c4..pull/533707/head))
+Merge: [`d5548c66d21fe8c9a74f456938aec39f8cd0814d`](https://github.com/NixOS/nixpkgs/commit/d5548c66d21fe8c9a74f456938aec39f8cd0814d)
+
+Logs: https://github.com/Kupac/nixpkgs-review-gha/actions/runs/28056819355
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- salmon
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- salmon
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- salmon
