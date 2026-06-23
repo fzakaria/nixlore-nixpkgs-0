@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-runner: 12.11.1 -> 12.12.0
-Date: Tue, 23 Jun 2026 05:49:32 +0000
-Message-ID: <534480.patch.e3ab9881f790@nixpkgs.nixlore.dev>
-In-Reply-To: <534480@nixpkgs.nixlore.dev>
-References: <534480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
+Date: Tue, 23 Jun 2026 05:56:01 +0000
+Message-ID: <534207.c4776125011@nixpkgs.nixlore.dev>
+In-Reply-To: <534207@nixpkgs.nixlore.dev>
+References: <534207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534480/commits/e3ab9881f790b41f2f787e1d57e7c4bbba61faac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#issuecomment-4776125011
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-runner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> FWIW, I do not use this package. In general, I avoid using vibe-coded things when possible.
 
-diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 8c556a48dfc8..f794cf8ffc35 100644
---- a/pkgs/by-name/fo/forgejo-runner/package.nix
-+++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -55,14 +55,14 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "forgejo-runner";
--  version = "12.11.1";
-+  version = "12.12.0";
- 
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Qc43zWDDCjL8RW9Q30H4N5VRSFT3LR4Pt8/P0NcMacU=";
-+    hash = "sha256-6czLxFgjcrBepoFN4iYDUt8uBkhfC8qx4yqmcfQ8FAg=";
-   };
- 
-   vendorHash = "sha256-du7fXehcxZ70Lsr5VCkz646G0Us/XwM4Sl98HXimoao=";
+That's a valid concern.  I wonder if that nature is something that should be exposed somehow by the nixpkgs system, so that users can opt-out of known vibe-coded packages (similar to the non-free dimension).  OTOH, one could expect that many upstream projects may accept AI-generated contributions, so this would become a losing proposition over time, if not outright impractical to implement.
