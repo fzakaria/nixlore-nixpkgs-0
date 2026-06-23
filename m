@@ -1,15 +1,29 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Tue, 23 Jun 2026 15:25:16 +0000
-Message-ID: <533958.c4780735056@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftpd: 2.15 -> 2.16
+Date: Tue, 23 Jun 2026 15:42:14 +0000
+Message-ID: <533906.c4780886018@nixpkgs.nixlore.dev>
+In-Reply-To: <533906@nixpkgs.nixlore.dev>
+References: <533906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4780735056
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533906#issuecomment-4780886018
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the bottom of that it should show immediate parents, if Glog only has 1 parent(opencv probably) then that's bad news the closure is clean and points directly to some environment/runtime issue with how things are set on your system. I can guess for days at what it could be but unfortunately the best advice I can give you for this kind of thing is use the flatpak, and my wild shot in the dark on a solution for the system package comes back to Nvidia(Obviously I don't know for sure).
+@vifino wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: vifino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vifino is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
