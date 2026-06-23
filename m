@@ -1,18 +1,15 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/oo7-service: init
-Date: Tue, 23 Jun 2026 07:18:24 +0000
-Message-ID: <526624.r4550883918@nixpkgs.nixlore.dev>
-In-Reply-To: <526624@nixpkgs.nixlore.dev>
-References: <526624@nixpkgs.nixlore.dev>
+Subject: Re: openjdk: segfault in ObjectSynchronizer::inflate
+Date: Tue, 23 Jun 2026 10:56:45 +0000
+Message-ID: <526834.closed.1782212205@nixpkgs.nixlore.dev>
+In-Reply-To: <526834@nixpkgs.nixlore.dev>
+References: <526834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#pullrequestreview-4550883918
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526834
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks solid overall, I'll do a test build of the package later.
-There is also some issues picked up by the vet action that need addressing in the package.
-
-Just one tiny nitpick.
+Closed.
