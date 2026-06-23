@@ -1,49 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python314Packages.chalice: allow on 3.14
-Date: Tue, 23 Jun 2026 11:44:55 +0000
-Message-ID: <534560.patch.042fe921f5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gnupatch: enable strictDeps
+Date: Tue, 23 Jun 2026 11:44:56 +0000
+Message-ID: <534560.patch.c1b74a6831fe@nixpkgs.nixlore.dev>
 In-Reply-To: <534560@nixpkgs.nixlore.dev>
 References: <534560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/042fe921f5eb501460a87295349036a09edab9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/c1b74a6831fe46c9a52e3265e7c328c5f61e9d5f
 X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already possible since the 1.33.0 update.
-https://redirect.github.com/aws/chalice/commit/bf4dce655ad97784ea09fb19484465fcf08c847d
----
- pkgs/development/python-modules/chalice/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+part of <https://github.com/NixOS/nixpkgs/issues/178468>.
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index dab8b5c075fb..c6aa4b4035a2 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonAtLeast,
+the output is bit-for-bit identical before and after this change
+(tested both x86_64-linux `pkgs.gnupatch` and `pkgsMusl.gnupatch`).
+---
+ pkgs/tools/text/gnupatch/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
+index 99a801c4cc8e..68ebbedfbc23 100644
+--- a/pkgs/tools/text/gnupatch/default.nix
++++ b/pkgs/tools/text/gnupatch/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = stdenv.hostPlatform.libc != "musl";
+   nativeCheckInputs = [ ed ];
  
-   # build-system
-   setuptools,
-@@ -28,8 +27,6 @@ buildPythonPackage (finalAttrs: {
-   version = "1.33.0";
-   pyproject = true;
- 
--  disabled = pythonAtLeast "3.14";
--
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "chalice";
-@@ -78,7 +75,6 @@ buildPythonPackage (finalAttrs: {
-     "test_can_import_env_vars"
-     "test_stack_trace_printed_on_error"
-     # Don't build
--    "test_can_generate_pipeline_for_all"
-     "test_build_wheel"
-     # Tests require dist
-     "test_setup_tar_gz_hyphens_in_name"
++  strictDeps = true;
++
+   meta = {
+     description = "GNU Patch, a program to apply differences to files";
+     mainProgram = "patch";
