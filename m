@@ -1,27 +1,29 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Tue, 23 Jun 2026 19:59:36 +0000
-Message-ID: <534609.rc3462572649@nixpkgs.nixlore.dev>
-In-Reply-To: <534609.rc3460702883@nixpkgs.nixlore.dev>
-References: <534609@nixpkgs.nixlore.dev> <534609.rc3460702883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 149.0.4022.69 -> 149.0.4022.80
+Date: Tue, 23 Jun 2026 19:59:43 +0000
+Message-ID: <534708.c4782963072@nixpkgs.nixlore.dev>
+In-Reply-To: <534708@nixpkgs.nixlore.dev>
+References: <534708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3462572649
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534708#issuecomment-4782963072
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -146,14 +146,12 @@ optionalAttrs allowAliases aliases
-> [...]
->                preferLocalBuild = true;
->                __structuredAttrs = true;
->              }
->              ''
-> -              valuePath="$TMPDIR/value"
-> -              printf "%s" "$value" > "$valuePath"
-> -              jq . "$valuePath" > $out
-> +              jq .value "$NIX_ATTRS_JSON_FILE" > $out
+@Daholli wants to merge this PR.
 
-If it worth a comment in PR, it worth a comment in code ;)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Daholli is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Daholli is a maintainer of all touched packages on the release-25.11 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-25.11) for merge (#306934)
