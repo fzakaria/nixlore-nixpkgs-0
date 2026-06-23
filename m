@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyyardian: 1.4.0 -> 1.4.1
-Date: Tue, 23 Jun 2026 00:21:37 +0000
-Message-ID: <534235.merged.1782174097@nixpkgs.nixlore.dev>
-In-Reply-To: <534235@nixpkgs.nixlore.dev>
-References: <534235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-25.11] jq: 1.8.1 -> 1.8.2
+Date: Tue, 23 Jun 2026 00:23:07 +0000
+Message-ID: <534086.merged.1782174187@nixpkgs.nixlore.dev>
+In-Reply-To: <534086@nixpkgs.nixlore.dev>
+References: <534086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534086
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98c2e429026d718a9544ec208eb270c520b81678.
+Merged into staging-25.11 as 6e7c13199a0708f8420fb8305a32c439aa611557.
