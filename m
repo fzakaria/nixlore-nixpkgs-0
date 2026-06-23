@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yt-dlp: fix riscv64-linux build
-Date: Tue, 23 Jun 2026 13:42:06 +0000
-Message-ID: <533657.rc3460210744@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 13:42:37 +0000
+Message-ID: <533657.rc3460214831@nixpkgs.nixlore.dev>
 In-Reply-To: <533657.rc3447547832@nixpkgs.nixlore.dev>
 References: <533657@nixpkgs.nixlore.dev> <533657.rc3447547832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533657#discussion_r3460210744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533657#discussion_r3460214831
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    withSecretStorage ? !stdenvNoCC.hostPlatform.isDarwin,
 > +  buildManpage ? !stdenvNoCC.buildPlatform.isRiscV64,
 
-That suggestion won't work, since pandoc can also be cross compiled and thus has `lib.platforms.all`. Correct is to do the following
-
-```suggestion
-  buildManpage ? buildPackages.pandoc.compiler.bootstrapAvailable,
-```
+c.f. https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20bootstrapAvailable&type=code
