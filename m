@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prl-tools: 26.3.3-57507 -> 26.4.0-57513
-Date: Tue, 23 Jun 2026 07:50:51 +0000
-Message-ID: <534445.merged.1782201051@nixpkgs.nixlore.dev>
-In-Reply-To: <534445@nixpkgs.nixlore.dev>
-References: <534445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kubevirt: 1.8.2 -> 1.8.4
+Date: Tue, 23 Jun 2026 07:51:41 +0000
+Message-ID: <534508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534508
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbc1a4e726513b5a00a138fa011fdba239de136.
+Bot-based backport to `release-26.05`, triggered by a label in #527721.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534508
+base-commit: e92c358358c8bf52b9c5c4ec0e381ef4c9158c74
