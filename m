@@ -1,31 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdup: 1.1.15 -> 1.1.16-unstable-2024-03-05
-Date: Tue, 23 Jun 2026 08:20:59 +0000
-Message-ID: <534126.rc3458134960@nixpkgs.nixlore.dev>
-In-Reply-To: <534126.patch.3d3d66646cb2@nixpkgs.nixlore.dev>
-References: <534126@nixpkgs.nixlore.dev> <534126.patch.3d3d66646cb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.charon: 2026.06.14 -> 2026.06.22
+Date: Tue, 23 Jun 2026 08:21:06 +0000
+Message-ID: <534471.merged.1782202866@nixpkgs.nixlore.dev>
+In-Reply-To: <534471@nixpkgs.nixlore.dev>
+References: <534471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#discussion_r3458134960
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534471
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rd/rdup/package.nix b/pkgs/by-name/rd/rdup/package.nix
-> @@ -5,29 +5,38 @@
-> [...]
-> +
->    buildInputs = [
->      glib
-> -    pcre
-> +    pcre2
->    ];
->  
-> +  installFlags = [ "INSTALL=${coreutils}/bin/install" ];
-
-A little bit more robust.
-
-```suggestion
-  installFlags = [ "INSTALL=${lib.getExe' coreutils "install"}" ];
-```
+Merged into master as 74596aa065b8a0a8453707acfa3bc7932e9ecd77.
