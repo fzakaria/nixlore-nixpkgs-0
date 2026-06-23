@@ -1,41 +1,48 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/systemd-repart: fix factory-reset test for systemd 261
-Date: Tue, 23 Jun 2026 12:30:11 +0000
-Message-ID: <534571.patch.f99d235cb356@nixpkgs.nixlore.dev>
-In-Reply-To: <534571@nixpkgs.nixlore.dev>
-References: <534571@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] ruff: 0.15.17 -> 0.15.18
+Date: Tue, 23 Jun 2026 12:30:12 +0000
+Message-ID: <534570.patch.494b92013764@nixpkgs.nixlore.dev>
+In-Reply-To: <534570@nixpkgs.nixlore.dev>
+References: <534570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534571/commits/f99d235cb3567241c22c064201b1b910acd62006
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534570/commits/494b92013764b1e576cdcc4231c31140c949adc6
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 261, this will break, adding an additional ordering will make the
-test more likely to succeed. However, it is still fundamentally flakey
-and ultimately kind of broken upstream.
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.15.18
+Diff: https://github.com/astral-sh/ruff/compare/0.15.17...0.15.18
 ---
- nixos/tests/systemd-repart.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
-index a991709a5c66..ebc487a8c1bc 100644
---- a/nixos/tests/systemd-repart.nix
-+++ b/nixos/tests/systemd-repart.nix
-@@ -303,10 +303,14 @@ in
-             systemd = {
-               enable = true;
-               # avoids reaching cryptsetup.target before recreation of the
--              # "state" volume completed, during the factory reset
-+              # "state" volume completed, during the factory reset and tries to
-+              # ensure that devices are retriggered before trying to work with them.
-               services.systemd-repart.before = [
-                 "systemd-cryptsetup@state.service"
-               ];
-+              services.systemd-factory-reset-complete.before = [
-+                "systemd-cryptsetup@state.service"
-+              ];
-               repart = {
-                 enable = true;
-                 extraArgs = [
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index 8aa8f51b8273..ca5d02475508 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.15.17";
++  version = "0.15.18";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-+UsKRBe+lp/LdsmK/W11wCt2RypEryA5eBPb01OKCJw=";
++    hash = "sha256-DH00tENXdCdNcGPXPGzZsU3RVYQ0VBe1QLvbgEg/G6k=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-y1sKf+KXya/K+WUiIE357U6DXh/d+AQgj0SQIi1gpUw=";
++  cargoHash = "sha256-RmK14NMPbhoRVLwIF5GXdGQg2AnMH20JGx7XF4HO+wY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
