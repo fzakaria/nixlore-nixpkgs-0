@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmalloc: 0.7.4 -> 0.7.5
-Date: Tue, 23 Jun 2026 04:07:54 +0000
-Message-ID: <534441.merged.1782187674@nixpkgs.nixlore.dev>
-In-Reply-To: <534441@nixpkgs.nixlore.dev>
-References: <534441@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] snmalloc: 0.7.4 -> 0.7.5
+Date: Tue, 23 Jun 2026 04:08:42 +0000
+Message-ID: <534462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534441
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e09bc1f90dd4980521ff922d10d712ceb8a5a86.
+Bot-based backport to `release-26.05`, triggered by a label in #534441.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534462
+base-commit: 9a54db6898b38a6beded82ce6890b46a0a517d72
