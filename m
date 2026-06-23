@@ -1,23 +1,19 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Mon, 22 Jun 2026 23:58:52 +0000
-Message-ID: <533958.c4774230055@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.19.1 -> 1.21.0
+Date: Tue, 23 Jun 2026 00:16:10 +0000
+Message-ID: <533636.r4549021398@nixpkgs.nixlore.dev>
+In-Reply-To: <533636@nixpkgs.nixlore.dev>
+References: <533636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4774230055
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533636#pullrequestreview-4549021398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, I found the Fatal Error on Nvidia Graphics driver against x11 symbols, and I see the malloc family of symbols that were removed in glibc 2.34, I would recommend updating your graphics driver since it is still trying to link them.
+Approved.
 
-``` 
-      9196:	/nix/store/rfacrwa133a0xibh0qig0lrva3n51bhz-nvidia-x11-595.71.05/lib/libnvidia-eglcore.so.595.71.05: error: symbol lookup error: undefined symbol: ErrorF (fatal)
-      9196:	/nix/store/rfacrwa133a0xibh0qig0lrva3n51bhz-nvidia-x11-595.71.05/lib/libnvidia-eglcore.so.595.71.05: error: symbol lookup error: undefined symbol: __malloc_hook (fatal)
-      9196:	/nix/store/rfacrwa133a0xibh0qig0lrva3n51bhz-nvidia-x11-595.71.05/lib/libnvidia-eglcore.so.595.71.05: error: symbol lookup error: undefined symbol: __realloc_hook (fatal)
-      9196:	/nix/store/rfacrwa133a0xibh0qig0lrva3n51bhz-nvidia-x11-595.71.05/lib/libnvidia-eglcore.so.595.71.05: error: symbol lookup error: undefined symbol: __free_hook (fatal)
-      9196:	/nix/store/rfacrwa133a0xibh0qig0lrva3n51bhz-nvidia-x11-595.71.05/lib/libnvidia-eglcore.so.595.71.05: error: symbol lookup error: undefined symbol: __memalign_hook (fatal)
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
