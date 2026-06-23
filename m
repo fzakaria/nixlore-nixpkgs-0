@@ -1,27 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] katvan: init at 0.12.1
-Date: Tue, 23 Jun 2026 16:07:53 +0000
-Message-ID: <534314.rc3461184834@nixpkgs.nixlore.dev>
-In-Reply-To: <534314.rc3460849666@nixpkgs.nixlore.dev>
-References: <534314@nixpkgs.nixlore.dev> <534314.rc3460849666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.xarray: add pytest-xdist to speed up tests by 2x
+Date: Tue, 23 Jun 2026 16:09:25 +0000
+Message-ID: <534526.rc3461194468@nixpkgs.nixlore.dev>
+In-Reply-To: <534526.patch.0515e4e0f144@nixpkgs.nixlore.dev>
+References: <534526@nixpkgs.nixlore.dev> <534526.patch.0515e4e0f144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534314#discussion_r3461184834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534526#discussion_r3461194468
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/katvan/package.nix b/pkgs/by-name/ka/katvan/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    repo = "katvan";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-WyPiRj/5So/1vjAytnXoldwYMG++tuLl0B0v31BeJxY=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoVendor {
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
-> +    src = "${finalAttrs.src}/typstdriver/rust";
+> diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+> @@ -98,8 +99,14 @@ buildPythonPackage (finalAttrs: {
+>        accel ++ io ++ etc ++ parallel ++ viz;
+>    };
+>  
+> +  preCheck = ''
+> +    # tests become flaky with to many cores
+> +    export NIX_BUILD_CORES=$((NIX_BUILD_CORES > 8 ? 8 : NIX_BUILD_CORES))
 
-Nice, thanks :).
+Looks good I guess, thanks.
