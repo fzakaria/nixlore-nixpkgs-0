@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.cli: performance refactors
-Date: Tue, 23 Jun 2026 14:00:42 +0000
-Message-ID: <534026.merged.1782223242@nixpkgs.nixlore.dev>
-In-Reply-To: <534026@nixpkgs.nixlore.dev>
-References: <534026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: 8.8.3 -> 8.8.4
+Date: Tue, 23 Jun 2026 19:44:12 +0000
+Message-ID: <533996.r4556590139@nixpkgs.nixlore.dev>
+In-Reply-To: <533996@nixpkgs.nixlore.dev>
+References: <533996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534026
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533996#pullrequestreview-4556590139
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dee7389683f485c2ad7b60b95011ac5b2fcf8c1f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
