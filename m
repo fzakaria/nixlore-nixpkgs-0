@@ -1,32 +1,43 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Tue, 23 Jun 2026 14:54:12 +0000
-Message-ID: <534609.rc3460702883@nixpkgs.nixlore.dev>
-In-Reply-To: <534609.patch.efdeeebcb912@nixpkgs.nixlore.dev>
-References: <534609@nixpkgs.nixlore.dev> <534609.patch.efdeeebcb912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Reapply "pkgs-lib/formats: Use .attrs.json directly for TOML"
+Date: Tue, 23 Jun 2026 14:55:31 +0000
+Message-ID: <534615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3460702883
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534615
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -146,14 +146,12 @@ optionalAttrs allowAliases aliases
-> [...]
->                preferLocalBuild = true;
->                __structuredAttrs = true;
->              }
->              ''
-> -              valuePath="$TMPDIR/value"
-> -              printf "%s" "$value" > "$valuePath"
-> -              jq . "$valuePath" > $out
-> +              jq .value "$NIX_ATTRS_JSON_FILE" > $out
+This reverts https://github.com/NixOS/nixpkgs/pull/530338 that reverted https://github.com/NixOS/nixpkgs/pull/528060 in haste since TOML cannot serialize null value anyway.
+Rearrange `json2x` to default to null if value is missing, making it produce the same error as before for null values.
 
-This is fine because `jq` implicitly treats missing properties as `null`:
-```shell
-$ jq .value <<<"{}"
-null
-```
-(and the new tests exercise this edge case)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534615
+base-commit: 045b3a984afc3f3874db17b52ac418714793a7a9
