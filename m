@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exoscale-cli: 1.93.0 -> 1.95.2
-Date: Tue, 23 Jun 2026 20:11:37 +0000
-Message-ID: <534715.closed.1782245497@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 20:11:39 +0000
+Message-ID: <534715.reopened.1782245499@nixpkgs.nixlore.dev>
 In-Reply-To: <534715@nixpkgs.nixlore.dev>
 References: <534715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
