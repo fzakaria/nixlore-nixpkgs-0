@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "zabenn" <zabenn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
-Date: Tue, 23 Jun 2026 17:00:02 +0000
-Message-ID: <533148.rc3461504380@nixpkgs.nixlore.dev>
-In-Reply-To: <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
-References: <533148@nixpkgs.nixlore.dev> <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 17:03:44 +0000
+Message-ID: <533148.rc3461527179@nixpkgs.nixlore.dev>
+In-Reply-To: <533148.rc3461504380@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev> <533148.rc3461504380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3461504380
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3461527179
+X-GitHub-Login: zabenn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  godotPackages_4_7 = mkGodotPackages "4.7";
 >    godotPackages_4 = godotPackages_4_6;
 
-After this is merged, we should follow up with a _separate_ PR to move this to _4_7.  I've marked this PR to backport, so we don't want to do it here.
-
-That way we get the new packages in 26.05, but the breaking changes (`godot_4`, `godot`) will stay in master.
+Yeah I noticed you did that for 4.6 so I copied that, but I appreciate you breaking down the explanation for me
