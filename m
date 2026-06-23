@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Speedup amf headers package build
-Date: Tue, 23 Jun 2026 11:49:48 +0000
-Message-ID: <534560.r4552897865@nixpkgs.nixlore.dev>
-In-Reply-To: <534560@nixpkgs.nixlore.dev>
-References: <534560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydocket: 0.21.1 -> 0.22.0
+Date: Tue, 23 Jun 2026 11:54:44 +0000
+Message-ID: <534556.merged.1782215684@nixpkgs.nixlore.dev>
+In-Reply-To: <534556@nixpkgs.nixlore.dev>
+References: <534556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560#pullrequestreview-4552897865
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534556
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 14265 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 2633cf202a713fd0434cb0aa1193ea5afd7e4e98.
