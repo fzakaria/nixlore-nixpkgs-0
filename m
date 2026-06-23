@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.3.11 -> 11.3.13
+Subject: Re: [PATCH 0/1] shopware-cli: 0.15.5 -> 0.15.10
 Date: Tue, 23 Jun 2026 18:17:46 +0000
-Message-ID: <534647.c4782171956@nixpkgs.nixlore.dev>
-In-Reply-To: <534647@nixpkgs.nixlore.dev>
-References: <534647@nixpkgs.nixlore.dev>
+Message-ID: <534680.c4782172068@nixpkgs.nixlore.dev>
+In-Reply-To: <534680@nixpkgs.nixlore.dev>
+References: <534680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534647#issuecomment-4782171956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534680#issuecomment-4782172068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OulipianSummer wants to merge this PR.
+@shyim wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -23,7 +23,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
-- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
+- :white_check_mark: shyim is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shyim is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
