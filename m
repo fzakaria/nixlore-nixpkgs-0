@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] firewalld-gui: fix firewall-{applet,config}
-Date: Tue, 23 Jun 2026 09:38:33 +0000
-Message-ID: <534534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firewalld-gui: fix firewall-{applet,config}
+Date: Tue, 23 Jun 2026 09:38:34 +0000
+Message-ID: <534534.patch.ca8d2bce2be3@nixpkgs.nixlore.dev>
+In-Reply-To: <534534@nixpkgs.nixlore.dev>
+References: <534534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534534/commits/ca8d2bce2be37074287da086349b6bbe4682f5a2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533173.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca5c018649d7ac20ed22c659c1672bafa33c7bc7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534534
-base-commit: e707ec4b20bbdcdc87e8566b61cf584e36eecc43
+ pkgs/by-name/fi/firewalld/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+index 0d7e5ea21f23..b768985444eb 100644
+--- a/pkgs/by-name/fi/firewalld/package.nix
++++ b/pkgs/by-name/fi/firewalld/package.nix
+@@ -80,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+     docbook_xml_dtd_42
+     docbook-xsl-nons
+     glib
++    gobject-introspection
+     intltool
+     libxml2
+     libxslt
+@@ -94,7 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     glib
+-    gobject-introspection
+     ipset
+     iptables
+     kmod
