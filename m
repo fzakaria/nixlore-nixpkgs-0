@@ -1,19 +1,21 @@
-From: "naomieow" <naomieow@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shiru: add darwin support
-Date: Tue, 23 Jun 2026 21:22:31 +0000
-Message-ID: <534728.r4557190863@nixpkgs.nixlore.dev>
-In-Reply-To: <534728@nixpkgs.nixlore.dev>
-References: <534728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "pkgs-lib/formats: Use .attrs.json directly for TOML"
+Date: Tue, 23 Jun 2026 21:22:48 +0000
+Message-ID: <534615.r4557192195@nixpkgs.nixlore.dev>
+In-Reply-To: <534615@nixpkgs.nixlore.dev>
+References: <534615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534728#pullrequestreview-4557190863
-X-GitHub-Login: naomieow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534615#pullrequestreview-4557192195
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm but I don't own a darwin device to test on
+My nixpkgs-review [run](https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/28055322077) is hung on a transient darwin build, but tests passed on linux.
 
-Reviewed-by: naomieow <naomieow@users.noreply.github.com>
+Everything SGTM.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
