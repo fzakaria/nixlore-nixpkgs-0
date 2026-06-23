@@ -1,26 +1,49 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "haansn08" <haansn08@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
-Date: Tue, 23 Jun 2026 20:26:44 +0000
-Message-ID: <534687.c4783168549@nixpkgs.nixlore.dev>
-In-Reply-To: <534687@nixpkgs.nixlore.dev>
-References: <534687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tikz-editor: init at 0.5.2
+Date: Tue, 23 Jun 2026 20:27:35 +0000
+Message-ID: <534729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#issuecomment-4783168549
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534729
+X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test:
-`nom build -f. pkgsCross.wasi32.tree-sitter-grammars`
+TikZ Editor is a WYSIWYG editor for TikZ diagrams in LaTeX: https://tikz.dev/editor/
 
-Outcome:
-Hot laptop :)
+## Things done
 
-162 build successes, 2 build failures. The suspects:
-* `tree-sitter-grammars.tree-sitter-gitcommit`
-* `tree-sitter-grammars.tree-sitter-norg`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Both failed with the error:
-`> ERROR: runPhase: tree-sitter wasm grammars only support C external scanners`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534729
+base-commit: 2f112eca9f98ff8cc15f0b7751db40753b8d58e9
