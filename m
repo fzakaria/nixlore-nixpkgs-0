@@ -1,22 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: fix riscv64-linux build
-Date: Tue, 23 Jun 2026 13:42:37 +0000
-Message-ID: <533657.rc3460214831@nixpkgs.nixlore.dev>
-In-Reply-To: <533657.rc3447547832@nixpkgs.nixlore.dev>
-References: <533657@nixpkgs.nixlore.dev> <533657.rc3447547832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tack: init at 1.0.0; init module
+Date: Tue, 23 Jun 2026 13:46:00 +0000
+Message-ID: <533815.rc3460241457@nixpkgs.nixlore.dev>
+In-Reply-To: <533815.rc3457948416@nixpkgs.nixlore.dev>
+References: <533815@nixpkgs.nixlore.dev> <533815.rc3457948416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533657#discussion_r3460214831
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815#discussion_r3460241457
+X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-> @@ -18,6 +18,7 @@
->    rtmpSupport ? true,
->    withAlias ? false, # Provides bin/youtube-dl for backcompat
->    withSecretStorage ? !stdenvNoCC.hostPlatform.isDarwin,
-> +  buildManpage ? !stdenvNoCC.buildPlatform.isRiscV64,
+> diff --git a/nixos/modules/programs/tack.nix b/nixos/modules/programs/tack.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    enable = lib.mkEnableOption "tack, flake-like toml nix pins";
+> +
+> +    package = lib.mkPackageOption pkgs "tack" { };
+> +
+> +    nixConfTokens = lib.mkEnableOption ''
+> +      tack reading `access-tokens` from nix.conf when comparing forge revisions.
+> +      off by default.
+> +    '';
 
-c.f. https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20bootstrapAvailable&type=code
+```
+nix-repl> ''
+        >   No.
+        > ''
+"No.\n"
+```
+But it will add another `"."` after that newline. Either way, best to not use an indented string here.
