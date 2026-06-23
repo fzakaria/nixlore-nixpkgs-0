@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.sciline: init at 25.11.1
-Date: Tue, 23 Jun 2026 03:04:59 +0000
-Message-ID: <534449.patch.ef2a7804a1ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.scippnexus: init at 26.1.1
+Date: Tue, 23 Jun 2026 03:05:00 +0000
+Message-ID: <534449.patch.06c60b8e0e21@nixpkgs.nixlore.dev>
 In-Reply-To: <534449@nixpkgs.nixlore.dev>
 References: <534449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534449/commits/ef2a7804a1ca56258f9f2917d4fb55857d20cbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534449/commits/06c60b8e0e2147ce6c28236e080802ac1e3be1c7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sciline/default.nix        | 70 +++++++++++++++++++
+ .../python-modules/scippnexus/default.nix     | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/sciline/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scippnexus/default.nix
 
-diff --git a/pkgs/development/python-modules/sciline/default.nix b/pkgs/development/python-modules/sciline/default.nix
+diff --git a/pkgs/development/python-modules/scippnexus/default.nix b/pkgs/development/python-modules/scippnexus/default.nix
 new file mode 100644
-index 000000000000..f9f58da4b938
+index 000000000000..449fd04b3490
 --- /dev/null
-+++ b/pkgs/development/python-modules/sciline/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/scippnexus/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,31 +34,25 @@ index 000000000000..f9f58da4b938
 +  setuptools-scm,
 +
 +  # dependencies
-+  cyclebane,
++  h5py,
++  scipp,
++  scipy,
 +
 +  # tests
 +  pytestCheckHook,
-+  pytest-randomly,
-+  rich,
-+  dask,
-+  graphviz,
-+  jsonschema,
-+  numpy,
-+  pandas,
-+  pydantic,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sciline";
-+  version = "25.11.1";
++  pname = "scippnexus";
++  version = "26.1.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "scipp";
-+    repo = "sciline";
++    repo = "scippnexus";
 +    tag = finalAttrs.version;
-+    hash = "sha256-BTdvPAeI7SWV8gNfXVC63YKghZOfJ9eFousOqycpTAw=";
++    hash = "sha256-sff/LZFoNOcmoVeQkuHZNGPZS9RMV8QrXIlmJiFJCeI=";
 +  };
 +
 +  build-system = [
@@ -67,43 +61,37 @@ index 000000000000..f9f58da4b938
 +  ];
 +
 +  dependencies = [
-+    cyclebane
++    h5py
++    scipp
++    scipy
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-randomly
-+    dask
-+    graphviz
-+    jsonschema
-+    numpy
-+    pandas
-+    pydantic
-+    rich
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sciline"
++    "scippnexus"
 +  ];
 +
 +  meta = {
-+    description = "Build scientific pipelines for your data";
-+    homepage = "https://scipp.github.io/sciline/";
-+    changelog = "https://github.com/scipp/sciline/releases/tag/${finalAttrs.src.tag}";
++    description = "H5py-like utility for NeXus files with seamless scipp integration";
++    homepage = "https://scipp.github.io/scippnexus/";
++    changelog = "https://github.com/scipp/scippnexus/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8555929304d9..ba5605e313da 100644
+index ba5605e313da..90272aca7ec7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17768,6 +17768,8 @@ self: super: with self; {
+@@ -17782,6 +17782,8 @@ self: super: with self; {
  
-   scikits-odes-sundials = callPackage ../development/python-modules/scikits-odes-sundials { };
+   scipp = callPackage ../development/python-modules/scipp { };
  
-+  sciline = callPackage ../development/python-modules/sciline { };
++  scippnexus = callPackage ../development/python-modules/scippnexus { };
 +
-   scim2-client = callPackage ../development/python-modules/scim2-client { };
+   scipy = callPackage ../development/python-modules/scipy { };
  
-   scim2-filter-parser = callPackage ../development/python-modules/scim2-filter-parser { };
+   scipy-stubs = callPackage ../development/python-modules/scipy-stubs { };
