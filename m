@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-pages-cli: 1.9.0 -> 1.10.0
-Date: Tue, 23 Jun 2026 22:48:23 +0000
-Message-ID: <534762.patch.1c7ed064df19@nixpkgs.nixlore.dev>
-In-Reply-To: <534762@nixpkgs.nixlore.dev>
-References: <534762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/system-path: don't link `/etc/xdg/` uncoditionally"
+Date: Tue, 23 Jun 2026 22:48:59 +0000
+Message-ID: <534752.r4557658657@nixpkgs.nixlore.dev>
+In-Reply-To: <534752@nixpkgs.nixlore.dev>
+References: <534752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534762/commits/1c7ed064df19fdeef8b13b90ae0132b41b92922c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534752#pullrequestreview-4557658657
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-pages-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/gi/git-pages-cli/package.nix b/pkgs/by-name/gi/git-pages-cli/package.nix
-index a4fb358e4ea8..98760b019b25 100644
---- a/pkgs/by-name/gi/git-pages-cli/package.nix
-+++ b/pkgs/by-name/gi/git-pages-cli/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-pages-cli";
--  version = "1.9.0";
-+  version = "1.10.0";
- 
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
-     owner = "git-pages";
-     repo = "git-pages-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-toqL/BUj3MDAqqD+94nLyw7QwU5jsUqThQVK0hJbU8Y=";
-+    hash = "sha256-GIZ6kdCd8BIBEZxBw4Srwnbbl3PtpS2IRyA+Hx5PbAc=";
-   };
- 
-   vendorHash = "sha256-SNLSkz38AgLfjpKaEYawBLdWznKWOz62bNzuaquk7Rs=";
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
