@@ -1,13 +1,13 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "MagicRB" <MagicRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
-Date: Tue, 23 Jun 2026 23:46:48 +0000
-Message-ID: <534687.rc3463621703@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 23:50:12 +0000
+Message-ID: <534687.rc3463635109@nixpkgs.nixlore.dev>
 In-Reply-To: <534687.rc3463554859@nixpkgs.nixlore.dev>
 References: <534687@nixpkgs.nixlore.dev> <534687.rc3463554859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#discussion_r3463621703
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#discussion_r3463635109
+X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +    ++ lib.optionals isWasi [
 
-I don't agree, and it's a needless style nitpick
+Exactly, its a suggestion, not a blocker. Take it or leave it, doesn't matter in the end.
