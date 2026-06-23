@@ -1,15 +1,29 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jack-client: init at 0.5.5
-Date: Tue, 23 Jun 2026 20:43:28 +0000
-Message-ID: <533115.c4783294313@nixpkgs.nixlore.dev>
-In-Reply-To: <533115@nixpkgs.nixlore.dev>
-References: <533115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
+Date: Tue, 23 Jun 2026 20:48:52 +0000
+Message-ID: <533376.rc3462845206@nixpkgs.nixlore.dev>
+In-Reply-To: <533376.rc3462474003@nixpkgs.nixlore.dev>
+References: <533376@nixpkgs.nixlore.dev> <533376.rc3462474003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533115#issuecomment-4783294313
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376#discussion_r3462845206
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patchance, that depends on it, is also set to `platforms = lib.platforms.linux;` so we are not limiting the platforms support for it because of this dependency.
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -309,6 +309,30 @@ let
+> [...]
+> +      }
+> +      // lib.updateManyAttrsByPath (map (
+> +        { attrPath, reason }:
+> +        {
+> +          path = attrPath;
+> +          update =
+> +            _:
+> +            abort "${lib.concatStringsSep "." attrPath} is disallowed from being used within Nixpkgs${
+
+There's a comment slightly above that explains why we can't use throws ;)
+
+> Not throws because those would be ignored by nix-env, which is what CI uses to evaluate everything
