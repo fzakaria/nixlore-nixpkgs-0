@@ -1,15 +1,31 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Tue, 23 Jun 2026 07:56:15 +0000
-Message-ID: <533958.c4776975601@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tack: init at 1.0.0; init module
+Date: Tue, 23 Jun 2026 08:21:28 +0000
+Message-ID: <533815.rc3458137696@nixpkgs.nixlore.dev>
+In-Reply-To: <533815.patch.de643f257ba6@nixpkgs.nixlore.dev>
+References: <533815@nixpkgs.nixlore.dev> <533815.patch.de643f257ba6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4776975601
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815#discussion_r3458137696
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, well, that's interesting. `gflags` is linked two ways, which, actually, looking back, I missed that gflag in the core dump. This means something from your closure/environment is leaking it in. You can use the Flatpak; it has its own environment. But if you want to see, you can do a `nix-tree /run/current-system`, press `/`, and search for `gflag` to see what it is being pulled from.
+> diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +in
+> +rustPlatform.buildRustPackage {
+> +  pname = "tack";
+> +  version = "1.0.0";
+> +  src = fetchFromGitHub {
+> +    owner = "manic-systems";
+> +    repo = "tack";
+> +    tag = "v1.0.0";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
+
+And add finalAtrrs at the top ofc.
