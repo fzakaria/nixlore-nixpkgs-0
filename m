@@ -1,66 +1,27 @@
-From: "kpbaks" <kristoffer.pbs@tuta.io>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgelink: init at 0.3.12
-Date: Tue, 23 Jun 2026 16:33:39 +0000
-Message-ID: <534643.patch.9267c8ec1cab@nixpkgs.nixlore.dev>
-In-Reply-To: <534643@nixpkgs.nixlore.dev>
-References: <534643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
+Date: Tue, 23 Jun 2026 16:34:31 +0000
+Message-ID: <534609.rc3461352220@nixpkgs.nixlore.dev>
+In-Reply-To: <534609.rc3460677528@nixpkgs.nixlore.dev>
+References: <534609@nixpkgs.nixlore.dev> <534609.rc3460677528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534643/commits/9267c8ec1cab44b10f178e5e7bbd64ec923c5d6d
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3461352220
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dpassen/forgelink
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -171,14 +169,15 @@ optionalAttrs allowAliases aliases
+> [...]
+>                __structuredAttrs = true;
+>              }
+>              ''
+> -              valuePath="$TMPDIR/value"
+> -              printf "%s" "$value" > "$valuePath"
+> -              json2yaml "$valuePath" "$out"
+> +              json2yaml ${
+> +                # keys with null values are ommitted from the JSON with structured attrs
 
-Assisted-by: nix-init
----
- pkgs/by-name/fo/forgelink/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/fo/forgelink/package.nix
-
-diff --git a/pkgs/by-name/fo/forgelink/package.nix b/pkgs/by-name/fo/forgelink/package.nix
-new file mode 100644
-index 000000000000..277c37529536
---- /dev/null
-+++ b/pkgs/by-name/fo/forgelink/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "forgelink";
-+  version = "0.3.12";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dpassen";
-+    repo = "forgelink";
-+    rev = "3470588d92d3b4d175d9fc8cf5f9a5106ee885ca";
-+    hash = "sha256-PFH7ie0TmXXhZm4zfgXZ43PHUqpJsbDSVOk/HBNyt4k=";
-+  };
-+
-+  cargoHash = "sha256-mU7fBheJNojA2Tcs7cA/lc7FwkYg6J9RChs7hYl3p0I=";
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "CLI for generating shareable URLs to files in hosted git repositories";
-+    homepage = "https://github.com/dpassen/forgelink";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "forgelink";
-+  };
-+})
+"null attribute" can be "attribute with null key" or "attribute with null value", I prefer to be specific. Will replace "keys" with "attributes" and fix the typo.
