@@ -1,15 +1,15 @@
-From: "screwys" <screwys@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: init at 0.7.8
-Date: Tue, 23 Jun 2026 20:44:52 +0000
-Message-ID: <534730.closed.1782247492@nixpkgs.nixlore.dev>
-In-Reply-To: <534730@nixpkgs.nixlore.dev>
-References: <534730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
+Date: Tue, 23 Jun 2026 20:44:55 +0000
+Message-ID: <534687.c4783309485@nixpkgs.nixlore.dev>
+In-Reply-To: <534687@nixpkgs.nixlore.dev>
+References: <534687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534730
-X-GitHub-Login: screwys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#issuecomment-4783309485
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Must've misread, as trying again I got a timeout as well.
