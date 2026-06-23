@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DazWorrall" <DazWorrall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ua-generator: 2.1.1 -> 2.1.2
-Date: Tue, 23 Jun 2026 16:22:36 +0000
-Message-ID: <534635.r4555160372@nixpkgs.nixlore.dev>
-In-Reply-To: <534635@nixpkgs.nixlore.dev>
-References: <534635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos/cloud-images: add configFile hooks
+Date: Tue, 23 Jun 2026 16:22:41 +0000
+Message-ID: <534637.c4781248416@nixpkgs.nixlore.dev>
+In-Reply-To: <534637@nixpkgs.nixlore.dev>
+References: <534637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534635#pullrequestreview-4555160372
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637#issuecomment-4781248416
+X-GitHub-Login: DazWorrall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+cc @arianvp you're listed as a maintainer of the aws code, I can't see a maintainer for azure but @phaer I think you have some overlap with both, ptal 🙏
