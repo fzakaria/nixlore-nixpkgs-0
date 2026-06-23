@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
-Date: Tue, 23 Jun 2026 19:58:48 +0000
-Message-ID: <534714.closed.1782244728@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 19:58:50 +0000
+Message-ID: <534714.reopened.1782244730@nixpkgs.nixlore.dev>
 In-Reply-To: <534714@nixpkgs.nixlore.dev>
 References: <534714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
