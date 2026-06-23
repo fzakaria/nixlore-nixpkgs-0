@@ -1,41 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyannote-audio: 4.0.4 -> 4.0.5
-Date: Tue, 23 Jun 2026 18:49:29 +0000
-Message-ID: <534695.patch.f8a03bd0a319@nixpkgs.nixlore.dev>
-In-Reply-To: <534695@nixpkgs.nixlore.dev>
-References: <534695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
+Date: Tue, 23 Jun 2026 18:50:26 +0000
+Message-ID: <534687.c4782428118@nixpkgs.nixlore.dev>
+In-Reply-To: <534687@nixpkgs.nixlore.dev>
+References: <534687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534695/commits/f8a03bd0a319ac4c871dc646aa19906bcb15e7da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#issuecomment-4782428118
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyannote-audio/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Hm, naming `pkgsCross` in a derivation is not very good TBH as that means another instance of Nixpkgs is evaluated, in this case the build->wasi32 package set. The ideal situation this would work would be that the end-user would write:
+```nix
+pkgsCross.wasi32.tree-sitter.tree-sitter-nix
+```
+and the normal builder is parameterized based upon the stdenv that is used, not needing an option or new builder to work. Then Hydra and co. don't need to eval a new stdenv for the native package set. Then a few things could happen to make this easier:
 
-diff --git a/pkgs/development/python-modules/pyannote-audio/default.nix b/pkgs/development/python-modules/pyannote-audio/default.nix
-index 547e58cec1a4..28ea6c86ced6 100644
---- a/pkgs/development/python-modules/pyannote-audio/default.nix
-+++ b/pkgs/development/python-modules/pyannote-audio/default.nix
-@@ -44,15 +44,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyannote-audio";
--  version = "4.0.4";
-+  version = "4.0.5";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyannote";
-     repo = "pyannote-audio";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-mns5ooODnJBTfFlM4b0GOoWqeTeD2CEhMikby6WdIM4=";
-+    hash = "sha256-Wz4sJZhcc4KSwn6WeAZVDdOFL2Nc19BhoRovw8CwR38=";
-   };
- 
-   build-system = [
+1. Add the tree-sitter package to release-cross so it is built in Hydra
+2. Add a passthru helper that make it easier `neovim.withWasm()` that name pkgsCross, as evaling on the user's computer isn't that big of a deal.
