@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 0.9.31 -> 0.9.33
-Date: Tue, 23 Jun 2026 15:34:48 +0000
-Message-ID: <534617.r4554762168@nixpkgs.nixlore.dev>
-In-Reply-To: <534617@nixpkgs.nixlore.dev>
-References: <534617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasuite-docs{,-frontend,-collaboration-server}: 5.2.1 -> 5.3.0
+Date: Tue, 23 Jun 2026 15:35:06 +0000
+Message-ID: <534566.merged.1782228906@nixpkgs.nixlore.dev>
+In-Reply-To: <534566@nixpkgs.nixlore.dev>
+References: <534566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534617#pullrequestreview-4554762168
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534566
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 836fec28f2b32d2cf638f80791e788e720b7e98a.
