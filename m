@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supertuxkart-server: init at 1.5
-Date: Fri, 19 Jun 2026 21:41:28 +0000
-Message-ID: <494159.merged.1781905288@nixpkgs.nixlore.dev>
-In-Reply-To: <494159@nixpkgs.nixlore.dev>
-References: <494159@nixpkgs.nixlore.dev>
+Subject: Re: Security review team
+Date: Tue, 23 Jun 2026 13:44:19 +0000
+Message-ID: <494349.c4779875522@nixpkgs.nixlore.dev>
+In-Reply-To: <494349@nixpkgs.nixlore.dev>
+References: <494349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494159
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4779875522
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57cb66ec40594595c96ce47db212d5431c469490.
+Hey @leona-ya , welcome to the team and sorry for the delay :) Please check your Matrix account.
