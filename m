@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.blasthttp: init at 0.9.0, python3Packages.badsecrets: 0.13.47 -> 1.2.0
-Date: Tue, 23 Jun 2026 03:40:59 +0000
-Message-ID: <534422.c4775376116@nixpkgs.nixlore.dev>
-In-Reply-To: <534422@nixpkgs.nixlore.dev>
-References: <534422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ankama-launcher: 3.14.8 -> 3.14.14
+Date: Tue, 23 Jun 2026 03:46:26 +0000
+Message-ID: <534457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534422#issuecomment-4775376116
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #513107.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 534422`
-Commit: [`58d3a3af3a3d920cc99ff5269d299012ab124181`](https://github.com/NixOS/nixpkgs/commit/58d3a3af3a3d920cc99ff5269d299012ab124181) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58d3a3af3a3d920cc99ff5269d299012ab124181..pull/534422/head))
-Merge: [`aca3fc85e506c17dd6ab6c347aa88fd1032d4b1b`](https://github.com/NixOS/nixpkgs/commit/aca3fc85e506c17dd6ab6c347aa88fd1032d4b1b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28000162812/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-darwin` (sandbox = false)
-:x: 4 packages failed to build:
-
-- badsecrets (python313Packages.badsecrets)
-- python313Packages.blasthttp
-- python314Packages.badsecrets
-- python314Packages.blasthttp
-
----
-### `aarch64-darwin` (sandbox = false)
-:x: 4 packages failed to build:
-
-- badsecrets (python313Packages.badsecrets)
-- python313Packages.blasthttp
-- python314Packages.badsecrets
-- python314Packages.blasthttp
+GitHub: https://github.com/NixOS/nixpkgs/pull/534457
+base-commit: 9a54db6898b38a6beded82ce6890b46a0a517d72
