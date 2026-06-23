@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inscriptis: 2.7.1 -> 2.7.7
-Date: Tue, 23 Jun 2026 17:30:19 +0000
-Message-ID: <534675.patch.d4aa5619bf12@nixpkgs.nixlore.dev>
-In-Reply-To: <534675@nixpkgs.nixlore.dev>
-References: <534675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages.elixir_1_20: 1.20.1 -> 1.20.2
+Date: Tue, 23 Jun 2026 17:32:33 +0000
+Message-ID: <534640.c4781819506@nixpkgs.nixlore.dev>
+In-Reply-To: <534640@nixpkgs.nixlore.dev>
+References: <534640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534675/commits/d4aa5619bf129ac5e28b3e3282aa6d648229ec42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534640#issuecomment-4781819506
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inscriptis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/inscriptis/default.nix b/pkgs/development/python-modules/inscriptis/default.nix
-index 3fb1e747349c..ca57d1d7145e 100644
---- a/pkgs/development/python-modules/inscriptis/default.nix
-+++ b/pkgs/development/python-modules/inscriptis/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "inscriptis";
--  version = "2.7.1";
-+  version = "2.7.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "weblyzard";
-     repo = "inscriptis";
-     tag = version;
--    hash = "sha256-hNNPY2/SroVQnf04SJ/2yYorBgQJk6d0X616+w41Y1c=";
-+    hash = "sha256-a6WVgvMDX7A89dafJNuQM6Kh0XaE5ZuvDdDyHterJw8=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534640`
+Commit: `6d9595d031b2bd09c67c5edae5bf576cd19d0fec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- beam27Packages.elixir_1_20
+- beam28Packages.elixir_1_20
+- beam29Packages.elixir_1_20
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal29Packages.elixir_1_20
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- beam27Packages.elixir_1_20
+- beam28Packages.elixir_1_20
+- beam29Packages.elixir_1_20
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal29Packages.elixir_1_20
