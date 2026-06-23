@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/phosh: move out of x11
-Date: Mon, 22 Jun 2026 22:04:04 +0000
-Message-ID: <523022.c4773481555@nixpkgs.nixlore.dev>
-In-Reply-To: <523022@nixpkgs.nixlore.dev>
-References: <523022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cef-binary: 147.0.10 -> 149.0.5
+Date: Tue, 23 Jun 2026 19:25:36 +0000
+Message-ID: <522930.c4782702882@nixpkgs.nixlore.dev>
+In-Reply-To: <522930@nixpkgs.nixlore.dev>
+References: <522930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523022#issuecomment-4773481555
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522930#issuecomment-4782702882
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes a lot of sense to me, but shouldn't the changes also be noted in the release notes?
+> 149 breaks fetching Cinemeta metadata and TMDB thumbnails for stremio-linux-shell. Still figuring out why.
+
+https://github.com/NixOS/nixpkgs/pull/534711 will unblock this. stremio-linux-shell moved from CEF to webkitgtk in version 1.0.0-beta.14.
