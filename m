@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convertx: 0.17.0 -> 0.18.0
-Date: Tue, 23 Jun 2026 11:12:10 +0000
-Message-ID: <534056.merged.1782213130@nixpkgs.nixlore.dev>
-In-Reply-To: <534056@nixpkgs.nixlore.dev>
-References: <534056@nixpkgs.nixlore.dev>
+Subject: Re: Leaving the LLVM team
+Date: Tue, 23 Jun 2026 11:12:41 +0000
+Message-ID: <534547.c4778577564@nixpkgs.nixlore.dev>
+In-Reply-To: <534547@nixpkgs.nixlore.dev>
+References: <534547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534056
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534547#issuecomment-4778577564
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf45bef89d4acc04c8169bb6a7fc5ae9029b573.
+Thanks for all your contributions over the years! ❤️
