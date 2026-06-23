@@ -1,19 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-theme-admin: 2.0.4 -> 2.2.4
-Date: Tue, 23 Jun 2026 20:53:45 +0000
-Message-ID: <533627.c4783377905@nixpkgs.nixlore.dev>
-In-Reply-To: <533627@nixpkgs.nixlore.dev>
-References: <533627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
+Date: Tue, 23 Jun 2026 20:55:11 +0000
+Message-ID: <533961.c4783388950@nixpkgs.nixlore.dev>
+In-Reply-To: <533961@nixpkgs.nixlore.dev>
+References: <533961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533627#issuecomment-4783377905
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4783388950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So we should just delete it and regenerate it, instead of using the brittle script to rewrite the upstream lockfile?
-> 
-> Yeah, that's an approach, but it would change the dependency graph. I've updated `update.sh`, so we'll delete it before regenerating.
+@yvesf wants to merge this PR.
 
-How long are we expecting the lockfile issue to persist? Having to have a huge custom update script just to workaround the issue seems, wasteful..
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: yvesf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yvesf is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
