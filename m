@@ -1,15 +1,26 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/systemd: add many Varlink APIs since v260
-Date: Tue, 23 Jun 2026 12:44:29 +0000
-Message-ID: <533730.r4553332973@nixpkgs.nixlore.dev>
-In-Reply-To: <533730@nixpkgs.nixlore.dev>
-References: <533730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yt-dlp: fix riscv64-linux build
+Date: Tue, 23 Jun 2026 13:42:06 +0000
+Message-ID: <533657.rc3460210744@nixpkgs.nixlore.dev>
+In-Reply-To: <533657.rc3447547832@nixpkgs.nixlore.dev>
+References: <533657@nixpkgs.nixlore.dev> <533657.rc3447547832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533730#pullrequestreview-4553332973
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533657#discussion_r3460210744
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me minus the enable guards for repart.
+> diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
+> @@ -18,6 +18,7 @@
+>    rtmpSupport ? true,
+>    withAlias ? false, # Provides bin/youtube-dl for backcompat
+>    withSecretStorage ? !stdenvNoCC.hostPlatform.isDarwin,
+> +  buildManpage ? !stdenvNoCC.buildPlatform.isRiscV64,
+
+That suggestion won't work, since pandoc can also be cross compiled and thus has `lib.platforms.all`. Correct is to do the following
+
+```suggestion
+  buildManpage ? buildPackages.pandoc.compiler.bootstrapAvailable,
+```
