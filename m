@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.cyclebane: init at 24.10.0
-Date: Tue, 23 Jun 2026 03:04:58 +0000
-Message-ID: <534449.patch.ddf2884eb65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.sciline: init at 25.11.1
+Date: Tue, 23 Jun 2026 03:04:59 +0000
+Message-ID: <534449.patch.ef2a7804a1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <534449@nixpkgs.nixlore.dev>
 References: <534449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534449/commits/ddf2884eb65fb6c6cb630c8a7cbf70f3c176a664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534449/commits/ef2a7804a1ca56258f9f2917d4fb55857d20cbfd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cyclebane/default.nix      | 62 +++++++++++++++++++
+ .../python-modules/sciline/default.nix        | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/cyclebane/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sciline/default.nix
 
-diff --git a/pkgs/development/python-modules/cyclebane/default.nix b/pkgs/development/python-modules/cyclebane/default.nix
+diff --git a/pkgs/development/python-modules/sciline/default.nix b/pkgs/development/python-modules/sciline/default.nix
 new file mode 100644
-index 000000000000..89c70942dd27
+index 000000000000..f9f58da4b938
 --- /dev/null
-+++ b/pkgs/development/python-modules/cyclebane/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/sciline/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,27 +34,31 @@ index 000000000000..89c70942dd27
 +  setuptools-scm,
 +
 +  # dependencies
-+  networkx,
++  cyclebane,
 +
 +  # tests
 +  pytestCheckHook,
++  pytest-randomly,
++  rich,
++  dask,
++  graphviz,
++  jsonschema,
 +  numpy,
 +  pandas,
-+  scipp,
-+  xarray,
++  pydantic,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "cyclebane";
-+  version = "24.10.0";
++  pname = "sciline";
++  version = "25.11.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "scipp";
-+    repo = "cyclebane";
++    repo = "sciline";
 +    tag = finalAttrs.version;
-+    hash = "sha256-vD/Ajym37GdsJ7iMuhao1SgX+Pd7aapc3b2oujwcopk=";
++    hash = "sha256-BTdvPAeI7SWV8gNfXVC63YKghZOfJ9eFousOqycpTAw=";
 +  };
 +
 +  build-system = [
@@ -63,39 +67,43 @@ index 000000000000..89c70942dd27
 +  ];
 +
 +  dependencies = [
-+    networkx
-+  ];
-+
-+  pythonImportsCheck = [
-+    "cyclebane"
++    cyclebane
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    pytest-randomly
++    dask
++    graphviz
++    jsonschema
 +    numpy
 +    pandas
-+    scipp
-+    xarray
++    pydantic
++    rich
++  ];
++
++  pythonImportsCheck = [
++    "sciline"
 +  ];
 +
 +  meta = {
-+    description = "Transform directed acyclic graphs using map-reduce and groupby operations";
-+    homepage = "https://scipp.github.io/cyclebane/";
-+    changelog = "https://github.com/scipp/cyclebane/releases/tag/${finalAttrs.src.tag}";
++    description = "Build scientific pipelines for your data";
++    homepage = "https://scipp.github.io/sciline/";
++    changelog = "https://github.com/scipp/sciline/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc673c1173f9..8555929304d9 100644
+index 8555929304d9..ba5605e313da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3506,6 +3506,8 @@ self: super: with self; {
+@@ -17768,6 +17768,8 @@ self: super: with self; {
  
-   cybox = callPackage ../development/python-modules/cybox { };
+   scikits-odes-sundials = callPackage ../development/python-modules/scikits-odes-sundials { };
  
-+  cyclebane = callPackage ../development/python-modules/cyclebane { };
++  sciline = callPackage ../development/python-modules/sciline { };
 +
-   cycler = callPackage ../development/python-modules/cycler { };
+   scim2-client = callPackage ../development/python-modules/scim2-client { };
  
-   cyclonedds-python = callPackage ../development/python-modules/cyclonedds-python { };
+   scim2-filter-parser = callPackage ../development/python-modules/scim2-filter-parser { };
