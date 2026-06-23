@@ -1,19 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rdup: 1.1.15 -> 1.1.16-unstable-2024-03-05
-Date: Tue, 23 Jun 2026 08:22:27 +0000
-Message-ID: <534126.r4551343297@nixpkgs.nixlore.dev>
-In-Reply-To: <534126@nixpkgs.nixlore.dev>
-References: <534126@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 08:23:31 +0000
+Message-ID: <534126.rc3458149260@nixpkgs.nixlore.dev>
+In-Reply-To: <534126.rc3458134960@nixpkgs.nixlore.dev>
+References: <534126@nixpkgs.nixlore.dev> <534126.rc3458134960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#pullrequestreview-4551343297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#discussion_r3458149260
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rd/rdup/package.nix b/pkgs/by-name/rd/rdup/package.nix
+> @@ -5,29 +5,38 @@
+> [...]
+> +
+>    buildInputs = [
+>      glib
+> -    pcre
+> +    pcre2
+>    ];
+>  
+> +  installFlags = [ "INSTALL=${coreutils}/bin/install" ];
 
-LGTM, though the question is whether we want to continue maintaining this. I guess if it works, it works, for now, though!
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+On second thought, how come that autoconf doesn't detect install?
