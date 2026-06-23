@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Reapply "nixos/nixpkgs.config: make use of the module defined in config
-Date: Tue, 23 Jun 2026 15:32:44 +0000
-Message-ID: <523622.r4554740798@nixpkgs.nixlore.dev>
-In-Reply-To: <523622@nixpkgs.nixlore.dev>
-References: <523622@nixpkgs.nixlore.dev>
+Subject: Re: Setting `meta.problems` cause eval CI to fail!
+Date: Tue, 23 Jun 2026 18:55:38 +0000
+Message-ID: <523712.c4782469094@nixpkgs.nixlore.dev>
+In-Reply-To: <523712@nixpkgs.nixlore.dev>
+References: <523712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523622#pullrequestreview-4554740798
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523712#issuecomment-4782469094
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tested that most of the channel blocker that i could think off are still working with theese changes, but i don't feel confident of being the only reviewer on this as I'm the original Author of these changes.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+I was able to implement this in https://github.com/NixOS/nixpkgs/pull/533376 now without any drawbacks now! Ready for review :)
