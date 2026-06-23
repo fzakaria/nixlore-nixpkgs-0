@@ -1,46 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kopia-ui: 0.23.0 -> 0.23.1
-Date: Tue, 23 Jun 2026 05:13:32 +0000
-Message-ID: <534473.patch.309f240874f3@nixpkgs.nixlore.dev>
-In-Reply-To: <534473@nixpkgs.nixlore.dev>
-References: <534473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha-theme-user: 2.2.1 -> 2.3.1
+Date: Tue, 23 Jun 2026 05:21:46 +0000
+Message-ID: <534474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534473/commits/309f240874f3c4094ecf5067d98b303bf7c156b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kopia-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533633.
 
-diff --git a/pkgs/by-name/ko/kopia-ui/package.nix b/pkgs/by-name/ko/kopia-ui/package.nix
-index 68f8fe86a3dc..e32b5af7e61b 100644
---- a/pkgs/by-name/ko/kopia-ui/package.nix
-+++ b/pkgs/by-name/ko/kopia-ui/package.nix
-@@ -10,12 +10,12 @@
-   kopia,
- }:
- let
--  version = "0.23.0";
-+  version = "0.23.1";
-   src = fetchFromGitHub {
-     owner = "kopia";
-     repo = "kopia";
-     tag = "v${version}";
--    hash = "sha256-9xvgm+A8h2pAX3oHtiFSa2xNab5BDkEBEtXQZz3Fd5A=";
-+    hash = "sha256-yjeLV7N/U88oVdP4iJYgSM/QJLAMREaB/2jBcbTDWkA=";
-   };
- in
- buildNpmPackage {
-@@ -24,7 +24,7 @@ buildNpmPackage {
- 
-   sourceRoot = "${src.name}/app";
- 
--  npmDepsHash = "sha256-Ctp41vNZPVbycwIzWiTh+1ej3NpCf1WJCqnJsyoyxlc=";
-+  npmDepsHash = "sha256-yj5+qiLfy6CjAOXIzT9OMu860Pefwn+HuJNoBAizb/0=";
-   makeCacheWritable = true;
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534474
+base-commit: aebcfa3e576ac08abba4dcb5ecc19c83a57184dd
