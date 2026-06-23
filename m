@@ -1,10 +1,12 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forgelink: init at 0.3.12
-Date: Tue, 23 Jun 2026 16:33:38 +0000
-Message-ID: <534643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgelink: init at 0.3.12
+Date: Tue, 23 Jun 2026 16:33:39 +0000
+Message-ID: <534643.patch.9267c8ec1cab@nixpkgs.nixlore.dev>
+In-Reply-To: <534643@nixpkgs.nixlore.dev>
+References: <534643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534643/commits/9267c8ec1cab44b10f178e5e7bbd64ec923c5d6d
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,52 @@ Content-Transfer-Encoding: 8bit
 https://github.com/dpassen/forgelink
 
 Assisted-by: nix-init
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534643
-base-commit: c54c930641b1400d32ddf4a801934713b7975428
+ pkgs/by-name/fo/forgelink/package.nix | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/fo/forgelink/package.nix
+
+diff --git a/pkgs/by-name/fo/forgelink/package.nix b/pkgs/by-name/fo/forgelink/package.nix
+new file mode 100644
+index 000000000000..277c37529536
+--- /dev/null
++++ b/pkgs/by-name/fo/forgelink/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "forgelink";
++  version = "0.3.12";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "dpassen";
++    repo = "forgelink";
++    rev = "3470588d92d3b4d175d9fc8cf5f9a5106ee885ca";
++    hash = "sha256-PFH7ie0TmXXhZm4zfgXZ43PHUqpJsbDSVOk/HBNyt4k=";
++  };
++
++  cargoHash = "sha256-mU7fBheJNojA2Tcs7cA/lc7FwkYg6J9RChs7hYl3p0I=";
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI for generating shareable URLs to files in hosted git repositories";
++    homepage = "https://github.com/dpassen/forgelink";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "forgelink";
++  };
++})
