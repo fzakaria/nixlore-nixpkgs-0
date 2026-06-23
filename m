@@ -1,29 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hyprland: 0.55.3 -> 0.55.4
-Date: Tue, 23 Jun 2026 20:45:51 +0000
-Message-ID: <534734.c4783319522@nixpkgs.nixlore.dev>
-In-Reply-To: <534734@nixpkgs.nixlore.dev>
-References: <534734@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: lixPackageSets.latest.lix
+Date: Tue, 23 Jun 2026 20:47:26 +0000
+Message-ID: <534713.c4783334571@nixpkgs.nixlore.dev>
+In-Reply-To: <534713@nixpkgs.nixlore.dev>
+References: <534713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534734#issuecomment-4783319522
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534713#issuecomment-4783334571
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fufexan wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: fufexan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: fufexan is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+For anyone finding this issue, I've used the following override to pin the last working version of curl as suggested in the thread:
+```nix
+  ## Lix
+  nix.package = pkgs.lixPackageSets.latest.lix.override {
+    # broken since 8.20.0 (with patch) for this use-case
+    curl = pkgs.curl.overrideAttrs {
+      version = "8.20.0";
+      src = pkgs.fetchurl {
+        urls = [
+          "https://curl.haxx.se/download/curl-8.20.0.tar.xz"
+          "https://github.com/curl/curl/releases/download/curl-8_20_0/curl-8.20.0.tar.xz"
+        ];
+        hash = "sha256-Y/4twUi6DOromSLvg49+XJRicsLni3xZ+rS3nTziuJY=";
+      };
+      patches = [];
+    };
+  };
+```
