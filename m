@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.23.0 -> 22.23.1
-Date: Tue, 23 Jun 2026 19:41:05 +0000
-Message-ID: <534659.c4782826183@nixpkgs.nixlore.dev>
-In-Reply-To: <534659@nixpkgs.nixlore.dev>
-References: <534659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.14.3 -> 1.14.4
+Date: Tue, 23 Jun 2026 19:41:57 +0000
+Message-ID: <534707.c4782832924@nixpkgs.nixlore.dev>
+In-Reply-To: <534707@nixpkgs.nixlore.dev>
+References: <534707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534659#issuecomment-4782826183
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534707#issuecomment-4782832924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534719
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534707`
+Commit: `91e9bc7b630dc7dbbb3f670cc61d1a6d6bc168f7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.xiaomi-ble
+- python314Packages.xiaomi-ble
+- tests.home-assistant-components.xiaomi_ble
