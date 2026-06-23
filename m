@@ -1,47 +1,88 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] colmena: modernize
-Date: Tue, 23 Jun 2026 21:20:18 +0000
-Message-ID: <534742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colmena: modernize
+Date: Tue, 23 Jun 2026 21:20:19 +0000
+Message-ID: <534742.patch.1eafe863b5aa@nixpkgs.nixlore.dev>
+In-Reply-To: <534742@nixpkgs.nixlore.dev>
+References: <534742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534742/commits/1eafe863b5aabdc4d2e3562ab2272aa18bc9bc39
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534742
-base-commit: 70354cfc7fa54af79ca3f219366facab667a1374
+ pkgs/by-name/co/colmena/package.nix | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/co/colmena/package.nix b/pkgs/by-name/co/colmena/package.nix
+index f95c311db6e7..fdf643e76301 100644
+--- a/pkgs/by-name/co/colmena/package.nix
++++ b/pkgs/by-name/co/colmena/package.nix
+@@ -8,19 +8,20 @@
+   makeBinaryWrapper,
+   nix-eval-jobs,
+   nix,
+-  colmena,
+-  testers,
++  versionCheckHook,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "colmena";
+   version = "0.4.0";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+-    owner = "zhaofengli";
++    owner = "nix-community";
+     repo = "colmena";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-01bfuSY4gnshhtqA1EJCw2CMsKkAx+dHS+sEpQ2+EAQ=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-01bfuSY4gnshhtqA1EJCw2CMsKkAx+dHS+sEpQ2+EAQ=";
+   };
+ 
+   cargoHash = "sha256-2OLApLD/04etEeTxv03p0cx8O4O51iGiBQTIG/iOIkU=";
+@@ -35,10 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   env.NIX_EVAL_JOBS = "${nix-eval-jobs}/bin/nix-eval-jobs";
+ 
+   patches = [
+-    # Fixes nix 2.24 compat: https://github.com/zhaofengli/colmena/pull/236
++    # Fixes nix 2.24 compat: https://github.com/zhaofengli/colmena/pull/233
+     (fetchpatch {
+-      url = "https://github.com/zhaofengli/colmena/commit/36382ee2bef95983848435065f7422500c7923a8.patch";
+-      sha256 = "sha256-5cQ2u3eTzhzjPN+rc6xWIskHNtheVXXvlSeJ1G/lz+E=";
++      url = "https://github.com/nix-community/colmena/commit/00fd486d49170b1304c67381b3096e55d4cdc76f.patch";
++      hash = "sha256-uwL3u0gO708bzV2NV8sTt10WHaCL3HykJNqSZNp9EtA=";
+     })
+   ];
+ 
+@@ -52,19 +53,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --prefix PATH ":" "${lib.makeBinPath [ nix ]}"
+   '';
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
+   # Recursive Nix is not stable yet
+   doCheck = false;
+ 
+   passthru = {
+     # We guarantee CLI and Nix API stability for the same minor version
+     apiVersion = builtins.concatStringsSep "." (lib.take 2 (lib.splitVersion finalAttrs.version));
+-
+-    tests.version = testers.testVersion { package = colmena; };
+   };
+ 
+   meta = {
+     description = "Simple, stateless NixOS deployment tool";
+     homepage = "https://colmena.cli.rs/${finalAttrs.passthru.apiVersion}";
++    downloadPage = "https://github.com/nix-community/colmena/";
++    changelog = "https://github.com/nix-community/colmena/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ zhaofengli ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
