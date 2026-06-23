@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer: remove all deprecated sd-image
-Date: Sun, 14 Jun 2026 12:20:35 +0000
-Message-ID: <482728.merged.1781439635@nixpkgs.nixlore.dev>
-In-Reply-To: <482728@nixpkgs.nixlore.dev>
-References: <482728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
+Date: Tue, 23 Jun 2026 07:07:51 +0000
+Message-ID: <482922.c4776633378@nixpkgs.nixlore.dev>
+In-Reply-To: <482922@nixpkgs.nixlore.dev>
+References: <482922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482728
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#issuecomment-4776633378
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7e86191f611555aa8dacbe9f1a579b2f3d61c08.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7114
