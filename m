@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.osc-lib: fix hash which was forgotten to be updated
-Date: Tue, 23 Jun 2026 09:40:30 +0000
-Message-ID: <534192.merged.1782207630@nixpkgs.nixlore.dev>
-In-Reply-To: <534192@nixpkgs.nixlore.dev>
-References: <534192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-django: 4.11.1 -> 4.12.0
+Date: Tue, 23 Jun 2026 09:41:06 +0000
+Message-ID: <534531.r4551943591@nixpkgs.nixlore.dev>
+In-Reply-To: <534531@nixpkgs.nixlore.dev>
+References: <534531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534531#pullrequestreview-4551943591
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7cd803ea7e094b7512df8dfa1085f5f6766cc99b.
+The PR's base branch is set to `master`, but this PR causes 1146 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
