@@ -1,43 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-review: 3.8.0 -> 3.9.0
-Date: Tue, 23 Jun 2026 09:39:29 +0000
-Message-ID: <534535.patch.822f8ee64711@nixpkgs.nixlore.dev>
-In-Reply-To: <534535@nixpkgs.nixlore.dev>
-References: <534535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python314Packages.osc-lib: fix hash which was forgotten to be updated
+Date: Tue, 23 Jun 2026 09:40:30 +0000
+Message-ID: <534192.merged.1782207630@nixpkgs.nixlore.dev>
+In-Reply-To: <534192@nixpkgs.nixlore.dev>
+References: <534192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534535/commits/822f8ee64711c6755b2081aceb29e27e95a65514
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nixpkgs-review/compare/3.8.0...3.9.0
-
-Changelog: https://github.com/Mic92/nixpkgs-review/releases/tag/3.9.0
----
- pkgs/by-name/ni/nixpkgs-review/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
-index ff037e9b7549..37cbd707d2bc 100644
---- a/pkgs/by-name/ni/nixpkgs-review/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
-@@ -23,7 +23,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nixpkgs-review";
--  version = "3.8.0";
-+  version = "3.9.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "Mic92";
-     repo = "nixpkgs-review";
-     tag = finalAttrs.version;
--    hash = "sha256-Z8pOct9DtuRo4LERqhVpDxX9uoLNQGgqPFUh0Fn3MrI=";
-+    hash = "sha256-u0DbEwe28csVWKbu8x9v9/Ah0ZUUgqXtZU2Rr5IJpWI=";
-   };
- 
-   build-system = [
+Merged into release-26.05 as 7cd803ea7e094b7512df8dfa1085f5f6766cc99b.
