@@ -1,19 +1,28 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.git: 2.35pre20260504 -> 2.35pre20260618
-Date: Tue, 23 Jun 2026 19:15:02 +0000
-Message-ID: <532575.r4556357974@nixpkgs.nixlore.dev>
-In-Reply-To: <532575@nixpkgs.nixlore.dev>
-References: <532575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fprintd: Add separate enablePam option to fprintd service
+Date: Tue, 23 Jun 2026 19:26:52 +0000
+Message-ID: <533026.rc3462380130@nixpkgs.nixlore.dev>
+In-Reply-To: <533026.rc3461358312@nixpkgs.nixlore.dev>
+References: <533026@nixpkgs.nixlore.dev> <533026.rc3461358312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532575#pullrequestreview-4556357974
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#discussion_r3462380130
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
+> @@ -49,6 +63,18 @@ in
+> [...]
+> +      local privilege escalation as described in CVE-2024-37408.
+> +
+> +      This setting enables fprint authorization for PAM services that cannot
+> +      guarentee user attention.
+> +      You should disable this option and instead explicitly enable
+> +      security.pam.services.<name>.fprintAuth for services which
+> +      can properly ensure user attention.
+> +      See https://github.com/NixOS/nixpkgs/issues/442117
 
-Makes sense to me. There might be some other changes that we might want to make to packaging to get new features in (to sync with some nix repo packaging changes), but that can done in a follow-up.
-
-Reviewed-by: xokdvium <xokdvium@users.noreply.github.com>
+Actually, it's probably best to just rename the option to something like `defaultPamAuth` to make it more clear what the option is doing, and then use `true`, `false`, and `"attention"`.
+Let me know what you think.
