@@ -1,15 +1,26 @@
-From: "leonklingele" <leonklingele@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_27: init at 1.27rc1
-Date: Tue, 23 Jun 2026 09:14:42 +0000
-Message-ID: <533254.c4777623319@nixpkgs.nixlore.dev>
-In-Reply-To: <533254@nixpkgs.nixlore.dev>
-References: <533254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.windtrap: init at 0.1.0
+Date: Tue, 23 Jun 2026 09:18:42 +0000
+Message-ID: <533330.rc3458498823@nixpkgs.nixlore.dev>
+In-Reply-To: <533330.patch.750c39e15073@nixpkgs.nixlore.dev>
+References: <533330@nixpkgs.nixlore.dev> <533330.patch.750c39e15073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533254#issuecomment-4777623319
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533330#discussion_r3458498823
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the vet reporting, pipeline is green. ptal :)
+> diff --git a/pkgs/development/ocaml-modules/windtrap/default.nix b/pkgs/development/ocaml-modules/windtrap/default.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +  buildDunePackage,
+> +  python3,
+> +}:
+> +
+> +buildDunePackage (finalAttrs: {
+
+`finalAttrs` is never used
