@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: 1.83 -> 1.84
-Date: Tue, 23 Jun 2026 03:48:06 +0000
-Message-ID: <534435.r4549835100@nixpkgs.nixlore.dev>
-In-Reply-To: <534435@nixpkgs.nixlore.dev>
-References: <534435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.itg2-sm5: 1.1.0-unstable-2025-10-08 -> 1.1.0-unstable-2026-05-07
+Date: Tue, 23 Jun 2026 03:48:58 +0000
+Message-ID: <534453.c4775418612@nixpkgs.nixlore.dev>
+In-Reply-To: <534453@nixpkgs.nixlore.dev>
+References: <534453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534435#pullrequestreview-4549835100
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534453#issuecomment-4775418612
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-upstream diff looks good
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
