@@ -1,49 +1,94 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "utopiatopia" <98685984+utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auto-editor: 30.4.0 -> 31.0.0
-Date: Tue, 23 Jun 2026 11:26:29 +0000
-Message-ID: <534554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auto-editor: 30.4.0 -> 31.0.0
+Date: Tue, 23 Jun 2026 11:26:30 +0000
+Message-ID: <534554.patch.d95b729be2c8@nixpkgs.nixlore.dev>
+In-Reply-To: <534554@nixpkgs.nixlore.dev>
+References: <534554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534554/commits/d95b729be2c8b3da9f7e28f90843c76e9cb45ed4
 X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped version. Added new zlib dependency. Removed checks, as there is no longer any publicly-available checks for this version (upstream developer removed it to avoid AI rewrites)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534554
-base-commit: 9446b5ee4ebaa7e2be8942ac146bc3ec9f5b9b5f
+ pkgs/by-name/au/auto-editor/package.nix | 24 ++++--------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/au/auto-editor/package.nix b/pkgs/by-name/au/auto-editor/package.nix
+index e260967f09ce..e4f4af57f247 100644
+--- a/pkgs/by-name/au/auto-editor/package.nix
++++ b/pkgs/by-name/au/auto-editor/package.nix
+@@ -1,7 +1,5 @@
+ {
+   lib,
+-  stdenv,
+-  config,
+   buildNimPackage,
+   fetchFromGitHub,
+ 
+@@ -9,9 +7,9 @@
+   yt-dlp,
+   lame,
+   libopus,
+-  libvpx,
+   x264,
+   dav1d,
++  zlib,
+ 
+   python3,
+   python3Packages,
+@@ -19,13 +17,13 @@
+ 
+ buildNimPackage rec {
+   pname = "auto-editor";
+-  version = "30.4.0";
++  version = "31.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "WyattBlue";
+     repo = "auto-editor";
+     tag = version;
+-    hash = "sha256-AzUTDOWzyhZLrwqO9HfZ/Ke72LElJAMzVoDydBfYKwg=";
++    hash = "sha256-25xzVaG9seu4hE5rc776lvNucf8lsEDvjkQPbFzjgII=";
+   };
+ 
+   lockFile = ./lock.json;
+@@ -36,6 +34,7 @@ buildNimPackage rec {
+     libopus
+     x264
+     dav1d
++    zlib
+   ];
+ 
+   env = {
+@@ -54,8 +53,6 @@ buildNimPackage rec {
+     # buildNimPackage hack
+     substituteInPlace ae.nimble \
+       --replace-fail '"main=auto-editor"' '"main"'
+-
+-    mv tests/unit.nim tests/tunit.nim # buildNimPackage expects tests to start with t
+   '';
+ 
+   nativeCheckInputs = [
+@@ -63,19 +60,6 @@ buildNimPackage rec {
+     python3Packages.av
+   ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    nim_builder --phase:check
+-
+-    substituteInPlace tests/test.py \
+-      --replace-fail '"./auto-editor"' "\"$out/bin/main\""
+-
+-    python3 tests/test.py
+-
+-    runHook postCheck
+-  '';
+-
+   postInstall = ''
+     mv $out/bin/main $out/bin/auto-editor
+   '';
