@@ -1,57 +1,27 @@
-From: "JaccoVE" <JaccoVE@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Tue, 23 Jun 2026 07:27:08 +0000
-Message-ID: <533958.c4776771653@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tack: init at 1.0.0; init module
+Date: Tue, 23 Jun 2026 07:52:06 +0000
+Message-ID: <533815.rc3457948416@nixpkgs.nixlore.dev>
+In-Reply-To: <533815.patch.74b9979f50c2@nixpkgs.nixlore.dev>
+References: <533815@nixpkgs.nixlore.dev> <533815.patch.74b9979f50c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4776771653
-X-GitHub-Login: JaccoVE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815#discussion_r3457948416
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the help of ChatGPT I tried to start Shotcut in several different ways:
+> diff --git a/nixos/modules/programs/tack.nix b/nixos/modules/programs/tack.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    enable = lib.mkEnableOption "tack, flake-like toml nix pins";
+> +
+> +    package = lib.mkPackageOption pkgs "tack" { };
+> +
+> +    nixConfTokens = lib.mkEnableOption ''
+> +      tack reading `access-tokens` from nix.conf when comparing forge revisions.
+> +      off by default.
+> +    '';
 
-```
-QT_QPA_PLATFORM=xcb shotcut
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-ERROR: something wrong with flag 'timestamp_in_logfile_name' in file '/build/source/src/flags.cc'.  One possibility: file '/build/source/src/flags.cc' is being linked both statically and dynamically into this executable.
-
-[jacco@nixos:~]$ QT_OPENGL=software QT_QPA_PLATFORM=xcb shotcut
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-ERROR: something wrong with flag 'timestamp_in_logfile_name' in file '/build/source/src/flags.cc'.  One possibility: file '/build/source/src/flags.cc' is being linked both statically and dynamically into this executable.
-
-[jacco@nixos:~]$ QT_QUICK_BACKEND=software shotcut
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-ERROR: something wrong with flag 'timestamp_in_logfile_name' in file '/build/source/src/flags.cc'.  One possibility: file '/build/source/src/flags.cc' is being linked both statically and dynamically into this executable.
-
-[jacco@nixos:~]$ MLT_MOVIT_PRODUCER=0 shotcut
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-ERROR: something wrong with flag 'timestamp_in_logfile_name' in file '/build/source/src/flags.cc'.  One possibility: file '/build/source/src/flags.cc' is being linked both statically and dynamically into this executable.
-
-[jacco@nixos:~]$ MLT_NO_VIDEO=1 shotcut
-qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
-qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
-ERROR: something wrong with flag 'timestamp_in_logfile_name' in file '/build/source/src/flags.cc'.  One possibility: file '/build/source/src/flags.cc' is being linked both statically and dynamically into this executable.
-```
-
-I'm not sure whether the above env overrides are valid and whether they can be a workaround, but they didn't work for me.
-
-Regarding the Nvidia drivers, this is what I have in my configuration.nix:
-
-```
-services.xserver.videoDrivers = [ "displaylink" "modesetting" "nvidia" ];
-hardware.nvidia = {
-    modesetting.enable = true;
-    open = false;
-};
-hardware.graphics.enable = true;
-```
-
-nvidia-smi works and another application (llama-server) does seem to work with my current Nvidia driver version. In the end I installed Flatpak and used this to install Shotcut which does seem to work.
+Wont this create something like "Whether to enable _\<new line\>_ tack reading..."?
