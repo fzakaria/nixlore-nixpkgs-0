@@ -1,72 +1,95 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] krb5: patch CVE-2026-11850
-Date: Tue, 23 Jun 2026 11:44:53 +0000
-Message-ID: <534560.patch.c0ec12aeaec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python314Packages.aws-sam-translator: 1.106.0 -> 1.110.0
+Date: Tue, 23 Jun 2026 11:44:54 +0000
+Message-ID: <534560.patch.5f8fa250d501@nixpkgs.nixlore.dev>
 In-Reply-To: <534560@nixpkgs.nixlore.dev>
 References: <534560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/c0ec12aeaec4ce63f60ff9606d286d006c821695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/5f8fa250d5012bca29143c89c30a296e8002b7bb
 X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kr/krb5/CVE-2026-11850.patch | 33 +++++++++++++++++++++++
- pkgs/by-name/kr/krb5/package.nix          |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/kr/krb5/CVE-2026-11850.patch
+ .../aws-sam-translator/default.nix            | 32 ++++---------------
+ 1 file changed, 6 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/by-name/kr/krb5/CVE-2026-11850.patch b/pkgs/by-name/kr/krb5/CVE-2026-11850.patch
-new file mode 100644
-index 000000000000..3c7dde29df3f
---- /dev/null
-+++ b/pkgs/by-name/kr/krb5/CVE-2026-11850.patch
-@@ -0,0 +1,33 @@
-+From 2a5fd83d4436583f2ddc0e193269a4d800ee45c4 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Sebasti=C3=A1n=20Alba?= <sebasjosue84@gmail.com>
-+Date: Wed, 8 Apr 2026 18:32:25 -0400
-+Subject: [PATCH] Prevent read overrun in libkdb_ldap
-+
-+In berval2tl_data(), reject inputs of length less than 2 to prevent an
-+integer underflow and subsequent read overrun.  (The security impact
-+is negligible as the attacker would have to control the KDB LDAP
-+server.)
-+
-+[ghudson@mit.edu: wrote commit message]
-+
-+ticket: 9206 (new)
-+tags: pullup
-+target_version: 1.22-next
-+---
-+ plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/src/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c b/src/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
-+index 418d253d17..9aa68bacd7 100644
-+--- a/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
-++++ b/plugins/kdb/ldap/libkdb_ldap/ldap_principal2.c
-+@@ -80,6 +80,9 @@ getstringtime(krb5_timestamp);
-+ krb5_error_code
-+ berval2tl_data(struct berval *in, krb5_tl_data **out)
-+ {
-++    if (in->bv_len < 2)
-++        return EINVAL;
-++
-+     *out = (krb5_tl_data *) malloc (sizeof (krb5_tl_data));
-+     if (*out == NULL)
-+         return ENOMEM;
-diff --git a/pkgs/by-name/kr/krb5/package.nix b/pkgs/by-name/kr/krb5/package.nix
-index c4e35061d41a..4e97e9867190 100644
---- a/pkgs/by-name/kr/krb5/package.nix
-+++ b/pkgs/by-name/kr/krb5/package.nix
-@@ -44,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 33ced09ce46b..42a22dedbbaf 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -10,25 +10,22 @@
+   pytest-rerunfailures,
+   pytest-xdist,
+   pytestCheckHook,
+-  pythonAtLeast,
+   pyyaml,
++  requests,
+   setuptools,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aws-sam-translator";
+-  version = "1.106.0";
++  version = "1.110.0";
+   pyproject = true;
+ 
+-  # https://github.com/aws/serverless-application-model/issues/3831
+-  disabled = pythonAtLeast "3.14";
+-
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "serverless-application-model";
+     tag = "v${version}";
+-    hash = "sha256-9KrBoa50lgZcqe/wzt05TsuUYbjRuQXgXTVHjDKBmr4=";
++    hash = "sha256-Zn+6cDyDZSsV9V+zAA8BOPs4aKl0j3dF92/azGYG+OI=";
    };
  
-   patches = [
-+    # https://github.com/krb5/krb5/pull/1505
-+    ./CVE-2026-11850.patch
-     # https://github.com/krb5/krb5/pull/1506
-     ./CVE-2026-40355-and-CVE-2026-40356.patch
-   ]
+   postPatch = ''
+@@ -36,6 +33,8 @@ buildPythonPackage rec {
+     rm pytest.ini
+   '';
+ 
++  pythonRelaxDeps = [ "pydantic" ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -52,6 +51,7 @@ buildPythonPackage rec {
+     pytest-xdist
+     pytestCheckHook
+     pyyaml
++    requests
+   ];
+ 
+   preCheck = ''
+@@ -66,26 +66,6 @@ buildPythonPackage rec {
+     "slow"
+   ];
+ 
+-  disabledTests = [
+-    # urllib3 2.0 compat
+-    "test_plugin_accepts_different_sar_client"
+-    "test_plugin_accepts_flags"
+-    "test_plugin_accepts_parameters"
+-    "test_plugin_default_values"
+-    "test_plugin_invalid_configuration_raises_exception"
+-    "test_plugin_must_setup_correct_name"
+-    "test_must_process_applications"
+-    "test_must_process_applications_validate"
+-    "test_process_invalid_applications"
+-    "test_process_invalid_applications_validate"
+-    "test_resolve_intrinsics"
+-    "test_sar_service_calls"
+-    "test_sar_success_one_app"
+-    "test_sar_throttling_doesnt_stop_processing"
+-    "test_sleep_between_sar_checks"
+-    "test_unexpected_sar_error_stops_processing"
+-  ];
+-
+   __darwinAllowLocalNetworking = true;
+ 
+   pythonImportsCheck = [ "samtranslator" ];
