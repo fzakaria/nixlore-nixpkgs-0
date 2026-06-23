@@ -1,27 +1,22 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: 5.2.1 -> 5.3.0
-Date: Tue, 23 Jun 2026 04:58:15 +0000
-Message-ID: <534030.rc3457102916@nixpkgs.nixlore.dev>
-In-Reply-To: <534030.rc3456615358@nixpkgs.nixlore.dev>
-References: <534030@nixpkgs.nixlore.dev> <534030.rc3456615358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mysql-connector-python: rename from mysql-connector
+Date: Tue, 23 Jun 2026 05:01:36 +0000
+Message-ID: <534028.rc3457114209@nixpkgs.nixlore.dev>
+In-Reply-To: <534028.rc3456833155@nixpkgs.nixlore.dev>
+References: <534028@nixpkgs.nixlore.dev> <534028.rc3456833155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534030#discussion_r3457102916
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534028#discussion_r3457114209
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/ticker/package.nix b/pkgs/by-name/ti/ticker/package.nix
-> @@ -8,16 +8,21 @@
-> [...]
-> -    hash = "sha256-1q+TMCYPp9AicWJZzWrrr5ukj6AcckNkp2yP4NyOm5g=";
-> +    hash = "sha256-DXaW1pL0MDM6GTm1i7ns94OgBqSsR94wFYoumOZsnXo=";
->    };
->  
-> -  vendorHash = "sha256-kEyZMFW1ex45yC4G9qZUOeXVdQKjcExG7hKvN8lxrDI=";
-> +  postPatch = ''
-> +    substituteInPlace go.mod \
-> +      --replace-fail "go 1.26.4" "go 1.26.3"
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -370,6 +370,7 @@ mapAliases {
+>    mullvad-closest = throw "'mullvad-closest' has been removed as it was unmaintained. Consider using 'mullvad-compass' instead."; # Added 2026-01-13
+>    multi_key_dict = throw "'multi_key_dict' has been renamed to/replaced by 'multi-key-dict'"; # Converted to throw 2025-10-29
+>    mutag = throw "mutag has been removed because it is unmaintained since 2018"; # added 2025-05-25
+> +  mysql-connector = mysql-connector-python; # added 2026-06-21
 
-The line is a minimum requirement - not an exact requirement. I think the proposed change would not improve it.
+Because it's a rename. It will be converted to an error eventually.
