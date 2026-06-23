@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/fprintd: Add separate enablePam option to fprintd service
-Date: Tue, 23 Jun 2026 22:22:18 +0000
-Message-ID: <533026.rc3463301279@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 22:28:41 +0000
+Message-ID: <533026.rc3463326294@nixpkgs.nixlore.dev>
 In-Reply-To: <533026.rc3461358312@nixpkgs.nixlore.dev>
 References: <533026@nixpkgs.nixlore.dev> <533026.rc3461358312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#discussion_r3463301279
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#discussion_r3463326294
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      can properly ensure user attention.
 > +      See https://github.com/NixOS/nixpkgs/issues/442117
 
-Interesting. So you intend to decide for each pam service whether it grabs attention and then allowing fprintd. I think if we suggest migrating away from unsafe `= true`, our suggested value should already be here then, no? Though i guess that means you'd need to implement that `"attention"` option in this PR already.
+I think the most important thing to do first is to warn users, which is why I don't going through the pam.nix file should be done in this PR.
+However, I do think that a follow-up PR should do exactly that; I can write something along the lines of "if you set `enablePam = "attention"`, only programs which have been determined to be safe will have fingerprint authentication enabled. This is an ongoing effort, see tracking issue #....."
