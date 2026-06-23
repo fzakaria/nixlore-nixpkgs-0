@@ -1,28 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wheezy-captcha: migrate to pyproject
-Date: Tue, 23 Jun 2026 07:45:09 +0000
-Message-ID: <534260.rc3457909387@nixpkgs.nixlore.dev>
-In-Reply-To: <534260.patch.fc7d075163ce@nixpkgs.nixlore.dev>
-References: <534260@nixpkgs.nixlore.dev> <534260.patch.fc7d075163ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: 0.1.60 -> 0.1.61
+Date: Tue, 23 Jun 2026 07:45:34 +0000
+Message-ID: <534216.c4776899183@nixpkgs.nixlore.dev>
+In-Reply-To: <534216@nixpkgs.nixlore.dev>
+References: <534216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534260#discussion_r3457909387
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534216#issuecomment-4776899183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wheezy-captcha/default.nix b/pkgs/development/python-modules/wheezy-captcha/default.nix
-> @@ -2,20 +2,25 @@
-> [...]
-> -buildPythonPackage rec {
-> +buildPythonPackage (finalAttrs: {
->    pname = "wheezy.captcha";
->    version = "3.2.0";
-> -  format = "setuptools";
-> +  pyproject = true;
-> +
-> +  __structuredAttrs = true;
+@dwt wants to merge this PR.
 
-Is the `__structuredAttrs` needed?
-It builds fine for me without
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: dwt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dwt is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
