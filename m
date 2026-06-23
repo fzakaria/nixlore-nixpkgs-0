@@ -1,27 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "XBagon" <XBagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fprintd: Add separate enablePam option to fprintd service
-Date: Tue, 23 Jun 2026 16:35:27 +0000
-Message-ID: <533026.rc3461358312@nixpkgs.nixlore.dev>
-In-Reply-To: <533026.patch.49521b50d7f1@nixpkgs.nixlore.dev>
-References: <533026@nixpkgs.nixlore.dev> <533026.patch.49521b50d7f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.10.0 -> 0.11.0
+Date: Tue, 23 Jun 2026 16:45:21 +0000
+Message-ID: <532838.c4781439700@nixpkgs.nixlore.dev>
+In-Reply-To: <532838@nixpkgs.nixlore.dev>
+References: <532838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#discussion_r3461358312
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532838#issuecomment-4781439700
+X-GitHub-Login: XBagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
-> @@ -49,6 +63,18 @@ in
-> [...]
-> +      local privilege escalation as described in CVE-2024-37408.
-> +
-> +      This setting enables fprint authorization for PAM services that cannot
-> +      guarentee user attention.
-> +      You should disable this option and instead explicitly enable
-> +      security.pam.services.<name>.fprintAuth for services which
-> +      can properly ensure user attention.
-> +      See https://github.com/NixOS/nixpkgs/issues/442117
+## `nixpkgs-review` result
 
-Maybe also note we intend to turn this off by default on 27.05?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532838`
+Commit: `83d06f84aefe9658990293f640a7776076a28a88`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lan-mouse
