@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-16 -> 1.0.0.61-unstable-2026-06-11
-Date: Tue, 23 Jun 2026 01:54:05 +0000
-Message-ID: <534439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam-devices-udev-rules: 1.0.0.61-unstable-2026-04-16 -> 1.0.0.61-unstable-2026-06-11
+Date: Tue, 23 Jun 2026 01:54:06 +0000
+Message-ID: <534439.patch.a7eec0128abe@nixpkgs.nixlore.dev>
+In-Reply-To: <534439@nixpkgs.nixlore.dev>
+References: <534439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534439/commits/a7eec0128abeb568527b6f55df855bbed1bdc800
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #521818.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2d5d2d913f1c39ae25b28dad083d4c84449d6ee7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534439
-base-commit: 8229529edde58e45060103176cd93c49bd4f9578
+ pkgs/by-name/st/steam-devices-udev-rules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+index b84491ff06d7..1528acb4cd4c 100644
+--- a/pkgs/by-name/st/steam-devices-udev-rules/package.nix
++++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "steam-devices-udev-rules";
+-  version = "1.0.0.61-unstable-2026-04-16";
++  version = "1.0.0.61-unstable-2026-06-11";
+ 
+   src = fetchFromGitHub {
+     owner = "ValveSoftware";
+     repo = "steam-devices";
+-    rev = "39e7bd00f7a322e5165fd8f416b31d23daf6d385";
+-    hash = "sha256-QjFyzSwqwzPz06Wcj7in91tlhaxgw0DydLgsjC+i6Lo=";
++    rev = "bbf6cf03104aed5f73ac2798bdb09dc63ea3adf8";
++    hash = "sha256-22blCo0NpPE39BevFsj/Xtz2K59eyPW1xjhJMXAoR/k=";
+   };
+ 
+   nativeBuildInputs = [
