@@ -1,47 +1,28 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matterjs-server: 1.1.0 -> 1.1.1
-Date: Tue, 23 Jun 2026 14:56:41 +0000
-Message-ID: <534616.patch.d45b829dff59@nixpkgs.nixlore.dev>
-In-Reply-To: <534616@nixpkgs.nixlore.dev>
-References: <534616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] forgejo-runner: 12.11.1 -> 12.12.0
+Date: Tue, 23 Jun 2026 14:57:05 +0000
+Message-ID: <534614.c4780505141@nixpkgs.nixlore.dev>
+In-Reply-To: <534614@nixpkgs.nixlore.dev>
+References: <534614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534616/commits/d45b829dff59fcb7f749bf89628da2dee6ffaf70
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534614#issuecomment-4780505141
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matter-js/matterjs-server/compare/v1.1.0...v1.1.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/matter-js/matterjs-server/blob/refs/tags/v1.1.1/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534614 --additional-package forgejo-runner.tests`
+Commit: `6370a6a0ab205939cc607fcf8387f7cfbb94572c`
+
 ---
- pkgs/by-name/ma/matterjs-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ma/matterjs-server/package.nix b/pkgs/by-name/ma/matterjs-server/package.nix
-index 8b92db8873e9..52aa12a2c322 100644
---- a/pkgs/by-name/ma/matterjs-server/package.nix
-+++ b/pkgs/by-name/ma/matterjs-server/package.nix
-@@ -12,7 +12,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "matterjs-server";
--  version = "1.1.0";
-+  version = "1.1.1";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -20,10 +20,10 @@ buildNpmPackage (finalAttrs: {
-     owner = "matter-js";
-     repo = "matterjs-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LNSj9y+FDCsz4xiP8pL4xs7TVg2Cl5FOtWLTclewVbU=";
-+    hash = "sha256-1BbAPTu9YFSYuZh7sIa1mpAGJtyWB3NWxls8zindmso=";
-   };
- 
--  npmDepsHash = "sha256-bvmh6Jv0KDOZOY7Ti0TgbSdVcyYHhX0YOY/8PB7pebs=";
-+  npmDepsHash = "sha256-FcGjEOpXMaB4GQGcFfOgFwXrkbGKb8q55j95x+m+lxQ=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
+  :white_check_mark: 2 packages built:
+
+- forgejo-runner
+- forgejo-runner.tests.lts (forgejo-runner.tests.latest)
