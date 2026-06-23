@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mangoiv" <contact@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jitsi-meet: make excalidraw and secureDomain usable independently of each other
-Date: Tue, 23 Jun 2026 15:37:38 +0000
-Message-ID: <534624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi-meet: make excalidraw and secureDomain usable independently of each other
+Date: Tue, 23 Jun 2026 15:37:39 +0000
+Message-ID: <534624.patch.d8e0944c1abd@nixpkgs.nixlore.dev>
+In-Reply-To: <534624@nixpkgs.nixlore.dev>
+References: <534624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534624/commits/d8e0944c1abde3a39d572124bd9b55b191d97d7a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #464111.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b3f0199d7d1f0e8b750e8e3041f225304f9cf414)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534624
-base-commit: 647b7bfce7dc8fedf076dfe4a5b7b6b8ac4a246d
+ .../modules/services/web-apps/jitsi-meet.nix  | 24 +++++++++----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index 18da068fa5c6..b7da3b47371e 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -651,19 +651,17 @@ in
+       };
+     };
+ 
+-    services.jitsi-meet.config =
+-      recursiveUpdate
+-        (mkIf cfg.excalidraw.enable {
+-          whiteboard = {
+-            enabled = true;
+-            collabServerBaseUrl = "https://${cfg.hostName}";
+-          };
+-        })
+-        (
+-          mkIf cfg.secureDomain.enable {
+-            hosts.anonymousdomain = "guest.${cfg.hostName}";
+-          }
+-        );
++    services.jitsi-meet.config = mkMerge [
++      (mkIf cfg.excalidraw.enable {
++        whiteboard = {
++          enabled = true;
++          collabServerBaseUrl = "https://${cfg.hostName}";
++        };
++      })
++      (mkIf cfg.secureDomain.enable {
++        hosts.anonymousdomain = "guest.${cfg.hostName}";
++      })
++    ];
+ 
+     services.jitsi-videobridge = mkIf cfg.videobridge.enable {
+       enable = true;
