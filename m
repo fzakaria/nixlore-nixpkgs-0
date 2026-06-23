@@ -1,16 +1,46 @@
-From: "implr" <implr@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ltfs: init at 2.4.9.1-10524
-Date: Mon, 22 Jun 2026 20:28:47 +0000
-Message-ID: <509379.c4772768106@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 05:57:17 +0000
+Message-ID: <509379.c4776135194@nixpkgs.nixlore.dev>
 In-Reply-To: <509379@nixpkgs.nixlore.dev>
 References: <509379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#issuecomment-4772768106
-X-GitHub-Login: implr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#issuecomment-4776135194
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260622202847.VXuAe3xP9urYZgrOtrz8yvZ32MODQGD9gdaE71BX08o@z>
+Message-ID: <20260623055717.361BMBXPXcFeZoEfCThF0TMIOt9Zz_uB0tyyZ1s85MY@z>
 
-Done, plus a version bump - there's been a new release since I started this PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 509379`
+Commit: [`5fd3b58d7dbd5a99c98ee6bcb6bb605f3782612c`](https://github.com/NixOS/nixpkgs/commit/5fd3b58d7dbd5a99c98ee6bcb6bb605f3782612c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fd3b58d7dbd5a99c98ee6bcb6bb605f3782612c..pull/509379/head))
+Merge: [`0a215637c1d55477ca70ba74aa9f832c12d2cae1`](https://github.com/NixOS/nixpkgs/commit/0a215637c1d55477ca70ba74aa9f832c12d2cae1)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28005396543
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ltfs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ltfs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
