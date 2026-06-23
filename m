@@ -1,47 +1,33 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_22: 22.23.0 -> 22.23.1
-Date: Tue, 23 Jun 2026 16:57:50 +0000
-Message-ID: <534659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_22: 22.23.0 -> 22.23.1
+Date: Tue, 23 Jun 2026 16:57:51 +0000
+Message-ID: <534659.patch.eef3a5902aa6@nixpkgs.nixlore.dev>
+In-Reply-To: <534659@nixpkgs.nixlore.dev>
+References: <534659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534659/commits/eef3a5902aa68379dda5faf1611b6ab1ed71b90e
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534659
-base-commit: 4282c0e2838fa8c8adbbc63a379b27ad966dbdac
+ pkgs/development/web/nodejs/v22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 6ee55d20421f..92769ad70ac3 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "22.23.0";
+-  sha256 = "3acfae100c7b855a4c76520ee0f95cadcace3f4254f16b7d4887f178fc95d4a0";
++  version = "22.23.1";
++  sha256 = "b27385d6845089bdb91285d94b06c2a5cf1c37f8173a3c4e10824cc1ffadeaba";
+   patches =
+     (
+       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
