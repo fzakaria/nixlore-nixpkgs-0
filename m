@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
-Date: Tue, 23 Jun 2026 21:31:00 +0000
-Message-ID: <534687.c4783634040@nixpkgs.nixlore.dev>
-In-Reply-To: <534687@nixpkgs.nixlore.dev>
-References: <534687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: modernize
+Date: Tue, 23 Jun 2026 21:31:10 +0000
+Message-ID: <534742.rc3463057893@nixpkgs.nixlore.dev>
+In-Reply-To: <534742.patch.1eafe863b5aa@nixpkgs.nixlore.dev>
+References: <534742@nixpkgs.nixlore.dev> <534742.patch.1eafe863b5aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#issuecomment-4783634040
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534742#discussion_r3463057893
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never touched `release-cross` before and not familiar with appetite for increasing scope of the hydra build count. Do we want to add the `tree-sitter.builtGrammars` to the `wasi32` set?
+> diff --git a/pkgs/by-name/co/colmena/package.nix b/pkgs/by-name/co/colmena/package.nix
+
+https://github.com/nix-community/colmena/pull/233 was taken in favor of https://github.com/nix-community/colmena/pull/236.
+
+This should be https://github.com/nix-community/colmena/commit/00fd486d49170b1304c67381b3096e55d4cdc76f.patch
