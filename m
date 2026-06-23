@@ -1,225 +1,32 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] wrapGAppsHook: add tests for multiple outputs
-Date: Tue, 23 Jun 2026 11:45:38 +0000
-Message-ID: <534560.patch.5767290bcd2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] libfaketime: structDeps -> strictDeps
+Date: Tue, 23 Jun 2026 11:45:39 +0000
+Message-ID: <534560.patch.2ba83f987baf@nixpkgs.nixlore.dev>
 In-Reply-To: <534560@nixpkgs.nixlore.dev>
 References: <534560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/5767290bcd2e2c8d955006718324f26b8f688be5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/2ba83f987baf09304b58ff81c5c9a377883b41a3
 X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+typo in c9b84bea7611c54cf57768833a3b6a28775144e5
 ---
- .../setup-hooks/wrap-gapps-hook/default.nix   | 189 +++++++++++++++++-
- 1 file changed, 188 insertions(+), 1 deletion(-)
+ pkgs/by-name/li/libfaketime/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 73c2782cfe07..7212578e7405 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -76,7 +76,136 @@ makeSetupHook {
-           ];
-         };
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+index 36874a53f40c..9500cdb60097 100644
+--- a/pkgs/by-name/li/libfaketime/package.nix
++++ b/pkgs/by-name/li/libfaketime/package.nix
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
  
--        # The wrapper for executable files should add path to dconf GIO module.
-+        # Simple derivation containing a program and a daemon, but split over multiple outputs.
-+        basic-multiple-outputs = stdenv.mkDerivation {
-+          name = "basic-multiple-outputs";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "out"
-+            "lib"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            # Wrapper will want to append this to XDG_DATA_DIRS, but should not cause a cyclic dependency;
-+            # i.e. only "out" will be wrapped.
-+            mkdir -p $out/share
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using a non-default output
-+        # Executables in "bin" should be handled correctly automatically
-+        basic-bin-output = stdenv.mkDerivation {
-+          name = "basic-bin-output";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "bin"
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $bin
-+            mv $out/bin $bin
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using a non-default output
-+        basic-other-outputs = stdenv.mkDerivation {
-+          name = "basic-other-outputs";
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          wrapGAppsInOutputs = [
-+            "dev"
-+            "lib"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $dev
-+            mv $out/bin $dev
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using non-default outputs
-+        # that are explicitly referenced via wrapGAppsInOutputs
-+        basic-other-outputs-structuredattrs = stdenv.mkDerivation {
-+          name = "basic-other-outputs-structuredAttrs";
-+
-+          __structuredAttrs = true;
-+
-+          src = sample-project;
-+
-+          outputs = [
-+            "dev"
-+            "lib"
-+            "out"
-+          ];
-+
-+          strictDeps = true;
-+          nativeBuildInputs = [ wrapGAppsHook3 ];
-+
-+          installFlags = [
-+            "bin-foo"
-+            "libexec-bar"
-+          ];
-+
-+          wrapGAppsInOutputs = [
-+            "dev"
-+            "lib"
-+          ];
-+
-+          postInstall = ''
-+            mkdir -p $lib
-+            mv $out/libexec $lib
-+            mkdir -p $dev
-+            mv $out/bin $dev
-+          '';
-+        };
-+
-+        # Simple derivation containing a program and a daemon, but using non-default outputs
-+        # that are explicitly referenced via wrapGAppsInOutputs, while structuredAttrs are enabled
-+        # so that it is a proper array.
-         basic-contains-dconf =
-           let
-             tested = basic;
-@@ -92,6 +221,64 @@ makeSetupHook {
-             ''
-           );
+   __structuredAttrs = true;
+-  structDeps = true;
++  strictDeps = true;
+   enableParallelBuilding = true;
  
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-multiple-outputs-contains-dconf =
-+          let
-+            tested = basic-multiple-outputs;
-+          in
-+          testLib.runTest "basic-multiple-outputs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-bin-output-contains-dconf =
-+          let
-+            tested = basic-bin-output;
-+          in
-+          testLib.runTest "basic-bin-output-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-other-outputs-contains-dconf =
-+          let
-+            tested = basic-other-outputs;
-+          in
-+          testLib.runTest "basic-other-outputs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.dev}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.lib}/libexec/bar" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-+        # The wrapper for executable files should add path to dconf GIO module.
-+        basic-other-outputs-contains-dconf-structuredattrs =
-+          let
-+            tested = basic-other-outputs-structuredattrs;
-+          in
-+          testLib.runTest "basic-other-outputs-structuredattrs-contains-dconf" (
-+            testLib.skip stdenv.hostPlatform.isDarwin ''
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.dev}/bin/foo" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+              ${expectSomeLineContainingYInFileXToMentionZ "${tested.lib}/libexec/bar" "GIO_EXTRA_MODULES"
-+                "${dconf.lib}/lib/gio/modules"
-+              }
-+            ''
-+          );
-+
-         basic-contains-gdk-pixbuf =
-           let
-             tested = basic;
+   meta = {
