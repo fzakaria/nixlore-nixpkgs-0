@@ -1,33 +1,24 @@
-From: "Marian Hammer" <marian.hammer@meetwise.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amf-headers: package build speedup
-Date: Tue, 23 Jun 2026 12:01:59 +0000
-Message-ID: <534562.patch.1148372a48bf@nixpkgs.nixlore.dev>
-In-Reply-To: <534562@nixpkgs.nixlore.dev>
-References: <534562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ocamlPackages.windtrap: init at 0.1.0
+Date: Tue, 23 Jun 2026 12:02:56 +0000
+Message-ID: <534563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534562/commits/1148372a48bfa9f1ca0519d652276b2c59d2064a
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534563
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use sparseCheckout to only download the needed headers files
----
- pkgs/by-name/am/amf-headers/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533330.
 
-diff --git a/pkgs/by-name/am/amf-headers/package.nix b/pkgs/by-name/am/amf-headers/package.nix
-index a03ba327914d..b0744966b877 100644
---- a/pkgs/by-name/am/amf-headers/package.nix
-+++ b/pkgs/by-name/am/amf-headers/package.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GPUOpen-LibrariesAndSDKs";
-     repo = "AMF";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-+jVYm/Zmt+1bzKnKTiClgoMRsyhqpuKZj79DvGHpPTM=";
-+    sha256 = "sha256-ardO9GojOIQUnuSa2fGOCfFHI5PJYBsffCpNCh2dyRw=";
-+    sparseCheckout = [ "amf/public/include" ];
-   };
- 
-   installPhase = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534563
+base-commit: e3e5f3b70ce8303e5eb2b1e5dcd494e447e546a8
