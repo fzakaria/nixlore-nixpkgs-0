@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apio-udev-rules: 0.9.5 -> 1.5.0
-Date: Tue, 23 Jun 2026 11:06:03 +0000
-Message-ID: <534545.patch.745ad533d2e0@nixpkgs.nixlore.dev>
-In-Reply-To: <534545@nixpkgs.nixlore.dev>
-References: <534545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix mingw build
+Date: Tue, 23 Jun 2026 11:07:25 +0000
+Message-ID: <534407.c4778536472@nixpkgs.nixlore.dev>
+In-Reply-To: <534407@nixpkgs.nixlore.dev>
+References: <534407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534545/commits/745ad533d2e0b94e7ae68cf68229659660bfb9a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534407#issuecomment-4778536472
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apio-udev-rules/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ap/apio-udev-rules/package.nix b/pkgs/by-name/ap/apio-udev-rules/package.nix
-index b06e489dfb5e..8187433cfc6f 100644
---- a/pkgs/by-name/ap/apio-udev-rules/package.nix
-+++ b/pkgs/by-name/ap/apio-udev-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apio-udev-rules";
--  version = "0.9.5";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "FPGAwars";
-     repo = "apio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VU4tOszGkw20DWW2SerFsnjFiSkrSwqBcwosGnHJfU8=";
-+    hash = "sha256-tdsp7cBmZ2RjGJxtDre8v7Xw8KUmJs6YiOG80DUwd/A=";
-   };
- 
-   dontBuild = true;
+Running into an issue that llvm doesn't support macos 27 locally on darwin. So I can't really be sure this actually builds.
