@@ -1,49 +1,98 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tikz-editor: init at 0.5.2
-Date: Tue, 23 Jun 2026 20:27:35 +0000
-Message-ID: <534729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tikz-editor: init at 0.5.2
+Date: Tue, 23 Jun 2026 20:27:36 +0000
+Message-ID: <534729.patch.d55adb28731f@nixpkgs.nixlore.dev>
+In-Reply-To: <534729@nixpkgs.nixlore.dev>
+References: <534729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534729/commits/d55adb28731ff6e371b0d725ea9e3e2538fb534a
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TikZ Editor is a WYSIWYG editor for TikZ diagrams in LaTeX: https://tikz.dev/editor/
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Sam Estep <sam@samestep.com>
+Assisted-by: Claude:opus-4.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534729
-base-commit: 2f112eca9f98ff8cc15f0b7751db40753b8d58e9
+ pkgs/by-name/ti/tikz-editor/package.nix | 71 +++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tikz-editor/package.nix
+
+diff --git a/pkgs/by-name/ti/tikz-editor/package.nix b/pkgs/by-name/ti/tikz-editor/package.nix
+new file mode 100644
+index 000000000000..070da38a7afd
+--- /dev/null
++++ b/pkgs/by-name/ti/tikz-editor/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  nodejs,
++  npmHooks,
++  fetchNpmDeps,
++  cargo-tauri,
++  pkg-config,
++  wrapGAppsHook4,
++  webkitgtk_4_1,
++  apple-sdk_15,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "tikz-editor";
++  version = "0.5.2";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
++    owner = "DominikPeters";
++    repo = "tikz-editor";
++    tag = "app-v${finalAttrs.version}";
++    hash = "sha256-6aTxRLENjFb0UzHsRS50oVvnremmhS+wesLNy0KCKQo=";
++  };
++
++  npmDeps = fetchNpmDeps {
++    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
++    inherit (finalAttrs) src;
++    hash = "sha256-sWOlLLs83AKPW+e79+4wiC3INERZVaKKTb/MJOj7Gt0=";
++  };
++
++  cargoRoot = "apps/desktop/src-tauri";
++  cargoHash = "sha256-Mf06pOdUiex+JJumA8tlK2mPJSR7usGHQJ3EGR3dDnM=";
++
++  preBuild = ''
++    patchShebangs --build apps/desktop/node_modules
++    buildAndTestSubdir=$cargoRoot
++  '';
++
++  tauriBuildFlags = [ "--no-sign" ];
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    npmHooks.npmConfigHook
++    pkg-config
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      webkitgtk_4_1
++    ]
++    # macOS 15 SDK: the Tauri/objc2 stack references AXPrefersNonBlinkingTextInsertionIndicator, a macOS 15 Accessibility symbol absent from the default SDK.
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_15
++    ];
++
++  meta = {
++    description = "WYSIWYG editor for TikZ diagrams in LaTeX";
++    homepage = "https://tikz.dev/editor/";
++    changelog = "https://github.com/DominikPeters/tikz-editor/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.haansn08 ];
++    mainProgram = "tikz-editor";
++    platforms = lib.platforms.all;
++  };
++})
