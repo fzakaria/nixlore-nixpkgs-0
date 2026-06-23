@@ -1,35 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] xemu: re-enable structuredAttrs
-Date: Tue, 23 Jun 2026 11:46:08 +0000
-Message-ID: <534560.patch.bd5e2f2e4de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] deterministic-uname: add setup hook
+Date: Tue, 23 Jun 2026 11:46:09 +0000
+Message-ID: <534560.patch.36559eb1b965@nixpkgs.nixlore.dev>
 In-Reply-To: <534560@nixpkgs.nixlore.dev>
 References: <534560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/bd5e2f2e4de12ba768c6031e59a54f9929921422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534560/commits/36559eb1b96510b7225d59ae0870be654058e2e5
 X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/526688
-
-The GApps wrapper would try to wrap executables in "debug" instead of "out",
-this should be fixed with that PR.
+Several packages were adding deterministic-uname to `nativeBuildInputs`,
+but that is insufficient for its use. Add a setup hook to make its use
+more obvious
 ---
- pkgs/by-name/xe/xemu/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/de/deterministic-uname/package.nix   | 3 +++
+ pkgs/by-name/de/deterministic-uname/setup-hook.sh | 8 ++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/by-name/de/deterministic-uname/setup-hook.sh
 
-diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-index b69437e9c3de..b70955b2f10d 100644
---- a/pkgs/by-name/xe/xemu/package.nix
-+++ b/pkgs/by-name/xe/xemu/package.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-       find subprojects -type d -name .git -prune -execdir rm -r {} +
-     '';
+diff --git a/pkgs/by-name/de/deterministic-uname/package.nix b/pkgs/by-name/de/deterministic-uname/package.nix
+index 771803f6b9b5..f83c4ef9c0d5 100644
+--- a/pkgs/by-name/de/deterministic-uname/package.nix
++++ b/pkgs/by-name/de/deterministic-uname/package.nix
+@@ -46,6 +46,9 @@ replaceVarsWith {
+     modDirVersion = if modDirVersion != "" then modDirVersion else "unknown";
    };
--  __structuredAttrs = false;
-+  __structuredAttrs = true;
-   nativeBuildInputs = [
-     meson
-     cmake
+ 
++  # coreutils uname is in initialPath, so ordinarily appears in PATH before packages in nativeBuildInputs.
++  setupHook = ./setup-hook.sh;
++
+   meta = {
+     description = "Print certain system information (hardcoded with lib/system values)";
+     mainProgram = "uname";
+diff --git a/pkgs/by-name/de/deterministic-uname/setup-hook.sh b/pkgs/by-name/de/deterministic-uname/setup-hook.sh
+new file mode 100644
+index 000000000000..c66623749a73
+--- /dev/null
++++ b/pkgs/by-name/de/deterministic-uname/setup-hook.sh
+@@ -0,0 +1,8 @@
++# PATH is overwritten after package setup hooks are run,
++# so the variable change needs to be delayed until a phase.
++# An entry in prePhases is the earliest possible, useful
++# in case an unpack or patch hook attempts to run uname.
++unamePreHook() {
++  export PATH="@out@/bin:$PATH"
++}
++appendToVar prePhases unamePreHook
