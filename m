@@ -1,33 +1,17 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tack: init at 1.0.0; init module
-Date: Tue, 23 Jun 2026 13:46:00 +0000
-Message-ID: <533815.rc3460241457@nixpkgs.nixlore.dev>
-In-Reply-To: <533815.rc3457948416@nixpkgs.nixlore.dev>
-References: <533815@nixpkgs.nixlore.dev> <533815.rc3457948416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-theme-admin: 2.0.4 -> 2.2.4
+Date: Tue, 23 Jun 2026 13:55:02 +0000
+Message-ID: <533627.c4779979512@nixpkgs.nixlore.dev>
+In-Reply-To: <533627@nixpkgs.nixlore.dev>
+References: <533627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815#discussion_r3460241457
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533627#issuecomment-4779979512
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/tack.nix b/nixos/modules/programs/tack.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    enable = lib.mkEnableOption "tack, flake-like toml nix pins";
-> +
-> +    package = lib.mkPackageOption pkgs "tack" { };
-> +
-> +    nixConfTokens = lib.mkEnableOption ''
-> +      tack reading `access-tokens` from nix.conf when comparing forge revisions.
-> +      off by default.
-> +    '';
+> By “directly regenerating,” I meant regenerating on top of the existing lockfile without deleting it first.
 
-```
-nix-repl> ''
-        >   No.
-        > ''
-"No.\n"
-```
-But it will add another `"."` after that newline. Either way, best to not use an indented string here.
+So we should just delete it and regenerate it, instead of using the brittle script to rewrite the upstream lockfile?
