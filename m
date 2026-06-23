@@ -1,30 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/run0: add options for persistent authentication
-Date: Tue, 23 Jun 2026 06:39:22 +0000
-Message-ID: <533341.rc3457560541@nixpkgs.nixlore.dev>
-In-Reply-To: <533341.patch.498aab6ea8d5@nixpkgs.nixlore.dev>
-References: <533341@nixpkgs.nixlore.dev> <533341.patch.498aab6ea8d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] staging-nixos merge for 2026-06-19
+Date: Tue, 23 Jun 2026 06:45:09 +0000
+Message-ID: <533280.c4776475986@nixpkgs.nixlore.dev>
+In-Reply-To: <533280@nixpkgs.nixlore.dev>
+References: <533280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533341#discussion_r3457560541
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533280#issuecomment-4776475986
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/run0.nix b/nixos/modules/security/run0.nix
-> @@ -67,13 +74,24 @@ in
-> [...]
-> +          (optionalString (!cfg.wheelNeedsPassword) ''
-> +            polkit.addRule(function(action, subject) {
-> +              if (action.id == "org.freedesktop.systemd1.manage-units" && subject.isInGroup("wheel")) {
-> +                return polkit.Result.YES;
-> +              }
-> +            });
-> +          '')
-> +          (optionalString (cfg.persistentAuth.enable || cfg.persistentAuth.enableRemote) ''
+I'm afraid that this merge broke two channel-blocking tests (on both platforms):
+- `nixosTests.xfce` https://hydra.nixos.org/build/331691870/nixlog/29
+  (no maintainers 😢)
+- `nixosTests.pantheon` https://hydra.nixos.org/build/331690352/nixlog/37
+  maintainers: @davidak @bobby285271
 
-```suggestion
-          (optionalString cfg.persistentAuth.enable ''
-```
-Imo setting `security.run0.persistentAuth.enable = false` should disable persistent auth. Overriding that if remote is set seems unintuitive to me.
+I retried both locally a couple times on this PR's merge and the parent to verify that it really appears to be the trigger, but I don't see _why exactly_ they broke.
