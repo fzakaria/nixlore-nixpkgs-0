@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.giturlparse: 0.14.0 -> 0.15.0
-Date: Tue, 23 Jun 2026 17:27:26 +0000
-Message-ID: <534674.patch.132103ae96b5@nixpkgs.nixlore.dev>
-In-Reply-To: <534674@nixpkgs.nixlore.dev>
-References: <534674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
+Date: Tue, 23 Jun 2026 17:27:40 +0000
+Message-ID: <534609.rc3461671618@nixpkgs.nixlore.dev>
+In-Reply-To: <534609.patch.efdeeebcb912@nixpkgs.nixlore.dev>
+References: <534609@nixpkgs.nixlore.dev> <534609.patch.efdeeebcb912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534674/commits/132103ae96b5a904f4df4b1162e019db75486791
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3461671618
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/giturlparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -146,14 +146,14 @@ optionalAttrs allowAliases aliases
+> [...]
+>                nativeBuildInputs = [ jq ];
+> -              value = toJSON value;
+> +              inherit value;
+>                preferLocalBuild = true;
+>                __structuredAttrs = true;
+>              }
+> +            # if value is null, it won't be present in $NIX_ATTRS_JSON_FILE, but jq returns null in that case
+> +            # jsonNull test keeps this in check
 
-diff --git a/pkgs/development/python-modules/giturlparse/default.nix b/pkgs/development/python-modules/giturlparse/default.nix
-index 011ae2959bc6..d7840793bb70 100644
---- a/pkgs/development/python-modules/giturlparse/default.nix
-+++ b/pkgs/development/python-modules/giturlparse/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "giturlparse";
--  version = "0.14.0";
-+  version = "0.15.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nephila";
-     repo = "giturlparse";
-     tag = version;
--    hash = "sha256-KBJVsg3xpy4WkXlkP+eNTJpGIpZhPI4TwD5/0eCbTL0=";
-+    hash = "sha256-EGhmWudQjzqw8xK/pIj5nZqosBX2lnYEgNRNQ/ePEmo=";
-   };
- 
-   build-system = [
+**non blocking** wording suggestion:
+
+```suggestion
+            # NIX_ATTRS_JSON_FILE won't have `value` if it's null, but jq returns null for missing properties anyway
+```
