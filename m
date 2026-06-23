@@ -1,31 +1,46 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] nixos/doc: mention virtualisation.configFile
-Date: Tue, 23 Jun 2026 16:13:12 +0000
-Message-ID: <534637.patch.21f27f70b230@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] nixos/google-compute-image: forward configFile instead of falling back
+Date: Tue, 23 Jun 2026 16:13:13 +0000
+Message-ID: <534637.patch.d5000091f28d@nixpkgs.nixlore.dev>
 In-Reply-To: <534637@nixpkgs.nixlore.dev>
 References: <534637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637/commits/21f27f70b23088ed310d887a06a658c7feee317d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637/commits/d5000091f28d484ddbc4aace50b9f46675063f48
 X-GitHub-Login: DazWorrall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/virtualisation/google-compute-image.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 0242987a8009..a43ba3fbb881 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -224,6 +224,8 @@
+diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+index 7b43b7d72350..fc99e64bb804 100644
+--- a/nixos/modules/virtualisation/google-compute-image.nix
++++ b/nixos/modules/virtualisation/google-compute-image.nix
+@@ -107,7 +107,10 @@ in
+       fsType = "vfat";
+     };
  
- - The Xen Project Hypervisor has been [updated to version 4.22](https://wiki.xenproject.org/wiki/Xen_Project_4.22_Release_Notes), after [version 4.21](https://wiki.xenproject.org/wiki/Xen_Project_4.21_Release_Notes) was skipped in 26.05. The module now has a separate option to customise the OCaml-based Xen Store Daemon package, `virtualisation.xen.store.package`.
+-    virtualisation.configFile = lib.mkDefault defaultConfigFile;
++    virtualisation.configFile = lib.mkMerge [
++      (lib.mkDefault defaultConfigFile)
++      (lib.mkIf (cfg.configFile != null) cfg.configFile)
++    ];
  
-+- The cloud image builders (Amazon EC2, Azure, Google Compute, DigitalOcean, Linode, OCI and OpenStack) now share a single `virtualisation.configFile` option to control the `/etc/nixos/configuration.nix` installed into generated images. The builder-specific options `virtualisation.googleComputeImage.configFile`, `virtualisation.digitalOceanImage.configFile` and `virtualisation.linodeImage.configFile` continue to work unchanged and take precedence when set.
-+
- - The `shell_interact()` function on interactive runs of NixOS VM tests has been deprecated. Use the SSH backdoor instead.
- 
- - NixOS VM tests now prefer to express durations and timeouts as `datetime.timedelta` values instead of bare numbers. Methods such as `machine.wait_until_succeeds`, `machine.sleep`, `retry`, and `polling_condition` now accept a `timedelta` (e.g., `machine.wait_for_unit("sshd.service", timeout=datetime.timedelta(minutes=1))`). Passing an `int`/`float` as seconds still works but now emits a deprecation warning. Argument names that explicitly defined units were preserved but have had `timedelta` equivalents introduced (`timeout_seconds` → `timeout`, `secs` → `duration`, `seconds_interval` → `interval`).
+     system.nixos.tags = [ "google-compute" ];
+     image.extension = "raw.tar.gz";
+@@ -134,10 +137,9 @@ in
+         popd
+       '';
+       format = "raw";
+-      configFile = if cfg.configFile == null then config.virtualisation.configFile else cfg.configFile;
+       inherit (cfg) contents;
+       partitionTableType = if cfg.efi then "efi" else "legacy";
+-      inherit (config.virtualisation) diskSize;
++      inherit (config.virtualisation) configFile diskSize;
+       memSize = cfg.buildMemSize;
+       inherit config lib pkgs;
+     };
