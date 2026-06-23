@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.246.0 -> 3.247.0
-Date: Tue, 23 Jun 2026 20:54:07 +0000
-Message-ID: <534520.merged.1782248047@nixpkgs.nixlore.dev>
-In-Reply-To: <534520@nixpkgs.nixlore.dev>
-References: <534520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lessc: 4.6.6 -> 4.6.7
+Date: Tue, 23 Jun 2026 21:14:47 +0000
+Message-ID: <534517.r4557149027@nixpkgs.nixlore.dev>
+In-Reply-To: <534517@nixpkgs.nixlore.dev>
+References: <534517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534520
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534517#pullrequestreview-4557149027
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a9ce809baf88f4d7a9942bed28a7ffa86a6810d.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>
