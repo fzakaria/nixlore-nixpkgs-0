@@ -1,15 +1,19 @@
-From: "DazWorrall" <DazWorrall@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/cloud-images: add configFile hooks
-Date: Tue, 23 Jun 2026 16:22:41 +0000
-Message-ID: <534637.c4781248416@nixpkgs.nixlore.dev>
-In-Reply-To: <534637@nixpkgs.nixlore.dev>
-References: <534637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.meilisearch: 0.41.0 -> 0.41.1
+Date: Tue, 23 Jun 2026 16:23:12 +0000
+Message-ID: <534584.r4555164827@nixpkgs.nixlore.dev>
+In-Reply-To: <534584@nixpkgs.nixlore.dev>
+References: <534584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637#issuecomment-4781248416
-X-GitHub-Login: DazWorrall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534584#pullrequestreview-4555164827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @arianvp you're listed as a maintainer of the aws code, I can't see a maintainer for azure but @phaer I think you have some overlap with both, ptal 🙏
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
