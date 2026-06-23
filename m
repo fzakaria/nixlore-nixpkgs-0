@@ -1,17 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
-Date: Tue, 23 Jun 2026 18:01:51 +0000
-Message-ID: <533376.r4555856480@nixpkgs.nixlore.dev>
-In-Reply-To: <533376@nixpkgs.nixlore.dev>
-References: <533376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4_7: init at 4.7-stable
+Date: Tue, 23 Jun 2026 18:31:14 +0000
+Message-ID: <533148.rc3462041161@nixpkgs.nixlore.dev>
+In-Reply-To: <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
+References: <533148@nixpkgs.nixlore.dev> <533148.patch.4d2c1e88b4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376#pullrequestreview-4555856480
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533148#discussion_r3462041161
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 3013 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
+
+I believe this is causing the problem with godot-mono on darwin.  Because of `__structuredAttrs`, this needs to be `"${sconsFlags[@]}"` now.  The fix should go in the first commit.
+
+I'm not seeing any other obvious problems like this.
