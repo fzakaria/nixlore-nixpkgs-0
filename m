@@ -1,21 +1,33 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: decent-sampler: cannot find libexpat.so.1
-Date: Tue, 23 Jun 2026 17:13:10 +0000
-Message-ID: <534590.c4781663452@nixpkgs.nixlore.dev>
-In-Reply-To: <534590@nixpkgs.nixlore.dev>
-References: <534590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
+Date: Tue, 23 Jun 2026 17:14:24 +0000
+Message-ID: <534652.rc3461590805@nixpkgs.nixlore.dev>
+In-Reply-To: <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
+References: <534652@nixpkgs.nixlore.dev> <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534590#issuecomment-4781663452
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r3461590805
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-   This looks fixed on current `master`/`nixos-unstable` by #523476.
+> diff --git a/ci/github-script/stale-conflict.js b/ci/github-script/stale-conflict.js
+> @@ -0,0 +1,143 @@
+> [...]
+> +  if (!nudge) {
+> +    const body = [
+> +      NUDGE_MARKER,
+> +      `@${item.user?.login} This pull request is marked as stale and has had a merge conflict with its target branch for over two months.`,
+> +      '',
+> +      'To get it moving again:',
+> +      '',
+> +      '- Rebase it against the target branch and resolve the merge conflict.',
 
-   I checked the current output: both VST plugin binaries now have a RUNPATH to `expat`, so
- `libexpat.so.1` should be found.
+This would benefit from some links.
 
-   The reported `26.05` commit (`a0374025a863...`) does not contain that fix. So if this
- should be fixed on 26.05 as well, #523476 would need to be backported.
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests covers rebasing for merge conflicts in [part 7](https://github.com/NixOS/nixpkgs/blob/ee5cc2a1363e2cdb52718421255b13e37246dea5/CONTRIBUTING.md?plain=1#L96-L97), but maybe we could add a more specific and less fragile anchor to link to?
+
+```suggestion
+      '- Rebase it against the target branch and resolve the merge conflict. See [How to create pull requests](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests) part 7.',
+```
