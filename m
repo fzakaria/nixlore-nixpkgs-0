@@ -1,98 +1,24 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "xvladqt" <xvladqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tikz-editor: init at 0.5.2
-Date: Tue, 23 Jun 2026 20:27:36 +0000
-Message-ID: <534729.patch.d55adb28731f@nixpkgs.nixlore.dev>
-In-Reply-To: <534729@nixpkgs.nixlore.dev>
-References: <534729@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openblas
+Date: Tue, 23 Jun 2026 20:28:58 +0000
+Message-ID: <534670.c4783185332@nixpkgs.nixlore.dev>
+In-Reply-To: <534670@nixpkgs.nixlore.dev>
+References: <534670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534729/commits/d55adb28731ff6e371b0d725ea9e3e2538fb534a
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534670#issuecomment-4783185332
+X-GitHub-Login: xvladqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Sam Estep <sam@samestep.com>
-Assisted-by: Claude:opus-4.8
----
- pkgs/by-name/ti/tikz-editor/package.nix | 71 +++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ti/tikz-editor/package.nix
-
-diff --git a/pkgs/by-name/ti/tikz-editor/package.nix b/pkgs/by-name/ti/tikz-editor/package.nix
-new file mode 100644
-index 000000000000..070da38a7afd
---- /dev/null
-+++ b/pkgs/by-name/ti/tikz-editor/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  nodejs,
-+  npmHooks,
-+  fetchNpmDeps,
-+  cargo-tauri,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  webkitgtk_4_1,
-+  apple-sdk_15,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tikz-editor";
-+  version = "0.5.2";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-source";
-+    owner = "DominikPeters";
-+    repo = "tikz-editor";
-+    tag = "app-v${finalAttrs.version}";
-+    hash = "sha256-6aTxRLENjFb0UzHsRS50oVvnremmhS+wesLNy0KCKQo=";
-+  };
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-+    inherit (finalAttrs) src;
-+    hash = "sha256-sWOlLLs83AKPW+e79+4wiC3INERZVaKKTb/MJOj7Gt0=";
-+  };
-+
-+  cargoRoot = "apps/desktop/src-tauri";
-+  cargoHash = "sha256-Mf06pOdUiex+JJumA8tlK2mPJSR7usGHQJ3EGR3dDnM=";
-+
-+  preBuild = ''
-+    patchShebangs --build apps/desktop/node_modules
-+    buildAndTestSubdir=$cargoRoot
-+  '';
-+
-+  tauriBuildFlags = [ "--no-sign" ];
-+
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    nodejs
-+    npmHooks.npmConfigHook
-+    pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
-+
-+  buildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      webkitgtk_4_1
-+    ]
-+    # macOS 15 SDK: the Tauri/objc2 stack references AXPrefersNonBlinkingTextInsertionIndicator, a macOS 15 Accessibility symbol absent from the default SDK.
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      apple-sdk_15
-+    ];
-+
-+  meta = {
-+    description = "WYSIWYG editor for TikZ diagrams in LaTeX";
-+    homepage = "https://tikz.dev/editor/";
-+    changelog = "https://github.com/DominikPeters/tikz-editor/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.haansn08 ];
-+    mainProgram = "tikz-editor";
-+    platforms = lib.platforms.all;
-+  };
-+})
+> disable running the test for openblas.
+```
+      (final: prev: {
+        openblas =
+          if prev.stdenv.hostPlatform.system == "i686-linux"
+          then prev.openblas.overrideAttrs (_: {doCheck = false;})
+          else prev.openblas;
+      })
+```
+I locally do this via overlay
