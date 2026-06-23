@@ -1,55 +1,72 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NLTK: URL-Encoded Path Traversal in nltk.data.load() Allows Arbitrary Local File Read
-Date: Tue, 23 Jun 2026 06:30:22 +0000
-Message-ID: <534492@nixpkgs.nixlore.dev>
+Subject: pypdf: Possible infinite loop when processing threads/articles in writer
+Date: Tue, 23 Jun 2026 06:30:24 +0000
+Message-ID: <534493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534493
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1963)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1964)
 
-## [CVE-2026-54293](https://nvd.nist.gov/vuln/detail/CVE-2026-54293)
+## [CVE-2026-54651](https://nvd.nist.gov/vuln/detail/CVE-2026-54651)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): High (H)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**NLTK: URL-Encoded Path Traversal in nltk.data.load() Allows Arbitrary Local File Read**
-NLTK (Natural Language Toolkit) is a suite of open source Python modules, data sets, and tutorials supporting research and development in Natural Language Processing. Prior to 3.10.0-rc1, nltk.data.load() in NLTK is vulnerable to path traversal via URL-encoded path separators and traversal segments when using the nltk: URL scheme. The unsafe-path regex check is performed before url2pathname() decodes the %xx sequences (a classic decode-after-check / TOCTOU-style flaw), allowing an attacker to bypass the protection documented in NLTK's SECURITY.md and read arbitrary files from the filesystem. While literal traversal strings such as ../../../etc/passwd are correctly blocked, encoded variants such as %2fetc%2fpasswd, %2e%2e%2f..., and ..%2f..%2f slip past the regex and are subsequently decoded into a real filesystem path. This vulnerability is fixed in 3.10.0-rc1.
+**pypdf: Possible infinite loop when processing threads/articles in writer**
+pypdf is a free and open-source pure-python PDF library. Prior to 6.13.1, an attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires merging a file with threads/articles into a writer. This vulnerability is fixed in 6.13.1.
 
 ### References
 
-- [https://github.com/nltk/nltk/security/advisories/GHSA-p4gq-832x-fm9v](https://github.com/nltk/nltk/security/advisories/GHSA-p4gq-832x-fm9v) (`x_refsource_CONFIRM`, `exploit`)
-- [https://github.com/nltk/nltk/pull/3575](https://github.com/nltk/nltk/pull/3575) (`x_refsource_MISC`)
+- [https://github.com/py-pdf/pypdf/security/advisories/GHSA-g9xf-7f8q-9mcj](https://github.com/py-pdf/pypdf/security/advisories/GHSA-g9xf-7f8q-9mcj) (`x_refsource_CONFIRM`)
+- [https://github.com/py-pdf/pypdf/pull/3839](https://github.com/py-pdf/pypdf/pull/3839) (`x_refsource_MISC`)
+- [https://github.com/py-pdf/pypdf/releases/tag/6.13.1](https://github.com/py-pdf/pypdf/releases/tag/6.13.1) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `python313Packages.nltk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.nltk+in%3Atitle+-%3E+in%3Atitle))
-  - 3.9.2@nixos-26.05
-  - 3.9.2@nixos-unstable
-- `python314Packages.nltk` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.nltk+in%3Atitle+-%3E+in%3Atitle))
-  - 3.9.2@nixos-26.05
-  - 3.9.2@nixos-unstable
-Affected package maintainers: cc @bengsparks
+- `python313Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
+  - 6.10.2@nixos-26.05
+  - 6.10.2@nixos-unstable
+- `python314Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
+  - 6.10.2@nixos-26.05
+  - 6.10.2@nixos-unstable
+Affected package maintainers: cc @javaes
 
 # Next steps
 
@@ -57,4 +74,4 @@ Affected package maintainers: cc @bengsparks
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/534492
+GitHub: https://github.com/NixOS/nixpkgs/issues/534493
