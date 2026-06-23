@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jsiegel-supplyframe" <jsiegel-supplyframe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.15.5 -> 0.15.10
-Date: Tue, 23 Jun 2026 18:23:39 +0000
-Message-ID: <534680.merged.1782239019@nixpkgs.nixlore.dev>
-In-Reply-To: <534680@nixpkgs.nixlore.dev>
-References: <534680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Tue, 23 Jun 2026 18:24:40 +0000
+Message-ID: <534657.rc3462003954@nixpkgs.nixlore.dev>
+In-Reply-To: <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev> <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534680
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3462003954
+X-GitHub-Login: jsiegel-supplyframe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b09c002324bf104810e9123c30a6bf842835d3b6.
+> diff --git a/AGENTS.md b/AGENTS.md
+> @@ -0,0 +1,3 @@
+> +Before modifying any files in this repository, please read and comply with the Automation/AI policy in [CONTRIBUTING.md](CONTRIBUTING.md#automationai-policy).
+> +
+> +Make no mistakes. We love you.
+
+yeet line 3
