@@ -1,17 +1,15 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.git: 2.35pre20260504 -> 2.35pre20260618
-Date: Tue, 23 Jun 2026 21:50:44 +0000
-Message-ID: <532575.r4557363246@nixpkgs.nixlore.dev>
-In-Reply-To: <532575@nixpkgs.nixlore.dev>
-References: <532575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-dot-ming: fetch all fonts, fix update script, use installFonts
+Date: Tue, 23 Jun 2026 21:52:26 +0000
+Message-ID: <532775.merged.1782251546@nixpkgs.nixlore.dev>
+In-Reply-To: <532775@nixpkgs.nixlore.dev>
+References: <532775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532575#pullrequestreview-4557363246
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532775
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lisanna-dettwyler <lisanna-dettwyler@users.noreply.github.com>
+Merged into master as 581a279477ce8f44027d2ea13d49fdf5f5bdd578.
