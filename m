@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mistune: 3.2.1 -> 3.3.2
-Date: Tue, 23 Jun 2026 19:39:26 +0000
-Message-ID: <533952.c4782812450@nixpkgs.nixlore.dev>
-In-Reply-To: <533952@nixpkgs.nixlore.dev>
-References: <533952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-payments: 3.1.0 -> 4.0.0
+Date: Tue, 23 Jun 2026 19:42:15 +0000
+Message-ID: <533959.r4556575737@nixpkgs.nixlore.dev>
+In-Reply-To: <533959@nixpkgs.nixlore.dev>
+References: <533959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533952#issuecomment-4782812450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533959#pullrequestreview-4556575737
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #534716
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
