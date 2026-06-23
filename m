@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darcs: patch incompatibilities with Stackage Nightly and Cabal 3.14
-Date: Tue, 23 Jun 2026 09:26:00 +0000
-Message-ID: <534264.closed.1782206760@nixpkgs.nixlore.dev>
-In-Reply-To: <534264@nixpkgs.nixlore.dev>
-References: <534264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.15.0 -> 0.15.2
+Date: Tue, 23 Jun 2026 09:27:09 +0000
+Message-ID: <534315.merged.1782206829@nixpkgs.nixlore.dev>
+In-Reply-To: <534315@nixpkgs.nixlore.dev>
+References: <534315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534264
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534315
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b4c420174bd6266542e28a2535f965b92237ba30.
