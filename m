@@ -1,21 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: increase pnpm fetch retries; switch to `fetcherVersion` 4
-Date: Tue, 23 Jun 2026 09:24:24 +0000
-Message-ID: <534337.c4777718319@nixpkgs.nixlore.dev>
-In-Reply-To: <534337@nixpkgs.nixlore.dev>
-References: <534337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] NixOS/plasma6: Modularize various services, avoid "with" & mixed use of "lib." / "inherits"
+Date: Tue, 23 Jun 2026 09:24:59 +0000
+Message-ID: <534124.rc3458543701@nixpkgs.nixlore.dev>
+In-Reply-To: <534124.patch.a2f1b677a9a1@nixpkgs.nixlore.dev>
+References: <534124@nixpkgs.nixlore.dev> <534124.patch.a2f1b677a9a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534337#issuecomment-4777718319
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534124#discussion_r3458543701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a hash mismatch:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/g30hrq6r06azxp527sd4i249bg8c8ssd-tauri-plugin-turso-pnpm-deps.drv':
-         specified: sha256-quVUYsT3u4UBhuJ75QQ4SEuW8MhGQ0vGhtwtUj/eKHs=
-            got:    sha256-aqLyZcOy4BP+ogbZZ3+XND0t12vK1hi74jWfnU2y7mo=
-error: Cannot build '/nix/store/9bd1ljjh4pfricz8d4sdybgwn8ylm1gp-tauri-plugin-turso-0.11.12.drv'.
-```
+> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+
+The `nixos/plasma6: modularize various services & add kwallet unlock with … ` commit is to big, I can't follow it at all. We need to do that in smaller pieces.
