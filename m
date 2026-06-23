@@ -1,27 +1,17 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
-Date: Tue, 23 Jun 2026 07:11:21 +0000
-Message-ID: <512771.rc3457730553@nixpkgs.nixlore.dev>
-In-Reply-To: <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
-References: <512771@nixpkgs.nixlore.dev> <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oxygenfonts: Include missing Oxygen Sans font files and migrate to installFonts
+Date: Tue, 23 Jun 2026 08:29:47 +0000
+Message-ID: <512963.c4777259277@nixpkgs.nixlore.dev>
+In-Reply-To: <512963@nixpkgs.nixlore.dev>
+References: <512963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#discussion_r3457730553
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#issuecomment-4777259277
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -580,6 +580,50 @@ def stop_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
-> [...]
-> +
-> +    def dump_tty_contents(self, tty: str) -> None:
-> +        """Debugging: Dump the contents of the TTY<n>.
-> +
-> +        Reads `/dev/vcs*`, which only exists when the machine is run via the
-> +        interactive driver, not in the Nix sandbox. Intended for interactive
-> +        test development only.
-> +        """
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-see above
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3119
