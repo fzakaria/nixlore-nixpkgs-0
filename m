@@ -1,29 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalping-cli: 1.5.1 -> 1.5.2
-Date: Tue, 23 Jun 2026 07:45:40 +0000
-Message-ID: <534481.c4776900010@nixpkgs.nixlore.dev>
-In-Reply-To: <534481@nixpkgs.nixlore.dev>
-References: <534481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606221 -> 0.1.202606231
+Date: Tue, 23 Jun 2026 07:46:12 +0000
+Message-ID: <534502.c4776904088@nixpkgs.nixlore.dev>
+In-Reply-To: <534502@nixpkgs.nixlore.dev>
+References: <534502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534481#issuecomment-4776900010
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534502#issuecomment-4776904088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@XYenon wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: XYenon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: XYenon is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 534502`
+Commit: `df36357946a0fbbc7480cfef12ecc08322aac7c6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
