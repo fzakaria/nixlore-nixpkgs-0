@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "HypertextEye" <HypertextEye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inscriptis: 2.7.1 -> 2.7.7
-Date: Tue, 23 Jun 2026 20:40:33 +0000
-Message-ID: <534675.r4556942062@nixpkgs.nixlore.dev>
-In-Reply-To: <534675@nixpkgs.nixlore.dev>
-References: <534675@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openblas
+Date: Tue, 23 Jun 2026 20:40:36 +0000
+Message-ID: <534670.c4783271030@nixpkgs.nixlore.dev>
+In-Reply-To: <534670@nixpkgs.nixlore.dev>
+References: <534670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534675#pullrequestreview-4556942062
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534670#issuecomment-4783271030
+X-GitHub-Login: HypertextEye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Now uses httpx2
+It might be a race condition. When I updated my flake I had to build openblas-i686 locally (as well as everything in the dependency chain between lutris/bottles and openblas) and the build was successful. The entire process was about an hour on my system (i7 6700K with 32 GB ram).
