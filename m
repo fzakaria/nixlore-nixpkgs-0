@@ -1,67 +1,24 @@
-From: "tbutterbot" <tbutterbot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genimage: 19 -> 20
-Date: Tue, 23 Jun 2026 16:43:05 +0000
-Message-ID: <534644.c4781420065@nixpkgs.nixlore.dev>
-In-Reply-To: <534644@nixpkgs.nixlore.dev>
-References: <534644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] vscode-langservers-extracted: extract directly from vscodium
+Date: Tue, 23 Jun 2026 16:44:25 +0000
+Message-ID: <534648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534644#issuecomment-4781420065
-X-GitHub-Login: tbutterbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534648
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #531798.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 534644`
-Commit: [`29702ba7667642e7d43b3354b28d6c5dd7a0d28c`](https://github.com/NixOS/nixpkgs/commit/29702ba7667642e7d43b3354b28d6c5dd7a0d28c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29702ba7667642e7d43b3354b28d6c5dd7a0d28c..pull/534644/head))
-Merge: [`aebb6d2a1c82045edc04ef739136a274aed7b619`](https://github.com/NixOS/nixpkgs/commit/aebb6d2a1c82045edc04ef739136a274aed7b619)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/28041347573/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/fa4sv6qk7bsv5h5yyrf5l44qfavv9zrl-genimage-20
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/aaqzaq0mmm6yvizsdrcafrz6ss6nn801-genimage-20
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- genimage
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- genimage
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/534648
+base-commit: ff77533172372be5d4b8566100c73e96d9c57a50
