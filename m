@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] jq: 1.8.1 -> 1.8.2
-Date: Tue, 23 Jun 2026 00:24:05 +0000
-Message-ID: <534087.merged.1782174245@nixpkgs.nixlore.dev>
-In-Reply-To: <534087@nixpkgs.nixlore.dev>
-References: <534087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] authentik: 2025.12.5 -> 2025.12.6
+Date: Tue, 23 Jun 2026 00:25:22 +0000
+Message-ID: <534346.c4774389058@nixpkgs.nixlore.dev>
+In-Reply-To: <534346@nixpkgs.nixlore.dev>
+References: <534346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534087
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534346#issuecomment-4774389058
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 7a2623d1ad30559bb9dc9c922e0975ae64ef4e19.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534346`
+Commit: `bc5ad2a4165af9c05f714e6d967e1cdbf83b386e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- authentik
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
