@@ -1,29 +1,57 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: 1.4.83 -> 1.4.84
-Date: Tue, 23 Jun 2026 20:41:56 +0000
-Message-ID: <534725.c4783280864@nixpkgs.nixlore.dev>
-In-Reply-To: <534725@nixpkgs.nixlore.dev>
-References: <534725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtwebapp: fix `sourceRoot` for `fetchedSourceNameDefault = "full"`
+Date: Tue, 23 Jun 2026 20:42:04 +0000
+Message-ID: <534735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534725#issuecomment-4783280864
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534735
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Without the chnage the build fails on `master` as:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+    $ nix build -f. qtwebapp --arg config ' { fetchedSourceNameDefault = "full"; }' -j1
+    ...
+       > unpacking source archive /nix/store/yi6b975bbh7zd7wj15dan247mkbhlg5x-QtWebApp-1.9.1-github-source
+       > source root is source/QtWebApp
+       > chmod: cannot access 'source/QtWebApp': No such file or directory
 
-Command: `nixpkgs-review pr 534725`
-Commit: `0264173f12b9ee98e9b4869323caf9ced55b801b`
+This happens because the `sourceRoot` hardcodes unpack source dir as `source`. Let's derive it from `src` instead.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lighttpd
-- lighttpd.debug
-- nix-binary-cache
+GitHub: https://github.com/NixOS/nixpkgs/pull/534735
+base-commit: d33f8dabec903ed17bc6f9b3c8fca769faa8c10a
