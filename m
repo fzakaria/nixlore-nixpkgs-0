@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2026.06.10.09.27.stable_01 -> 0.2026.06.17.09.49.stable_02
-Date: Tue, 23 Jun 2026 09:37:48 +0000
-Message-ID: <534533.patch.7567ba1ce1ab@nixpkgs.nixlore.dev>
-In-Reply-To: <534533@nixpkgs.nixlore.dev>
-References: <534533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] firewalld-gui: fix firewall-{applet,config}
+Date: Tue, 23 Jun 2026 09:38:33 +0000
+Message-ID: <534534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534533/commits/7567ba1ce1ab128e5ef7f8a6ed373a02fffeeef6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533173.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 73b6228935a7..c4ffe8afdcda 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-t+okGBJP+1/DTpQSGJLeTJp4aIE8dgfgWXZoAheD4j8=",
--    "version": "0.2026.06.10.09.27.stable_01"
-+    "hash": "sha256-pIq5BHrSSBz/njrIlUFEmh0MlX6N7a8L5JiP3Vc//SI=",
-+    "version": "0.2026.06.17.09.49.stable_02"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-cL/usCvilNG4Hk8y0cy6Eg73s8FWhoFi5AtYQFa+Vl8=",
--    "version": "0.2026.06.10.09.27.stable_01"
-+    "hash": "sha256-U8dX4kC5HHZpJNer3uleKV/JsC8rCQ+06aaSj3xG1dI=",
-+    "version": "0.2026.06.17.09.49.stable_02"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-YaiHMipeocIungev4SiitmobTr3NzFBv5kiY0rY2MNQ=",
--    "version": "0.2026.06.10.09.27.stable_01"
-+    "hash": "sha256-qr3djDc9IRo1O6soaarWoxxPwAJUz71g1EuYGC8C3lg=",
-+    "version": "0.2026.06.17.09.49.stable_02"
-   }
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534534
+base-commit: e707ec4b20bbdcdc87e8566b61cf584e36eecc43
