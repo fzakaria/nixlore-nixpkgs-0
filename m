@@ -1,17 +1,27 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinny{-unwrapped,-desktop}: 4.12.2 -> 4.12.3
-Date: Tue, 23 Jun 2026 16:00:07 +0000
-Message-ID: <534269.rc3461132247@nixpkgs.nixlore.dev>
-In-Reply-To: <534269.rc3460997870@nixpkgs.nixlore.dev>
-References: <534269@nixpkgs.nixlore.dev> <534269.rc3460997870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] katvan: init at 0.12.1
+Date: Tue, 23 Jun 2026 16:07:06 +0000
+Message-ID: <534314.rc3461180158@nixpkgs.nixlore.dev>
+In-Reply-To: <534314.rc3460854959@nixpkgs.nixlore.dev>
+References: <534314@nixpkgs.nixlore.dev> <534314.rc3460854959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534269#discussion_r3461132247
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534314#discussion_r3461180158
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+> diff --git a/pkgs/by-name/ka/katvan/package.nix b/pkgs/by-name/ka/katvan/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  checkInputs = [
+> +    gtest
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "A bare-bones editor for Typst files, with a bias for Right-to-Left editing";
 
-I just noticed only desktop 4.12.4 just got released, which means the Cinny version is now out of sync. This release [does not include any code changes](https://github.com/cinnyapp/cinny-desktop/compare/v4.12.3...v4.12.4), so I'm tempted to keep it at cinny-desktop 4.12.3 still. I'll amend my commit with the correct jq query.
+Right.. `nix-init` artifact...
