@@ -1,32 +1,22 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.blasthttp: init at 0.9.0, python3Packages.badsecrets: 0.13.47 -> 1.2.0
-Date: Tue, 23 Jun 2026 08:29:53 +0000
-Message-ID: <534422.rc3458185775@nixpkgs.nixlore.dev>
-In-Reply-To: <534422.patch.6400c97afd0e@nixpkgs.nixlore.dev>
-References: <534422@nixpkgs.nixlore.dev> <534422.patch.6400c97afd0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sourceHighlight: rename to source-highlight, cleanup
+Date: Tue, 23 Jun 2026 08:30:10 +0000
+Message-ID: <534382.rc3458187399@nixpkgs.nixlore.dev>
+In-Reply-To: <534382.rc3457779893@nixpkgs.nixlore.dev>
+References: <534382@nixpkgs.nixlore.dev> <534382.rc3457779893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534422#discussion_r3458185775
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534382#discussion_r3458187399
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/blasthttp/default.nix b/pkgs/development/python-modules/blasthttp/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "blasthttp" ];
-> +
-> +  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    "tests/python/test_ssl_verify.py"
-> +    "tests/python/test_response_api.py"
-> +    "tests/python/test_no_proxy.py"
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -2077,6 +2077,7 @@ mapAliases {
+>    sourceHanSerifPackages.korean = throw "'sourceHanSerifPackages.korean' has been renamed to/replaced by 'source-han-serif'"; # Converted to throw 2025-10-27
+>    sourceHanSerifPackages.simplified-chinese = throw "'sourceHanSerifPackages.simplified-chinese' has been renamed to/replaced by 'source-han-serif'"; # Converted to throw 2025-10-27
+>    sourceHanSerifPackages.traditional-chinese = throw "'sourceHanSerifPackages.traditional-chinese' has been renamed to/replaced by 'source-han-serif'"; # Converted to throw 2025-10-27
+> +  sourceHighlight = throw "'sourceHilight' has been renamed to/replaced by 'source-highlight'"; # Converted to throw 2026-06-30
 
-From my experiment (add `__darwinAllowLocalNetwork = true;` on top of your previous commit) https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/27999855676/job/82869718132
-
-It seems you only need to disable
- 
-- tests/python/test_no_proxy.py::test_redirect_onto_proxied_host_reevaluates_no_proxy
-- tests/python/test_no_proxy.py::test_redirect_onto_no_proxy_host_reevaluates_to_direct
+Done.
