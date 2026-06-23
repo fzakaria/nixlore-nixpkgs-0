@@ -1,27 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
-Date: Tue, 23 Jun 2026 19:58:43 +0000
-Message-ID: <534609.rc3462567811@nixpkgs.nixlore.dev>
-In-Reply-To: <534609.rc3461631041@nixpkgs.nixlore.dev>
-References: <534609@nixpkgs.nixlore.dev> <534609.rc3461631041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-rs: 0.14.4 -> 0.15.3
+Date: Tue, 23 Jun 2026 19:58:48 +0000
+Message-ID: <534714.closed.1782244728@nixpkgs.nixlore.dev>
+In-Reply-To: <534714@nixpkgs.nixlore.dev>
+References: <534714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3462567811
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534714
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-> @@ -210,6 +227,16 @@ runBuildTests {
-> [...]
-> +  yaml_1_2Null = shouldPass {
-> +    format = formats.yaml_1_2 { };
-> +    input = null;
-> +    # nixfmt insists on removing indentation, so force it with ${"  "}
-> +    expected = ''
-> +
-> +      ${"  "}null
-> +    '';
-
-I have written it this way first, but it looks more explicit with `''`.
+Closed without merging.
