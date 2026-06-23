@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test/php: migrate to nspawn, modernize
-Date: Tue, 23 Jun 2026 09:28:00 +0000
-Message-ID: <534381.merged.1782206880@nixpkgs.nixlore.dev>
-In-Reply-To: <534381@nixpkgs.nixlore.dev>
-References: <534381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.51 -> 0.0.52
+Date: Tue, 23 Jun 2026 09:30:21 +0000
+Message-ID: <534443.merged.1782207021@nixpkgs.nixlore.dev>
+In-Reply-To: <534443@nixpkgs.nixlore.dev>
+References: <534443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534381
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534443
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d133331fb47c66dde9776d233484a0c21ebb11ea.
+Merged into staging-nixos as 9f4e01777a1bed9c803bcd69406ca6a4db4afa18.
