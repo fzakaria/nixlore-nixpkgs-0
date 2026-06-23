@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.5.0 -> 13.6.0
-Date: Tue, 23 Jun 2026 11:34:01 +0000
-Message-ID: <534419.merged.1782214441@nixpkgs.nixlore.dev>
-In-Reply-To: <534419@nixpkgs.nixlore.dev>
-References: <534419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 30.4.0 -> 31.0.0
+Date: Tue, 23 Jun 2026 11:34:13 +0000
+Message-ID: <534554.c4778744579@nixpkgs.nixlore.dev>
+In-Reply-To: <534554@nixpkgs.nixlore.dev>
+References: <534554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534554#issuecomment-4778744579
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e3e5f3b70ce8303e5eb2b1e5dcd494e447e546a8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534554`
+Commit: `26867f4b2b83f6ed3f41131ee0fb46d61bd3d95e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- auto-editor
