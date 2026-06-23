@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.7.0 -> 6.7.1
-Date: Tue, 23 Jun 2026 10:15:22 +0000
-Message-ID: <534539.merged.1782209722@nixpkgs.nixlore.dev>
-In-Reply-To: <534539@nixpkgs.nixlore.dev>
-References: <534539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.devito: 4.8.21 -> 4.8.22
+Date: Tue, 23 Jun 2026 10:18:23 +0000
+Message-ID: <534390.r4552201335@nixpkgs.nixlore.dev>
+In-Reply-To: <534390@nixpkgs.nixlore.dev>
+References: <534390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534539
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534390#pullrequestreview-4552201335
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d612b6851baec13f14c8e3dd52dc10f580a0e57.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
