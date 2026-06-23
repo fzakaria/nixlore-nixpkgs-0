@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: abort if we didn't connect to the backdoor in 5 minutes
-Date: Tue, 23 Jun 2026 18:44:07 +0000
-Message-ID: <534682.closed.1782240247@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 18:44:09 +0000
+Message-ID: <534682.reopened.1782240249@nixpkgs.nixlore.dev>
 In-Reply-To: <534682@nixpkgs.nixlore.dev>
 References: <534682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
