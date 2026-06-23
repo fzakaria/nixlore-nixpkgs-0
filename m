@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] mariadb: 10.6.27, 10.11.18, 11.4.12, 11.8.8
-Date: Tue, 23 Jun 2026 18:02:25 +0000
-Message-ID: <534684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mariadb_106: 10.6.24 -> 10.6.27
+Date: Tue, 23 Jun 2026 18:02:26 +0000
+Message-ID: <534684.patch.d30ce91effef@nixpkgs.nixlore.dev>
+In-Reply-To: <534684@nixpkgs.nixlore.dev>
+References: <534684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534684/commits/d30ce91effef97f43f6c7760aeaded0af74d7b54
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #507491.
+Changelog:
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.25
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.26
+- https://mariadb.com/docs/release-notes/community-server/10.6/10.6.27
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9ce3ec1b92c7922f57fbecc673c07c3de28df792)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534684
-base-commit: b28ea2124da115115b448829d2cc363580b78f22
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 4f44473df795..d68105b9857d 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -382,8 +382,8 @@ self: {
+   # see https://mariadb.org/about/#maintenance-policy for EOLs
+   mariadb_106 = self.callPackage generic {
+     # Supported until 2026-07-06
+-    version = "10.6.24";
+-    hash = "sha256-SeK63GdFcMhg48t6LAFhJKpmKMlfMBMwMEEeXImqFy8=";
++    version = "10.6.27";
++    hash = "sha256-jrdq07Gz0UxWYRzMkQQoFB/lYWAEOBnmR0FgOF9pZl4=";
+   };
+   mariadb_1011 = self.callPackage generic {
+     # Supported until 2028-02-16
