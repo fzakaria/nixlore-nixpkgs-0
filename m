@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "neosimsim" <neosimsim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.mysql-connector-python: rename from mysql-connector
-Date: Tue, 23 Jun 2026 05:01:36 +0000
-Message-ID: <534028.rc3457114209@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 05:35:30 +0000
+Message-ID: <534028.rc3457264011@nixpkgs.nixlore.dev>
 In-Reply-To: <534028.rc3456833155@nixpkgs.nixlore.dev>
 References: <534028@nixpkgs.nixlore.dev> <534028.rc3456833155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534028#discussion_r3457114209
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534028#discussion_r3457264011
+X-GitHub-Login: neosimsim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    mutag = throw "mutag has been removed because it is unmaintained since 2018"; # added 2025-05-25
 > +  mysql-connector = mysql-connector-python; # added 2026-06-21
 
-Because it's a rename. It will be converted to an error eventually.
+Makes sense.
