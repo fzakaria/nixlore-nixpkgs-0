@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tchekda" <Tchekda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant.custom-components.rako: init at 0.0.6
-Date: Sun, 14 Jun 2026 23:08:20 +0000
-Message-ID: <447283.closed.1781478500@nixpkgs.nixlore.dev>
-In-Reply-To: <447283@nixpkgs.nixlore.dev>
-References: <447283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/bird-lg: init
+Date: Tue, 23 Jun 2026 13:58:22 +0000
+Message-ID: <447460.r4553986506@nixpkgs.nixlore.dev>
+In-Reply-To: <447460@nixpkgs.nixlore.dev>
+References: <447460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447283
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447460#pullrequestreview-4553986506
+X-GitHub-Login: Tchekda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
