@@ -1,34 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.scippneutron: init at 26.6.0
-Date: Tue, 23 Jun 2026 21:42:00 +0000
-Message-ID: <534449.c4783708983@nixpkgs.nixlore.dev>
-In-Reply-To: <534449@nixpkgs.nixlore.dev>
-References: <534449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lessc: 4.6.6 -> 4.6.7
+Date: Tue, 23 Jun 2026 21:44:54 +0000
+Message-ID: <534517.merged.1782251094@nixpkgs.nixlore.dev>
+In-Reply-To: <534517@nixpkgs.nixlore.dev>
+References: <534517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534449#issuecomment-4783708983
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534449`
-Commit: `3ef8e1eaa750a109911fa851a8a414be6eaa32cd`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.cyclebane
-- python313Packages.sciline
-- python313Packages.scippneutron
-- python313Packages.scippnexus
-- python314Packages.cyclebane
-- python314Packages.sciline
-- python314Packages.scippneutron
-- python314Packages.scippnexus
+Merged into master as c5b682ab02056fddf8a14bc7aad874ad642aa2cd.
