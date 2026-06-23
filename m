@@ -1,34 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JaccoVE" <JaccoVE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
-Date: Tue, 23 Jun 2026 10:13:09 +0000
-Message-ID: <533819.c4778115112@nixpkgs.nixlore.dev>
-In-Reply-To: <533819@nixpkgs.nixlore.dev>
-References: <533819@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut: Fails to launch
+Date: Tue, 23 Jun 2026 11:35:56 +0000
+Message-ID: <533958.c4778758503@nixpkgs.nixlore.dev>
+In-Reply-To: <533958@nixpkgs.nixlore.dev>
+References: <533958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533819#issuecomment-4778115112
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4778758503
+X-GitHub-Login: JaccoVE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kenis0225 wants to merge this PR.
+Attempted the steps above, this is what I got:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :x: kenis0225 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: kenis0225 is a maintainer of all touched packages on the master branch.
+https://github.com/user-attachments/assets/6986d1e4-720d-43b0-a365-ac80ce54442a
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - L-Trump
-> - luftmensch-luftmensch
-
-:x: Pull Request could not be merged (#305350)
+I'm however unsure how to interpret this
