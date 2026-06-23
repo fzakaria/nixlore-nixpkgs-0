@@ -1,28 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.griffecli: init at 2.0.2
-Date: Tue, 23 Jun 2026 20:00:35 +0000
-Message-ID: <534722.c4782969406@nixpkgs.nixlore.dev>
-In-Reply-To: <534722@nixpkgs.nixlore.dev>
-References: <534722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reapply "pkgs-lib/formats: Use .attrs.json where possible"
+Date: Tue, 23 Jun 2026 20:01:03 +0000
+Message-ID: <534609.rc3462580075@nixpkgs.nixlore.dev>
+In-Reply-To: <534609.rc3461671618@nixpkgs.nixlore.dev>
+References: <534609@nixpkgs.nixlore.dev> <534609.rc3461671618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534722#issuecomment-4782969406
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534609#discussion_r3462580075
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+> @@ -146,14 +146,14 @@ optionalAttrs allowAliases aliases
+> [...]
+>                nativeBuildInputs = [ jq ];
+> -              value = toJSON value;
+> +              inherit value;
+>                preferLocalBuild = true;
+>                __structuredAttrs = true;
+>              }
+> +            # if value is null, it won't be present in $NIX_ATTRS_JSON_FILE, but jq returns null in that case
+> +            # jsonNull test keeps this in check
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534722`
-Commit: `5b7a134a1c72072c989660d41ac84fd7912837df`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.griffecli
-- python314Packages.griffecli
+I like yours better, applied.
