@@ -1,19 +1,51 @@
-From: "mpilgrem" <mpilgrem@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [haskell-updates] stack: patch for semaphore-compat >= 2.0
-Date: Tue, 23 Jun 2026 16:52:53 +0000
-Message-ID: <534567.c4781502731@nixpkgs.nixlore.dev>
-In-Reply-To: <534567@nixpkgs.nixlore.dev>
-References: <534567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vscode-langservers-extracted: extract directly from vscodium
+Date: Tue, 23 Jun 2026 16:53:01 +0000
+Message-ID: <534649.c4781503864@nixpkgs.nixlore.dev>
+In-Reply-To: <534649@nixpkgs.nixlore.dev>
+References: <534649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534567#issuecomment-4781502731
-X-GitHub-Login: mpilgrem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534649#issuecomment-4781503864
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stack is not intended to be built against packages other than those specified by its `stack.yaml` file. See: https://hackage.haskell.org/package/stack. 
+## :white_check_mark: `nixpkgs-review` result
 
-'Official' Stack 3.11.1 binaries are built against GHC 9.10.3 and (mostly) packages in Stackage LTS Haskell 24.43. (Unusually, because Stackage is not up to date with developments with `crypton-*`, there are a number of extra-deps at the moment.)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-EDIT: My general approach is for the most recent 'official' Stack binaries to be built against the most recent Stackage LTS Haskell snapshot. As soon as Stackage adopts a version of GHC that depends on `semaphore-compat >= 2.0.0`, Stack will aim to support it. (However, I will need to understand what that will mean for users of earlier versions of GHC that support semaphore.)
+Command: `nixpkgs-review pr 534649`
+Commit: [`a4efe38d7d2a30cad78d542fd40a61b513a1b29e`](https://github.com/NixOS/nixpkgs/commit/a4efe38d7d2a30cad78d542fd40a61b513a1b29e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4efe38d7d2a30cad78d542fd40a61b513a1b29e..pull/534649/head))
+Merge: [`4409b939a8f21dacc024c2c4da12c8ef3943f9ff`](https://github.com/NixOS/nixpkgs/commit/4409b939a8f21dacc024c2c4da12c8ef3943f9ff)
+
+Logs: https://github.com/CathalMullan/nixpkgs-review-gha/actions/runs/28041950714/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-langservers-extracted
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-langservers-extracted
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-langservers-extracted
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- vscode-langservers-extracted
