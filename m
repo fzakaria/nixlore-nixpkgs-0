@@ -1,15 +1,17 @@
-From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openblas
-Date: Tue, 23 Jun 2026 17:48:31 +0000
-Message-ID: <534670.c4781946354@nixpkgs.nixlore.dev>
-In-Reply-To: <534670@nixpkgs.nixlore.dev>
-References: <534670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genimage: 19 -> 20
+Date: Tue, 23 Jun 2026 17:48:36 +0000
+Message-ID: <534644.c4781947015@nixpkgs.nixlore.dev>
+In-Reply-To: <534644@nixpkgs.nixlore.dev>
+References: <534644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534670#issuecomment-4781946354
-X-GitHub-Login: ToRRent1812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534644#issuecomment-4781947015
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also causes Lutris to not update on nixos-26.05
+> change from tarball to fetchFromGitHub because version 20 is only on official github repo
+
+Start sentence with capitcal letter and end with a period, then add to git commit message please?
