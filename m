@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.osc-lib: fix hash which was forgotten to be updated
-Date: Tue, 23 Jun 2026 09:14:44 +0000
-Message-ID: <534192.reopened.1782206084@nixpkgs.nixlore.dev>
-In-Reply-To: <534192@nixpkgs.nixlore.dev>
-References: <534192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.xarray: add pytest-xdist to speed up tests by 2x
+Date: Tue, 23 Jun 2026 09:15:42 +0000
+Message-ID: <534526.closed.1782206142@nixpkgs.nixlore.dev>
+In-Reply-To: <534526@nixpkgs.nixlore.dev>
+References: <534526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534192
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534526
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
