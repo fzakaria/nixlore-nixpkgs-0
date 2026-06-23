@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pypdf: Possible infinite loop when processing outlines/bookmarks in writer
-Date: Tue, 23 Jun 2026 06:30:17 +0000
-Message-ID: <534489@nixpkgs.nixlore.dev>
+Subject: Vite: `server.fs.deny` bypass on Windows alternate paths
+Date: Tue, 23 Jun 2026 06:30:19 +0000
+Message-ID: <534490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534490
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1960)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1961)
 
-## [CVE-2026-54531](https://nvd.nist.gov/vuln/detail/CVE-2026-54531)
+## [CVE-2026-53571](https://nvd.nist.gov/vuln/detail/CVE-2026-53571)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.2 HIGH** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
+- Attack Requirement (AT): Present (P)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
+- Modified Attack Requirement (MAT): Present (P)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,24 +49,18 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**pypdf: Possible infinite loop when processing outlines/bookmarks in writer**
-pypdf is a free and open-source pure-python PDF library. Prior to 6.13.0, an attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires merging a file with outlines into a writer. This vulnerability is fixed in 6.13.0.
+**Vite: `server.fs.deny` bypass on Windows alternate paths**
+Vite is a frontend tooling framework for JavaScript. Prior to 8.0.16, 7.3.5, and 6.4.3, the contents of files that are specified by server.fs.deny can be returned to the browser on Windows. Vite’s dev server denies direct access to sensitive files through server.fs.deny, including entries such as .env, .env.*, and *.{crt,pem}. However, on Windows, the deny logic does not correctly normalize NTFS ADS path forms before access checks are applied. Because of this, requests such as /.env::$DATA?raw are treated as allowed paths, while Windows resolves them to the original file's default data stream. Similar to that, Windows allows accessing a file using a different name with the 8.3 short name compatibility feature. Vite did not reject accessing files via them. This vulnerability is fixed in 8.0.16, 7.3.5, and 6.4.3.
 
 ### References
 
-- [https://github.com/py-pdf/pypdf/security/advisories/GHSA-m2v9-299j-rv96](https://github.com/py-pdf/pypdf/security/advisories/GHSA-m2v9-299j-rv96) (`x_refsource_CONFIRM`)
-- [https://github.com/py-pdf/pypdf/pull/3830](https://github.com/py-pdf/pypdf/pull/3830) (`x_refsource_MISC`)
-- [https://github.com/py-pdf/pypdf/releases/tag/6.13.0](https://github.com/py-pdf/pypdf/releases/tag/6.13.0) (`x_refsource_MISC`)
+- [https://github.com/vitejs/vite/security/advisories/GHSA-fx2h-pf6j-xcff](https://github.com/vitejs/vite/security/advisories/GHSA-fx2h-pf6j-xcff) (`x_refsource_CONFIRM`, `exploit`)
 
 ### Affected packages
 
-- `python313Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
-  - 6.10.2@nixos-26.05
-  - 6.10.2@nixos-unstable
-- `python314Packages.pypdf` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pypdf+in%3Atitle+-%3E+in%3Atitle))
-  - 6.10.2@nixos-26.05
-  - 6.10.2@nixos-unstable
-Affected package maintainers: cc @javaes
+- `vitejs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vitejs+in%3Atitle+-%3E+in%3Atitle))
+  - 7.3.1@nixos-26.05
+  - 7.3.1@nixos-unstable
 
 # Next steps
 
@@ -74,4 +68,4 @@ Affected package maintainers: cc @javaes
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/534489
+GitHub: https://github.com/NixOS/nixpkgs/issues/534490
