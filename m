@@ -1,47 +1,30 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlang: add meta.mainProgram
-Date: Tue, 23 Jun 2026 16:48:21 +0000
-Message-ID: <534651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlang: add meta.mainProgram
+Date: Tue, 23 Jun 2026 16:48:22 +0000
+Message-ID: <534651.patch.ef53a9d8ad55@nixpkgs.nixlore.dev>
+In-Reply-To: <534651@nixpkgs.nixlore.dev>
+References: <534651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534651/commits/ef53a9d8ad55092e965e8d84e1d90b849ca1f149
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534651
-base-commit: 4282c0e2838fa8c8adbbc63a379b27ad966dbdac
+ pkgs/development/interpreters/erlang/generic-builder.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 646bf961f038..1de407287b7d 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -161,6 +161,7 @@ stdenv.mkDerivation {
+   };
+ 
+   meta = {
++    mainProgram = "erl";
+     homepage = "https://www.erlang.org/";
+     downloadPage = "https://www.erlang.org/download.html";
+     description = "Programming language used for massively scalable soft real-time systems";
