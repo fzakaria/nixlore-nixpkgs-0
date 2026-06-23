@@ -1,19 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gst_all_1.gst-*: 1.26.11 -> 1.28.4
-Date: Mon, 22 Jun 2026 13:01:21 +0000
-Message-ID: <514056.r4544266788@nixpkgs.nixlore.dev>
-In-Reply-To: <514056@nixpkgs.nixlore.dev>
-References: <514056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ds4u: Init at 0.1.1
+Date: Tue, 23 Jun 2026 00:49:16 +0000
+Message-ID: <514236.c4774502475@nixpkgs.nixlore.dev>
+In-Reply-To: <514236@nixpkgs.nixlore.dev>
+References: <514236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514056#pullrequestreview-4544266788
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514236#issuecomment-4774502475
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@Hesiod if you split out the changes to the rust thing to a different PR (and optionally reenable the python tests with the patch i posted) i think we can merge this now
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3118
