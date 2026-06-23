@@ -1,34 +1,29 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tree-sitter-grammars: build wasm grammars on Hydra
-Date: Tue, 23 Jun 2026 18:13:50 +0000
-Message-ID: <534687.patch.4d894682215c@nixpkgs.nixlore.dev>
-In-Reply-To: <534687@nixpkgs.nixlore.dev>
-References: <534687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drupal: 11.3.11 -> 11.3.13
+Date: Tue, 23 Jun 2026 18:17:46 +0000
+Message-ID: <534647.c4782171956@nixpkgs.nixlore.dev>
+In-Reply-To: <534647@nixpkgs.nixlore.dev>
+References: <534647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687/commits/4d894682215ca90d3f076779bfaa268b2e7a4c91
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534647#issuecomment-4782171956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the WASI grammar builds to release-cross so Hydra covers every
-grammar that compiles to WebAssembly.
----
- pkgs/top-level/release-cross.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@OulipianSummer wants to merge this PR.
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index cc0ab49a8c40..13fda84028dd 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -121,6 +121,9 @@ let
-     gmp = nativePlatforms;
-     boehmgc = nativePlatforms;
-     hello = nativePlatforms;
-+    tree-sitter.builtGrammars =
-+      mapAttrs (_: _: nativePlatforms)
-+        (pkgsForCross systems.examples.wasi32 (builtins.head supportedSystems)).tree-sitter.builtGrammars;
-     zlib = nativePlatforms;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
