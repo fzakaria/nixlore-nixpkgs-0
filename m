@@ -1,16 +1,15 @@
-From: "tgi74" <tgi74@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boat-cli: init at 0.9.1
-Date: Tue, 23 Jun 2026 10:49:25 +0000
-Message-ID: <512362.c4778388065@nixpkgs.nixlore.dev>
-In-Reply-To: <512362@nixpkgs.nixlore.dev>
-References: <512362@nixpkgs.nixlore.dev>
+Subject: Re: scanf %mc off-by-one heap buffer overflow
+Date: Tue, 23 Jun 2026 13:29:18 +0000
+Message-ID: <512409.c4779718535@nixpkgs.nixlore.dev>
+In-Reply-To: <512409@nixpkgs.nixlore.dev>
+References: <512409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512362#issuecomment-4778388065
-X-GitHub-Login: tgi74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512409#issuecomment-4779718535
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updated to 0.9.1
-- Added `passthru.updateScript`
+Getting a bit lost in the maze of staging merges but is it really the case this CVE [Base Score:  9.8 CRITICAL] took nearly one month to make its way into `release-26.05` ? (Cc https://github.com/NixOS/nixpkgs/pull/523468)
