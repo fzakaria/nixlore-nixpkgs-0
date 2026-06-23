@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.183 -> 2.1.185
-Date: Tue, 23 Jun 2026 01:30:38 +0000
-Message-ID: <534041.c4774783245@nixpkgs.nixlore.dev>
-In-Reply-To: <534041@nixpkgs.nixlore.dev>
-References: <534041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ticker: 5.2.1 -> 5.3.0
+Date: Tue, 23 Jun 2026 02:21:39 +0000
+Message-ID: <534030.c4775030889@nixpkgs.nixlore.dev>
+In-Reply-To: <534030@nixpkgs.nixlore.dev>
+References: <534030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534041#issuecomment-4774783245
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534030#issuecomment-4775030889
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-534041-to-release-26.05 origin/release-26.05
-cd .worktree/backport-534041-to-release-26.05
-git switch --create backport-534041-to-release-26.05
-git cherry-pick -x 164dc6f1b0f2d061ce9470b308367daff4202261 f1b5f9e364b0e906482c4efef4268b6909099e71
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534030`
+Commit: `cef2ac97db72a1f0261377a47c792bf6cb54a5c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ticker
