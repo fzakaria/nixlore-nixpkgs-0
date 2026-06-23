@@ -1,49 +1,43 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: abort if we didn't connect to the backdoor in 5 minutes
-Date: Tue, 23 Jun 2026 18:00:36 +0000
-Message-ID: <534682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: abort if we didn't connect to the backdoor in 5 minutes
+Date: Tue, 23 Jun 2026 18:00:37 +0000
+Message-ID: <534682.patch.3aebc40624d5@nixpkgs.nixlore.dev>
+In-Reply-To: <534682@nixpkgs.nixlore.dev>
+References: <534682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534682/commits/3aebc40624d576bd95cc17da7db374e2582d6df0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a lot of minutes, but less than the 1 hour it would normally take to time out the entire build.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This is a lot of minutes, but less than the 1 hour it would normally take
+to time out the entire build.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534682
-base-commit: 17180d0f3d1285de4f3fd01b14d71f7eab442c00
+ nixos/lib/test-driver/src/test_driver/machine/__init__.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index db96445af912..a202956abff4 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1044,12 +1044,16 @@ class QemuMachine(BaseMachine):
+             assert self.shell
+ 
+             tic = time.time()
+-            # TODO: do we want to bail after a set number of attempts?
+-            while not shell_ready(timeout_secs=30):
++
++            for _ in range(10):
++                if shell_ready(timeout_secs=30):
++                    break
+                 self.log("Guest root shell did not produce any data yet...")
+                 self.log(
+                     "  To debug, enter the VM and run 'systemctl status backdoor.service'."
+                 )
++            else:
++                raise RuntimeError("Shell did not start in time")
+ 
+             while True:
+                 chunk = self.shell.recv(1024)
