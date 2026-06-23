@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.xarray: add pytest-xdist to speed up tests by 2x
-Date: Tue, 23 Jun 2026 14:43:10 +0000
-Message-ID: <534526.c4780400073@nixpkgs.nixlore.dev>
-In-Reply-To: <534526@nixpkgs.nixlore.dev>
-References: <534526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.4.59 -> 0.4.60
+Date: Tue, 23 Jun 2026 14:45:38 +0000
+Message-ID: <534436.r4554375253@nixpkgs.nixlore.dev>
+In-Reply-To: <534436@nixpkgs.nixlore.dev>
+References: <534436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534526#issuecomment-4780400073
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534436#pullrequestreview-4554375253
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How many cores do you have configured in nix?
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
