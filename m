@@ -1,38 +1,17 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mariadb_118: 11.8.5 -> 11.8.8
-Date: Tue, 23 Jun 2026 18:02:29 +0000
-Message-ID: <534684.patch.29f04b62bf42@nixpkgs.nixlore.dev>
-In-Reply-To: <534684@nixpkgs.nixlore.dev>
-References: <534684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: abort if we didn't connect to the backdoor in 5 minutes
+Date: Tue, 23 Jun 2026 18:05:52 +0000
+Message-ID: <534682.r4555887351@nixpkgs.nixlore.dev>
+In-Reply-To: <534682@nixpkgs.nixlore.dev>
+References: <534682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534684/commits/29f04b62bf4228e62c9ed3821090e50d7be27579
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534682#pullrequestreview-4555887351
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-- https://mariadb.com/docs/release-notes/community-server/11.8/11.8.6
-- https://mariadb.com/docs/release-notes/community-server/11.8/11.8.7
-- https://mariadb.com/docs/release-notes/community-server/11.8/11.8.8
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-(cherry picked from commit 542c1f548c14b846768c27f5ec8115b82b087fae)
----
- pkgs/servers/sql/mariadb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index b43235ec18a9..347a8f318b0a 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -409,7 +409,7 @@ self: {
-   };
-   mariadb_118 = self.callPackage generic {
-     # Supported until 2028-06-04
--    version = "11.8.5";
--    hash = "sha256-vLc5RWnAiHfCg+FkmGlQRTG+6MqvowKI8HjjDZn8ufY=";
-+    version = "11.8.8";
-+    hash = "sha256-vQI6SVn68BLbfw6/wNJ2cp5n5UQ98ZMWP5jYD9/FJMk=";
-   };
- }
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
