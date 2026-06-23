@@ -1,15 +1,17 @@
-From: "lveneris" <lveneris@users.noreply.github.com>
+From: "asonix" <asonix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Fri, 19 Jun 2026 16:58:31 +0000
-Message-ID: <498572.c4753438159@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shticker-book-unwritten: 1.2.0 -> 1.3.0
+Date: Tue, 23 Jun 2026 18:33:04 +0000
+Message-ID: <498787.c4782288936@nixpkgs.nixlore.dev>
+In-Reply-To: <498787@nixpkgs.nixlore.dev>
+References: <498787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-4753438159
-X-GitHub-Login: lveneris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498787#issuecomment-4782288936
+X-GitHub-Login: asonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to add `stripRoot` awareness to `update.mjs` for some of the helium dependencies, but now that's fixed, I have successfully completed my first automated upgrade using `update.mjs`. This should greatly reduce the required maintenance effort of the new package.
+fwiw https://github.com/NixOS/nixpkgs/pull/392239 looks like a more interesting upgrade, since it exposes the ability to build the package to use the system secret store.
+
+on a side note, I contributed the system secret store code to shticker-book-unwritten and am disappointed nixos hasn't picked it up yet despite being published for more than a year
