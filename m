@@ -1,147 +1,101 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue for zlib
-Date: Tue, 23 Jun 2026 21:47:50 +0000
-Message-ID: <490999.c4783764607@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 22:02:13 +0000
+Message-ID: <490999.c4783864072@nixpkgs.nixlore.dev>
 In-Reply-To: <490999@nixpkgs.nixlore.dev>
 References: <490999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999#issuecomment-4783764607
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999#issuecomment-4783864072
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to pass eval, i poked a build to see if this has *any* chance of working:
-Patch collapsed in details because it is quite long
-```diff
-diff --git a/pkgs/by-name/gt/gtest/package.nix b/pkgs/by-name/gt/gtest/package.nix
-index 49d5de368f04..6201fbff1876 100644
---- a/pkgs/by-name/gt/gtest/package.nix
-+++ b/pkgs/by-name/gt/gtest/package.nix
-@@ -1,9 +1,8 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
--  cmake,
--  ninja,
-+  fetchurl,
-+  cmakeMinimal,
-   withAbseil ? false,
-   abseil-cpp,
-   re2,
-@@ -36,11 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  src = fetchFromGitHub {
--    owner = "google";
--    repo = "googletest";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-HIHMxAUR4bjmFLoltJeIAVSulVQ6kVuIT2Ku+lwAx/4=";
-+  src = fetchurl {
-+    url = "https://github.com/google/googletest/archive/refs/tags/v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-Zfq3AdmCnTjLd8FKzcQx0hCL/b+JeeQOuK5Wft8Qsnw=";
-   };
- 
-   patches = [
-@@ -48,8 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
--    cmake
--    ninja
-+    cmakeMinimal
-   ]
-   ++ lib.optionals withAbseil [
-     abseil-cpp
-diff --git a/pkgs/by-name/zl/zlib-ng/package.nix b/pkgs/by-name/zl/zlib-ng/package.nix
-index 6d813b919db7..a2b94333bcd2 100644
---- a/pkgs/by-name/zl/zlib-ng/package.nix
-+++ b/pkgs/by-name/zl/zlib-ng/package.nix
-@@ -1,22 +1,21 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
--  cmake,
-+  fetchurl,
-+  cmakeMinimal,
-   pkg-config,
-   gtest,
-   withZlibCompat ? false,
-+  withChecks ? true,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zlib-ng";
-   version = "2.3.3";
- 
--  src = fetchFromGitHub {
--    owner = "zlib-ng";
--    repo = "zlib-ng";
--    rev = finalAttrs.version;
--    hash = "sha256-6GlHCnx9dQtmViPnvHnMS+l9Z+g6M8ynrSxLhLtmAKU=";
-+  src = fetchurl {
-+    url = "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/${finalAttrs.version}.tar.gz";
-+    hash = "sha256-+cZaqchS64JVtjb9nwfOHEBvBh7Bmi59UIsxjKDJB9E=";
-   };
- 
-   outputs = [
-@@ -26,8 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  doCheck = withChecks;
-+
-   nativeBuildInputs = [
--    cmake
-+    cmakeMinimal
-     pkg-config
-   ];
- 
-@@ -37,12 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
-     NIX_CFLAGS_COMPILE = "-D_XOPEN_SOURCE=700";
-   };
- 
--  buildInputs = [ gtest ];
-+  checkInputs = [ gtest ];
- 
-   cmakeFlags = [
-     "-DCMAKE_INSTALL_PREFIX=/"
-     "-DBUILD_SHARED_LIBS=ON"
-     "-DINSTALL_UTILS=OFF"
-+    (lib.cmakeBool "WITH_GTEST" withChecks)
-   ]
-   ++ lib.optionals withZlibCompat [ "-DZLIB_COMPAT=ON" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc70e4476e16..ec3da5bca618 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -573,7 +573,7 @@ with pkgs;
-         curl = buildPackages.curlMinimal.override (old: rec {
-           # break dependency cycles
-           fetchurl = stdenv.fetchurlBoot;
--          zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; };
-+          zlib = buildPackages.zlib.override { fetchurl = stdenv.fetchurlBoot; withChecks = false; };
-           pkg-config = buildPackages.pkg-config.override (old: {
-             pkg-config = old.pkg-config.override {
-               fetchurl = stdenv.fetchurlBoot;
-@@ -6958,12 +6958,7 @@ with pkgs;
- 
-   xgboostWithCuda = xgboost.override { cudaSupport = true; };
- 
--  zlib = callPackage ../development/libraries/zlib {
--    stdenv =
--      # zlib is a dependency of xcbuild. Avoid an infinite recursion by using a bootstrap stdenv
--      # that does not propagate xcrun.
--      if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
--  };
-+  zlib = zlib-ng.override { withZlibCompat = true; };
- 
-   inherit
-     (rec {
+> Might cmakeMinimal be sufficient to build zlib-ng maybe?
 
+Yes, that will be needed for switching to zlib-ng, but also see why zlib to cmake switch was blocked: https://github.com/NixOS/nixpkgs/pull/491862
+Darwin is the one that requires attention in particular, you can test that eval is broken there with
+`nix-instantiate . -A hello --argstr system "aarch64-darwin"`
+
+...Maybe can just do something stupid like just using using a bootstrap version of zlib,
+adding it here: https://github.com/NixOS/nixpkgs/blob/632ab50a1ab16ae71f4fd131759f23566dcf6dec/pkgs/stdenv/darwin/default.nix
+That seems to pass eval if I add an autoconf based zlib build in stage1, but not sure what is the correct way of doing it, and zlib exists in bootstrapTools, so maybe somehow it can be reused?
+
+Patch, maybe something like this
+```diff
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index d7e0dbf2c..0dfd2cc9d 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -238,6 +238,7 @@ let
+       pcre2
+       xar
+       xz
++      zlib
+       ;
+   };
+ 
+@@ -280,7 +281,6 @@ let
+       ncurses
+       openpam
+       xcbuild
+-      zlib
+       ;
+   };
+   sdkDarwinPackages = prevStage: {
+@@ -363,6 +363,10 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+         file = null;
+         gnugrep = bootstrapTools;
+         pbzx = bootstrapTools;
++        zlib = bootstrapTools // {
++          # perl wants .dev output of zlib for some reason...
++          dev = "/null";
++        };
+ 
+         # Build expand-response-params with an unwrapped clang. This works because the SDK has headers and stubs,
+         # which is all that’s needed.
+@@ -529,6 +533,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           gnugrep
+           ld64
+           pbzx
++          zlib
+           ;
+         inherit (prevStage.darwin) binutils-unwrapped sigtool;
+       }
+@@ -546,7 +551,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+       name = "bootstrap-stage1";
+ 
+       overrides = self: super: {
+-        inherit (prevStage) ccWrapperStdenv cctools ld64;
++        inherit (prevStage) ccWrapperStdenv cctools ld64 zlib;
+ 
+         binutils-unwrapped = throw "nothing in the Darwin bootstrap should depend on GNU binutils";
+         curl = throw "nothing in the Darwin bootstrap can depend on curl";
+@@ -657,7 +662,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+     assert allDeps isFromBootstrapFiles [
+       (llvmLibrariesPackages prevStage)
+       (llvmToolsPackages prevStage)
+-      { inherit (prevStage) ld64; }
++      { inherit (prevStage) ld64 zlib; }
+     ];
+ 
+     assert allDeps isBuiltByBootstrapFilesCompiler [
+@@ -686,6 +691,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           (lib.removeAttrs (bintoolsPackages prevStage) [
+             "ld64"
+             "cctools"
++            "zlib"
+           ])
+           (llvmToolsDeps prevStage)
+           (sdkPackages prevStage)
+@@ -696,6 +702,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+             # Disable ld64’s install check phase because the required LTO libraries are not built yet.
+             ld64 = super.ld64.overrideAttrs { doInstallCheck = false; };
+ 
++            zlib = super.zlib-ng.override { withZlibCompat = true; };
++
+             darwin = super.darwin.overrideScope (
+               selfDarwin: superDarwin:
+               darwinPackages prevStage
 ```
