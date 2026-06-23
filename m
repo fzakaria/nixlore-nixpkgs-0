@@ -1,21 +1,17 @@
-From: "SaltedFishesNG" <SaltedFishesNG@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: make systemd token modules discoverable
-Date: Mon, 22 Jun 2026 17:26:23 +0000
-Message-ID: <487497.c4771023307@nixpkgs.nixlore.dev>
-In-Reply-To: <487497@nixpkgs.nixlore.dev>
-References: <487497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coloraide: 7.0 -> 8.8.1
+Date: Tue, 23 Jun 2026 16:02:42 +0000
+Message-ID: <487536.r4554996880@nixpkgs.nixlore.dev>
+In-Reply-To: <487536@nixpkgs.nixlore.dev>
+References: <487536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487497#issuecomment-4771023307
-X-GitHub-Login: SaltedFishesNG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487536#pullrequestreview-4554996880
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's exactly what I mean though. These are plugins. We should make this a system where the parts get compiled with a normal dependency graph and then get combined later according to the use case, because that's what plugins are for.
+Approved.
 
-I agree that proper plugin support would be a cleaner long-term direction.
-
-But... at least today, there don't seem to be many packages in nixpkgs that use cryptsetup, and the only cryptsetup plugin we currently package is the one provided by systemd.
-
-I'm also not sure what the interface would look like in practice. If systemd remains the only plugin and is enabled by default, the resulting abstraction may end up being a bit awkward.....
+Reviewed-by: djacu <djacu@users.noreply.github.com>
