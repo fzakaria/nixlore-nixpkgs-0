@@ -1,21 +1,15 @@
 From: "jsiegel-supplyframe" <jsiegel-supplyframe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Tue, 23 Jun 2026 18:24:40 +0000
-Message-ID: <534657.rc3462003954@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 18:25:23 +0000
+Message-ID: <534657.c4782228081@nixpkgs.nixlore.dev>
+In-Reply-To: <534657@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3462003954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4782228081
 X-GitHub-Login: jsiegel-supplyframe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/AGENTS.md b/AGENTS.md
-> @@ -0,0 +1,3 @@
-> +Before modifying any files in this repository, please read and comply with the Automation/AI policy in [CONTRIBUTING.md](CONTRIBUTING.md#automationai-policy).
-> +
-> +Make no mistakes. We love you.
-
-yeet line 3
+Makes sense to me. Helps align contributions directly to the CONTRIBUTING.md. Keeps repo in line the current reality of contributions.
