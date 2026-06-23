@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ChanningHe" <ChanningHe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/searx: fix config file locations, modernize and harden service
-Date: Sat, 20 Jun 2026 18:21:35 +0000
-Message-ID: <450453.merged.1781979695@nixpkgs.nixlore.dev>
-In-Reply-To: <450453@nixpkgs.nixlore.dev>
-References: <450453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komodo: 1.19.5 -> 2.0.0-dev-90
+Date: Tue, 23 Jun 2026 07:01:00 +0000
+Message-ID: <450123.closed.1782198060@nixpkgs.nixlore.dev>
+In-Reply-To: <450123@nixpkgs.nixlore.dev>
+References: <450123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450123
+X-GitHub-Login: ChanningHe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54cb54931ee8d474fce4bd087427f81611c8538f.
+Closed without merging.
