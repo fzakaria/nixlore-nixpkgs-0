@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "norbertwnuk" <norbertwnuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] microsoft-edge: 149.0.4022.69 -> 149.0.4022.80
-Date: Tue, 23 Jun 2026 20:05:34 +0000
-Message-ID: <534708.merged.1782245134@nixpkgs.nixlore.dev>
-In-Reply-To: <534708@nixpkgs.nixlore.dev>
-References: <534708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.8.46
+Date: Tue, 23 Jun 2026 20:05:39 +0000
+Message-ID: <534726.c4783006060@nixpkgs.nixlore.dev>
+In-Reply-To: <534726@nixpkgs.nixlore.dev>
+References: <534726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534708
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534726#issuecomment-4783006060
+X-GitHub-Login: norbertwnuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as e719887775fccb119613137b2c9d7f61e7fc9123.
+Let me know if the grammar changes should be separated to standalone PR. 
+Multiple grammars for the same language (older unmaintained versions outside of tree-sitter-grammars repo group) were causing compilation issues that were not obvious for me / there is no example like that among existing grammars.
