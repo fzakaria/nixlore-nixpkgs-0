@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] c3nav: init at 39c3; nixos/c3nav: init
-Date: Tue, 23 Jun 2026 17:21:51 +0000
-Message-ID: <534671.r4555583213@nixpkgs.nixlore.dev>
-In-Reply-To: <534671@nixpkgs.nixlore.dev>
-References: <534671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyroflow-bin: init at 1.6.3
+Date: Tue, 23 Jun 2026 17:24:25 +0000
+Message-ID: <534667.merged.1782235465@nixpkgs.nixlore.dev>
+In-Reply-To: <534667@nixpkgs.nixlore.dev>
+References: <534667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534671#pullrequestreview-4555583213
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534667
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1166 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 51aa74f42602eeae25803c20a83c788bb8d9315a.
