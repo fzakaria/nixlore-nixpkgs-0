@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.27.2 -> 0.28.0
-Date: Tue, 23 Jun 2026 14:13:29 +0000
-Message-ID: <534536.r4554122791@nixpkgs.nixlore.dev>
-In-Reply-To: <534536@nixpkgs.nixlore.dev>
-References: <534536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_10: 1.10.3 -> 1.10.4
+Date: Tue, 23 Jun 2026 14:16:00 +0000
+Message-ID: <534467.c4780173019@nixpkgs.nixlore.dev>
+In-Reply-To: <534467@nixpkgs.nixlore.dev>
+References: <534467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534536#pullrequestreview-4554122791
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534467#issuecomment-4780173019
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff lgtm, thanks @GaetanLepage !
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+I technically could do so but I haven't validated whether it's a feature enablement on the builder or more involved. My aarch64-linux builder is a VM on my work Mac and thus it's nested virt.
