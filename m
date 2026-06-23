@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] katvan: init at 0.12.1
-Date: Tue, 23 Jun 2026 16:27:57 +0000
-Message-ID: <534314.c4781292050@nixpkgs.nixlore.dev>
-In-Reply-To: <534314@nixpkgs.nixlore.dev>
-References: <534314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.cloudcheck: 7.2.11 -> 11.0.0
+Date: Tue, 23 Jun 2026 16:29:49 +0000
+Message-ID: <534386.c4781307665@nixpkgs.nixlore.dev>
+In-Reply-To: <534386@nixpkgs.nixlore.dev>
+References: <534386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534314#issuecomment-4781292050
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534386#issuecomment-4781307665
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume that change is acceptable.
-
-Yeah for sure.
+`bbot` update: #533082
