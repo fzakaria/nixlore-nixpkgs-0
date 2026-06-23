@@ -1,29 +1,27 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabiql: init at 1.13.0
-Date: Tue, 23 Jun 2026 11:14:41 +0000
-Message-ID: <533499.rc3459254157@nixpkgs.nixlore.dev>
-In-Reply-To: <533499.patch.b87bb0c4990b@nixpkgs.nixlore.dev>
-References: <533499@nixpkgs.nixlore.dev> <533499.patch.b87bb0c4990b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.windtrap: init at 0.1.0
+Date: Tue, 23 Jun 2026 11:37:04 +0000
+Message-ID: <533330.rc3459389294@nixpkgs.nixlore.dev>
+In-Reply-To: <533330.rc3458498823@nixpkgs.nixlore.dev>
+References: <533330@nixpkgs.nixlore.dev> <533330.rc3458498823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533499#discussion_r3459254157
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533330#discussion_r3459389294
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sa/sabiql/package.nix b/pkgs/by-name/sa/sabiql/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  pname = "sabiql";
-> +  version = "1.13.0";
+> diff --git a/pkgs/development/ocaml-modules/windtrap/default.nix b/pkgs/development/ocaml-modules/windtrap/default.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +  buildDunePackage,
+> +  python3,
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "riii111";
-> +    repo = "sabiql";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-HDaiCLu1L2aQ+9swQWWPzb9MWqI44ECf71KyhI43emk=";
+> +buildDunePackage (finalAttrs: {
 
-```suggestion
-    hash = "sha256-HDaiCLu1L2aQ+9swQWWPzb9MWqI44ECf71KyhI43emk=";
-```
+Sorry, bad copy/paste ;)
+I also removed python3, which is useless
