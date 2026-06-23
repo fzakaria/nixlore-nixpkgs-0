@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librenms: 26.5.1 -> 26.6.1
-Date: Tue, 23 Jun 2026 17:37:19 +0000
-Message-ID: <533130.merged.1782236239@nixpkgs.nixlore.dev>
-In-Reply-To: <533130@nixpkgs.nixlore.dev>
-References: <533130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
+Date: Tue, 23 Jun 2026 18:01:51 +0000
+Message-ID: <533376.r4555856480@nixpkgs.nixlore.dev>
+In-Reply-To: <533376@nixpkgs.nixlore.dev>
+References: <533376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376#pullrequestreview-4555856480
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b28ea2124da115115b448829d2cc363580b78f22.
+The PR's base branch is set to `master`, but this PR causes 3013 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
