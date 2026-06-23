@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libarchive: 3.8.7 -> 3.8.8
-Date: Tue, 23 Jun 2026 18:13:09 +0000
-Message-ID: <534686.patch.ef24f13fc07c@nixpkgs.nixlore.dev>
-In-Reply-To: <534686@nixpkgs.nixlore.dev>
-References: <534686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
+Date: Tue, 23 Jun 2026 18:13:47 +0000
+Message-ID: <534687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534686/commits/ef24f13fc07c44bf13a0cd16f61aabdb166bddcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libarchive/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`buildGrammar` is parameterized on the build platform instead of gaining a new entry point. Building a grammar under the `wasi32` cross set emits `$out/parser.wasm`; the native build is untouched.
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index 8f9f756a2ee9..fe81d018859c 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -32,13 +32,13 @@
- assert xarSupport -> libxml2 != null;
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive";
--  version = "3.8.7";
-+  version = "3.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "libarchive";
-     repo = "libarchive";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LpD+lE+0PZi/3nYDVPXhBQL9A7mvqelOzRLskVtg9Y0=";
-+    hash = "sha256-l8xh+z6lP7VnxMIf9tfoSByerjwN6Z4dE3JNA9zS3LM=";
-   };
- 
-   outputs = [
+The Wasm path wires tree-sitter build --wasm to the nixpkgs wasi32 toolchain and fails early for C++ scanner grammars, which upstream does not include in Wasm builds.
+
+Add a passthru test and grammar docs so consumers can verify the opt-in Wasm path.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534687
+base-commit: 1fb5e96c3bcc628748d9a0cca210258f43949ab6
