@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.12.11 -> 1.12.13
-Date: Tue, 23 Jun 2026 06:16:31 +0000
-Message-ID: <534425.r4550525442@nixpkgs.nixlore.dev>
-In-Reply-To: <534425@nixpkgs.nixlore.dev>
-References: <534425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Date: Tue, 23 Jun 2026 06:17:13 +0000
+Message-ID: <534254.c4776288408@nixpkgs.nixlore.dev>
+In-Reply-To: <534254@nixpkgs.nixlore.dev>
+References: <534254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534425#pullrequestreview-4550525442
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254#issuecomment-4776288408
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Backports in https://github.com/NixOS/nixpkgs/pull/534482 and https://github.com/NixOS/nixpkgs/pull/534484
