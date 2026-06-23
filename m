@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_hyprland_0.55.3_=E2=86=92_0.55.4?=
-Date: Tue, 23 Jun 2026 20:41:00 +0000
-Message-ID: <534732.c4783274001@nixpkgs.nixlore.dev>
-In-Reply-To: <534732@nixpkgs.nixlore.dev>
-References: <534732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyannote-audio: 4.0.4 -> 4.0.5
+Date: Tue, 23 Jun 2026 20:41:29 +0000
+Message-ID: <534695.r4556947438@nixpkgs.nixlore.dev>
+In-Reply-To: <534695@nixpkgs.nixlore.dev>
+References: <534695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534732#issuecomment-4783274001
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534695#pullrequestreview-4556947438
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/534734
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
