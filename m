@@ -1,49 +1,43 @@
-From: "DarkOnion0" <darkonion0@clapot.org>
+From: "DazWorrall" <DazWorrall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 30.0.4 -> 30.2.4
-Date: Tue, 23 Jun 2026 16:12:00 +0000
-Message-ID: <534636.patch.89f91dbb1bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <534636@nixpkgs.nixlore.dev>
-References: <534636@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] nixos/cloud-images: add configFile hooks
+Date: Tue, 23 Jun 2026 16:13:02 +0000
+Message-ID: <534637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534636/commits/89f91dbb1bbdc6f9c7c4c256b05c1c7797ebc6a8
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637
+X-GitHub-Login: DazWorrall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jgraph/drawio-desktop/releases/tag/v30.2.4
----
- pkgs/by-name/dr/drawio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/dr/drawio/package.nix b/pkgs/by-name/dr/drawio/package.nix
-index a494d80edfeb..268bff9dd8e7 100644
---- a/pkgs/by-name/dr/drawio/package.nix
-+++ b/pkgs/by-name/dr/drawio/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "drawio";
--  version = "30.0.4";
-+  version = "30.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "jgraph";
-     repo = "drawio-desktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-kkKiGRxztEVFo/wlcdBYcDlxadNarcTyL1MqwonfVY4=";
-+    hash = "sha256-+Lmv9I+9dShnvdR5v8O8enj8G2iXBzWTd5ImkNkDioI=";
-   };
- 
-   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   offlineCache = fetchNpmDeps {
-     src = finalAttrs.src;
--    hash = "sha256-hv1LQwsSOsBR5l/joUmXq6foQsVilH+jw3Wje24ISCg=";
-+    hash = "sha256-87Z+abu9tH/BUT9Rey5Je1YeSGdWaD0TXP7ZJGIv6hI=";
-   };
- 
-   nativeBuildInputs = [
+Add `configFile` options to the Azure and Amazon EC2 image builders so callers can control the `/etc/nixos/configuration.nix` file installed into generated images.
+
+This follows the existing pattern from [`virtualisation.googleComputeImage.configFile`](https://github.com/NixOS/nixpkgs/blob/b1ef643f07c065ba63d723fc59d7188119403881/nixos/modules/virtualisation/google-compute-image.nix#L41-L50): callers may provide a custom runtime configuration file, while the default behaviour remains unchanged.
+
+GPT 5.5 helped generate the patch, I validated them manually by building the images with some customisation, mounting the result and checking the customisations were persisted.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534637
+base-commit: b0b5526bb11051b8026b1be69620fb2f29f00739
