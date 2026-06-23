@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Tue, 23 Jun 2026 14:48:05 +0000
-Message-ID: <523484.rc3460665943@nixpkgs.nixlore.dev>
-In-Reply-To: <523484.rc3456446353@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev> <523484.rc3456446353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] music-assistant: 2.8.7 -> 2.9.4
+Date: Tue, 23 Jun 2026 16:49:38 +0000
+Message-ID: <523179.c4781476174@nixpkgs.nixlore.dev>
+In-Reply-To: <523179@nixpkgs.nixlore.dev>
+References: <523179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3460665943
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523179#issuecomment-4781476174
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -548,7 +473,36 @@ let
-> [...]
-> +
-> +    buildInputs = [ python ];
-> +
-> +    env = {
-> +      AWS_LC_FIPS_SYS_CC = lib.getExe clang;
-> +      AWS_LC_FIPS_SYS_CXX = "${clang}/bin/clang++";
-> +      CC = lib.getExe clang;
-> +      CXX = "${clang}/bin/clang++";
+Note on the 2.9.3 update: We can only update to python 3.14 after the current staging is merged as aws-sam-translator and pydantic are already fixed there.
 
-If we absolutely need clang does it suffice to use `rustPlatform.override { stdenv = clangStdenv }`?
+```
+error: aws-sam-translator-1.106.0 not supported for interpreter python3.14
+```
