@@ -1,28 +1,15 @@
-From: "panicrune" <panicrune@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.6.0 -> 2.7.2
-Date: Tue, 23 Jun 2026 12:44:27 +0000
-Message-ID: <534196.c4779313544@nixpkgs.nixlore.dev>
-In-Reply-To: <534196@nixpkgs.nixlore.dev>
-References: <534196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] floorp-bin: 12.14.2 -> 12.15.2
+Date: Tue, 23 Jun 2026 12:47:11 +0000
+Message-ID: <534338.merged.1782218831@nixpkgs.nixlore.dev>
+In-Reply-To: <534338@nixpkgs.nixlore.dev>
+References: <534338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534196#issuecomment-4779313544
-X-GitHub-Login: panicrune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534338
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534196`
-Commit: `dedf80e5cffb53078269668d85cc217f772bd660`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fluffychat
-- fluffychat-web
+Merged into release-26.05 as 10f6fd2da634ee0710894fc49ef5fc6530e4056e.
