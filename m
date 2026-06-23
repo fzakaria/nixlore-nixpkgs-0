@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
-Date: Tue, 23 Jun 2026 21:05:06 +0000
-Message-ID: <522364.rc3462927065@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 21:17:47 +0000
+Message-ID: <522364.rc3462994414@nixpkgs.nixlore.dev>
 In-Reply-To: <522364.rc3293401242@nixpkgs.nixlore.dev>
 References: <522364@nixpkgs.nixlore.dev> <522364.rc3293401242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3462927065
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3462994414
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      sourceProvenance = with lib.sourceTypes; [ fromSource ];
 > +    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
 
-In hindsight, I think it would've been fine to land the `knownVulnerabilities` warning, with a FIXME comment about switching to `meta.problems`. I don't think using `meta.problems` needed to delay this PR by a month 😁 
-
-Hopefully the [solution](https://github.com/NixOS/nixpkgs/pull/533376) is close enough that there's no reason to do that now, though.
+@MattSturgeon well the initial pr was opened a day after my issue was raised, i thought this would have be sorted quickly, but time went by :sweat:
