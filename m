@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.devito: 4.8.21 -> 4.8.22
-Date: Tue, 23 Jun 2026 10:18:23 +0000
-Message-ID: <534390.r4552201335@nixpkgs.nixlore.dev>
-In-Reply-To: <534390@nixpkgs.nixlore.dev>
-References: <534390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1781370323-g977781 -> 0.0.1782120930-g64087b
+Date: Tue, 23 Jun 2026 10:18:35 +0000
+Message-ID: <534200.merged.1782209915@nixpkgs.nixlore.dev>
+In-Reply-To: <534200@nixpkgs.nixlore.dev>
+References: <534200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534390#pullrequestreview-4552201335
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as e01cdc3b9ed9118159a22317e84baccbc4648d3a.
