@@ -1,80 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lasuite-docs{,-frontend,-collaboration-server}: 5.2.1 -> 5.3.0
-Date: Tue, 23 Jun 2026 12:14:00 +0000
-Message-ID: <534566.patch.445965aad655@nixpkgs.nixlore.dev>
-In-Reply-To: <534566@nixpkgs.nixlore.dev>
-References: <534566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_{latest,1_26}: 1.26.3 -> 1.26.4
+Date: Tue, 23 Jun 2026 12:16:46 +0000
+Message-ID: <534559.closed.1782217006@nixpkgs.nixlore.dev>
+In-Reply-To: <534559@nixpkgs.nixlore.dev>
+References: <534559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534566/commits/445965aad65566e65a45d269ddd115044450cc36
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/suitenumerique/docs/releases/tag/v5.3.0
----
- pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix | 4 ++--
- pkgs/by-name/la/lasuite-docs-frontend/package.nix             | 4 ++--
- pkgs/by-name/la/lasuite-docs/package.nix                      | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-index f0ae9af2df28..1ad982520822 100644
---- a/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-collaboration-server/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lasuite-docs-collaboration-server";
--  version = "5.2.1";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FRN4rcS2aYoYjFY05nYV9pYz0Es8X3EWsD/oPdp4kpI=";
-+    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/frontend";
-diff --git a/pkgs/by-name/la/lasuite-docs-frontend/package.nix b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-index 4589e1cd595c..c14ae1a7986e 100644
---- a/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs-frontend/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lasuite-docs-frontend";
--  version = "5.2.1";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FRN4rcS2aYoYjFY05nYV9pYz0Es8X3EWsD/oPdp4kpI=";
-+    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src/frontend";
-diff --git a/pkgs/by-name/la/lasuite-docs/package.nix b/pkgs/by-name/la/lasuite-docs/package.nix
-index b620aa6df5e1..98f84e289624 100644
---- a/pkgs/by-name/la/lasuite-docs/package.nix
-+++ b/pkgs/by-name/la/lasuite-docs/package.nix
-@@ -11,12 +11,12 @@
-   yarnConfigHook,
- }:
- let
--  version = "5.2.1";
-+  version = "5.3.0";
-   src = fetchFromGitHub {
-     owner = "suitenumerique";
-     repo = "docs";
-     tag = "v${version}";
--    hash = "sha256-FRN4rcS2aYoYjFY05nYV9pYz0Es8X3EWsD/oPdp4kpI=";
-+    hash = "sha256-GQAhCwtcp/9rSk1B1/EWL2jnfd46w1vikEMJeucD1bA=";
-   };
- 
-   mail-templates = stdenv.mkDerivation {
+Closed without merging.
