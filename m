@@ -1,16 +1,15 @@
-From: "nshyrei" <nshyrei@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shader-slang: 2026.5.2 -> 2026.11
-Date: Tue, 23 Jun 2026 09:57:39 +0000
-Message-ID: <532953.c4777992660@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jun 2026 10:11:13 +0000
+Message-ID: <532953.c4778100173@nixpkgs.nixlore.dev>
 In-Reply-To: <532953@nixpkgs.nixlore.dev>
 References: <532953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532953#issuecomment-4777992660
-X-GitHub-Login: nshyrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532953#issuecomment-4778100173
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@niklaskorz, @samestep  Do you maybe know how long it takes for a PR in NixPkgs to propagate to nixpkgs-unstable, or maybe I need to do something else for this PR ? I have tried https://nixpkgs-tracker.ocfox.me/?pr=532953 and it gives me this:
-https://github.com/user-attachments/assets/da2ff154-4cc9-4466-8730-b35afc8b286e
+It can take a week, depending on the hydra load. There is nothing you can do to affect the progress, so you'll have to wait a few more days at most.
