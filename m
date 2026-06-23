@@ -1,133 +1,87 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] arrow-adbc: init at 23
-Date: Tue, 23 Jun 2026 16:04:53 +0000
-Message-ID: <534632.patch.afb9cd82ef49@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.adbc-driver-manager: init at 1.11.0
+Date: Tue, 23 Jun 2026 16:04:54 +0000
+Message-ID: <534632.patch.8fb3a890e51c@nixpkgs.nixlore.dev>
 In-Reply-To: <534632@nixpkgs.nixlore.dev>
 References: <534632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534632/commits/afb9cd82ef49e73216dfe1fb4eea335ca4c36a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534632/commits/8fb3a890e51ce8442616966bf676ca3489b75b02
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/apache/arrow-adbc
 ---
- pkgs/by-name/ar/arrow-adbc/package.nix | 107 +++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/ar/arrow-adbc/package.nix
+ .../adbc-driver-manager/default.nix           | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/adbc-driver-manager/default.nix
 
-diff --git a/pkgs/by-name/ar/arrow-adbc/package.nix b/pkgs/by-name/ar/arrow-adbc/package.nix
+diff --git a/pkgs/development/python-modules/adbc-driver-manager/default.nix b/pkgs/development/python-modules/adbc-driver-manager/default.nix
 new file mode 100644
-index 000000000000..eb631d4b920c
+index 000000000000..ede872592456
 --- /dev/null
-+++ b/pkgs/by-name/ar/arrow-adbc/package.nix
-@@ -0,0 +1,107 @@
++++ b/pkgs/development/python-modules/adbc-driver-manager/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  buildGoModule,
++  buildPythonPackage,
++  fetchPypi,
 +
-+  # nativeBuildInputs
-+  cmake,
-+  pkg-config,
++  # build-system
++  cython,
++  setuptools,
 +
-+  # buildInputs
-+  nanoarrow,
-+  fmt,
-+  gtest,
-+  libpq,
-+  sqlite,
++  # dependencies
++  typing-extensions,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "arrow-adbc";
-+  version = "23";
++buildPythonPackage (finalAttrs: {
++  pname = "adbc-driver-manager";
++  version = "1.11.0";
++  pyproject = true;
 +  __structuredAttrs = true;
-+  strictDeps = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "arrow-adbc";
-+    tag = "apache-arrow-adbc-${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-33JUx4ZI+BHIZMvlCO43mjU34zShJZGQpAkqRrvgl2w=";
++  src = fetchPypi {
++    pname = "adbc_driver_manager";
++    inherit (finalAttrs) version;
++    hash = "sha256-xkqqvrWBAQmrPSlhAI8bAU6fLYez30QWwqCApAI3r1A=";
 +  };
 +
-+  vendorHash = "sha256-uGxCTllRNtXkrl31d88TOK36X09ylo++gtorx0uFR8A=";
-+
-+  # We are building the C project
-+  preConfigure = ''
-+    cd c/
-+  '';
-+  # Upstream's build invoces a custom `go build` command to build one of the
-+  # targets. We use buildGoModule's engineering to supply it the offline
-+  # `goModules` path and other GO[A-Z] environment variables. Ideally, there
-+  # should be setup hooks for the mechanisms of buildGoModule, that would make
-+  # it easier.
-+  modRoot = "../../go/adbc";
-+  inherit (finalAttrs.finalPackage.passthru.bigquery-go-package) goModules;
-+  preBuild =
-+    (lib.pipe finalAttrs.finalPackage.passthru.bigquery-go-package.configurePhase [
-+      # Make that this configure phase doesn't run our configure hooks.
-+      (lib.replaceString "runHook preConfigure" "")
-+      (lib.replaceString "runHook postConfigure" "")
-+    ])
-+    # Return to original meson build directory.
-+    + ''
-+      cd ../../c/build
-+    '';
-+
-+  nativeBuildInputs = [
-+    # NOTE that the meson build system has a bug that it puts a few shared
-+    # objects in $out and not in $out/lib.
-+    cmake
-+    pkg-config
-+    finalAttrs.finalPackage.passthru.bigquery-go-package.passthru.go
++  build-system = [
++    cython
++    setuptools
 +  ];
 +
-+  cmakeFlags = map (driver: lib.cmakeBool "ADBC_DRIVER_${driver}" true) [
-+    "BIGQUERY"
-+    "FLIGHTSQL"
-+    "MANAGER"
-+    "POSTGRESQL"
-+    "SNOWFLAKE"
-+    "SQLITE"
++  dependencies = [
++    typing-extensions
 +  ];
 +
-+  buildInputs = [
-+    fmt
-+    gtest
-+    libpq
-+    nanoarrow
-+    sqlite
-+  ];
++  # Tests create a circular dependency on adbc-driver-sqlite
++  doCheck = false;
 +
-+  passthru = {
-+    bigquery-go-package = buildGoModule (finalGoAttrs: {
-+      inherit (finalAttrs)
-+        pname
-+        version
-+        src
-+        vendorHash
-+        ;
-+      sourceRoot = "${finalAttrs.src.name}/go/adbc";
-+      # This derivation is not really evaluated anyway, but it is used to
-+      # update the vendorHash... TODO: Check that nix-update is capable of
-+      # updating vendorHash automatically.
-+      dontBuild = true;
-+      dontInstall = true;
-+    });
-+  };
++  pythonImportsCheck = [
++    "adbc_driver_manager"
++  ];
 +
 +  meta = {
-+    description = "Database connectivity API standard and libraries for Apache Arrow";
-+    homepage = "https://arrow.apache.org/adbc/";
-+    changelog = "https://github.com/apache/arrow-adbc/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.afl20;
++    description = "A generic entrypoint for ADBC drivers";
++    homepage = "https://pypi.org/project/adbc-driver-manager";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ doronbehar ];
-+    platforms = lib.platforms.all;
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e76e16fe9b95..58c2f075df0a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -83,6 +83,8 @@ self: super: with self; {
+ 
+   adb-shell = callPackage ../development/python-modules/adb-shell { };
+ 
++  adbc-driver-manager = callPackage ../development/python-modules/adbc-driver-manager { };
++
+   adblock = callPackage ../development/python-modules/adblock { };
+ 
+   adbutils = callPackage ../development/python-modules/adbutils { };
