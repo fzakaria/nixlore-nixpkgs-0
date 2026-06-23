@@ -1,16 +1,22 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2026.5.3 -> 2026.6.2
-Date: Tue, 23 Jun 2026 20:10:40 +0000
-Message-ID: <534724.c4783041216@nixpkgs.nixlore.dev>
-In-Reply-To: <534724@nixpkgs.nixlore.dev>
-References: <534724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.93.0 -> 1.95.2
+Date: Tue, 23 Jun 2026 20:10:52 +0000
+Message-ID: <534715.r4556751510@nixpkgs.nixlore.dev>
+In-Reply-To: <534715@nixpkgs.nixlore.dev>
+References: <534715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534724#issuecomment-4783041216
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534715#pullrequestreview-4556751510
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, we should look into packaging that.
-Though for the moment the legacy dashboard builds fine and continues to work.
+The PR's base branch is set to `master`, but 1511 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto b71d29068d5764b584c1599d56c9825a35716f7d 6be59b5d2deb8df3ca2e76bce687eb1491b88f42
+  git push --force-with-lease
+  ```
