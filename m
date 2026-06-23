@@ -1,43 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypdf: 6.13.2 -> 6.14.2
-Date: Tue, 23 Jun 2026 00:18:10 +0000
-Message-ID: <534423.patch.5139b4032833@nixpkgs.nixlore.dev>
-In-Reply-To: <534423@nixpkgs.nixlore.dev>
-References: <534423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.yaswfp: migrate to pyproject
+Date: Tue, 23 Jun 2026 00:18:25 +0000
+Message-ID: <534301.merged.1782173905@nixpkgs.nixlore.dev>
+In-Reply-To: <534301@nixpkgs.nixlore.dev>
+References: <534301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534423/commits/5139b40328338fc10a5c20ec3db89d738967607e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-pdf/pypdf/compare/6.13.2...6.14.2
-
-Changelog: https://github.com/py-pdf/pypdf/blob/6.14.2/CHANGELOG.md
----
- pkgs/development/python-modules/pypdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
-index a6be695a03a8..24c6076065e9 100644
---- a/pkgs/development/python-modules/pypdf/default.nix
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "pypdf";
--  version = "6.13.2";
-+  version = "6.14.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     tag = version;
-     # fetch sample files used in tests
-     fetchSubmodules = true;
--    hash = "sha256-P/tm4roaVVnEq/bUsyk3S2ts7UWBWbDuZ1RqNKGxUS0=";
-+    hash = "sha256-h7JuQTTUZ5tWoAhixjp+grDVA3JQ8PbHcMBzIyCMOJU=";
-   };
- 
-   outputs = [
+Merged into master as 64497582265099d33b511b89e73f84fd102ccfe8.
