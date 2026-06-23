@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linux-firmware: 20260519 -> 20260622
-Date: Tue, 23 Jun 2026 08:07:55 +0000
-Message-ID: <534510.merged.1782202075@nixpkgs.nixlore.dev>
-In-Reply-To: <534510@nixpkgs.nixlore.dev>
-References: <534510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.winsspi: migrate to pyproject
+Date: Tue, 23 Jun 2026 08:08:16 +0000
+Message-ID: <534501.c4777079536@nixpkgs.nixlore.dev>
+In-Reply-To: <534501@nixpkgs.nixlore.dev>
+References: <534501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534510
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534501#issuecomment-4777079536
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as f2d6dbfdc1d667f1ede7bd1136fc134e377e0fb9.
+I cant seems to find `adscan` on hydra, and I saw it broken on another of my pr already. This should be safe to merge?
