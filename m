@@ -1,24 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "epicrazzmatazz" <epicrazzmatazz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: 3.24.6 -> 3.25.2; bulk upgrade of petsc related packages
-Date: Mon, 22 Jun 2026 20:57:07 +0000
-Message-ID: <519873.rc3455391019@nixpkgs.nixlore.dev>
-In-Reply-To: <519873.patch.383e038e0bda@nixpkgs.nixlore.dev>
-References: <519873@nixpkgs.nixlore.dev> <519873.patch.383e038e0bda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/suricata: add support for NFQUEUE packet capture mode
+Date: Tue, 23 Jun 2026 01:35:40 +0000
+Message-ID: <519957.c4774809646@nixpkgs.nixlore.dev>
+In-Reply-To: <519957@nixpkgs.nixlore.dev>
+References: <519957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873#discussion_r3455391019
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519957#issuecomment-4774809646
+X-GitHub-Login: epicrazzmatazz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/firedrake/default.nix b/pkgs/development/python-modules/firedrake/default.nix
-> @@ -118,9 +117,6 @@ buildPythonPackage (finalAttrs: {
->      rtree
->      scipy
->      sympy
-> -    # vtk optional required by IO module, we can make it a hard dependency in nixpkgs,
-> -    # see https://github.com/firedrakeproject/firedrake/pull/4713
-> -    vtk
-
-Why's it no longer a hard dependency?
+@felbinger @Defelo I addressed your recommendations. Is this PR ready?
