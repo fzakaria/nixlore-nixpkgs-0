@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gaugePlugins.js: 5.0.6 -> 5.0.8
-Date: Wed, 24 Jun 2026 16:45:10 +0000
-Message-ID: <535010.patch.76e2b110220b@nixpkgs.nixlore.dev>
-In-Reply-To: <535010@nixpkgs.nixlore.dev>
-References: <535010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl-packages.Test2-Harness: skip flaky t/integration/times.t
+Date: Wed, 24 Jun 2026 16:46:59 +0000
+Message-ID: <535007.r4564188230@nixpkgs.nixlore.dev>
+In-Reply-To: <535007@nixpkgs.nixlore.dev>
+References: <535007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535010/commits/76e2b110220b1743db8ebf9f73817446eac456ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535007#pullrequestreview-4564188230
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gauge/plugins/js/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ga/gauge/plugins/js/default.nix b/pkgs/by-name/ga/gauge/plugins/js/default.nix
-index d65139b31323..5b52eb475ae8 100644
---- a/pkgs/by-name/ga/gauge/plugins/js/default.nix
-+++ b/pkgs/by-name/ga/gauge/plugins/js/default.nix
-@@ -8,17 +8,17 @@
- }:
- buildNpmPackage rec {
-   pname = "gauge-plugin-js";
--  version = "5.0.6";
-+  version = "5.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "getgauge";
-     repo = "gauge-js";
-     rev = "v${version}";
--    hash = "sha256-/hfsBoZ37A4W3uejmOnl6nZv0oCedkQFMNidqWb9DN8=";
-+    hash = "sha256-ET5R5CCz8fEcgsBeCJ8KmLkasS5zWSO56dJQgSiD/Cs=";
-     fetchSubmodules = true;
-   };
- 
--  npmDepsHash = "sha256-2kZDpRUegHqZOEc49h3+RRAbKroW7v63bXjzDAu/bCc=";
-+  npmDepsHash = "sha256-lVd0hO5efxvBuvVgb7adWR7kkzrWj0vitpXAkM1jfPY=";
-   npmBuildScript = "package";
- 
-   buildInputs = [ nodejs ];
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
