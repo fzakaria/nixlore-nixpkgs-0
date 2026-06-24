@@ -1,43 +1,16 @@
-From: "Leona Maroni" <lm@flyingcircus.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql84: add nixosTests.mysql.mysql84 to passthru.tests
-Date: Wed, 24 Jun 2026 12:10:14 +0000
-Message-ID: <534912.patch.bf884b2d69ff@nixpkgs.nixlore.dev>
-In-Reply-To: <534912@nixpkgs.nixlore.dev>
-References: <534912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mysql: fix initialScript option after security fix
+Date: Wed, 24 Jun 2026 12:10:15 +0000
+Message-ID: <534866.c4789134176@nixpkgs.nixlore.dev>
+In-Reply-To: <534866@nixpkgs.nixlore.dev>
+References: <534866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534912/commits/bf884b2d69ff61a1bf4925d82d716658d29b25f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534866#issuecomment-4789134176
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: osnyx <os@flyingcircus.io>
-(cherry picked from commit 3f3a5310c82eaf953642933d8ae435364555e57f)
----
- pkgs/by-name/my/mysql84/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
-index cb0f9ecd5e60..1bab94877f0d 100644
---- a/pkgs/by-name/my/mysql84/package.nix
-+++ b/pkgs/by-name/my/mysql84/package.nix
-@@ -112,10 +112,14 @@ stdenv.mkDerivation (finalAttrs: {
-     connector-c = finalAttrs.finalPackage;
-     server = finalAttrs.finalPackage;
-     mysqlVersion = lib.versions.majorMinor finalAttrs.version;
--    tests.mysql-secure-root-by-default =
--      nixosTests.mysql-secure-root.secure-by-default."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
--    tests.mysql-root-can-be-kept-insecure =
--      nixosTests.mysql-secure-root.can-be-insecure."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+    tests = {
-+      mysql =
-+        nixosTests.mysql."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+      mysql-secure-root-by-default =
-+        nixosTests.mysql-secure-root.secure-by-default."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+      mysql-root-can-be-kept-insecure =
-+        nixosTests.mysql-secure-root.can-be-insecure."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+    };
-   };
- 
-   meta = {
+Successfully created backport PR for `release-25.11`:
+- #534912
