@@ -1,19 +1,24 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
-Date: Wed, 24 Jun 2026 16:35:18 +0000
-Message-ID: <534663.r4564115548@nixpkgs.nixlore.dev>
-In-Reply-To: <534663@nixpkgs.nixlore.dev>
-References: <534663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/lib/utils: fix escapeSystemdPath for paths with "." segments
+Date: Wed, 24 Jun 2026 16:38:36 +0000
+Message-ID: <535004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#pullrequestreview-4564115548
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535004
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #529688.
 
-Awesome. The only issue that remains is a [test on `aarch64-darwin`](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28112948226/job/83244917960#step:6:2871) that requires setting `BRIEFCASE_HOME`, which would hopefully enough. As for `x86_64-darwin`, I suppose we don't have to worry about it too much since it's [going to be deprecated, soon](https://github.com/NixOS/nixpkgs/blob/dc448fd697333ebe8c914c1634a6132e78806570/doc/release-notes/rl-2605.section.md#L53).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535004
+base-commit: bb6ef723049ec102267ba0ca51935cc83c15c1ef
