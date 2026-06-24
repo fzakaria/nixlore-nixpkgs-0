@@ -1,15 +1,17 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] blackfire: 2026.6.0 -> 2026.6.1
-Date: Wed, 24 Jun 2026 09:17:03 +0000
-Message-ID: <534872.c4787714049@nixpkgs.nixlore.dev>
-In-Reply-To: <534872@nixpkgs.nixlore.dev>
-References: <534872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: disable zblas3 test on i686
+Date: Wed, 24 Jun 2026 09:17:25 +0000
+Message-ID: <534853.c4787716709@nixpkgs.nixlore.dev>
+In-Reply-To: <534853@nixpkgs.nixlore.dev>
+References: <534853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534872#issuecomment-4787714049
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534853#issuecomment-4787716709
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The backport to 26.05, should it target release- or staging-? Not sure how many packages this will try to rebuild on 26.05.
+
+Edit: in the past backport PRs it used staging. Changed the bp label to staging.
