@@ -1,27 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Wed, 24 Jun 2026 20:40:51 +0000
-Message-ID: <534821.rc3470150525@nixpkgs.nixlore.dev>
-In-Reply-To: <534821.rc3464966965@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev> <534821.rc3464966965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: disable test w/ race (aarch64-Linux)
+Date: Wed, 24 Jun 2026 20:44:23 +0000
+Message-ID: <535014.merged.1782333863@nixpkgs.nixlore.dev>
+In-Reply-To: <535014@nixpkgs.nixlore.dev>
+References: <535014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3470150525
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535014
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/bezel.nix b/nixos/modules/programs/bezel.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.programs.bezel;
-> +in
-> +{
-> +  options.programs.bezel = {
-
-I already added the service module.  Please let me know if there are any issues.  Thanks!
+Merged into master as 2e123f6377b4efd03e80c5d5a3bedaf5f306ce75.
