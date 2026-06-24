@@ -1,27 +1,29 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
-Date: Wed, 24 Jun 2026 03:44:30 +0000
-Message-ID: <523462.rc3464392783@nixpkgs.nixlore.dev>
-In-Reply-To: <523462.rc3448416351@nixpkgs.nixlore.dev>
-References: <523462@nixpkgs.nixlore.dev> <523462.rc3448416351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
+Date: Wed, 24 Jun 2026 07:12:26 +0000
+Message-ID: <523484.rc3465206989@nixpkgs.nixlore.dev>
+In-Reply-To: <523484.rc3456446353@nixpkgs.nixlore.dev>
+References: <523484@nixpkgs.nixlore.dev> <523484.rc3456446353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3464392783
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3465206989
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -548,7 +473,36 @@ let
 > [...]
-> +      {
-> +        assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.12";
-> +        message = "SCX is only supported on kernel version 6.12 and above.";
-> +      }
-> +      {
-> +        assertion = !config.services.scx.enable;
-> +        message = "services.scx and services.scx_loader cannot be enabled simultaneously. Please enable only one of them.";
-> +      }
+> +
+> +    buildInputs = [ python ];
+> +
+> +    env = {
+> +      AWS_LC_FIPS_SYS_CC = lib.getExe clang;
+> +      AWS_LC_FIPS_SYS_CXX = "${clang}/bin/clang++";
+> +      CC = lib.getExe clang;
+> +      CXX = "${clang}/bin/clang++";
 
-Update: After checking with upstream, `scx_mitosis` might soon be supported if it's dev consider it stable. The other three are not planned to be supported, especially `scx_rlfifo` and `scx_layered` due to being too experimental.
+The upstream fix for this is to only set `AWS_LC_FIPS_SYS_CC`, but overriding `stdenv` is also fine:
+
+https://github.com/goauthentik/authentik/blob/version/2026.5.0/lifecycle/container/Dockerfile#L143-L144
