@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: drop unused fish/nodejs/python from nativeCheckInputs
-Date: Wed, 24 Jun 2026 13:33:21 +0000
-Message-ID: <534903.c4789831347@nixpkgs.nixlore.dev>
-In-Reply-To: <534903@nixpkgs.nixlore.dev>
-References: <534903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] casync: drop fuse as optional dependency
+Date: Wed, 24 Jun 2026 13:34:57 +0000
+Message-ID: <534923.rc3467485065@nixpkgs.nixlore.dev>
+In-Reply-To: <534923.patch.c3fb5c66a30a@nixpkgs.nixlore.dev>
+References: <534923@nixpkgs.nixlore.dev> <534923.patch.c3fb5c66a30a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534903#issuecomment-4789831347
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534923#discussion_r3467485065
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sry for that. I had hopes we could enable them some day but everytime i try, there is a different issue and so far we've managed without it. If someone really is motivated this could mature first in neovim-nightly-overlay.
+> diff --git a/pkgs/by-name/ca/casync/package.nix b/pkgs/by-name/ca/casync/package.nix
+> @@ -9,19 +9,22 @@
+> [...]
+>    selinuxSupport ? true,
+>    udevSupport ? true,
+>    glibcLocales,
+>    rsync,
+>    udevCheckHook,
+>  }:
+>  
+> +assert lib.assertMsg (
+
+Can you add a comment with the upstream issue about fuse3 support?
