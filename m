@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasm-tools: add shell completions, drop outdated workaround
-Date: Wed, 24 Jun 2026 15:53:02 +0000
-Message-ID: <532022.merged.1782316382@nixpkgs.nixlore.dev>
-In-Reply-To: <532022@nixpkgs.nixlore.dev>
-References: <532022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diswall: 0.6.1 -> 0.7.2
+Date: Wed, 24 Jun 2026 16:00:03 +0000
+Message-ID: <531908.merged.1782316803@nixpkgs.nixlore.dev>
+In-Reply-To: <531908@nixpkgs.nixlore.dev>
+References: <531908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531908
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8ac47075eaa3f1a7f125e4b3f203d8363bd7d3.
+Merged into master as 9d57ad8f30da63b222699f18e6923747200f715b.
