@@ -1,17 +1,15 @@
-From: "oliverpool" <oliverpool@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vwifi: 6.3-unstable-2025-02-04 -> 7.1; move to CMake
-Date: Wed, 24 Jun 2026 06:49:45 +0000
-Message-ID: <530586.r4559749429@nixpkgs.nixlore.dev>
-In-Reply-To: <530586@nixpkgs.nixlore.dev>
-References: <530586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumpver: 2021.1110 -> 2026.1143
+Date: Wed, 24 Jun 2026 14:25:16 +0000
+Message-ID: <530937.merged.1782311116@nixpkgs.nixlore.dev>
+In-Reply-To: <530937@nixpkgs.nixlore.dev>
+References: <530937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530586#pullrequestreview-4559749429
-X-GitHub-Login: oliverpool
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530937
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oliverpool <oliverpool@users.noreply.github.com>
+Merged into master as b7651b5e84fa2c472523973b7375a5fea7ec7736.
