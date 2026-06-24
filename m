@@ -1,51 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misskey: 2026.5.4 -> 2026.6.0
-Date: Wed, 24 Jun 2026 07:52:22 +0000
-Message-ID: <534666.c4787063817@nixpkgs.nixlore.dev>
-In-Reply-To: <534666@nixpkgs.nixlore.dev>
-References: <534666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sirius: remove cudaPackages.cudatoolkit
+Date: Wed, 24 Jun 2026 07:53:21 +0000
+Message-ID: <534828.c4787070623@nixpkgs.nixlore.dev>
+In-Reply-To: <534828@nixpkgs.nixlore.dev>
+References: <534828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534666#issuecomment-4787063817
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534828#issuecomment-4787070623
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 534666`
-Commit: [`454d0460eb19a228db0f141c7c2c06de0d779afc`](https://github.com/NixOS/nixpkgs/commit/454d0460eb19a228db0f141c7c2c06de0d779afc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/454d0460eb19a228db0f141c7c2c06de0d779afc..pull/534666/head))
-Merge: [`99b8171e8517b761efbbc0b6a016d9bc92c19ee8`](https://github.com/NixOS/nixpkgs/commit/99b8171e8517b761efbbc0b6a016d9bc92c19ee8)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28082799918/attempts/1
+Command: `nixpkgs-review pr 534828 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `1bbbccdf1010286958b44c02ddc80208a5db7942`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- misskey
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- misskey
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- misskey
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- misskey
+- cp2k
+- python313Packages.sirius
+- python314Packages.sirius
+- sirius
