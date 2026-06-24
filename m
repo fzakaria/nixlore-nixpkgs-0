@@ -1,41 +1,24 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.openafs: Patch for Linux kernel 7.1
-Date: Wed, 24 Jun 2026 10:33:18 +0000
-Message-ID: <534892.patch.9f05bc573415@nixpkgs.nixlore.dev>
-In-Reply-To: <534892@nixpkgs.nixlore.dev>
-References: <534892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] bind: 9.20.23 -> 9.20.24
+Date: Wed, 24 Jun 2026 10:34:55 +0000
+Message-ID: <534893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534892/commits/9f05bc5734159fe0310b544b8adb1088e9272e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534893
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 1008c97051459df1098806565922bf8012d63330)
----
- pkgs/by-name/op/openafs/module.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #533108.
 
-diff --git a/pkgs/by-name/op/openafs/module.nix b/pkgs/by-name/op/openafs/module.nix
-index 234498b7b3dc..d9c455f5db41 100644
---- a/pkgs/by-name/op/openafs/module.nix
-+++ b/pkgs/by-name/op/openafs/module.nix
-@@ -28,6 +28,16 @@ stdenv.mkDerivation {
-   inherit src;
- 
-   patches = [
-+    # Linux: pagevec.h renamed to folio_batch.h
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/d47c438aec49e417066a7bef00bd82078014f5ea.patch";
-+      hash = "sha256-LPURZovpl6KbigzP4mNjgHvPlXYKY5Pxh8sj9RT2W08=";
-+    })
-+    # Linux: Add comment for d_alias configure test
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/fd157926f08d10afe981d85654395bbf083ea7a3.patch";
-+      hash = "sha256-gJ+ylIEZwJcpTWc5hmIXS/QcxtICqjaEzZsl2QegjhY=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534893
+base-commit: cd4d5961b8bbb09b6e7a0ef8297d9cf0e312f678
