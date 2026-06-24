@@ -1,34 +1,36 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-radar-card: fix icons loading
-Date: Wed, 24 Jun 2026 16:19:09 +0000
-Message-ID: <534997.patch.34f1f566eb6e@nixpkgs.nixlore.dev>
-In-Reply-To: <534997@nixpkgs.nixlore.dev>
-References: <534997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: enable or-identifier rule
+Date: Wed, 24 Jun 2026 16:19:22 +0000
+Message-ID: <534962.r4564012130@nixpkgs.nixlore.dev>
+In-Reply-To: <534962@nixpkgs.nixlore.dev>
+References: <534962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534997/commits/34f1f566eb6e6030e4fcecbf81e5183245cfe206
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534962#pullrequestreview-4564012130
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/weather-radar-card/package.nix   | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-index 27d07166f0f1..3cbdb19ab8f9 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
-@@ -16,6 +16,11 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-ZEd27lt5S7pnGGzTnxLV6voEpzXjvRjubjmusLuISZg=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/radar-toolbar.ts \
-+      --replace-fail "/local/community/weather-radar-card/" "/local/nixos-lovelace-modules/"
-+  '';
-+
-   npmDepsFetcherVersion = 2;
-   npmFlags = [ "--legacy-peer-deps" ];
-   npmDepsHash = "sha256-S3PZOcKBseohCKOUSRFCQj6fAJTrZLRD5916iB35rrc=";
+I didn't see https://github.com/NixOS/nixpkgs/pull/475723 until now, but it is more of a workaround than an actual fix.
+
+As identifiers, `or` and `"or"` are semantically identical. I suppose it just happens that current linting from nixd (libnixf-diagnose) and lix don't catch it when quoted?
+
+```nix
+nix-repl> a = { or = null; }
+
+nix-repl> b = { "or" = null; }
+
+nix-repl> a == b
+true
+```
+
+If I'd reviewed #475723, I would've asked for inline comments at each use of `"or"` as an identifier, stating that it is a workaround for linting.
+
+---
+
+All the while the workaround works I'm fine re-enabling the diagnostic. But if nixd is ever updated to catch also `"or"` as an identifier, we'll need to disable it again or move usage to a dedicated file that can be excluded from diagnostics.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
