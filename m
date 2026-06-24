@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.67 -> 0.26.68
-Date: Wed, 24 Jun 2026 19:24:19 +0000
-Message-ID: <534928.merged.1782329059@nixpkgs.nixlore.dev>
-In-Reply-To: <534928@nixpkgs.nixlore.dev>
-References: <534928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.15.6 -> 1.15.7
+Date: Wed, 24 Jun 2026 19:26:48 +0000
+Message-ID: <535042.r4565264660@nixpkgs.nixlore.dev>
+In-Reply-To: <535042@nixpkgs.nixlore.dev>
+References: <535042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534928
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535042#pullrequestreview-4565264660
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a36a918a75d9e9845553c37adfd9521bc6982a15.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
