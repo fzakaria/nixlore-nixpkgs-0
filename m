@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panache: 2.54.0 -> 2.58.0
-Date: Wed, 24 Jun 2026 00:05:19 +0000
-Message-ID: <534778.patch.9a1367a71220@nixpkgs.nixlore.dev>
-In-Reply-To: <534778@nixpkgs.nixlore.dev>
-References: <534778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
+Date: Wed, 24 Jun 2026 00:08:02 +0000
+Message-ID: <534687.c4784655441@nixpkgs.nixlore.dev>
+In-Reply-To: <534687@nixpkgs.nixlore.dev>
+References: <534687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534778/commits/9a1367a71220d854a77542293dc4d082dab53f1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#issuecomment-4784655441
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I've never touched release-cross before and not familiar with appetite for increasing scope of the hydra build count. Do we want to add the tree-sitter.builtGrammars to the wasi32 set?
 
-diff --git a/pkgs/by-name/pa/panache/package.nix b/pkgs/by-name/pa/panache/package.nix
-index e50261ff6653..9cbc05d6eaf5 100644
---- a/pkgs/by-name/pa/panache/package.nix
-+++ b/pkgs/by-name/pa/panache/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "panache";
--  version = "2.54.0";
-+  version = "2.58.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "panache";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JyLIsCJc/kmVBMp+9PRmkx2P1jrtTmmHfbk7mMcHQQ0=";
-+    hash = "sha256-QLW+3xkAYPFVAXM2VwhZm175CksDG9HL9rCEkH7knlU=";
-   };
- 
--  cargoHash = "sha256-LLEkdc6MstTfRGoTgtOncmRlSBXnNA2f1qFsR0O5XEM=";
-+  cargoHash = "sha256-OXkkaXWFFOBsZEWL88UWy1dqpwZazk9i8ZAH/tprag4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Yeah, or else they won't be built by Hydra. It's not that many jobs so it's not a big deal TBH.
