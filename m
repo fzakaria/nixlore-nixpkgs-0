@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {vscode-extensions.Google.gemini-cli-vscode-ide-companion,gemini-cli,gemini-cli-bin}: add warning
-Date: Tue, 23 Jun 2026 21:17:47 +0000
-Message-ID: <522364.rc3462994414@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 08:59:36 +0000
+Message-ID: <522364.rc3465832362@nixpkgs.nixlore.dev>
 In-Reply-To: <522364.rc3293401242@nixpkgs.nixlore.dev>
 References: <522364@nixpkgs.nixlore.dev> <522364.rc3293401242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3462994414
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522364#discussion_r3465832362
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      sourceProvenance = with lib.sourceTypes; [ fromSource ];
 > +    knownVulnerabilities = [ "gemini-cli will be deprecated and removed in a future release." ];
 
-@MattSturgeon well the initial pr was opened a day after my issue was raised, i thought this would have be sorted quickly, but time went by :sweat:
+Honestly, I stopped following Google's plans on maintaining gemini-cli vs antigravity-cli, it seems like the former won't be deprecated for a while but kept for corporate users, though e.g. `home-manager` renamed the gemini-cli module to antigravity-cli already https://github.com/nix-community/home-manager/pull/9365
