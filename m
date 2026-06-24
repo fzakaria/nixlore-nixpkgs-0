@@ -1,53 +1,60 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgit2: add withExperimentalSha256 argument
-Date: Wed, 24 Jun 2026 09:46:47 +0000
-Message-ID: <534886.patch.6df0ff292cea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gram: 2.1.2 -> 2.2.0
+Date: Wed, 24 Jun 2026 09:46:48 +0000
+Message-ID: <534886.patch.9145bb741c43@nixpkgs.nixlore.dev>
 In-Reply-To: <534886@nixpkgs.nixlore.dev>
 References: <534886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534886/commits/6df0ff292cea6f899cb8a1da05e0e7945dac58d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534886/commits/9145bb741c43ae15a2611a27c08b1dbfdbb9607f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bff3d1a971098e1a7e2ae1c7a1de31f7e04a1d66)
+Changelog: https://codeberg.org/GramEditor/gram/releases/tag/2.2.0
+(cherry picked from commit 78067eb5942286a9ade63cdfc6c107c9710b563f)
 ---
- pkgs/by-name/li/libgit2/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/gr/gram/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index bfac9149df06..6ecfe9388430 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -17,6 +17,7 @@
-   gitstatus,
-   llhttp,
-   withGssapi ? false,
-+  withExperimentalSha256 ? false,
-   krb5,
- }:
+diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
+index 6d6f84306f33..48a4664be6fd 100644
+--- a/pkgs/by-name/gr/gram/package.nix
++++ b/pkgs/by-name/gr/gram/package.nix
+@@ -31,7 +31,7 @@
  
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DUSE_HTTP_PARSER=llhttp"
-     "-DUSE_SSH=ON"
-     (lib.cmakeBool "USE_GSSAPI" withGssapi)
-+    (lib.cmakeBool "EXPERIMENTAL_SHA256" withExperimentalSha256)
-     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isWindows [
-@@ -89,6 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
-     )
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gram";
+-  version = "2.1.2";
++  version = "2.2.0";
+ 
+   outputs = [
+     "out"
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "GramEditor";
+     repo = "gram";
+     tag = finalAttrs.version;
+-    hash = "sha256-7FzAvC/JMMIFcuTGkL2Ju644UAIsneOMhiDUFnQske4=";
++    hash = "sha256-w0uZ2qAc3Tt6QVRAX97LWW9aOs02fG1SEYCDhpUhinE=";
+   };
+ 
+   postPatch = ''
+@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
    '';
  
-+  postInstall = lib.optionalString withExperimentalSha256 ''
-+    # Downstream Rust bindings (git2-rs / git2-sys) expect experimental headers
-+    # to be located at 'git2/experimental.h', but upstream libgit2 installs them
-+    # into 'git2-experimental/' when EXPERIMENTAL_SHA256 is enabled.
-+    ln -s git2-experimental $dev/include/git2
-+  '';
-+
-   passthru.tests = lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
-     inherit libgit2-glib;
-     inherit (python3Packages) pygit2;
+-  cargoHash = "sha256-feESY8ALSG3xa906HBc4pOKGerQ1jF7VUxzvUcsZbrY=";
++  cargoHash = "sha256-+lmDbawAIRllC7LzGJ9qPMtHXPd5aMoul47YOA7nfXA=";
+ 
+   __structuredAttrs = true;
+ 
+@@ -71,7 +71,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   dontUseCmakeConfigure = true;
+ 
+   buildInputs = [
+-    libgit2
++    (libgit2.override { withExperimentalSha256 = true; })
+     openssl
+     sqlite
+     zlib
