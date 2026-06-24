@@ -1,15 +1,15 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module Request: nixos/alsa-ucm-conf
-Date: Wed, 24 Jun 2026 02:31:00 +0000
-Message-ID: <533038.c4785368920@nixpkgs.nixlore.dev>
-In-Reply-To: <533038@nixpkgs.nixlore.dev>
-References: <533038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
+Date: Wed, 24 Jun 2026 03:08:56 +0000
+Message-ID: <532778.c4785523790@nixpkgs.nixlore.dev>
+In-Reply-To: <532778@nixpkgs.nixlore.dev>
+References: <532778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533038#issuecomment-4785368920
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-4785523790
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fxzzi ah, i didn't know about this env var. i think it should be enough for what i need. feel free to close this, thank you!
+I switched from `libversion` to `python3Packages.packaging` for comparing versions so that we avoid an infinite recursion on Darwin due to `mkAppleDerivation` depending on `meson`.
