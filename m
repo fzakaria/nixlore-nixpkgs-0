@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gickup: 0.10.44 -> 0.10.45
-Date: Wed, 24 Jun 2026 12:23:02 +0000
-Message-ID: <534792.merged.1782303782@nixpkgs.nixlore.dev>
-In-Reply-To: <534792@nixpkgs.nixlore.dev>
-References: <534792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] dhcpcd: 10.3.1 -> 10.3.2
+Date: Wed, 24 Jun 2026 12:23:08 +0000
+Message-ID: <534919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534792
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534919
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e908da8c478a1629a78f59495ad7ff22bd60fdd.
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #515127.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534919
+base-commit: 33cf3d011f68b8a74f3debe9fd65ad87e5a0c05d
