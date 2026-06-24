@@ -1,27 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tack: init at 1.0.0; init module
-Date: Wed, 24 Jun 2026 14:50:41 +0000
-Message-ID: <533815.rc3468029430@nixpkgs.nixlore.dev>
-In-Reply-To: <533815.patch.de643f257ba6@nixpkgs.nixlore.dev>
-References: <533815@nixpkgs.nixlore.dev> <533815.patch.de643f257ba6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains-jdk: 25.0.2b432.48 -> 25.0.3b508.4
+Date: Wed, 24 Jun 2026 14:53:46 +0000
+Message-ID: <533973.merged.1782312826@nixpkgs.nixlore.dev>
+In-Reply-To: <533973@nixpkgs.nixlore.dev>
+References: <533973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533815#discussion_r3468029430
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533973
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tack/package.nix b/pkgs/by-name/ta/tack/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "manic-systems";
-> +    repo = "tack";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-HOie9E1cVjloXbRt+Frz8ZalsU/sklhklBr2yHyclm8=";
-> +  };
-> +
-> +  __structuredAttrs = true;
-
-iirc the same ling that enforces `__structuredAttrs` also requires` `strictDeps = true` to be set.
+Merged into master as 2fdc48c0410e89d3ac6a98523b211e1dca62a7e2.
