@@ -1,46 +1,65 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Revert "python3Packages.pycapnp: backport patch for py314 compat"
-Date: Wed, 24 Jun 2026 11:25:16 +0000
-Message-ID: <534906.patch.ce113a1be552@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lix: revert performance patch for curl
+Date: Wed, 24 Jun 2026 11:25:17 +0000
+Message-ID: <534906.patch.200ea92beda6@nixpkgs.nixlore.dev>
 In-Reply-To: <534906@nixpkgs.nixlore.dev>
 References: <534906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534906/commits/ce113a1be55206fbb91c1969cb82f615d4dfc7ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534906/commits/200ea92beda611794cfea33cfe23b314fab66d00
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9518afa893a183c0154b8597d6f5cd587dc1b5a1.
+curl 8.21.0 contains
+https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
+which breaks lix for some reason. Revert this single change just for lix
+as a workaround
 
-Patch already included in 2.2.3 which causes applying the patch to fail
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/development/python-modules/pycapnp/default.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../tools/package-management/lix/common-lix.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
-index c5c58935f5d4..d60a1b28d4b3 100644
---- a/pkgs/development/python-modules/pycapnp/default.nix
-+++ b/pkgs/development/python-modules/pycapnp/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   replaceVars,
-   fetchFromGitHub,
--  fetchpatch,
-   setuptools,
-   wheel,
-   capnproto,
-@@ -36,12 +35,6 @@ buildPythonPackage rec {
-     # other than the builtin schemas (based on quick GitHub code search), so I don't
-     # think it's worthwhile.
-     (replaceVars ./include-paths.patch { inherit capnproto; })
--
--    (fetchpatch {
--      url = "https://github.com/capnproto/pycapnp/commit/aa90ab6844df4718f02e2ca4974858d5ab0b079c.patch";
--      name = "python314-compat.patch";
--      hash = "sha256-pscOdgPotLZsW0XWyRTJigIDl3uWOizA1W0gQGZHSyg=";
--    })
-   ];
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index d5277055efd2..fdd550e8c8d1 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -39,6 +39,7 @@ assert lib.assertMsg (
+   darwin,
+   doxygen,
+   editline,
++  fetchpatch2,
+   flex,
+   git,
+   gtest,
+@@ -127,16 +128,24 @@ let
+         substitute $inputPath $out --replace-fail @deps@ "$(cat ${deps})"
+       '';
  
-   build-system = [
+-  # https://github.com/NixOS/nixpkgs/pull/525953 backported a performance patch
+-  # that /somehow/ breaks Lix unit tests.
+-  # FIXME revert when the patch is gone in curl drv
++  # curl 8.21.0 /somehow/ breaks Lix unit tests.
++  # See https://github.com/NixOS/nixpkgs/issues/534713
++  # FIXME remove once fixed
+   curl-fixed = curl.overrideAttrs (
+     {
+       patches ? [ ],
+       ...
+     }:
+     {
+-      patches = lib.filter (patch: !lib.strings.hasSuffix "fix-wakeup-consumption.patch" patch) patches;
++      patches = patches ++ [
++        # See https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
++        (fetchpatch2 {
++          name = "fix-wakeup-consumption-revert.patch";
++          url = "https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23.patch";
++          hash = "sha256-dkwr1ZaR7XB408JxeIKhuHxJrlwf3J01jL6lnOLXo1I=";
++          revert = true;
++        })
++      ];
+     }
+   );
+ in
