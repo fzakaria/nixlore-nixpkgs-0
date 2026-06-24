@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openblas: disable zblas3 test on i686
-Date: Wed, 24 Jun 2026 12:50:43 +0000
-Message-ID: <534853.closed.1782305443@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 12:50:45 +0000
+Message-ID: <534853.reopened.1782305445@nixpkgs.nixlore.dev>
 In-Reply-To: <534853@nixpkgs.nixlore.dev>
 References: <534853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
