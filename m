@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.26.67 -> 0.26.68
-Date: Wed, 24 Jun 2026 12:44:36 +0000
-Message-ID: <534928.patch.32981fe8b7a5@nixpkgs.nixlore.dev>
-In-Reply-To: <534928@nixpkgs.nixlore.dev>
-References: <534928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] openblas: disable checks on i686-linux
+Date: Wed, 24 Jun 2026 12:44:57 +0000
+Message-ID: <534770.merged.1782305097@nixpkgs.nixlore.dev>
+In-Reply-To: <534770@nixpkgs.nixlore.dev>
+References: <534770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534928/commits/32981fe8b7a586d9ad44690f9a79bf29e0953f1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534770
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 875b10425d84..8580eba1a948 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "c2patool";
--  version = "0.26.67";
-+  version = "0.26.68";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = "c2pa-rs";
-     tag = "c2patool-v${finalAttrs.version}";
--    hash = "sha256-18gGrIleSpSwHohX+Qn6Zj6kPIzNri53tHIBlED5/LY=";
-+    hash = "sha256-0St3EoHvUQtfPF0LOLkbQ3C6NT/R+F9YhQoE0TpDTOc=";
-   };
- 
--  cargoHash = "sha256-YZKQmekJ0RxtyrLkCeiAry+m7j2jhxm0lsQ+Xi29nEw=";
-+  cargoHash = "sha256-lUHRGfI/GW9ZMEor5NPATt/ih6D/AhvGbL4H7FtyzDQ=";
- 
-   # use the non-vendored openssl
-   env.OPENSSL_NO_VENDOR = 1;
+Merged into release-26.05 as 1cf99b9c47df7e15a6274c203998e44f95b1e1ec.
