@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misskey: 2026.5.4 -> 2026.6.0
-Date: Wed, 24 Jun 2026 08:07:09 +0000
-Message-ID: <534666.c4787173792@nixpkgs.nixlore.dev>
-In-Reply-To: <534666@nixpkgs.nixlore.dev>
-References: <534666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-25.11 backport] nodejs_24: 24.17.0 -> 24.18.0
+Date: Wed, 24 Jun 2026 08:08:57 +0000
+Message-ID: <534848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534666#issuecomment-4787173792
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534848
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Backport of https://github.com/NixOS/nixpkgs/pull/534840
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534848
+base-commit: 99904cc77be8287961009d397c1dd9c36b12e21b
