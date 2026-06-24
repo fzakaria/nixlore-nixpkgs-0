@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spaceship-prompt: 4.22.3 -> 4.22.4
-Date: Wed, 24 Jun 2026 15:31:29 +0000
-Message-ID: <534944.c4790946977@nixpkgs.nixlore.dev>
-In-Reply-To: <534944@nixpkgs.nixlore.dev>
-References: <534944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] andcli, gradia, netpeek, jocalsend, tauno-monitor: set structuredAttrs; librepods: set structuredAttrs & strictDeps
+Date: Wed, 24 Jun 2026 15:34:02 +0000
+Message-ID: <534953.r4563656570@nixpkgs.nixlore.dev>
+In-Reply-To: <534953@nixpkgs.nixlore.dev>
+References: <534953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534944#issuecomment-4790946977
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534953#pullrequestreview-4563656570
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
