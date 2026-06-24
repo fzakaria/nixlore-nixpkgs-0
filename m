@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrun-sev: 1.19.0 -> 1.19.2
-Date: Wed, 24 Jun 2026 20:49:56 +0000
-Message-ID: <535058.c4793497586@nixpkgs.nixlore.dev>
-In-Reply-To: <535058@nixpkgs.nixlore.dev>
-References: <535058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta18 -> 4.0.0.beta19
+Date: Wed, 24 Jun 2026 20:50:26 +0000
+Message-ID: <535067.c4793501014@nixpkgs.nixlore.dev>
+In-Reply-To: <535067@nixpkgs.nixlore.dev>
+References: <535067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535058#issuecomment-4793497586
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535067#issuecomment-4793501014
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,80 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535058`
-Commit: `8a0f81cb09478ed59bb24d1614f73fee0547714a`
+Command: `nixpkgs-review pr 535067`
+Commit: `d42a3b444542201851dceda45de4243a510bf0f1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.flash-attn-4
+- python314Packages.flash-attn-4
 
 ---
 ### `aarch64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- glances
-- snouty
-
-  :white_check_mark: 18 packages built:
-
-- ansible-builder (python313Packages.ansible-builder)
-- ansible-navigator
-- apx
-- apx-gui
-- buildah
-- cri-o
-- crun
-- hci
-- hercules-ci-agent
-- krunvm
-- libkrun
-- muvm
-- out-of-tree
-- podman
-- podman-desktop
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-
----
-
-glances
-<pre>self = &lt;test_plugin_load.TestLoadHelperFunctions object at 0xffffee6a3d90&gt;
-
-    def test_phys_core_returns_int(self):
-        &quot;&quot;&quot;Test that phys_core returns an integer.&quot;&quot;&quot;
-        cores = phys_core()
-&gt;       assert isinstance(cores, int)
-E       assert False
-E        +  where False = isinstance(None, int)
-
-tests/test_plugin_load.py:235: AssertionError
-=============================== warnings summary ===============================
-tests/test_webui_template_response.py::test_index_renders_with_installed_jinja2_templates
-  /nix/store/22i54d7v3dgik2nnda73jals7063dcrq-python3.13-starlette-0.52.1/lib/python3.13/site-packages/starlette/templating.py:162: DeprecationWarning: The `name` is not the first parameter anymore. The first parameter should be the `Request` instance.
-  Replace `TemplateResponse(name, {&quot;request&quot;: request})` by `TemplateResponse(request, name)`.
-    warnings.warn(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-FAILED tests/test_plugin_load.py::TestLoadHelperFunctions::test_phys_core_returns_int - assert False
-= 1 failed, 616 passed, 14 skipped, 16 deselected, 1 warning in 67.39s (0:01:07) =</pre>
-
-snouty
-<pre>error: could not compile `serde` (build script) due to 1 previous error
-error: could not compile `proc-macro2` (build script) due to 1 previous error
-error: could not compile `serde` (build script) due to 1 previous error
-error: could not compile `prettyplease` (build script) due to 1 previous error
-error: could not compile `httparse` (build script) due to 1 previous error
-error: could not compile `libc` (build script) due to 1 previous error
-error: could not compile `parking_lot_core` (build script) due to 1 previous error
-error: could not compile `thiserror` (build script) due to 1 previous error
-error: could not compile `native-tls` (build script) due to 1 previous error
-error: could not compile `object` (build script) due to 1 previous error
-error: could not compile `ref-cast` (build script) due to 1 previous error
-error: could not compile `anyhow` (build script) due to 1 previous error
-error: could not compile `schemars` (build script) due to 1 previous error
-error: could not compile `getrandom` (build script) due to 1 previous error
-error: could not compile `getrandom` (build script) due to 1 previous error
-error: could not compile `openssl` (build script) due to 1 previous error
-error: could not compile `thiserror` (build script) due to 1 previous error
-error: could not compile `zerocopy` (build script) due to 1 previous error
-error: could not compile `rustix` (build script) due to 1 previous error
-error: command `/nix/store/f8rxcxfwk1qhazprqnfji401x08xp9dr-cargo-1.95.0/bin/cargo test --no-run --message-format json-render-diagnostics --profile release --target aarch64-unknown-linux-gnu --offline` exited with code 101</pre>
+- python313Packages.flash-attn-4
+- python314Packages.flash-attn-4
