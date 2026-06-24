@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] petsc: 3.24.6 -> 3.25.2; bulk upgrade of petsc related packages
-Date: Wed, 24 Jun 2026 01:14:04 +0000
-Message-ID: <519873.merged.1782263644@nixpkgs.nixlore.dev>
-In-Reply-To: <519873@nixpkgs.nixlore.dev>
-References: <519873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/bazarr: add settings option
+Date: Wed, 24 Jun 2026 04:01:28 +0000
+Message-ID: <519655.c4785751240@nixpkgs.nixlore.dev>
+In-Reply-To: <519655@nixpkgs.nixlore.dev>
+References: <519655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519873
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519655#issuecomment-4785751240
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bf4e8513dd31ae00e63d97627056dd3aff1b7ed.
+Merge conflicts with the release notes should now be resolved again. @diogotcorreia, gentle bump on this whenever you have a window. No urgency, just keeping it on the radar.
