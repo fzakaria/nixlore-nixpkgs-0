@@ -1,16 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: n8n: security issues < 2.25.7
-Date: Wed, 24 Jun 2026 12:50:52 +0000
-Message-ID: <534917.c4789468455@nixpkgs.nixlore.dev>
-In-Reply-To: <534917@nixpkgs.nixlore.dev>
-References: <534917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] nixos/mysql: fix initialScript option after security fix
+Date: Wed, 24 Jun 2026 12:50:54 +0000
+Message-ID: <534912.r4562309637@nixpkgs.nixlore.dev>
+In-Reply-To: <534912@nixpkgs.nixlore.dev>
+References: <534912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534917#issuecomment-4789468455
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534912#pullrequestreview-4562309637
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the CVEs mentioned here are already fixed by https://github.com/NixOS/nixpkgs/pull/532288 on unstable and by https://github.com/NixOS/nixpkgs/pull/532463 on 26.05.
-25.11 is on v1, the related CVEs will be fixed by https://github.com/NixOS/nixpkgs/pull/534929.
+Approved.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
