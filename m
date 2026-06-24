@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decent-sampler: Add expat to tagetPkgs, fix #534590
-Date: Wed, 24 Jun 2026 10:27:11 +0000
-Message-ID: <534871.c4788279523@nixpkgs.nixlore.dev>
-In-Reply-To: <534871@nixpkgs.nixlore.dev>
-References: <534871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/system-path: don't link `/etc/xdg/` uncoditionally"
+Date: Wed, 24 Jun 2026 10:28:04 +0000
+Message-ID: <534752.merged.1782296884@nixpkgs.nixlore.dev>
+In-Reply-To: <534752@nixpkgs.nixlore.dev>
+References: <534752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534871#issuecomment-4788279523
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534752
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7121
+Merged into staging-nixos as ef2a8db5ea01fa1ccbe83dc7c075eb3076f97b91.
