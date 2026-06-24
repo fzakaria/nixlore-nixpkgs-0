@@ -1,16 +1,15 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qelectrotech: fix build and resource paths
-Date: Wed, 24 Jun 2026 20:51:44 +0000
-Message-ID: <533961.c4793509919@nixpkgs.nixlore.dev>
-In-Reply-To: <533961@nixpkgs.nixlore.dev>
-References: <533961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: fix warning for tablePrefix on non-mysql databases
+Date: Wed, 24 Jun 2026 21:29:36 +0000
+Message-ID: <533640.c4793833499@nixpkgs.nixlore.dev>
+In-Reply-To: <533640@nixpkgs.nixlore.dev>
+References: <533640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533961#issuecomment-4793509919
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533640#issuecomment-4793833499
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works, including language switching.
-Thank you so much @geri1701 !
+Looks good to me
