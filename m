@@ -1,27 +1,15 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] lib.strings: small performance cleanups
-Date: Wed, 24 Jun 2026 20:58:38 +0000
-Message-ID: <519085.rc3470264772@nixpkgs.nixlore.dev>
-In-Reply-To: <519085.rc3470182961@nixpkgs.nixlore.dev>
-References: <519085@nixpkgs.nixlore.dev> <519085.rc3470182961@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 21:16:33 +0000
+Message-ID: <519085.c4793735069@nixpkgs.nixlore.dev>
+In-Reply-To: <519085@nixpkgs.nixlore.dev>
+References: <519085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519085#discussion_r3470264772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519085#issuecomment-4793735069
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -2220,11 +2230,7 @@ rec {
-> [...]
->      :::
->    */
-> -  cmakeFeature =
-> -    feature: value:
-> -    assert (lib.isString feature);
-> -    assert (lib.isString value);
-> -    cmakeOptionType "string" feature value;
-> +  cmakeFeature = feature: value: cmakeOptionType "string" feature value;
-
-Done.
+Actually, I just tested again, and I'm consistently now seeing the `substring` approach be 20ms slower on firefox. Dropping those commits.
