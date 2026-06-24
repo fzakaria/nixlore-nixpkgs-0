@@ -1,44 +1,33 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starpls: don't build xtask
-Date: Wed, 24 Jun 2026 08:45:15 +0000
-Message-ID: <533856.c4787466701@nixpkgs.nixlore.dev>
-In-Reply-To: <533856@nixpkgs.nixlore.dev>
-References: <533856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
+Date: Wed, 24 Jun 2026 08:47:37 +0000
+Message-ID: <533819.r4560578189@nixpkgs.nixlore.dev>
+In-Reply-To: <533819@nixpkgs.nixlore.dev>
+References: <533819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533856#issuecomment-4787466701
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533819#pullrequestreview-4560578189
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Approve linux part
 
-Command: `nixpkgs-review pr 533856`
-Commit: [`e0dedcf0db8647bee4179d72a0451f5ab307c090`](https://github.com/NixOS/nixpkgs/commit/e0dedcf0db8647bee4179d72a0451f5ab307c090) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e0dedcf0db8647bee4179d72a0451f5ab307c090..pull/533856/head))
-Merge: [`d18bf6552e2210577b9b11bd2206b90f6cd9645b`](https://github.com/NixOS/nixpkgs/commit/d18bf6552e2210577b9b11bd2206b90f6cd9645b)
+## `nixpkgs-review` result
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28086152009/attempts/1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533819`
+Commit: `a39323f036800d4f40fb6b78e388716b6bb1fbc2`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- starpls
+- snipaste
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- starpls
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- starpls
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
