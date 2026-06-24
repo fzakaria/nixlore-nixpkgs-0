@@ -1,17 +1,15 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] cudaPackages.tensorrt: Init 10.16.1
-Date: Wed, 24 Jun 2026 22:45:04 +0000
-Message-ID: <535095.r4566500133@nixpkgs.nixlore.dev>
-In-Reply-To: <535095@nixpkgs.nixlore.dev>
-References: <535095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] air-formatter: fix build
+Date: Wed, 24 Jun 2026 22:47:51 +0000
+Message-ID: <535068.merged.1782341271@nixpkgs.nixlore.dev>
+In-Reply-To: <535068@nixpkgs.nixlore.dev>
+References: <535068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535095#pullrequestreview-4566500133
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535068
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: elliotberman <elliotberman@users.noreply.github.com>
+Merged into master as 956ebe1607254d1d5b3bb8f85f18e8729b972aa5.
