@@ -1,34 +1,49 @@
-From: "Sntx626" <Sntx626@users.noreply.github.com>
+From: "starmaid" <starmaid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openblas
-Date: Wed, 24 Jun 2026 08:36:37 +0000
-Message-ID: <534670.c4787398112@nixpkgs.nixlore.dev>
-In-Reply-To: <534670@nixpkgs.nixlore.dev>
-References: <534670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ipinfo: init at 5.3.0
+Date: Wed, 24 Jun 2026 08:38:02 +0000
+Message-ID: <534855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534670#issuecomment-4787398112
-X-GitHub-Login: Sntx626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534855
+X-GitHub-Login: starmaid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've let this build overnight on a 7950X and sufficient RAM - my room is now warmed then wanted.
+Add a python module for the ipinfo python API. This API provides IP address geolocation estimates. https://github.com/ipinfo/python
 
-https://github.com/user-attachments/assets/b4a921ee-29fa-4321-9817-5959ff7a8ac6
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 7.0.10, NixOS, 25.11 (Xantusia), 25.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.93.4
-System type: x86_64-linux
-Additional system types: aarch64-linux, armv7l-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/sntx/.config/nix/nix.conf:/nix/store/d8r0h4x6mg78qjqcqnn56ljf44fphx95-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/sntx/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/sntx/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/sntx/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/04fzclc8sa1ziv056i3ljnj9qy5kabay-lix-2.93.4/share`
- - nixpkgs: `/nix/store/cckbw1nrhmgbagsdbv976fb5wm3ssqcb-source`
-```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534855
+base-commit: 07fa19ba57a60e0de43e38025940da01085c309f
