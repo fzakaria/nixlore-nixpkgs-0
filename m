@@ -1,15 +1,27 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam2json: 0.4 -> 0.5
-Date: Wed, 24 Jun 2026 07:39:54 +0000
-Message-ID: <534817.c4786970892@nixpkgs.nixlore.dev>
-In-Reply-To: <534817@nixpkgs.nixlore.dev>
-References: <534817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Wed, 24 Jun 2026 07:40:16 +0000
+Message-ID: <534821.rc3465376026@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.rc3464966965@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.rc3464966965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534817#issuecomment-4786970892
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3465376026
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opam2json
+> diff --git a/nixos/modules/programs/bezel.nix b/nixos/modules/programs/bezel.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.programs.bezel;
+> +in
+> +{
+> +  options.programs.bezel = {
+
+(I suggest leaving this thread open for better visibility)
