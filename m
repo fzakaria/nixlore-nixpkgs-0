@@ -1,21 +1,27 @@
-From: "n0099" <n0099@users.noreply.github.com>
+From: "qxrein" <qxrein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.scipy
-Date: Wed, 24 Jun 2026 05:29:11 +0000
-Message-ID: <533557.c4786179858@nixpkgs.nixlore.dev>
-In-Reply-To: <533557@nixpkgs.nixlore.dev>
-References: <533557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pimsync: 0.5.9 -> 0.5.10
+Date: Wed, 24 Jun 2026 06:18:03 +0000
+Message-ID: <533689.c4786434856@nixpkgs.nixlore.dev>
+In-Reply-To: <533689@nixpkgs.nixlore.dev>
+References: <533689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533557#issuecomment-4786179858
-X-GitHub-Login: n0099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533689#issuecomment-4786434856
+X-GitHub-Login: qxrein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is skylake?
+## `nixpkgs-review` result
 
-`gcc.m{arch,tune} = "skylake";`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html#index-march-13
-> - ‘skylake’
-> Intel Skylake CPU with 64-bit extensions, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES and SGX instruction set support.
+Command: `nixpkgs-review pr 533689`
+Commit: `e40cf6e6cab1ae09e5ae6085b0b8986d829f0186`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- pimsync
