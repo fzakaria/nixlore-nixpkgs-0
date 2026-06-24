@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: fix missing build dependency (darwin)
-Date: Wed, 24 Jun 2026 09:11:05 +0000
-Message-ID: <534779.c4787667563@nixpkgs.nixlore.dev>
-In-Reply-To: <534779@nixpkgs.nixlore.dev>
-References: <534779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] jackett: 0.24.2066 -> 0.24.2108
+Date: Wed, 24 Jun 2026 09:11:51 +0000
+Message-ID: <534868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534779#issuecomment-4787667563
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reads to me like it should go to nativeBuildInputs and also it seems to be only needed on darwin, so we should use a conidition based on that.
+Bot-based backport to `release-25.11`, triggered by a label in #534414.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534868
+base-commit: 446017b4fd83cc447eecc78d361599b8fcf1466e
