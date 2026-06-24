@@ -1,23 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: support building grammars to WebAssembly
-Date: Wed, 24 Jun 2026 16:16:02 +0000
-Message-ID: <534687.rc3468603818@nixpkgs.nixlore.dev>
-In-Reply-To: <534687.patch.4d894682215c@nixpkgs.nixlore.dev>
-References: <534687@nixpkgs.nixlore.dev> <534687.patch.4d894682215c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinchflat: correct esbuild symlink name on Darwin
+Date: Wed, 24 Jun 2026 16:16:33 +0000
+Message-ID: <534989.c4791383295@nixpkgs.nixlore.dev>
+In-Reply-To: <534989@nixpkgs.nixlore.dev>
+References: <534989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534687#discussion_r3468603818
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534989#issuecomment-4791383295
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-> @@ -121,6 +122,10 @@ let
->      gmp = nativePlatforms;
->      boehmgc = nativePlatforms;
->      hello = nativePlatforms;
-> +    tree-sitter.builtGrammars = mapAttrs (_: _: nativePlatforms) (
-> +      filterAttrs (_: grammar: !(grammar.meta.broken or false))
-
-You don't need to filter broken grammars, as Hydra already filters broken packages.
+I don't use pinchflat myself. I ran into this while running `nixpkgs-review` for #533878: that PR changes `apprise` (which pinchflat wraps), so pinchflat gets rebuilt and fails on Darwin in the review. That isn't caused by #533878; it's a pre-existing build failure on Darwin that this PR fixes.
