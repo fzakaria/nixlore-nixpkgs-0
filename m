@@ -1,51 +1,27 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.pycurl: add support for curl 8.21.0 websockets
-Date: Wed, 24 Jun 2026 11:25:19 +0000
-Message-ID: <534906.patch.d97307b76f48@nixpkgs.nixlore.dev>
-In-Reply-To: <534906@nixpkgs.nixlore.dev>
-References: <534906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: refactor
+Date: Wed, 24 Jun 2026 11:25:29 +0000
+Message-ID: <534898.c4788718129@nixpkgs.nixlore.dev>
+In-Reply-To: <534898@nixpkgs.nixlore.dev>
+References: <534898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534906/commits/d97307b76f4898528c59c895e86412d9607a9436
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534898#issuecomment-4788718129
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/pycurl/pycurl/pull/1028
+## `nixpkgs-review` result
 
-Seems like a new release of pycurl is also imminent, which means we may
-be able to drop this patch soon.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Command: `nixpkgs-review pr 534898`
+Commit: `a91624d23bdcdfeb77da57022b638ef8f5f3ac51`
+
 ---
- pkgs/development/python-modules/pycurl/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index c9fd2a8d43f2..c7c32e9e20d3 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   isPyPy,
-   fetchFromGitHub,
-+  fetchpatch2,
-   curl,
-   openssl,
-   bottle,
-@@ -29,6 +30,14 @@ buildPythonPackage rec {
-     hash = "sha256-F40bJ7TYFK2dVkDJGGxl7XV46fKmjwvUYYulcwGL6hk=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "pycurl-curl-8.21.0-ws-support.patch";
-+      url = "https://github.com/pycurl/pycurl/commit/c78fd8aba82e2f8037275063138eaa7706c111af.diff?full_index=1";
-+      hash = "sha256-EBXgGiaMtXTsgJOOrzzZFJ7Q/ofAlc4zuipoEpfdFqU=";
-+    })
-+  ];
-+
-   preConfigure = ''
-     substituteInPlace setup.py \
-       --replace-fail '--static-libs' '--libs'
+  :white_check_mark: 1 package built:
+
+- crowdsec
