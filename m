@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jsiegel-supplyframe" <jsiegel-supplyframe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigi: 3.7.1 -> 3.8.0
-Date: Wed, 24 Jun 2026 03:06:16 +0000
-Message-ID: <534804.patch.fe9dea3b390a@nixpkgs.nixlore.dev>
-In-Reply-To: <534804@nixpkgs.nixlore.dev>
-References: <534804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghost-complete: 0.16.0 -> 0.18.0
+Date: Wed, 24 Jun 2026 03:08:31 +0000
+Message-ID: <534805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534804/commits/fe9dea3b390a8c462186e6073e3ccbb9a799bd31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534805
+X-GitHub-Login: jsiegel-supplyframe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bumps `ghost-complete` from 0.16.0 to 0.18.0, matching the upstream release.
 
-diff --git a/pkgs/by-name/si/sigi/package.nix b/pkgs/by-name/si/sigi/package.nix
-index 7e16c9f82c67..db55a01b2274 100644
---- a/pkgs/by-name/si/sigi/package.nix
-+++ b/pkgs/by-name/si/sigi/package.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sigi";
--  version = "3.7.1";
-+  version = "3.8.0";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-Tsrfan7aejP2oy9x9VoTIq0ba0s0tnx1RTlAB0v6eis=";
-+    hash = "sha256-O/M0NBES215xLwktgOTVIKeXpDXQHDJcJKV3ej5ILEw=";
-   };
- 
--  cargoHash = "sha256-SFT0quq5e37tFa07sCFjb8u8scZLjhICBvKdQOR8s14=";
-+  cargoHash = "sha256-0jB/eMXEMNEapqwSeFD6aHsYhzHTEYxL3usFrCCZ4uI=";
-   nativeBuildInputs = [ installShellFiles ];
- 
-   # In case anything goes wrong.
+Fixes #531891
+
+### Release notes
+https://github.com/StanMarek/ghost-complete/releases/tag/v0.18.0
+
+### Build verification
+Built locally on aarch64-darwin:
+```
+Finished `release` profile [optimized] target(s) in 59m 12s
+ghost-complete 0.18.0
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534805
+base-commit: 1cc5ff682cff32cc97d90fce9bc262b5bff3b019
