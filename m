@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tables: 3.10.2 -> 3.11.1
-Date: Wed, 24 Jun 2026 14:37:45 +0000
-Message-ID: <534367.merged.1782311865@nixpkgs.nixlore.dev>
-In-Reply-To: <534367@nixpkgs.nixlore.dev>
-References: <534367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacezero: init at 0.86.01
+Date: Wed, 24 Jun 2026 14:43:34 +0000
+Message-ID: <534278.rc3467978122@nixpkgs.nixlore.dev>
+In-Reply-To: <534278.rc3455067687@nixpkgs.nixlore.dev>
+References: <534278@nixpkgs.nixlore.dev> <534278.rc3455067687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534367
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534278#discussion_r3467978122
+X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10129ee0c50b1159bdc51eb44da01ac40feb2928.
+> diff --git a/pkgs/by-name/sp/spacezero/package.nix b/pkgs/by-name/sp/spacezero/package.nix
+
+> Is this patch submitted upstream? Nixpkgs tries not to carry patches forever.
+
+Sent an email to the creator for implementing patch file.
