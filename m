@@ -1,36 +1,37 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/22] tree-sitter-grammars.tree-sitter-scheme: 0.24.7-1-unstable-2025-12-13 -> 0.24.7-1-unstable-2026-03-17
-Date: Wed, 24 Jun 2026 18:23:31 +0000
-Message-ID: <535038.patch.d62e58a8d02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/22] tree-sitter-grammars.tree-sitter-templ: 1.0.0-unstable-2025-12-03 -> 1.0.0-unstable-2025-12-31
+Date: Wed, 24 Jun 2026 18:23:32 +0000
+Message-ID: <535038.patch.2c15b1a0f606@nixpkgs.nixlore.dev>
 In-Reply-To: <535038@nixpkgs.nixlore.dev>
 References: <535038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535038/commits/d62e58a8d02da337451fd87d7981c1ed205999d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535038/commits/2c15b1a0f606dd73f718061c3284a05818ceb6c1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #475672
 ---
  pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 016e8d3a5b7f..d756ec1000a2 100644
+index d756ec1000a2..b668e303bf83 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2387,10 +2387,10 @@
+@@ -2705,10 +2705,10 @@
    };
  
-   scheme = {
--    version = "0.24.7-1-unstable-2025-12-13";
-+    version = "0.24.7-1-unstable-2026-03-17";
-     url = "github:6cdh/tree-sitter-scheme";
--    rev = "b5c701148501fa056302827442b5b4956f1edc03";
--    hash = "sha256-SLuK8S03pKVVhxJTkE3ZJvNaNnmXD323YwE7ah2VxyQ=";
-+    rev = "c6cb7c7d7a04b3f5d999c28e2e9c0c31b2d50ece";
-+    hash = "sha256-aFonUd15PJkQmz5lDJthtd1rU+8OXNknHDlgqH2s+OA=";
+   templ = {
+-    version = "1.0.0-unstable-2025-12-03";
++    version = "1.0.0-unstable-2025-12-31";
+     url = "github:vrischmann/tree-sitter-templ";
+-    rev = "3057cd485f7f23a8ad24107c6adc604f8c5ce3db";
+-    hash = "sha256-iv5Egh0CcBEsD86IGESI5Bn0NcGji3wruD8UR1JNlk0=";
++    rev = "1c6db04effbcd7773c826bded9783cbc3061bd55";
++    hash = "sha256-n+TJLNB6AoFOjkqpb8vkxXsXno/vE8M8yRzVflRUVd0=";
      meta = {
        license = lib.licenses.mit;
      };
