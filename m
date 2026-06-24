@@ -1,49 +1,228 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "PerchunPak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] zellij-unwrapped: split out from zellij wrapper
-Date: Wed, 24 Jun 2026 11:20:55 +0000
-Message-ID: <534902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zellij: rename package file name
+Date: Wed, 24 Jun 2026 11:20:56 +0000
+Message-ID: <534902.patch.14b70a3d33f9@nixpkgs.nixlore.dev>
+In-Reply-To: <534902@nixpkgs.nixlore.dev>
+References: <534902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534902/commits/14b70a3d33f96ef409a3d9961c2143cee5604de7
 X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual Backport for #527096
+Separated into a separate commit for easier reviewing and `git blame`
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 37ac128b2b153ce84c936a344f6bef2bfe44a28a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534902
-base-commit: e9466bdf6aea8c51521bc1241f2a4a499ba7a23f
+ pkgs/by-name/ze/zellij/package.nix   | 96 ----------------------------
+ pkgs/by-name/ze/zellij/unwrapped.nix | 96 ++++++++++++++++++++++++++++
+ 2 files changed, 96 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/by-name/ze/zellij/package.nix
+ create mode 100644 pkgs/by-name/ze/zellij/unwrapped.nix
+
+diff --git a/pkgs/by-name/ze/zellij/package.nix b/pkgs/by-name/ze/zellij/package.nix
+deleted file mode 100644
+index 06ef857d59ba..000000000000
+--- a/pkgs/by-name/ze/zellij/package.nix
++++ /dev/null
+@@ -1,96 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  mandown,
+-  installShellFiles,
+-  pkg-config,
+-  curl,
+-  openssl,
+-  writableTmpDirAsHomeHook,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "zellij";
+-  version = "0.44.3";
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "zellij-org";
+-    repo = "zellij";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-r8GAOiau4CZPVotFmsBQJOvEu+t0Bu9UCYAOs18i3Kg=";
+-  };
+-
+-  # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+-  # the vendored one
+-  postPatch = ''
+-    substituteInPlace Cargo.toml \
+-      --replace-fail ', "vendored_curl"' ""
+-  '';
+-
+-  cargoHash = "sha256-966FpfSsF9I10SrYe3+YNsfM2kLLv+gd0/Aw8vLp4Lk=";
+-
+-  env.OPENSSL_NO_VENDOR = 1;
+-
+-  nativeBuildInputs = [
+-    mandown
+-    installShellFiles
+-    pkg-config
+-    (lib.getDev curl)
+-  ];
+-
+-  buildInputs = [
+-    curl
+-    openssl
+-  ];
+-
+-  nativeCheckInputs = [
+-    writableTmpDirAsHomeHook
+-  ];
+-
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-  doInstallCheck = true;
+-
+-  # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
+-  installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
+-    runHook preInstallCheck
+-
+-    ldd "$out/bin/zellij" | grep libcurl.so
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  postInstall = ''
+-    mandown docs/MANPAGE.md > zellij.1
+-    installManPage zellij.1
+-  ''
+-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd $pname \
+-      --bash <($out/bin/zellij setup --generate-completion bash) \
+-      --fish <($out/bin/zellij setup --generate-completion fish) \
+-      --zsh <($out/bin/zellij setup --generate-completion zsh)
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Terminal workspace with batteries included";
+-    homepage = "https://zellij.dev/";
+-    changelog = "https://github.com/zellij-org/zellij/blob/v${finalAttrs.version}/CHANGELOG.md";
+-    license = with lib.licenses; [ mit ];
+-    maintainers = with lib.maintainers; [
+-      therealansh
+-      _0x4A6F
+-      abbe
+-      matthiasbeyer
+-      ryan4yin
+-    ];
+-    mainProgram = "zellij";
+-  };
+-})
+diff --git a/pkgs/by-name/ze/zellij/unwrapped.nix b/pkgs/by-name/ze/zellij/unwrapped.nix
+new file mode 100644
+index 000000000000..06ef857d59ba
+--- /dev/null
++++ b/pkgs/by-name/ze/zellij/unwrapped.nix
+@@ -0,0 +1,96 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  mandown,
++  installShellFiles,
++  pkg-config,
++  curl,
++  openssl,
++  writableTmpDirAsHomeHook,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "zellij";
++  version = "0.44.3";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "zellij-org";
++    repo = "zellij";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r8GAOiau4CZPVotFmsBQJOvEu+t0Bu9UCYAOs18i3Kg=";
++  };
++
++  # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
++  # the vendored one
++  postPatch = ''
++    substituteInPlace Cargo.toml \
++      --replace-fail ', "vendored_curl"' ""
++  '';
++
++  cargoHash = "sha256-966FpfSsF9I10SrYe3+YNsfM2kLLv+gd0/Aw8vLp4Lk=";
++
++  env.OPENSSL_NO_VENDOR = 1;
++
++  nativeBuildInputs = [
++    mandown
++    installShellFiles
++    pkg-config
++    (lib.getDev curl)
++  ];
++
++  buildInputs = [
++    curl
++    openssl
++  ];
++
++  nativeCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  # Ensure that we don't vendor curl, but instead link against the libcurl from nixpkgs
++  installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
++    runHook preInstallCheck
++
++    ldd "$out/bin/zellij" | grep libcurl.so
++
++    runHook postInstallCheck
++  '';
++
++  postInstall = ''
++    mandown docs/MANPAGE.md > zellij.1
++    installManPage zellij.1
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd $pname \
++      --bash <($out/bin/zellij setup --generate-completion bash) \
++      --fish <($out/bin/zellij setup --generate-completion fish) \
++      --zsh <($out/bin/zellij setup --generate-completion zsh)
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Terminal workspace with batteries included";
++    homepage = "https://zellij.dev/";
++    changelog = "https://github.com/zellij-org/zellij/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [
++      therealansh
++      _0x4A6F
++      abbe
++      matthiasbeyer
++      ryan4yin
++    ];
++    mainProgram = "zellij";
++  };
++})
