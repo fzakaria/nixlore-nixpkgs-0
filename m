@@ -1,41 +1,24 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.openafs: Patch for Linux kernel 7.1
-Date: Wed, 24 Jun 2026 10:32:38 +0000
-Message-ID: <534891.patch.08efb46ea64c@nixpkgs.nixlore.dev>
-In-Reply-To: <534891@nixpkgs.nixlore.dev>
-References: <534891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[Backport_release-26.05]_openafs:_1.8.15_=E2=86=92_?= =?utf-8?q?1.8.16,_patch_for_Linux_kernel_7.1?=
+Date: Wed, 24 Jun 2026 10:33:16 +0000
+Message-ID: <534892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534891/commits/08efb46ea64c48d27c415bfce6d685ecd5c6522c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534892
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 1008c97051459df1098806565922bf8012d63330)
----
- pkgs/servers/openafs/1.8/module.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #532895.
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 6c11c8331a3e..07aa572993c8 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -28,6 +28,16 @@ stdenv.mkDerivation {
-   inherit src;
- 
-   patches = [
-+    # Linux: pagevec.h renamed to folio_batch.h
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/d47c438aec49e417066a7bef00bd82078014f5ea.patch";
-+      hash = "sha256-LPURZovpl6KbigzP4mNjgHvPlXYKY5Pxh8sj9RT2W08=";
-+    })
-+    # Linux: Add comment for d_alias configure test
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/fd157926f08d10afe981d85654395bbf083ea7a3.patch";
-+      hash = "sha256-gJ+ylIEZwJcpTWc5hmIXS/QcxtICqjaEzZsl2QegjhY=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534892
+base-commit: a129d6ad8b388bcc08379ecb2ee04ba7936e270a
