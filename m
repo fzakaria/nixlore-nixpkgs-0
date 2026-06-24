@@ -1,62 +1,49 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ringboard: 0.16.2-unstable-2026-05-10 -> 0.17.0
-Date: Wed, 24 Jun 2026 11:25:12 +0000
-Message-ID: <534905.patch.f61d4c731d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <534905@nixpkgs.nixlore.dev>
-References: <534905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] curlMinimal: 8.20.0 -> 8.21.0
+Date: Wed, 24 Jun 2026 11:25:14 +0000
+Message-ID: <534906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534905/commits/f61d4c731d9c8ea49cae6661e78eca1a55c7f0f6
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534906
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ringboard/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+https://github.com/curl/curl/releases/tag/curl-8_21_0
 
-diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-index 4c4f0bf21e32..24692b11d9c9 100644
---- a/pkgs/by-name/ri/ringboard/package.nix
-+++ b/pkgs/by-name/ri/ringboard/package.nix
-@@ -24,18 +24,17 @@ assert lib.assertOneOf "displayServer" displayServer [
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ringboard" + lib.optionalString (displayServer == "wayland") "-wayland";
- 
--  # release version needs nightly, so we use a custom tree, see:
--  # https://github.com/SUPERCILEX/clipboard-history/issues/22#issuecomment-3676256971
--  version = "0.16.2-unstable-2026-05-10";
-+  version = "0.17.0";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "SUPERCILEX";
-     repo = "clipboard-history";
--    rev = "0719d4398034efa32c3f093e06a2fdb033afbc22";
--    hash = "sha256-/LDxZ3bsuVwMiRzLTuLIs6y7jAS/84sXhTRhovXV8zM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-qLYQeZTrtUUn4JSzK3SX687xV4FO6h7GshVdQi8Qkbk=";
-   };
- 
--  cargoHash = "sha256-ARSvWjeVWXksZ27lRJn67wXpgr8epagflOAULKmYaQ8=";
-+  cargoHash = "sha256-T65TxIes0171uDxDE72SnFeRVAgw5FR2z6yTcmH3Z6k=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -103,13 +102,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     tests.nixos = nixosTests.ringboard;
--    updateScript = nix-update-script { extraArgs = [ "--version=branch=stable" ]; };
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-     description = "Fast, efficient, and composable clipboard manager for Linux";
-     homepage = "https://github.com/SUPERCILEX/clipboard-history";
--    changelog = "https://github.com/SUPERCILEX/clipboard-history/releases/tag/${finalAttrs.version}";
-+    changelog = "https://github.com/SUPERCILEX/clipboard-history/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     platforms = lib.platforms.linux;
-     maintainers = [ lib.maintainers.magnetophon ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534906
+base-commit: 478605f6e9ca467d7fe67ce48d1cdd8201bc0b76
