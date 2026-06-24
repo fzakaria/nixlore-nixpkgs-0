@@ -1,33 +1,38 @@
-From: "CameronCandau" <CameronCandau@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Wed, 24 Jun 2026 21:53:05 +0000
-Message-ID: <530138.rc3470539749@nixpkgs.nixlore.dev>
-In-Reply-To: <530138.rc3456541148@nixpkgs.nixlore.dev>
-References: <530138@nixpkgs.nixlore.dev> <530138.rc3456541148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fbida: 2.14->2.15
+Date: Wed, 24 Jun 2026 22:57:47 +0000
+Message-ID: <530373.c4794340027@nixpkgs.nixlore.dev>
+In-Reply-To: <530373@nixpkgs.nixlore.dev>
+References: <530373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#discussion_r3470539749
-X-GitHub-Login: CameronCandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530373#issuecomment-4794340027
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-drive-cli/package.nix b/pkgs/by-name/pr/proton-drive-cli/package.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ProtonDriveApps";
-> +    repo = "sdk";
-> +    tag = "cli/v${finalAttrs.version}";
+## `nixpkgs-review` result
 
-> Have you by any chance looked at packaging the current main branch?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I hadn't yet, but I updated the package for the new layout and am now getting successful builds locally (nix build --impure and nixpkgs-review) against the current main rev here: https://github.com/ProtonDriveApps/sdk/commit/de46bb2059671b539e48b355cf8e85aac8b927ce. 
+Command: `nixpkgs-review pr 530373`
+Commit: `75d56b55077450e0c9d56a5a09f8ecfbe0bd9273`
 
-> So pointing to a rev might still cause issues later on if the repo keeps being this unstable...
+---
+### `x86_64-linux`
 
-That is a good point, I agree. Would it be acceptable to keep using rev for now and revisit later if tags become stable?
+  :white_check_mark: 3 packages built:
+
+- fbida
+- fgallery
+- geeqie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- fbida
+- fgallery
+- geeqie
