@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: 3.44.2 -> 3.44.3
-Date: Wed, 24 Jun 2026 20:58:14 +0000
-Message-ID: <534691.r4565926978@nixpkgs.nixlore.dev>
-In-Reply-To: <534691@nixpkgs.nixlore.dev>
-References: <534691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meta.problems: detect stringy licenses
+Date: Wed, 24 Jun 2026 20:59:44 +0000
+Message-ID: <535025.c4793576276@nixpkgs.nixlore.dev>
+In-Reply-To: <535025@nixpkgs.nixlore.dev>
+References: <535025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534691#pullrequestreview-4565926978
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535025#issuecomment-4793576276
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Well, the opposite problem is true - this problem isn't running at all, because automatic problems are filtered based on handlers. If we were to add this, it would need to come with a change to `pkgs/top-level/config.nix`. _That's_ what would trigger the large performance regression.
