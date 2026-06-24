@@ -1,80 +1,49 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fish: 4.7.1 -> 4.8.0
-Date: Wed, 24 Jun 2026 17:26:07 +0000
-Message-ID: <534907.c4791929634@nixpkgs.nixlore.dev>
-In-Reply-To: <534907@nixpkgs.nixlore.dev>
-References: <534907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meta.problems: detect stringy licenses
+Date: Wed, 24 Jun 2026 17:26:23 +0000
+Message-ID: <535025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534907#issuecomment-4791929634
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535025
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm working on removing stringy license from nixpkgs, for some time already lets add this problem to make it easier to detect if what packages still have stringy licenses left.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 534907`
-Commit: `d69bec62c00cba506fa882e20758bc1e30180864`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 49 packages built:
-
-- ark-pixel-font
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batpipe
-- bat-extras.batwatch
-- bat-extras.core
-- bat-extras.prettybat
-- connect-box
-- direnv
-- fish
-- fish-lsp
-- fishMinimal
-- fishPlugins.bass
-- fishPlugins.done
-- fishPlugins.fishtape
-- fishPlugins.fishtape_3
-- fishPlugins.fzf-fish
-- fishPlugins.humantime-fish
-- fishPlugins.pure
-- fzf-git-sh
-- ghcherry
-- ha-mcp
-- kitty
-- mcp-nixos
-- mise
-- oh-my-fish
-- oterm
-- past-time
-- prefect (python313Packages.prefect)
-- python313Packages.connect-box3
-- python313Packages.cyclopts
-- python313Packages.emmiai-noether
-- python313Packages.fast-simplification
-- python313Packages.fastmcp
-- python313Packages.gstools
-- python313Packages.pykrige
-- python313Packages.pyvista
-- python314Packages.connect-box3
-- python314Packages.cyclopts
-- python314Packages.emmiai-noether
-- python314Packages.fast-simplification
-- python314Packages.gstools
-- python314Packages.pykrige
-- python314Packages.pyvista
-- swaynotificationcenter
-- tests.writers.bin.fish
-- tests.writers.simple.fish
-- vscode-extensions.mkhl.direnv
+GitHub: https://github.com/NixOS/nixpkgs/pull/535025
+base-commit: b95123f8c2d873b46c18ccd36e2f70f3cf020292
