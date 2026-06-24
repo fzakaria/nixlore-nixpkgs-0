@@ -1,18 +1,15 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plugin-playground: init at 1.0-pre
-Date: Wed, 24 Jun 2026 02:00:35 +0000
-Message-ID: <534452.rc3464090369@nixpkgs.nixlore.dev>
-In-Reply-To: <534452.rc3462348724@nixpkgs.nixlore.dev>
-References: <534452@nixpkgs.nixlore.dev> <534452.rc3462348724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2026.06.10.09.27.stable_01 -> 0.2026.06.17.09.49.stable_02
+Date: Wed, 24 Jun 2026 02:13:04 +0000
+Message-ID: <534533.merged.1782267184@nixpkgs.nixlore.dev>
+In-Reply-To: <534533@nixpkgs.nixlore.dev>
+References: <534533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534452#discussion_r3464090369
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534533
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plugin-playground/package.nix b/pkgs/by-name/pl/plugin-playground/package.nix
-
-For upstream Plugin Playground, it doesn't use rust. 
-Plugin Playground is a C++/CMake project and doesn't actually have a Cargo.lock, so I was thinking we have to vendor the lockfile from its slintSrc dependency to let Nix pre-fetch the Rust crates like slint from crates.io, for the offline sandbox build. the merge checks runner was giving me an error which I don't recall what it said. But now it doesn't complain?
+Merged into master as 4916d9028e690c5d0dcb5b37498d01bf5a212993.
