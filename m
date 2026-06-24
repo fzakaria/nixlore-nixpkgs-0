@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipcl: 7 -> 11
-Date: Wed, 24 Jun 2026 18:19:11 +0000
-Message-ID: <535036.patch.d35763645887@nixpkgs.nixlore.dev>
-In-Reply-To: <535036@nixpkgs.nixlore.dev>
-References: <535036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pipeline: 4.0.3 -> 4.0.4
+Date: Wed, 24 Jun 2026 18:22:41 +0000
+Message-ID: <534966.c4792391299@nixpkgs.nixlore.dev>
+In-Reply-To: <534966@nixpkgs.nixlore.dev>
+References: <534966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535036/commits/d35763645887ae7131c68dfc1bc8652a31d5851f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534966#issuecomment-4792391299
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Kladki wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pipcl/default.nix b/pkgs/development/python-modules/pipcl/default.nix
-index 44a11dfafd3f..d32e93382386 100644
---- a/pkgs/development/python-modules/pipcl/default.nix
-+++ b/pkgs/development/python-modules/pipcl/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pipcl";
--  version = "7";
-+  version = "11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ArtifexSoftware";
-     repo = "pipcl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z7tDWRxEsA0CREP2bjeNYkoS9pgpHL0Cr3wcCyMPIeg=";
-+    hash = "sha256-Gefz+BUWojruztnb1zEJWqBNU3HzdPjl/pw9lce+R7Y=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Kladki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Kladki is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
