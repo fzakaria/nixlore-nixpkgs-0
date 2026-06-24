@@ -1,19 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.melange:_6.0.1_=E2=86=92_7.0.0?=
-Date: Wed, 24 Jun 2026 14:05:22 +0000
-Message-ID: <534809.r4562915491@nixpkgs.nixlore.dev>
-In-Reply-To: <534809@nixpkgs.nixlore.dev>
-References: <534809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] misskey: 2026.5.4 -> 2026.6.0
+Date: Wed, 24 Jun 2026 14:06:31 +0000
+Message-ID: <534862.c4790127012@nixpkgs.nixlore.dev>
+In-Reply-To: <534862@nixpkgs.nixlore.dev>
+References: <534862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534809#pullrequestreview-4562915491
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534862#issuecomment-4790127012
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
