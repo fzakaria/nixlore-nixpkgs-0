@@ -1,40 +1,38 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/22] tree-sitter-grammars.tree-sitter-nginx: 0-unstable-2024-10-15 -> 0-unstable-2026-01-02
-Date: Wed, 24 Jun 2026 18:23:27 +0000
-Message-ID: <535038.patch.68d16f98cb45@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/22] tree-sitter-grammars.tree-sitter-pem: 0-unstable-2023-02-05 -> 0-unstable-2025-08-17
+Date: Wed, 24 Jun 2026 18:23:28 +0000
+Message-ID: <535038.patch.c23cf06cc923@nixpkgs.nixlore.dev>
 In-Reply-To: <535038@nixpkgs.nixlore.dev>
 References: <535038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535038/commits/68d16f98cb45ed8d6f1bb999f7b8db8cb978539d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535038/commits/c23cf06cc923fb4b1630fd082de79a6fede6f91a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrated to active opa-oz fork on GitHub.
-
-Closes #529789
+Migrated to community-maintained tree-sitter-grammars organization.
 ---
  pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index 2ea197dafca2..19e697445505 100644
+index 19e697445505..26d6971dd67e 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -1708,10 +1708,10 @@
+@@ -1933,10 +1933,10 @@
    };
  
-   nginx = {
--    version = "0-unstable-2024-10-15";
--    url = "gitlab:joncoole/tree-sitter-nginx";
--    rev = "f6d13cf6281b25f2ce342a49a41a10a0381e00f0";
--    hash = "sha256-ofFBxW4p7rZFZm9w5cyA0semYLJWFu9emv8bfTfAFok=";
-+    version = "0-unstable-2026-01-02";
-+    url = "github:opa-oz/tree-sitter-nginx";
-+    rev = "47ade644d754cce57974aac44d2c9450e823d4f4";
-+    hash = "sha256-exbjYJouZYcxC3suV7byqSEwu2r8hHj/wehPpf5Aecc=";
+   pem = {
+-    version = "0-unstable-2023-02-05";
+-    url = "github:mtoohey31/tree-sitter-pem";
+-    rev = "62842ea106ff66876f9af4cccdf87913d1ed912e";
+-    hash = "sha256-yxxm3Iu3FQxdWM0d2VeptZj/ePTa58NFhLgYBzaeSeU=";
++    version = "0-unstable-2025-08-17";
++    url = "github:tree-sitter-grammars/tree-sitter-pem";
++    rev = "e525b177a229b1154fd81bc0691f943028d9e685";
++    hash = "sha256-2fhqFGLdQ5eugv405osviYUcAPMdm1N0VfGoVuI84Qk=";
      meta = {
-       license = lib.licenses.gpl3;
+       license = lib.licenses.mit;
        maintainers = with lib.maintainers; [
