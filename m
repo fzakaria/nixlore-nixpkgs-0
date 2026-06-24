@@ -1,10 +1,12 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] *: update maintenanceship
-Date: Wed, 24 Jun 2026 17:24:57 +0000
-Message-ID: <535024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/OWNERS: drop code ownership of various things
+Date: Wed, 24 Jun 2026 17:24:58 +0000
+Message-ID: <535024.patch.72177a1900f7@nixpkgs.nixlore.dev>
+In-Reply-To: <535024@nixpkgs.nixlore.dev>
+References: <535024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535024/commits/72177a1900f72c1c974ed669c5bb094b0e0c19bc
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,47 @@ I'm not active anymore in:
 - emscripten
 - make-disk-image
 - NGINX
-- journald uploading systems
-- various Cairo ecosystem packages
-- various ZKP ecosystem packages
-- Netbox
-- some Secure Boot related programs which I am not using regularly anymore
-- The Lounge
-- Listmonk
-- Nitrokey ecosystem
-- RIPE ATLAS tooling (I don't use it often enough)
-- various Python packages (rustworkx, taskw-ng, etc.)
-- netdata
 
-I contribute and maintain things mostly for my work or for Lix these days.
-
-- Built on platform:
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Change-Id: Ibcc76bbd9504cea63bf4cda8c6395c3db74854c3
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535024
-base-commit: 5eccbb52c36f20af500e43560a5b44087facaccc
+ ci/OWNERS | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index cab7f55f947c..16743cfb2da0 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -82,10 +82,6 @@
+ # Nixpkgs build-support
+ /pkgs/build-support/writers @lassulus
+ 
+-# Nixpkgs make-disk-image
+-/doc/build-helpers/images/makediskimage.section.md  @raitobezarius
+-/nixos/lib/make-disk-image.nix                 @raitobezarius
+-
+ # Nix, the package manager
+ # @raitobezarius is not "code owner", but is listed here to be notified of changes
+ # pertaining to the Nix package manager.
+@@ -238,9 +234,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
+ # C compilers
+ /pkgs/development/compilers/gcc
+ /pkgs/development/compilers/llvm @NixOS/llvm
+-/pkgs/development/compilers/emscripten @raitobezarius
+ /doc/toolchains/llvm.chapter.md @NixOS/llvm
+-/doc/languages-frameworks/emscripten.section.md @raitobezarius
+ 
+ # Audio
+ /nixos/modules/services/audio/botamusique.nix @mweinelt
+@@ -333,11 +327,6 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /nixos/tests/kea.nix @mweinelt
+ /nixos/tests/knot.nix @mweinelt
+ 
+-# Web servers
+-/doc/packages/nginx.section.md @raitobezarius
+-/pkgs/servers/http/nginx/ @raitobezarius
+-/nixos/modules/services/web-servers/nginx/ @raitobezarius
+-
+ # D
+ /pkgs/build-support/dlang @jtbx @TomaSajt
+ 
