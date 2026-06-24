@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sioyek: 2.0.0-unstable-2026-06-06 -> 2.0.0-unstable-2026-06-13
-Date: Wed, 24 Jun 2026 17:37:42 +0000
-Message-ID: <531634.merged.1782322662@nixpkgs.nixlore.dev>
-In-Reply-To: <531634@nixpkgs.nixlore.dev>
-References: <531634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radar: init at 1.20.2
+Date: Wed, 24 Jun 2026 17:57:58 +0000
+Message-ID: <531629.c4792206686@nixpkgs.nixlore.dev>
+In-Reply-To: <531629@nixpkgs.nixlore.dev>
+References: <531629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531634
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531629#issuecomment-4792206686
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 832676d0a4f5c339b643503b22df43603bc14c0b.
+This [seams to have tests](https://github.com/search?q=repo%3Askyhook-io%2Fradar%20test&type=code), can they be ran here too?
