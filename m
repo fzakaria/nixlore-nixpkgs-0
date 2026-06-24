@@ -1,31 +1,51 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nano: remove pname substitution anti-pattern
-Date: Wed, 24 Jun 2026 17:22:42 +0000
-Message-ID: <535023.patch.d1700adc89d1@nixpkgs.nixlore.dev>
-In-Reply-To: <535023@nixpkgs.nixlore.dev>
-References: <535023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] *: update maintenanceship
+Date: Wed, 24 Jun 2026 17:24:57 +0000
+Message-ID: <535024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535023/commits/d1700adc89d1ae68efe880a8a88f6735c3872680
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535024
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nano/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm not active anymore in:
 
-diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index 2ab07429d9e6..2e68584027ee 100644
---- a/pkgs/by-name/na/nano/package.nix
-+++ b/pkgs/by-name/na/nano/package.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   version = "9.1";
- 
-   src = fetchurl {
--    url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
-+    url = "mirror://gnu/nano/nano-${version}.tar.xz";
-     hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
-   };
- 
+- emscripten
+- make-disk-image
+- NGINX
+- journald uploading systems
+- various Cairo ecosystem packages
+- various ZKP ecosystem packages
+- Netbox
+- some Secure Boot related programs which I am not using regularly anymore
+- The Lounge
+- Listmonk
+- Nitrokey ecosystem
+- RIPE ATLAS tooling (I don't use it often enough)
+- various Python packages (rustworkx, taskw-ng, etc.)
+- netdata
+
+I contribute and maintain things mostly for my work or for Lix these days.
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535024
+base-commit: 5eccbb52c36f20af500e43560a5b44087facaccc
