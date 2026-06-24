@@ -1,27 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.melange:_6.0.1_=E2=86=92_7.0.0?=
-Date: Wed, 24 Jun 2026 13:50:19 +0000
-Message-ID: <534809.rc3467590034@nixpkgs.nixlore.dev>
-In-Reply-To: <534809.rc3467502692@nixpkgs.nixlore.dev>
-References: <534809@nixpkgs.nixlore.dev> <534809.rc3467502692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.pbrt:_2.4_?= =?utf-8?q?=E2=86=92_4.1?=
+Date: Wed, 24 Jun 2026 13:51:35 +0000
+Message-ID: <534956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534809#discussion_r3467590034
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534956
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
-> @@ -21,15 +21,20 @@
-> [...]
->    versionHash =
-> -    if lib.versionAtLeast ocaml.version "5.4" then
-> +    if lib.versionAtLeast ocaml.version "5.5" then
->        {
-> -        version = "6.0.1-54";
-> -        hash = "sha256-bV5TD8qlLt7wQdm9W0TyhDDBFFo/PdJXGgiscnsBFmc=";
-> +        version = "7.0.0-55";
-> +        hash = "sha256:f71d2910599c230506efe01f43e02d16d4468fdaea34b537e9e3dfd7383cdf56";
+Bot-based backport to `release-26.05`, triggered by a label in #534128.
 
-I copied the hashes that are displayed on the github web pages, e.g., https://github.com/melange-re/melange/releases/tag/7.0.0-55
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534956
+base-commit: 4c3d4ca14e5f7fd6eacb07ec3dc5b28439fd8b93
