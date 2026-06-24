@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cuda-modules: Allow SBSA Orin to use CUDA 13+
-Date: Wed, 24 Jun 2026 06:59:13 +0000
-Message-ID: <534803.r4559812456@nixpkgs.nixlore.dev>
-In-Reply-To: <534803@nixpkgs.nixlore.dev>
-References: <534803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malwoverview: 8.0.2 -> 8.0.4
+Date: Wed, 24 Jun 2026 06:59:45 +0000
+Message-ID: <534747.merged.1782284385@nixpkgs.nixlore.dev>
+In-Reply-To: <534747@nixpkgs.nixlore.dev>
+References: <534747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534803#pullrequestreview-4559812456
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534747
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into master as 28038de1bb49cb43beecc1bcfc61a4e8bf357d7a.
