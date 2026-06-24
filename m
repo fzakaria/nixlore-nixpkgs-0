@@ -1,56 +1,66 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] chromium,chromedriver: 149.0.7827.155 -> 149.0.7827.196
-Date: Wed, 24 Jun 2026 21:13:16 +0000
-Message-ID: <534980.r4566034620@nixpkgs.nixlore.dev>
-In-Reply-To: <534980@nixpkgs.nixlore.dev>
-References: <534980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Wed, 24 Jun 2026 21:18:03 +0000
+Message-ID: <534821.c4793747920@nixpkgs.nixlore.dev>
+In-Reply-To: <534821@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534980#pullrequestreview-4566034620
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-4793747920
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-## `nixpkgs-review` result
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 534821`
+Commit: [`f67b77766802dff449630fb250fdf94d7cdab83f`](https://github.com/NixOS/nixpkgs/commit/f67b77766802dff449630fb250fdf94d7cdab83f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f67b77766802dff449630fb250fdf94d7cdab83f..pull/534821/head))
+Merge: [`06d85165dd3d5e500e399db15957882c59a9f516`](https://github.com/NixOS/nixpkgs/commit/06d85165dd3d5e500e399db15957882c59a9f516)
 
-Command: `nixpkgs-review pr 534980 --additional-package nixosTests.chromium --skip-package sharedown --skip-package sitespeed-io`
-Commit: `c8aa5c934cd4276b975329b47c98414e134c4120`
+Triggered by @yzhou216 (50000936)
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/28130046274/attempts/1
 
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/l4rpjl00l05wn0c84inx5cl98cy8xa6f-bezel-0.1.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/sp2sl87cqdigc4sa0h9b1c179dqma88n-bezel-0.1.1
+```
 ---
 ### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
 
-  :white_check_mark: 1 test built:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
 
-- nixosTests.chromium
+- bezel
 
-  :white_check_mark: 22 packages built:
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
 
-- authentik
-- aws-azure-login
-- chromedriver
-- chromium
-- decktape
-- fast-cli (nodePackages.fast-cli)
-- flaresolverr
-- google-lighthouse
-- gotenberg
-- grafana-kiosk
-- html2pdf
-- mermaid-cli
-- mermaid-filter
-- nodePackages_latest.fast-cli
-- percollate
-- puppeteer-cli
-- selendroid
-- selenium-server-standalone
-- single-file-cli
-- undetected-chromedriver
-- vhs
-- wayback
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- bezel
