@@ -1,15 +1,22 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.torch: pytorch gfx1010 support (and gfx1012)
-Date: Wed, 24 Jun 2026 18:05:24 +0000
-Message-ID: <534676.c4792263345@nixpkgs.nixlore.dev>
-In-Reply-To: <534676@nixpkgs.nixlore.dev>
-References: <534676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix missing build dependency (darwin)
+Date: Wed, 24 Jun 2026 18:07:29 +0000
+Message-ID: <534779.rc3469268398@nixpkgs.nixlore.dev>
+In-Reply-To: <534779.patch.9a1af43091f8@nixpkgs.nixlore.dev>
+References: <534779@nixpkgs.nixlore.dev> <534779.patch.9a1af43091f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534676#issuecomment-4792263345
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534779#discussion_r3469268398
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/535026
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
+> @@ -28,6 +28,7 @@
+>    microsoft-gsl,
+>    boost,
+>    ada,
+> +  kdePackages,
+
+Just add qtshadertools, upper where other Qt modules are enumerated
