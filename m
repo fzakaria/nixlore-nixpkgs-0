@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sebaszv" <sebaszv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost: 11.7.3 -> 11.7.4
-Date: Wed, 24 Jun 2026 19:07:04 +0000
-Message-ID: <532758.c4792727220@nixpkgs.nixlore.dev>
-In-Reply-To: <532758@nixpkgs.nixlore.dev>
-References: <532758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] perlPackages.DBDCSV: backport fix for build on latest DBI; 0.60 -> 0.62
+Date: Wed, 24 Jun 2026 19:22:37 +0000
+Message-ID: <532793.reopened.1782328957@nixpkgs.nixlore.dev>
+In-Reply-To: <532793@nixpkgs.nixlore.dev>
+References: <532793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532758#issuecomment-4792727220
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532793
+X-GitHub-Login: sebaszv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535041
+Reopened.
