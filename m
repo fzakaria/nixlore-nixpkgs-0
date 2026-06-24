@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.10.1 -> 0.10.2
-Date: Wed, 24 Jun 2026 07:13:07 +0000
-Message-ID: <534764.c4786788646@nixpkgs.nixlore.dev>
-In-Reply-To: <534764@nixpkgs.nixlore.dev>
-References: <534764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sirius: remove cudaPackages.cudatoolkit
+Date: Wed, 24 Jun 2026 07:15:34 +0000
+Message-ID: <534828.c4786805608@nixpkgs.nixlore.dev>
+In-Reply-To: <534828@nixpkgs.nixlore.dev>
+References: <534828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534764#issuecomment-4786788646
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534828#issuecomment-4786805608
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534764`
-Commit: `ffecd4cb362dd4b3a8542ebb9dfd141f401d4086`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- md-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- md-tui
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- md-tui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- md-tui
+`cp2k` cuda build fails on master
