@@ -1,43 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/test-driver: show deprecation warnings in the REPL
-Date: Wed, 24 Jun 2026 23:01:57 +0000
-Message-ID: <535097.patch.59249b1624ac@nixpkgs.nixlore.dev>
-In-Reply-To: <535097@nixpkgs.nixlore.dev>
-References: <535097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] cudaPackages.tensorrt: Init 10.16.1
+Date: Wed, 24 Jun 2026 23:02:59 +0000
+Message-ID: <535095.merged.1782342179@nixpkgs.nixlore.dev>
+In-Reply-To: <535095@nixpkgs.nixlore.dev>
+References: <535095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535097/commits/59249b1624ac872f2dc3ffa05e9f48728747f3fc
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535095
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently this wasn't the case before, but now it is
-
-    In [3]: machine.shell_interact()
-    ??? Warning (DeprecationWarning): Use the SSH backdoor instead
-        File "<ipython-input-3-4e72ea6a987e>", line 1
----
- nixos/lib/test-driver/src/test_driver/__init__.py | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/lib/test-driver/src/test_driver/__init__.py b/nixos/lib/test-driver/src/test_driver/__init__.py
-index 62c2a6073e6c..774f3afdf49e 100644
---- a/nixos/lib/test-driver/src/test_driver/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/__init__.py
-@@ -6,6 +6,7 @@ import warnings
- from pathlib import Path
- 
- import ptpython.ipython
-+import ptpython.repl
- from colorama import Fore, Style
- 
- from test_driver.debug import Debug, DebugAbstract, DebugNop
-@@ -174,6 +175,7 @@ def main() -> None:
-         if args.interactive:
-             history_dir = os.getcwd()
-             history_path = os.path.join(history_dir, ".nixos-test-history")
-+            ptpython.repl.enable_deprecation_warnings()
-             ptpython.ipython.embed(
-                 user_ns=driver.test_symbols(),
-                 history_filename=history_path,
+Merged into release-26.05 as ff3a0173cad4dfb84b3735fc6be9922da4699ca1.
