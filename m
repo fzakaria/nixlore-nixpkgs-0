@@ -1,27 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] account-utils: init at 1.3.0, nixos/account-utils: init
-Date: Wed, 24 Jun 2026 08:51:42 +0000
-Message-ID: <453557.rc3465784052@nixpkgs.nixlore.dev>
-In-Reply-To: <453557.rc3391373281@nixpkgs.nixlore.dev>
-References: <453557@nixpkgs.nixlore.dev> <453557.rc3391373281@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 10:34:59 +0000
+Message-ID: <453557.r4561346729@nixpkgs.nixlore.dev>
+In-Reply-To: <453557@nixpkgs.nixlore.dev>
+References: <453557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#discussion_r3465784052
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/453557#pullrequestreview-4561346729
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/account-utils.nix b/nixos/modules/security/account-utils.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    systemd.packages = [ cfg.package ];
-> +    systemd.sockets.pwaccessd.wantedBy = [ "sockets.target" ];
-> +    systemd.sockets.pwupdd.wantedBy = lib.optional config.users.mutableUsers "sockets.target"; # immutable users do not need password updating
-> +    systemd.sockets.newidmapd.wantedBy = [ "sockets.target" ];
-> +
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    security.pam.services.pwupd-passwd = { };
+Approved.
 
-Upstream released 1.3.0 containing this fix, marking as resolved
+LGTM now, and I've been running this on multiple hosts now without issues.
+
+@LordGrimmauld shall we merge this? It's still behind an enable switch, so opt-in, and further improvements can happen in follow-up PRs.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
