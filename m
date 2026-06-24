@@ -1,17 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.ghostel: fix build on darwin
-Date: Wed, 24 Jun 2026 04:25:49 +0000
-Message-ID: <534207.c4785858913@nixpkgs.nixlore.dev>
-In-Reply-To: <534207@nixpkgs.nixlore.dev>
-References: <534207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.141.0 -> 0.142.0
+Date: Wed, 24 Jun 2026 05:41:01 +0000
+Message-ID: <534503.c4786243369@nixpkgs.nixlore.dev>
+In-Reply-To: <534503@nixpkgs.nixlore.dev>
+References: <534503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534207#issuecomment-4785858913
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534503#issuecomment-4786243369
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dakra, we appreciate your efforts, and so sorry for the confusion!
-
-On the bright side, check this out: https://github.com/orgs/doomemacs/discussions/116
+thank you for being patient with me, much appreciated! Change is active for the commit message as well.
