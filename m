@@ -1,21 +1,21 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
-Date: Wed, 24 Jun 2026 14:39:01 +0000
-Message-ID: <512771.r4563201655@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 21:55:26 +0000
+Message-ID: <512771.r4566268723@nixpkgs.nixlore.dev>
 In-Reply-To: <512771@nixpkgs.nixlore.dev>
 References: <512771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#pullrequestreview-4563201655
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#pullrequestreview-4566268723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-For me, the docs are fine now (and I could verify the functionality).
+I'm not sure either why you'd need this?
 
-If you want to provide a better usability for the edge cases, it would make sense to catch the error and explain on stdout why it happens. (Similarly to how we handle required but missing `/dev/net` in `nixos/modules/virtualisation/nspawn-container/run-nspawn/src/run_nspawn/__init__.py`.)
+I think having the API existing and not working then is already a footgun, despite a warning in the manual.
 
-Reviewed-by: kmein <kmein@users.noreply.github.com>
+Especially `shell_interact` seems particularly boring given the SSH backdoor to me.
