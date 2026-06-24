@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amule-cmd: 3.0.0 -> 3.0.1
-Date: Wed, 24 Jun 2026 15:56:28 +0000
-Message-ID: <534987.patch.17cddacbd079@nixpkgs.nixlore.dev>
-In-Reply-To: <534987@nixpkgs.nixlore.dev>
-References: <534987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.scikit-bio: reduce openmp threads during tests
+Date: Wed, 24 Jun 2026 15:57:06 +0000
+Message-ID: <534961.c4791211057@nixpkgs.nixlore.dev>
+In-Reply-To: <534961@nixpkgs.nixlore.dev>
+References: <534961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534987/commits/17cddacbd07968edb3514ff42079ca19fe346576
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534961#issuecomment-4791211057
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/am/amule/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[grepping for `OMP_NUM_THREADS`](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+OMP_NUM_THREADS+lang%3Anix+path%3Apkgs&type=code) reveals a few other places that do similar things. Most set either 1 (most common) or 2 threads, or picking `NIX_BUILD_CORES` (rarest). The exceptions seem to be pixman, numpy and scipy.
 
-diff --git a/pkgs/by-name/am/amule/package.nix b/pkgs/by-name/am/amule/package.nix
-index 1a50903cfa2f..15a66f73a73a 100644
---- a/pkgs/by-name/am/amule/package.nix
-+++ b/pkgs/by-name/am/amule/package.nix
-@@ -52,13 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString enableDaemon "-daemon"
-     + lib.optionalString client "-gui"
-     + lib.optionalString textClient "-cmd";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "amule-org";
-     repo = "amule";
-     tag = finalAttrs.version;
--    hash = "sha256-2qQof2/JFTfOmqd25+YVWBpZgCDCOwf3NBo1aHcMPds=";
-+    hash = "sha256-zLd8mt+dYEilGcFn3qspZv5EkZ4TmBbKgvgcuSvswFk=";
-   };
- 
-   __structuredAttrs = true;
+pixman limits threads to a ludicrous 184, and uses `NIX_BUILD_CORES` otherwise:
+https://github.com/NixOS/nixpkgs/blob/b28538e3ec0b3776e8c0deeaeb84332f430df5e0/pkgs/by-name/pi/pixman/package.nix#L66
+
+numpy, like pixman, uses `NIX_BUILD_CORES` but caps at 64.
+
+scipy uses a quarter of the `NIX_BUILD_CORES`:
+https://github.com/NixOS/nixpkgs/blob/b28538e3ec0b3776e8c0deeaeb84332f430df5e0/pkgs/development/python-modules/scipy/default.nix#L193-L196
+
+It may be sensible to set a global default of 1 or 2, but allow overriding for things where that is known to be painfully slow.
+
+Still, probably an off-topic discussion for the proposed changes here as a quick fix. And global fix would be an stdenv rebuild and couldn't ever work as the quick bandaid that is needed.
