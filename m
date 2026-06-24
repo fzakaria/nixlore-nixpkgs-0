@@ -1,54 +1,104 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "Laurent Arnoud" <laurent.arnoud@platform.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upsun: 5.9.0 -> 5.10.7
-Date: Wed, 24 Jun 2026 08:51:22 +0000
-Message-ID: <534859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upsun: 5.9.0 -> 5.10.7
+Date: Wed, 24 Jun 2026 08:51:23 +0000
+Message-ID: <534859.patch.93cc0978d03c@nixpkgs.nixlore.dev>
+In-Reply-To: <534859@nixpkgs.nixlore.dev>
+References: <534859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534859/commits/93cc0978d03cc33330ac20c0a0147f1fb8e8aebf
 X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved the repository from `platformsh/cli` to `upsun/cli`.
-This updates source URLs, homepage, and the update script accordingly.
+Upstream moved the repository from platformsh/cli to upsun/cli.
+Update source URLs, homepage, and update script accordingly.
 
-Also modernizes `update.sh` to use `nix store prefetch-file` instead of the deprecated `nix-prefetch-url` + `nix hash to-sri` combination.
+Also modernize update.sh to use `nix store prefetch-file` instead of
+the deprecated `nix-prefetch-url` + `nix hash to-sri` combination.
 
 https://github.com/upsun/cli/releases/tag/v5.10.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534859
-base-commit: 4a0f1216885f43e1107b4cff124aafb16c07e80e
+ pkgs/by-name/up/upsun/package.nix   |  2 +-
+ pkgs/by-name/up/upsun/update.sh     | 16 ++++++++--------
+ pkgs/by-name/up/upsun/versions.json | 18 +++++++++---------
+ 3 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
+index 7b177fa84b59..c86d1b24e37f 100644
+--- a/pkgs/by-name/up/upsun/package.nix
++++ b/pkgs/by-name/up/upsun/package.nix
+@@ -61,7 +61,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Unified tool for managing your Upsun services from the command line";
+-    homepage = "https://github.com/platformsh/cli";
++    homepage = "https://github.com/upsun/cli";
+     license = lib.licenses.mit;
+     mainProgram = "upsun";
+     maintainers = with lib.maintainers; [ spk ];
+diff --git a/pkgs/by-name/up/upsun/update.sh b/pkgs/by-name/up/upsun/update.sh
+index 28fe856c91de..9d9d5de6b113 100755
+--- a/pkgs/by-name/up/upsun/update.sh
++++ b/pkgs/by-name/up/upsun/update.sh
+@@ -1,18 +1,18 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq
++#!nix-shell -i bash -p curl jq nix
+ #shellcheck shell=bash
+ 
+ set -eu -o pipefail
+ 
+ version=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+-    https://api.github.com/repos/platformsh/cli/releases/latest | jq -e -r ".tag_name")
++    https://api.github.com/repos/upsun/cli/releases/latest | jq -e -r ".tag_name" | sed 's/^v//')
+ 
+-linux_arm64_url=https://github.com/platformsh/cli/releases/download/$version/upsun_${version}_linux_arm64.tar.gz
+-linux_amd64_url=https://github.com/platformsh/cli/releases/download/$version/upsun_${version}_linux_amd64.tar.gz
+-darwin_all_url=https://github.com/platformsh/cli/releases/download/$version/upsun_${version}_darwin_all.tar.gz
+-linux_arm64_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "$linux_arm64_url"))
+-linux_amd64_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "$linux_amd64_url"))
+-darwin_all_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-url --type sha256 "$darwin_all_url"))
++linux_arm64_url=https://github.com/upsun/cli/releases/download/v$version/upsun_${version}_linux_arm64.tar.gz
++linux_amd64_url=https://github.com/upsun/cli/releases/download/v$version/upsun_${version}_linux_amd64.tar.gz
++darwin_all_url=https://github.com/upsun/cli/releases/download/v$version/upsun_${version}_darwin_all.tar.gz
++linux_arm64_hash=$(nix store prefetch-file --json "$linux_arm64_url" | jq -r .hash)
++linux_amd64_hash=$(nix store prefetch-file --json "$linux_amd64_url" | jq -r .hash)
++darwin_all_hash=$(nix store prefetch-file --json "$darwin_all_url" | jq -r .hash)
+ jq -n \
+     --arg version "$version" \
+     --arg darwin_all_hash "$darwin_all_hash" \
+diff --git a/pkgs/by-name/up/upsun/versions.json b/pkgs/by-name/up/upsun/versions.json
+index 9c1debd7b395..e9b0e0351f57 100644
+--- a/pkgs/by-name/up/upsun/versions.json
++++ b/pkgs/by-name/up/upsun/versions.json
+@@ -1,19 +1,19 @@
+ {
+-  "version": "5.9.0",
++  "version": "5.10.7",
+   "darwin-amd64": {
+-    "hash": "sha256-B1F+01ltzErGujECC1CM8tPRuVMUOIkcKSpypqlRG2M=",
+-    "url": "https://github.com/platformsh/cli/releases/download/5.9.0/upsun_5.9.0_darwin_all.tar.gz"
++    "hash": "sha256-EczhSmIDcG7K8L+BtOOHRT1cmvsB86IvkSWa3A5bwjk=",
++    "url": "https://github.com/upsun/cli/releases/download/v5.10.7/upsun_5.10.7_darwin_all.tar.gz"
+   },
+   "darwin-arm64": {
+-    "hash": "sha256-B1F+01ltzErGujECC1CM8tPRuVMUOIkcKSpypqlRG2M=",
+-    "url": "https://github.com/platformsh/cli/releases/download/5.9.0/upsun_5.9.0_darwin_all.tar.gz"
++    "hash": "sha256-EczhSmIDcG7K8L+BtOOHRT1cmvsB86IvkSWa3A5bwjk=",
++    "url": "https://github.com/upsun/cli/releases/download/v5.10.7/upsun_5.10.7_darwin_all.tar.gz"
+   },
+   "linux-amd64": {
+-    "hash": "sha256-J8A4h39dEgMAJHKLwmgWBsj4Al9STIccUAal6JctPyQ=",
+-    "url": "https://github.com/platformsh/cli/releases/download/5.9.0/upsun_5.9.0_linux_amd64.tar.gz"
++    "hash": "sha256-SF9GkeQlh9jdONO24zQ7LC6419txRXyl+x4q0Gfvntk=",
++    "url": "https://github.com/upsun/cli/releases/download/v5.10.7/upsun_5.10.7_linux_amd64.tar.gz"
+   },
+   "linux-arm64": {
+-    "hash": "sha256-gyVqD4cBYo6L1Y0xMLl06WK4/sKvudFXLiqvEmcrRPE=",
+-    "url": "https://github.com/platformsh/cli/releases/download/5.9.0/upsun_5.9.0_linux_arm64.tar.gz"
++    "hash": "sha256-F8YfXhTd0fU75InxLgZ02hrLrx3ELDhkRpRvYNrRGu4=",
++    "url": "https://github.com/upsun/cli/releases/download/v5.10.7/upsun_5.10.7_linux_arm64.tar.gz"
+   }
+ }
