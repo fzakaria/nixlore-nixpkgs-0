@@ -1,17 +1,15 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cuda-modules: Allow SBSA Orin to use CUDA 13+
-Date: Wed, 24 Jun 2026 00:56:30 +0000
-Message-ID: <528562.r4558217234@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 02:37:36 +0000
+Message-ID: <528562.c4785396730@nixpkgs.nixlore.dev>
 In-Reply-To: <528562@nixpkgs.nixlore.dev>
 References: <528562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528562#pullrequestreview-4558217234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528562#issuecomment-4785396730
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Thank you Elliot!
