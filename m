@@ -1,19 +1,25 @@
-From: "VarNepvius" <VarNepvius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] oxygenfonts: Include missing Oxygen Sans font files and migrate to installFonts
-Date: Wed, 24 Jun 2026 08:51:33 +0000
-Message-ID: <512963.c4787513028@nixpkgs.nixlore.dev>
-In-Reply-To: <512963@nixpkgs.nixlore.dev>
-References: <512963@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 09:15:42 +0000
+Message-ID: <512963.rc3465930156@nixpkgs.nixlore.dev>
+In-Reply-To: <512963.patch.012a27656625@nixpkgs.nixlore.dev>
+References: <512963@nixpkgs.nixlore.dev> <512963.patch.012a27656625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#issuecomment-4787513028
-X-GitHub-Login: VarNepvius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#discussion_r3465930156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Okay, i have had a look at `installFonts` and see your point now: it would fix the bug this PR addresses by itself.
+> diff --git a/pkgs/by-name/ox/oxygenfonts/package.nix b/pkgs/by-name/ox/oxygenfonts/package.nix
+> @@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation {
+>      runHook preInstall
+>  
+>      mkdir -p $out/share/fonts/truetype
+> -    cp */Oxygen-Sans.ttf */Oxygen-Sans-Bold.ttf */OxygenMono-Regular.ttf $out/share/fonts/truetype
+> +    cp OxygenSans-version-0.4/*/Oxygen-Sans*.ttf */OxygenMono-Regular.ttf $out/share/fonts/truetype
 
-It is not quite that simple though. The `installFonts` hook simply finds all font files in the source directory and copies them to the output. The source repository contains a number of font files, that we don't want to include. In particular, it contains two versions of Oxygen Sans that conflict and would cause the build to break, so those have to be deleted in an earlier phase. But there are also other files, that we might not want to include (the ones in the `src` directories; i am not sure if those should be included in the package or not).
-
-I will do some testing the next days and report back when i know more.
+```suggestion
+    cp OxygenSans-version-*/*/Oxygen-Sans*.ttf */OxygenMono-Regular.ttf $out/share/fonts/truetype
+```
