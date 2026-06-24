@@ -1,40 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.rich-rst: 1.3.2 -> 2.0.1
-Date: Wed, 24 Jun 2026 09:31:20 +0000
-Message-ID: <534876.patch.379136c8198a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.rich-rst: migrate to finalAttrs
+Date: Wed, 24 Jun 2026 09:31:21 +0000
+Message-ID: <534876.patch.64b259bb3007@nixpkgs.nixlore.dev>
 In-Reply-To: <534876@nixpkgs.nixlore.dev>
 References: <534876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534876/commits/379136c8198a5fb99267c906fdb3e44e6c849d2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534876/commits/64b259bb300700894ef676132e751d5545e8ba80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wasi-master/rich-rst/compare/v1.3.2...v2.0.1
 ---
- pkgs/development/python-modules/rich-rst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/rich-rst/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/rich-rst/default.nix b/pkgs/development/python-modules/rich-rst/default.nix
-index 10698741bb32..8e8391bc9593 100644
+index 8e8391bc9593..457138c5e226 100644
 --- a/pkgs/development/python-modules/rich-rst/default.nix
 +++ b/pkgs/development/python-modules/rich-rst/default.nix
-@@ -11,14 +11,14 @@
+@@ -1,15 +1,15 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  setuptools,
+-  setuptools-scm,
+   docutils,
+-  rich,
++  fetchFromGitHub,
+   pytestCheckHook,
++  rich,
++  setuptools-scm,
++  setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "rich-rst";
--  version = "1.3.2";
-+  version = "2.0.1";
+   version = "2.0.1";
    pyproject = true;
- 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "wasi-master";
      repo = "rich-rst";
-     tag = "v${version}";
--    hash = "sha256-NL5Y3m8KcAiZIH6IvuPp75Tbxh/X9Ob5qUWtYfuq8Bc=";
-+    hash = "sha256-7nniBu9UnXA0pogv0TDkANTeOcsVYbyDxEr6/r7MxcY=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7nniBu9UnXA0pogv0TDkANTeOcsVYbyDxEr6/r7MxcY=";
    };
  
-   build-system = [
+@@ -38,7 +38,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Beautiful reStructuredText renderer for rich";
+     homepage = "https://github.com/wasi-master/rich-rst";
++    changelog = "https://github.com/wasi-master/rich-rst/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = [ ];
+   };
+-}
++})
