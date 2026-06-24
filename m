@@ -1,24 +1,75 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fish: 4.7.1 -> 4.8.0
-Date: Wed, 24 Jun 2026 11:45:04 +0000
-Message-ID: <534907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fish: 4.7.1 -> 4.8.0
+Date: Wed, 24 Jun 2026 11:45:05 +0000
+Message-ID: <534907.patch.5bb7399937f1@nixpkgs.nixlore.dev>
+In-Reply-To: <534907@nixpkgs.nixlore.dev>
+References: <534907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534907/commits/5bb7399937f1fa712ee686bea2e7359a0cfddd23
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #534896.
-
-fish 4.8.0 stopped installing `share/fish/tools/` and embeds those scripts in the binary instead, which broke the NixOS module's completion generator and the `fishConfig` passthru test.
-Fixed both by extracting via `status get-file`.
-
-See #534903 for reducing the rebuild count, we should merge that first and then rerun CI here.
-
 Changelog: https://github.com/fish-shell/fish-shell/releases/tag/4.8.0
-
+Diff: https://github.com/fish-shell/fish-shell/compare/4.7.1...4.8.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534907
-base-commit: b28538e3ec0b3776e8c0deeaeb84332f430df5e0
+ pkgs/by-name/fi/fish/nix-darwin-path.patch | 16 ++++++++--------
+ pkgs/by-name/fi/fish/package.nix           |  6 +++---
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/fi/fish/nix-darwin-path.patch b/pkgs/by-name/fi/fish/nix-darwin-path.patch
+index 8e92dcf1e9ce..cca5b1ccd81d 100644
+--- a/pkgs/by-name/fi/fish/nix-darwin-path.patch
++++ b/pkgs/by-name/fi/fish/nix-darwin-path.patch
+@@ -1,12 +1,12 @@
+ diff --git a/share/config.fish b/share/config.fish
+-index 73148ac25..1964e30be 100644
++index b246916a5..05252c35f 100644
+ --- a/share/config.fish
+ +++ b/share/config.fish
+-@@ -175,6 +175,7 @@ and __fish_set_locale
++@@ -132,6 +132,7 @@ and __fish_set_locale
++ # This used to be in etc/config.fish - keep it here to keep the semantics
+  #
+- if status --is-login
+-     if command -sq /usr/libexec/path_helper
+-+        and not set -q __NIX_DARWIN_SET_ENVIRONMENT_DONE
+-         __fish_macos_set_env PATH /etc/paths '/etc/paths.d'
+-         if test -n "$MANPATH"
+-             __fish_macos_set_env MANPATH /etc/manpaths '/etc/manpaths.d'
++ if status is-login && command -sq /usr/libexec/path_helper
+++    and not set -q __NIX_DARWIN_SET_ENVIRONMENT_DONE
++     __fish_macos_set_env PATH /etc/paths '/etc/paths.d'
++     if test -n "$MANPATH"
++         __fish_macos_set_env MANPATH /etc/manpaths '/etc/manpaths.d'
+diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
+index a991b9b5683c..300538248ede 100644
+--- a/pkgs/by-name/fi/fish/package.nix
++++ b/pkgs/by-name/fi/fish/package.nix
+@@ -150,13 +150,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fish";
+-  version = "4.7.1";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fish-shell";
+     repo = "fish-shell";
+     tag = finalAttrs.version;
+-    hash = "sha256-u0mBdWkxP4zI6NUhJ0LJrEDrbAAfTDi8IapsWWC9yWc=";
++    hash = "sha256-ttjLM1uBY8sL+jVcxdHUnHYlRFe5jGjnkgBLy17qGso=";
+   };
+ 
+   env = {
+@@ -169,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-d4YA9fnDQyfyK675nP+tiTqJ1o2jqjwPHU1trXd8MCA=";
++    hash = "sha256-w8MuabpZ5ronQL3iaXbLErxPlTe1Mg8OsRb5foR59II=";
+   };
+ 
+   patches = [
