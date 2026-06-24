@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3: 1.0.9 -> 1.1.0
-Date: Wed, 24 Jun 2026 13:24:21 +0000
-Message-ID: <532611.merged.1782307461@nixpkgs.nixlore.dev>
-In-Reply-To: <532611@nixpkgs.nixlore.dev>
-References: <532611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fprintd: Add separate enablePam option to fprintd service
+Date: Wed, 24 Jun 2026 14:00:09 +0000
+Message-ID: <533026.c4790068616@nixpkgs.nixlore.dev>
+In-Reply-To: <533026@nixpkgs.nixlore.dev>
+References: <533026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532611
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533026#issuecomment-4790068616
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac99280b71014513c728245935bbffba50e6710.
+@blitz I can work on a backport once this is merged, should be simple enough
