@@ -1,73 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gguf: 9538 -> 9775
-Date: Wed, 24 Jun 2026 17:19:38 +0000
-Message-ID: <531839.c4791880112@nixpkgs.nixlore.dev>
-In-Reply-To: <531839@nixpkgs.nixlore.dev>
-References: <531839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sioyek: 2.0.0-unstable-2026-06-06 -> 2.0.0-unstable-2026-06-13
+Date: Wed, 24 Jun 2026 17:32:00 +0000
+Message-ID: <531634.c4791986080@nixpkgs.nixlore.dev>
+In-Reply-To: <531634@nixpkgs.nixlore.dev>
+References: <531634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531839#issuecomment-4791880112
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531634#issuecomment-4791986080
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 531839`
-Commit: [`60b67eaf9a3a8eb809f307b8085f9d10ca3f4d09`](https://github.com/NixOS/nixpkgs/commit/60b67eaf9a3a8eb809f307b8085f9d10ca3f4d09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60b67eaf9a3a8eb809f307b8085f9d10ca3f4d09..pull/531839/head))
-Merge: [`f8816e65e8f3b05b89b85f1b89f582f2d045964d`](https://github.com/NixOS/nixpkgs/commit/f8816e65e8f3b05b89b85f1b89f582f2d045964d)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28114538804/attempts/1
+Command: `nixpkgs-review pr 531634`
+Commit: `21d55ae372c16ecd4c4cbb22db9eb92f9b10d688`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- python313Packages.kserve
-- python313Packages.torchrl
-- python313Packages.vllm
-- vllm
-
-  :white_check_mark: 5 packages built:
-
-- exo
-- python313Packages.gguf
-- python313Packages.tinygrad
-- python314Packages.gguf
-- python314Packages.tinygrad
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python313Packages.kserve
-- python313Packages.torchrl
-- python313Packages.vllm
-- vllm
-
-  :white_check_mark: 5 packages built:
-
-- exo
-- python313Packages.gguf
-- python313Packages.tinygrad
-- python314Packages.gguf
-- python314Packages.tinygrad
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 3 packages failed to build:
-
-- exo
-- python313Packages.tinygrad
-- python314Packages.tinygrad
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.gguf
-- python314Packages.gguf
+- sioyek
