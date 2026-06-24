@@ -1,17 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "sebaszv" <sebaszv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.3.10 -> 0.4.1
-Date: Wed, 24 Jun 2026 15:11:55 +0000
-Message-ID: <532786.r4563476558@nixpkgs.nixlore.dev>
-In-Reply-To: <532786@nixpkgs.nixlore.dev>
-References: <532786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] perlPackages.DBDCSV: backport fix for build on latest DBI; 0.60 -> 0.62
+Date: Wed, 24 Jun 2026 16:39:06 +0000
+Message-ID: <532793.closed.1782319146@nixpkgs.nixlore.dev>
+In-Reply-To: <532793@nixpkgs.nixlore.dev>
+References: <532793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532786#pullrequestreview-4563476558
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532793
+X-GitHub-Login: sebaszv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+Closed without merging.
