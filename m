@@ -1,49 +1,43 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] [Backport release-25.11] rusty-path-of-building: 0.2.8 -> 0.2.18
-Date: Wed, 24 Jun 2026 09:37:20 +0000
-Message-ID: <534880@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] rusty-path-of-building: 0.2.8 -> 0.2.9
+Date: Wed, 24 Jun 2026 09:37:21 +0000
+Message-ID: <534880.patch.c08e6c125ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <534880@nixpkgs.nixlore.dev>
+References: <534880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534880/commits/c08e6c125ac3186e4da045e8a705a75325436f95
 X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually created Backport for #525655 and the many, that went before.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d1a27491853f9d9b94656ffc20a7a0c2f3ff6edd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534880
-base-commit: 446017b4fd83cc447eecc78d361599b8fcf1466e
+ pkgs/by-name/ru/rusty-path-of-building/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rusty-path-of-building/package.nix b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+index 997b766734e0..3a3326fb52e8 100644
+--- a/pkgs/by-name/ru/rusty-path-of-building/package.nix
++++ b/pkgs/by-name/ru/rusty-path-of-building/package.nix
+@@ -17,16 +17,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "rusty-path-of-building";
+-  version = "0.2.8";
++  version = "0.2.9";
+ 
+   src = fetchFromGitHub {
+     owner = "meehl";
+     repo = "rusty-path-of-building";
+     rev = "v${version}";
+-    hash = "sha256-GJP5kuDHDyKFzlDW3EiMzd2KruYB1L51QgK4NT6B3Cc=";
++    hash = "sha256-shJKfn17x//HqnsN4OYQ7EVShFmcvmvu+3dVhE2S/cs=";
+   };
+ 
+-  cargoHash = "sha256-RfF53qd/crWDgEDveP58FPInlH7vtpprMU3aLf9KO8A=";
++  cargoHash = "sha256-BHfHFtYAXkq9Wgsl9t1YWpzPa+G6pHrmw9QhEQucPek=";
+ 
+   nativeBuildInputs = [
+     pkg-config
