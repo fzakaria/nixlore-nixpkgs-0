@@ -1,65 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] teams.matrix: reform
-Date: Wed, 24 Jun 2026 15:21:42 +0000
-Message-ID: <534979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/matrix: add transcaffeine
+Date: Wed, 24 Jun 2026 15:21:43 +0000
+Message-ID: <534979.patch.a646a39bb326@nixpkgs.nixlore.dev>
+In-Reply-To: <534979@nixpkgs.nixlore.dev>
+References: <534979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534979/commits/a646a39bb326a34f3b5123392daed4efe0cd72af
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add @transcaffeine to the maintainer team
-
-  She's been tirelessly keeping Synapse up-to-date and also worked quite a
-  lot on the Element packages, so having her officially part of this makes
-  sense. I confirmed with her in private that she's interested.
-
-* Rescope what the team is for
-
-  It's absolutely not reasonable to have us maintain random homeserver
-  implementations and Matrix clients. I don't think anyone is actually
-  operating and focusing on >1 of these implementations, so restricting
-  ourselves to the core things & reference implementations makes more
-  sense to me.
-
-* Remove inactive people
-
-  This list reflects the current reality better.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+She's been tirelessly keeping Synapse up-to-date and also worked quite a
+lot on the Element packages, so having her officially part of this makes
+sense. I confirmed with her in private that she's interested.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534979
-base-commit: 33bc7143a7c062e99b331f9168c74c97e3075d3e
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 1480b3733b92..b9a161f95456 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -510,6 +510,7 @@ with lib.maintainers;
+       dandellion
+       nickcao
+       teutat3s
++      transcaffeine
+     ];
+     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
+     shortName = "Matrix";
