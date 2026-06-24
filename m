@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terminal-notifier: build from source, cleanup, adopt
-Date: Wed, 24 Jun 2026 10:28:14 +0000
-Message-ID: <515280.merged.1782296894@nixpkgs.nixlore.dev>
-In-Reply-To: <515280@nixpkgs.nixlore.dev>
-References: <515280@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/system/boot/systemd.nix: `systemd.mounts`: Unit names not properly derived
+Date: Wed, 24 Jun 2026 16:38:54 +0000
+Message-ID: <515270.c4791560261@nixpkgs.nixlore.dev>
+In-Reply-To: <515270@nixpkgs.nixlore.dev>
+References: <515270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515280
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515270#issuecomment-4791560261
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfa8fa706a3037f0d4690a97d57239c695a62b24.
+Opened a backport PR at https://github.com/NixOS/nixpkgs/pull/535004.
