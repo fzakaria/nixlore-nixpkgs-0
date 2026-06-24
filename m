@@ -1,10 +1,12 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deskflow: Run tests sequentially to prevent race conditions
-Date: Wed, 24 Jun 2026 17:51:49 +0000
-Message-ID: <535028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deskflow: Run tests sequentially to prevent race conditions
+Date: Wed, 24 Jun 2026 17:51:50 +0000
+Message-ID: <535028.patch.9a792a7ac3a4@nixpkgs.nixlore.dev>
+In-Reply-To: <535028@nixpkgs.nixlore.dev>
+References: <535028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535028/commits/9a792a7ac3a4fb4a8e04f0a189b48ecc262f3b34
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,39 +22,27 @@ as well as the legacy tests, which mean the tests will not race against
 the same file.
 
 Relates to build failure in #503256.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535028
-base-commit: 5eccbb52c36f20af500e43560a5b44087facaccc
+ pkgs/by-name/de/deskflow/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
+index e391c3410856..8a2d5dd2893f 100644
+--- a/pkgs/by-name/de/deskflow/package.nix
++++ b/pkgs/by-name/de/deskflow/package.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DCMAKE_SKIP_RPATH=ON" # Avoid generating incorrect RPATH
++    "-DSKIP_BUILD_TESTS=ON" # Perform unit tests in `checkPhase` manually, with one job at a time.
+   ];
+ 
+   strictDeps = true;
+@@ -99,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preCheck
+ 
+     export QT_QPA_PLATFORM=offscreen
++    ctest --test-dir  "src/unittests" --output-on-failure
+     ./bin/legacytests
+ 
+     runHook postCheck
