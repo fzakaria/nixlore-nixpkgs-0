@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python315: 3.15.0b2 -> 3.15.0b3
-Date: Wed, 24 Jun 2026 13:40:40 +0000
-Message-ID: <534941.c4789893705@nixpkgs.nixlore.dev>
-In-Reply-To: <534941@nixpkgs.nixlore.dev>
-References: <534941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainers: drop Scriptkiddi"
+Date: Wed, 24 Jun 2026 13:41:17 +0000
+Message-ID: <534823.merged.1782308477@nixpkgs.nixlore.dev>
+In-Reply-To: <534823@nixpkgs.nixlore.dev>
+References: <534823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534941#issuecomment-4789893705
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534823
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534952
+Merged into master as 8fafa3f9c25be937861720295017dbe423b2bd2e.
