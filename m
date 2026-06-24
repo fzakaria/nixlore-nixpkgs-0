@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: 4.6.0 -> 4.6.1
-Date: Wed, 24 Jun 2026 14:39:42 +0000
-Message-ID: <534969.patch.298862e3a1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <534969@nixpkgs.nixlore.dev>
-References: <534969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unqlite: 1.1.9 -> 1.2.1
+Date: Wed, 24 Jun 2026 14:42:30 +0000
+Message-ID: <534642.merged.1782312150@nixpkgs.nixlore.dev>
+In-Reply-To: <534642@nixpkgs.nixlore.dev>
+References: <534642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534969/commits/298862e3a1ebf116f609be2db4f3047275a0c2f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 6376bf4f08e8..8c26eb76a171 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -45,7 +45,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "R";
--  version = "4.6.0";
-+  version = "4.6.1";
- 
-   src =
-     let
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
--      hash = "sha256-uNybRUNmDHtZa4eTjfUyOUNQNgl2Un00QijuDtEuRew=";
-+      hash = "sha256-TabmHSwKrF8UoufkMstfzCae/oPaQpMFC6fwPf9OLPQ=";
-     };
- 
-   outputs = [
+Merged into master as 06890a86a39275a61e651bbb86dbc5b8be6f4946.
