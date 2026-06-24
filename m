@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdm: use systemd-userdbd
-Date: Wed, 24 Jun 2026 06:36:26 +0000
-Message-ID: <519148.closed.1782282986@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 06:36:28 +0000
+Message-ID: <519148.reopened.1782282988@nixpkgs.nixlore.dev>
 In-Reply-To: <519148@nixpkgs.nixlore.dev>
 References: <519148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
