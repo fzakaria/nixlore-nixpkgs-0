@@ -1,37 +1,24 @@
-From: "Manuel Hutter" <manuel@hutter.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] citrix-workspace: 26.04.0.73 -> 26.04.0.105
-Date: Wed, 24 Jun 2026 08:54:32 +0000
-Message-ID: <534861.patch.a7a471679816@nixpkgs.nixlore.dev>
-In-Reply-To: <534861@nixpkgs.nixlore.dev>
-References: <534861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] misskey: 2026.5.4 -> 2026.6.0
+Date: Wed, 24 Jun 2026 08:54:47 +0000
+Message-ID: <534862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534861/commits/a7a4716798167eb24b94d9a9a5a7f14f961db2bc
-X-GitHub-Login: mhutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534862
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Manuel Hutter <manuel@hutter.io>
----
- pkgs/by-name/ci/citrix-workspace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #534666.
 
-diff --git a/pkgs/by-name/ci/citrix-workspace/package.nix b/pkgs/by-name/ci/citrix-workspace/package.nix
-index 7b1f996bfcf2..79155f5fe206 100644
---- a/pkgs/by-name/ci/citrix-workspace/package.nix
-+++ b/pkgs/by-name/ci/citrix-workspace/package.nix
-@@ -118,11 +118,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "citrix-workspace";
--  version = "26.04.0.73";
-+  version = "26.04.0.105";
- 
-   src = requireFile rec {
-     name = "linuxx64-${version}.tar.gz";
--    sha256 = "1hp6ax0ix3id94njd43a35af3ydlb6sqwvbbabd5xp8d511m695f";
-+    sha256 = "1kl6b1ldjd9gb6cmvhxf6ggvc3amq1kz0qwjlb1fp6dxx0pivwm8";
- 
-     message = ''
-       In order to use Citrix Workspace, you need to comply with the Citrix EULA and download
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534862
+base-commit: da9a878bc1c2157a607bf80363412ba5bb00731c
