@@ -1,15 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] spire: 1.14.6 -> 1.15.1
-Date: Wed, 24 Jun 2026 11:11:00 +0000
-Message-ID: <534895.merged.1782299460@nixpkgs.nixlore.dev>
-In-Reply-To: <534895@nixpkgs.nixlore.dev>
-References: <534895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Cosmic stable 1.1.0
+Date: Wed, 24 Jun 2026 11:11:42 +0000
+Message-ID: <534794.r4561603667@nixpkgs.nixlore.dev>
+In-Reply-To: <534794@nixpkgs.nixlore.dev>
+References: <534794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534895
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534794#pullrequestreview-4561603667
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e9466bdf6aea8c51521bc1241f2a4a499ba7a23f.
+Approved.
+
+Ran the nixos-test interactively (graphical).
+Tested ~5 applications interactively.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
