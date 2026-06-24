@@ -1,17 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
-Date: Wed, 24 Jun 2026 10:47:53 +0000
-Message-ID: <534051.c4788437046@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 12:41:59 +0000
+Message-ID: <534051.c4789388971@nixpkgs.nixlore.dev>
 In-Reply-To: <534051@nixpkgs.nixlore.dev>
 References: <534051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4788437046
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4789388971
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe we should just use this as is, and have users set `dontStripOCamlReferences` (can be overridden globally if they have a overlay on findlib) if they need the paths for jumping to definition
+> maybe we should just use this as is, and have users set dontStripOCamlReferences (can be overridden globally if they have a overlay on findlib) if they need the paths for jumping to definition
 
-in the current version, other info embedded in cmt/cmti files are still intact, its just the path references are nuked
+I'm afraid this is potentially breaking more than just the LSP. Have you tried `utop` autocompletion? Or `ocp-browser`? What about merlin ?
+
+EDIT: I agree with @Alizter, I'd prefer if the stripping was opt-in and disabled by default for these reasons.
