@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fkeglevich" <fkeglevich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: Remove myself from contributor docs
-Date: Wed, 24 Jun 2026 11:07:03 +0000
-Message-ID: <525760.merged.1782299223@nixpkgs.nixlore.dev>
-In-Reply-To: <525760@nixpkgs.nixlore.dev>
-References: <525760@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gdm: UID mismatch of gdm-greeter-* users due to update
+Date: Wed, 24 Jun 2026 14:50:09 +0000
+Message-ID: <525919.c4790536293@nixpkgs.nixlore.dev>
+In-Reply-To: <525919@nixpkgs.nixlore.dev>
+References: <525919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525760
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525919#issuecomment-4790536293
+X-GitHub-Login: fkeglevich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84104c6ff910459fa3366ba7dbd01fe55d0c1e2b.
+I upgraded recently and also got the same warnings on every nixos-rebuild, but editing manually in the passwd file fixes it.
