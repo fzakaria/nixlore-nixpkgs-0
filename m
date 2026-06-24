@@ -1,17 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cef-binary: 147.0.10 -> 149.0.5
-Date: Tue, 23 Jun 2026 19:25:36 +0000
-Message-ID: <522930.c4782702882@nixpkgs.nixlore.dev>
-In-Reply-To: <522930@nixpkgs.nixlore.dev>
-References: <522930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] by-name-overlay: use lib.flip to memoise {} being passed
+Date: Wed, 24 Jun 2026 21:25:07 +0000
+Message-ID: <522750.r4566109778@nixpkgs.nixlore.dev>
+In-Reply-To: <522750@nixpkgs.nixlore.dev>
+References: <522750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522930#issuecomment-4782702882
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522750#pullrequestreview-4566109778
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 149 breaks fetching Cinemeta metadata and TMDB thumbnails for stremio-linux-shell. Still figuring out why.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/534711 will unblock this. stremio-linux-shell moved from CEF to webkitgtk in version 1.0.0-beta.14.
+Sure, why not.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>
