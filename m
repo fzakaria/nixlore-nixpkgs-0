@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinty: 0.33.0 -> 0.34.1
-Date: Wed, 24 Jun 2026 16:55:35 +0000
-Message-ID: <534736.c4791687594@nixpkgs.nixlore.dev>
-In-Reply-To: <534736@nixpkgs.nixlore.dev>
-References: <534736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config: make `allowBroken` actully allow everything marked as broken
+Date: Wed, 24 Jun 2026 16:55:38 +0000
+Message-ID: <534854.rc3468829864@nixpkgs.nixlore.dev>
+In-Reply-To: <534854.rc3468685944@nixpkgs.nixlore.dev>
+References: <534854@nixpkgs.nixlore.dev> <534854.rc3468685944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534736#issuecomment-4791687594
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534854#discussion_r3468829864
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cohei wants to merge this PR.
+> diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
+> @@ -118,16 +118,12 @@ rec {
+> [...]
+> -          allowBroken = config.allowBroken || builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
+> -
+>            allowBrokenPredicate =
+>              lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2605)
+>                "config.allowBrokenPredicate is deprecated, use config.problems.handlers.myPackage.broken = \"warn\" for individual packages instead."
+>                config.allowBrokenPredicate;
+>          in
+> -        if allowBroken then
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: cohei is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cohei is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It used to not do that until I fixed it in #519600 - but yes, you're right. Just confirmed myself.
