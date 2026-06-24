@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2patool: 0.26.67 -> 0.26.68
-Date: Wed, 24 Jun 2026 19:18:02 +0000
-Message-ID: <534928.r4565211367@nixpkgs.nixlore.dev>
-In-Reply-To: <534928@nixpkgs.nixlore.dev>
-References: <534928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.copier: 9.15.2 -> 9.16.0
+Date: Wed, 24 Jun 2026 19:18:26 +0000
+Message-ID: <534785.merged.1782328706@nixpkgs.nixlore.dev>
+In-Reply-To: <534785@nixpkgs.nixlore.dev>
+References: <534785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534928#pullrequestreview-4565211367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534785
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 8555f6a873f389bf8c95f727ad385ebeb3298d61.
