@@ -1,43 +1,44 @@
-From: "Leona Maroni" <lm@flyingcircus.io>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql84: add nixosTests.mysql.mysql84 to passthru.tests
-Date: Wed, 24 Jun 2026 12:10:47 +0000
-Message-ID: <534914.patch.6bf65c091b58@nixpkgs.nixlore.dev>
-In-Reply-To: <534914@nixpkgs.nixlore.dev>
-References: <534914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.61.1 -> 0.65.1
+Date: Wed, 24 Jun 2026 12:12:10 +0000
+Message-ID: <534847.c4789151610@nixpkgs.nixlore.dev>
+In-Reply-To: <534847@nixpkgs.nixlore.dev>
+References: <534847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534914/commits/6bf65c091b58aaf8d2cd57746422ebca41eb51d7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534847#issuecomment-4789151610
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: osnyx <os@flyingcircus.io>
-(cherry picked from commit 3f3a5310c82eaf953642933d8ae435364555e57f)
----
- pkgs/by-name/my/mysql84/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
-index 129355bfb336..7f5b682121a5 100644
---- a/pkgs/by-name/my/mysql84/package.nix
-+++ b/pkgs/by-name/my/mysql84/package.nix
-@@ -112,10 +112,14 @@ stdenv.mkDerivation (finalAttrs: {
-     connector-c = finalAttrs.finalPackage;
-     server = finalAttrs.finalPackage;
-     mysqlVersion = lib.versions.majorMinor finalAttrs.version;
--    tests.mysql-secure-root-by-default =
--      nixosTests.mysql-secure-root.secure-by-default."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
--    tests.mysql-root-can-be-kept-insecure =
--      nixosTests.mysql-secure-root.can-be-insecure."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+    tests = {
-+      mysql =
-+        nixosTests.mysql."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+      mysql-secure-root-by-default =
-+        nixosTests.mysql-secure-root.secure-by-default."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+      mysql-root-can-be-kept-insecure =
-+        nixosTests.mysql-secure-root.can-be-insecure."mysql${lib.versions.major finalAttrs.version}${lib.versions.minor finalAttrs.version}";
-+    };
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 534847`
+Commit: [`7cde2ab989b169c2400796696f51af0e895da4e3`](https://github.com/NixOS/nixpkgs/commit/7cde2ab989b169c2400796696f51af0e895da4e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cde2ab989b169c2400796696f51af0e895da4e3..pull/534847/head))
+Merge: [`17f4b4e72290421c94467aef76d543f764c2fe2e`](https://github.com/NixOS/nixpkgs/commit/17f4b4e72290421c94467aef76d543f764c2fe2e)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28095950724/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nono
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nono
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nono
