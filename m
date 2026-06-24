@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mysql: fix initialScript option after security fix
-Date: Wed, 24 Jun 2026 15:34:17 +0000
-Message-ID: <534866.c4790973603@nixpkgs.nixlore.dev>
-In-Reply-To: <534866@nixpkgs.nixlore.dev>
-References: <534866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/mysql: fix initialScript option after security fix
+Date: Wed, 24 Jun 2026 15:34:18 +0000
+Message-ID: <534914.c4790973716@nixpkgs.nixlore.dev>
+In-Reply-To: <534914@nixpkgs.nixlore.dev>
+References: <534914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534866#issuecomment-4790973603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534914#issuecomment-4790973716
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
