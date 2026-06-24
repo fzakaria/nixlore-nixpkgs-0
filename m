@@ -1,15 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellycon: 1.0.0 -> 1.0.1
-Date: Wed, 24 Jun 2026 21:32:41 +0000
-Message-ID: <534967.merged.1782336761@nixpkgs.nixlore.dev>
-In-Reply-To: <534967@nixpkgs.nixlore.dev>
-References: <534967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarsolver: 2.7 -> 2.8
+Date: Wed, 24 Jun 2026 21:45:57 +0000
+Message-ID: <535051.c4793940716@nixpkgs.nixlore.dev>
+In-Reply-To: <535051@nixpkgs.nixlore.dev>
+References: <535051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534967
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535051#issuecomment-4793940716
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3dfa09fb188e2414b52b6089dc9dd4bd6560aba.
+@returntoreality wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: returntoreality is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: returntoreality is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
