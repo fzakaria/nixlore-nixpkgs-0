@@ -1,20 +1,151 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tree-sitter-grammars: implement checkTreeSitterJson escape hatch
-Date: Wed, 24 Jun 2026 18:36:50 +0000
-Message-ID: <535039.r4564931432@nixpkgs.nixlore.dev>
-In-Reply-To: <535039@nixpkgs.nixlore.dev>
-References: <535039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: 9.0 -> 9.1
+Date: Wed, 24 Jun 2026 18:42:02 +0000
+Message-ID: <535023.c4792534257@nixpkgs.nixlore.dev>
+In-Reply-To: <535023@nixpkgs.nixlore.dev>
+References: <535023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039#pullrequestreview-4564931432
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535023#issuecomment-4792534257
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, and this PR causes 565 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535023`
+Commit: `d4d4a78d32591023662c8da385e38e0f360de4b7`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- tests.hardeningFlags-clang.allExplicitDisabledRelRO
+- tests.hardeningFlags-clang.fortify3ExplicitEnabled
+- tests.hardeningFlags-clang.relROExplicitDisabled
+- tests.hardeningFlags-clang.stackClashProtectionExplicitEnabled
+- tests.hardeningFlags-gcc.allExplicitDisabledRelRO
+- tests.hardeningFlags-gcc.relROExplicitDisabled
+- tests.hardeningFlags.allExplicitDisabledRelRO
+- tests.hardeningFlags.relROExplicitDisabled
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :x: 5 packages failed to build:
+
+- tests.hardeningFlags-clang.sfa1explicitDisabledDisablesSfa3
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+
+  :white_check_mark: 102 packages built:
+
+- cabal2nix
+- crip
+- cvs
+- cvs-fast-export
+- cvsps
+- cvsq
+- debian-devscripts
+- git-buildpackage
+- ikiwiki-full
+- luarocks-packages-updater
+- nano
+- nix-prefetch-cvs
+- nix-prefetch-scripts
+- nix-update-source
+- tattoy
+- tests.hardeningFlags-clang.allExplicitDisabledBindNow
+- tests.hardeningFlags-clang.allExplicitDisabledFortify
+- tests.hardeningFlags-clang.allExplicitDisabledStackClashProtection
+- tests.hardeningFlags-clang.allExplicitDisabledStackProtector
+- tests.hardeningFlags-clang.bindNowExplicitDisabled
+- tests.hardeningFlags-clang.bindNowExplicitEnabled
+- tests.hardeningFlags-clang.fortify1ExplicitDisabledCmdlineEnabled
+- tests.hardeningFlags-clang.fortify1ExplicitEnabledCmdlineDisabled
+- tests.hardeningFlags-clang.fortify3EnabledEnvEnablesFortify1
+- tests.hardeningFlags-clang.fortify3ExplicitDisabled
+- tests.hardeningFlags-clang.fortify3ExplicitDisabledDoesntDisableFortify
+- tests.hardeningFlags-clang.fortify3StdenvUnsupp
+- tests.hardeningFlags-clang.fortify3StdenvUnsuppDoesntUnsuppFortify1
+- tests.hardeningFlags-clang.fortifyEnabledEnvDoesntEnableFortify3
+- tests.hardeningFlags-clang.fortifyExplicitDisabled
+- tests.hardeningFlags-clang.fortifyExplicitDisabledDisablesFortify3
+- tests.hardeningFlags-clang.fortifyExplicitEnabled
+- tests.hardeningFlags-clang.fortifyStdenvUnsupp
+- tests.hardeningFlags-clang.fortifyStdenvUnsuppUnsupportsFortify3
+- tests.hardeningFlags-clang.pieAlwaysEnabled
+- tests.hardeningFlags-clang.relROExplicitEnabled
+- tests.hardeningFlags-clang.sfa1EnabledEnvDoesntEnableSfa3
+- tests.hardeningFlags-clang.sfa1StdenvUnsupp
+- tests.hardeningFlags-clang.sfa1StdenvUnsuppUnsupportsSfa3
+- tests.hardeningFlags-clang.sfa1explicitDisabled
+- tests.hardeningFlags-clang.sfa1explicitEnabled
+- tests.hardeningFlags-clang.sfa1explicitEnabledDoesntProtectDefLen1
+- tests.hardeningFlags-clang.sfa3EnabledEnvEnablesSfa1
+- tests.hardeningFlags-clang.sfa3StdenvUnsupp
+- tests.hardeningFlags-clang.sfa3StdenvUnsuppDoesntUnsuppSfa1
+- tests.hardeningFlags-clang.sfa3explicitDisabledDoesntDisableSfa1
+- tests.hardeningFlags-clang.sfa3explicitEnabledDoesntProtectCorrectFlex
+- tests.hardeningFlags-clang.sfa3explicitEnabledProtectsDefLen1
+- tests.hardeningFlags-clang.stackClashProtectionExplicitDisabled
+- tests.hardeningFlags-clang.stackClashProtectionStdenvUnsupp
+- tests.hardeningFlags-clang.stackProtectorExplicitDisabled
+- tests.hardeningFlags-clang.stackProtectorExplicitEnabled
+- tests.hardeningFlags-clang.stackProtectorRedisabledEnv
+- tests.hardeningFlags-clang.stackProtectorReenabledEnv
+- tests.hardeningFlags-clang.stackProtectorReenabledFromAllEnv
+- tests.hardeningFlags-clang.stackProtectorStdenvUnsupp
+- tests.hardeningFlags-clang.stackProtectorUnsupportedEnabledEnv
+- tests.hardeningFlags.allExplicitDisabledBindNow (tests.hardeningFlags-gcc.allExplicitDisabledBindNow)
+- tests.hardeningFlags.allExplicitDisabledFortify (tests.hardeningFlags-gcc.allExplicitDisabledFortify)
+- tests.hardeningFlags.allExplicitDisabledStackClashProtection (tests.hardeningFlags-gcc.allExplicitDisabledStackClashProtection)
+- tests.hardeningFlags.allExplicitDisabledStackProtector (tests.hardeningFlags-gcc.allExplicitDisabledStackProtector)
+- tests.hardeningFlags.bindNowExplicitDisabled (tests.hardeningFlags-gcc.bindNowExplicitDisabled)
+- tests.hardeningFlags.bindNowExplicitEnabled (tests.hardeningFlags-gcc.bindNowExplicitEnabled)
+- tests.hardeningFlags.fortify1ExplicitDisabledCmdlineEnabled (tests.hardeningFlags-gcc.fortify1ExplicitDisabledCmdlineEnabled)
+- tests.hardeningFlags.fortify1ExplicitEnabledCmdlineDisabled (tests.hardeningFlags-gcc.fortify1ExplicitEnabledCmdlineDisabled)
+- tests.hardeningFlags.fortify3EnabledEnvEnablesFortify1 (tests.hardeningFlags-gcc.fortify3EnabledEnvEnablesFortify1)
+- tests.hardeningFlags.fortify3ExplicitDisabled (tests.hardeningFlags-gcc.fortify3ExplicitDisabled)
+- tests.hardeningFlags.fortify3ExplicitDisabledDoesntDisableFortify (tests.hardeningFlags-gcc.fortify3ExplicitDisabledDoesntDisableFortify)
+- tests.hardeningFlags.fortify3ExplicitEnabled (tests.hardeningFlags-gcc.fortify3ExplicitEnabled)
+- tests.hardeningFlags.fortify3StdenvUnsupp (tests.hardeningFlags-gcc.fortify3StdenvUnsupp)
+- tests.hardeningFlags.fortify3StdenvUnsuppDoesntUnsuppFortify1 (tests.hardeningFlags-gcc.fortify3StdenvUnsuppDoesntUnsuppFortify1)
+- tests.hardeningFlags.fortifyEnabledEnvDoesntEnableFortify3 (tests.hardeningFlags-gcc.fortifyEnabledEnvDoesntEnableFortify3)
+- tests.hardeningFlags.fortifyExplicitDisabled (tests.hardeningFlags-gcc.fortifyExplicitDisabled)
+- tests.hardeningFlags.fortifyExplicitDisabledDisablesFortify3 (tests.hardeningFlags-gcc.fortifyExplicitDisabledDisablesFortify3)
+- tests.hardeningFlags.fortifyExplicitEnabled (tests.hardeningFlags-gcc.fortifyExplicitEnabled)
+- tests.hardeningFlags.fortifyStdenvUnsupp (tests.hardeningFlags-gcc.fortifyStdenvUnsupp)
+- tests.hardeningFlags.fortifyStdenvUnsuppUnsupportsFortify3 (tests.hardeningFlags-gcc.fortifyStdenvUnsuppUnsupportsFortify3)
+- tests.hardeningFlags.pieAlwaysEnabled (tests.hardeningFlags-gcc.pieAlwaysEnabled)
+- tests.hardeningFlags.relROExplicitEnabled (tests.hardeningFlags-gcc.relROExplicitEnabled)
+- tests.hardeningFlags.sfa1EnabledEnvDoesntEnableSfa3 (tests.hardeningFlags-gcc.sfa1EnabledEnvDoesntEnableSfa3)
+- tests.hardeningFlags.sfa1StdenvUnsupp (tests.hardeningFlags-gcc.sfa1StdenvUnsupp)
+- tests.hardeningFlags.sfa1StdenvUnsuppUnsupportsSfa3 (tests.hardeningFlags-gcc.sfa1StdenvUnsuppUnsupportsSfa3)
+- tests.hardeningFlags.sfa1explicitDisabled (tests.hardeningFlags-gcc.sfa1explicitDisabled)
+- tests.hardeningFlags.sfa1explicitDisabledDisablesSfa3 (tests.hardeningFlags-gcc.sfa1explicitDisabledDisablesSfa3)
+- tests.hardeningFlags.sfa1explicitEnabled (tests.hardeningFlags-gcc.sfa1explicitEnabled)
+- tests.hardeningFlags.sfa1explicitEnabledDoesntProtectDefLen1 (tests.hardeningFlags-gcc.sfa1explicitEnabledDoesntProtectDefLen1)
+- tests.hardeningFlags.sfa3EnabledEnvEnablesSfa1 (tests.hardeningFlags-gcc.sfa3EnabledEnvEnablesSfa1)
+- tests.hardeningFlags.sfa3StdenvUnsupp (tests.hardeningFlags-gcc.sfa3StdenvUnsupp)
+- tests.hardeningFlags.sfa3StdenvUnsuppDoesntUnsuppSfa1 (tests.hardeningFlags-gcc.sfa3StdenvUnsuppDoesntUnsuppSfa1)
+- tests.hardeningFlags.sfa3explicitDisabledDoesntDisableSfa1 (tests.hardeningFlags-gcc.sfa3explicitDisabledDoesntDisableSfa1)
+- tests.hardeningFlags.sfa3explicitEnabledDoesntProtectCorrectFlex (tests.hardeningFlags-gcc.sfa3explicitEnabledDoesntProtectCorrectFlex)
+- tests.hardeningFlags.sfa3explicitEnabledProtectsDefLen1 (tests.hardeningFlags-gcc.sfa3explicitEnabledProtectsDefLen1)
+- tests.hardeningFlags.stackClashProtectionExplicitDisabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitDisabled)
+- tests.hardeningFlags.stackClashProtectionExplicitEnabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitEnabled)
+- tests.hardeningFlags.stackClashProtectionStdenvUnsupp (tests.hardeningFlags-gcc.stackClashProtectionStdenvUnsupp)
+- tests.hardeningFlags.stackProtectorExplicitDisabled (tests.hardeningFlags-gcc.stackProtectorExplicitDisabled)
+- tests.hardeningFlags.stackProtectorExplicitEnabled (tests.hardeningFlags-gcc.stackProtectorExplicitEnabled)
+- tests.hardeningFlags.stackProtectorRedisabledEnv (tests.hardeningFlags-gcc.stackProtectorRedisabledEnv)
+- tests.hardeningFlags.stackProtectorReenabledEnv (tests.hardeningFlags-gcc.stackProtectorReenabledEnv)
+- tests.hardeningFlags.stackProtectorReenabledFromAllEnv (tests.hardeningFlags-gcc.stackProtectorReenabledFromAllEnv)
+- tests.hardeningFlags.stackProtectorStdenvUnsupp (tests.hardeningFlags-gcc.stackProtectorStdenvUnsupp)
+- tests.hardeningFlags.stackProtectorUnsupportedEnabledEnv (tests.hardeningFlags-gcc.stackProtectorUnsupportedEnabledEnv)
