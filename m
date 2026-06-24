@@ -1,13 +1,13 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
-Date: Wed, 24 Jun 2026 22:32:52 +0000
-Message-ID: <533770.rc3470700980@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 23:55:17 +0000
+Message-ID: <533770.rc3471005977@nixpkgs.nixlore.dev>
 In-Reply-To: <533770.rc3470437622@nixpkgs.nixlore.dev>
 References: <533770@nixpkgs.nixlore.dev> <533770.rc3470437622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3470700980
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3471005977
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              out = mkOutput "out";
 > +            }
 
-`getOutput` does use `outputSpecified` like this:
-```nix
-  getOutput =
-    output: pkg:
-    if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
-```
-Although if it's a single output, it shouldn't matter. If we add a new output, won't the `overrideAttrs` result in a new call to this function, thereby making it fine?
+> If we add a new output, won't the `overrideAttrs` result in a new call to this function, thereby making it fine?
+
+I think `oneOutputPackage.out.overrideAttrs { outputs = ["new" "out"]; }` would change behaviour – we’d go from getting the `out` output to the `new` one.
