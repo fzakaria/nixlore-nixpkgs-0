@@ -1,17 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.3.11 -> 11.3.13
-Date: Wed, 24 Jun 2026 09:23:13 +0000
-Message-ID: <534743.r4560841126@nixpkgs.nixlore.dev>
-In-Reply-To: <534743@nixpkgs.nixlore.dev>
-References: <534743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nono: 0.61.1 -> 0.65.1
+Date: Wed, 24 Jun 2026 09:23:15 +0000
+Message-ID: <534847.c4787760231@nixpkgs.nixlore.dev>
+In-Reply-To: <534847@nixpkgs.nixlore.dev>
+References: <534847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534743#pullrequestreview-4560841126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534847#issuecomment-4787760231
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 534847`
+Commit: [`265819d28b4d328083ccaf56b283c1455cd7a7ed`](https://github.com/NixOS/nixpkgs/commit/265819d28b4d328083ccaf56b283c1455cd7a7ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/265819d28b4d328083ccaf56b283c1455cd7a7ed..pull/534847/head))
+Merge: [`effe827d48092c54ec08567daa492bb19f349f0a`](https://github.com/NixOS/nixpkgs/commit/effe827d48092c54ec08567daa492bb19f349f0a)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28087031965/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nono
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nono
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- nono
