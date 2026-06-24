@@ -1,19 +1,27 @@
-From: "VarNepvius" <VarNepvius@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oxygenfonts: Include missing Oxygen Sans font files and migrate to installFonts
-Date: Tue, 23 Jun 2026 22:25:17 +0000
-Message-ID: <512963.c4784010203@nixpkgs.nixlore.dev>
-In-Reply-To: <512963@nixpkgs.nixlore.dev>
-References: <512963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
+Date: Wed, 24 Jun 2026 08:17:38 +0000
+Message-ID: <512771.rc3465584079@nixpkgs.nixlore.dev>
+In-Reply-To: <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
+References: <512771@nixpkgs.nixlore.dev> <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#issuecomment-4784010203
-X-GitHub-Login: VarNepvius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#discussion_r3465584079
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should be moving to `installFonts`, see #495640
+> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+> @@ -41,14 +41,27 @@ back into the test driver command line upon its completion. This allows
+> [...]
+> +
+> +::: {.warning}
+> +On the nspawn test driver, `shell_interact()` and the TTY-inspection helpers
+> +(`get_tty_text()`, `wait_until_tty_matches()`, `dump_tty_contents()`) are
+> +available only in interactive test runs: the `/dev/tty*` and `/dev/vcs*` devices
+> +these helpers read do not exist in the Nix sandbox, and `shell_interact()` has
+> +no terminal to attach to. Do not rely on them in the body of a test script
+> +there. Using the QEMU test driver, they are available in both interactive and
 
-@Sigmanificient okay, but is it wise to do that in the same PR as something entirely unrelated? Seems to me as not good practice for reviewability. I might be wrong on that though; i don't know much about the culture of this community yet :)
-
-Anyway, I am all up for making a new PR where we do that once this is merged. That would be the more sensible way to do it for me. Tell me if you disagree.
+I would like to avoid the terms "QEMU test driver" and "nspawn test driver" and rather use "QEMU VMs/machines" and "nspawn containers/machines". The test driver is one and the same for both. I know this might sound nit-picky but I think with the bad reputation the docs already have, we should take extra care.
