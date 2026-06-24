@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3-unstable-2026-05-28 -> 0.4.0-devel3-unstable-2026-06-21
-Date: Wed, 24 Jun 2026 17:41:34 +0000
-Message-ID: <535001.c4792068532@nixpkgs.nixlore.dev>
-In-Reply-To: <535001@nixpkgs.nixlore.dev>
-References: <535001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numr: 0.5.5 -> 0.6.0
+Date: Wed, 24 Jun 2026 17:41:37 +0000
+Message-ID: <535013.c4792068956@nixpkgs.nixlore.dev>
+In-Reply-To: <535013@nixpkgs.nixlore.dev>
+References: <535013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535001#issuecomment-4792068532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535013#issuecomment-4792068956
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
