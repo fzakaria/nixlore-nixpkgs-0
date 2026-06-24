@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.6.0 -> 4.6.1
-Date: Wed, 24 Jun 2026 15:57:06 +0000
-Message-ID: <534973.merged.1782316626@nixpkgs.nixlore.dev>
-In-Reply-To: <534973@nixpkgs.nixlore.dev>
-References: <534973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.0 -> 4.6.1
+Date: Wed, 24 Jun 2026 15:57:57 +0000
+Message-ID: <534988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534973
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534988
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef5c02336fa960b18d329f0acd3d7d7e489363d3.
+Bot-based backport to `release-26.05`, triggered by a label in #534973.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534988
+base-commit: 70d593e650478da44df34b14b2f6935f30f278f7
