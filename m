@@ -1,25 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: refactor
-Date: Wed, 24 Jun 2026 11:36:35 +0000
-Message-ID: <534898.rc3466753672@nixpkgs.nixlore.dev>
-In-Reply-To: <534898.rc3466742866@nixpkgs.nixlore.dev>
-References: <534898@nixpkgs.nixlore.dev> <534898.rc3466742866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.7.1 -> 4.8.0
+Date: Wed, 24 Jun 2026 11:37:14 +0000
+Message-ID: <534896.c4788821402@nixpkgs.nixlore.dev>
+In-Reply-To: <534896@nixpkgs.nixlore.dev>
+References: <534896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534898#discussion_r3466753672
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534896#issuecomment-4788821402
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-> @@ -18,11 +19,21 @@ buildGoModule (finalAttrs: {
->  
->    vendorHash = "sha256-RDkttsV4PNOfjWPr4v+uIwdkmXYH83vkYFQQIO3CYGE=";
->  
-> -  nativeBuildInputs = [ installShellFiles ];
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +    makeWrapper
+> I was actually going to re-open this PR and push the test fix to it, but I'll open a new PR then since you already removed the branch
 
-okeydokey. Will do.
+Sorry for the inconvenience. Also thank you for figuring it all out so quick! Well done!
