@@ -1,44 +1,33 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] seaweedfs: fix build on Darwin
-Date: Wed, 24 Jun 2026 10:58:27 +0000
-Message-ID: <534897.patch.23cbb6daa6e9@nixpkgs.nixlore.dev>
-In-Reply-To: <534897@nixpkgs.nixlore.dev>
-References: <534897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config: make `allowBroken` actully allow everything marked as broken
+Date: Wed, 24 Jun 2026 10:59:42 +0000
+Message-ID: <534854.rc3466534118@nixpkgs.nixlore.dev>
+In-Reply-To: <534854.patch.6aad55b3778d@nixpkgs.nixlore.dev>
+References: <534854@nixpkgs.nixlore.dev> <534854.patch.6aad55b3778d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534897/commits/23cbb6daa6e96467f3c357f301225e72bb7abffe
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534854#discussion_r3466534118
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/seaweedfs/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -512,10 +512,10 @@ in
+>      # Put the default value for matchers in here (as in, not as an *actual* mkDefault default value),
+>      # to force it being merged with any custom values instead of being overridden.
+>      problems.matchers = [
+> -      {
+> +      (lib.mkIf (!config.allowBroken) {
+>          kind = "broken";
+>          handler = "error";
 
-diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
-index 86a1e9121b4e..e64d55b6cef6 100644
---- a/pkgs/by-name/se/seaweedfs/package.nix
-+++ b/pkgs/by-name/se/seaweedfs/package.nix
-@@ -43,11 +43,13 @@ buildGoModule (finalAttrs: {
- 
-   ldflags = [
-     "-s"
-+  ]
-+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     "-extldflags=-static"
-   ];
- 
-   env = {
--    CGO_ENABLED = 0;
-+    CGO_ENABLED = if stdenv.hostPlatform.isDarwin then 1 else 0;
-     GODEBUG = "http2client=0";
-   };
- 
-@@ -93,6 +95,5 @@ buildGoModule (finalAttrs: {
-       wozeparrot
-     ];
-     mainProgram = "weed";
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
+It's also a question whether we should do
+```suggestion
+        handler = if (config.allowBroken ...) then "warn" else "error";
+```
+or
+```suggestion
+        handler = if (config.allowBroken ...) then "ignore" else "error";
+```
+Traditionally at least it was `ignore`, but I'd argue we should make it a `warn`, because `allowBroken` is such a heavy-handed toggle, while users now also have the option to individually set `problems.handlers.<somePackage>.broken = "ignore"`.
