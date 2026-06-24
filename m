@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrun-tdx: 1.19.0 -> 1.19.2
-Date: Wed, 24 Jun 2026 20:49:15 +0000
-Message-ID: <535059.c4793492948@nixpkgs.nixlore.dev>
-In-Reply-To: <535059@nixpkgs.nixlore.dev>
-References: <535059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun-sev: 1.19.0 -> 1.19.2
+Date: Wed, 24 Jun 2026 20:49:56 +0000
+Message-ID: <535058.c4793497586@nixpkgs.nixlore.dev>
+In-Reply-To: <535058@nixpkgs.nixlore.dev>
+References: <535058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535059#issuecomment-4793492948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535058#issuecomment-4793497586
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535059`
-Commit: `4fba7137d0947c9a9f5d44e7be27976513086a91`
+Command: `nixpkgs-review pr 535058`
+Commit: `8a0f81cb09478ed59bb24d1614f73fee0547714a`
 
 ---
 ### `aarch64-linux`
@@ -71,3 +71,25 @@ tests/test_webui_template_response.py::test_index_renders_with_installed_jinja2_
 =========================== short test summary info ============================
 FAILED tests/test_plugin_load.py::TestLoadHelperFunctions::test_phys_core_returns_int - assert False
 = 1 failed, 616 passed, 14 skipped, 16 deselected, 1 warning in 67.39s (0:01:07) =</pre>
+
+snouty
+<pre>error: could not compile `serde` (build script) due to 1 previous error
+error: could not compile `proc-macro2` (build script) due to 1 previous error
+error: could not compile `serde` (build script) due to 1 previous error
+error: could not compile `prettyplease` (build script) due to 1 previous error
+error: could not compile `httparse` (build script) due to 1 previous error
+error: could not compile `libc` (build script) due to 1 previous error
+error: could not compile `parking_lot_core` (build script) due to 1 previous error
+error: could not compile `thiserror` (build script) due to 1 previous error
+error: could not compile `native-tls` (build script) due to 1 previous error
+error: could not compile `object` (build script) due to 1 previous error
+error: could not compile `ref-cast` (build script) due to 1 previous error
+error: could not compile `anyhow` (build script) due to 1 previous error
+error: could not compile `schemars` (build script) due to 1 previous error
+error: could not compile `getrandom` (build script) due to 1 previous error
+error: could not compile `getrandom` (build script) due to 1 previous error
+error: could not compile `openssl` (build script) due to 1 previous error
+error: could not compile `thiserror` (build script) due to 1 previous error
+error: could not compile `zerocopy` (build script) due to 1 previous error
+error: could not compile `rustix` (build script) due to 1 previous error
+error: command `/nix/store/f8rxcxfwk1qhazprqnfji401x08xp9dr-cargo-1.95.0/bin/cargo test --no-run --message-format json-render-diagnostics --profile release --target aarch64-unknown-linux-gnu --offline` exited with code 101</pre>
