@@ -1,12 +1,12 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport staging-26.05] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
-Date: Wed, 24 Jun 2026 11:30:04 +0000
-Message-ID: <521158.rc3466717819@nixpkgs.nixlore.dev>
-In-Reply-To: <521158.patch.4248c5fd7a9c@nixpkgs.nixlore.dev>
-References: <521158@nixpkgs.nixlore.dev> <521158.patch.4248c5fd7a9c@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 11:32:12 +0000
+Message-ID: <521158.rc3466730331@nixpkgs.nixlore.dev>
+In-Reply-To: <521158.rc3466717819@nixpkgs.nixlore.dev>
+References: <521158@nixpkgs.nixlore.dev> <521158.rc3466717819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#discussion_r3466717819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#discussion_r3466730331
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # and even run if W^X is not enforced; it would fail dangerously.
 > +        objdump -p **/*.so | awk '
 
-This broke the static build, because there are not `.so` files in that case.
+Curiously this is not present on [`master`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libressl/default.nix) and [`nixpkgs-unstable`](https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/pkgs/by-name/li/libressl/default.nix).
