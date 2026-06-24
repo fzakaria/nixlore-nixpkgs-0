@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixos/mysql: fix default MySQL/Percona Server insecure authentication
 Date: Wed, 24 Jun 2026 15:34:16 +0000
-Message-ID: <534482.c4790973347@nixpkgs.nixlore.dev>
-In-Reply-To: <534482@nixpkgs.nixlore.dev>
-References: <534482@nixpkgs.nixlore.dev>
+Message-ID: <534484.c4790973474@nixpkgs.nixlore.dev>
+In-Reply-To: <534484@nixpkgs.nixlore.dev>
+References: <534484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534482#issuecomment-4790973347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534484#issuecomment-4790973474
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
