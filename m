@@ -1,17 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lixPackageSets.latest.lix
-Date: Wed, 24 Jun 2026 06:02:22 +0000
-Message-ID: <534713.c4786348160@nixpkgs.nixlore.dev>
-In-Reply-To: <534713@nixpkgs.nixlore.dev>
-References: <534713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Wed, 24 Jun 2026 06:03:51 +0000
+Message-ID: <534821.c4786355614@nixpkgs.nixlore.dev>
+In-Reply-To: <534821@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534713#issuecomment-4786348160
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-4786355614
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just the newly added "performance patch" that caused the breakage; the src override is superflous. See above PR for a "clean" workaround.
+> you should file an issue asking for them to create a LICENSE
 
-I added that override so it doesn't break when 8.21.0 gets merged, but fair enough
+https://github.com/Indra55/bezel/issues/2
