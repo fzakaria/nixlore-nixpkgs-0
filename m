@@ -1,33 +1,47 @@
-From: "gitmpr" <89863774+gitmpr@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] neovim-remote: fix --version by replacing pkg_resources with importlib.metadata
-Date: Wed, 24 Jun 2026 20:56:28 +0000
-Message-ID: <535073.patch.1dc6a05f19df@nixpkgs.nixlore.dev>
-In-Reply-To: <535073@nixpkgs.nixlore.dev>
-References: <535073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] rns,lxmf: simplfify
+Date: Wed, 24 Jun 2026 20:57:36 +0000
+Message-ID: <535074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535073/commits/1dc6a05f19df6fdddc5e8515c91e8c943044a90b
-X-GitHub-Login: gitmpr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535074
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neovim-remote/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Things done
 
-diff --git a/pkgs/by-name/ne/neovim-remote/package.nix b/pkgs/by-name/ne/neovim-remote/package.nix
-index b59e027d1c6c..da9599188336 100644
---- a/pkgs/by-name/ne/neovim-remote/package.nix
-+++ b/pkgs/by-name/ne/neovim-remote/package.nix
-@@ -25,6 +25,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       url = "https://github.com/mhinz/neovim-remote/commit/56d2a4097f4b639a16902390d9bdd8d1350f948c.patch";
-       hash = "sha256-/PjE+9yfHtOUEp3xBaobzRM8Eo2wqOhnF1Es7SIdxvM=";
-     })
-+    # Fix nvr --version: replace deprecated pkg_resources with importlib.metadata
-+    # (stdlib since Python 3.8). setuptools was correctly kept in build-system
-+    # only; this avoids adding it as a spurious runtime dependency.
-+    ./use-importlib-metadata.patch
-   ];
- 
-   build-system = with python3.pkgs; [ setuptools ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535074
+base-commit: 2ca2b09ef294aae2f3935a568b9a228bfd5ac05f
