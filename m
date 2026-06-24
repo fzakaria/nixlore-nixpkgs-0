@@ -1,15 +1,25 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Cosmic stable 1.1.0
-Date: Wed, 24 Jun 2026 06:36:49 +0000
-Message-ID: <534794.c4786554135@nixpkgs.nixlore.dev>
-In-Reply-To: <534794@nixpkgs.nixlore.dev>
-References: <534794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
+Date: Wed, 24 Jun 2026 06:37:25 +0000
+Message-ID: <534694.rc3465036285@nixpkgs.nixlore.dev>
+In-Reply-To: <534694.rc3463486180@nixpkgs.nixlore.dev>
+References: <534694@nixpkgs.nixlore.dev> <534694.rc3463486180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534794#issuecomment-4786554135
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#discussion_r3465036285
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this! The diff looks good. Waiting for the builds to finish for further review.
+> diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+> @@ -53,7 +47,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
+>    ];
+>  
+> -  env.ORCA = "orca"; # get orca from $PATH
+> +  postPatch = ''
+> +    substituteInPlace data/start-cosmic \
+> +      --replace-fail '/usr/bin/cosmic-session' "${placeholder "out"}/bin/cosmic-session" \
+
+No idea. Will fix this, thanks for pointing it out
