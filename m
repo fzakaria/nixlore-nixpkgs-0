@@ -1,13 +1,13 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromium: avoid references to original version
-Date: Wed, 24 Jun 2026 14:20:34 +0000
-Message-ID: <518279.rc3467800526@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 14:26:07 +0000
+Message-ID: <518279.rc3467841715@nixpkgs.nixlore.dev>
 In-Reply-To: <518279.rc3465742787@nixpkgs.nixlore.dev>
 References: <518279@nixpkgs.nixlore.dev> <518279.rc3465742787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518279#discussion_r3467800526
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518279#discussion_r3467841715
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      for f in '${chromium.browser}'/share/*; do
 > +      for f in '${chromiumWV}'/share/*; do # hello emacs */
 
-Yup, this regressed with the force-push. @Princemachiavelli resolved the merge conflict incorrectly while rebasing.
+Weird I thought I did keep it. I'll fix it in a minute.
