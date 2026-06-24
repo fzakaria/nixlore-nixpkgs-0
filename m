@@ -1,15 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: COSMIC - Handle polkit upgrade from 126 -> 127
-Date: Wed, 24 Jun 2026 04:55:07 +0000
-Message-ID: <508829.closed.1782276907@nixpkgs.nixlore.dev>
-In-Reply-To: <508829@nixpkgs.nixlore.dev>
-References: <508829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
+Date: Wed, 24 Jun 2026 12:03:38 +0000
+Message-ID: <509002.c4789079210@nixpkgs.nixlore.dev>
+In-Reply-To: <509002@nixpkgs.nixlore.dev>
+References: <509002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508829
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-4789079210
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> patch 0007 allows you to use the legacy warp behaviour with env var `GLFW_USE_LEGACY_CURSOR_WARP` if required on buggy compositors. it should fallback to legacy warp stuff anyway if unsupported by the compositor
+
+Sorry, but I’m not sure what you mean by “patch 0007”. (Maybe it’s been too long and I’ve lost some context.)
