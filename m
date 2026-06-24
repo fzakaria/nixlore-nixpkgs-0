@@ -1,15 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.pbrt:_2.?= =?utf-8?q?4_=E2=86=92_4.1?=
-Date: Wed, 24 Jun 2026 14:07:18 +0000
-Message-ID: <534956.merged.1782310038@nixpkgs.nixlore.dev>
-In-Reply-To: <534956@nixpkgs.nixlore.dev>
-References: <534956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] umami: use finalAttrs pattern on prisma override
+Date: Wed, 24 Jun 2026 14:07:32 +0000
+Message-ID: <534960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534956
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534960
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5c85a85f9b967e527507ef46aeadcf2d65e1002b.
+Bot-based backport to `release-26.05`, triggered by a label in #511724.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534960
+base-commit: 5c85a85f9b967e527507ef46aeadcf2d65e1002b
