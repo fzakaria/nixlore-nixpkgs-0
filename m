@@ -1,40 +1,21 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.mlflow: 3.12.0 -> 3.14.0
-Date: Wed, 24 Jun 2026 17:12:30 +0000
-Message-ID: <532943.c4791827842@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 18:13:21 +0000
+Message-ID: <532943.r4564792285@nixpkgs.nixlore.dev>
 In-Reply-To: <532943@nixpkgs.nixlore.dev>
 References: <532943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532943#issuecomment-4791827842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532943#pullrequestreview-4564792285
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think this is the wrong approach to handle failing tests. Setting an environment variable can mask future problems. Our usual way is to disable the affected tests, file an upstream bug, and add it as a comment before the disabled tests.
 
-Command: `nixpkgs-review pr 532943`
-Commit: `2ae1d4f6658e544c21e0a9804e5edc623b1658a1`
+For mmengine, disable `tests/test_visualizer/test_vis_backend.py::TestMLflowVisBackend`  and reference  https://github.com/open-mmlab/mmengine/issues/1687
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 14 packages built:
-
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python313Packages.torchtune
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
+For torchtune, disable `tests/torchtune/training/test_metric_logging.py::TestMLFlowLogger` with a note pointing here. torchtune is no longer being developed.
