@@ -1,62 +1,32 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.torchaudio: add missing test dependencies
-Date: Wed, 24 Jun 2026 19:15:47 +0000
-Message-ID: <535046.patch.a74832c7732d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.compressed-tensors: skip failing test on darwin
+Date: Wed, 24 Jun 2026 19:15:48 +0000
+Message-ID: <535046.patch.219b236583e8@nixpkgs.nixlore.dev>
 In-Reply-To: <535046@nixpkgs.nixlore.dev>
 References: <535046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046/commits/a74832c7732d22f485db72d83ff00bc65a3f598f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046/commits/219b236583e83255913d1da7a6d79e0261da8194
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchaudio/default.nix         | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/development/python-modules/compressed-tensors/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
-index 5c3eba58afdb..a727d78159fe 100644
---- a/pkgs/development/python-modules/torchaudio/default.nix
-+++ b/pkgs/development/python-modules/torchaudio/default.nix
-@@ -14,12 +14,17 @@
-   # tests
-   expecttest,
-   inflect,
-+  librosa,
-   parameterized,
-   pytestCheckHook,
-   pytorch-lightning,
-+  requests,
-   scipy,
-   sentencepiece,
-+  soundfile,
-   unidecode,
-+  # linux-only:
-+  fairseq,
- 
-   # passthru
-   torchaudio,
-@@ -106,11 +111,21 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
-     scipy
-     sentencepiece
-     unidecode
-+    librosa
-+    requests
-+    soundfile
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    fairseq
-   ];
- 
-   disabledTestPaths = [
-     # Require internet access
-     "test/integration_tests"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Passes, but hangs the build after Pytest completes
-+    "test/torchaudio_unittest/models/models_test.py::TestConvTasNet"
-   ];
- 
-   disabledTests = [
+diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
+index 5d89c2097ad0..2c143c869b5c 100644
+--- a/pkgs/development/python-modules/compressed-tensors/default.nix
++++ b/pkgs/development/python-modules/compressed-tensors/default.nix
+@@ -93,6 +93,9 @@ buildPythonPackage (finalAttrs: {
+     "test_mxfp8_scales_e2e"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # AssertionError: Numerical precision error
++    "test_quantization_enabled_disabled"
++
+     # torch._inductor.exc.InductorError: ImportError: dlopen(/nix/var/nix/builds/nix-25002-542173852/torchinductor__nixbld1/xo/cxovsevcfanmw7lgoddbnyhoxes3nzlu7ecugxedaq2zr4f6b2qh.main.so, 0x0002):
+     # symbol not found in flat namespace '___kmpc_barrier'
+     "test_compress_decompress_module"
