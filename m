@@ -1,25 +1,27 @@
-From: "VarNepvius" <VarNepvius@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oxygenfonts: Include missing Oxygen Sans font files and migrate to installFonts
-Date: Wed, 24 Jun 2026 09:22:15 +0000
-Message-ID: <512963.rc3465969599@nixpkgs.nixlore.dev>
-In-Reply-To: <512963.rc3465930156@nixpkgs.nixlore.dev>
-References: <512963@nixpkgs.nixlore.dev> <512963.rc3465930156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
+Date: Wed, 24 Jun 2026 14:17:35 +0000
+Message-ID: <512771.rc3467779631@nixpkgs.nixlore.dev>
+In-Reply-To: <512771.rc3465590382@nixpkgs.nixlore.dev>
+References: <512771@nixpkgs.nixlore.dev> <512771.rc3465590382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#discussion_r3465969599
-X-GitHub-Login: VarNepvius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#discussion_r3467779631
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ox/oxygenfonts/package.nix b/pkgs/by-name/ox/oxygenfonts/package.nix
-> @@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation {
->      runHook preInstall
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -580,6 +580,50 @@ def stop_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
+> [...]
 >  
->      mkdir -p $out/share/fonts/truetype
-> -    cp */Oxygen-Sans.ttf */Oxygen-Sans-Bold.ttf */OxygenMono-Regular.ttf $out/share/fonts/truetype
-> +    cp OxygenSans-version-0.4/*/Oxygen-Sans*.ttf */OxygenMono-Regular.ttf $out/share/fonts/truetype
+> +    def get_tty_text(self, tty: str) -> str:
+> +        """
+> +        Get the output printed to a given TTY.
+> +
+> +        Reads `/dev/tty*` and `/dev/vcs*`, which for interactive test runs are
+> +        available using the QEMU test driver only. For the nspawn test driver,
+> +        it works in both interactive and non-interactive settings.
 
-No, this would either produce unexpected results or break the build entirely. The `version-0.4` and `version-0.2` directories contain TTF files of the same name (`Oxygen-Sans.ttf` and `Oxygen-Sans-Bold.ttf`) but different version. So they would conflict.
-
-So we only want the files from the `OxygenSans-version-0.4` directory, not `OxygenSans-version-0.2`.
+apologies for my sloppiness there. i've reworded this now.
