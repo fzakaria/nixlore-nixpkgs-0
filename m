@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openblas
-Date: Wed, 24 Jun 2026 15:34:59 +0000
-Message-ID: <534670.c4790979930@nixpkgs.nixlore.dev>
-In-Reply-To: <534670@nixpkgs.nixlore.dev>
-References: <534670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reframe: 1.17.1 -> 1.18.0
+Date: Wed, 24 Jun 2026 15:35:45 +0000
+Message-ID: <534916.r4563670602@nixpkgs.nixlore.dev>
+In-Reply-To: <534916@nixpkgs.nixlore.dev>
+References: <534916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534670#issuecomment-4790979930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534916#pullrequestreview-4563670602
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/openblas-i686-linux-hangs-in-checkphase-on-zblat3/78487/6
+Reviewed-by: bitbloxhub <bitbloxhub@users.noreply.github.com>
