@@ -1,35 +1,21 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "n0099" <n0099@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
-Date: Wed, 24 Jun 2026 05:22:44 +0000
-Message-ID: <533819.c4786148657@nixpkgs.nixlore.dev>
-In-Reply-To: <533819@nixpkgs.nixlore.dev>
-References: <533819@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.scipy
+Date: Wed, 24 Jun 2026 05:29:11 +0000
+Message-ID: <533557.c4786179858@nixpkgs.nixlore.dev>
+In-Reply-To: <533557@nixpkgs.nixlore.dev>
+References: <533557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533819#issuecomment-4786148657
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533557#issuecomment-4786179858
+X-GitHub-Login: n0099
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> What is skylake?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`gcc.m{arch,tune} = "skylake";`
 
-Command: `nixpkgs-review pr 533819`
-Commit: `cab174ff5dcf9583ffb00481364a332603ad299e`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- snipaste
-
----
-
-Error logs: `x86_64-linux`
-
-snipaste
-<pre>cp: missing file operand
-Try &#x27;cp --help&#x27; for more information.</pre>
+https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html#index-march-13
+> - ‘skylake’
+> Intel Skylake CPU with 64-bit extensions, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES and SGX instruction set support.
