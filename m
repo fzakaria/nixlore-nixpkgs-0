@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sacloud_sakuracloud: 2.35.1 -> 2.36.0
-Date: Wed, 24 Jun 2026 23:03:18 +0000
-Message-ID: <535080.merged.1782342198@nixpkgs.nixlore.dev>
-In-Reply-To: <535080@nixpkgs.nixlore.dev>
-References: <535080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fbida: 2.14->2.15
+Date: Wed, 24 Jun 2026 23:05:07 +0000
+Message-ID: <535098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535080
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83bb8d2ae274b38a9ad9fa1c4425008f7ec3ca52.
+Bot-based backport to `release-26.05`, triggered by a label in #530373.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535098
+base-commit: ff3a0173cad4dfb84b3735fc6be9922da4699ca1
