@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] mariadb: 10.6.27, 10.11.18, 11.4.12, 11.8.8
-Date: Wed, 24 Jun 2026 11:10:17 +0000
-Message-ID: <534684.merged.1782299417@nixpkgs.nixlore.dev>
-In-Reply-To: <534684@nixpkgs.nixlore.dev>
-References: <534684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: fix build on Darwin
+Date: Wed, 24 Jun 2026 11:10:23 +0000
+Message-ID: <534897.c4788600847@nixpkgs.nixlore.dev>
+In-Reply-To: <534897@nixpkgs.nixlore.dev>
+References: <534897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534684
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534897#issuecomment-4788600847
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 20cb2ad1fa2b5353784054cfba1b3420e78363a9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534897`
+Commit: `23cbb6daa6e96467f3c357f301225e72bb7abffe`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- seaweedfs
