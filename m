@@ -1,15 +1,24 @@
-From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] stoat-desktop: 1.3.0 -> 1.4.0
-Date: Wed, 24 Jun 2026 09:46:00 +0000
-Message-ID: <534885.c4787934154@nixpkgs.nixlore.dev>
-In-Reply-To: <534885@nixpkgs.nixlore.dev>
-References: <534885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-nixos-26.05] gram: 2.1.2 -> 2.2.0
+Date: Wed, 24 Jun 2026 09:46:46 +0000
+Message-ID: <534886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534885#issuecomment-4787934154
-X-GitHub-Login: v3rm1n0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534886
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #531689.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534886
+base-commit: cd4d5961b8bbb09b6e7a0ef8297d9cf0e312f678
