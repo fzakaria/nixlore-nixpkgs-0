@@ -1,18 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-compiler: 6.3.2 -> 6.4.0
-Date: Wed, 24 Jun 2026 10:09:21 +0000
-Message-ID: <534002.r4561172781@nixpkgs.nixlore.dev>
-In-Reply-To: <534002@nixpkgs.nixlore.dev>
-References: <534002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
+Date: Wed, 24 Jun 2026 10:12:14 +0000
+Message-ID: <534051.c4788158523@nixpkgs.nixlore.dev>
+In-Reply-To: <534051@nixpkgs.nixlore.dev>
+References: <534051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534002#pullrequestreview-4561172781
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4788158523
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 582 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+To disable bin-annot you can do `(env (_ (bin_annot false)))` in the top level `dune` file. 
+
+However this will mean that editor support from consumers will not be able to jump to definition. Consumers like `ocaml-index`, `odoc` and likely `merlin` will break with the `.cmt/.cmti` files misisng. This is something to keep in mind.
+
+I would probably prefer if this was an opt-in option allowing people to disable cmt files from being installed in dune builds. (The compiler already installs its own I believe). That way most users who enjoy editor support aren't affected, and those who wish to have leaner closures have the option to configure it.
