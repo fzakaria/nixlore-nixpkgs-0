@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-auditable: 0.7.2 -> 0.7.5
-Date: Wed, 24 Jun 2026 16:42:38 +0000
-Message-ID: <522350.merged.1782319358@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 16:43:31 +0000
+Message-ID: <522350.c4791595002@nixpkgs.nixlore.dev>
 In-Reply-To: <522350@nixpkgs.nixlore.dev>
 References: <522350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522350#issuecomment-4791595002
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c2b01f3ec6876b9795a0b75e96ce50a975dec877.
+Successfully created backport PR for `staging-nixos-26.05`:
+- #535009
