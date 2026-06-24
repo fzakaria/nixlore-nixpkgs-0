@@ -1,43 +1,45 @@
-From: "gitmpr" <gitmpr@users.noreply.github.com>
+From: "gitmpr" <89863774+gitmpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim-remote: fix nvr --version by replacing pkg_resources with importlib.metadata
-Date: Wed, 24 Jun 2026 20:56:26 +0000
-Message-ID: <535073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim-remote: add patch to use importlib.metadata
+Date: Wed, 24 Jun 2026 20:56:27 +0000
+Message-ID: <535073.patch.d7666725fbe7@nixpkgs.nixlore.dev>
+In-Reply-To: <535073@nixpkgs.nixlore.dev>
+References: <535073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535073/commits/d7666725fbe73e30c573087c112e6c987f5341f6
 X-GitHub-Login: gitmpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
-
-`nvr --version` crashes with:
-
-```
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-
-`pkg_resources` (from `setuptools`) is imported only in `print_versions()`. Since `setuptools` is correctly listed under `build-system` and not `dependencies`, it is absent from the runtime closure.
-
-The prior fix for this (#80044, merged 2020) was lost when the package was later refactored to `pyproject = true` with the `build-system` / `dependencies` split.
-
-## Fix
-
-Replace the three `pkg_resources.require(pkg)[0].version` calls with `importlib.metadata.version(pkg)`. `importlib.metadata` is in the stdlib since Python 3.8 and is the PyPA-recommended replacement for this use of `pkg_resources`. No new runtime dependency is introduced.
-
-A local patch is used because `mhinz/neovim-remote` has had no upstream activity since May 2022.
-
-## Testing
-
-```
-$ nvr --version
-nvr 2.5.1
-pynvim 0.6.0
-psutil 6.1.1
-Python 3.13.x ...
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535073
-base-commit: 65761fc650c020b81b25936fbabe265b7a9184f5
+ .../use-importlib-metadata.patch              | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/ne/neovim-remote/use-importlib-metadata.patch
+
+diff --git a/pkgs/by-name/ne/neovim-remote/use-importlib-metadata.patch b/pkgs/by-name/ne/neovim-remote/use-importlib-metadata.patch
+new file mode 100644
+index 000000000000..dd197b1e8d34
+--- /dev/null
++++ b/pkgs/by-name/ne/neovim-remote/use-importlib-metadata.patch
+@@ -0,0 +1,20 @@
++Use importlib.metadata instead of pkg_resources for version queries.
++
++pkg_resources is a legacy setuptools API. importlib.metadata (stdlib since
++Python 3.8) is the correct replacement and requires no extra runtime dependency.
++
++--- a/nvr/nvr.py
+++++ b/nvr/nvr.py
++@@ -360,10 +360,10 @@
++
++
++ def print_versions():
++-    import pkg_resources
++-    print('nvr ' + pkg_resources.require("neovim-remote")[0].version)
++-    print('pynvim ' + pkg_resources.require('pynvim')[0].version)
++-    print('psutil ' + pkg_resources.require('psutil')[0].version)
+++    from importlib.metadata import version
+++    print('nvr ' + version("neovim-remote"))
+++    print('pynvim ' + version('pynvim'))
+++    print('psutil ' + version('psutil'))
++     print('Python ' + sys.version.split('\n')[0])
