@@ -1,23 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanoid: write config to standard location
-Date: Wed, 24 Jun 2026 08:46:22 +0000
-Message-ID: <534756.rc3465751520@nixpkgs.nixlore.dev>
-In-Reply-To: <534756.patch.8f0f15a2cd38@nixpkgs.nixlore.dev>
-References: <534756@nixpkgs.nixlore.dev> <534756.patch.8f0f15a2cd38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-workspace-wallpapers: support all platforms
+Date: Wed, 24 Jun 2026 08:46:49 +0000
+Message-ID: <534813.rc3465754214@nixpkgs.nixlore.dev>
+In-Reply-To: <534813.patch.e7420d4ab5b3@nixpkgs.nixlore.dev>
+References: <534813@nixpkgs.nixlore.dev> <534813.patch.e7420d4ab5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534756#discussion_r3465751520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534813#discussion_r3465754214
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
-> @@ -167,6 +167,8 @@ let
->      in
->      lib.generators.toINI { inherit mkKeyValue; } cfg.settings;
->  
-> +  etcConfigFile = "sanoid/sanoid.conf";
-> +
+> diff --git a/pkgs/kde/plasma/plasma-workspace-wallpapers/default.nix b/pkgs/kde/plasma/plasma-workspace-wallpapers/default.nix
+> @@ -1,9 +1,10 @@
+> [...]
+>    extra-cmake-modules,
+> +  lib,
+>  }:
+>  mkKdeDerivation {
+>    pname = "plasma-workspace-wallpapers";
+> -
+> +  meta.platforms = lib.platforms.all;
+>    extraBuildInputs = [ extra-cmake-modules ];
 
-I we only use this once, we don't need to put it on a variable.
+```suggestion
+  extraBuildInputs = [ extra-cmake-modules ];
+
+  meta.platforms = lib.platforms.all;
+```
