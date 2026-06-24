@@ -1,37 +1,27 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [Backport staging-26.05] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
-Date: Wed, 24 Jun 2026 11:29:25 +0000
-Message-ID: <521158.c4788750729@nixpkgs.nixlore.dev>
-In-Reply-To: <521158@nixpkgs.nixlore.dev>
-References: <521158@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 11:30:04 +0000
+Message-ID: <521158.rc3466717819@nixpkgs.nixlore.dev>
+In-Reply-To: <521158.patch.4248c5fd7a9c@nixpkgs.nixlore.dev>
+References: <521158@nixpkgs.nixlore.dev> <521158.patch.4248c5fd7a9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#issuecomment-4788750729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#discussion_r3466717819
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+> @@ -58,6 +61,22 @@ let
+> [...]
+>        doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
+>        preCheck = ''
+> +        # Bail if any shared object has executable stack enabled. This can
+> +        # happen when an object produced from an assmbly file in libcrypto is
+> +        # missing a .note.GNU-stack section. An executable stack is dangerous
+> +        # and unintentional, but without this check the derivation will build
+> +        # and even run if W^X is not enforced; it would fail dangerously.
+> +        objdump -p **/*.so | awk '
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
-
-Command: `nixpkgs-review pr 521158 --pkgs=pkgsStatic --package=libressl`
-Commit: [`4248c5fd7a9c28e2fd27a865686fe864fcded34d`](https://github.com/NixOS/nixpkgs/commit/4248c5fd7a9c28e2fd27a865686fe864fcded34d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4248c5fd7a9c28e2fd27a865686fe864fcded34d..pull/521158/head))
-Merge: [`3156c6f13f3d5c72332a0ae359baf0946cb10603`](https://github.com/NixOS/nixpkgs/commit/3156c6f13f3d5c72332a0ae359baf0946cb10603)
-
-Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/28095107006/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsStatic.libressl
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsStatic.libressl
+This broke the static build, because there are not `.so` files in that case.
