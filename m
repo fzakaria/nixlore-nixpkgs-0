@@ -1,84 +1,62 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.skorch: cleanup
-Date: Wed, 24 Jun 2026 19:15:46 +0000
-Message-ID: <535046.patch.589077b08ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.torchaudio: add missing test dependencies
+Date: Wed, 24 Jun 2026 19:15:47 +0000
+Message-ID: <535046.patch.a74832c7732d@nixpkgs.nixlore.dev>
 In-Reply-To: <535046@nixpkgs.nixlore.dev>
 References: <535046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046/commits/589077b08ac0139f013342a9ea3e044bdd0f5a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046/commits/a74832c7732d22f485db72d83ff00bc65a3f598f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/skorch/default.nix         | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../python-modules/torchaudio/default.nix         | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-index e3380eb8166e..82e9d14614f7 100644
---- a/pkgs/development/python-modules/skorch/default.nix
-+++ b/pkgs/development/python-modules/skorch/default.nix
-@@ -1,35 +1,40 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-   numpy,
-+  pandas,
-   scikit-learn,
-   scipy,
--  setuptools,
-   tabulate,
-   torch,
-   tqdm,
-+
-+  # tests
-   flaky,
--  llvmPackages,
-   openssl,
--  pandas,
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+index 5c3eba58afdb..a727d78159fe 100644
+--- a/pkgs/development/python-modules/torchaudio/default.nix
++++ b/pkgs/development/python-modules/torchaudio/default.nix
+@@ -14,12 +14,17 @@
+   # tests
+   expecttest,
+   inflect,
++  librosa,
+   parameterized,
    pytestCheckHook,
-   safetensors,
-   transformers,
- }:
+   pytorch-lightning,
++  requests,
+   scipy,
+   sentencepiece,
++  soundfile,
+   unidecode,
++  # linux-only:
++  fairseq,
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "skorch";
-   version = "1.4.0";
-   pyproject = true;
-+  __structuredAttrs = true;
+   # passthru
+   torchaudio,
+@@ -106,11 +111,21 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+     scipy
+     sentencepiece
+     unidecode
++    librosa
++    requests
++    soundfile
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    fairseq
+   ];
  
-   src = fetchFromGitHub {
-     owner = "skorch-dev";
-     repo = "skorch";
--    tag = "v${version}";
--    sha256 = "sha256-il3S5cfW47tKvMQGr/BfbEjMEMVzBF4gSrQhR1uKxks=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-il3S5cfW47tKvMQGr/BfbEjMEMVzBF4gSrQhR1uKxks=";
-   };
+   disabledTestPaths = [
+     # Require internet access
+     "test/integration_tests"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Passes, but hangs the build after Pytest completes
++    "test/torchaudio_unittest/models/models_test.py::TestConvTasNet"
+   ];
  
-   build-system = [ setuptools ];
-@@ -75,6 +80,7 @@ buildPythonPackage rec {
-     "skorch/tests/test_dataset.py"
-     "skorch/tests/test_hf.py"
-     "skorch/tests/llm/test_llm_classifier.py"
-+
-     # These tests fail when running in parallel for all platforms with:
-     # "RuntimeError: The server socket has failed to listen on any local
-     # network address because they use the same hardcoded port."
-@@ -91,4 +97,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+   disabledTests = [
