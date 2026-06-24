@@ -1,47 +1,49 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mealie: 3.19.2 -> 3.20.1
-Date: Wed, 24 Jun 2026 14:55:28 +0000
-Message-ID: <534972.patch.f6c043477022@nixpkgs.nixlore.dev>
-In-Reply-To: <534972@nixpkgs.nixlore.dev>
-References: <534972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: 4.6.0 -> 4.6.1
+Date: Wed, 24 Jun 2026 14:55:37 +0000
+Message-ID: <534973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534972/commits/f6c0434770226b5dc58092068c483e9751e0d0c8
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534973
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mealie-recipes/mealie/releases/tag/v3.20.1
----
- pkgs/by-name/me/mealie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.6.1
 
-diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-index ffcf70e2763f..73876dc5f337 100644
---- a/pkgs/by-name/me/mealie/package.nix
-+++ b/pkgs/by-name/me/mealie/package.nix
-@@ -19,12 +19,12 @@
- }:
- 
- let
--  version = "3.19.2";
-+  version = "3.20.1";
-   src = fetchFromGitHub {
-     owner = "mealie-recipes";
-     repo = "mealie";
-     tag = "v${version}";
--    hash = "sha256-OH48XiOoaIdVCl5tm22OaI5UKKlhj8b0uVsGlgsjx6I=";
-+    hash = "sha256-SkPbu0DUNyjo1ARjZX+BXq+3ehZqnrku9kPjwsTJfuM=";
-   };
- 
-   frontend = stdenv.mkDerivation {
-@@ -36,7 +36,7 @@ let
- 
-     yarnOfflineCache = fetchYarnDeps {
-       yarnLock = "${src}/frontend/yarn.lock";
--      hash = "sha256-q3dqJrzqEx0G3Q/EGhjVzBd6XTAn6cELfaqLJCD5kFs=";
-+      hash = "sha256-nhV93uRfKUa/G7ikJkd6l9IudgMk7PZ7ujZNnwIZ71k=";
-     };
- 
-     nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534973
+base-commit: 2fdc48c0410e89d3ac6a98523b211e1dca62a7e2
