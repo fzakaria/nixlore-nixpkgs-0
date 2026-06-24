@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] teams.matrix: reform
-Date: Wed, 24 Jun 2026 21:22:54 +0000
-Message-ID: <535079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers/matrix: add transcaffeine
+Date: Wed, 24 Jun 2026 21:22:55 +0000
+Message-ID: <535079.patch.9d6726fa7187@nixpkgs.nixlore.dev>
+In-Reply-To: <535079@nixpkgs.nixlore.dev>
+References: <535079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535079/commits/9d6726fa718751c361f8c3cf8595a5bbd38dab02
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534979.
+She's been tirelessly keeping Synapse up-to-date and also worked quite a
+lot on the Element packages, so having her officially part of this makes
+sense. I confirmed with her in private that she's interested.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a646a39bb326a34f3b5123392daed4efe0cd72af)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535079
-base-commit: c40cbbb636b1edd6c8bccb4813e059d90422c8d6
+ maintainers/team-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 87d0899a2fb4..f5b91b12235a 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -511,6 +511,7 @@ with lib.maintainers;
+       dandellion
+       nickcao
+       teutat3s
++      transcaffeine
+     ];
+     scope = "Maintain the ecosystem around Matrix, a decentralized messenger.";
+     shortName = "Matrix";
