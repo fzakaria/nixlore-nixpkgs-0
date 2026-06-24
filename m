@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "karpfediem" <karpfediem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "curl: backport performance patch"
-Date: Wed, 24 Jun 2026 06:40:45 +0000
-Message-ID: <534765.c4786582810@nixpkgs.nixlore.dev>
-In-Reply-To: <534765@nixpkgs.nixlore.dev>
-References: <534765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mgmt: 1.0.2 -> 1.1.0
+Date: Wed, 24 Jun 2026 06:41:07 +0000
+Message-ID: <534798.r4559702431@nixpkgs.nixlore.dev>
+In-Reply-To: <534798@nixpkgs.nixlore.dev>
+References: <534798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534765#issuecomment-4786582810
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534798#pullrequestreview-4559702431
+X-GitHub-Login: karpfediem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds like pretty short-term workaround, as we'll surely be in the same boat after the next curl release, right?
+Approved.
+
+Reviewed-by: karpfediem <karpfediem@users.noreply.github.com>
