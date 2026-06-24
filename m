@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-cli: 1.0.8 -> 1.0.9
-Date: Wed, 24 Jun 2026 21:09:52 +0000
-Message-ID: <535054.merged.1782335392@nixpkgs.nixlore.dev>
-In-Reply-To: <535054@nixpkgs.nixlore.dev>
-References: <535054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarsolver: 2.7 -> 2.8
+Date: Wed, 24 Jun 2026 21:11:19 +0000
+Message-ID: <535051.r4566022754@nixpkgs.nixlore.dev>
+In-Reply-To: <535051@nixpkgs.nixlore.dev>
+References: <535051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535051#pullrequestreview-4566022754
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27bf2edc037cc57a7aef5ba067b3996d45d7d464.
+Approved.
+
+tested solving in kstars
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: returntoreality <returntoreality@users.noreply.github.com>
