@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: fix build on Darwin
-Date: Wed, 24 Jun 2026 11:10:23 +0000
-Message-ID: <534897.c4788600847@nixpkgs.nixlore.dev>
-In-Reply-To: <534897@nixpkgs.nixlore.dev>
-References: <534897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] spire: 1.14.6 -> 1.15.1
+Date: Wed, 24 Jun 2026 11:11:00 +0000
+Message-ID: <534895.merged.1782299460@nixpkgs.nixlore.dev>
+In-Reply-To: <534895@nixpkgs.nixlore.dev>
+References: <534895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534897#issuecomment-4788600847
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534895
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534897`
-Commit: `23cbb6daa6e96467f3c357f301225e72bb7abffe`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- seaweedfs
+Merged into release-26.05 as e9466bdf6aea8c51521bc1241f2a4a499ba7a23f.
