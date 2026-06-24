@@ -1,15 +1,17 @@
-From: "henrikolsson" <henrikolsson@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove henrikolsson
-Date: Wed, 24 Jun 2026 13:32:57 +0000
-Message-ID: <533717.c4789827914@nixpkgs.nixlore.dev>
-In-Reply-To: <533717@nixpkgs.nixlore.dev>
-References: <533717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: fix warning for tablePrefix on non-mysql databases
+Date: Wed, 24 Jun 2026 13:33:06 +0000
+Message-ID: <533640.c4789829217@nixpkgs.nixlore.dev>
+In-Reply-To: <533640@nixpkgs.nixlore.dev>
+References: <533640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533717#issuecomment-4789827914
-X-GitHub-Login: henrikolsson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533640#issuecomment-4789829217
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, apologies for being absent. I would like to get involved again in maintaining packages.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7123
