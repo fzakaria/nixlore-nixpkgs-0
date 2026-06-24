@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: 2026.7.1 -> 2026.7.2
-Date: Mon, 22 Jun 2026 03:17:53 +0000
-Message-ID: <530021.c4764396503@nixpkgs.nixlore.dev>
-In-Reply-To: <530021@nixpkgs.nixlore.dev>
-References: <530021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] beamPackages.elixir_1_20: 1.20.0 -> 1.20.1
+Date: Wed, 24 Jun 2026 13:39:10 +0000
+Message-ID: <530044.closed.1782308350@nixpkgs.nixlore.dev>
+In-Reply-To: <530044@nixpkgs.nixlore.dev>
+References: <530044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530021#issuecomment-4764396503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530044
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534114
+Closed without merging.
