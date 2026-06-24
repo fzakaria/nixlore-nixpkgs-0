@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snakemake: 9.22.0 -> 9.23.1
-Date: Wed, 24 Jun 2026 14:20:00 +0000
-Message-ID: <531889.merged.1782310800@nixpkgs.nixlore.dev>
-In-Reply-To: <531889@nixpkgs.nixlore.dev>
-References: <531889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xray: switch to use v2ray-rules-dat
+Date: Wed, 24 Jun 2026 14:35:55 +0000
+Message-ID: <531601.c4790398586@nixpkgs.nixlore.dev>
+In-Reply-To: <531601@nixpkgs.nixlore.dev>
+References: <531601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531889
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531601#issuecomment-4790398586
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e31d593529a4d472e4e64a3d62c33f160f43de39.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3121
