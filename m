@@ -1,15 +1,29 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: fix warning for tablePrefix on non-mysql databases
-Date: Wed, 24 Jun 2026 21:29:36 +0000
-Message-ID: <533640.c4793833499@nixpkgs.nixlore.dev>
-In-Reply-To: <533640@nixpkgs.nixlore.dev>
-References: <533640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
+Date: Wed, 24 Jun 2026 21:29:43 +0000
+Message-ID: <533770.rc3470437622@nixpkgs.nixlore.dev>
+In-Reply-To: <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
+References: <533770@nixpkgs.nixlore.dev> <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533640#issuecomment-4793833499
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3470437622
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -372,10 +372,104 @@ rec {
+> [...]
+> +      strict = derivationStrict drvAttrs;
+> +      commonAttrs =
+> +        drvAttrs
+> +        // (
+> +          if !drvAttrs ? outputs || outputs == defaultOutputs then
+> +            {
+> +              out = mkOutput "out";
+> +            }
+
+I think we can do better here: when there’s only one output, `commonAttrs` and `mkOutput "out"` should be functionally equivalent. We could set `outputSpecified` in `commonAttrs`, or just leave it out.
+
+Though the caveat is using `overrideAttrs` to add a new default output to a single‐output package…
