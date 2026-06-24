@@ -1,19 +1,27 @@
-From: "bokicoder" <bokicoder@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/xdg/autostart: actually disable generation of autostart units"
-Date: Wed, 24 Jun 2026 06:15:51 +0000
-Message-ID: <533416.c4786422930@nixpkgs.nixlore.dev>
-In-Reply-To: <533416@nixpkgs.nixlore.dev>
-References: <533416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jsoncpp: 1.9.7 -> 1.9.8, adopt
+Date: Wed, 24 Jun 2026 06:23:33 +0000
+Message-ID: <533317.rc3464969814@nixpkgs.nixlore.dev>
+In-Reply-To: <533317.patch.1ec1e0a7213f@nixpkgs.nixlore.dev>
+References: <533317@nixpkgs.nixlore.dev> <533317.patch.1ec1e0a7213f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533416#issuecomment-4786422930
-X-GitHub-Login: bokicoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533317#discussion_r3464969814
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please read the commit message of the commit you're reverting:
-> 
-> [65116f9](https://github.com/NixOS/nixpkgs/commit/65116f97fcc597187930ee04acc296a747f632d3)
+> diff --git a/pkgs/by-name/js/jsoncpp/package.nix b/pkgs/by-name/js/jsoncpp/package.nix
+> @@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    meta = {
+>      homepage = "https://github.com/open-source-parsers/jsoncpp";
+>      description = "C++ library for interacting with JSON";
 
-`systemd-xdg-autostart-generator` is just one standard implementation of the XDG Autostart specification, not the only one. Desktop environments ship with their own implementations, and `dex` is another alternative. Given that, why would disabling systemd-xdg-autostart-generator equate to fully disabling XDG Autostart functionality?
+We could also add a changelog while we're at it:
+
+
+```suggestion
+    description = "C++ library for interacting with JSON";
+    changelog = "https://github.com/open-source-parsers/jsoncpp/releases/tag/${finalAttrs.src.tag}";
+```
