@@ -1,51 +1,50 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ty: 0.0.52 -> 0.0.53
-Date: Wed, 24 Jun 2026 14:04:50 +0000
-Message-ID: <534959.patch.ae557015a9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <534959@nixpkgs.nixlore.dev>
-References: <534959@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.melange:_6.0.1_=E2=86=92_7.0.0?=
+Date: Wed, 24 Jun 2026 14:05:21 +0000
+Message-ID: <534809.c4790116293@nixpkgs.nixlore.dev>
+In-Reply-To: <534809@nixpkgs.nixlore.dev>
+References: <534809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534959/commits/ae557015a9ccf0ceb4ae8b486490c3c850baa797
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534809#issuecomment-4790116293
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.53
-Diff: https://github.com/astral-sh/ty/compare/0.0.52...0.0.53
----
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 48a4dbae05f2..ca6f502ade0f 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.52";
-+  version = "0.0.53";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-p9fTzQ4DYvnwrtLdpSTekBV4ZbR1KETR8dfsbp8CDpo=";
-+    hash = "sha256-0msHGoPm2b7OX0Lax/yr2Uism1RxsH4DxhxlQP/aFpU=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-NUIdYOeyRsR/ZQueEXshYdWTnSeQiRjZRRi2ag8Dm48=";
-+  cargoHash = "sha256-DapI+Wv4KNlbGUCRIiAybyKNYipRIFd5O2fYy9Uatjg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 534809`
+Commit: [`2ce1578804eecf27a1492edad47cd0e7a17cede3`](https://github.com/NixOS/nixpkgs/commit/2ce1578804eecf27a1492edad47cd0e7a17cede3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ce1578804eecf27a1492edad47cd0e7a17cede3..pull/534809/head))
+Merge: [`513da01e0073164f2ba88cbb0091e6a041af9ed4`](https://github.com/NixOS/nixpkgs/commit/513da01e0073164f2ba88cbb0091e6a041af9ed4)
+
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/28104037967/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ocamlPackages.melange (ocamlPackages_latest.melange)
+- ocamlPackages.melange-json (ocamlPackages_latest.melange-json)
+- ocamlPackages.reason-react (ocamlPackages_latest.reason-react)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ocamlPackages.melange (ocamlPackages_latest.melange)
+- ocamlPackages.melange-json (ocamlPackages_latest.melange-json)
+- ocamlPackages.reason-react (ocamlPackages_latest.reason-react)
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- ocamlPackages.melange (ocamlPackages_latest.melange)
+- ocamlPackages.melange-json (ocamlPackages_latest.melange-json)
+- ocamlPackages.reason-react (ocamlPackages_latest.reason-react)
