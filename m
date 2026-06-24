@@ -1,48 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinchflat: correct esbuild symlink name on Darwin
-Date: Wed, 24 Jun 2026 16:29:07 +0000
-Message-ID: <534989.c4791484297@nixpkgs.nixlore.dev>
-In-Reply-To: <534989@nixpkgs.nixlore.dev>
-References: <534989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config: make `allowBroken` actully allow everything marked as broken
+Date: Wed, 24 Jun 2026 16:29:47 +0000
+Message-ID: <534854.rc3468685944@nixpkgs.nixlore.dev>
+In-Reply-To: <534854.patch.6aad55b3778d@nixpkgs.nixlore.dev>
+References: <534854@nixpkgs.nixlore.dev> <534854.patch.6aad55b3778d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534989#issuecomment-4791484297
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534854#discussion_r3468685944
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
+> @@ -118,16 +118,12 @@ rec {
+> [...]
+> -          allowBroken = config.allowBroken || builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
+> -
+>            allowBrokenPredicate =
+>              lib.warnIf (lib.oldestSupportedReleaseIsAtLeast 2605)
+>                "config.allowBrokenPredicate is deprecated, use config.problems.handlers.myPackage.broken = \"warn\" for individual packages instead."
+>                config.allowBrokenPredicate;
+>          in
+> -        if allowBroken then
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
-
-Command: `nixpkgs-review pr 534989`
-Commit: [`4da9ae33dad696d4fe16b2a68fd21aecae09df09`](https://github.com/NixOS/nixpkgs/commit/4da9ae33dad696d4fe16b2a68fd21aecae09df09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4da9ae33dad696d4fe16b2a68fd21aecae09df09..pull/534989/head))
-Merge: [`ae0ded9b91973031ed9bbf580ec3f3675f37e810`](https://github.com/NixOS/nixpkgs/commit/ae0ded9b91973031ed9bbf580ec3f3675f37e810)
-
-Triggered by @cohei (3477497)
-Logs: https://github.com/cohei/nixpkgs-review-gha/actions/runs/28112270781/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- pinchflat
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- pinchflat
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- pinchflat
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- pinchflat
+This was on purpose to allow not checking for brokenness when allowBroken is true. Is there a way to get this back?
