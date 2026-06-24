@@ -1,30 +1,15 @@
-From: "Casper E A C Clemence" <maninalift@gmail.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add expat to tagetPkgs, making it available to the VST plugin
-Date: Wed, 24 Jun 2026 09:15:32 +0000
-Message-ID: <534871.patch.789e89a3d5a8@nixpkgs.nixlore.dev>
-In-Reply-To: <534871@nixpkgs.nixlore.dev>
-References: <534871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bluesky-pds: 0.4.5001 -> 0.4.5006
+Date: Wed, 24 Jun 2026 09:15:41 +0000
+Message-ID: <534865.merged.1782292541@nixpkgs.nixlore.dev>
+In-Reply-To: <534865@nixpkgs.nixlore.dev>
+References: <534865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534871/commits/789e89a3d5a81bbce4086ead80cb4a0259736a2e
-X-GitHub-Login: maninalift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534865
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decent-sampler/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/de/decent-sampler/package.nix b/pkgs/by-name/de/decent-sampler/package.nix
-index 7026c890da24..ece7110d3c58 100644
---- a/pkgs/by-name/de/decent-sampler/package.nix
-+++ b/pkgs/by-name/de/decent-sampler/package.nix
-@@ -81,6 +81,7 @@ buildFHSEnv {
-     freetype
-     nghttp2
-     libx11
-+    expat
-   ];
- 
-   runScript = "decent-sampler";
+Merged into release-26.05 as 883f564b6122a2fa580e5bc0c8d98c67c19f4acd.
