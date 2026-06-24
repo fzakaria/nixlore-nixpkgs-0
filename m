@@ -1,15 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qui: configure via environment variables
-Date: Wed, 24 Jun 2026 03:43:59 +0000
-Message-ID: <533995.c4785673588@nixpkgs.nixlore.dev>
-In-Reply-To: <533995@nixpkgs.nixlore.dev>
-References: <533995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
+Date: Wed, 24 Jun 2026 08:36:25 +0000
+Message-ID: <534051.c4787396732@nixpkgs.nixlore.dev>
+In-Reply-To: <534051@nixpkgs.nixlore.dev>
+References: <534051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533995#issuecomment-4785673588
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4787396732
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed the review changes. I dropped `dataDir` completely (agreed that it's vestigial from #525437). I left my reasoning for keeping the `sessionSecretFile` and `generate-config` as-is in the inline comments. But I'm happy to change those too if preferred.
+If you are removing files from dune's install layout be sure to remove them from the `dune-package` files or else downstream `(package foo)` deps will not work correctly. (We could probably add a test for this somewhere).
