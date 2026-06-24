@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sirius: remove cudaPackages.cudatoolkit
-Date: Wed, 24 Jun 2026 06:26:15 +0000
-Message-ID: <534828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sirius: remove cudaPackages.cudatoolkit
+Date: Wed, 24 Jun 2026 06:26:16 +0000
+Message-ID: <534828.patch.ff38cf202139@nixpkgs.nixlore.dev>
+In-Reply-To: <534828@nixpkgs.nixlore.dev>
+References: <534828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534828/commits/ff38cf20213982cb3db44c70f98998dd53733511
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Link: https://github.com/NixOS/nixpkgs/issues/232501
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534828
-base-commit: 66271738346fb9a3ffaa6d9594b002da8204ae43
+ pkgs/by-name/si/sirius/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+index 3d38dd8b071b..aeeafcfa9b02 100644
+--- a/pkgs/by-name/si/sirius/package.nix
++++ b/pkgs/by-name/si/sirius/package.nix
+@@ -100,7 +100,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (gpuBackend == "cuda") [
+     cudaPackages.cuda_cudart
+     cudaPackages.cuda_profiler_api
+-    cudaPackages.cudatoolkit
++    cudaPackages.cuda_nvtx
++    cudaPackages.libcufft
++    cudaPackages.libcusolver
+     cudaPackages.libcublas
+   ]
+   ++ lib.optionals (gpuBackend == "rocm") [
+@@ -150,7 +152,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (gpuBackend == "cuda") [
+     "-DSIRIUS_USE_CUDA=ON"
+-    "-DCUDA_TOOLKIT_ROOT_DIR=${cudaPackages.cudatoolkit}"
+     (lib.cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
+   ]
+   ++ lib.optionals (gpuBackend == "rocm") [
