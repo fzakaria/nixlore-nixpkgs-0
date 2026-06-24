@@ -1,49 +1,44 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sd-switch: 0.6.3 -> 0.6.4
-Date: Wed, 24 Jun 2026 16:59:35 +0000
-Message-ID: <535016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sd-switch: 0.6.3 -> 0.6.4
+Date: Wed, 24 Jun 2026 16:59:36 +0000
+Message-ID: <535016.patch.81f1595612eb@nixpkgs.nixlore.dev>
+In-Reply-To: <535016@nixpkgs.nixlore.dev>
+References: <535016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535016/commits/81f1595612eb8beeb813e770091985d26b633f89
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update sd-switch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535016
-base-commit: 1fb5e96c3bcc628748d9a0cca210258f43949ab6
+ pkgs/by-name/sd/sd-switch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sd-switch/package.nix b/pkgs/by-name/sd/sd-switch/package.nix
+index 488775b3ad23..4e571985f406 100644
+--- a/pkgs/by-name/sd/sd-switch/package.nix
++++ b/pkgs/by-name/sd/sd-switch/package.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  version = "0.6.3";
++  version = "0.6.4";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "sd-switch";
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage {
+     owner = "~rycee";
+     repo = "sd-switch";
+     rev = version;
+-    hash = "sha256-0cK5Gt/+M7IfPPthmx6Z11FymnsXagyT/PZtboQY72k=";
++    hash = "sha256-OtxoAo+S8iuVa2jhschSQCVQ51fy80zIlYAuZvPpbBw=";
+   };
+ 
+-  cargoHash = "sha256-ZIvq+SnnuXr8j6ae5WEf9aZZm20wB4HWQOmOrn08KIc=";
++  cargoHash = "sha256-SEh9Me4Bkxv4T6R31VEBtzutpbfR+PtQXH7PmOfWeuc=";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
