@@ -1,35 +1,37 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perl-packages.Test2-Harness: skip flaky t/integration/times.t
-Date: Wed, 24 Jun 2026 16:41:31 +0000
-Message-ID: <535007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perl-packages.Test2-Harness: skip flaky t/integration/times.t
+Date: Wed, 24 Jun 2026 16:41:32 +0000
+Message-ID: <535007.patch.89f2a4ba9edd@nixpkgs.nixlore.dev>
+In-Reply-To: <535007@nixpkgs.nixlore.dev>
+References: <535007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535007/commits/89f2a4ba9edd23e4df94800d8d86bdbdc2b893bf
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+t/integration/times.t asserts on wall/CPU-time ratios and fails under heavy
+parallel build load; drop just that one test so the rest of the suite still
+runs.
 
-`t/integration/times.t` in the Test2-Harness test suite asserts on wall-clock/CPU-time ratios. Under heavy parallel build load (e.g. a busy Hydra/builder), these timing assertions become flaky and fail, breaking the whole `perlPackages.Test2-Harness` build even though the package itself is fine.
-
-This drops just that one test in `checkPhase` so the rest of the suite still runs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [ ] For non-Linux: Is sandboxing enabled in `nix.conf`?
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [x] Tested compilation of all packages that depend on this change using `nix-build -A perlPackages.Test2-Harness`
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
+Assisted-by: Claude Code (Claude Opus 4.8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535007
-base-commit: dc448fd697333ebe8c914c1634a6132e78806570
+ pkgs/top-level/perl-packages.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 453a50f5091f..6d6ccf76b5c5 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -33409,6 +33409,9 @@ with self;
+     checkPhase = ''
+       patchShebangs ./t ./scripts/yath
+       export AUTOMATED_TESTING=1
++      # t/integration/times.t asserts on wall/CPU timing ratios and is flaky
++      # under heavy parallel build load; drop it so the rest of the suite runs.
++      rm -f t/integration/times.t
+       ./scripts/yath test -j $NIX_BUILD_CORES
+     '';
+ 
