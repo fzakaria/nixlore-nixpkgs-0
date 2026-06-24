@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] libslirp: 4.9.1 -> 4.9.3
-Date: Wed, 24 Jun 2026 10:46:56 +0000
-Message-ID: <529311.closed.1782298016@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 10:46:57 +0000
+Message-ID: <529311.reopened.1782298017@nixpkgs.nixlore.dev>
 In-Reply-To: <529311@nixpkgs.nixlore.dev>
 References: <529311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
