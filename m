@@ -1,15 +1,17 @@
-From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.72.3 -> 0.72.4
-Date: Wed, 24 Jun 2026 10:20:49 +0000
-Message-ID: <533731.c4788232138@nixpkgs.nixlore.dev>
-In-Reply-To: <533731@nixpkgs.nixlore.dev>
-References: <533731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
+Date: Wed, 24 Jun 2026 10:29:57 +0000
+Message-ID: <533819.r4561316621@nixpkgs.nixlore.dev>
+In-Reply-To: <533819@nixpkgs.nixlore.dev>
+References: <533819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533731#issuecomment-4788232138
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533819#pullrequestreview-4561316621
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
