@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-bin-unwrapped: 152.0-1 -> 152.0.2-1
-Date: Wed, 24 Jun 2026 12:49:59 +0000
-Message-ID: <534931.c4789459852@nixpkgs.nixlore.dev>
-In-Reply-To: <534931@nixpkgs.nixlore.dev>
-References: <534931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: disable zblas3 test on i686
+Date: Wed, 24 Jun 2026 12:50:43 +0000
+Message-ID: <534853.closed.1782305443@nixpkgs.nixlore.dev>
+In-Reply-To: <534853@nixpkgs.nixlore.dev>
+References: <534853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534931#issuecomment-4789459852
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534853
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
