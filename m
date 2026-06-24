@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] beamPackages.elixir_1_20: 1.20.0 -> 1.20.2
-Date: Wed, 24 Jun 2026 13:38:53 +0000
-Message-ID: <534950.c4789878470@nixpkgs.nixlore.dev>
-In-Reply-To: <534950@nixpkgs.nixlore.dev>
-References: <534950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python315: 3.15.0b2 -> 3.15.0b3
+Date: Wed, 24 Jun 2026 13:39:37 +0000
+Message-ID: <534941.merged.1782308377@nixpkgs.nixlore.dev>
+In-Reply-To: <534941@nixpkgs.nixlore.dev>
+References: <534941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534950#issuecomment-4789878470
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534941
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From #530014 #534640
+Merged into master as 08f41ebec42f20c40e7d08f20c5addb4c23b6ac5.
