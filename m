@@ -1,15 +1,24 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ark: init at 0.1.252
-Date: Wed, 24 Jun 2026 15:46:45 +0000
-Message-ID: <534888.merged.1782316005@nixpkgs.nixlore.dev>
-In-Reply-To: <534888@nixpkgs.nixlore.dev>
-References: <534888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] godot_4_7: init at 4.7-stable
+Date: Wed, 24 Jun 2026 15:49:17 +0000
+Message-ID: <534983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534888
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534983
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80c28cd075590e98f9240dcea45708b5b23badec.
+Bot-based backport to `release-26.05`, triggered by a label in #533148.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534983
+base-commit: 70d593e650478da44df34b14b2f6935f30f278f7
