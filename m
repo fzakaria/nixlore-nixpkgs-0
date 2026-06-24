@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meilisearch: 1.47.0 -> 1.48.2
-Date: Wed, 24 Jun 2026 16:55:26 +0000
-Message-ID: <535012.patch.123802e98a94@nixpkgs.nixlore.dev>
-In-Reply-To: <535012@nixpkgs.nixlore.dev>
-References: <535012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinty: 0.33.0 -> 0.34.1
+Date: Wed, 24 Jun 2026 16:55:35 +0000
+Message-ID: <534736.c4791687594@nixpkgs.nixlore.dev>
+In-Reply-To: <534736@nixpkgs.nixlore.dev>
+References: <534736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535012/commits/123802e98a94573d0c4be717421426a9456f80e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534736#issuecomment-4791687594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meilisearch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@cohei wants to merge this PR.
 
-diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
-index 7f3dce98d76e..bc97b1b80576 100644
---- a/pkgs/by-name/me/meilisearch/package.nix
-+++ b/pkgs/by-name/me/meilisearch/package.nix
-@@ -8,18 +8,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "meilisearch";
--  version = "1.47.0";
-+  version = "1.48.2";
- 
-   src = fetchFromGitHub {
-     owner = "meilisearch";
-     repo = "meilisearch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LEO8D4OgTjYdBMyOM8RG298+gj2iWN1TVUhYWvOCkns=";
-+    hash = "sha256-qRs6U10fnCnGtzd6+GAExLnQ9v3pLT5/yxaAebKVJeY=";
-   };
- 
-   cargoBuildFlags = [ "--package=meilisearch" ];
- 
--  cargoHash = "sha256-frYHEeJOmPNAd/tt762qRBbSrXZ3/ZDjc8wZynuEDL4=";
-+  cargoHash = "sha256-LJ/NtJ6PYR6rjT1mtGSPoCKmdeIiFUwF9SIHysfEn9w=";
- 
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: cohei is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cohei is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
