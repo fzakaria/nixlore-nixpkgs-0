@@ -1,25 +1,21 @@
-From: "bohanubis" <bohanubis@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbfc-linux: 0.3.19 -> 0.5.2
-Date: Wed, 24 Jun 2026 17:24:57 +0000
-Message-ID: <533449.c4791919687@nixpkgs.nixlore.dev>
-In-Reply-To: <533449@nixpkgs.nixlore.dev>
-References: <533449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Allow meta.problems while preventing internal use of certain kinds
+Date: Wed, 24 Jun 2026 17:28:21 +0000
+Message-ID: <533376.c4791948962@nixpkgs.nixlore.dev>
+In-Reply-To: <533376@nixpkgs.nixlore.dev>
+References: <533376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533449#issuecomment-4791919687
-X-GitHub-Login: bohanubis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533376#issuecomment-4791948962
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/36982196-c0bc-4bdc-a468-f16f1bdece2d
+Thanks for testing!
 
-I'm pretty sure this is what you asked for
-and since its checking for version succfully no need for versionCheckHook
+> I'd like to try to lower this regression, as CI runs on every single PR.
 
-also I though the module was a requirement
-since its not whatever I guess nbfc will throw an error in jounalctl either way
+So long as total CI time (prepare → unlock) is in the same ballpark (minutes), I don't see `eval` being slower as a hard blocker.
 
-anyway thats all
-
-also sorry for tagging you
+Reducing the performance hit would be nice, of course, but it could be done in a follow-up if needed.
