@@ -1,59 +1,35 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ankiAddons.fsrs4anki-helper: 24.06.3-unstable-2026-04-14 -> 26.06.12-unstable-2026-06-08
-Date: Wed, 24 Jun 2026 06:26:08 +0000
-Message-ID: <517943.r4559610520@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 06:28:58 +0000
+Message-ID: <517943.c4786499141@nixpkgs.nixlore.dev>
 In-Reply-To: <517943@nixpkgs.nixlore.dev>
 References: <517943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517943#pullrequestreview-4559610520
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517943#issuecomment-4786499141
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eljamm wants to merge this PR.
 
-@NixOS/nixpkgs-merge-bot merge
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: eljamm is a maintainer of all touched packages on the master branch.
 
----
+> [!TIP]
+> Maintainers eligible to merge are:
+> - oxij
+> - euank
+> - JuneStepp
 
-## `nixpkgs-review` result for [#517943](https://github.com/NixOS/nixpkgs/pull/517943)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 517943`
-Commit: [`8a786fdc140c9b3eef6d195376ec7d0f36b648a0`](https://github.com/NixOS/nixpkgs/commit/8a786fdc140c9b3eef6d195376ec7d0f36b648a0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a786fdc140c9b3eef6d195376ec7d0f36b648a0..pull/517943/head))
-Merge: [`72d4af441d23130b651c4acc3e3189e36f73d40c`](https://github.com/NixOS/nixpkgs/commit/72d4af441d23130b651c4acc3e3189e36f73d40c)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28078708442
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- ankiAddons.fsrs4anki-helper
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
