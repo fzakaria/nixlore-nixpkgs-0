@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reason:_3.17.3_=E2=86=92_3.18.0?=
-Date: Wed, 24 Jun 2026 13:56:16 +0000
-Message-ID: <534521.c4790034394@nixpkgs.nixlore.dev>
-In-Reply-To: <534521@nixpkgs.nixlore.dev>
-References: <534521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluux-messenger: 0.16.1 -> 0.16.2
+Date: Wed, 24 Jun 2026 13:58:12 +0000
+Message-ID: <534194.merged.1782309492@nixpkgs.nixlore.dev>
+In-Reply-To: <534194@nixpkgs.nixlore.dev>
+References: <534194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534521#issuecomment-4790034394
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534194
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #534957
+Merged into master as 41e80c8cdf650b1fcdf4fa4a95a12aafeae9da06.
