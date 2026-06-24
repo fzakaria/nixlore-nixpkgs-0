@@ -1,15 +1,24 @@
-From: "malikwirin" <malikwirin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perplexity-mcp: 0-unstable-2026-04-14 -> 0-unstable-2026-06-17
-Date: Wed, 24 Jun 2026 09:43:44 +0000
-Message-ID: <534835.c4787916583@nixpkgs.nixlore.dev>
-In-Reply-To: <534835@nixpkgs.nixlore.dev>
-References: <534835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] stoat-desktop: 1.3.0 -> 1.4.0
+Date: Wed, 24 Jun 2026 09:44:45 +0000
+Message-ID: <534885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534835#issuecomment-4787916583
-X-GitHub-Login: malikwirin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534885
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #533391.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534885
+base-commit: 837b93061cb6848eb27560fa9b04e0756c44c2c4
