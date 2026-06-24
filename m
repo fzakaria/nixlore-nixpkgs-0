@@ -1,17 +1,15 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stoat-desktop: 1.3.0 -> 1.4.0
-Date: Wed, 24 Jun 2026 06:34:02 +0000
-Message-ID: <533391.r4559658422@nixpkgs.nixlore.dev>
-In-Reply-To: <533391@nixpkgs.nixlore.dev>
-References: <533391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/xdg/autostart: actually disable generation of autostart units"
+Date: Wed, 24 Jun 2026 06:39:21 +0000
+Message-ID: <533416.c4786573623@nixpkgs.nixlore.dev>
+In-Reply-To: <533416@nixpkgs.nixlore.dev>
+References: <533416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533391#pullrequestreview-4559658422
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533416#issuecomment-4786573623
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
+@Atemu Your original goal was to fix #380166, wasn’t it? That’s why I never opposed removing "/etc/xdg" from `environment.pathsToLink`, even though it caused quite a lot of breakages.
