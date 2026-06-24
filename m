@@ -1,17 +1,18 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.findlib: drop compiler references from built closures
-Date: Wed, 24 Jun 2026 09:06:14 +0000
-Message-ID: <534051.c4787629564@nixpkgs.nixlore.dev>
-In-Reply-To: <534051@nixpkgs.nixlore.dev>
-References: <534051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml-compiler: 6.3.2 -> 6.4.0
+Date: Wed, 24 Jun 2026 10:09:21 +0000
+Message-ID: <534002.r4561172781@nixpkgs.nixlore.dev>
+In-Reply-To: <534002@nixpkgs.nixlore.dev>
+References: <534002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534051#issuecomment-4787629564
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534002#pullrequestreview-4561172781
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you are removing files from dune's install layout be sure to remove them from the dune-package files or else downstream (package foo) deps will not work correctly. (We could probably add a test for this somewhere).
-
-For dune specifically, i think maybe we should be adding stanzas in dune/dune-project instead of removing them? to suppress -bin-annot flag from being generated https://github.com/search?q=repo%3Aocaml%2Fdune+-bin-annot&type=code
+The PR's base branch is set to `master`, and this PR causes 582 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
