@@ -1,15 +1,15 @@
-From: "kenis1108" <kenis1108@users.noreply.github.com>
+From: "henrikolsson" <henrikolsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snipaste: 2.10.8 -> 2.11.3, add macOS support
-Date: Wed, 24 Jun 2026 13:19:33 +0000
-Message-ID: <533819.c4789711560@nixpkgs.nixlore.dev>
-In-Reply-To: <533819@nixpkgs.nixlore.dev>
-References: <533819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove henrikolsson
+Date: Wed, 24 Jun 2026 13:32:57 +0000
+Message-ID: <533717.c4789827914@nixpkgs.nixlore.dev>
+In-Reply-To: <533717@nixpkgs.nixlore.dev>
+References: <533717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533819#issuecomment-4789711560
-X-GitHub-Login: kenis1108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533717#issuecomment-4789827914
+X-GitHub-Login: henrikolsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @DanNixon
+Hi, apologies for being absent. I would like to get involved again in maintaining packages.
