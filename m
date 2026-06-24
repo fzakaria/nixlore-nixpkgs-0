@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] odhcp6c: 0-unstable-2026-01-25 -> 0-unstable-2026-06-27, set main program and structuredAttrs
-Date: Sun, 21 Jun 2026 23:20:51 +0000
-Message-ID: <448311.rc3449212979@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 18:02:34 +0000
+Message-ID: <448311.rc3469229873@nixpkgs.nixlore.dev>
 In-Reply-To: <448311.rc3424602651@nixpkgs.nixlore.dev>
 References: <448311@nixpkgs.nixlore.dev> <448311.rc3424602651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448311#discussion_r3449212979
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448311#discussion_r3469229873
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,5 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    updateScript = unstableGitUpdater { };
 > +    defaultScript = "${finalAttrs.src}/odhcp6c-example-script.sh";
 
-i mean specifically this `passthru.defaultScript` attribute.
-Also, should not the script be available in `finalAttrs.finalPackage`?
+Probally yes, I am going to test this if I have the time.
