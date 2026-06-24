@@ -1,44 +1,40 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yocto-cooker: init at 1.5.0
-Date: Wed, 24 Jun 2026 16:42:24 +0000
-Message-ID: <533035.c4791586541@nixpkgs.nixlore.dev>
-In-Reply-To: <533035@nixpkgs.nixlore.dev>
-References: <533035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mlflow: 3.12.0 -> 3.14.0
+Date: Wed, 24 Jun 2026 17:12:30 +0000
+Message-ID: <532943.c4791827842@nixpkgs.nixlore.dev>
+In-Reply-To: <532943@nixpkgs.nixlore.dev>
+References: <532943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533035#issuecomment-4791586541
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532943#issuecomment-4791827842
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 533035`
-Commit: [`91d9d38a7ab21e474816317bd8989fbd7765c614`](https://github.com/NixOS/nixpkgs/commit/91d9d38a7ab21e474816317bd8989fbd7765c614) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91d9d38a7ab21e474816317bd8989fbd7765c614..pull/533035/head))
-Merge: [`ed206b6fa96a49dcb43c2b2c77f9090b637bbb5b`](https://github.com/NixOS/nixpkgs/commit/ed206b6fa96a49dcb43c2b2c77f9090b637bbb5b)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28114184560/attempts/1
+Command: `nixpkgs-review pr 532943`
+Commit: `2ae1d4f6658e544c21e0a9804e5edc623b1658a1`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 14 packages built:
 
-- yocto-cooker
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yocto-cooker
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- yocto-cooker
+- mlflow-server
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.torchtune
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
