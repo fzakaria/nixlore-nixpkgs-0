@@ -1,29 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kajusnau" <kajusnau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane-cli: 2.3.2 -> 2.3.3
-Date: Wed, 24 Jun 2026 06:29:59 +0000
-Message-ID: <534781.c4786505979@nixpkgs.nixlore.dev>
-In-Reply-To: <534781@nixpkgs.nixlore.dev>
-References: <534781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
+Date: Wed, 24 Jun 2026 06:31:08 +0000
+Message-ID: <534694.c4786513424@nixpkgs.nixlore.dev>
+In-Reply-To: <534694@nixpkgs.nixlore.dev>
+References: <534694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534781#issuecomment-4786505979
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#issuecomment-4786513424
+X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LorenzBischof wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: LorenzBischof is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: LorenzBischof is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 534694`
+Commit: `7bed674b96fb35f122efc9d7450345eb24250808`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 36 packages built:
+
+- cosmic-app-library
+- cosmic-applets
+- cosmic-bg
+- cosmic-comp
+- cosmic-design-demo
+- cosmic-edit
+- cosmic-ext-applet-caffeine
+- cosmic-ext-applet-external-monitor-brightness
+- cosmic-ext-applet-minimon
+- cosmic-ext-applet-privacy-indicator
+- cosmic-ext-applet-sysinfo
+- cosmic-ext-applet-weather
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-idle
+- cosmic-initial-setup
+- cosmic-launcher
+- cosmic-notifications
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-reader
+- cosmic-settings
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- examine
+- forecast
+- libcosmicAppHook
+- miro
+- oboete
+- quick-webapps
+- tasks
+- xdg-desktop-portal-cosmic
