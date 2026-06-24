@@ -1,17 +1,15 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo-plugin-auth: 1.0.15 -> 1.0.16
-Date: Wed, 24 Jun 2026 16:31:57 +0000
-Message-ID: <534915.r4564094561@nixpkgs.nixlore.dev>
-In-Reply-To: <534915@nixpkgs.nixlore.dev>
-References: <534915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: fix loading
+Date: Wed, 24 Jun 2026 16:32:48 +0000
+Message-ID: <534997.c4791512671@nixpkgs.nixlore.dev>
+In-Reply-To: <534997@nixpkgs.nixlore.dev>
+References: <534997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534915#pullrequestreview-4564094561
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534997#issuecomment-4791512671
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+Can we make that a relative path? The images should be next to everything else, no?
