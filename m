@@ -1,15 +1,15 @@
-From: "DrTeagle" <DrTeagle@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-open: build failure - linux/of_gpio.h: no such file or directory (x86-linux)
-Date: Wed, 24 Jun 2026 01:56:55 +0000
-Message-ID: <532695.c4785217748@nixpkgs.nixlore.dev>
-In-Reply-To: <532695@nixpkgs.nixlore.dev>
-References: <532695@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/alsa-ucm-conf
+Date: Wed, 24 Jun 2026 02:31:00 +0000
+Message-ID: <533038.c4785368920@nixpkgs.nixlore.dev>
+In-Reply-To: <533038@nixpkgs.nixlore.dev>
+References: <533038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532695#issuecomment-4785217748
-X-GitHub-Login: DrTeagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533038#issuecomment-4785368920
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lol thats counterintuitive
+@fxzzi ah, i didn't know about this env var. i think it should be enough for what i need. feel free to close this, thank you!
