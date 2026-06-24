@@ -1,31 +1,54 @@
-From: "LisaScheers" <LisaScheers@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Tue, 23 Jun 2026 23:38:15 +0000
-Message-ID: <523484.rc3463588919@nixpkgs.nixlore.dev>
-In-Reply-To: <523484.rc3456446353@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev> <523484.rc3456446353@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 00:06:13 +0000
+Message-ID: <523484.c4784642592@nixpkgs.nixlore.dev>
+In-Reply-To: <523484@nixpkgs.nixlore.dev>
+References: <523484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#discussion_r3463588919
-X-GitHub-Login: LisaScheers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#issuecomment-4784642592
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-> @@ -548,7 +473,36 @@ let
-> [...]
-> +
-> +    buildInputs = [ python ];
-> +
-> +    env = {
-> +      AWS_LC_FIPS_SYS_CC = lib.getExe clang;
-> +      AWS_LC_FIPS_SYS_CXX = "${clang}/bin/clang++";
-> +      CC = lib.getExe clang;
-> +      CXX = "${clang}/bin/clang++";
+## :x: `nixpkgs-review` result
 
-I checked this with the default stdenv compiler. It gets through most of the Rust build, but `aws-lc-fips-sys` fails during the FIPS delocation step when built with GCC:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-```error while processing ".section .data.rel.ro.local,\"aw\"": ".data section found in module"```
+Command: `nixpkgs-review pr 523484`
+Commit: [`3abd74a64615306d7f9e31e1a606c92535ff4852`](https://github.com/NixOS/nixpkgs/commit/3abd74a64615306d7f9e31e1a606c92535ff4852) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3abd74a64615306d7f9e31e1a606c92535ff4852..pull/523484/head))
+Merge: [`fcbac864c29080c01381110972109d6b523f4fe5`](https://github.com/NixOS/nixpkgs/commit/fcbac864c29080c01381110972109d6b523f4fe5)
 
-Using `clangStdenv` avoids that failure and lets `authentik.worker` build successfully. So clang is needed for the AWS-LC FIPS dependency rather than for the Rust code itself.
+Triggered by @LisaScheers (34404302)
+Logs: https://github.com/LisaScheers/nixpkgs-review-gha/actions/runs/28064743962/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:x: 1 package failed to build:
+
+- authentik
+:white_check_mark: 3 packages built:
+
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:x: 1 package failed to build:
+
+- authentik
+:white_check_mark: 3 packages built:
+
+- authentik-outposts.ldap
+- authentik-outposts.proxy
+- authentik-outposts.radius
