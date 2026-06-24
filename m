@@ -1,45 +1,34 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20260422 -> 20260522
-Date: Wed, 24 Jun 2026 13:38:23 +0000
-Message-ID: <534951.patch.698ced92eceb@nixpkgs.nixlore.dev>
-In-Reply-To: <534951@nixpkgs.nixlore.dev>
-References: <534951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Wed, 24 Jun 2026 13:38:46 +0000
+Message-ID: <534821.rc3467511092@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.rc3464955073@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.rc3464955073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534951/commits/698ced92eceb5d349aafdea79248b8a8d6e011ee
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3467511092
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parallel/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/bezel.nix b/nixos/modules/programs/bezel.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +    hardware.uinput.enable = true;
+> +    services.udev.extraRules = ''
+> +      KERNEL=="event*", SUBSYSTEM=="input", GROUP="input", MODE="0660"
+> +    '';
 
-diff --git a/pkgs/by-name/pa/parallel/package.nix b/pkgs/by-name/pa/parallel/package.nix
-index 4c59752a8f8b..2902861b4ff3 100644
---- a/pkgs/by-name/pa/parallel/package.nix
-+++ b/pkgs/by-name/pa/parallel/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "parallel";
--  version = "20260422";
-+  version = "20260522";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/parallel-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-ZkzxZdZuohey9JzZanhl7PkMnQYWWZzCq6jK1IHZB7s=";
-+    hash = "sha256-K6sM+RPutgokxlddYOPBZ80D5jtPfReWWRWETgBd2JU=";
-   };
- 
-   outputs = [
-@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
-+
-   nativeBuildInputs = [
-     makeWrapper
-     perl
+I think the following rules would be better
+```
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCH}=="1", GROUP="input", MODE="0600"
+KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"
+```
+Instead of giving everyone in the input group full r/w access to every `/dev/input/event*` device (which is a security threat), it only gives read access to all touch devices
+
+I've tested them and they work for me so far, although I would appreciate if anyone could test them
