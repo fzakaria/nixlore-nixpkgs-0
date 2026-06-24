@@ -1,33 +1,42 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: 24.17.0 -> 24.18.0
-Date: Wed, 24 Jun 2026 07:43:55 +0000
-Message-ID: <534840.patch.9fab97bbb3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <534840@nixpkgs.nixlore.dev>
-References: <534840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.15 -> 0.4.16
+Date: Wed, 24 Jun 2026 07:45:14 +0000
+Message-ID: <534837.c4787011468@nixpkgs.nixlore.dev>
+In-Reply-To: <534837@nixpkgs.nixlore.dev>
+References: <534837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534840/commits/9fab97bbb3e5aebc164e49dd6aa241c4c81ec5c4
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534837#issuecomment-4787011468
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index ae766cfeb5db..359e20891269 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "24.17.0";
--  sha256 = "a7ab562ed2369a29c68b72fa00e3103bcdfe37063dff799c6acc8e404e275fcd";
-+  version = "24.18.0";
-+  sha256 = "e94afde24db08e0c564ee7110a2d5aab51ee0059382c9fd8233c54eec47b28f9";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 534837 -a repath-studio.passthru.tests`
+Commit: [`8fd970f6c7aa3c4b85dca511a48b7ed268951790`](https://github.com/NixOS/nixpkgs/commit/8fd970f6c7aa3c4b85dca511a48b7ed268951790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fd970f6c7aa3c4b85dca511a48b7ed268951790..pull/534837/head))
+Merge: [`cd314efff302e19a4f952963ae3b46b2fe24773d`](https://github.com/NixOS/nixpkgs/commit/cd314efff302e19a4f952963ae3b46b2fe24773d)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28082715851/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- repath-studio
+- repath-studio.passthru.tests.repath-studio
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- repath-studio.passthru.tests.repath-studio
+
+  :white_check_mark: 1 package built:
+
+- repath-studio
