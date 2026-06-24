@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Tue, 23 Jun 2026 21:24:20 +0000
-Message-ID: <527249.closed.1782249860@nixpkgs.nixlore.dev>
-In-Reply-To: <527249@nixpkgs.nixlore.dev>
-References: <527249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] urweb: add myself as maintainer
+Date: Wed, 24 Jun 2026 07:32:46 +0000
+Message-ID: <527070.merged.1782286366@nixpkgs.nixlore.dev>
+In-Reply-To: <527070@nixpkgs.nixlore.dev>
+References: <527070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527249
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527070
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f67b1f98f85ccdaf43262874c50b30a77f3be29e.
