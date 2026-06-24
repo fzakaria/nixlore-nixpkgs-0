@@ -1,22 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sd: remove xtask build tool from package output
-Date: Wed, 24 Jun 2026 08:37:48 +0000
-Message-ID: <530358.rc3465698107@nixpkgs.nixlore.dev>
-In-Reply-To: <530358.patch.74f5fb0bc9e4@nixpkgs.nixlore.dev>
-References: <530358@nixpkgs.nixlore.dev> <530358.patch.74f5fb0bc9e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] andcli, gradia, netpeek, jocalsend, tauno-monitor: set structuredAttrs; librepods: set structuredAttrs & strictDeps
+Date: Wed, 24 Jun 2026 13:31:42 +0000
+Message-ID: <530310.c4789816909@nixpkgs.nixlore.dev>
+In-Reply-To: <530310@nixpkgs.nixlore.dev>
+References: <530310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530358#discussion_r3465698107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530310#issuecomment-4789816909
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/sd/package.nix b/pkgs/by-name/sd/sd/package.nix
-> @@ -21,6 +21,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    nativeBuildInputs = [ installShellFiles ];
->  
->    postInstall = ''
-> +    rm $out/bin/xtask
+## `nixpkgs-review` result
 
-Can we use cargoBuildFlags like in #533856? To avoid having to compile and link it in the first place.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530310`
+Commit: `13f9a2811def39373334851e408a5a6fb822e0e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- andcli
+- gradia
+- jocalsend
+- librepods
+- netpeek
+- tauno-monitor
