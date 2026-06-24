@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jupyterlite-core: 0.7.6 -> 0.8.0
-Date: Wed, 24 Jun 2026 00:47:46 +0000
-Message-ID: <534784.patch.75e5bfc80916@nixpkgs.nixlore.dev>
-In-Reply-To: <534784@nixpkgs.nixlore.dev>
-References: <534784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
+Date: Wed, 24 Jun 2026 00:49:38 +0000
+Message-ID: <534652.rc3463832342@nixpkgs.nixlore.dev>
+In-Reply-To: <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
+References: <534652@nixpkgs.nixlore.dev> <534652.patch.82749e5ca93b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534784/commits/75e5bfc80916131e23901554a38518fd266ea2f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r3463832342
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlite-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/ci/github-script/stale-conflict.js b/ci/github-script/stale-conflict.js
+> @@ -0,0 +1,126 @@
+> [...]
+> +  item,
+> +  events,
+> +}) {
+> +  // Only PRs can be merge-conflicted or drafted. Staleness is the caller's job.
+> +  if (!(item.pull_request || context.payload.pull_request)) return
+> +  if (!item.labels.some(({ name }) => name === MERGE_CONFLICT_LABEL)) return
+> +  // Don't nudge or draft PRs the author has already parked as a draft.
+> +  if (item.draft) return log('stale-conflict', 'already a draft', true)
 
-diff --git a/pkgs/development/python-modules/jupyterlite-core/default.nix b/pkgs/development/python-modules/jupyterlite-core/default.nix
-index 496717592b40..42ef3224589b 100644
---- a/pkgs/development/python-modules/jupyterlite-core/default.nix
-+++ b/pkgs/development/python-modules/jupyterlite-core/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "jupyterlite-core";
--  version = "0.7.6";
-+  version = "0.8.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "jupyterlite";
-     repo = "jupyterlite";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TSy0GUI/7NLsLOayBwZ/raTtOtFgs/t4v1ByytVG960=";
-+    hash = "sha256-LERWOeOvGdefbgQxbA8GAFZq1OD/Hhl2Q9hNVCS3Et4=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/py/jupyterlite-core";
+Should we close PRs that have been drafted after a nudge (or which started off drafted)?
