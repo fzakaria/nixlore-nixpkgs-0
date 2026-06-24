@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mfcl2690dwlpr: init at 4.0.0-1
-Date: Wed, 24 Jun 2026 17:11:17 +0000
-Message-ID: <529049.rc3468930777@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 17:11:21 +0000
+Message-ID: <529049.rc3468931125@nixpkgs.nixlore.dev>
 In-Reply-To: <529049.patch.506f49ca2a19@nixpkgs.nixlore.dev>
 References: <529049@nixpkgs.nixlore.dev> <529049.patch.506f49ca2a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529049#discussion_r3468930777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529049#discussion_r3468931125
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,89 @@
 > [...]
 > +
-> +  dontUnpack = true;
-> +  dontPatchELF = true;
-> +  strictDeps = true;
-> +  __structuredAttrs = true;
+> +  nativeBuildInputs = [
+> +    dpkg
+> +    makeWrapper
+> +    patchelf
+> +  ];
 > +
-> +  installPhase = ''
-> +    dpkg-deb -x $src $out
+> +  dontUnpack = true;
 
-This should go into unpackPhase or unpackCmd.
+```suggestion
+```
