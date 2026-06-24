@@ -1,27 +1,19 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: "VarNepvius" <VarNepvius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: add `shell_interact()` support for nspawn containers
-Date: Wed, 24 Jun 2026 08:18:49 +0000
-Message-ID: <512771.rc3465590382@nixpkgs.nixlore.dev>
-In-Reply-To: <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
-References: <512771@nixpkgs.nixlore.dev> <512771.patch.638e38563fee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oxygenfonts: Include missing Oxygen Sans font files and migrate to installFonts
+Date: Wed, 24 Jun 2026 08:51:33 +0000
+Message-ID: <512963.c4787513028@nixpkgs.nixlore.dev>
+In-Reply-To: <512963@nixpkgs.nixlore.dev>
+References: <512963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512771#discussion_r3465590382
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512963#issuecomment-4787513028
+X-GitHub-Login: VarNepvius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -580,6 +580,50 @@ def stop_job(self, jobname: str, user: str | None = None) -> tuple[int, str]:
-> [...]
->  
-> +    def get_tty_text(self, tty: str) -> str:
-> +        """
-> +        Get the output printed to a given TTY.
-> +
-> +        Reads `/dev/tty*` and `/dev/vcs*`, which for interactive test runs are
-> +        available using the QEMU test driver only. For the nspawn test driver,
-> +        it works in both interactive and non-interactive settings.
+@Sigmanificient Okay, i have had a look at `installFonts` and see your point now: it would fix the bug this PR addresses by itself.
 
-Isn't this the other way around? As in: QEMU can use it in any scenario, nspawn only in interactive.
+It is not quite that simple though. The `installFonts` hook simply finds all font files in the source directory and copies them to the output. The source repository contains a number of font files, that we don't want to include. In particular, it contains two versions of Oxygen Sans that conflict and would cause the build to break, so those have to be deleted in an earlier phase. But there are also other files, that we might not want to include (the ones in the `src` directories; i am not sure if those should be included in the package or not).
+
+I will do some testing the next days and report back when i know more.
