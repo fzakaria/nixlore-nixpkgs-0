@@ -1,54 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authentik: 2025.12.6 -> 2026.5.3
-Date: Wed, 24 Jun 2026 00:06:13 +0000
-Message-ID: <523484.c4784642592@nixpkgs.nixlore.dev>
-In-Reply-To: <523484@nixpkgs.nixlore.dev>
-References: <523484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scx-loader: init at 1.1.1, add nixos module and test
+Date: Wed, 24 Jun 2026 03:44:30 +0000
+Message-ID: <523462.rc3464392783@nixpkgs.nixlore.dev>
+In-Reply-To: <523462.rc3448416351@nixpkgs.nixlore.dev>
+References: <523462@nixpkgs.nixlore.dev> <523462.rc3448416351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523484#issuecomment-4784642592
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523462#discussion_r3464392783
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/scheduling/scx-loader.nix b/nixos/modules/services/scheduling/scx-loader.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +      {
+> +        assertion = lib.versionAtLeast config.boot.kernelPackages.kernel.version "6.12";
+> +        message = "SCX is only supported on kernel version 6.12 and above.";
+> +      }
+> +      {
+> +        assertion = !config.services.scx.enable;
+> +        message = "services.scx and services.scx_loader cannot be enabled simultaneously. Please enable only one of them.";
+> +      }
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
-
-Command: `nixpkgs-review pr 523484`
-Commit: [`3abd74a64615306d7f9e31e1a606c92535ff4852`](https://github.com/NixOS/nixpkgs/commit/3abd74a64615306d7f9e31e1a606c92535ff4852) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3abd74a64615306d7f9e31e1a606c92535ff4852..pull/523484/head))
-Merge: [`fcbac864c29080c01381110972109d6b523f4fe5`](https://github.com/NixOS/nixpkgs/commit/fcbac864c29080c01381110972109d6b523f4fe5)
-
-Triggered by @LisaScheers (34404302)
-Logs: https://github.com/LisaScheers/nixpkgs-review-gha/actions/runs/28064743962/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:x: 1 package failed to build:
-
-- authentik
-:white_check_mark: 3 packages built:
-
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:x: 1 package failed to build:
-
-- authentik
-:white_check_mark: 3 packages built:
-
-- authentik-outposts.ldap
-- authentik-outposts.proxy
-- authentik-outposts.radius
+Update: After checking with upstream, `scx_mitosis` might soon be supported if it's dev consider it stable. The other three are not planned to be supported, especially `scx_rlfifo` and `scx_layered` due to being too experimental.
