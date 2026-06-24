@@ -1,38 +1,24 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langgraph: disable test w/ a race condition on aarch64-Linux
-Date: Wed, 24 Jun 2026 16:57:37 +0000
-Message-ID: <535014.patch.41ebb9d8e1cd@nixpkgs.nixlore.dev>
-In-Reply-To: <535014@nixpkgs.nixlore.dev>
-References: <535014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bobby: init at 50.0.2
+Date: Wed, 24 Jun 2026 16:59:22 +0000
+Message-ID: <535015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535014/commits/41ebb9d8e1cdfeb700901f2924552f44d26e1b1c
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langgraph/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #530420.
 
-diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
-index f9a107bb4a82..782291c075cd 100644
---- a/pkgs/development/python-modules/langgraph/default.nix
-+++ b/pkgs/development/python-modules/langgraph/default.nix
-@@ -138,11 +138,14 @@ buildPythonPackage (finalAttrs: {
-     "tests/test_subgraph_persistence_async.py"
-     "tests/test_time_travel.py"
-     "tests/test_time_travel_async.py"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # Race condition
-+    "tests/test_retry.py::test_error_handler_resumes_after_crash_multiple_nodes"
-   ];
- 
-   # Since `langgraph` is the only unprefixed package, we have to use an explicit match
-   passthru = {
--    # python updater script sets the wrong tag
-     skipBulkUpdate = true;
-     updateScript = nix-update-script {
-       extraArgs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535015
+base-commit: 18fe70414f58890931cda1d26545c0d1517699da
