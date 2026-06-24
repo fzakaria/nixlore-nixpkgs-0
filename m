@@ -1,43 +1,29 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-matter-hub: add updateScript
-Date: Wed, 24 Jun 2026 07:53:43 +0000
-Message-ID: <534843.patch.203f53290a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <534843@nixpkgs.nixlore.dev>
-References: <534843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] repath-studio: 0.4.15 -> 0.4.16
+Date: Wed, 24 Jun 2026 07:53:44 +0000
+Message-ID: <534837.c4787073325@nixpkgs.nixlore.dev>
+In-Reply-To: <534837@nixpkgs.nixlore.dev>
+References: <534837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534843/commits/203f53290a7ab0f17cd9bcf2bea7477ae1c83698
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534837#issuecomment-4787073325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-assistant-matter-hub/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+@phanirithvij wants to merge this PR.
 
-diff --git a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-index 937040c43f42..c5e6f7188d8c 100644
---- a/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-+++ b/pkgs/by-name/ho/home-assistant-matter-hub/package.nix
-@@ -7,6 +7,7 @@
-   pnpmConfigHook,
-   fetchPnpmDeps,
-   makeWrapper,
-+  nix-update-script,
- }:
- let
-   pnpm = pnpm_10;
-@@ -92,6 +93,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--use-github-releases" ];
-+    };
-+  };
-+
-   meta = {
-     description = "Publish your home-assistant instance using Matter";
-     homepage = "https://riddix.github.io/home-assistant-matter-hub/";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
