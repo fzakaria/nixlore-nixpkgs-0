@@ -1,24 +1,19 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
-Date: Wed, 24 Jun 2026 06:53:50 +0000
-Message-ID: <534694.rc3465114626@nixpkgs.nixlore.dev>
-In-Reply-To: <534694.rc3463512545@nixpkgs.nixlore.dev>
-References: <534694@nixpkgs.nixlore.dev> <534694.rc3463512545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] malwoverview: 8.0.2 -> 8.0.4
+Date: Wed, 24 Jun 2026 06:54:11 +0000
+Message-ID: <534747.r4559778252@nixpkgs.nixlore.dev>
+In-Reply-To: <534747@nixpkgs.nixlore.dev>
+References: <534747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#discussion_r3465114626
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534747#pullrequestreview-4559778252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-> @@ -51,16 +53,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    ]
->    ++ lib.optional useSystemd systemd;
->  
-> -  # Only default feature is systemd
-> -  buildNoDefaultFeatures = !useSystemd;
-> +  dontCargoInstall = true;
+Approved.
 
-Done
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
