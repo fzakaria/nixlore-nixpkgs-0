@@ -1,15 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.24.2066 -> 0.24.2108
-Date: Wed, 24 Jun 2026 08:20:11 +0000
-Message-ID: <534414.c4787278019@nixpkgs.nixlore.dev>
-In-Reply-To: <534414@nixpkgs.nixlore.dev>
-References: <534414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mysql: fix default MySQL/Percona Server insecure authentication
+Date: Wed, 24 Jun 2026 08:26:27 +0000
+Message-ID: <534254.c4787323670@nixpkgs.nixlore.dev>
+In-Reply-To: <534254@nixpkgs.nixlore.dev>
+References: <534254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534414#issuecomment-4787278019
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534254#issuecomment-4787323670
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Rhaaaaaa yeah I probably disregarded it during the implementation due to the name...
+
+@osnyx Do not hesitate to add me to the reviewers when you push the fix.
