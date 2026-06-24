@@ -1,22 +1,41 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylru: 1.2.1 -> 1.3.1
-Date: Wed, 24 Jun 2026 17:36:45 +0000
-Message-ID: <534681.c4792030165@nixpkgs.nixlore.dev>
-In-Reply-To: <534681@nixpkgs.nixlore.dev>
-References: <534681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonplus: 0.5.20 -> 0.5.21
+Date: Wed, 24 Jun 2026 17:37:53 +0000
+Message-ID: <535020.r4564545724@nixpkgs.nixlore.dev>
+In-Reply-To: <535020@nixpkgs.nixlore.dev>
+References: <535020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534681#issuecomment-4792030165
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535020#pullrequestreview-4564545724
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does pytestCheckHook work?
+Approved.
 
-I tried it, but pytestCheckHook does not work for this upstream test file.
+## :white_check_mark: `nixpkgs-review` result for [#535020](https://github.com/NixOS/nixpkgs/pull/535020)
 
- By default it collects 0 tests because the file is named test.py. With enabledTestPaths = [ "test.py" ], pytest collects the helper function def test(a, b, c, d, verify) and fails because those arguments are treated as fixtures.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-Upstream's intended entry point is python test.py, so the explicit checkPhase is the
-minimal working check here.
+Command: `nixpkgs-review pr 535020`
+Commit: [`68b91ba417c1781b0ac707c295b273b12ea861fe`](https://github.com/NixOS/nixpkgs/commit/68b91ba417c1781b0ac707c295b273b12ea861fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/68b91ba417c1781b0ac707c295b273b12ea861fe..pull/535020/head))
+Merge: [`c357eaee2b7fb73662bd07704c0b7e8dd34116ef`](https://github.com/NixOS/nixpkgs/commit/c357eaee2b7fb73662bd07704c0b7e8dd34116ef)
+
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/28117524220/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- protonplus
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
