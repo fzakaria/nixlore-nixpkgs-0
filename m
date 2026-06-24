@@ -1,43 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keifu: 0.4.0 -> 0.5.0
-Date: Wed, 24 Jun 2026 01:30:50 +0000
-Message-ID: <534788.patch.0974da23d0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <534788@nixpkgs.nixlore.dev>
-References: <534788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain: 1.3.10 -> 1.3.11
+Date: Wed, 24 Jun 2026 01:31:54 +0000
+Message-ID: <534738.c4785086304@nixpkgs.nixlore.dev>
+In-Reply-To: <534738@nixpkgs.nixlore.dev>
+References: <534738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534788/commits/0974da23d0cccb87c2167cf929827a720eae6fe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534738#issuecomment-4785086304
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keifu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ke/keifu/package.nix b/pkgs/by-name/ke/keifu/package.nix
-index 691f403a235e..2dd1254741c9 100644
---- a/pkgs/by-name/ke/keifu/package.nix
-+++ b/pkgs/by-name/ke/keifu/package.nix
-@@ -15,17 +15,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "keifu";
--  version = "0.4.0";
-+  version = "0.5.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "trasta298";
-     repo = "keifu";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-668ejr2pxjGfQ0/hhJSNBSZME2+hSGuNJmwmbLVqy0o=";
-+    hash = "sha256-ndMWi//G9kwnoPf58YtICyytMv2t0e4h7cwBdfpaoVY=";
-   };
- 
--  cargoHash = "sha256-6YmpsKkf/Mox98fRdrwbwzFohgOicRfCxcAIGSwmT7g=";
-+  cargoHash = "sha256-lNctnxVntxRZaS9XeII1sQZ2ZNKkSvd8n+bq5Fwd6QM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534738`
+Commit: `d3e772f6967e936932f11d276514cab368aad9e0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 40 packages built:
+
+- mlflow-server
+- python313Packages.databricks-sdk
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-aws
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-classic
+- python313Packages.langchain-community
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-openai
+- python313Packages.langchain-xai
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-store-mongodb
+- python313Packages.mlflow
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.torchtune
+- python314Packages.databricks-sdk
+- python314Packages.langchain
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-openai
+- python314Packages.langchain-xai
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
