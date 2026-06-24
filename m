@@ -1,77 +1,42 @@
-From: "starmaid" <nicholas.masso.14@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ipinfo: init at 5.3.0
-Date: Wed, 24 Jun 2026 08:38:03 +0000
-Message-ID: <534855.patch.f77cf7b50dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <534855@nixpkgs.nixlore.dev>
-References: <534855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misskey: 2026.5.4 -> 2026.6.0
+Date: Wed, 24 Jun 2026 08:38:12 +0000
+Message-ID: <534666.c4787409935@nixpkgs.nixlore.dev>
+In-Reply-To: <534666@nixpkgs.nixlore.dev>
+References: <534666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534855/commits/f77cf7b50dcfdd75313124d373a87c4cc95f2cd7
-X-GitHub-Login: starmaid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534666#issuecomment-4787409935
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ipinfo/default.nix         | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipinfo/default.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ipinfo/default.nix b/pkgs/development/python-modules/ipinfo/default.nix
-new file mode 100644
-index 000000000000..6cdca637344e
---- /dev/null
-+++ b/pkgs/development/python-modules/ipinfo/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  aiohttp,
-+  cachetools,
-+  requests,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ipinfo";
-+  version = "5.3.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-eVP2ak/Sio8oCLNTQC5ZXYMQpFUAj5VOGoeMzntOcTM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [ "ipinfo" ];
-+
-+  dependencies = [
-+    aiohttp
-+    cachetools
-+    requests
-+  ];
-+
-+  meta = {
-+    homepage = "https://github.com/ipinfo/python";
-+    description = "Official Python Library for IPinfo API";
-+    license = lib.licenses.apsl20;
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c27fa1eb61d7..fa61df9c417b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7811,6 +7811,8 @@ self: super: with self; {
- 
-   ipfshttpclient = callPackage ../development/python-modules/ipfshttpclient { };
- 
-+  ipinfo = callPackage ../development/python-modules/ipinfo { };
-+
-   iplotx = callPackage ../development/python-modules/iplotx { };
- 
-   ipsw-parser = callPackage ../development/python-modules/ipsw-parser { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 534666 -a misskey.passthru.tests`
+Commit: [`454d0460eb19a228db0f141c7c2c06de0d779afc`](https://github.com/NixOS/nixpkgs/commit/454d0460eb19a228db0f141c7c2c06de0d779afc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/454d0460eb19a228db0f141c7c2c06de0d779afc..pull/534666/head))
+Merge: [`99b8171e8517b761efbbc0b6a016d9bc92c19ee8`](https://github.com/NixOS/nixpkgs/commit/99b8171e8517b761efbbc0b6a016d9bc92c19ee8)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28082661841/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- misskey
+- misskey.passthru.tests.misskey
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- misskey.passthru.tests.misskey
+
+  :white_check_mark: 1 package built:
+
+- misskey
