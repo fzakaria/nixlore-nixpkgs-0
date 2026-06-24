@@ -1,17 +1,17 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.copier: 9.15.2 -> 9.16.0
-Date: Wed, 24 Jun 2026 15:06:14 +0000
-Message-ID: <534785.r4563429595@nixpkgs.nixlore.dev>
-In-Reply-To: <534785@nixpkgs.nixlore.dev>
-References: <534785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.6.0 -> 4.6.1
+Date: Wed, 24 Jun 2026 15:07:26 +0000
+Message-ID: <534973.r4563440152@nixpkgs.nixlore.dev>
+In-Reply-To: <534973@nixpkgs.nixlore.dev>
+References: <534973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534785#pullrequestreview-4563429595
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534973#pullrequestreview-4563440152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
