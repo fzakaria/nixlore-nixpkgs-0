@@ -1,49 +1,44 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.6.5 -> 2026.6.11
-Date: Wed, 24 Jun 2026 07:40:22 +0000
-Message-ID: <533304.c4786974089@nixpkgs.nixlore.dev>
-In-Reply-To: <533304@nixpkgs.nixlore.dev>
-References: <533304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.3.0 -> 1.4.0
+Date: Wed, 24 Jun 2026 08:46:09 +0000
+Message-ID: <533391.c4787473470@nixpkgs.nixlore.dev>
+In-Reply-To: <533391@nixpkgs.nixlore.dev>
+References: <533391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533304#issuecomment-4786974089
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533391#issuecomment-4787473470
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this appears to have broken Darwin. Fixed upstream though https://github.com/jdx/mise/pull/10519
+## :x: `nixpkgs-review` result
 
-error
-```
-error: Cannot build '/nix/store/p2013wrqqbjf86lqiqv8zd96562wf4x9-mise-2026.6.11.drv'.
-       Reason: builder failed with exit code 101.
-       Output paths:
-         /nix/store/03jl7isp4nxp05s0kld1csj52wsz2ac2-mise-2026.6.11
-       Last 25 log lines:
-       > test versions_host::tests::test_valid_github_release_tag ... ok(B
-       > test versions_host::tests::test_version_list_url_uses_static_asset_path ... ok(B
-       > test versions_host::tests::test_versions_host_error_message_caps_body ... ok(B
-       > test versions_host::tests::test_versions_host_error_message_includes_body ... ok(B
-       > test versions_host::tests::test_versions_host_error_message_uses_generic_label_for_other_statuses ... ok(B
-       > test versions_host::tests::test_versions_host_log_context_fields_quotes_spaces ... ok(B
-       > test versions_host::tests::test_versions_host_log_context_redacts_full_url_credentials ... ok(B
-       >
-       > failures:
-       >
-       > ---- oci::layer::tests::preserve_metadata_dir_layer_keeps_special_permission_bits stdout ----
-       >
-       > thread 'oci::layer::tests::preserve_metadata_dir_layer_keeps_special_permission_bits' (33560373) panicked at src/oci/layer.rs:712:17:
-       > assertion `left == right` failed: mode for bin/helper
-       >   left: 493
-       >  right: 2541
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     oci::layer::tests::preserve_metadata_dir_layer_keeps_special_permission_bits
-       >
-       > test result: FAILED(B. 1349 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.62s
-       >
-       > error: test failed, to rerun pass `--bin mise`
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 533391`
+Commit: [`f266705e0f6a267347a06fe2b75e7c2ffeb84d00`](https://github.com/NixOS/nixpkgs/commit/f266705e0f6a267347a06fe2b75e7c2ffeb84d00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f266705e0f6a267347a06fe2b75e7c2ffeb84d00..pull/533391/head))
+Merge: [`98f9fed83d436c9337bcb6e0f9057d7f824d467f`](https://github.com/NixOS/nixpkgs/commit/98f9fed83d436c9337bcb6e0f9057d7f824d467f)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28086327303/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stoat-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stoat-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- stoat-desktop
