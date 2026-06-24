@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
-Date: Wed, 24 Jun 2026 21:29:43 +0000
-Message-ID: <533770.rc3470437622@nixpkgs.nixlore.dev>
-In-Reply-To: <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
-References: <533770@nixpkgs.nixlore.dev> <533770.patch.42c975fc2dbd@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jun 2026 22:32:52 +0000
+Message-ID: <533770.rc3470700980@nixpkgs.nixlore.dev>
+In-Reply-To: <533770.rc3470437622@nixpkgs.nixlore.dev>
+References: <533770@nixpkgs.nixlore.dev> <533770.rc3470437622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3470437622
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3470700980
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +              out = mkOutput "out";
 > +            }
 
-I think we can do better here: when there’s only one output, `commonAttrs` and `mkOutput "out"` should be functionally equivalent. We could set `outputSpecified` in `commonAttrs`, or just leave it out.
-
-Though the caveat is using `overrideAttrs` to add a new default output to a single‐output package…
+`getOutput` does use `outputSpecified` like this:
+```nix
+  getOutput =
+    output: pkg:
+    if !pkg ? outputSpecified || !pkg.outputSpecified then pkg.${output} or pkg.out or pkg else pkg;
+```
+Although if it's a single output, it shouldn't matter. If we add a new output, won't the `overrideAttrs` result in a new call to this function, thereby making it fine?
