@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piv-agent: 0.24.0 -> 2.0.0
-Date: Wed, 24 Jun 2026 08:38:44 +0000
-Message-ID: <534856.patch.45c9747b1475@nixpkgs.nixlore.dev>
-In-Reply-To: <534856@nixpkgs.nixlore.dev>
-References: <534856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glpi-agent: 1.17 -> 1.18
+Date: Wed, 24 Jun 2026 08:38:54 +0000
+Message-ID: <534857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534856/commits/45c9747b1475e1b5a8c8ba618e3286081d238486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534857
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piv-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog : https://github.com/glpi-project/glpi-agent/blob/develop/Changes
+Diff : https://github.com/glpi-project/glpi-agent/compare/1.17...1.18
 
-diff --git a/pkgs/by-name/pi/piv-agent/package.nix b/pkgs/by-name/pi/piv-agent/package.nix
-index e9e136784319..e4ae33b1386d 100644
---- a/pkgs/by-name/pi/piv-agent/package.nix
-+++ b/pkgs/by-name/pi/piv-agent/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "piv-agent";
--  version = "0.24.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "smlx";
-     repo = "piv-agent";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-fFnUWV+q9M0QS84N59DKMVQ+uTG8adZaUi1fPipwF/U=";
-+    hash = "sha256-j8u6/Hn6v2OMCTks6O/r4SpBoTvaOl/M7r6GYgECUpw=";
-   };
- 
--  vendorHash = "sha256-j8Sq8j99APyOmfgpqkaVTgawJ0ahToHQt71TMBoafm0=";
-+  vendorHash = "sha256-RezpLJzSL6TfS60DJOdznLKLPUdFcqTBZBQxw5UWavM=";
- 
-   subPackages = [ "cmd/piv-agent" ];
- 
+CVE :
+- GHSA-vwv6-85p7-mjvc
+- CVE-2026-52765
+- CVE-2026-45621
+- CVE-2026-46615
+- CVE-2026-52764
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/534857
+base-commit: 07fa19ba57a60e0de43e38025940da01085c309f
