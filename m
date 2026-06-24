@@ -1,15 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: lixPackageSets.latest.lix
-Date: Wed, 24 Jun 2026 11:28:51 +0000
-Message-ID: <534713.c4788745461@nixpkgs.nixlore.dev>
-In-Reply-To: <534713@nixpkgs.nixlore.dev>
-References: <534713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-06-12 -> 0-unstable-2026-06-23
+Date: Wed, 24 Jun 2026 11:30:41 +0000
+Message-ID: <534783.r4561736255@nixpkgs.nixlore.dev>
+In-Reply-To: <534783@nixpkgs.nixlore.dev>
+References: <534783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534713#issuecomment-4788745461
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534783#pullrequestreview-4561736255
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @atemu presumably this is going to happen again with https://github.com/NixOS/nixpkgs/pull/534906 since the patch was a backport
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
