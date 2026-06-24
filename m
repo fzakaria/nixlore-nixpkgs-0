@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] casync: drop fuse as optional dependency
-Date: Wed, 24 Jun 2026 13:34:57 +0000
-Message-ID: <534923.rc3467485065@nixpkgs.nixlore.dev>
-In-Reply-To: <534923.patch.c3fb5c66a30a@nixpkgs.nixlore.dev>
-References: <534923@nixpkgs.nixlore.dev> <534923.patch.c3fb5c66a30a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "maintainers: drop Scriptkiddi"
+Date: Wed, 24 Jun 2026 13:35:37 +0000
+Message-ID: <534823.r4562671163@nixpkgs.nixlore.dev>
+In-Reply-To: <534823@nixpkgs.nixlore.dev>
+References: <534823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534923#discussion_r3467485065
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534823#pullrequestreview-4562671163
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/casync/package.nix b/pkgs/by-name/ca/casync/package.nix
-> @@ -9,19 +9,22 @@
-> [...]
->    selinuxSupport ? true,
->    udevSupport ? true,
->    glibcLocales,
->    rsync,
->    udevCheckHook,
->  }:
->  
-> +assert lib.assertMsg (
+Approved.
 
-Can you add a comment with the upstream issue about fuse3 support?
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
