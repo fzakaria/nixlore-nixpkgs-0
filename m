@@ -1,15 +1,17 @@
-From: "findus" <findus@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oven-media-engine: 0.17.1-> 0.20.5
-Date: Wed, 24 Jun 2026 18:09:03 +0000
-Message-ID: <534977.c4792292057@nixpkgs.nixlore.dev>
-In-Reply-To: <534977@nixpkgs.nixlore.dev>
-References: <534977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: fix missing build dependency (darwin)
+Date: Wed, 24 Jun 2026 18:09:09 +0000
+Message-ID: <534779.c4792292787@nixpkgs.nixlore.dev>
+In-Reply-To: <534779@nixpkgs.nixlore.dev>
+References: <534779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534977#issuecomment-4792292057
-X-GitHub-Login: findus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534779#issuecomment-4792292787
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb I moved ffmpeg back to ffmpeg_6 as I couldn't bring the patch to work, it now uses a minimal ffmpeg 6 version that is option wise close to the official build script.
+> and also it seems to be only needed on darwin
+
+That's wrong, it seems just that qtwayland shadows the need on Linux (which has qtshadertools as a recursive dependency).
