@@ -1,42 +1,15 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tree-sitter-grammars.tree-sitter-yuck: 0.0.2-unstable-2024-05-05 -> 0.0.2-unstable-2026-04-03
-Date: Wed, 24 Jun 2026 18:31:33 +0000
-Message-ID: <535039.patch.cf14bc0e4030@nixpkgs.nixlore.dev>
-In-Reply-To: <535039@nixpkgs.nixlore.dev>
-References: <535039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 149.0.7827.155 -> 149.0.7827.196
+Date: Wed, 24 Jun 2026 18:32:55 +0000
+Message-ID: <534981.merged.1782325975@nixpkgs.nixlore.dev>
+In-Reply-To: <534981@nixpkgs.nixlore.dev>
+References: <534981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039/commits/cf14bc0e4030dc12be462e9fbee89e0fffe4c008
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534981
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrated to community-maintained tree-sitter-grammars organization.
-
-Closes #508006
----
- .../tr/tree-sitter/grammars/grammar-sources.nix        | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index b31ed33b99e0..500aaf367736 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -3191,10 +3191,12 @@
-   };
- 
-   yuck = {
--    version = "0.0.2-unstable-2024-05-05";
--    url = "github:Philipp-M/tree-sitter-yuck";
--    rev = "e877f6ade4b77d5ef8787075141053631ba12318";
--    hash = "sha256-l8c1/7q8S78jGyl+VAVVgs8wq58PrrjycyJfWXsCgAI=";
-+    version = "0.0.2-unstable-2026-04-03";
-+    url = "github:tree-sitter-grammars/tree-sitter-yuck";
-+    rev = "6c60112b3b3e739fb1ca4a8ea4bea2b6ffe11318";
-+    hash = "sha256-ZbUN9lv2nGgpQ0rU+H38gSCdCSav//47ESHXDMuQX7c=";
-+    # Fails strict schema validation due to empty string properties
-+    checkTreeSitterJson = false;
-     meta = {
-       license = lib.licenses.mit;
-       maintainers = with lib.maintainers; [
+Merged into release-26.05 as 2d5737ac48d427b2e8d77432c2aa78ee8c0223f5.
