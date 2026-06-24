@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ocamlPackages.eliom: 12.0.1 -> 12.1.0
-Date: Wed, 24 Jun 2026 07:33:07 +0000
-Message-ID: <534839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.eliom: 12.0.1 -> 12.1.0
+Date: Wed, 24 Jun 2026 07:33:08 +0000
+Message-ID: <534839.patch.056d979c2dba@nixpkgs.nixlore.dev>
+In-Reply-To: <534839@nixpkgs.nixlore.dev>
+References: <534839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534839/commits/056d979c2dbac6a5969ce7e62512c31aeba6e4db
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534575.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3c2ca0601c6cbe2e29ddb2fe19edda57a2dd116b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/534839
-base-commit: da9a878bc1c2157a607bf80363412ba5bb00731c
+ pkgs/development/ocaml-modules/eliom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+index 11e53f052606..b2910394647b 100644
+--- a/pkgs/development/ocaml-modules/eliom/default.nix
++++ b/pkgs/development/ocaml-modules/eliom/default.nix
+@@ -19,13 +19,13 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "eliom";
+-  version = "12.0.1";
++  version = "12.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ocsigen";
+     repo = "eliom";
+     tag = finalAttrs.version;
+-    hash = "sha256-Lja3Xe3FszzyILhpOXWTyA0ippaU6aW5CJ06WEKgbkA=";
++    hash = "sha256-VJHt64XheW+JPZ3pynlOvpTgXf5nE9HCB4K1bWUXmAs=";
+   };
+ 
+   nativeBuildInputs = [
