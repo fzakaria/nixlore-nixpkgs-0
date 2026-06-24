@@ -1,15 +1,25 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-06-08 -> 0-unstable-2026-06-23
+Subject: Re: [PATCH 0/1] crowdsec: refactor
 Date: Wed, 24 Jun 2026 11:36:35 +0000
-Message-ID: <534801.c4788812990@nixpkgs.nixlore.dev>
-In-Reply-To: <534801@nixpkgs.nixlore.dev>
-References: <534801@nixpkgs.nixlore.dev>
+Message-ID: <534898.rc3466753672@nixpkgs.nixlore.dev>
+In-Reply-To: <534898.rc3466742866@nixpkgs.nixlore.dev>
+References: <534898@nixpkgs.nixlore.dev> <534898.rc3466742866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534801#issuecomment-4788812990
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534898#discussion_r3466753672
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
+> @@ -18,11 +19,21 @@ buildGoModule (finalAttrs: {
+>  
+>    vendorHash = "sha256-RDkttsV4PNOfjWPr4v+uIwdkmXYH83vkYFQQIO3CYGE=";
+>  
+> -  nativeBuildInputs = [ installShellFiles ];
+> +  nativeBuildInputs = [
+> +    installShellFiles
+> +    makeWrapper
+
+okeydokey. Will do.
