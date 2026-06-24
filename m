@@ -1,13 +1,13 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.15.0 -> 0.15.2
-Date: Wed, 24 Jun 2026 15:30:59 +0000
-Message-ID: <534827.c4790942501@nixpkgs.nixlore.dev>
-In-Reply-To: <534827@nixpkgs.nixlore.dev>
-References: <534827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spaceship-prompt: 4.22.3 -> 4.22.4
+Date: Wed, 24 Jun 2026 15:31:29 +0000
+Message-ID: <534944.c4790946977@nixpkgs.nixlore.dev>
+In-Reply-To: <534944@nixpkgs.nixlore.dev>
+References: <534944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534827#issuecomment-4790942501
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534944#issuecomment-4790946977
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
