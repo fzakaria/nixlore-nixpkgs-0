@@ -1,37 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/acme: remove unused symbols
-Date: Wed, 24 Jun 2026 17:02:18 +0000
-Message-ID: <535017.patch.56bba7c6dbef@nixpkgs.nixlore.dev>
-In-Reply-To: <535017@nixpkgs.nixlore.dev>
-References: <535017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo-plugin-auth: 1.0.15 -> 1.0.16
+Date: Wed, 24 Jun 2026 17:03:44 +0000
+Message-ID: <534915.merged.1782320624@nixpkgs.nixlore.dev>
+In-Reply-To: <534915@nixpkgs.nixlore.dev>
+References: <534915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535017/commits/56bba7c6dbefbc939ba42b9746e53f9155c19732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534915
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 633f52c08ecf2677092833ca8e7951b4d31004c8)
----
- nixos/modules/security/acme/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 1f09716c6322..7bce714b2a0b 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -2,13 +2,11 @@
-   config,
-   lib,
-   pkgs,
--  options,
-   ...
- }:
- let
- 
-   cfg = config.security.acme;
--  opt = options.security.acme;
-   user = if cfg.useRoot then "root" else "acme";
- 
-   # Used to calculate timer accuracy for coalescing
+Merged into master as d147df6853f693ca499fae0b341656c0b673d38f.
