@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] wealthfolio-server: init at 3.5.2, nixos/wealthfolio: init
-Date: Thu, 25 Jun 2026 09:36:21 +0000
-Message-ID: <522410.rc3473349389@nixpkgs.nixlore.dev>
-In-Reply-To: <522410.patch.cdb61286b353@nixpkgs.nixlore.dev>
-References: <522410@nixpkgs.nixlore.dev> <522410.patch.cdb61286b353@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 09:56:03 +0000
+Message-ID: <522410.rc3473473359@nixpkgs.nixlore.dev>
+In-Reply-To: <522410.rc3473349389@nixpkgs.nixlore.dev>
+References: <522410@nixpkgs.nixlore.dev> <522410.rc3473349389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#discussion_r3473349389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522410#discussion_r3473473359
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        ExecStart = pkgs.writeShellScript "wealthfolio-start" ''
 
-Please use script one option level up instead
+I will do that this evening, thanks for the review!
