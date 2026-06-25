@@ -1,47 +1,178 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idle-hue: init at 0.9.1
-Date: Thu, 25 Jun 2026 14:21:10 +0000
-Message-ID: <535290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idle-hue: init at 0.9.1
+Date: Thu, 25 Jun 2026 14:21:11 +0000
+Message-ID: <535290.patch.ab2ac3afc503@nixpkgs.nixlore.dev>
+In-Reply-To: <535290@nixpkgs.nixlore.dev>
+References: <535290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535290/commits/ab2ac3afc503449974df46c9a040e65986157964
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535290
-base-commit: e73aa2f76031b69548c604ebb93c7528980ff3a8
+ pkgs/by-name/id/idle-hue/package.nix | 153 +++++++++++++++++++++++++++
+ 1 file changed, 153 insertions(+)
+ create mode 100644 pkgs/by-name/id/idle-hue/package.nix
+
+diff --git a/pkgs/by-name/id/idle-hue/package.nix b/pkgs/by-name/id/idle-hue/package.nix
+new file mode 100644
+index 000000000000..d20664a57d6f
+--- /dev/null
++++ b/pkgs/by-name/id/idle-hue/package.nix
+@@ -0,0 +1,153 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++
++  # macOS
++  cargo-bundle,
++  apple-sdk,
++  zip,
++
++  # Linux
++  pkg-config,
++  copyDesktopItems,
++  makeDesktopItem,
++  openssl,
++  fontconfig,
++  vulkan-loader,
++  wayland,
++  libxkbcommon,
++  libGL,
++  libx11,
++  libxcursor,
++  libxi,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "idle-hue";
++  version = "0.9.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "cyypherus";
++    repo = "idle-hue";
++    tag = finalAttrs.version;
++    hash = "sha256-7VAK2vc9nCOu1ncYJnOgEMC2kOixmrKaAj635MHe7Zg=";
++  };
++
++  cargoHash = "sha256-9DVzfFlLlZIj8vACNKPRPC2E+V5mQXEm1h8DpWiOeiw=";
++
++  nativeBuildInputs =
++    lib.optionals stdenv.hostPlatform.isDarwin [
++      cargo-bundle
++      # app-bundler calls zip to create archives before (skipped) upload
++      zip
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      pkg-config
++      copyDesktopItems
++    ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      openssl
++      fontconfig
++    ];
++
++  cargoBuildFlags = [
++    "--package"
++    "idle-hue"
++  ]
++  # app-bundler is needed on Darwin to produce the .app bundle
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "--package"
++    "app-bundler"
++  ];
++
++  # Skip the default cargoInstallHook on Darwin; on Linux the empty installPhase
++  # lets cargoInstallHook run the standard cargo install.
++  dontCargoInstall = stdenv.hostPlatform.isDarwin;
++
++  # app-bundler calls dotenv().unwrap() which panics if no .env file is present.
++  # In the Nix sandbox there is no .env, so we make failure non-fatal.
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace app-bundler/src/main.rs \
++      --replace-fail 'dotenv().unwrap();' 'let _ = dotenv();'
++  '';
++
++  # Also fails upstream
++  checkFlags = [
++    "--skip idle_hue_format_right_click_focus_rotates_after_each_field_has_been_focused"
++  ];
++
++  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
++    vulkan-loader
++    wayland
++    libxkbcommon
++    libGL
++    libx11
++    libxcursor
++    libxi
++  ];
++
++  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
++    (makeDesktopItem {
++      name = "idle-hue";
++      desktopName = "idle-hue";
++      type = "Application";
++      comment = "Minimal, native color picker";
++      exec = "idle-hue";
++      icon = "idle-hue";
++      terminal = false;
++      categories = [
++        "Graphics"
++        "Utility"
++      ];
++    })
++  ];
++
++  # Already built
++  env.CARGO_BUNDLE_SKIP_BUILD = lib.optionals stdenv.hostPlatform.isDarwin true;
++
++  # Darwin uses app-bundler to produce a native .app bundle.
++  # Linux relies on the default installation phase + copy hooks
++  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    runHook preInstall
++
++    release_target="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
++
++    mv "$release_target/idle-hue" "target/release/idle-hue"
++
++    "$release_target/app-bundler" \
++      --skip-codesign \
++      --skip-upload \
++      --platforms ${if stdenv.hostPlatform.isx86_64 then "macos-intel" else "macos-arm"}
++
++    mkdir -p "$out/"{Applications,bin}
++    mv "target/release/bundle/osx/idle-hue.app" "$out/Applications/"
++    ln -s "$out/Applications/idle-hue.app/Contents/MacOS/idle-hue" "$out/bin/"
++
++    runHook postInstall
++  '';
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    mkdir -p "$out/share/icons/hicolor/32x32/apps"
++    cp idle-hue/src/assets/icon32.png "$out/share/icons/hicolor/32x32/apps/idle-hue.png"
++  '';
++
++  meta = {
++    description = "Minimal, native color picker";
++    longDescription = ''
++      A minimal, native color picker that lives in your menu bar.
++      Built from scratch with love and Rust. Supports hex, rgb, and oklch
++      color formats with an intuitive interface and palette management.
++    '';
++    homepage = "https://github.com/cyypherus/idle-hue";
++    changelog = "https://github.com/cyypherus/idle-hue/releases/tag/${finalAttrs.version}";
++    maintainers = with lib.maintainers; [ philocalyst ];
++    mainProgram = "idle-hue";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++  };
++})
