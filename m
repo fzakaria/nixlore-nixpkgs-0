@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maturinBuildHook: respect dontStrip when calling hook
-Date: Thu, 25 Jun 2026 21:10:13 +0000
-Message-ID: <535394.closed.1782421813@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 21:10:15 +0000
+Message-ID: <535394.reopened.1782421815@nixpkgs.nixlore.dev>
 In-Reply-To: <535394@nixpkgs.nixlore.dev>
 References: <535394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
