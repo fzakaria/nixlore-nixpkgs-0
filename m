@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lookyloo-models: 0.2.8 -> 0.2.9
-Date: Thu, 25 Jun 2026 12:12:50 +0000
-Message-ID: <535241.c4799073309@nixpkgs.nixlore.dev>
-In-Reply-To: <535241@nixpkgs.nixlore.dev>
-References: <535241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.121 -> 3.1.122
+Date: Thu, 25 Jun 2026 12:13:08 +0000
+Message-ID: <535162.c4799075844@nixpkgs.nixlore.dev>
+In-Reply-To: <535162@nixpkgs.nixlore.dev>
+References: <535162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535241#issuecomment-4799073309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535162#issuecomment-4799075844
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535241`
-Commit: `ebec5565bacb86332463457e779a0dbb9169607f`
+Command: `nixpkgs-review pr 535162`
+Commit: `5e4d57e664b9cb7b9d537839b7960c1ad6451937`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 2 packages built:
 
-- lacus
-- python313Packages.lacuscore
-- python313Packages.lookyloo-models
-- python313Packages.playwrightcapture
-- python313Packages.pylacus
-- python313Packages.pylookyloo
-- python314Packages.lacuscore
-- python314Packages.lookyloo-models
-- python314Packages.playwrightcapture
-- python314Packages.pylacus
-- python314Packages.pylookyloo
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
