@@ -1,15 +1,15 @@
-From: "amusingimpala75" <amusingimpala75@users.noreply.github.com>
+From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] terminal-notifier: replace binary fetch with build
-Date: Thu, 25 Jun 2026 16:50:46 +0000
-Message-ID: <529756.closed.1782406246@nixpkgs.nixlore.dev>
-In-Reply-To: <529756@nixpkgs.nixlore.dev>
-References: <529756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyairtable: 3.3.0 -> 3.4.0
+Date: Thu, 25 Jun 2026 17:41:45 +0000
+Message-ID: <530017.c4802505536@nixpkgs.nixlore.dev>
+In-Reply-To: <530017@nixpkgs.nixlore.dev>
+References: <530017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529756
-X-GitHub-Login: amusingimpala75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530017#issuecomment-4802505536
+X-GitHub-Login: stupidcomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge
