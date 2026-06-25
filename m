@@ -1,47 +1,223 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian@arianvp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/virtualisation/nspawn-container: add virtualisation.credentials support
-Date: Thu, 25 Jun 2026 11:50:26 +0000
-Message-ID: <535258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/virtualisation/nspawn-container: add virtualisation.credentials support
+Date: Thu, 25 Jun 2026 11:50:27 +0000
+Message-ID: <535258.patch.b4a5a3d28f06@nixpkgs.nixlore.dev>
+In-Reply-To: <535258@nixpkgs.nixlore.dev>
+References: <535258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535258/commits/b4a5a3d28f06bb80b99ab5b54382a83d3232fe87
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535258
-base-commit: 3d47d8331a0bd1c9367d2f1913722b1a19427d92
+ .../virtualisation/credentials-options.nix    | 63 +++++++++++++
+ .../nspawn-container/default.nix              |  7 +-
+ nixos/modules/virtualisation/qemu-vm.nix      | 88 +++----------------
+ 3 files changed, 83 insertions(+), 75 deletions(-)
+ create mode 100644 nixos/modules/virtualisation/credentials-options.nix
+
+diff --git a/nixos/modules/virtualisation/credentials-options.nix b/nixos/modules/virtualisation/credentials-options.nix
+new file mode 100644
+index 000000000000..3345f6933784
+--- /dev/null
++++ b/nixos/modules/virtualisation/credentials-options.nix
+@@ -0,0 +1,63 @@
++{ lib, pkgs, ... }:
++{
++  options.virtualisation.credentials = lib.mkOption {
++    description = ''
++      Credentials to pass to the VM or container using systemd's credential system.
++
++      See {manpage}`systemd.exec(5)`, {manpage}`systemd-creds(1)` and https://systemd.io/CREDENTIALS/ for more
++      information about systemd credentials.
++    '';
++    default = { };
++    example = lib.literalExpression ''
++      {
++        database-password = {
++          text = "my-secret-password";
++        };
++        ssl-cert = {
++          source = "./cert.pem";
++        };
++        binary-key = {
++          source = "./private.der";
++        };
++      }
++    '';
++    type = lib.types.attrsOf (
++      lib.types.submodule (
++        {
++          name,
++          options,
++          config,
++          ...
++        }:
++        {
++          options = {
++            source = lib.mkOption {
++              type = lib.types.nullOr (lib.types.pathWith { });
++              default = null;
++              description = ''
++                Source file on the host containing the credential data.
++              '';
++            };
++            text = lib.mkOption {
++              default = null;
++              type = lib.types.nullOr lib.types.str;
++              description = ''
++                Text content of the credential.
++
++                For binary data or when the credential content should come from
++                an existing file, use `source` instead.
++
++                ::: {.warning}
++                The text here is stored in the host's nix store as a file.
++                :::
++              '';
++            };
++          };
++          config.source = lib.mkIf (config.text != null) (
++            lib.mkDerivedConfig options.text (pkgs.writeText name)
++          );
++        }
++      )
++    );
++  };
++}
+diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
+index 9100b580768b..82a06929e925 100644
+--- a/nixos/modules/virtualisation/nspawn-container/default.nix
++++ b/nixos/modules/virtualisation/nspawn-container/default.nix
+@@ -21,6 +21,10 @@ let
+   cfg = config.virtualisation;
+ in
+ {
++  imports = [
++    ../credentials-options.nix
++  ];
++
+   options = {
+ 
+     virtualisation.cmdline = lib.mkOption {
+@@ -131,7 +135,8 @@ in
+ 
+       # Send a READY=1 notification to a socket when the container is fully booted.
+       "--notify-ready=yes"
+-    ];
++    ]
++    ++ lib.mapAttrsToList (name: cred: "--load-credential=${name}:${cred.source}") cfg.credentials;
+ 
+     system.build.nspawn =
+       let
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 8d2817c23bf0..8230da280b50 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -399,6 +399,7 @@ in
+   imports = [
+     ../profiles/qemu-guest.nix
+     ./disk-size-option.nix
++    ./credentials-options.nix
+     (mkRenamedOptionModule
+       [
+         "virtualisation"
+@@ -1126,81 +1127,20 @@ in
+     };
+ 
+     virtualisation.credentials = mkOption {
+-      description = ''
+-        Credentials to pass to the VM using systemd's credential system.
+-
+-        See {manpage}`systemd.exec(5)` , {manpage}`systemd-creds(1)` and https://systemd.io/CREDENTIALS/ for more
+-        information about systemd credentials.
+-      '';
+-      default = { };
+-      example = {
+-        database-password = {
+-          text = "my-secret-password";
+-        };
+-        ssl-cert = {
+-          source = "./cert.pem";
+-        };
+-        binary-key = {
+-          mechanism = "fw_cfg";
+-          source = "./private.der";
+-        };
+-        config-file = {
+-          mechanism = "smbios";
+-          text = ''
+-            [database]
+-            host=localhost
+-            port=5432
+-          '';
+-        };
+-      };
+       type = types.attrsOf (
+-        lib.types.submodule (
+-          {
+-            name,
+-            options,
+-            config,
+-            ...
+-          }:
+-          {
+-            options = {
+-              mechanism = lib.mkOption {
+-                type = lib.types.enum [
+-                  "fw_cfg"
+-                  "smbios"
+-                ];
+-                default = if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg";
+-                defaultText = lib.literalExpression ''if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg"'';
+-                description = ''
+-                  The mechanism used to pass the credential to the VM.
+-                '';
+-              };
+-              source = lib.mkOption {
+-                type = lib.types.nullOr (lib.types.pathWith { });
+-                default = null;
+-                description = ''
+-                  Source file on the host containing the credential data.
+-                '';
+-              };
+-              text = lib.mkOption {
+-                default = null;
+-                type = lib.types.nullOr lib.types.str;
+-                description = ''
+-                  Text content of the credential.
+-
+-                  For binary data or when the credential content should come from
+-                  an existing file, use `source` instead.
+-
+-                  ::: {.warning}
+-                  The text here is stored in the host's nix store as a file.
+-                  :::
+-                '';
+-              };
+-            };
+-            config.source = lib.mkIf (config.text != null) (
+-              lib.mkDerivedConfig options.text (pkgs.writeText name)
+-            );
+-          }
+-        )
++        lib.types.submodule {
++          options.mechanism = lib.mkOption {
++            type = lib.types.enum [
++              "fw_cfg"
++              "smbios"
++            ];
++            default = if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg";
++            defaultText = lib.literalExpression ''if pkgs.stdenv.hostPlatform.isx86 then "smbios" else "fw_cfg"'';
++            description = ''
++              The mechanism used to pass the credential to the VM.
++            '';
++          };
++        }
+       );
+     };
+ 
