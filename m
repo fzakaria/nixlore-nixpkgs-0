@@ -1,52 +1,98 @@
-From: "yet-another-npc" <yet-another-npc@users.noreply.github.com>
+From: "Nidhish Chauhan" <solemnsquire@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fbpdf: init at 2025-01-25
-Date: Thu, 25 Jun 2026 13:11:40 +0000
-Message-ID: <535271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fbpdf: init at 2025-01-25
+Date: Thu, 25 Jun 2026 13:11:41 +0000
+Message-ID: <535271.patch.7d7f17a8486a@nixpkgs.nixlore.dev>
+In-Reply-To: <535271@nixpkgs.nixlore.dev>
+References: <535271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535271/commits/7d7f17a8486a7dcd0cb2b080ecb20bc05bc9077a
 X-GitHub-Login: yet-another-npc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [fbpdf](https://github.com/aligrudi/fbpdf) which is a framebuffer PDF and DjVu viewer.
-
-- <mark> readelf </mark> confirms correct dynamic linkage
-- runtime framebuffer test could not be performed on my machine because Fedora Wayland session has no <mark> /dev/fb0 </mark> available
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535271
-base-commit: 888073d6d4050b44af7b35cee32f13d4f030062b
+ pkgs/by-name/fb/fbpdf/package.nix | 73 +++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/fb/fbpdf/package.nix
+
+diff --git a/pkgs/by-name/fb/fbpdf/package.nix b/pkgs/by-name/fb/fbpdf/package.nix
+new file mode 100644
+index 000000000000..c4aa8a5bddb8
+--- /dev/null
++++ b/pkgs/by-name/fb/fbpdf/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  mupdf,
++  djvulibre,
++  libjpeg,
++  poppler,
++  installShellFiles,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fbpdf";
++  version = "0-unstable-2025-01-25";
++
++  src = fetchFromGitHub {
++    owner = "aligrudi";
++    repo = "fbpdf";
++    rev = "6a0d77f06f6f03085a5b786d1feb8a041318b30a";
++    hash = "sha256-7NlOiPaGradi+brjd5X9IjvEGbWdTTTQ+PMAx6xw0Uk=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    installShellFiles
++  ];
++
++  buildInputs = [
++    mupdf
++    djvulibre
++    libjpeg
++    poppler
++  ];
++
++  #nixpkg's mupdf exposes a single shared libmupdf while fbpdf's upstream
++  #Makefile links against older split mupdf libraries (libmupdf-third,
++  #libmupdf-pkcs7, libmupdf-threads). Patch the link flags to match
++  #current nixpkgs mupdf.
++  postPatch = ''
++    substituteInPlace Makefile  \
++      --replace-fail "-lmupdf -lmupdf-third -lmupdf-pkcs7 -lmupdf-threads -lm" "-lmupdf -lm"
++  '';
++
++  buildFlags = [
++    "fbpdf"
++    "fbdjvu"
++    "fbpdf2"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 fbpdf $out/bin/fbpdf
++    install -Dm755 fbdjvu $out/bin/fbdjvu
++    install -Dm755 fbpdf2 $out/bin/fbpdf2
++    installManPage fbpdf.1
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Linux framebuffer PDF, DjVu, EPUB, XPS, and CBZ viewer";
++    homepage = "https://github.com/aligrudi/fbpdf";
++    mainProgram = "fbpdf";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ castorNova2 ];
++  };
++})
