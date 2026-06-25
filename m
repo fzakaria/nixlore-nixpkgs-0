@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "CherryKitten" <CherryKitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 1.6.3 -> 1.7.1
-Date: Thu, 25 Jun 2026 18:24:49 +0000
-Message-ID: <535352.closed.1782411889@nixpkgs.nixlore.dev>
-In-Reply-To: <535352@nixpkgs.nixlore.dev>
-References: <535352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.21.2 -> 0.21.3
+Date: Thu, 25 Jun 2026 18:25:23 +0000
+Message-ID: <535333.c4802895884@nixpkgs.nixlore.dev>
+In-Reply-To: <535333@nixpkgs.nixlore.dev>
+References: <535333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535352
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535333#issuecomment-4802895884
+X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+it's too warm, i forgot how the bot works lmao
