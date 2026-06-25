@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] flatpak: 1.16.6 -> 1.18.0
-Date: Thu, 25 Jun 2026 20:57:52 +0000
-Message-ID: <534376.c4804084184@nixpkgs.nixlore.dev>
-In-Reply-To: <534376@nixpkgs.nixlore.dev>
-References: <534376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.6.10 -> 2026.6.17
+Date: Thu, 25 Jun 2026 21:00:33 +0000
+Message-ID: <534123.merged.1782421233@nixpkgs.nixlore.dev>
+In-Reply-To: <534123@nixpkgs.nixlore.dev>
+References: <534123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534376#issuecomment-4804084184
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534123
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will track and bump flatpak when appropriate, or pull the patches to 26.05 instead. Sad that the security fixes need to wait a bit, but oh well.
+Merged into master as f5cf6cb136dc51fd122c79126ea671cbb0026fab.
