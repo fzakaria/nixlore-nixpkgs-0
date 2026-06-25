@@ -1,27 +1,17 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Thu, 25 Jun 2026 12:07:37 +0000
-Message-ID: <527621.rc3474221463@nixpkgs.nixlore.dev>
-In-Reply-To: <527621.rc3473826791@nixpkgs.nixlore.dev>
-References: <527621@nixpkgs.nixlore.dev> <527621.rc3473826791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
+Date: Thu, 25 Jun 2026 12:12:19 +0000
+Message-ID: <527879.c4799068770@nixpkgs.nixlore.dev>
+In-Reply-To: <527879@nixpkgs.nixlore.dev>
+References: <527879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3474221463
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#issuecomment-4799068770
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matrix/matrix-authentication-service-upstream.nix b/nixos/tests/matrix/matrix-authentication-service-upstream.nix
-> @@ -0,0 +1,445 @@
-> [...]
-> +    def fetch(url, *opts):
-> +        """GET/POST `url` (with cookies) and return the response body."""
-> +        return dex1.succeed(f"curl -s {COOKIES} {' '.join(opts)} '{url.strip()}'")
-> +
-> +
-> +    def extract_csrf(html):
-> +        match = re.search(r'name="csrf" value="([^"]+)"', html)
-> +        assert match is not None, f"unable to find csrf token in {html}"
+The path produced by `tokenspeed-triton-llvm` seems to be about 6 GB on Hydra: https://hydra.nixos.org/build/331523582#tabs-details
 
-I added `t.assertIsNotNone`, but I needed to keep `assert()` for type checking (as `group()` is not defined on `Match | None`).
+I'm not sure how this one passed, but our normal limit is 4 GiB (of NAR size summed over the outputs, unfortunately it measures uncompressed size)  Maybe some temporary glitch, as here it failed: https://hydra.nixos.org/build/332655299#tabs-buildsteps
