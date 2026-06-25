@@ -1,20 +1,27 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] onnxruntime: add OpenVINO EP support
-Date: Thu, 25 Jun 2026 00:37:56 +0000
-Message-ID: <527714.c4794812665@nixpkgs.nixlore.dev>
-In-Reply-To: <527714@nixpkgs.nixlore.dev>
-References: <527714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Thu, 25 Jun 2026 09:20:01 +0000
+Message-ID: <527621.rc3473248591@nixpkgs.nixlore.dev>
+In-Reply-To: <527621@nixpkgs.nixlore.dev>
+References: <527621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714#issuecomment-4794812665
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3473248591
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd appreciate more testing for it, but I think it should be good to merge without causing issues.
+> diff --git a/nixos/tests/matrix/matrix-authentication-service-upstream.nix b/nixos/tests/matrix/matrix-authentication-service-upstream.nix
+> @@ -0,0 +1,535 @@
+> [...]
+> +          ${nodes.mas1.networking.primaryIPAddress} ${masDomain}
+> +          ${nodes.dex1.networking.primaryIPAddress} ${dexDomain}
+> +          ${nodes.hs1.networking.primaryIPAddress} ${synapseDomain}
+> +        '';
+> +
+> +        environment.systemPackages =
+> +          let
+> +            sendTestMailStarttls = pkgs.writeScriptBin "send-testmail-starttls" ''
 
-My original use-case for this was for a custom fork of opentrack, using my Intel A770 to accelerate head tracking; that works.
-For my local immich-machine-learning instance, I'm seeing [this](https://gist.github.com/nekowinston/c5ef275a0af3d51d2620aead5d70028d) error, which seems to be https://github.com/openvinotoolkit/openvino/issues/34330.
-
-I can't check with other GPUs or NPUs if the same issue occurs :thinking:
+I know @skowalak is doing this already, but for the record, I don't think we need this part, that's already tested by the synapse test-case.
