@@ -1,178 +1,44 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idle-hue: init at 0.9.1
-Date: Thu, 25 Jun 2026 14:21:11 +0000
-Message-ID: <535290.patch.ab2ac3afc503@nixpkgs.nixlore.dev>
-In-Reply-To: <535290@nixpkgs.nixlore.dev>
-References: <535290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] unrar-wrapper: migrate to pyproject, enable __structuredAttrs, enable tests
+Date: Thu, 25 Jun 2026 14:21:26 +0000
+Message-ID: <535288.c4800337429@nixpkgs.nixlore.dev>
+In-Reply-To: <535288@nixpkgs.nixlore.dev>
+References: <535288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535290/commits/ab2ac3afc503449974df46c9a040e65986157964
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535288#issuecomment-4800337429
+X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/id/idle-hue/package.nix | 153 +++++++++++++++++++++++++++
- 1 file changed, 153 insertions(+)
- create mode 100644 pkgs/by-name/id/idle-hue/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/id/idle-hue/package.nix b/pkgs/by-name/id/idle-hue/package.nix
-new file mode 100644
-index 000000000000..d20664a57d6f
---- /dev/null
-+++ b/pkgs/by-name/id/idle-hue/package.nix
-@@ -0,0 +1,153 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  # macOS
-+  cargo-bundle,
-+  apple-sdk,
-+  zip,
-+
-+  # Linux
-+  pkg-config,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  openssl,
-+  fontconfig,
-+  vulkan-loader,
-+  wayland,
-+  libxkbcommon,
-+  libGL,
-+  libx11,
-+  libxcursor,
-+  libxi,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "idle-hue";
-+  version = "0.9.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cyypherus";
-+    repo = "idle-hue";
-+    tag = finalAttrs.version;
-+    hash = "sha256-7VAK2vc9nCOu1ncYJnOgEMC2kOixmrKaAj635MHe7Zg=";
-+  };
-+
-+  cargoHash = "sha256-9DVzfFlLlZIj8vACNKPRPC2E+V5mQXEm1h8DpWiOeiw=";
-+
-+  nativeBuildInputs =
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-+      cargo-bundle
-+      # app-bundler calls zip to create archives before (skipped) upload
-+      zip
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      pkg-config
-+      copyDesktopItems
-+    ];
-+
-+  buildInputs =
-+    lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      openssl
-+      fontconfig
-+    ];
-+
-+  cargoBuildFlags = [
-+    "--package"
-+    "idle-hue"
-+  ]
-+  # app-bundler is needed on Darwin to produce the .app bundle
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--package"
-+    "app-bundler"
-+  ];
-+
-+  # Skip the default cargoInstallHook on Darwin; on Linux the empty installPhase
-+  # lets cargoInstallHook run the standard cargo install.
-+  dontCargoInstall = stdenv.hostPlatform.isDarwin;
-+
-+  # app-bundler calls dotenv().unwrap() which panics if no .env file is present.
-+  # In the Nix sandbox there is no .env, so we make failure non-fatal.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace app-bundler/src/main.rs \
-+      --replace-fail 'dotenv().unwrap();' 'let _ = dotenv();'
-+  '';
-+
-+  # Also fails upstream
-+  checkFlags = [
-+    "--skip idle_hue_format_right_click_focus_rotates_after_each_field_has_been_focused"
-+  ];
-+
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-+    vulkan-loader
-+    wayland
-+    libxkbcommon
-+    libGL
-+    libx11
-+    libxcursor
-+    libxi
-+  ];
-+
-+  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
-+    (makeDesktopItem {
-+      name = "idle-hue";
-+      desktopName = "idle-hue";
-+      type = "Application";
-+      comment = "Minimal, native color picker";
-+      exec = "idle-hue";
-+      icon = "idle-hue";
-+      terminal = false;
-+      categories = [
-+        "Graphics"
-+        "Utility"
-+      ];
-+    })
-+  ];
-+
-+  # Already built
-+  env.CARGO_BUNDLE_SKIP_BUILD = lib.optionals stdenv.hostPlatform.isDarwin true;
-+
-+  # Darwin uses app-bundler to produce a native .app bundle.
-+  # Linux relies on the default installation phase + copy hooks
-+  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    runHook preInstall
-+
-+    release_target="target/${stdenv.hostPlatform.rust.cargoShortTarget}/release"
-+
-+    mv "$release_target/idle-hue" "target/release/idle-hue"
-+
-+    "$release_target/app-bundler" \
-+      --skip-codesign \
-+      --skip-upload \
-+      --platforms ${if stdenv.hostPlatform.isx86_64 then "macos-intel" else "macos-arm"}
-+
-+    mkdir -p "$out/"{Applications,bin}
-+    mv "target/release/bundle/osx/idle-hue.app" "$out/Applications/"
-+    ln -s "$out/Applications/idle-hue.app/Contents/MacOS/idle-hue" "$out/bin/"
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    mkdir -p "$out/share/icons/hicolor/32x32/apps"
-+    cp idle-hue/src/assets/icon32.png "$out/share/icons/hicolor/32x32/apps/idle-hue.png"
-+  '';
-+
-+  meta = {
-+    description = "Minimal, native color picker";
-+    longDescription = ''
-+      A minimal, native color picker that lives in your menu bar.
-+      Built from scratch with love and Rust. Supports hex, rgb, and oklch
-+      color formats with an intuitive interface and palette management.
-+    '';
-+    homepage = "https://github.com/cyypherus/idle-hue";
-+    changelog = "https://github.com/cyypherus/idle-hue/releases/tag/${finalAttrs.version}";
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    mainProgram = "idle-hue";
-+    platforms = lib.platforms.darwin ++ lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 535288`
+Commit: [`eb31ab22111cf52193ae2ec8daa377a7c80eeb17`](https://github.com/NixOS/nixpkgs/commit/eb31ab22111cf52193ae2ec8daa377a7c80eeb17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb31ab22111cf52193ae2ec8daa377a7c80eeb17..pull/535288/head))
+Merge: [`770befc745b34a8e6834afb02db1fecfead60831`](https://github.com/NixOS/nixpkgs/commit/770befc745b34a8e6834afb02db1fecfead60831)
+
+Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/28176629819/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unrar-wrapper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unrar-wrapper
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- unrar-wrapper
