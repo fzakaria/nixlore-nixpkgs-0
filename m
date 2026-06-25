@@ -1,17 +1,17 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-unstable{,-small}: 2026-05-08 -> 2026-06-27
-Date: Thu, 25 Jun 2026 17:55:59 +0000
-Message-ID: <534078.r4573591325@nixpkgs.nixlore.dev>
-In-Reply-To: <534078@nixpkgs.nixlore.dev>
-References: <534078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.5.3 -> 0.5.5
+Date: Thu, 25 Jun 2026 18:16:46 +0000
+Message-ID: <534427.c4802816782@nixpkgs.nixlore.dev>
+In-Reply-To: <534427@nixpkgs.nixlore.dev>
+References: <534427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534078#pullrequestreview-4573591325
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534427#issuecomment-4802816782
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Pls use the update.sh script.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7133
