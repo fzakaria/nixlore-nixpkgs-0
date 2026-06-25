@@ -1,21 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.wai-app-file-cgi: pin to < 3.2.0 for mighttpd2
-Date: Thu, 25 Jun 2026 12:20:07 +0000
-Message-ID: <535246.r4570804493@nixpkgs.nixlore.dev>
-In-Reply-To: <535246@nixpkgs.nixlore.dev>
-References: <535246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.121 -> 3.1.122
+Date: Thu, 25 Jun 2026 12:20:24 +0000
+Message-ID: <535162.merged.1782390024@nixpkgs.nixlore.dev>
+In-Reply-To: <535162@nixpkgs.nixlore.dev>
+References: <535162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535246#pullrequestreview-4570804493
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535162
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Needs a run of `treefmt`, otherwise LGTM.
-
-(sort order in the config file)
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Merged into master as f1cfee2e60b92f2daad47cded95a18aac4dda8fe.
