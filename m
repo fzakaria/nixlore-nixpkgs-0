@@ -1,39 +1,31 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: drop redundant CMAKE_EXPORT_NO_PACKAGE_REGISTRY flag
-Date: Thu, 25 Jun 2026 15:30:46 +0000
-Message-ID: <521379.c4801111904@nixpkgs.nixlore.dev>
-In-Reply-To: <521379@nixpkgs.nixlore.dev>
-References: <521379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport staging-26.05] libressl: add 4.3.1, remove unsupported 4.1.2, add myself as maintainer
+Date: Thu, 25 Jun 2026 18:45:23 +0000
+Message-ID: <521158.rc3476852768@nixpkgs.nixlore.dev>
+In-Reply-To: <521158.rc3466717819@nixpkgs.nixlore.dev>
+References: <521158@nixpkgs.nixlore.dev> <521158.rc3466717819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521379#issuecomment-4801111904
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521158#discussion_r3476852768
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libressl/default.nix b/pkgs/by-name/li/libressl/default.nix
+> @@ -58,6 +61,22 @@ let
+> [...]
+>        doCheck = !(stdenv.hostPlatform.isPower64 || stdenv.hostPlatform.isRiscV);
+>        preCheck = ''
+> +        # Bail if any shared object has executable stack enabled. This can
+> +        # happen when an object produced from an assmbly file in libcrypto is
+> +        # missing a .note.GNU-stack section. An executable stack is dangerous
+> +        # and unintentional, but without this check the derivation will build
+> +        # and even run if W^X is not enforced; it would fail dangerously.
+> +        objdump -p **/*.so | awk '
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+Makes sense. Thanks for catching this, I’ll submit a to PR gate the check. **Edit**: https://github.com/NixOS/nixpkgs/pull/535370
 
-Command: `nixpkgs-review pr 521379`
-Commit: [`a15deb408825027f06b7f0a22b38453795b0f4e3`](https://github.com/NixOS/nixpkgs/commit/a15deb408825027f06b7f0a22b38453795b0f4e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a15deb408825027f06b7f0a22b38453795b0f4e3..pull/521379/head))
-Merge: [`1ea5c24168e571cdb34ef8e3f817eef2f08bf43a`](https://github.com/NixOS/nixpkgs/commit/1ea5c24168e571cdb34ef8e3f817eef2f08bf43a)
+> Curiously this is not present on [master](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libressl/default.nix) and [nixpkgs-unstable](https://github.com/NixOS/nixpkgs/blob/nixpkgs-unstable/pkgs/by-name/li/libressl/default.nix).
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/28180539643/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openscap
-- scap-security-guide
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openscap
-- scap-security-guide
+It did not yet land in master, staging has been staging for a long time …
