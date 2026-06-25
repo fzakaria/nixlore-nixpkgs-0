@@ -1,28 +1,28 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ringboard: 0.16.2-unstable-2026-05-10 -> 0.17.0
-Date: Thu, 25 Jun 2026 22:06:02 +0000
-Message-ID: <534905.rc3477966998@nixpkgs.nixlore.dev>
-In-Reply-To: <534905.patch.f61d4c731d9c@nixpkgs.nixlore.dev>
-References: <534905@nixpkgs.nixlore.dev> <534905.patch.f61d4c731d9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: fix version
+Date: Thu, 25 Jun 2026 22:07:48 +0000
+Message-ID: <534557.rc3477974667@nixpkgs.nixlore.dev>
+In-Reply-To: <534557.patch.a4086e61ac7f@nixpkgs.nixlore.dev>
+References: <534557@nixpkgs.nixlore.dev> <534557.patch.a4086e61ac7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534905#discussion_r3477966998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534557#discussion_r3477974667
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ri/ringboard/package.nix b/pkgs/by-name/ri/ringboard/package.nix
-> @@ -24,18 +24,16 @@ assert lib.assertOneOf "displayServer" displayServer [
->  rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "ringboard" + lib.optionalString (displayServer == "wayland") "-wayland";
+> diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
+> @@ -93,17 +99,22 @@ buildPythonApplication (finalAttrs: {
+>      cd test/units
+>    '';
 >  
-> -  # release version needs nightly, so we use a custom tree, see:
-> -  # https://github.com/SUPERCILEX/clipboard-history/issues/22#issuecomment-3676256971
-> -  version = "0.16.2-unstable-2026-05-10";
-> +  version = "0.17.0";
+> +  doInstallCheck = true;
+> +  versionCheckProgramArg = [ "--version" ];
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
 
 ```suggestion
-  version = "0.17.0";
-  __structuredAttrs = true;
+  nativeCheckInputs = [ versionCheckHook ];
 ```
+When using `buildPythonApplication`, you need to use `nativeCheckInputs`. And no need to enable `doInstallCheck`.
+Finally, `--version` is the default for `versionCheckProgramArg`.
