@@ -1,27 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
-Date: Thu, 25 Jun 2026 16:47:23 +0000
-Message-ID: <535307.rc3476107910@nixpkgs.nixlore.dev>
-In-Reply-To: <535307.patch.026e7e0afc5c@nixpkgs.nixlore.dev>
-References: <535307@nixpkgs.nixlore.dev> <535307.patch.026e7e0afc5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0-rolling-2026-06-24_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-06-25;_binary_wrapper;_Brotli_optional?=
+Date: Thu, 25 Jun 2026 16:48:08 +0000
+Message-ID: <535213.c4802065637@nixpkgs.nixlore.dev>
+In-Reply-To: <535213@nixpkgs.nixlore.dev>
+References: <535213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#discussion_r3476107910
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535213#issuecomment-4802065637
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freescout.nix b/nixos/modules/services/web-apps/freescout.nix
-> @@ -0,0 +1,494 @@
-> [...]
-> +in
-> +{
-> +  options.services.freescout = with lib; {
-> +    enable = mkEnableOption "FreeScout helpdesk application";
-> +
-> +    package = mkPackageOption pkgs "freescout" { };
-> +
-> +    phpPackage = mkOption {
+## :white_check_mark: `nixpkgs-review` result
 
-As discussed irl, might be worth restricting of what we support here to some kown-good.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 535213`
+Commit: [`39e152cdbf81fe552a1cc478fdc050ef39306eb1`](https://github.com/NixOS/nixpkgs/commit/39e152cdbf81fe552a1cc478fdc050ef39306eb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39e152cdbf81fe552a1cc478fdc050ef39306eb1..pull/535213/head))
+Merge: [`c6b86fd583054093be6bea501435e5a8b47907ca`](https://github.com/NixOS/nixpkgs/commit/c6b86fd583054093be6bea501435e5a8b47907ca)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28185900568/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- h2o
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- h2o
