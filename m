@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weblate: make pythonRelaxDeps more robust
-Date: Thu, 25 Jun 2026 14:01:17 +0000
-Message-ID: <532103.c4800146879@nixpkgs.nixlore.dev>
-In-Reply-To: <532103@nixpkgs.nixlore.dev>
-References: <532103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {pkgs,nixos}/README: document commit convention for drop
+Date: Thu, 25 Jun 2026 14:10:47 +0000
+Message-ID: <532485.c4800240562@nixpkgs.nixlore.dev>
+In-Reply-To: <532485@nixpkgs.nixlore.dev>
+References: <532485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532103#issuecomment-4800146879
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532485#issuecomment-4800240562
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-this-pr-ci-failing/78551/3
+The docs don't document removals at all, and the only example we ship — jbidwatcher: remove — uses the ~7% minority form. So contributors follow it, then possibly get corrected to drop in review. This just makes the docs match what's already standard (~90% of package/module removals) and fixes that example
