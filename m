@@ -1,42 +1,30 @@
-From: "Kieran Klukas" <kieran@dunkirk.sh>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidraw: 1.5.6 -> 1.5.8
-Date: Thu, 25 Jun 2026 18:50:30 +0000
-Message-ID: <535357.patch.c97810402d39@nixpkgs.nixlore.dev>
-In-Reply-To: <535357@nixpkgs.nixlore.dev>
-References: <535357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.89 -> 3.16.91
+Date: Thu, 25 Jun 2026 18:51:08 +0000
+Message-ID: <535134.c4803148211@nixpkgs.nixlore.dev>
+In-Reply-To: <535134@nixpkgs.nixlore.dev>
+References: <535134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535357/commits/c97810402d392ffc9cc2efea710430fe89a3eecb
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535134#issuecomment-4803148211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rapidraw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Frontear wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index 25cbccf8d890..a7b21472bb5c 100644
---- a/pkgs/by-name/ra/rapidraw/package.nix
-+++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -42,16 +42,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.5.6";
-+  version = "1.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pfOdq2Q7GLGbzcgFkrRiczMWnS5TImbayYE1VWenYuo=";
-+    hash = "sha256-LbAEQwZeFeiKV6lVt8vh+mZpqlJ02RSHs0rZEMeMRc4=";
-   };
- 
--  cargoHash = "sha256-liWOY+Jq8Yqo0QsntKjq2ntMAacfFyHCm6yhQM+KwRA=";
-+  cargoHash = "sha256-vx4+5aMxML5Cp1s7HKHSOYS4d4HaAGO2l6jMZuFPUsQ=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Frontear is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Frontear is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
