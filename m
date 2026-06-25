@@ -1,15 +1,15 @@
-From: "thegu5" <thegu5@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PQC readiness: deprecate OpenSSL 3.0 (EOL Sept 2026), document hybrid PQ key exchange in nginx
-Date: Thu, 25 Jun 2026 00:07:09 +0000
-Message-ID: <535087.c4794661554@nixpkgs.nixlore.dev>
-In-Reply-To: <535087@nixpkgs.nixlore.dev>
-References: <535087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.26.0 -> 1.29.0
+Date: Thu, 25 Jun 2026 00:12:02 +0000
+Message-ID: <535083.merged.1782346322@nixpkgs.nixlore.dev>
+In-Reply-To: <535083@nixpkgs.nixlore.dev>
+References: <535083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535087#issuecomment-4794661554
-X-GitHub-Login: thegu5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(It includes contributions in discussions, too.)
+Merged into master as 3b814dc1c164eca1b2fb55ae2dc5359a93316259.
