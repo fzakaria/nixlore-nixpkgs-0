@@ -1,15 +1,15 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] [Backport release-25.11] openbao: 2.5.4 -> 2.5.5 (#532807)
-Date: Thu, 25 Jun 2026 11:08:37 +0000
-Message-ID: <535248.patch.c79a49a1e709@nixpkgs.nixlore.dev>
-In-Reply-To: <535248@nixpkgs.nixlore.dev>
-References: <535248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.22.3 -> 0.23.0
+Date: Thu, 25 Jun 2026 11:09:03 +0000
+Message-ID: <535110.c4798584066@nixpkgs.nixlore.dev>
+In-Reply-To: <535110@nixpkgs.nixlore.dev>
+References: <535110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535248/commits/c79a49a1e70949330405bcfaed1b1b629b0f56c1
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535110#issuecomment-4798584066
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c79a49a1e70949330405bcfaed1b1b629b0f56c1 is a merge and has no patch of its own.]
+@NixOS/nixpkgs-merge-bot merge
