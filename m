@@ -1,27 +1,48 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reticulated: init at 1.0.2
-Date: Thu, 25 Jun 2026 20:27:28 +0000
-Message-ID: <532198.rc3477436531@nixpkgs.nixlore.dev>
-In-Reply-To: <532198.rc3477404240@nixpkgs.nixlore.dev>
-References: <532198@nixpkgs.nixlore.dev> <532198.rc3477404240@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 20:36:05 +0000
+Message-ID: <532198.c4803931302@nixpkgs.nixlore.dev>
+In-Reply-To: <532198@nixpkgs.nixlore.dev>
+References: <532198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532198#discussion_r3477436531
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532198#issuecomment-4803931302
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/reticulated/package.nix b/pkgs/by-name/re/reticulated/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  postFixup = ''
-> +    wrapProgram $out/bin/reticulated \
-> +      --set PYTHONPATH $PYTHONPATH \
-> +      --set SIM_DATA_DIR "/tmp"
-> +  '';
-> +
-> +  pythonImportsCheck = [ "sim" ];
-> +
+## `nixpkgs-review` result
 
-ah oui, juste.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532198`
+Commit: `920a8c146a1d7ab2232e1fadc7246028a85c6e18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
