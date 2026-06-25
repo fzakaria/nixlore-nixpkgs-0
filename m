@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonplus: 0.5.20 -> 0.5.21
-Date: Thu, 25 Jun 2026 19:54:30 +0000
-Message-ID: <535020.c4803623319@nixpkgs.nixlore.dev>
-In-Reply-To: <535020@nixpkgs.nixlore.dev>
-References: <535020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colmena: modernize
+Date: Thu, 25 Jun 2026 19:54:46 +0000
+Message-ID: <534742.r4574486788@nixpkgs.nixlore.dev>
+In-Reply-To: <534742@nixpkgs.nixlore.dev>
+References: <534742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535020#issuecomment-4803623319
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534742#pullrequestreview-4574486788
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-25.11
-git worktree add -d .worktree/backport-535020-to-release-25.11 origin/release-25.11
-cd .worktree/backport-535020-to-release-25.11
-git switch --create backport-535020-to-release-25.11
-git cherry-pick -x 68b91ba417c1781b0ac707c295b273b12ea861fe
-```
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
