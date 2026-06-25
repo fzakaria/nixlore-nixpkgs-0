@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box_unstable: init at 1.14.0-alpha.34
-Date: Thu, 25 Jun 2026 05:31:44 +0000
-Message-ID: <535040.c4796187228@nixpkgs.nixlore.dev>
-In-Reply-To: <535040@nixpkgs.nixlore.dev>
-References: <535040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 152.0.1-2 -> 152.0.2-1
+Date: Thu, 25 Jun 2026 06:05:39 +0000
+Message-ID: <535019.r4568271625@nixpkgs.nixlore.dev>
+In-Reply-To: <535019@nixpkgs.nixlore.dev>
+References: <535019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535040#issuecomment-4796187228
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535019#pullrequestreview-4568271625
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7128
+diff:https://codeberg.org/librewolf/source/compare/152.0.1-2...152.0.2-1
+
+I can't currently test the browser but the (upstream) changes LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
