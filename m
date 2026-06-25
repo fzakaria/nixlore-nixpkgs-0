@@ -1,27 +1,24 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Thu, 25 Jun 2026 16:22:00 +0000
-Message-ID: <535319.rc3475948756@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openjdk11{, -headless}: fix UB in markOop
+Date: Thu, 25 Jun 2026 16:22:59 +0000
+Message-ID: <535323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3475948756
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -54,6 +54,16 @@ in
-> [...]
-> +    extraGroups = lib.mkOption {
-> +      type = lib.types.listOf lib.types.str;
-> +      description = ''
-> +        List of additional groups that are assigned to the crowdsec user.
-> +
-> +        The main usecase for this is to allow reading group readable log files.
-> +      '';
-> +      defaultText = lib.literalExpression ''[ "systemd-journal" ]'';
+Bot-based backport to `release-26.05`, triggered by a label in #532394.
 
-This likely isn't what you want - providing a defaultText without a real default. ;)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535323
+base-commit: 40527ac4f92e9bd6d57ff47404758f36b2eda8eb
