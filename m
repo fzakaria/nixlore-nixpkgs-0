@@ -1,47 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snx-rs: 6.1.1 -> 6.1.2
-Date: Thu, 25 Jun 2026 15:05:34 +0000
-Message-ID: <535301.patch.2aed8750428c@nixpkgs.nixlore.dev>
-In-Reply-To: <535301@nixpkgs.nixlore.dev>
-References: <535301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/zigbee2mqtt: add RestartSec
+Date: Thu, 25 Jun 2026 15:08:13 +0000
+Message-ID: <535302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535301/commits/2aed8750428c136f9bec9f899c94cb41cc9d3837
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535302
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snx-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #534020.
 
-diff --git a/pkgs/by-name/sn/snx-rs/package.nix b/pkgs/by-name/sn/snx-rs/package.nix
-index d48a683fc66c..a2cc8276e9b8 100644
---- a/pkgs/by-name/sn/snx-rs/package.nix
-+++ b/pkgs/by-name/sn/snx-rs/package.nix
-@@ -15,13 +15,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "snx-rs";
--  version = "6.1.1";
-+  version = "6.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "ancwrd1";
-     repo = "snx-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-64xwXC8s7BY8fzwrmpoF2sNqkknUj2AHLZprnuM1Be8=";
-+    hash = "sha256-JhknaTqvd7Dsox38FH6mphbi+DPzVoyLlyAX6ZsqPkI=";
-   };
- 
-   passthru.updateScript = nix-update-script { };
-@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     versionCheckHook
-   ];
- 
--  cargoHash = "sha256-/SQBcItOANmqcCzZ5/uKcVYA9btDqzApHJRSNbDh/ws=";
-+  cargoHash = "sha256-lclSkg+WDRl3LQuzF4Q1+5zRT7UcnrasVvbcgd7wbxQ=";
- 
-   doInstallCheck = true;
-   versionCheckProgram = "${placeholder "out"}/bin/snx-rs";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535302
+base-commit: 0fc9820ebd1302bb078734f2123c4b293800cc25
