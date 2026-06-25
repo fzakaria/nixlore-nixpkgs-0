@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] unrar-wrapper: migrate to pyproject, enable __structuredAttrs, enable tests
-Date: Thu, 25 Jun 2026 23:45:37 +0000
-Message-ID: <535288.r4575765245@nixpkgs.nixlore.dev>
-In-Reply-To: <535288@nixpkgs.nixlore.dev>
-References: <535288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ispc: 1.30.0 -> 1.31.0
+Date: Thu, 25 Jun 2026 23:48:21 +0000
+Message-ID: <535420.r4575774455@nixpkgs.nixlore.dev>
+In-Reply-To: <535420@nixpkgs.nixlore.dev>
+References: <535420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535288#pullrequestreview-4575765245
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535420#pullrequestreview-4575774455
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: alexfmpe <alexfmpe@users.noreply.github.com>
