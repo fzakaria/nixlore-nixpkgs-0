@@ -1,33 +1,84 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: 3.8.7 -> 3.8.8
-Date: Thu, 25 Jun 2026 13:50:32 +0000
-Message-ID: <534686.r4571557447@nixpkgs.nixlore.dev>
-In-Reply-To: <534686@nixpkgs.nixlore.dev>
-References: <534686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] curlMinimal: 8.20.0 -> 8.21.0
+Date: Thu, 25 Jun 2026 14:07:53 +0000
+Message-ID: <534906.c4800214638@nixpkgs.nixlore.dev>
+In-Reply-To: <534906@nixpkgs.nixlore.dev>
+References: <534906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534686#pullrequestreview-4571557447
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534906#issuecomment-4800214638
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-seems fine. changelogs look good. built `libarchive` and `libarchive.tests` on x86_64-linux, and `libarchive` and `libarchive.tests.cmake` on aarch64-linux. nothing broke.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-we're not sure what exactly r-ryantm has failed on since it just says "a test did not pass", and all of them passed locally for us on ef24f13fc07c44bf13a0cd16f61aabdb166bddcc. ofborg failed in some perl dependencies which do fail locally (e.g. error: Cannot build '/nix/store/xh0dxy77xsc5mjlv0ff78jdfby0jggil-perl5.42.0-Test2-Harness-1.000161.drv'.) but don't seem to be related to anything in `libarchive.tests` at all?
+Command: `nixpkgs-review pr 534906 --package curl.tests --package curlMinimal.tests --package curlFull.tests --package lix`
+Commit: `b891265adaee9e743d8b43c836c78b26ffb0ddce`
 
-```
-$ nix-build -A libarchive -A libarchive.tests --system x86_64-linux
-/nix/store/j793hax8xdb9pbmx629n6nzrvqvvqag2-libarchive-3.8.8
-/nix/store/zl5n2q0dl7mbr0x6gmaqwclnsrv1kw2d-cmake-4.1.2
-/nix/store/08pbylxp35150wl1ksynkkiq9zylclc9-nix-2.34.7
-/nix/store/6wn706bg9kk6xdd9hb4hdlfc0xvv0bz4-check-pkg-config-libarchive
-/nix/store/99m3nk8mksd8mj0brimjf9b3z3z47ywy-samba-4.23.8
-$ nix-build -A libarchive -A libarchive.tests.cmake --system aarch64-linux
-/nix/store/jj08991pxlxc7d2a4g3a0p5vyi0gy1yk-libarchive-3.8.8
-/nix/store/q72yhjkdkv3hk8x9rsn0mna1lyrng89l-cmake-4.1.2
-```
+---
+### `x86_64-linux`
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+  :x: 2 packages failed to build:
+
+- curl.tests.static
+- curlFull.tests.pycurl
+
+  :white_check_mark: 29 packages built:
+
+- curl.tests.coeurl
+- curl.tests.curlpp
+- curl.tests.fetchpatch
+- curl.tests.haskell-curl
+- curl.tests.nginx-http3.angie
+- curl.tests.nginx-http3.nginx
+- curl.tests.ocaml-curly
+- curl.tests.php-curl
+- curl.tests.pkg-config
+- curl.tests.pycurl
+- curl.tests.withCheck
+- curlFull.tests.coeurl
+- curlFull.tests.curlpp
+- curlFull.tests.fetchpatch
+- curlFull.tests.haskell-curl
+- curlFull.tests.ocaml-curly
+- curlFull.tests.php-curl
+- curlFull.tests.pkg-config
+- curlFull.tests.withCheck
+- curlMinimal.tests.coeurl
+- curlMinimal.tests.curlpp
+- curlMinimal.tests.fetchpatch
+- curlMinimal.tests.haskell-curl
+- curlMinimal.tests.ocaml-curly
+- curlMinimal.tests.php-curl
+- curlMinimal.tests.pkg-config
+- curlMinimal.tests.pycurl
+- curlMinimal.tests.withCheck
+- lix
+
+---
+
+curlFull.tests.pycurl
+<pre>ERROR tests/test_websocket.py::test_send_fragsize_equal_to_payload - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket.py::test_recv_raises_blocking_io_error_when_no_data - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket.py::test_default_mode_autopongs_server_ping - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket.py::test_ws_noautopong_disables_automatic_pong - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket.py::test_ws_noautopong_allows_manual_pong - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_receives_frame[text] - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_receives_frame[binary] - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_fragmented_callback_receive - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_close_frame_visible_in_callback - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_raw_mode_callback_receives_wire_bytes - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_can_ws_send_reply - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_can_ws_close - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_multi_write_callback_receives_frame - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_multi_write_callback_can_ws_send_reply - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_multi_write_callback_can_ws_close - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_relaxation_does_not_allow_other_threads[ws_send] - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_relaxation_does_not_allow_other_threads[ws_close] - RuntimeError: ws test server failed to start
+ERROR tests/test_websocket_callback.py::test_write_callback_ws_recv_still_rejected - RuntimeError: ws test server failed to start
+= 701 passed, 13 skipped, 11 deselected, 1 warning, 45 errors in 82.41s (0:01:22) =
+successsuccesssuccesssuccesssuccesssuccesssuccesssuccesssuccesspart1part2</pre>
