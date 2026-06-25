@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit-machines: 353 -> 354
-Date: Thu, 25 Jun 2026 21:04:32 +0000
-Message-ID: <534832.c4804134071@nixpkgs.nixlore.dev>
-In-Reply-To: <534832@nixpkgs.nixlore.dev>
-References: <534832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-files: 41 -> 42
+Date: Thu, 25 Jun 2026 21:04:34 +0000
+Message-ID: <534833.c4804134365@nixpkgs.nixlore.dev>
+In-Reply-To: <534833@nixpkgs.nixlore.dev>
+References: <534833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534832#issuecomment-4804134071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534833#issuecomment-4804134365
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
