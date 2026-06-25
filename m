@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.18.9 -> 0.18.10
-Date: Thu, 25 Jun 2026 20:45:32 +0000
-Message-ID: <535235.merged.1782420332@nixpkgs.nixlore.dev>
-In-Reply-To: <535235@nixpkgs.nixlore.dev>
-References: <535235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lookyloo-models: 0.2.8 -> 0.2.9
+Date: Thu, 25 Jun 2026 20:45:38 +0000
+Message-ID: <535241.r4574825672@nixpkgs.nixlore.dev>
+In-Reply-To: <535241@nixpkgs.nixlore.dev>
+References: <535241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535241#pullrequestreview-4574825672
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41adeefcd044db0b20f994f80eeaff4aa5f4557e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
