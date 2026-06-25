@@ -1,38 +1,30 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturinBuildHook: respect dontStrip when calling
-Date: Thu, 25 Jun 2026 21:01:36 +0000
-Message-ID: <535394.patch.c571599b497c@nixpkgs.nixlore.dev>
-In-Reply-To: <535394@nixpkgs.nixlore.dev>
-References: <535394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.3.18 -> 0.3.19
+Date: Thu, 25 Jun 2026 21:04:39 +0000
+Message-ID: <535383.c4804135134@nixpkgs.nixlore.dev>
+In-Reply-To: <535383@nixpkgs.nixlore.dev>
+References: <535383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535394/commits/c571599b497c28ffb2188f082e16520aa30e8415
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535383#issuecomment-4804135134
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 3f4625a4bc32..28fcd643f93c 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -22,11 +22,14 @@ maturinBuildHook() {
-         "--offline"
-         "--target" "@rustcTargetSpec@"
-         "--manylinux" "off"
--        "--strip"
-         "--out" "$dist"
-         "--interpreter" "$interpreter_name"
-     )
- 
-+    if [ -z "${dontStrip-}" ]; then
-+      flagsArray+=("--strip")
-+    fi
-+
-     if [ -n "${maturinBuildProfile}" ]; then
-       flagsArray+=("--profile" "${maturinBuildProfile}")
-     else
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
