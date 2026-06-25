@@ -1,15 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Thu, 25 Jun 2026 04:22:09 +0000
-Message-ID: <534821.c4795845814@nixpkgs.nixlore.dev>
-In-Reply-To: <534821@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/treefmt: enable or-identifier rule
+Date: Thu, 25 Jun 2026 04:29:43 +0000
+Message-ID: <534962.merged.1782361783@nixpkgs.nixlore.dev>
+In-Reply-To: <534962@nixpkgs.nixlore.dev>
+References: <534962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-4795845814
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534962
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Diax170 Would you like to be added as a maintainer for the bezel package and modules?  Also, I saw the home manager module you are working on.  I'm not familiar with home manager as I don't use it, but is there a way to reuse the NixOS modules in Nixpkgs by inheriting attributes?
+Merged into master as d2f2509d40167853d2d336c952b0cdea2d9c6677.
