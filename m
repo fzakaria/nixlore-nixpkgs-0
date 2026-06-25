@@ -1,15 +1,15 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "dankmolot" <dankmolot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix70: 7.0.26 -> 7.0.27 + zabbix74: 7.4.10 -> 7.4.11
-Date: Thu, 25 Jun 2026 10:07:07 +0000
-Message-ID: <527492.c4798090737@nixpkgs.nixlore.dev>
-In-Reply-To: <527492@nixpkgs.nixlore.dev>
-References: <527492@nixpkgs.nixlore.dev>
+Subject: Re: steam: compatibility tools missing fonts - displays missing character squares
+Date: Thu, 25 Jun 2026 12:35:05 +0000
+Message-ID: <527373.c4799265911@nixpkgs.nixlore.dev>
+In-Reply-To: <527373@nixpkgs.nixlore.dev>
+References: <527373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527492#issuecomment-4798090737
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527373#issuecomment-4799265911
+X-GitHub-Login: dankmolot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backporting these bugfix releases to almost-EOL-25.11 seems not worth to me. I'll remove [8.has: failed backport](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A%228.has%3A%20failed%20backport%22).
+Does running `fc-cache -fr` command fix the issue? Helped me with Flatseal after I ran `flatpak --user run --command=fc-cache com.github.tchx84.Flatseal -fr`
