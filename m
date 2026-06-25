@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "inomish" <inomish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-agent: init at 0.67.3
-Date: Thu, 25 Jun 2026 09:02:17 +0000
-Message-ID: <521982.merged.1782378137@nixpkgs.nixlore.dev>
-In-Reply-To: <521982@nixpkgs.nixlore.dev>
-References: <521982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] endcord: init at 1.4.2
+Date: Thu, 25 Jun 2026 14:42:52 +0000
+Message-ID: <521999.c4800611545@nixpkgs.nixlore.dev>
+In-Reply-To: <521999@nixpkgs.nixlore.dev>
+References: <521999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521982
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521999#issuecomment-4800611545
+X-GitHub-Login: inomish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94f84e08c5aa82e092c4f52a096ddbc088e415d6.
+No longer really interested in this package, if someone else wants to maintain this, feel free to use this derivation <3
