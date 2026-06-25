@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
-Date: Thu, 25 Jun 2026 16:45:24 +0000
-Message-ID: <533428.c4802043624@nixpkgs.nixlore.dev>
-In-Reply-To: <533428@nixpkgs.nixlore.dev>
-References: <533428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndisc6: update, modernize, adopt
+Date: Thu, 25 Jun 2026 21:23:52 +0000
+Message-ID: <533125.rc3477771641@nixpkgs.nixlore.dev>
+In-Reply-To: <533125.rc3444929408@nixpkgs.nixlore.dev>
+References: <533125@nixpkgs.nixlore.dev> <533125.rc3444929408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#issuecomment-4802043624
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533125#discussion_r3477771641
+X-GitHub-Login: AiyionPrime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535329
+> diff --git a/pkgs/by-name/nd/ndisc6/package.nix b/pkgs/by-name/nd/ndisc6/package.nix
+> @@ -3,19 +3,22 @@
+> [...]
+> -  version = "1.0.4";
+> +  version = "1.0.8";
+>  
+>    src = fetchurl {
+> -    url = "https://www.remlab.net/files/ndisc6/archive/ndisc6-${finalAttrs.version}.tar.bz2";
+> -    sha256 = "07swyar1hl83zxmd7fqwb2q0c0slvrswkcfp3nz5lknrk15dmcdb";
+> +    url = "https://www.remlab.net/files/ndisc6/ndisc6-${finalAttrs.version}.tar.bz2";
+> +    sha256 = "sha256-Hy+y3BFydwqloJ05c4pE2LdTzF4uJeMGynhoL5/qC08=";
+
+resolved in 9fc012c17f94d8670270b3f3f75e4817a0f7c651, thanks!
