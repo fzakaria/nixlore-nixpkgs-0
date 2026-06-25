@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.18.3 -> 1.18.4
-Date: Thu, 25 Jun 2026 09:50:59 +0000
-Message-ID: <535175.c4797952459@nixpkgs.nixlore.dev>
-In-Reply-To: <535175@nixpkgs.nixlore.dev>
-References: <535175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon-bin: 34.3.0.1 -> 34.3.1
+Date: Thu, 25 Jun 2026 09:51:10 +0000
+Message-ID: <535178.merged.1782381070@nixpkgs.nixlore.dev>
+In-Reply-To: <535178@nixpkgs.nixlore.dev>
+References: <535178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535175#issuecomment-4797952459
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535178
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same diff as https://github.com/NixOS/nixpkgs/pull/534024
+Merged into master as 66a707792ee5ac460d797ccd8e61e38473d7a977.
