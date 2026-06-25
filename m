@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.tokenspeed-{mla,triton}: init
-Date: Thu, 25 Jun 2026 12:12:19 +0000
-Message-ID: <527879.c4799068770@nixpkgs.nixlore.dev>
-In-Reply-To: <527879@nixpkgs.nixlore.dev>
-References: <527879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
+Date: Thu, 25 Jun 2026 12:12:48 +0000
+Message-ID: <527621.rc3474250406@nixpkgs.nixlore.dev>
+In-Reply-To: <527621.rc3473829250@nixpkgs.nixlore.dev>
+References: <527621@nixpkgs.nixlore.dev> <527621.rc3473829250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527879#issuecomment-4799068770
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3474250406
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The path produced by `tokenspeed-triton-llvm` seems to be about 6 GB on Hydra: https://hydra.nixos.org/build/331523582#tabs-details
+> diff --git a/nixos/tests/matrix/matrix-authentication-service-upstream.nix b/nixos/tests/matrix/matrix-authentication-service-upstream.nix
+> @@ -0,0 +1,445 @@
+> [...]
+> +
+> +        # To login with Upstream (Dex) the page returns a clickable link; we hardcode
+> +        # it here since we already know its shape.
+> +        upstream_url = f"https://${masDomain}:8080/upstream/authorize/${masULID}?id={client_id}&kind=continue_authorization_grant"
+> +        mock_login_url = follow(follow(upstream_url))
+> +
+> +        mock_body = fetch(mock_login_url)
+> +        _match = re.search(r'state=([^"&]+)">', mock_body)
 
-I'm not sure how this one passed, but our normal limit is 4 GiB (of NAR size summed over the outputs, unfortunately it measures uncompressed size)  Maybe some temporary glitch, as here it failed: https://hydra.nixos.org/build/332655299#tabs-buildsteps
+You are right, fixed it.
