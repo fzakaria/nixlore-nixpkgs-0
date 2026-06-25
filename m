@@ -1,57 +1,120 @@
-From: "OlivierNicole" <OlivierNicole@users.noreply.github.com>
+From: "Olivier Nicole" <olivier@chnik.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocamlPackages.linol: fix compatibility with yojson 3.0.0
-Date: Thu, 25 Jun 2026 10:46:45 +0000
-Message-ID: <535238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocamlPackages.linol: fix compatibility with yojson 3.0.0
+Date: Thu, 25 Jun 2026 10:46:46 +0000
+Message-ID: <535238.patch.7e9ab389e198@nixpkgs.nixlore.dev>
+In-Reply-To: <535238@nixpkgs.nixlore.dev>
+References: <535238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535238/commits/7e9ab389e198fc30bc5efb73051b0ce52f3142ac
 X-GitHub-Login: OlivierNicole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-linol 0.11 vendors a jsonrpc library whose `Json.t` type definition is incompatible with yojson 3.0.0.  This patches it out of the vendored source (they are only in the type definition; nothing in linol's compiled code constructs them). It allows to remove the `ppx_yojson_conv_lib.override { yojson = yojson_2; }` workaround from `ocaml-packages.nix`.
+linol 0.11 vendors a jsonrpc library whose Json.t type includes `Tuple
+and `Variant constructors that were removed from Yojson.Safe.t in
+yojson 3.0.0.  Patch them out of the vendored source (they are only in
+the type definition; nothing in linol's compiled code constructs them),
+and remove the ppx_yojson_conv_lib.override { yojson = yojson_2; }
+workaround from ocaml-packages.nix.
 
-This is good because it reduces the schism between yjson and yojson_2 reverse dependencies in the ocamlPackages set: for example, packages combining `linol-lwt` with yojson-3.0.0-dependent libraries such as Dream fail to build without this change due to the conflict. This prevents us from upgrading slipshow for instance.
+This avoids a duplicate-yojson link conflict in packages that combine
+linol-lwt with yojson-3.0.0-dependent packages such as dream.
 
-Note that a fix has been submitted to linol directly at https://github.com/c-cube/linol/pull/66 so we should be able to remove it from the package definition later.
-
-AI disclosure: I used Claude Sonnet 4.6 to diagnose the cause of the errors when trying to update the Slipshow package. The patch is AI-generated but I reviewed it and answer for it.
-
-cc @stepbrobd @ulrikstrid
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 4.6 (Anthropic)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535238
-base-commit: f5a60bda983409930b3ce5a8b858f6abcfc7eaa4
+ .../ocaml-modules/linol/default.nix           |  6 ++++++
+ pkgs/development/ocaml-modules/linol/eio.nix  |  2 +-
+ .../ocaml-modules/linol/linol-yojson3.patch   | 20 +++++++++++++++++++
+ pkgs/development/ocaml-modules/linol/lwt.nix  |  2 +-
+ pkgs/top-level/ocaml-packages.nix             |  6 +-----
+ 5 files changed, 29 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/ocaml-modules/linol/linol-yojson3.patch
+
+diff --git a/pkgs/development/ocaml-modules/linol/default.nix b/pkgs/development/ocaml-modules/linol/default.nix
+index b478f85bcebd..8754d275e8e3 100644
+--- a/pkgs/development/ocaml-modules/linol/default.nix
++++ b/pkgs/development/ocaml-modules/linol/default.nix
+@@ -21,6 +21,12 @@ buildDunePackage (finalAttrs: {
+     hash = "sha256-9n610J62IPUXYQ/u+WjGTtowYFKQ45wE8M7UkLdEKVM=";
+   };
+ 
++  # linol 0.11 vendors a jsonrpc library whose Json.t type included `Tuple and
++  # `Variant, constructors removed from Yojson.Safe.t in yojson 3.0.0.  They
++  # are never constructed anywhere in the compiled code, so removing them from
++  # the type definition is safe.
++  patches = [ ./linol-yojson3.patch ];
++
+   propagatedBuildInputs = [
+     logs
+     ppx_yojson_conv_lib
+diff --git a/pkgs/development/ocaml-modules/linol/eio.nix b/pkgs/development/ocaml-modules/linol/eio.nix
+index 703da109c67f..52fb055a9df3 100644
+--- a/pkgs/development/ocaml-modules/linol/eio.nix
++++ b/pkgs/development/ocaml-modules/linol/eio.nix
+@@ -6,7 +6,7 @@
+ 
+ buildDunePackage {
+   pname = "linol-eio";
+-  inherit (linol) version src;
++  inherit (linol) version src patches;
+ 
+   propagatedBuildInputs = [
+     eio
+diff --git a/pkgs/development/ocaml-modules/linol/linol-yojson3.patch b/pkgs/development/ocaml-modules/linol/linol-yojson3.patch
+new file mode 100644
+index 000000000000..787347cf2e45
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/linol/linol-yojson3.patch
+@@ -0,0 +1,20 @@
++--- a/thirdparty/lsp/jsonrpc/src/import.ml
+++++ b/thirdparty/lsp/jsonrpc/src/import.ml
++@@ -18,8 +18,6 @@ module Json = struct
++     | `List of t list
++     | `Null
++     | `String of string
++-    | `Tuple of t list
++-    | `Variant of string * t option
++     ]
++
++   exception Of_json of (string * t)
++--- a/thirdparty/lsp/jsonrpc/src/jsonrpc.mli
+++++ b/thirdparty/lsp/jsonrpc/src/jsonrpc.mli
++@@ -10,8 +10,6 @@ module Json : sig
++     | `List of t list
++     | `Null
++     | `String of string
++-    | `Tuple of t list
++-    | `Variant of string * t option
++     ]
+diff --git a/pkgs/development/ocaml-modules/linol/lwt.nix b/pkgs/development/ocaml-modules/linol/lwt.nix
+index 57585e0e8c0a..2842abdd5bd3 100644
+--- a/pkgs/development/ocaml-modules/linol/lwt.nix
++++ b/pkgs/development/ocaml-modules/linol/lwt.nix
+@@ -6,7 +6,7 @@
+ 
+ buildDunePackage {
+   pname = "linol-lwt";
+-  inherit (linol) version src;
++  inherit (linol) version src patches;
+ 
+   propagatedBuildInputs = [
+     linol
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 42b00740951d..ca3d6c334ce5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1143,11 +1143,7 @@ let
+ 
+         linksem = callPackage ../development/ocaml-modules/linksem { };
+ 
+-        linol = callPackage ../development/ocaml-modules/linol {
+-          ppx_yojson_conv_lib = ppx_yojson_conv_lib.override {
+-            yojson = yojson_2;
+-          };
+-        };
++        linol = callPackage ../development/ocaml-modules/linol { };
+ 
+         linol-eio = callPackage ../development/ocaml-modules/linol/eio.nix { };
+ 
