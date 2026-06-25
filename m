@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "zwang20" <zwang20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: fix tests
-Date: Thu, 25 Jun 2026 10:29:05 +0000
-Message-ID: <534656.rc3473671960@nixpkgs.nixlore.dev>
-In-Reply-To: <534656.patch.cc8706d30155@nixpkgs.nixlore.dev>
-References: <534656@nixpkgs.nixlore.dev> <534656.patch.cc8706d30155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam2json: 0.4 -> 0.5
+Date: Thu, 25 Jun 2026 10:31:01 +0000
+Message-ID: <534817.r4570077635@nixpkgs.nixlore.dev>
+In-Reply-To: <534817@nixpkgs.nixlore.dev>
+References: <534817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534656#discussion_r3473671960
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534817#pullrequestreview-4570077635
+X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -221,60 +228,48 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        mv cpio.tests cpio.tests.orig
-> +        cat > cpio.tests <<'EOF'
-> +        #!/bin/sh
-> +        fakeroot cpio.tests.orig -- "$@"
-> +        EOF
-> +        chmod +x cpio.tests
-> +
-> +        # Use $bindir/busybox directly and 'which sh' instead of 'which ls' since /bin/sh exists in the sandbox but /bin/ls does not
+Approved.
 
-It does by default, but it's configurable and not guaranteed.
+Reviewed-by: zwang20 <zwang20@users.noreply.github.com>
