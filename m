@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photoqt: 5.3 -> 5.4
-Date: Thu, 25 Jun 2026 00:38:21 +0000
-Message-ID: <535108.patch.1b58f1e09245@nixpkgs.nixlore.dev>
-In-Reply-To: <535108@nixpkgs.nixlore.dev>
-References: <535108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] llvmPackages_22.libclc: fix eval + build
+Date: Thu, 25 Jun 2026 00:47:50 +0000
+Message-ID: <535109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535108/commits/1b58f1e0924504a06526752660e9e03301f518af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535109
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/photoqt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I noticed the new llvmPackages_22 set has a broken libclc, mostly due to greater requirements for its underlying SPIRV dependencies. This fixes those, as well as a small tweak to keep libclc building after `prepare_builtins` was removed.
 
-diff --git a/pkgs/by-name/ph/photoqt/package.nix b/pkgs/by-name/ph/photoqt/package.nix
-index afb3330c9351..514d8260e860 100644
---- a/pkgs/by-name/ph/photoqt/package.nix
-+++ b/pkgs/by-name/ph/photoqt/package.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "photoqt";
--  version = "5.3";
-+  version = "5.4";
- 
-   src = fetchurl {
-     url = "https://photoqt.org/downloads/source/photoqt-${finalAttrs.version}.tar.gz";
--    hash = "sha256-NuZET8uS7sxRXvpJGKiOulUvb/y5/O6LYXyr0RBln+4=";
-+    hash = "sha256-Gifem+gVPmpF7uhiD2atejtFmOVuu7t2ZLKHMNS5yvY=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535109
+base-commit: 3bd1331aebb0532e348221b429c66b30c2e06368
