@@ -1,42 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pretix: 2026.4.3 -> 2026.4.4
-Date: Thu, 25 Jun 2026 19:34:40 +0000
-Message-ID: <535371.patch.71dfe187906e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pretix.plugins.pages: 1.6.3 -> 1.6.4
+Date: Thu, 25 Jun 2026 19:34:41 +0000
+Message-ID: <535371.patch.0b4240de33e0@nixpkgs.nixlore.dev>
 In-Reply-To: <535371@nixpkgs.nixlore.dev>
 References: <535371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535371/commits/71dfe187906e8f1b529ce51ccf61fbdc0198fe27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535371/commits/0b4240de33e04bfd7dc32ab770e2575f14c0175e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20260625-release-2026-5-2/
-https://github.com/pretix/pretix/compare/v2026.4.3...v2026.4.4
+https://github.com/pretix/pretix-pages/compare/v1.6.3...v1.6.4
 
-Fixes: CVE-2026-57532, CVE-2026-57533, CVE-2026-57535, CVE-2026-13225
+Fixes: CVE-2026-57534
+(cherry picked from commit a0a8146f2d4269476aace34499dcb03e706b2536)
 ---
- pkgs/by-name/pr/pretix/package.nix | 4 ++--
+ pkgs/by-name/pr/pretix/plugins/pages/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index e1d16cae94db..103f13593b2a 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -51,13 +51,13 @@ let
-   };
+diff --git a/pkgs/by-name/pr/pretix/plugins/pages/package.nix b/pkgs/by-name/pr/pretix/plugins/pages/package.nix
+index 3b2f61e8e84e..37c32fa5b20c 100644
+--- a/pkgs/by-name/pr/pretix/plugins/pages/package.nix
++++ b/pkgs/by-name/pr/pretix/plugins/pages/package.nix
+@@ -8,14 +8,14 @@
  
-   pname = "pretix";
--  version = "2026.4.3";
-+  version = "2026.4.4";
+ buildPythonPackage rec {
+   pname = "pretix-pages";
+-  version = "1.6.3";
++  version = "1.6.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix";
-     tag = "v${version}";
--    hash = "sha256-fzM6WlqXH+ehPxHsvzNeM21Vupj0GBYXhFL0tpBp1uY=";
-+    hash = "sha256-aDOI2XZF0n653ZgTtgEOb+JL/R0zDsdHOFvBsQdbwRw=";
+     repo = "pretix-pages";
+     rev = "v${version}";
+-    hash = "sha256-ZM38zHlFB5013PvoJwm7YC5/wHg2GZWmrhvreXuqNc8=";
++    hash = "sha256-whpO8aE0VUSrByf3P0JaIoruYbJi8wj4nZo/2tx+XLU=";
    };
  
-   npmDeps = buildNpmPackage {
+   build-system = [
