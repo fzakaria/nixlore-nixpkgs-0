@@ -1,46 +1,31 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.flask-expects-json: use finalAttrs
-Date: Thu, 25 Jun 2026 13:20:51 +0000
-Message-ID: <535276.patch.e073b0a69649@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.flask-expects-json: enable __structuredAttrs
+Date: Thu, 25 Jun 2026 13:20:52 +0000
+Message-ID: <535276.patch.696b2f680060@nixpkgs.nixlore.dev>
 In-Reply-To: <535276@nixpkgs.nixlore.dev>
 References: <535276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535276/commits/e073b0a69649a44a096c4878244f5e0a67e1f09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535276/commits/696b2f680060cdce570cf831c8972e6775922475
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-expects-json/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/flask-expects-json/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/flask-expects-json/default.nix b/pkgs/development/python-modules/flask-expects-json/default.nix
-index 550981483862..92e5969585e3 100644
+index 92e5969585e3..db57566e4345 100644
 --- a/pkgs/development/python-modules/flask-expects-json/default.nix
 +++ b/pkgs/development/python-modules/flask-expects-json/default.nix
-@@ -7,7 +7,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "flask-expects-json";
+@@ -12,6 +12,8 @@ buildPythonPackage (finalAttrs: {
    version = "1.7.0";
    format = "setuptools";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+ 
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "Fischerfredl";
      repo = "flask-expects-json";
--    rev = version;
-+    rev = finalAttrs.version;
-     hash = "sha256-CUxuwqjjAb9Fy6xWtX1WtSANYaYr5//vY8k89KghYoQ=";
-   };
- 
-@@ -48,4 +48,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
