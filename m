@@ -1,34 +1,19 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Reapply "linux_6_12: 6.12.93 -> 6.12.94"
-Date: Thu, 25 Jun 2026 06:21:46 +0000
-Message-ID: <535149.patch.bdb36c4976a9@nixpkgs.nixlore.dev>
-In-Reply-To: <535149@nixpkgs.nixlore.dev>
-References: <535149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add newelle maintainer
+Date: Thu, 25 Jun 2026 06:22:19 +0000
+Message-ID: <535135.r4568377260@nixpkgs.nixlore.dev>
+In-Reply-To: <535135@nixpkgs.nixlore.dev>
+References: <535135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535149/commits/bdb36c4976a9b17cb2d0fe9f8c4b5de10fd9ba1e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535135#pullrequestreview-4568377260
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 34fd6dd31739292f25d016c2ae19d4ca5a8d3ba1.
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index c71350cfe8a5..54ff5434cfe3 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.93",
--        "hash": "sha256:18sg154hqw8l98pfim2hjm1y604h5dwn9gj3gyncas8bgjl4h9j9",
-+        "version": "6.12.94",
-+        "hash": "sha256:1ln83ljmc7wr1nrjjq1hp1m1vx54j7i6i15m3hqb73a1p4ra5679",
-         "lts": true
-     },
-     "6.18": {
+LGTM
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
