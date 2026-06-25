@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gotosocial: 0.21.2 -> 0.21.3
-Date: Thu, 25 Jun 2026 19:56:06 +0000
-Message-ID: <535379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotosocial: 0.21.2 -> 0.21.3
+Date: Thu, 25 Jun 2026 19:56:07 +0000
+Message-ID: <535379.patch.93c339f75d22@nixpkgs.nixlore.dev>
+In-Reply-To: <535379@nixpkgs.nixlore.dev>
+References: <535379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535379/commits/93c339f75d22606f83ac451553999c01ea328201
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535333.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8a6c059de9c75298da284239c11da17179763a0e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535379
-base-commit: 3f6ce63cb4f630dbe3cdfe405d159783b3442e4a
+ pkgs/by-name/go/gotosocial/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/gotosocial/package.nix b/pkgs/by-name/go/gotosocial/package.nix
+index 7f674be42123..9b0d66660ca5 100644
+--- a/pkgs/by-name/go/gotosocial/package.nix
++++ b/pkgs/by-name/go/gotosocial/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ buildGo125Module (finalAttrs: {
+   pname = "gotosocial";
+-  version = "0.21.2";
++  version = "0.21.3";
+ 
+   src = fetchFromCodeberg {
+     owner = "superseriousbusiness";
+     repo = "gotosocial";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Z3j5/pXnNTHgBmPEfFgjOJuL03LsPtvAwbuoL9wb5bk=";
++    hash = "sha256-gemi9t4wTjmCHEXfdXz1X9Q4gcvj/3LMtlrO5UpQ19M=";
+   };
+ 
+   vendorHash = null;
