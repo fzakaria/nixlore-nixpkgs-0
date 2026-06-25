@@ -1,23 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] motioneye: 0.43.1 -> 0.44.0
-Date: Thu, 25 Jun 2026 16:41:22 +0000
-Message-ID: <535230.rc3476070224@nixpkgs.nixlore.dev>
-In-Reply-To: <535230.rc3473771361@nixpkgs.nixlore.dev>
-References: <535230@nixpkgs.nixlore.dev> <535230.rc3473771361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 16:43:23 +0000
+Message-ID: <535319.rc3476084409@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535230#discussion_r3476070224
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476084409
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-> @@ -20,14 +20,14 @@
->  
->  buildPythonPackage rec {
->    pname = "tornado";
-> -  version = "6.5.4";
-> +  version = "6.5.7";
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -821,123 +938,110 @@ in
+> [...]
+> -                  type = "L+";
+> -                  argument = "${notification}";
+> -                };
+> -              };
+> -            }) localNotificationsMap
+> -          );
+> -      };
+> +      systemd.tmpfiles.settings."10-crowdsec" =
 
-What happens if we relax this?
+the helpers look interesting and might be placed in a utility or at least earlier in this file to support the readability
