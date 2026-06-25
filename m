@@ -1,47 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnpmConfigHook: allow opt-out
-Date: Thu, 25 Jun 2026 15:52:01 +0000
-Message-ID: <535316.patch.18b44fd7d24b@nixpkgs.nixlore.dev>
-In-Reply-To: <535316@nixpkgs.nixlore.dev>
-References: <535316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nixpkgs: add zstd flavored nixexprs tarballs
+Date: Thu, 25 Jun 2026 15:52:12 +0000
+Message-ID: <535272.rc3475760385@nixpkgs.nixlore.dev>
+In-Reply-To: <535272.patch.54dc8286f92e@nixpkgs.nixlore.dev>
+References: <535272@nixpkgs.nixlore.dev> <535272.patch.54dc8286f92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535316/commits/18b44fd7d24bae2b92c91b8fc6b7b07dce27fa41
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272#discussion_r3475760385
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is sometimes useful when mixing ecosystems, e.g. in buildGoModule.
+> diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
+> @@ -32,6 +35,32 @@ pkgs.releaseTools.makeSourceTarball {
+>      NIX_STATE_DIR=$TMPDIR nix-env -f ../$releaseName/default.nix -qaP --meta --show-trace --xml \* > /dev/null
+>      cd ..
+>      chmod -R u+w $releaseName
+> -    tar cfJ $out/tarballs/$releaseName.tar.xz $releaseName
+> +    XZ_OPT="-T0" tar \
 
-(cherry picked from commit 8f26ec5602d481a1137ae683165af637bfff2124)
----
- doc/languages-frameworks/javascript.section.md              | 2 ++
- pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh | 4 +++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+The use of `-T0` will ignore whatever value is specified by e.g. `--cores`:
 
-diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-index 4e031f7f5f34..0ecb59dd3bb6 100644
---- a/doc/languages-frameworks/javascript.section.md
-+++ b/doc/languages-frameworks/javascript.section.md
-@@ -406,6 +406,8 @@ In case you are patching `package.json` or `pnpm-lock.yaml`, make sure to pass `
- }
- ```
- 
-+If needed, `dontPnpmConfigure = true;` can be used to fully disable `pnpmConfigHook` without manually removing it from inputs.
-+
- #### Dealing with `sourceRoot` {#javascript-pnpm-sourceRoot}
- 
- If the pnpm project is in a subdirectory, you can just define `sourceRoot` or `setSourceRoot` for `fetchPnpmDeps`.
-diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-index dc732c3822f8..52e5a3dbbd53 100644
---- a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-+++ b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-@@ -126,4 +126,6 @@ pnpmConfigHook() {
-     echo "Finished pnpmConfigHook"
- }
- 
--postConfigureHooks+=(pnpmConfigHook)
-+if [ -z "${dontPnpmConfigure-}" ]; then
-+  postConfigureHooks+=(pnpmConfigHook)
-+fi
+```suggestion
+    XZ_OPT="-T$NIX_BUILD_CORES" tar \
+```
