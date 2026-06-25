@@ -1,36 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] palemoon-bin: 34.3.0.1 -> 34.3.1
-Date: Thu, 25 Jun 2026 10:49:36 +0000
-Message-ID: <535220.r4570212314@nixpkgs.nixlore.dev>
-In-Reply-To: <535220@nixpkgs.nixlore.dev>
-References: <535220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
+Date: Thu, 25 Jun 2026 10:49:48 +0000
+Message-ID: <535237.c4798432927@nixpkgs.nixlore.dev>
+In-Reply-To: <535237@nixpkgs.nixlore.dev>
+References: <535237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535220#pullrequestreview-4570212314
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535237#issuecomment-4798432927
+X-GitHub-Login: kacper-uminski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 535220`
-Commit: `09f25b2a53b80a12beee9f7d948fe4c0a49a88b6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- palemoon-bin
-- palemoon-gtk2-bin
-
----
-
-Runs, WebGL works, YouTube A/V playback works.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Note: the build failures in the nixpkgs-review do not seem related to my changes. For instance, `nix build nixpkgs#linuxKernel.packages.linux_7_0.drbd` also fails without them.
