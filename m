@@ -1,43 +1,100 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pretix.plugins.mollie: 2.5.5 -> 2.5.6
-Date: Thu, 25 Jun 2026 19:34:43 +0000
-Message-ID: <535371.patch.7e6880fb6d0c@nixpkgs.nixlore.dev>
-In-Reply-To: <535371@nixpkgs.nixlore.dev>
-References: <535371@nixpkgs.nixlore.dev>
+Subject: Build failure: gomuks-web
+Date: Thu, 25 Jun 2026 19:35:32 +0000
+Message-ID: <535372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535371/commits/7e6880fb6d0ce254d0972c74ca67bcd0d1f3a483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535372
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretix/pretix-mollie/compare/v2.5.5...v2.5.6
+### Nixpkgs version
 
-Fixes: CVE-2026-57536
-(cherry picked from commit b9f887622c936bfac7516a1ecfa3c2030368c15c)
+- Unstable (26.11)
+
+### Steps to reproduce
+
+nix build nixpkgs/master#gomuks-web
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/332439638/nixlog/4
+
+### Relevant log output
+
+```console
+Building subPackage ./cmd/gomuks
+go: downloading github.com/chzyer/readline v1.5.1
+go: downloading maunium.net/go/mauflag v1.0.0
+go: downloading github.com/mattn/go-sqlite3 v1.14.45
+go: downloading golang.org/x/sys v0.46.0
+go: downloading go.mau.fi/webp v0.3.0
+go: downloading github.com/strukturag/libheif v1.21.2
+go: downloading github.com/coreos/go-systemd/v22 v22.7.0
+# github.com/strukturag/libheif/go/heif
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:516:63: cannot use uint32(compression) (value of type uint32) as _Ctype_heif_compression_format value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:717:58: cannot use uint32(colorspace) (value of type uint32) as _Ctype_heif_colorspace value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:717:78: cannot use uint32(chroma) (value of type uint32) as _Ctype_heif_chroma value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:738:53: cannot use uint32(colorspace) (value of type uint32) as _Ctype_heif_colorspace value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:738:73: cannot use uint32(chroma) (value of type uint32) as _Ctype_heif_chroma value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:761:45: cannot use uint32(channel) (value of type uint32) as _Ctype_heif_channel value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:767:46: cannot use uint32(channel) (value of type uint32) as _Ctype_heif_channel value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:773:54: cannot use uint32(channel) (value of type uint32) as _Ctype_heif_channel value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:779:60: cannot use uint32(channel) (value of type uint32) as _Ctype_heif_channel value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:1167:47: cannot use uint32(channel) (value of type uint32) as _Ctype_heif_channel value in variable declaration
+../go/pkg/mod/github.com/strukturag/libheif@v1.21.2/go/heif/heif.go:1167:47: too many errors
+```
+
+### Additional context
+
+Failing since the staging-next merge. Maybe a new Go version which is incompatible?
+
+### System metadata
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 7.0.13, NixOS, 26.11 (Zokor), 26.11.20260625.4b1e623`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.96.0-dev-pre20260624-dev_071b810
+System type: aarch64-linux
+Additional system types: 
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/yuka/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/yuka/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/yuka/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/yuka/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/h69kv3qxzrij8c4hqh8mwk9x0bigscqp-lix-2.96.0-dev-pre20260624-dev_071b810/share`
+ - nixpkgs: `/nix/store/xcwbhjgwq0sdv9wnvcrp6mx6dqvlcv95-source`
+
+
+### Notify maintainers
+
+@katjakwast 
+
 ---
- pkgs/by-name/pr/pretix/plugins/mollie/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-index a48afd06166b..b17d5d52a534 100644
---- a/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/mollie/package.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pretix-mollie";
--  version = "2.5.5";
-+  version = "2.5.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix-mollie";
-     tag = "v${version}";
--    hash = "sha256-EqitdAoTm6mpXp8g2HftvxRbg+6gXxR7xUsC+aYfv8U=";
-+    hash = "sha256-XInwUecuC3sEcRpuS+xa7Gb2Isb18SexbZ2+CcUF7/E=";
-   };
- 
-   build-system = [
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535372
