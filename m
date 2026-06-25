@@ -1,37 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] socat: 1.8.1.1 -> 1.8.1.2
-Date: Thu, 25 Jun 2026 21:47:46 +0000
-Message-ID: <535404.patch.2a567867307b@nixpkgs.nixlore.dev>
-In-Reply-To: <535404@nixpkgs.nixlore.dev>
-References: <535404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrogen-web{,-unwrapped}: migrate to by-name, refactor
+Date: Thu, 25 Jun 2026 21:50:48 +0000
+Message-ID: <535401.c4804461473@nixpkgs.nixlore.dev>
+In-Reply-To: <535401@nixpkgs.nixlore.dev>
+References: <535401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535404/commits/2a567867307bdff584db00ba93b9a6d320ad136b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535401#issuecomment-4804461473
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: http://www.dest-unreach.org/socat/CHANGES
----
- pkgs/by-name/so/socat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
-index 40f1308046a3..e4e6a23e58ed 100644
---- a/pkgs/by-name/so/socat/package.nix
-+++ b/pkgs/by-name/so/socat/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "socat";
--  version = "1.8.1.1";
-+  version = "1.8.1.2";
- 
-   src = fetchurl {
-     url = "http://www.dest-unreach.org/socat/download/socat-${version}.tar.bz2";
--    hash = "sha256-Xrxja39CcFP5iAZpZSFlOmFMfgZGSRA1PL9U4jJ63Bs=";
-+    hash = "sha256-Dht+rAxuPW+k1Vtjx/zd8D9KLqpZ+pOx8w3Cxz1Cqg0=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535401`
+Commit: [`e6d29683dd5bc6654003f669e39c33599b8ef9cb`](https://github.com/NixOS/nixpkgs/commit/e6d29683dd5bc6654003f669e39c33599b8ef9cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e6d29683dd5bc6654003f669e39c33599b8ef9cb..pull/535401/head))
+Merge: [`d3959c6b9f6076feffe95179ad385d74e5b01965`](https://github.com/NixOS/nixpkgs/commit/d3959c6b9f6076feffe95179ad385d74e5b01965)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/28202496746/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- hydrogen-web
+- hydrogen-web-unwrapped
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- hydrogen-web
+- hydrogen-web-unwrapped
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- hydrogen-web
+- hydrogen-web-unwrapped
