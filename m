@@ -1,90 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] python3Packages.alibabacloud-oss20190517: init at 1.0.6
-Date: Thu, 25 Jun 2026 23:27:41 +0000
-Message-ID: <535426.patch.31ee745965b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] python3Packages.aliyun-log-fastpb: init at 0.3.0
+Date: Thu, 25 Jun 2026 23:27:42 +0000
+Message-ID: <535426.patch.dfe370fb2062@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/31ee745965b3e48bdd56c93f0fa54619274ba55d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/dfe370fb2062488cbf4424218b4f085b1a8cbfd9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alibaba Cloud Object Storage Service (20190517) SDK Library
-for Python
-
-https://pypi.org/project/alibabacloud-oss20190517/
 ---
- .../alibabacloud-oss20190517/default.nix      | 47 +++++++++++++++++++
+ .../aliyun-log-fastpb/default.nix             | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/alibabacloud-oss20190517/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aliyun-log-fastpb/default.nix
 
-diff --git a/pkgs/development/python-modules/alibabacloud-oss20190517/default.nix b/pkgs/development/python-modules/alibabacloud-oss20190517/default.nix
+diff --git a/pkgs/development/python-modules/aliyun-log-fastpb/default.nix b/pkgs/development/python-modules/aliyun-log-fastpb/default.nix
 new file mode 100644
-index 000000000000..d1d8f72b3e16
+index 000000000000..f6ed9f4bdfe1
 --- /dev/null
-+++ b/pkgs/development/python-modules/alibabacloud-oss20190517/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/aliyun-log-fastpb/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
-+  alibabacloud-gateway-oss,
-+  alibabacloud-gateway-spi,
-+  alibabacloud-openapi-util,
-+  alibabacloud-tea-openapi,
-+  alibabacloud-tea-util,
 +  buildPythonPackage,
++  cargo,
 +  fetchPypi,
-+  setuptools,
++  nix-update-script,
++  rustPlatform,
++  rustc,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "alibabacloud-oss20190517";
-+  version = "1.0.6";
++  pname = "aliyun-log-fastpb";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "alibabacloud_oss20190517";
++    pname = "aliyun_log_fastpb";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-fND7Fq9hPOs40uDlKaofWAOMfPWetnyMh3WuROpxeFI=";
++    hash = "sha256-dG4/tVx+brlxXoUqdcrFck6Zh3jAmtF+Aiso63axp0E=";
 +  };
 +
-+  build-system = [ setuptools ];
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-WPjJalEd/3jrx8pFP/RbHqQqMuloemTLeVjXjpOoJsQ=";
++  };
 +
-+  dependencies = [
-+    alibabacloud-gateway-oss
-+    alibabacloud-gateway-spi
-+    alibabacloud-openapi-util
-+    alibabacloud-tea-openapi
-+    alibabacloud-tea-util
++  build-system = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
 +  ];
 +
-+  pythonImportsCheck = [ "alibabacloud_oss20190517" ];
-+
-+  # Module has no tests
++  # Missing dependency logs_pb2
 +  doCheck = false;
 +
++  pythonImportsCheck = [ "aliyun_log_fastpb" ];
++
++  passthru.updateScript = nix-update-script { };
++
 +  meta = {
-+    description = "Alibaba Cloud Object Storage Service (20190517) SDK Library for Python";
-+    homepage = "https://pypi.org/project/alibabacloud-oss20190517/";
-+    license = lib.licenses.asl20;
++    description = "Fast protobuf serialization for Aliyun Log using PyO3 and quick-protobuf";
++    homepage = "https://pypi.org/project/aliyun-log-fastpb";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11993cee3373..e20d082595fa 100644
+index e20d082595fa..2e29ef21d322 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -712,6 +712,8 @@ self: super: with self; {
+@@ -732,6 +732,8 @@ self: super: with self; {
  
-   alibabacloud-ram20150501 = callPackage ../development/python-modules/alibabacloud-ram20150501 { };
+   alive-progress = callPackage ../development/python-modules/alive-progress { };
  
-+  alibabacloud-rds20140815 = callPackage ../development/python-modules/alibabacloud-rds20140815 { };
++  aliyun-log-fastpb = callPackage ../development/python-modules/aliyun-log-fastpb { };
 +
-   alibabacloud-sas20181203 = callPackage ../development/python-modules/alibabacloud-sas20181203 { };
+   aliyun-python-sdk-alimt = callPackage ../development/python-modules/aliyun-python-sdk-alimt { };
  
-   alibabacloud-sts20150401 = callPackage ../development/python-modules/alibabacloud-sts20150401 { };
+   aliyun-python-sdk-cdn = callPackage ../development/python-modules/aliyun-python-sdk-cdn { };
