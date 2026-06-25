@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tuttieee.emacs-mcx: 0.110.9 -> 0.110.11
-Date: Thu, 25 Jun 2026 16:37:02 +0000
-Message-ID: <535325.patch.716b0b3414e6@nixpkgs.nixlore.dev>
-In-Reply-To: <535325@nixpkgs.nixlore.dev>
-References: <535325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 16:37:11 +0000
+Message-ID: <535319.rc3476043145@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535325/commits/716b0b3414e635dad323b0917d529fca8ad5fe7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476043145
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -324,156 +422,47 @@ in
+> [...]
+> -                tokenFile = lib.mkOption {
+> +                enrollKeyFile = lib.mkOption {
+>                    type = lib.types.nullOr lib.types.path;
+>                    example = "/run/crowdsec/console_token.yaml";
+>                    description = ''
+>                      The Console Token file to use.
+> +
+> +                    Normally you would do `cscli enroll <token>`, but you can put the token in a file instead and pass the path of that  file to this option.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e6145f602e5b..b1757ac4c2f2 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4833,8 +4833,8 @@ let
-         mktplcRef = {
-           name = "emacs-mcx";
-           publisher = "tuttieee";
--          version = "0.110.9";
--          hash = "sha256-xHu8GvBoZKMag7BdHddXyjm2IReMujs9cggOn4h32t8=";
-+          version = "0.110.11";
-+          hash = "sha256-LiiZI0Ze5F5w7OtiqY7wMpzdtyof/ynUH57wRfQnxFs=";
-         };
-         meta = {
-           changelog = "https://github.com/whitphx/vscode-emacs-mcx/blob/main/CHANGELOG.md";
+typo: double space
