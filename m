@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.22.3 -> 0.23.0
-Date: Thu, 25 Jun 2026 00:52:28 +0000
-Message-ID: <535110.patch.48a8ded7480c@nixpkgs.nixlore.dev>
-In-Reply-To: <535110@nixpkgs.nixlore.dev>
-References: <535110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_22.libclc: fix eval + build
+Date: Thu, 25 Jun 2026 00:52:49 +0000
+Message-ID: <535109.r4567041433@nixpkgs.nixlore.dev>
+In-Reply-To: <535109@nixpkgs.nixlore.dev>
+References: <535109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535110/commits/48a8ded7480c0f3459bc7ee7759434c4b1fdda4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535109#pullrequestreview-4567041433
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-zigbuild/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-zigbuild/package.nix b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-index 115ef44c1b23..e8327d1ba95f 100644
---- a/pkgs/by-name/ca/cargo-zigbuild/package.nix
-+++ b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-zigbuild";
--  version = "0.22.3";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "rust-cross";
-     repo = "cargo-zigbuild";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f9jmt3UXniXVeX2NyuRx30DrpRtczLO7ZioNi4TI3Zk=";
-+    hash = "sha256-Y73aPGsrSAZVxNJ1r1lS9uXmfpAwthq6NW4urKS8ab0=";
-   };
- 
--  cargoHash = "sha256-7ZQpAePAIqSNiKM8bTAhyx4QyDQda1J8TSnZX0W2tfY=";
-+  cargoHash = "sha256-dt2s18B9RVwEBlun5cegoqfW1KYXFqjdScdc/Q2aDlI=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+The PR's base branch is set to `master`, but this PR causes 4522 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
