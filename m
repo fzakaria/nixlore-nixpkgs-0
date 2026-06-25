@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-140-unwrapped: 140.11.1esr -> 140.12.0esr
-Date: Thu, 25 Jun 2026 07:14:13 +0000
-Message-ID: <534365.c4796785882@nixpkgs.nixlore.dev>
-In-Reply-To: <534365@nixpkgs.nixlore.dev>
-References: <534365@nixpkgs.nixlore.dev>
+Subject: Re: [26.05] Build failure: perl5Packages.ModuleCPANTSAnalyse
+Date: Thu, 25 Jun 2026 08:07:54 +0000
+Message-ID: <534519.c4797154011@nixpkgs.nixlore.dev>
+In-Reply-To: <534519@nixpkgs.nixlore.dev>
+References: <534519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534365#issuecomment-4796785882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534519#issuecomment-4797154011
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535160
+I just noticed 1.03 was released which also fixes this issue so I'll open a PR soon for that.
