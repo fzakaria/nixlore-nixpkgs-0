@@ -1,45 +1,49 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumo: 1.27.0 -> 1.27.1
-Date: Thu, 25 Jun 2026 19:04:01 +0000
-Message-ID: <535278.c4803259619@nixpkgs.nixlore.dev>
-In-Reply-To: <535278@nixpkgs.nixlore.dev>
-References: <535278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pretix: 2026.5.1 -> 2026.5.2
+Date: Thu, 25 Jun 2026 19:05:20 +0000
+Message-ID: <535362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535278#issuecomment-4803259619
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://pretix.eu/about/en/blog/20260625-release-2026-5-2/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 535278`
-Commit: [`66602d0d6d396a3509f850fffe85437e0055ebbc`](https://github.com/NixOS/nixpkgs/commit/66602d0d6d396a3509f850fffe85437e0055ebbc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66602d0d6d396a3509f850fffe85437e0055ebbc..pull/535278/head))
-Merge: [`4b047c675e24fdfc92086d5d44fa1226793044f0`](https://github.com/NixOS/nixpkgs/commit/4b047c675e24fdfc92086d5d44fa1226793044f0)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/28192076255
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sumo
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sumo
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/535362
+base-commit: c2fabc3517f579e92944e79e8f22c007e78c7de3
