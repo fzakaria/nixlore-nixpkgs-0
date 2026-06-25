@@ -1,60 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-cli: 2026.5.0 -> 2026.6.0
-Date: Thu, 25 Jun 2026 22:29:46 +0000
-Message-ID: <535413.patch.9af52d38aa19@nixpkgs.nixlore.dev>
-In-Reply-To: <535413@nixpkgs.nixlore.dev>
-References: <535413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana: 13.0.2 -> 13.0.3
+Date: Thu, 25 Jun 2026 22:31:42 +0000
+Message-ID: <535340.merged.1782426702@nixpkgs.nixlore.dev>
+In-Reply-To: <535340@nixpkgs.nixlore.dev>
+References: <535340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535413/commits/9af52d38aa19bb0ca4cad2b3b038bdee50e8376b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535340
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/cli-v2026.5.0...cli-v2026.6.0
-
-Changelog: https://github.com/bitwarden/clients/releases/tag/cli-v2026.6.0
----
- pkgs/by-name/bi/bitwarden-cli/package.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index ceb1c97e11c0..41ba4499b0eb 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -14,31 +14,24 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-cli";
--  version = "2026.5.0";
-+  version = "2026.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${finalAttrs.version}";
--    hash = "sha256-R00wt5W4kKmFIODEaGoUqDwfGyHH/2PpiRaC8Gq3d88=";
-+    hash = "sha256-JIIis3wW0cU33ovRQfJi3HlB2YdLZ5IPvueq1dGFbas=";
-   };
- 
-   postPatch = ''
-     # remove code under unfree license
-     rm -r bitwarden_license
--
--    # Upstream cli-v2026.4.1 bumps @napi-rs/cli to 3.5.1 in the desktop workspace,
--    # but the root lockfile still points that entry at 3.2.0.
--    substituteInPlace package-lock.json \
--      --replace-fail \
--      $'    "apps/desktop/node_modules/@napi-rs/cli": {\n      "version": "3.2.0",\n      "resolved": "https://registry.npmjs.org/@napi-rs/cli/-/cli-3.2.0.tgz",\n      "integrity": "sha512-heyXt/9OBPv/WrTFW2+PxIMzH6MCeqP9ZsvOg0LN6pLngBnszcxFsdhCAh5I6sddzQsvru53zj59GUzvmpWk8Q==",' \
--      $'    "apps/desktop/node_modules/@napi-rs/cli": {\n      "version": "3.5.1",\n      "resolved": "https://registry.npmjs.org/@napi-rs/cli/-/cli-3.5.1.tgz",\n      "integrity": "sha512-XBfLQRDcB3qhu6bazdMJsecWW55kR85l5/k0af9BIBELXQSsCFU0fzug7PX8eQp6vVdm7W/U3z6uP5WmITB2Gw==",'
-   '';
- 
-   nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-SU4HjfNshjRwa8mXPnmG2xVIwYkbQ7g8j3NZ43Ap76k=";
-+  npmDepsHash = "sha256-sXFSjQw9iM5Ye03BX+ZzpDfeAyLTJoG/k46NiI3O8+A=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
+Merged into release-26.05 as 3a6c6375d721a1cd513cfe94f379a3ffd8f3148c.
