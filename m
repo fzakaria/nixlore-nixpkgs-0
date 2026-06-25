@@ -1,27 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbpdf: init at 2025-01-25
-Date: Thu, 25 Jun 2026 17:12:33 +0000
-Message-ID: <535271.rc3476258075@nixpkgs.nixlore.dev>
-In-Reply-To: <535271.patch.7d7f17a8486a@nixpkgs.nixlore.dev>
-References: <535271@nixpkgs.nixlore.dev> <535271.patch.7d7f17a8486a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 17:12:48 +0000
+Message-ID: <535319.rc3476259423@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc3476043145@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc3476043145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535271#discussion_r3476258075
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476259423
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fb/fbpdf/package.nix b/pkgs/by-name/fb/fbpdf/package.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -324,156 +422,47 @@ in
 > [...]
-> +    libjpeg
-> +    poppler
-> +  ];
+> -                tokenFile = lib.mkOption {
+> +                enrollKeyFile = lib.mkOption {
+>                    type = lib.types.nullOr lib.types.path;
+>                    example = "/run/crowdsec/console_token.yaml";
+>                    description = ''
+>                      The Console Token file to use.
 > +
-> +  #nixpkg's mupdf exposes a single shared libmupdf while fbpdf's upstream
-> +  #Makefile links against older split mupdf libraries (libmupdf-third,
-> +  #libmupdf-pkcs7, libmupdf-threads). Patch the link flags to match
-> +  #current nixpkgs mupdf.
+> +                    Normally you would do `cscli enroll <token>`, but you can put the token in a file instead and pass the path of that  file to this option.
 
-is there an issue upstream about this?
+I'm not seeing a double space :eyes: (also I this description has been reformatted in a later commit, so I think we can close this? :eyes: )
