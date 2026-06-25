@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.19.2 -> 3.20.0
-Date: Thu, 25 Jun 2026 08:53:00 +0000
-Message-ID: <534972.c4797483178@nixpkgs.nixlore.dev>
-In-Reply-To: <534972@nixpkgs.nixlore.dev>
-References: <534972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decent-sampler: Add expat to tagetPkgs, fix #534590
+Date: Thu, 25 Jun 2026 08:58:16 +0000
+Message-ID: <534871.c4797521813@nixpkgs.nixlore.dev>
+In-Reply-To: <534871@nixpkgs.nixlore.dev>
+References: <534871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534972#issuecomment-4797483178
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534871#issuecomment-4797521813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-darwin is deprecated and will be removed from unstable and 26.11.
+According to https://github.com/NixOS/nixpkgs/issues/534590#issuecomment-4781663452 this should be already fixed and soon be available.
