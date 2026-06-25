@@ -1,31 +1,40 @@
-From: "encode42" <encode42@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] gradle_9: 9.4.1 -> 9.5.1
-Date: Thu, 25 Jun 2026 19:27:40 +0000
-Message-ID: <526567.r4574317503@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 23:27:34 +0000
+Message-ID: <526567.c4805034539@nixpkgs.nixlore.dev>
 In-Reply-To: <526567@nixpkgs.nixlore.dev>
 References: <526567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526567#pullrequestreview-4574317503
-X-GitHub-Login: encode42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526567#issuecomment-4805034539
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 526567 --package modrinth-app-unwrapped`
+Command: `nixpkgs-review pr 526567`
 Commit: `05716045a29a257ef9f7eeeec2723352f980dfb0`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 14 packages built:
 
+- corretto25 (javaPackages.compiler.corretto25)
+- ed-odyssey-materials-helper
+- freeplane
+- gaiasky
+- gradle_9
+- gradle_9-unwrapped
+- jabref
+- keyguard
+- modrinth-app
 - modrinth-app-unwrapped
-
-Reviewed-by: encode42 <encode42@users.noreply.github.com>
+- pkl
+- pkl-lsp
+- scli
+- signal-cli
