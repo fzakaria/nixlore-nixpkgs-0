@@ -1,15 +1,50 @@
 From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [Backport release-25.11] radarr: 6.1.1.10360 -> 6.2.1.10461 (#532328)
-Date: Thu, 25 Jun 2026 11:08:14 +0000
-Message-ID: <535248.patch.17cee54a9830@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] maintainers/github-teams.json: Automated sync
+Date: Thu, 25 Jun 2026 11:08:15 +0000
+Message-ID: <535248.patch.0901b1826e85@nixpkgs.nixlore.dev>
 In-Reply-To: <535248@nixpkgs.nixlore.dev>
 References: <535248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535248/commits/17cee54a9830669afcf828b170320b49dcebe70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535248/commits/0901b1826e85a40884c1923454f653601afc06b8
 X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 17cee54a9830669afcf828b170320b49dcebe70e is a merge and has no patch of its own.]
+(cherry picked from commit 31073b23b0f92a9b090752bcb190766a117c8936)
+---
+ maintainers/github-teams.json | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index 9a9fc155a52c..1eaf3ca4cd13 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -128,7 +128,6 @@
+       "Pandapip1": 45835846,
+       "a-kenji": 65275785,
+       "drakon64": 6444703,
+-      "michaelBelsanti": 62124625,
+       "thefossguy": 44400303
+     },
+     "name": "COSMIC"
+@@ -847,6 +846,18 @@
+     },
+     "name": "Radicle"
+   },
++  "redis": {
++    "description": "Maintain Redis, related packages, module, and tests.",
++    "id": 17932473,
++    "maintainers": {
++      "Hythera": 87016780,
++      "MiniHarinn": 52773156,
++      "debtquity": 225436867,
++      "kybe236": 118068228
++    },
++    "members": {},
++    "name": "Redis"
++  },
+   "reproducible": {
+     "description": "Team that is interested in reproducible builds",
+     "id": 7625643,
