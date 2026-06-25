@@ -1,86 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/32] python3Packages.darabonba-core: init at 1.0.7
-Date: Thu, 25 Jun 2026 23:27:19 +0000
-Message-ID: <535426.patch.b0edce3edd38@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/32] python3Packages.alibabacloud-tea-openapi: init at 0.4.2
+Date: Thu, 25 Jun 2026 23:27:20 +0000
+Message-ID: <535426.patch.3c0f5b033064@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/b0edce3edd381f783762afba3f9fb40bc661de71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/3c0f5b0330648b2d27815c27440f8b2c95bd9b36
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The darabonba module of alibabaCloud Python SDK
+Aliyun Tea OpenAPI Library for Python
 
-https://github.com/aliyun/tea-python
+https://pypi.org/project/alibabacloud-tea-openapi/
 ---
- .../python-modules/darabonba-core/default.nix | 44 +++++++++++++++++++
+ .../alibabacloud-tea-openapi/default.nix      | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/darabonba-core/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
 
-diff --git a/pkgs/development/python-modules/darabonba-core/default.nix b/pkgs/development/python-modules/darabonba-core/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
 new file mode 100644
-index 000000000000..00b697641aca
+index 000000000000..89101620b4b0
 --- /dev/null
-+++ b/pkgs/development/python-modules/darabonba-core/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/alibabacloud-tea-openapi/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  aiohttp,
-+  alibabacloud-tea,
++  alibabacloud-credentials,
++  alibabacloud-gateway-spi,
++  alibabacloud-tea-util,
 +  buildPythonPackage,
++  cryptography,
++  darabonba-core,
 +  fetchPypi,
-+  requests,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "darabonba-core";
-+  version = "1.0.7";
++  pname = "alibabacloud-tea-openapi";
++  version = "0.4.2";
 +  pyproject = true;
 +
-+  __structuredAttrs = true;
-+
 +  src = fetchPypi {
-+    pname = "darabonba_core";
++    pname = "alibabacloud_tea_openapi";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-wt4u4mBoK0wIyexneT3maivfMWNjuRZfFSuayqFrTcM=";
++    hash = "sha256-Co15N0ymkkaUcjVaEllpyKIsxfsIMox1wmZjzPXIsWg=";
 +  };
++
++  pythonRelaxDeps = [ "cryptography" ];
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    aiohttp
-+    alibabacloud-tea
-+    requests
++    alibabacloud-credentials
++    alibabacloud-gateway-spi
++    alibabacloud-tea-util
++    cryptography
++    darabonba-core
 +  ];
 +
 +  pythonImportsCheck = [ "Tea" ];
 +
-+  # Module has no tests
++  # Module has only tests in the untagged upstream repo
 +  doCheck = false;
 +
 +  meta = {
-+    description = "The darabonba module of alibabaCloud Python SDK";
-+    homepage = "https://github.com/aliyun/tea-python";
-+    changelog = "https://github.com/aliyun/tea-python/blob/master/ChangeLog.md";
++    description = "Aliyun Tea OpenAPI Library for Python";
++    homepage = "https://pypi.org/project/alibabacloud-tea-openapi/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f3cb3778fdd7..71123c5e28af 100644
+index 71123c5e28af..bb8685566bc0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3583,6 +3583,8 @@ self: super: with self; {
+@@ -670,6 +670,8 @@ self: super: with self; {
  
-   daqp = callPackage ../development/python-modules/daqp { };
+   alibabacloud-tea = callPackage ../development/python-modules/alibabacloud-tea { };
  
-+  darabonba-core = callPackage ../development/python-modules/darabonba-core { };
++  alibabacloud-tea-openapi = callPackage ../development/python-modules/alibabacloud-tea-openapi { };
 +
-   darkdetect = callPackage ../development/python-modules/darkdetect { };
+   alibabacloud-tea-util = callPackage ../development/python-modules/alibabacloud-tea-util { };
  
-   dartsim = toPythonModule (
+   aligator = callPackage ../development/python-modules/aligator { inherit (pkgs) aligator; };
