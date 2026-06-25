@@ -1,53 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/32] python3Packages.alibabacloud-actiontrail20200706: init at 2.6.0
-Date: Thu, 25 Jun 2026 23:27:26 +0000
-Message-ID: <535426.patch.7157147caf7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/32] python3Packages.alibabacloud-ecs20140526: init at 7.8.7
+Date: Thu, 25 Jun 2026 23:27:27 +0000
+Message-ID: <535426.patch.1687ed4dacae@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/7157147caf7c4d508cb3ed77bcbe7661959d2418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/1687ed4dacae087322776c72207232b849f9d71a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alibaba Cloud ActionTrail (20200706) SDK Library for Python
+Alibaba Cloud Elastic Compute Service (20140526) SDK Library
+for Python
 
-https://pypi.org/project/alibabacloud-actiontrail20200706/
+https://pypi.org/project/alibabacloud-ecs20140526/
 ---
- .../default.nix                               | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/alibabacloud-actiontrail20200706/default.nix
+ .../alibabacloud-ecs20140526/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
 
-diff --git a/pkgs/development/python-modules/alibabacloud-actiontrail20200706/default.nix b/pkgs/development/python-modules/alibabacloud-actiontrail20200706/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix b/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
 new file mode 100644
-index 000000000000..5482393be588
+index 000000000000..cb33051d3649
 --- /dev/null
-+++ b/pkgs/development/python-modules/alibabacloud-actiontrail20200706/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/alibabacloud-ecs20140526/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  alibabacloud-tea-openapi,
 +  buildPythonPackage,
 +  darabonba-core,
 +  fetchPypi,
-+  nix-update-script,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "alibabacloud-actiontrail20200706";
-+  version = "2.6.0";
++  pname = "alibabacloud-ecs20140526";
++  version = "7.8.7";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "alibabacloud_actiontrail20200706";
++    pname = "alibabacloud_ecs20140526";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-+vsUsjOZPaV8+GjmSQMGu62hmuNLDRcCvJo52WFNAVc=";
++    hash = "sha256-78QeY9Qpcwf71EelPt0wP+KUg3foUUSynhCcn+ofbGc=";
 +  };
 +
 +  build-system = [ setuptools ];
@@ -57,32 +57,28 @@ index 000000000000..5482393be588
 +    darabonba-core
 +  ];
 +
-+  pythonImportsCheck = [ "alibabacloud_actiontrail20200706" ];
++  pythonImportsCheck = [ "alibabacloud_ecs20140526" ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
-+  passthru.updateScript = nix-update-script { };
-+
 +  meta = {
-+    description = "Alibaba Cloud ActionTrail (20200706) SDK Library for Python";
-+    homepage = "https://pypi.org/project/alibabacloud-actiontrail20200706/";
++    description = "Alibaba Cloud Elastic Compute Service (20140526) SDK Library for Python";
++    homepage = "https://pypi.org/project/alibabacloud-ecs20140526/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7cf8bed9754..f76a633ff95c 100644
+index f76a633ff95c..e0331d442d34 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -654,6 +654,10 @@ self: super: with self; {
+@@ -666,6 +666,8 @@ self: super: with self; {
  
-   algebraic-data-types = callPackage ../development/python-modules/algebraic-data-types { };
+   alibabacloud-cs20151215 = callPackage ../development/python-modules/alibabacloud-cs20151215 { };
  
-+  alibabacloud-actiontrail20200706 =
-+    callPackage ../development/python-modules/alibabacloud-actiontrail20200706
-+      { };
++  alibabacloud-ecs20140526 = callPackage ../development/python-modules/alibabacloud-ecs20140526 { };
 +
-   alibabacloud-credentials = callPackage ../development/python-modules/alibabacloud-credentials { };
- 
-   alibabacloud-credentials-api =
+   alibabacloud-endpoint-util =
+     callPackage ../development/python-modules/alibabacloud-endpoint-util
+       { };
