@@ -1,19 +1,19 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "sjcobb2022" <sjcobb2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coder: 2.28.6 -> 2.33.9
-Date: Wed, 24 Jun 2026 17:24:55 +0000
-Message-ID: <483203.r4564447706@nixpkgs.nixlore.dev>
-In-Reply-To: <483203@nixpkgs.nixlore.dev>
-References: <483203@nixpkgs.nixlore.dev>
+Subject: Re: nixos/apparmor: causes `audit-rules-nixos.service` to fail
+Date: Thu, 25 Jun 2026 14:30:29 +0000
+Message-ID: <483085.c4800436060@nixpkgs.nixlore.dev>
+In-Reply-To: <483085@nixpkgs.nixlore.dev>
+References: <483085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483203#pullrequestreview-4564447706
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483085#issuecomment-4800436060
+X-GitHub-Login: sjcobb2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closed by #533428
 
-Approved automatically following the successful run of `nixpkgs-review`.
+The previous solutions do not address the root cause of the issue and actually mask it somewhat.
 
-Reviewed-by: faukah <faukah@users.noreply.github.com>
+Moving the LSM modules fixes this problem.
