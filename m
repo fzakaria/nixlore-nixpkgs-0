@@ -1,15 +1,15 @@
-From: "misumisumi" <misumisumi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
-Date: Thu, 25 Jun 2026 10:56:34 +0000
-Message-ID: <534884.c4798494242@nixpkgs.nixlore.dev>
-In-Reply-To: <534884@nixpkgs.nixlore.dev>
-References: <534884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-dashboard: 2.39.0 -> 2.80.0
+Date: Thu, 25 Jun 2026 11:35:10 +0000
+Message-ID: <534797.merged.1782387310@nixpkgs.nixlore.dev>
+In-Reply-To: <534797@nixpkgs.nixlore.dev>
+References: <534797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#issuecomment-4798494242
-X-GitHub-Login: misumisumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534797
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was an update upstream, so I checked it locally and bumped it.
+Merged into master as 1b6d5c2323631c5f579a6101ca22997be913fc0d.
