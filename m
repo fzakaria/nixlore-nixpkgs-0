@@ -1,15 +1,15 @@
-From: "BergCyrill" <BergCyrill@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_kubernetes-helm:_build_fails_on_Darwin_=E2=80=94_preCheck_p?= =?utf-8?q?atches_test_files_at_cmd/helm/_that_moved_to_pkg/cmd/_in_4.2.0?=
-Date: Thu, 25 Jun 2026 06:24:16 +0000
-Message-ID: <532255.c4796463964@nixpkgs.nixlore.dev>
-In-Reply-To: <532255@nixpkgs.nixlore.dev>
-References: <532255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mos: 4.2.0 -> 4.2.1
+Date: Thu, 25 Jun 2026 09:26:11 +0000
+Message-ID: <532124.merged.1782379571@nixpkgs.nixlore.dev>
+In-Reply-To: <532124@nixpkgs.nixlore.dev>
+References: <532124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532255#issuecomment-4796463964
-X-GitHub-Login: BergCyrill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532124
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry missed your reply - I will prepare a PR for this
+Merged into master as e85a7fabc64f3e6ffb7f01eeb96813cbf8c114cd.
