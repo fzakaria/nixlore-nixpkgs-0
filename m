@@ -1,61 +1,15 @@
-From: "avycado13" <avycado13@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_eas-cli_18.7.0_=E2=86=92_20.3.0?=
-Date: Thu, 25 Jun 2026 01:27:59 +0000
-Message-ID: <535117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] psi-plus: 1.5.2139 -> 1.5.2140
+Date: Thu, 25 Jun 2026 01:29:31 +0000
+Message-ID: <535104.merged.1782350971@nixpkgs.nixlore.dev>
+In-Reply-To: <535104@nixpkgs.nixlore.dev>
+References: <535104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535117
-X-GitHub-Login: avycado13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535104
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Package name
-
-eas-cli
-
-### Upstream version
-
-20.3.0
-
-### Nixpkgs version
-
-18.7.0
-
-### Changelog
-
-https://github.com/expo/eas-cli/releases/tag/v20.3.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/535117
+Merged into release-26.05 as 991c8e5b864865d265823501c7eb994ded370465.
