@@ -1,15 +1,71 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] palemoon-bin: 34.3.0.1 -> 34.3.1
-Date: Thu, 25 Jun 2026 10:55:21 +0000
-Message-ID: <535220.merged.1782384921@nixpkgs.nixlore.dev>
-In-Reply-To: <535220@nixpkgs.nixlore.dev>
-References: <535220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xstatic-jquery-ui: migrate to pyproject
+Date: Thu, 25 Jun 2026 10:56:09 +0000
+Message-ID: <535239.c4798491024@nixpkgs.nixlore.dev>
+In-Reply-To: <535239@nixpkgs.nixlore.dev>
+References: <535239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535220
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535239#issuecomment-4798491024
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 30a28e831862e2372fa638c64a451f23c893a4f4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 535239`
+Commit: [`651cd7fd7d1d9b244f289c3c92e899443871a5b9`](https://github.com/NixOS/nixpkgs/commit/651cd7fd7d1d9b244f289c3c92e899443871a5b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/651cd7fd7d1d9b244f289c3c92e899443871a5b9..pull/535239/head))
+Merge: [`52f8f7236b9ff2c3e6729f5495e456019706816e`](https://github.com/NixOS/nixpkgs/commit/52f8f7236b9ff2c3e6729f5495e456019706816e)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28164799638
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-jquery-ui.dist
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-jquery-ui.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-jquery-ui.dist
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-jquery-ui.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-jquery-ui.dist
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-jquery-ui.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-jquery-ui
+- python313Packages.xstatic-jquery-ui.dist
+- python314Packages.xstatic-jquery-ui
+- python314Packages.xstatic-jquery-ui.dist
