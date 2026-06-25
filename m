@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.121 -> 3.1.122
-Date: Thu, 25 Jun 2026 12:13:08 +0000
-Message-ID: <535162.c4799075844@nixpkgs.nixlore.dev>
-In-Reply-To: <535162@nixpkgs.nixlore.dev>
-References: <535162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.108 -> 0.2.110
+Date: Thu, 25 Jun 2026 12:13:30 +0000
+Message-ID: <535170.c4799078801@nixpkgs.nixlore.dev>
+In-Reply-To: <535170@nixpkgs.nixlore.dev>
+References: <535170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535162#issuecomment-4799075844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535170#issuecomment-4799078801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535162`
-Commit: `5e4d57e664b9cb7b9d537839b7960c1ad6451937`
+Command: `nixpkgs-review pr 535170`
+Commit: `ef31608d466de7e45924ee1e9302fdd1ea962393`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+- pentestgpt
+- python313Packages.claude-agent-sdk
+- python314Packages.claude-agent-sdk
