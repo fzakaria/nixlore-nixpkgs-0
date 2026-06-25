@@ -1,43 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mtail: 3.3.2 -> 3.4.0
-Date: Thu, 25 Jun 2026 07:26:24 +0000
-Message-ID: <535168.patch.b16254b39d33@nixpkgs.nixlore.dev>
-In-Reply-To: <535168@nixpkgs.nixlore.dev>
-References: <535168@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_makemkv_1.18.3_=E2=86=92_1.18.4?=
+Date: Thu, 25 Jun 2026 07:27:18 +0000
+Message-ID: <535169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535168/commits/b16254b39d3367ee0adddf40d50ea51ab131a729
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535169
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mt/mtail/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mt/mtail/package.nix b/pkgs/by-name/mt/mtail/package.nix
-index 2de15aec8add..a0a788a05ca5 100644
---- a/pkgs/by-name/mt/mtail/package.nix
-+++ b/pkgs/by-name/mt/mtail/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mtail";
--  version = "3.3.2";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "jaqx0r";
-     repo = "mtail";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Cn6Ssj5ik0G/MORbx+YwY7ekheXim64zUx7oKH5JXD0=";
-+    hash = "sha256-iNTj8bXtJl1H0rNiFGITgIxD9oAZ7zKUAoyDaxvcR6o=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-v00wX7uz3z/ldwppQd9aJLN/bnhoN/wweY3nbO/fu2I=";
-+  vendorHash = "sha256-NKNCpTCfc2U5fqdhXu30w7QlUjCwSX0l+t5ivWtEgdU=";
- 
-   nativeBuildInputs = [
-     gotools # goyacc
+- Unstable (26.11)
+
+### Package name
+
+makemkv
+
+### Upstream version
+
+1.18.4
+
+### Nixpkgs version
+
+1.18.3
+
+### Changelog
+
+https://forum.makemkv.com/forum/viewtopic.php?t=224
+
+### Additional context
+
+Due to MakeMKV 1.18.3 cannot download from upstream now. Should also backport to 26.05
+
+### Notify maintainers
+
+@jchv 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535169
