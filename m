@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Dichgrem" <Dichgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boto3-stubs: 1.43.34 -> 1.43.35
-Date: Tue, 23 Jun 2026 13:27:33 +0000
-Message-ID: <501509.merged.1782221253@nixpkgs.nixlore.dev>
-In-Reply-To: <501509@nixpkgs.nixlore.dev>
-References: <501509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cool-retro-term: 1.2.0 -> 2.0.0-beta1
+Date: Thu, 25 Jun 2026 12:45:49 +0000
+Message-ID: <501506.closed.1782391549@nixpkgs.nixlore.dev>
+In-Reply-To: <501506@nixpkgs.nixlore.dev>
+References: <501506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501506
+X-GitHub-Login: Dichgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d15a85f5501b80a462bd3807e8cf2261f9cbb6f.
+Closed without merging.
