@@ -1,48 +1,19 @@
-From: "Marcel" <me@m4rc3l.de>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] motioneye: add versionCheckHook
-Date: Thu, 25 Jun 2026 10:35:56 +0000
-Message-ID: <535230.patch.8221f1e025fb@nixpkgs.nixlore.dev>
-In-Reply-To: <535230@nixpkgs.nixlore.dev>
-References: <535230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.13.13 -> 1.14.0-alpha.34
+Date: Thu, 25 Jun 2026 10:38:11 +0000
+Message-ID: <535216.r4570126470@nixpkgs.nixlore.dev>
+In-Reply-To: <535216@nixpkgs.nixlore.dev>
+References: <535216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535230/commits/8221f1e025fb754f284be899aee5f5ecdf8a011c
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535216#pullrequestreview-4570126470
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/motioneye/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/mo/motioneye/package.nix b/pkgs/by-name/mo/motioneye/package.nix
-index 721cc8d75f9d..a947a722d8c1 100644
---- a/pkgs/by-name/mo/motioneye/package.nix
-+++ b/pkgs/by-name/mo/motioneye/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   python3Packages,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -34,10 +35,17 @@ python3Packages.buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-   pythonImportsCheck = [
-     "motioneye"
-   ];
- 
-+  versionCheckProgram = "${placeholder "out"}/bin/meyectl";
-+  versionCheckProgramArg = "-v";
-+
-   meta = {
-     description = "Web frontend for the motion daemon";
-     homepage = "https://github.com/motioneye-project/motioneye";
+I haven't seen a good reason to push pre-release versions to Nixpkgs.
+
+If you want to use them you can always use an overlay or some packages from the NUR.
