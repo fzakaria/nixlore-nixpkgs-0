@@ -1,27 +1,20 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Thu, 25 Jun 2026 16:57:53 +0000
-Message-ID: <535319.rc3476168651@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.rc3476052512@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.rc3476052512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/apparmor: fix lsm loading order
+Date: Thu, 25 Jun 2026 16:58:12 +0000
+Message-ID: <535329.r4573163752@nixpkgs.nixlore.dev>
+In-Reply-To: <535329@nixpkgs.nixlore.dev>
+References: <535329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476168651
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535329#pullrequestreview-4573163752
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -140,51 +159,231 @@ in
-> [...]
-> +                      "file"
-> +                    ];
-> +                    default = "stdout";
-> +                    description = "Log media";
-> +                  };
-> +                };
-> +
-> +                config_paths = {
+Approved.
 
-You're welcome https://emojis.tornaxo7.de/pikaThink.png
+The changes to incusd are *technically* breaking, though i don't think many people actually run that.
+The bpf/apparmor part is fine, but i'll wait for LXC people to take a look and merge in ~a week if no objections against a backport are raised and noone complains on the original PR.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
