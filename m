@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Thu, 25 Jun 2026 10:54:16 +0000
-Message-ID: <527621.rc3473821072@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 10:55:14 +0000
+Message-ID: <527621.rc3473826791@nixpkgs.nixlore.dev>
 In-Reply-To: <527621@nixpkgs.nixlore.dev>
 References: <527621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3473821072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3473826791
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,22 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/matrix/matrix-authentication-service-upstream.nix b/nixos/tests/matrix/matrix-authentication-service-upstream.nix
 > @@ -0,0 +1,445 @@
 > [...]
-> +              port = config.services.redis.servers.matrix-synapse.port;
-> +            };
-> +            tls_certificate_path = "${bundle}/cert.pem";
-> +            tls_private_key_path = "${bundle}/key.pem";
-> +            public_baseurl = "https://${synapseDomain}:8448";
+> +    def fetch(url, *opts):
+> +        """GET/POST `url` (with cookies) and return the response body."""
+> +        return dex1.succeed(f"curl -s {COOKIES} {' '.join(opts)} '{url.strip()}'")
 > +
-> +            # Delegate authentication to MAS
-> +            experimental_features.msc3861 = {
+> +
+> +    def extract_csrf(html):
+> +        match = re.search(r'name="csrf" value="([^"]+)"', html)
+> +        assert match is not None, f"unable to find csrf token in {html}"
 
-I _think_ this isn't an experimental feature anymore?
-I could configure this via
-
-```
-      matrix_authentication_service = {
-        enabled = true;
-        endpoint = "https://.../";
-        secret_path = config.sops.secrets.mas_synapse_secret.path;
-      };
-```
+I'd prefer to use unittest assertions (`t.assertEqual` et al.), then we get diffs by default.
