@@ -1,23 +1,15 @@
-From: "mattdale77" <mattdale77@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gnome-remote-desktop: Cannot enable remote login as gnome-remote-desktop-configuration service does not have pkenv in PATH
-Date: Thu, 25 Jun 2026 21:29:21 +0000
-Message-ID: <535360.c4804320222@nixpkgs.nixlore.dev>
-In-Reply-To: <535360@nixpkgs.nixlore.dev>
-References: <535360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.2.0 -> 0.3.0
+Date: Thu, 25 Jun 2026 21:30:35 +0000
+Message-ID: <535393.c4804328315@nixpkgs.nixlore.dev>
+In-Reply-To: <535393@nixpkgs.nixlore.dev>
+References: <535393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535360#issuecomment-4804320222
-X-GitHub-Login: mattdale77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535393#issuecomment-4804328315
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to enable polkit for pkexec to be available.
-> 
-> ```
-> security.polkit.enable = true;
-> ```
-
-pkexec is available at /run/wrappers/bin/pkexec
-
-Are you suggesting that explicitly enabling it will put it on a different path available to the gnome service?
+Tested on aarch64-linux and x86_64-linux.
