@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watt: init at 1.2.0
-Date: Thu, 25 Jun 2026 10:38:25 +0000
-Message-ID: <530895.c4798332186@nixpkgs.nixlore.dev>
-In-Reply-To: <530895@nixpkgs.nixlore.dev>
-References: <530895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gonic: Set PrivateTmp=true for new go-sqlite3 behavior
+Date: Thu, 25 Jun 2026 11:43:27 +0000
+Message-ID: <530789.merged.1782387807@nixpkgs.nixlore.dev>
+In-Reply-To: <530789@nixpkgs.nixlore.dev>
+References: <530789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895#issuecomment-4798332186
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530789
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7131
+Merged into master as b14a5d3de3569f9c8050e25386bf2b2c844ff069.
