@@ -1,17 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewalld: 2.4.2 -> 2.4.3
-Date: Thu, 25 Jun 2026 08:26:05 +0000
-Message-ID: <535071.r4569178889@nixpkgs.nixlore.dev>
-In-Reply-To: <535071@nixpkgs.nixlore.dev>
-References: <535071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rocqPackages.hierarchy-builder: 1.10.2 -> 1.10.3
+Date: Thu, 25 Jun 2026 08:26:26 +0000
+Message-ID: <535187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535071#pullrequestreview-4569178889
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535187
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #534996.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535187
+base-commit: 4062d36ebeae843c750011eef6b61ec9a9dbc9a9
