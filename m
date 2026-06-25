@@ -1,15 +1,64 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 34.3.0.1 -> 34.3.1
-Date: Thu, 25 Jun 2026 09:27:37 +0000
-Message-ID: <535178.c4797757374@nixpkgs.nixlore.dev>
-In-Reply-To: <535178@nixpkgs.nixlore.dev>
-References: <535178@nixpkgs.nixlore.dev>
+Subject: py7zr: Arbitrary File Write Vulnerability
+Date: Thu, 25 Jun 2026 09:28:02 +0000
+Message-ID: <535209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535178#issuecomment-4797757374
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535209
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be two rebuilds, as indicated by the `nixpkgs-review` in the OP… I'll just check locally ig.
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-1984)
+
+## [CVE-2026-23879](https://nvd.nist.gov/vuln/detail/CVE-2026-23879)
+
+**8.0 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): High (H)
+
+**py7zr: Arbitrary File Write Vulnerability**
+py7zr is a Python-based library and utility to support 7zip archive compression, decompression, encryption and decryption. Versions 1.1.2 and below contain an an arbitrary file write vulnerability, which allows symbolic links to be recreated outside the destination directory via crafted malicious symbolic link chains. When using extractall to extract an archive, the library restores these symbolic links, linking them to arbitrary directories on the host file system. During extraction, the program only checks the link arcname within the destination directory, but ignores the combined symlink path resolution. Attackers can exploit this vulnerability by constructing malicious archives, thereby bypassing the directory boundary restrictions implemented by the extractor. Subsequent extraction of regular files through these symbolic links can result in arbitrary file writes. This vulnerability may lead to remote code execution, privilege escalation, data corruption, or denial of service. This issue has been fixed in version 1.1.3.
+
+### References
+
+- [https://github.com/miurahr/py7zr/security/advisories/GHSA-q6rc-2cgv-63h7](https://github.com/miurahr/py7zr/security/advisories/GHSA-q6rc-2cgv-63h7) (`x_refsource_CONFIRM`)
+- [https://github.com/miurahr/py7zr/releases/tag/v1.1.3](https://github.com/miurahr/py7zr/releases/tag/v1.1.3) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+py7zr+in%3Atitle+-%3E+in%3Atitle))
+  - 1.1.0@nixos-26.05
+  - 1.1.0@nixos-unstable
+- `python312Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python312Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
+- `python313Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
+  - 1.1.0@nixos-26.05
+  - 1.1.0@nixos-unstable
+- `python314Packages.py7zr` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.py7zr+in%3Atitle+-%3E+in%3Atitle))
+  - 1.1.0@nixos-26.05
+  - 1.1.0@nixos-unstable
+Affected package maintainers: cc @pitkling, @poperigby
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535209
