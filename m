@@ -1,15 +1,28 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rocqPackages.hierarchy-builder: 1.10.2 -> 1.10.3
-Date: Thu, 25 Jun 2026 11:22:53 +0000
-Message-ID: <535187.merged.1782386573@nixpkgs.nixlore.dev>
-In-Reply-To: <535187@nixpkgs.nixlore.dev>
-References: <535187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.3.1 -> 26.4.0
+Date: Thu, 25 Jun 2026 11:23:54 +0000
+Message-ID: <535214.c4798689880@nixpkgs.nixlore.dev>
+In-Reply-To: <535214@nixpkgs.nixlore.dev>
+References: <535214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535187
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535214#issuecomment-4798689880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c8c824b4120b1037c8eb9f540f6c8df7a08cf638.
+@aduh95 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
