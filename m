@@ -1,15 +1,15 @@
-From: "katjakwast" <katjakwast@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gomuks-web
-Date: Thu, 25 Jun 2026 20:17:50 +0000
-Message-ID: <535372.c4803801040@nixpkgs.nixlore.dev>
-In-Reply-To: <535372@nixpkgs.nixlore.dev>
-References: <535372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-iam-logging: 1.7.0 -> 1.8.0
+Date: Thu, 25 Jun 2026 20:17:56 +0000
+Message-ID: <535106.merged.1782418676@nixpkgs.nixlore.dev>
+In-Reply-To: <535106@nixpkgs.nixlore.dev>
+References: <535106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535372#issuecomment-4803801040
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535106
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have a fix for that already, just need to push that one, will do once i'm home.
+Merged into master as 72fbaa0d913f145200123588c69d152131eb1dea.
