@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] linux: forward features into passthru
-Date: Thu, 25 Jun 2026 16:19:21 +0000
-Message-ID: <535317.merged.1782404361@nixpkgs.nixlore.dev>
-In-Reply-To: <535317@nixpkgs.nixlore.dev>
-References: <535317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
+Date: Thu, 25 Jun 2026 16:20:01 +0000
+Message-ID: <535307.rc3475937816@nixpkgs.nixlore.dev>
+In-Reply-To: <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
+References: <535307@nixpkgs.nixlore.dev> <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535317
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#discussion_r3475937816
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 40527ac4f92e9bd6d57ff47404758f36b2eda8eb.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+
+Why are you replacing `runTest` with deprecated `handleTest` on `freeNet` and `freeSwitch`?
