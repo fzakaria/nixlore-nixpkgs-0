@@ -1,49 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adafruit-platformdetect: 3.88.0 -> 3.89.1
-Date: Thu, 25 Jun 2026 10:07:04 +0000
-Message-ID: <535225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adafruit-platformdetect: 3.88.0 -> 3.89.1
+Date: Thu, 25 Jun 2026 10:07:05 +0000
+Message-ID: <535225.patch.ba178ad44a55@nixpkgs.nixlore.dev>
+In-Reply-To: <535225@nixpkgs.nixlore.dev>
+References: <535225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535225/commits/ba178ad44a5595d3482f97e5dbc739687ca34a3b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/adafruit/Adafruit_Python_PlatformDetect/releases/tag/3.89.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535225
-base-commit: 315c6167251dea40108e48902417a71bd9b0af50
+ .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+index 6638dade8bda..737eb12c8fd8 100644
+--- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
++++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "adafruit-platformdetect";
+-  version = "3.88.0";
++  version = "3.89.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "adafruit_platformdetect";
+     inherit (finalAttrs) version;
+-    hash = "sha256-3CGI3bNIv9KgKpUzJjKUzA8XYr2fazsghmVH2YggzXE=";
++    hash = "sha256-dFUtGvz3eahMpjUnoerumZXEKf9CLbFUkrrQw1mcq0s=";
+   };
+ 
+   build-system = [ setuptools-scm ];
