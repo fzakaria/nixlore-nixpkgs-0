@@ -1,47 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] licenses: add `Reticulum License`
-Date: Thu, 25 Jun 2026 10:01:20 +0000
-Message-ID: <535222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] licenses: add `Reticulum License`
+Date: Thu, 25 Jun 2026 10:01:21 +0000
+Message-ID: <535222.patch.ba44c4a4befd@nixpkgs.nixlore.dev>
+In-Reply-To: <535222@nixpkgs.nixlore.dev>
+References: <535222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535222/commits/ba44c4a4befd37f244ba28c341d4c20678779a49
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535222
-base-commit: 1b6d5c2323631c5f579a6101ca22997be913fc0d
+ lib/licenses/licenses.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 282b41b6f3b4..74180367b95a 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -1323,6 +1323,17 @@ lib.mapAttrs mkLicense (
+       fullName = "Qwt exception 1.0";
+     };
+ 
++    reticulum = {
++      # The Reticulum License restricts certain fields of use, notably systems
++      # intended to harm human beings and AI/ML training datasets. Such usage
++      # restrictions are incompatible with the Open Source Definition
++      # (https://opensource.org/osd), in particular "No Discrimination Against
++      # Fields of Endeavor".
++      free = false;
++      fullName = "Reticulum License";
++      url = "https://reticulum.network/license";
++    };
++
+     ruby = {
+       spdxId = "Ruby";
+       fullName = "Ruby License";
