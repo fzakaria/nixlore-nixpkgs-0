@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.22.3 -> 0.23.0
-Date: Thu, 25 Jun 2026 11:24:05 +0000
-Message-ID: <535110.c4798691312@nixpkgs.nixlore.dev>
-In-Reply-To: <535110@nixpkgs.nixlore.dev>
-References: <535110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.35.4 -> 0.35.5
+Date: Thu, 25 Jun 2026 11:24:09 +0000
+Message-ID: <535111.c4798691686@nixpkgs.nixlore.dev>
+In-Reply-To: <535111@nixpkgs.nixlore.dev>
+References: <535111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535110#issuecomment-4798691312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535111#issuecomment-4798691686
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
