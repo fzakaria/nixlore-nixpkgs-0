@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xsecurelock: make authproto_{pamtester,htacceess} optional
-Date: Wed, 24 Jun 2026 17:03:27 +0000
-Message-ID: <519515.c4791752039@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 09:00:47 +0000
+Message-ID: <519515.r4569426724@nixpkgs.nixlore.dev>
 In-Reply-To: <519515@nixpkgs.nixlore.dev>
 References: <519515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519515#issuecomment-4791752039
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519515#pullrequestreview-4569426724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7125
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
