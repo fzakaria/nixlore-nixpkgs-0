@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.hierarchy-builder: 1.10.2 -> 1.10.3
-Date: Thu, 25 Jun 2026 08:26:28 +0000
-Message-ID: <534996.c4797285916@nixpkgs.nixlore.dev>
-In-Reply-To: <534996@nixpkgs.nixlore.dev>
-References: <534996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 5.1.4 -> 5.2.0
+Date: Thu, 25 Jun 2026 08:28:30 +0000
+Message-ID: <534661.r4569195460@nixpkgs.nixlore.dev>
+In-Reply-To: <534661@nixpkgs.nixlore.dev>
+References: <534661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534996#issuecomment-4797285916
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534661#pullrequestreview-4569195460
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535187
+Approved.
+
+Reviewed-by: airone01 <airone01@users.noreply.github.com>
