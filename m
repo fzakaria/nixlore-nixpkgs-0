@@ -1,17 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "NateWright" <NateWright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano: 9.0 -> 9.1
-Date: Thu, 25 Jun 2026 21:31:05 +0000
-Message-ID: <535023.c4804331910@nixpkgs.nixlore.dev>
-In-Reply-To: <535023@nixpkgs.nixlore.dev>
-References: <535023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sanoid: write config to standard location
+Date: Thu, 25 Jun 2026 21:38:14 +0000
+Message-ID: <534756.rc3477843653@nixpkgs.nixlore.dev>
+In-Reply-To: <534756.rc3465751520@nixpkgs.nixlore.dev>
+References: <534756@nixpkgs.nixlore.dev> <534756.rc3465751520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535023#issuecomment-4804331910
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534756#discussion_r3477843653
+X-GitHub-Login: NateWright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The test failures look concerning... Are they failing on master as well?
+> diff --git a/nixos/modules/services/backup/sanoid.nix b/nixos/modules/services/backup/sanoid.nix
+> @@ -167,6 +167,8 @@ let
+>      in
+>      lib.generators.toINI { inherit mkKeyValue; } cfg.settings;
+>  
+> +  etcConfigFile = "sanoid/sanoid.conf";
+> +
 
-Probably a flake. Succeeded on a rerun.
+I have removed the unnecessary variable
