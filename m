@@ -1,15 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.89 -> 3.16.91
+Subject: Re: [PATCH 0/1] kluctl: 2.27.0 -> 2.28.2
 Date: Thu, 25 Jun 2026 18:13:43 +0000
-Message-ID: <535134.c4802786097@nixpkgs.nixlore.dev>
-In-Reply-To: <535134@nixpkgs.nixlore.dev>
-References: <535134@nixpkgs.nixlore.dev>
+Message-ID: <535289.merged.1782411223@nixpkgs.nixlore.dev>
+In-Reply-To: <535289@nixpkgs.nixlore.dev>
+References: <535289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535134#issuecomment-4802786097
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535289
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2fdabb0decf106b30caff5382f30190e1709ef0b.
