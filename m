@@ -1,104 +1,108 @@
 From: "LodWKobku" <lodwkobku@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python3Packages.pocketbase: init at 0.17.3
-Date: Thu, 25 Jun 2026 11:24:32 +0000
-Message-ID: <535249.patch.bd0c3aeef5b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python3Packages.pytrec-eval: init at 0.5
+Date: Thu, 25 Jun 2026 11:24:33 +0000
+Message-ID: <535249.patch.f31870552c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <535249@nixpkgs.nixlore.dev>
 References: <535249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/bd0c3aeef5b6f24c31bbfe80739effb0e4711629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/f31870552c3b93fa0b525c255ecb522f8c2ef7d4
 X-GitHub-Login: LodWKobku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pocketbase/default.nix     | 65 +++++++++++++++++++
+ .../python-modules/pytrec-eval/default.nix    | 56 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/pocketbase/default.nix
+ 3 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytrec-eval/default.nix
 
-diff --git a/pkgs/development/python-modules/pocketbase/default.nix b/pkgs/development/python-modules/pocketbase/default.nix
+diff --git a/pkgs/development/python-modules/pytrec-eval/default.nix b/pkgs/development/python-modules/pytrec-eval/default.nix
 new file mode 100644
-index 000000000000..11835bb4cc53
+index 000000000000..628010cb6b41
 --- /dev/null
-+++ b/pkgs/development/python-modules/pocketbase/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/pytrec-eval/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  nix-update-script,
 +  # Build system
-+  uv-build,
++  setuptools,
 +  # Dependencies
-+  httpx,
++  numpy,
++  scipy,
 +  # Tests
-+  pytestCheckHook,
-+  pytest-httpx,
++  unittestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pocketbase";
-+  version = "0.17.3";
++  pname = "pytrec-eval";
++  version = "0.5";
 +  pyproject = true;
-+  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "vaphes";
-+    repo = "pocketbase";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-lHy2CPJ8LBtnVf3WSqZvKQZHdSuYVffiSLoNBN97sEE=";
++    owner = "cvangysel";
++    repo = "pytrec_eval";
++    tag = finalAttrs.version;
++    hash = "sha256-t76D3C5QMJgQMhAg8TGxdtjwaLQhlB8SufAdM3pAZg4=";
++    fetchSubmodules = true;
 +  };
 +
-+  postPatch = ''
-+    # Remove uv_build version requirement
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.9.8,<0.12.0" "uv_build"
-+  '';
 +  build-system = [
-+    uv-build
++    setuptools
 +  ];
++
++  # trec_eval which is included in source code requires older C standard
++  env.CFLAGS = "-std=gnu89";
 +
 +  dependencies = [
-+    httpx
++    numpy
++    scipy
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-httpx
-+  ];
++  # Tests
++  nativeCheckInputs = [ unittestCheckHook ];
 +  pythonImportsCheck = [
-+    "pocketbase"
++    "pytrec_eval"
 +  ];
-+  enabledTestPaths = [
-+    "tests/"
-+  ];
-+  disabledTestPaths = [
-+    # Tests under tests/integration requires additional dependencies.
-+    "tests/integration"
-+  ];
++  unittestFlags = "-s tests -p *test* -v";
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "PocketBase client SDK for python";
-+    homepage = "https://github.com/vaphes/pocketbase";
-+    changelog = "https://github.com/vaphes/pocketbase/releases/tag/${finalAttrs.src.tag}";
++    description = "Pytrec_eval is an Information Retrieval evaluation tool for Python, based on the popular trec_eval";
++    homepage = "https://github.com/cvangysel/pytrec_eval";
++    changelog = "https://github.com/cvangysel/pytrec_eval/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ LodWKobku ];
 +  };
 +})
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 452c3206f8ed..afc7eef87e27 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -660,6 +660,7 @@ mapAliases {
+   pytorch-bin = throw "'pytorch-bin' has been renamed to/replaced by 'torch-bin'"; # Converted to throw 2025-10-29
+   pytorchWithCuda = throw "'pytorchWithCuda' has been renamed to/replaced by 'torchWithCuda'"; # Converted to throw 2025-10-29
+   pytorchWithoutCuda = throw "'pytorchWithoutCuda' has been renamed to/replaced by 'torchWithoutCuda'"; # Converted to throw 2025-10-29
++  pytrec_eval = throw "'pytrec_eval' has been renamed to/replaced by 'pytrec-eval'"; # added 2026-06-24
+   pytwitchapi = throw "'pytwitchapi' has been renamed to/replaced by 'twitchapi'"; # Converted to throw 2025-10-29
+   pyupdate = throw "'pyupdate' has been removed because it was unused and unmaintained upstream"; # added 2026-06-11
+   pyvicare-neo = throw "'pyvicare-neo' has been renamed to/replaced by 'pyvicare'"; # Converted to throw 2025-10-29
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4e25af01175..f176b25835f6 100644
+index f176b25835f6..71bd78fd3bf8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13937,6 +13937,8 @@ self: super: with self; {
+@@ -17560,6 +17560,8 @@ self: super: with self; {
  
-   pocket-tts = callPackage ../development/python-modules/pocket-tts { };
+   pytransportnswv2 = callPackage ../development/python-modules/pytransportnswv2 { };
  
-+  pocketbase = callPackage ../development/python-modules/pocketbase { };
++  pytrec-eval = callPackage ../development/python-modules/pytrec-eval { };
 +
-   pocketsphinx = callPackage ../development/python-modules/pocketsphinx {
-     inherit (pkgs) pocketsphinx;
-   };
+   pytricia = callPackage ../development/python-modules/pytricia { };
+ 
+   pytrydan = callPackage ../development/python-modules/pytrydan { };
