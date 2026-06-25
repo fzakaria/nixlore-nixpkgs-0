@@ -1,16 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 149.0.7827.155-1 -> 149.0.7827.196-1
-Date: Thu, 25 Jun 2026 22:17:57 +0000
-Message-ID: <535403.c4804641042@nixpkgs.nixlore.dev>
-In-Reply-To: <535403@nixpkgs.nixlore.dev>
-References: <535403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 149.0.7827.155-1 -> 149.0.7827.196-1
+Date: Thu, 25 Jun 2026 22:18:26 +0000
+Message-ID: <535411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535403#issuecomment-4804641042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535411
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-25.11`:
-- #535410
+Bot-based backport to `release-26.05`, triggered by a label in #535403.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535411
+base-commit: 1aa1aa8274a67b8bf2a089e372dfe7b434323967
