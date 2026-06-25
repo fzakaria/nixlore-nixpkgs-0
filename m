@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddcutil-service: install all targets
-Date: Thu, 25 Jun 2026 13:38:13 +0000
-Message-ID: <534920.r4571441151@nixpkgs.nixlore.dev>
-In-Reply-To: <534920@nixpkgs.nixlore.dev>
-References: <534920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Thu, 25 Jun 2026 13:42:47 +0000
+Message-ID: <534821.rc3474840368@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.rc3473004092@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.rc3473004092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534920#pullrequestreview-4571441151
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3474840368
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR!
+> diff --git a/pkgs/by-name/be/bezel/package.nix b/pkgs/by-name/be/bezel/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      dispatches shell commands based on directional swipes or taps
+> +      along the edges (zones) of your trackpad.
+> +    '';
+> +    changelog = "https://github.com/Indra55/bezel/releases/tag/${finalAttrs.src.tag}";
+> +    homepage = "https://github.com/Indra55/bezel";
+> +    license = lib.licenses.gpl3Plus;
+> +    mainProgram = "bezel";
+> +    maintainers = with lib.maintainers; [ yiyu ];
+
+If you also gave me write access I could help you edit this module and you could verify it then
