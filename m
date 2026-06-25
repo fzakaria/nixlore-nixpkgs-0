@@ -1,103 +1,104 @@
 From: "LodWKobku" <lodwkobku@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.oauth-cli-kit: init at 0.1.3
-Date: Thu, 25 Jun 2026 11:24:31 +0000
-Message-ID: <535249.patch.0a290576b2f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.pocketbase: init at 0.17.3
+Date: Thu, 25 Jun 2026 11:24:32 +0000
+Message-ID: <535249.patch.bd0c3aeef5b6@nixpkgs.nixlore.dev>
 In-Reply-To: <535249@nixpkgs.nixlore.dev>
 References: <535249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/0a290576b2f847f85354b476bd6de280155ddc23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/bd0c3aeef5b6f24c31bbfe80739effb0e4711629
 X-GitHub-Login: LodWKobku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oauth-cli-kit/default.nix  | 64 +++++++++++++++++++
+ .../python-modules/pocketbase/default.nix     | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/oauth-cli-kit/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pocketbase/default.nix
 
-diff --git a/pkgs/development/python-modules/oauth-cli-kit/default.nix b/pkgs/development/python-modules/oauth-cli-kit/default.nix
+diff --git a/pkgs/development/python-modules/pocketbase/default.nix b/pkgs/development/python-modules/pocketbase/default.nix
 new file mode 100644
-index 000000000000..be256fb7357d
+index 000000000000..11835bb4cc53
 --- /dev/null
-+++ b/pkgs/development/python-modules/oauth-cli-kit/default.nix
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/python-modules/pocketbase/default.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  nix-update-script,
 +  # Build system
-+  hatch-vcs,
-+  hatchling,
++  uv-build,
 +  # Dependencies
 +  httpx,
-+  platformdirs,
-+  # Optional dependencies
-+  pytest,
 +  # Tests
 +  pytestCheckHook,
++  pytest-httpx,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "oauth-cli-kit";
-+  version = "0.1.3";
++  pname = "pocketbase";
++  version = "0.17.3";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pinhua33";
-+    repo = "oauth-cli-kit";
++    owner = "vaphes";
++    repo = "pocketbase";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-dJSiR/1fKvYbB8r7pU58vnDeREG/k1YmnhC5qEFtbo4=";
++    hash = "sha256-lHy2CPJ8LBtnVf3WSqZvKQZHdSuYVffiSLoNBN97sEE=";
 +  };
 +
++  postPatch = ''
++    # Remove uv_build version requirement
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.9.8,<0.12.0" "uv_build"
++  '';
 +  build-system = [
-+    hatch-vcs
-+    hatchling
++    uv-build
 +  ];
 +
 +  dependencies = [
 +    httpx
-+    platformdirs
 +  ];
 +
-+  optional-dependencies = {
-+    dev = [
-+      pytest
-+    ];
-+  };
-+
-+  # Tests
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-httpx
++  ];
++  pythonImportsCheck = [
++    "pocketbase"
++  ];
 +  enabledTestPaths = [
 +    "tests/"
 +  ];
-+  pythonImportsCheck = [
-+    "oauth_cli_kit"
++  disabledTestPaths = [
++    # Tests under tests/integration requires additional dependencies.
++    "tests/integration"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "A small, reusable OAuth 2.0 + PKCE helper focused on CLI apps";
-+    homepage = "https://github.com/pinhua33/oauth-cli-kit";
-+    changelog = "https://github.com/pinhua33/oauth-cli-kit/releases/tag/v${finalAttrs.src.tag}";
++    description = "PocketBase client SDK for python";
++    homepage = "https://github.com/vaphes/pocketbase";
++    changelog = "https://github.com/vaphes/pocketbase/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ LodWKobku ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cc4ad4c320c5..c4e25af01175 100644
+index c4e25af01175..f176b25835f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12450,6 +12450,8 @@ self: super: with self; {
+@@ -13937,6 +13937,8 @@ self: super: with self; {
  
-   oathtool = callPackage ../development/python-modules/oathtool { };
+   pocket-tts = callPackage ../development/python-modules/pocket-tts { };
  
-+  oauth-cli-kit = callPackage ../development/python-modules/oauth-cli-kit { };
++  pocketbase = callPackage ../development/python-modules/pocketbase { };
 +
-   oauth2-client = callPackage ../development/python-modules/oauth2-client { };
- 
-   oauth2client = callPackage ../development/python-modules/oauth2client { };
+   pocketsphinx = callPackage ../development/python-modules/pocketsphinx {
+     inherit (pkgs) pocketsphinx;
+   };
