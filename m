@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi-daemon: disable the full mDNS NSS module by default
-Date: Thu, 25 Jun 2026 09:15:06 +0000
-Message-ID: <526821.merged.1782378906@nixpkgs.nixlore.dev>
-In-Reply-To: <526821@nixpkgs.nixlore.dev>
-References: <526821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/oo7-service: init
+Date: Thu, 25 Jun 2026 09:48:48 +0000
+Message-ID: <526624.c4797933011@nixpkgs.nixlore.dev>
+In-Reply-To: <526624@nixpkgs.nixlore.dev>
+References: <526624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526821
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#issuecomment-4797933011
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e03a23ae3983869ad2a3a15cd320e7aae5ef21d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 526624`
+Commit: `923819b4e75e23a25c0103b5e69b169093d8a1a7`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- oo7-pam
