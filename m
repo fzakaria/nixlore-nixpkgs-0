@@ -1,24 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/apparmor: fix lsm loading order
-Date: Thu, 25 Jun 2026 06:25:02 +0000
-Message-ID: <533428.r4568396043@nixpkgs.nixlore.dev>
-In-Reply-To: <533428@nixpkgs.nixlore.dev>
-References: <533428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] camera-streamer: init at 0.4.2
+Date: Thu, 25 Jun 2026 09:18:20 +0000
+Message-ID: <533137.rc3473237940@nixpkgs.nixlore.dev>
+In-Reply-To: <533137.patch.d83c2d821bed@nixpkgs.nixlore.dev>
+References: <533137@nixpkgs.nixlore.dev> <533137.patch.d83c2d821bed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533428#pullrequestreview-4568396043
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533137#discussion_r3473237940
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/camera-streamer/package.nix b/pkgs/by-name/ca/camera-streamer/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  version = "0.4.2";
+> +
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ayufan-research";
+> +    repo = "camera-streamer";
+> +    rev = "v${version}";
 
-I took the liberty of force-pushing your branch to clean up the commits.
-- removed unrelated whitespace changes
-- cleanly separated the changes between incus and apparmor into two distinct commits. We do not want to do changesets that contain a commit and basically an instant revert in the same PR. Instead, each subset of commits should be non-redundant and somewhat atomic.
-- moved the incus changes before the apparmor changes in history to ensure the intermediate state isn't broken (useful if someone in the future bisects the incus test)
-
-I didn't change any of the code, those changes look all sane to me
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+```suggestion
+    tag = "v${version}";
+```
