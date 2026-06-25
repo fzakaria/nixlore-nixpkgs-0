@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antigravity-cli: 1.0.8 -> 1.0.12
-Date: Thu, 25 Jun 2026 10:30:05 +0000
-Message-ID: <532344.c4798271650@nixpkgs.nixlore.dev>
-In-Reply-To: <532344@nixpkgs.nixlore.dev>
-References: <532344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weblate: make pythonRelaxDeps more robust
+Date: Thu, 25 Jun 2026 14:01:17 +0000
+Message-ID: <532103.c4800146879@nixpkgs.nixlore.dev>
+In-Reply-To: <532103@nixpkgs.nixlore.dev>
+References: <532103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532344#issuecomment-4798271650
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532103#issuecomment-4800146879
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the duplicate commits together, maybe just all update commits into one.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-is-this-pr-ci-failing/78551/3
