@@ -1,19 +1,24 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deskflow: 1.25.0 -> 1.26.0
-Date: Wed, 24 Jun 2026 17:53:17 +0000
-Message-ID: <503256.c4792171543@nixpkgs.nixlore.dev>
-In-Reply-To: <503256@nixpkgs.nixlore.dev>
-References: <503256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] glycin-thumbnailer: init at 2.1.1
+Date: Thu, 25 Jun 2026 10:08:29 +0000
+Message-ID: <503377.rc3473549481@nixpkgs.nixlore.dev>
+In-Reply-To: <503377.patch.68241438a019@nixpkgs.nixlore.dev>
+References: <503377@nixpkgs.nixlore.dev> <503377.patch.68241438a019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503256#issuecomment-4792171543
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503377#discussion_r3473549481
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sithlord48 I've made a fix in https://github.com/NixOS/nixpkgs/pull/535028 <-- @flacks if you can approve, then we'll need someone to rebase this r-ryantm MR, and we should be good to go.
+> diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
+> @@ -103,6 +103,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      export XDG_CACHE_HOME=$(mktemp -d)
+>    '';
+>  
+> +  # Thumbnailer files are provided by glycin-thumbnailer
+> +  postInstall = ''
+> +    rm -r $out/share/thumbnailers
 
-@flacks I've also opened https://github.com/NixOS/nixpkgs/pull/535029, as Deskflow can run on macOS, and limiting `meta.platforms` to Linux is limiting.
-
-Cheers.
+Can we instead not compile them to save compute?
