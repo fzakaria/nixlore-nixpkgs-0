@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0.0
-Date: Thu, 25 Jun 2026 00:46:39 +0000
-Message-ID: <533614.merged.1782348399@nixpkgs.nixlore.dev>
-In-Reply-To: <533614@nixpkgs.nixlore.dev>
-References: <533614@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_sfcgal,python3Packages.pysfcgal:_2.2.0_?= =?utf-8?q?=E2=86=92_2.3.0?=
+Date: Thu, 25 Jun 2026 07:11:24 +0000
+Message-ID: <533665.c4796767414@nixpkgs.nixlore.dev>
+In-Reply-To: <533665@nixpkgs.nixlore.dev>
+References: <533665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533614
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533665#issuecomment-4796767414
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8297321c160223f0fd3357cb8fecf760270f9c8a.
+I've raised the issue upstream, they have a fix https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/246
