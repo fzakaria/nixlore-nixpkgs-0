@@ -1,17 +1,34 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw3-minecraft: switch to LWJGL-CI/glfw
-Date: Wed, 24 Jun 2026 12:05:46 +0000
-Message-ID: <509002.c4789096659@nixpkgs.nixlore.dev>
-In-Reply-To: <509002@nixpkgs.nixlore.dev>
-References: <509002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fracjson: init at cli-v1.0.1
+Date: Thu, 25 Jun 2026 08:53:25 +0000
+Message-ID: <508724.rc3473091806@nixpkgs.nixlore.dev>
+In-Reply-To: <508724.r4569373584@nixpkgs.nixlore.dev>
+References: <508724@nixpkgs.nixlore.dev> <508724.r4569373584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509002#issuecomment-4789096659
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508724#discussion_r3473091806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah sorry, i didn't read into the full context. This patchset is imo the way forward for glfw3-minecraft: https://github.com/jdkeke142/glfw-wayland-minecraft/
+> diff --git a/pkgs/by-name/fr/fracjson/package.nix b/pkgs/by-name/fr/fracjson/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +buildDotnetModule (finalAttrs: {
+> +  pname = "fracjson";
+> +  version = "cli-v1.0.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "j-brooke";
+> +    repo = "FracturedJson";
+> +    rev = finalAttrs.version;
 
-it allows for fallback to the old cursor warp behaviour, and works on newer and older minecraft versions at the same time.
+```suggestion
+  version = "1.0.1";
+
+  src = fetchFromGitHub {
+    owner = "j-brooke";
+    repo = "FracturedJson";
+    tag = "cli-v${finalAttrs.version}";
+```
