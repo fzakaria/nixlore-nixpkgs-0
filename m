@@ -1,19 +1,17 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] transmission_4-qt*: build only against latest Qt version
-Date: Thu, 25 Jun 2026 21:06:24 +0000
-Message-ID: <535369.r4575001608@nixpkgs.nixlore.dev>
-In-Reply-To: <535369@nixpkgs.nixlore.dev>
-References: <535369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturinBuildHook: respect dontStrip when calling hook
+Date: Thu, 25 Jun 2026 21:06:53 +0000
+Message-ID: <535394.r4575005241@nixpkgs.nixlore.dev>
+In-Reply-To: <535394@nixpkgs.nixlore.dev>
+References: <535394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535369#pullrequestreview-4575001608
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535394#pullrequestreview-4575005241
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree with this change. I do not know what nixpkgs policy is on such matters, but I feel like we should generally try to remove dependencies on outdated versions of libraries and this PR does that.
-
-Reviewed-by: haansn08 <haansn08@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 12935 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
