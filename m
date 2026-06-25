@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "anpryl" <anpryl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.beets: 2.11.0 -> 2.12.0
-Date: Thu, 25 Jun 2026 13:57:59 +0000
-Message-ID: <534285.merged.1782395879@nixpkgs.nixlore.dev>
-In-Reply-To: <534285@nixpkgs.nixlore.dev>
-References: <534285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmldiff: use toPythonApplication instead of redefining the whole package
+Date: Thu, 25 Jun 2026 14:54:48 +0000
+Message-ID: <534178.r4572128450@nixpkgs.nixlore.dev>
+In-Reply-To: <534178@nixpkgs.nixlore.dev>
+References: <534178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534285
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534178#pullrequestreview-4572128450
+X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc604399e96754d3069d86368d0882a5ccf935f5.
+Approved.
+
+Reviewed-by: anpryl <anpryl@users.noreply.github.com>
