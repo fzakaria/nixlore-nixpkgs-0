@@ -1,57 +1,36 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.xstatic-jquery-ui: modernize
-Date: Thu, 25 Jun 2026 10:48:16 +0000
-Message-ID: <535239.patch.651cd7fd7d1d@nixpkgs.nixlore.dev>
-In-Reply-To: <535239@nixpkgs.nixlore.dev>
-References: <535239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] palemoon-bin: 34.3.0.1 -> 34.3.1
+Date: Thu, 25 Jun 2026 10:49:36 +0000
+Message-ID: <535220.r4570212314@nixpkgs.nixlore.dev>
+In-Reply-To: <535220@nixpkgs.nixlore.dev>
+References: <535220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535239/commits/651cd7fd7d1d9b244f289c3c92e899443871a5b9
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535220#pullrequestreview-4570212314
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/xstatic-jquery-ui/default.nix     | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/xstatic-jquery-ui/default.nix b/pkgs/development/python-modules/xstatic-jquery-ui/default.nix
-index 24507b96d3d0..56ef542084f1 100644
---- a/pkgs/development/python-modules/xstatic-jquery-ui/default.nix
-+++ b/pkgs/development/python-modules/xstatic-jquery-ui/default.nix
-@@ -6,15 +6,17 @@
-   xstatic-jquery,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "xstatic-jquery-ui";
-   version = "1.13.0.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
-     pname = "XStatic-jquery-ui";
--    inherit version;
--    sha256 = "3697e5f0ef355b8f4a1c724221592683c2db031935cbb57b46224eef474bd294";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-Npfl8O81W49KHHJCIVkmg8LbAxk1y7V7RiJO70dL0pQ=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -24,10 +26,12 @@ buildPythonPackage rec {
- 
-   dependencies = [ xstatic-jquery ];
- 
-+  pythonImportsCheck = [ "xstatic.pkg.jquery_ui" ];
-+
-   meta = {
-     homepage = "https://jqueryui.com/";
-     description = "jquery-ui packaged static files for python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ makefu ];
-   };
--}
-+})
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535220`
+Commit: `09f25b2a53b80a12beee9f7d948fe4c0a49a88b6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- palemoon-bin
+- palemoon-gtk2-bin
+
+---
+
+Runs, WebGL works, YouTube A/V playback works.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
