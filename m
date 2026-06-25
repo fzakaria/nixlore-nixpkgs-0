@@ -1,17 +1,29 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nextcloud: 32.0.11 -> 32.0.12, 33.0.5 -> 33.0.6
-Date: Thu, 25 Jun 2026 16:24:59 +0000
-Message-ID: <535312.r4572917912@nixpkgs.nixlore.dev>
-In-Reply-To: <535312@nixpkgs.nixlore.dev>
-References: <535312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 16:25:05 +0000
+Message-ID: <535319.rc3475966942@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc3475948756@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc3475948756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535312#pullrequestreview-4572917912
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3475966942
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -54,6 +54,16 @@ in
+> [...]
+> +    extraGroups = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      description = ''
+> +        List of additional groups that are assigned to the crowdsec user.
+> +
+> +        The main usecase for this is to allow reading group readable log files.
+> +      '';
+> +      defaultText = lib.literalExpression ''[ "systemd-journal" ]'';
 
-Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
+Also, I'm wondering: I don't think extraGroups is a good idea - we don't want the service to run with the privileges of those services.
+
+I'd rather recommend providing an inverse helper that uses setfacl to add the crowdsec user (and/or group) to the relevant log files.
