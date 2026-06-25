@@ -1,27 +1,25 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Thu, 25 Jun 2026 17:20:00 +0000
-Message-ID: <535319.rc3476307595@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: deprecate shell_interact()
+Date: Thu, 25 Jun 2026 17:20:23 +0000
+Message-ID: <535097.c4802322326@nixpkgs.nixlore.dev>
+In-Reply-To: <535097@nixpkgs.nixlore.dev>
+References: <535097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476307595
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535097#issuecomment-4802322326
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-> @@ -63,18 +94,285 @@ in
-> [...]
-> +                    defaultText = lib.literalExpression "\${config.services.crowdsec.settings.config.config_paths.hub_dir}/.index.json";
-> +                    description = "Path to the `.index.json` file downloaded by `cscli` to know the list of available configurations.";
-> +                  };
-> +
-> +                  notification_dir = lib.mkOption {
-> +                    type = lib.types.path;
-> +                    default = "${config_paths.config_dir}/notifications";
-> +                    defaultText = lib.literalExpression "\${config.services.crowdsec.settings.config.config_dir}/notifications";
+> for what it's worth, i think my nspawn version seemed to fare a bit better in that regard (no longer would prevent you from re-entering such a session - i think we had an open ticket on that for QEMU here somewhere).
 
-`config_paths` is likely missing here.
+I know that we don't have the painful backdoor and thus it's likely better.
+
+However, isn't it better to have a single place you can tell people to go to for this use-case? As you said yourself, it wasn't clear what the better option was and the easiest way to do that is by having one.
+
+The reason I prefer the SSH-part is that you don't need to use the terminal from your test-driver for that, so you can run commands while having SSH sessions (and the machines' consoles log in there, so having another shell doesn't help).
+
+Also, you can even use the breakpoint functionality to halt the test inside the sandbox, enter the Nix sandbox, connect to the Python interpreter via remote_pdb inside the sandbox to debug the `testScript` and I'd argue using a shell inside that is annoying and you can have one window for debugging testScript and one window for SSHing into machines for tests __inside__ a nix-build.
+
+So my point is, shell_interact() is the weaker primitive and for one of the two backends it's poorly implemented. Hence my proposal to deprecate it.
