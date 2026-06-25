@@ -1,47 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tinygrad: test fixes
-Date: Thu, 25 Jun 2026 07:13:33 +0000
-Message-ID: <535077.c4796781363@nixpkgs.nixlore.dev>
-In-Reply-To: <535077@nixpkgs.nixlore.dev>
-References: <535077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] thunderbird-140-unwrapped: 140.11.1esr -> 140.12.0esr
+Date: Thu, 25 Jun 2026 07:13:35 +0000
+Message-ID: <535159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535077#issuecomment-4796781363
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535159
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #534365.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535077`
-Commit: `081bf1547cbb233843ea58b4e5cc25bae12cc00e`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- exo
-- python313Packages.tinygrad
-- python314Packages.tinygrad
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- exo
-- python313Packages.tinygrad
-- python314Packages.tinygrad
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- exo
-- python313Packages.tinygrad
-- python314Packages.tinygrad
+GitHub: https://github.com/NixOS/nixpkgs/pull/535159
+base-commit: f982a593c95555188689ff0ab220fe88fc16c001
