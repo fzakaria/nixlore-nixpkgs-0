@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_mikmatch: 1.4 -> 1.5
-Date: Thu, 25 Jun 2026 19:41:16 +0000
-Message-ID: <535376.patch.519828066756@nixpkgs.nixlore.dev>
-In-Reply-To: <535376@nixpkgs.nixlore.dev>
-References: <535376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retch: init at 0.3.25
+Date: Thu, 25 Jun 2026 19:44:37 +0000
+Message-ID: <535318.c4803554289@nixpkgs.nixlore.dev>
+In-Reply-To: <535318@nixpkgs.nixlore.dev>
+References: <535318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535376/commits/5198280667566c172946a8e6e5bf753865934052
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535318#issuecomment-4803554289
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ppx_mikmatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello! Package does not meet [Nixpkgs guidelines](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package). I recommend adding the package to your NUR, or adding a `default.nix` file to the upstream repo (or both!). Once your package has grow a community around it in the future, we can reevaluate then. Thanks!
 
-diff --git a/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix b/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-index c77a609606dd..02590582b002 100644
---- a/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_mikmatch/default.nix
-@@ -10,11 +10,11 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "ppx_mikmatch";
--  version = "1.4";
-+  version = "1.5";
-   src = fetchurl {
-     name = "ppx_mikmatch-${finalAttrs.version}.tar.gz";
-     url = "https://codeload.github.com/ahrefs/ppx_mikmatch/tar.gz/refs/tags/${finalAttrs.version}";
--    hash = "sha256-KrtE3vyHM/Az6xXrniw9zwiCiqxAVUoTVRRwGSwDczI=";
-+    hash = "sha256-tDp4iYJLzfVKB6VBWrHtT2jrHDtJCEPVplSNrXX5wek=";
-   };
- 
-   minimalOCamlVersion = "5.3";
+I also personally think merging packages that are maintained upstream by the nixpkgs maintainer should have a much higher burden then normal packages, as they effectively allow you to push whatever you want to Nixpkgs without anyone else's approval (after the first merge).
