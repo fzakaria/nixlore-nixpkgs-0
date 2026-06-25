@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.12.21 -> 1.12.22
-Date: Thu, 25 Jun 2026 16:45:05 +0000
-Message-ID: <535060.r4573071190@nixpkgs.nixlore.dev>
-In-Reply-To: <535060@nixpkgs.nixlore.dev>
-References: <535060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-06-14 -> 0-unstable-2026-06-19
+Date: Thu, 25 Jun 2026 16:45:21 +0000
+Message-ID: <535320.merged.1782405921@nixpkgs.nixlore.dev>
+In-Reply-To: <535320@nixpkgs.nixlore.dev>
+References: <535320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535060#pullrequestreview-4573071190
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535320
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Merged into master as 58b6c54969eb498bff05161512cbd920da47db82.
