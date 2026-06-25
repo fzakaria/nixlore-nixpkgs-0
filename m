@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-search-tv: 2.2.7 -> 2.2.8
-Date: Thu, 25 Jun 2026 12:38:46 +0000
-Message-ID: <535266.patch.1bac46539b82@nixpkgs.nixlore.dev>
-In-Reply-To: <535266@nixpkgs.nixlore.dev>
-References: <535266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-26.05] glycin-thumbnailer: init at 2.1.1
+Date: Thu, 25 Jun 2026 12:40:04 +0000
+Message-ID: <535267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535266/commits/1bac46539b82df6bd71a13cd2c177b2fa9f301c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-search-tv/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #503377.
 
-diff --git a/pkgs/by-name/ni/nix-search-tv/package.nix b/pkgs/by-name/ni/nix-search-tv/package.nix
-index 4535ad698c38..e6e647eed359 100644
---- a/pkgs/by-name/ni/nix-search-tv/package.nix
-+++ b/pkgs/by-name/ni/nix-search-tv/package.nix
-@@ -7,13 +7,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nix-search-tv";
--  version = "2.2.7";
-+  version = "2.2.8";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "3timeslazy";
-     repo = "nix-search-tv";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vWKMGj2fBUbsAvwoYjgT+L4hH0A96u4rDOaT0wnj7iw=";
-+    hash = "sha256-TbNpfJOL0IM+ElXYXherSeUT+qswxH8eY/tvCZyKAZg=";
-   };
- 
-   vendorHash = "sha256-SSKDo4A8Nhvylghrw6d7CdHpZ7jObEr5V3r0Y9cH80Y=";
-@@ -33,7 +34,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Fuzzy search for Nix packages";
-     homepage = "https://github.com/3timeslazy/nix-search-tv";
--    changelog = "https://github.com/3timeslazy/nix-search-tv/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/3timeslazy/nix-search-tv/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "nix-search-tv";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535267
+base-commit: 207cc4496c5b67b9ed43b894e1bbb661619f3647
