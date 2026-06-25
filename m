@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memtier-benchmark: 2.4.2 -> 2.4.3
-Date: Thu, 25 Jun 2026 16:35:07 +0000
-Message-ID: <535324.patch.c9d955430e63@nixpkgs.nixlore.dev>
-In-Reply-To: <535324@nixpkgs.nixlore.dev>
-References: <535324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 16:35:54 +0000
+Message-ID: <535319.rc3476035144@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535324/commits/c9d955430e632273a2383b5472917e7cbe303989
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3476035144
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/memtier-benchmark/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
+> @@ -73,18 +85,121 @@ in
+> [...]
+> +        options = {
+> +          general = lib.mkOption {
+>              description = ''
+> -              A list of acquisition specifications, which define the data sources you want to be parsed.
+> +              Settings for the main CrowdSec configuration file.
+> 
+> -              See <https://docs.crowdsec.net/docs/data_sources/intro> for details.
+> +              Refer to the defaults at <https://github.com/crowdsecurity/crowdsec/blob/master/config/config.yaml>.
 
-diff --git a/pkgs/by-name/me/memtier-benchmark/package.nix b/pkgs/by-name/me/memtier-benchmark/package.nix
-index f1c67bfb0d54..ce04d0ecae9c 100644
---- a/pkgs/by-name/me/memtier-benchmark/package.nix
-+++ b/pkgs/by-name/me/memtier-benchmark/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "memtier-benchmark";
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "memtier_benchmark";
-     tag = finalAttrs.version;
--    hash = "sha256-0whioOhzs5aLu/fjRJvybZ8UYE5Lv1VnQDmgikC3tEA=";
-+    hash = "sha256-k2xhY4EsPVZIEGfdkDc/Mr3oJomNu2bhbn3MzCfOaDg=";
-   };
- 
-   nativeBuildInputs = [
+do they have stable versioned references we could generate based on the specific package version we use?
