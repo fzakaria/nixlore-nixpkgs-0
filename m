@@ -1,27 +1,27 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: fix tests
-Date: Thu, 25 Jun 2026 16:34:20 +0000
-Message-ID: <534656.rc3476025881@nixpkgs.nixlore.dev>
-In-Reply-To: <534656.rc3473683574@nixpkgs.nixlore.dev>
-References: <534656@nixpkgs.nixlore.dev> <534656.rc3473683574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.5.3 -> 29.6.0
+Date: Thu, 25 Jun 2026 16:41:52 +0000
+Message-ID: <535021.c4802016069@nixpkgs.nixlore.dev>
+In-Reply-To: <535021@nixpkgs.nixlore.dev>
+References: <535021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534656#discussion_r3476025881
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535021#issuecomment-4802016069
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -221,60 +228,48 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -        skip-testcase tar.tests "tar Symlinks and hardlinks coexist"
-> +        # wget tests rely on network access, use simple-http-server instead
-> +        simple-http-server --index &
-> +        sed -i 's|http://www.google.com|http://127.0.0.1:8000|' wget/*
-> +
-> +        # /usr/bin is empty in the sandbox, so use /nix/store instead
-> +        sed -i "s|/usr/bin|/nix/store|" cpio.tests
-> +        sed -i "s/usr/nix/g" cpio.tests
+## `nixpkgs-review` result
 
-It will just recreate the directory structure given an absolute path (`/nix/store`) inside a temp test dir (`cpio.testdir/nix/store`), and test this exact behavior. The actual contents of the nix store are never copied. In theory, any `/<dir>/<subdir>` pattern here would work.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535021 --package nixosTests.docker`
+Commit: `60caeb8325a4c035747be333bc4ce23e056e399b`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.docker
