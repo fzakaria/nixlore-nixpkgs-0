@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] python3Packages.scaleway-core: init at 2.11.0
-Date: Thu, 25 Jun 2026 23:27:46 +0000
-Message-ID: <535426.patch.08abf742bca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] python3Packages.scaleway: init at 2.11.0
+Date: Thu, 25 Jun 2026 23:27:47 +0000
+Message-ID: <535426.patch.1ff982dd2dfe@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/08abf742bca1fc63863a327d41561182c25b72bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/1ff982dd2dfedf0e86312339f5debb85e45e3e47
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +16,28 @@ Integrate Scaleway with your Python applications
 
 https://github.com/scaleway/scaleway-sdk-python
 ---
- .../python-modules/scaleway-core/default.nix  | 50 +++++++++++++++++++
+ .../python-modules/scaleway/default.nix       | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/scaleway-core/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scaleway/default.nix
 
-diff --git a/pkgs/development/python-modules/scaleway-core/default.nix b/pkgs/development/python-modules/scaleway-core/default.nix
+diff --git a/pkgs/development/python-modules/scaleway/default.nix b/pkgs/development/python-modules/scaleway/default.nix
 new file mode 100644
-index 000000000000..ee31dc9e75a9
+index 000000000000..2d855b7ff6b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/scaleway-core/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/scaleway/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  nix-update-script,
 +  poetry-core,
-+  pytestCheckHook,
-+  python-dateutil,
-+  pyyaml,
-+  requests,
++  scaleway-core,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scaleway-core";
++  pname = "scaleway";
 +  version = "2.11.0";
 +  pyproject = true;
 +
@@ -57,15 +54,12 @@ index 000000000000..ee31dc9e75a9
 +
 +  build-system = [ poetry-core ];
 +
-+  dependencies = [
-+    python-dateutil
-+    pyyaml
-+    requests
-+  ];
++  dependencies = [ scaleway-core ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # Tests require credentials
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "scaleway_core" ];
++  pythonImportsCheck = [ "scaleway" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
@@ -78,15 +72,15 @@ index 000000000000..ee31dc9e75a9
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d6edee2c99f2..97a43d047b4f 100644
+index 97a43d047b4f..33955e74f2dc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -17772,6 +17772,8 @@ self: super: with self; {
  
    scales = callPackage ../development/python-modules/scales { };
  
-+  scaleway-core = callPackage ../development/python-modules/scaleway-core { };
++  scaleway = callPackage ../development/python-modules/scaleway { };
 +
-   scalib = callPackage ../development/python-modules/scalib { };
+   scaleway-core = callPackage ../development/python-modules/scaleway-core { };
  
-   scancode-toolkit = callPackage ../development/python-modules/scancode-toolkit { };
+   scalib = callPackage ../development/python-modules/scalib { };
