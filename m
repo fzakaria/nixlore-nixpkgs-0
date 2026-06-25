@@ -1,15 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/apparmor: fix lsm loading order
-Date: Thu, 25 Jun 2026 21:57:43 +0000
-Message-ID: <535329.c4804507461@nixpkgs.nixlore.dev>
-In-Reply-To: <535329@nixpkgs.nixlore.dev>
-References: <535329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 5.25.1 -> 5.26.0
+Date: Thu, 25 Jun 2026 21:59:07 +0000
+Message-ID: <535390.c4804515539@nixpkgs.nixlore.dev>
+In-Reply-To: <535390@nixpkgs.nixlore.dev>
+References: <535390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535329#issuecomment-4804507461
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535390#issuecomment-4804515539
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this breaks existing Incus functionality, even if not frequently used, I'd argue against backporting. It's not clear to me from the original PR when problems were introduced, but I'd generally not want to change behavior on the stable release unless it's actively fixing users or is new capability.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535390`
+Commit: [`ec12fc4b9ebace8d950d56a11e3cdcd66cabd7bc`](https://github.com/NixOS/nixpkgs/commit/ec12fc4b9ebace8d950d56a11e3cdcd66cabd7bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec12fc4b9ebace8d950d56a11e3cdcd66cabd7bc..pull/535390/head))
+Merge: [`a27941af70e434352cfee9b1f9c4335e94dc10de`](https://github.com/NixOS/nixpkgs/commit/a27941af70e434352cfee9b1f9c4335e94dc10de)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28202276043/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlab
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlab
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- texlab
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- texlab
