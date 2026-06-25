@@ -1,28 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.frida-python: 17.9.11 -> 17.15.3
-Date: Thu, 25 Jun 2026 09:22:52 +0000
-Message-ID: <535131.c4797718009@nixpkgs.nixlore.dev>
-In-Reply-To: <535131@nixpkgs.nixlore.dev>
-References: <535131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon-bin: 34.3.0.1 -> 34.3.1
+Date: Thu, 25 Jun 2026 09:24:30 +0000
+Message-ID: <535178.c4797731247@nixpkgs.nixlore.dev>
+In-Reply-To: <535178@nixpkgs.nixlore.dev>
+References: <535178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535131#issuecomment-4797718009
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535178#issuecomment-4797731247
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eyJhb wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: eyJhb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 535178 --package palemoon-bin`
+Commit: [`145397a6c50b247e9f6198ec53b440047a6e309c`](https://github.com/NixOS/nixpkgs/commit/145397a6c50b247e9f6198ec53b440047a6e309c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/145397a6c50b247e9f6198ec53b440047a6e309c..pull/535178/head))
+Merge: [`e3b27c024976282a32ff7663cfb46fbda7e0daff`](https://github.com/NixOS/nixpkgs/commit/e3b27c024976282a32ff7663cfb46fbda7e0daff)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28160189658/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/m3131jfg7w1v8b3swllw8mzkic0bd762-palemoon-bin-34.3.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- palemoon-bin
