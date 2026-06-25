@@ -1,102 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] python3Packages.alibabacloud-ram20150501: init at 1.2.0
-Date: Thu, 25 Jun 2026 23:27:30 +0000
-Message-ID: <535426.patch.c49bc5673270@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] python3Packages.alibabacloud-gateway-oss-util: init at 0.0.13
+Date: Thu, 25 Jun 2026 23:27:31 +0000
+Message-ID: <535426.patch.13be283faee8@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/c49bc56732702aebceeb0925b6c84345a5c4056f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/13be283faee8b9feb719e25acce8a4ce9156dfb2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alibaba Cloud Resource Access Management (20150501) SDK Library
-for Python
+Alibaba Cloud OSS Util Library for Python
 
-https://pypi.org/project/alibabacloud-ram20150501/
+https://pypi.org/project/alibabacloud-gateway-oss-util/
 ---
- .../alibabacloud-ram20150501/default.nix      | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 ++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/alibabacloud-ram20150501/default.nix
+ .../alibabacloud-gateway-oss-util/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
 
-diff --git a/pkgs/development/python-modules/alibabacloud-ram20150501/default.nix b/pkgs/development/python-modules/alibabacloud-ram20150501/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
 new file mode 100644
-index 000000000000..ffa802f1a398
+index 000000000000..508fa9515da4
 --- /dev/null
-+++ b/pkgs/development/python-modules/alibabacloud-ram20150501/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/alibabacloud-gateway-oss-util/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
-+  alibabacloud-endpoint-util,
-+  alibabacloud-openapi-util,
-+  alibabacloud-tea-openapi,
-+  alibabacloud-tea-util,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "alibabacloud-ram20150501";
-+  version = "1.2.0";
++  pname = "alibabacloud-gateway-oss-util";
++  version = "0.0.13";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "alibabacloud_ram20150501";
++    pname = "alibabacloud_gateway_oss_util";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-YlNRPIiAdp9P1bNv7d2zYqnKYorZrpwFwO6s9fvJW0I=";
++    hash = "sha256-RlWx2oGOieifxcs0UHhapFVZT5XYJAR3EXPJuJXtMDc=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    alibabacloud-endpoint-util
-+    alibabacloud-openapi-util
-+    alibabacloud-tea-openapi
-+    alibabacloud-tea-util
-+  ];
-+
-+  pythonImportsCheck = [ "alibabacloud_ram20150501" ];
++  pythonImportsCheck = [ "alibabacloud_gateway_oss_util" ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Alibaba Cloud Resource Access Management (20150501) SDK Library for Python";
-+    homepage = "https://pypi.org/project/alibabacloud-ram20150501/";
++    description = "Alibaba Cloud OSS Util Library for Python";
++    homepage = "https://pypi.org/project/alibabacloud-gateway-oss-util/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2cde510ad6d3..69b71329543d 100644
+index 69b71329543d..5bc3b7274691 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -676,8 +676,22 @@ self: super: with self; {
+@@ -672,6 +672,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/alibabacloud-endpoint-util
+       { };
  
-   alibabacloud-openapi-util = callPackage ../development/python-modules/alibabacloud-openapi-util { };
- 
-+  alibabacloud-oss-util = callPackage ../development/python-modules/alibabacloud-oss-util { };
-+
-+  alibabacloud-oss20190517 = callPackage ../development/python-modules/alibabacloud-oss20190517 { };
-+
-+  alibabacloud-ram20150501 = callPackage ../development/python-modules/alibabacloud-ram20150501 { };
-+
-+  alibabacloud-rds20140815 = callPackage ../development/python-modules/alibabacloud-rds20140815 { };
-+
-   alibabacloud-rds20140815 = callPackage ../development/python-modules/alibabacloud-rds20140815 { };
- 
-+  alibabacloud-gateway-sls = callPackage ../development/python-modules/alibabacloud-gateway-sls { };
-+
-+  alibabacloud-gateway-sls-util =
-+    callPackage ../development/python-modules/alibabacloud-gateway-sls-util
++  alibabacloud-gateway-oss-util =
++    callPackage ../development/python-modules/alibabacloud-gateway-oss-util
 +      { };
 +
-   alibabacloud-sas20181203 = callPackage ../development/python-modules/alibabacloud-sas20181203 { };
+   alibabacloud-gateway-spi = callPackage ../development/python-modules/alibabacloud-gateway-spi { };
  
-   alibabacloud-sts20150401 = callPackage ../development/python-modules/alibabacloud-sts20150401 { };
+   alibabacloud-openapi-util = callPackage ../development/python-modules/alibabacloud-openapi-util { };
