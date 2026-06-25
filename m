@@ -1,46 +1,49 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.xstatic-pygments: migrate to pyproject
-Date: Thu, 25 Jun 2026 09:40:04 +0000
-Message-ID: <535217.patch.2d4623339d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xstatic-pygments: modernize
+Date: Thu, 25 Jun 2026 09:40:05 +0000
+Message-ID: <535217.patch.d48fad74cfd6@nixpkgs.nixlore.dev>
 In-Reply-To: <535217@nixpkgs.nixlore.dev>
 References: <535217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535217/commits/2d4623339d6174fc118c2739942e3a1312be2279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535217/commits/d48fad74cfd61a7324eb404ead75bae5c5659939
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xstatic-pygments/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/xstatic-pygments/default.nix        | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/xstatic-pygments/default.nix b/pkgs/development/python-modules/xstatic-pygments/default.nix
-index 578b91ca3577..e4f1707e3959 100644
+index e4f1707e3959..3a1b3fc58576 100644
 --- a/pkgs/development/python-modules/xstatic-pygments/default.nix
 +++ b/pkgs/development/python-modules/xstatic-pygments/default.nix
-@@ -2,12 +2,13 @@
-   buildPythonPackage,
-   lib,
-   fetchPypi,
-+  setuptools,
+@@ -5,15 +5,17 @@
+   setuptools,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "xstatic-pygments";
    version = "2.9.0.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
      pname = "XStatic-Pygments";
-@@ -15,6 +16,8 @@ buildPythonPackage rec {
-     sha256 = "082c1e9fe606fbbef474f78b6fdb19e9a2efcc7a9b7d94163cf66f7bfae75762";
+-    inherit version;
+-    sha256 = "082c1e9fe606fbbef474f78b6fdb19e9a2efcc7a9b7d94163cf66f7bfae75762";
++    inherit (finalAttrs) version;
++    hash = "sha256-CCwen+YG+770dPeLb9sZ6aLvzHqbfZQWPPZve/rnV2I=";
    };
  
-+  build-system = [ setuptools ];
-+
-   # no tests implemented
-   doCheck = false;
- 
+   build-system = [ setuptools ];
+@@ -27,4 +29,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ makefu ];
+   };
+-}
++})
