@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 26.3.13.31-lts -> 26.3.15.4-lts
-Date: Thu, 25 Jun 2026 14:10:55 +0000
-Message-ID: <535057.merged.1782396655@nixpkgs.nixlore.dev>
-In-Reply-To: <535057@nixpkgs.nixlore.dev>
-References: <535057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: 32.0.11 -> 32.0.12, 33.0.5 -> 33.0.6
+Date: Thu, 25 Jun 2026 14:14:35 +0000
+Message-ID: <535286.r4571766193@nixpkgs.nixlore.dev>
+In-Reply-To: <535286@nixpkgs.nixlore.dev>
+References: <535286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535057
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535286#pullrequestreview-4571766193
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e73aa2f76031b69548c604ebb93c7528980ff3a8.
+Approved.
+
+Reviewed-by: britter <britter@users.noreply.github.com>
