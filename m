@@ -1,59 +1,24 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] h2o: make Brotli optional
-Date: Thu, 25 Jun 2026 09:33:14 +0000
-Message-ID: <535213.patch.39e152cdbf81@nixpkgs.nixlore.dev>
-In-Reply-To: <535213@nixpkgs.nixlore.dev>
-References: <535213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.3.1 -> 26.4.0
+Date: Thu, 25 Jun 2026 09:33:19 +0000
+Message-ID: <535214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535213/commits/39e152cdbf81fe552a1cc478fdc050ef39306eb1
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535214
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2026-06-25 updates made Brotli optional
----
- pkgs/by-name/h2/h2o/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535198.
 
-diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
-index 72d314ae5c26..595bb7bef992 100644
---- a/pkgs/by-name/h2/h2o/package.nix
-+++ b/pkgs/by-name/h2/h2o/package.nix
-@@ -8,12 +8,13 @@
-   ninja,
-   perl,
-   perlPackages,
--  brotli,
-   openssl,
-   libcap,
-   libuv,
-   wslay,
-   zlib,
-+  withBrotli ? true,
-+  brotli,
-   withMruby ? true,
-   bison,
-   ruby,
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     perlPackages.JSON
-   ]
-+  ++ lib.optional withBrotli brotli
-   ++ lib.optionals withMruby [
-     bison
-     ruby
-@@ -61,9 +63,11 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     zlib
-     wslay
--  ];
-+  ]
-+  ++ lib.optional withBrotli brotli;
- 
-   cmakeFlags = [
-+    "-DWITH_BROTLI=${if withBrotli then "ON" else "OFF"}"
-     "-DWITH_MRUBY=${if withMruby then "ON" else "OFF"}"
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535214
+base-commit: 4062d36ebeae843c750011eef6b61ec9a9dbc9a9
