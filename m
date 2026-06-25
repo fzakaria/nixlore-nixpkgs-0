@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] provide client packages for all mysql-ish database flavours
-Date: Thu, 25 Jun 2026 07:33:28 +0000
-Message-ID: <535075.c4796918551@nixpkgs.nixlore.dev>
-In-Reply-To: <535075@nixpkgs.nixlore.dev>
-References: <535075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-unwrapped: 151.0.1 -> 152.0
+Date: Thu, 25 Jun 2026 07:33:29 +0000
+Message-ID: <535140.merged.1782372809@nixpkgs.nixlore.dev>
+In-Reply-To: <535140@nixpkgs.nixlore.dev>
+References: <535140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535075#issuecomment-4796918551
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not have an opinion on the idea of the changes, however the fact that `common` doesn't have `finalAttrs` is easily handled by just making `common` a function that takes in `finalAttrs`. And when you want to use `common` inside mkDerivation, you just do `common finalAttrs`
+Merged into master as 3fc5466a3ad2472fa2b023615fb030909bb0956b.
