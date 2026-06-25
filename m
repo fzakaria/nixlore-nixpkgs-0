@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rimsort: 1.0.76 -> 1.14.1, remove weirdrock from maintainers
-Date: Thu, 25 Jun 2026 08:42:03 +0000
-Message-ID: <528328.rc3473025974@nixpkgs.nixlore.dev>
-In-Reply-To: <528328.patch.90138ba149a6@nixpkgs.nixlore.dev>
-References: <528328@nixpkgs.nixlore.dev> <528328.patch.90138ba149a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nom: 3.3.0 -> 3.3.1
+Date: Thu, 25 Jun 2026 09:55:43 +0000
+Message-ID: <528190.c4797994510@nixpkgs.nixlore.dev>
+In-Reply-To: <528190@nixpkgs.nixlore.dev>
+References: <528190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528328#discussion_r3473025974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528190#issuecomment-4797994510
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/steamworkspy/default.nix b/pkgs/development/python-modules/steamworkspy/default.nix
-> @@ -24,7 +24,7 @@ let
->  
->    library = stdenv.mkDerivation {
->      pname = "steamworkspy-c";
-> -    version = rev;
-> +    version = "1.5.6-unstable-2026-06-18";
-
-The commit that fixes the format also updates the package. The commit message should mention that.
+backporting this small patch to 25.11 is not worth it anymore, I'll remove [8.has: failed backport](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A%228.has%3A%20failed%20backport%22).
