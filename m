@@ -1,17 +1,20 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] vlc: libaacs repair and convention update
-Date: Thu, 25 Jun 2026 16:13:27 +0000
-Message-ID: <535189.c4801699264@nixpkgs.nixlore.dev>
-In-Reply-To: <535189@nixpkgs.nixlore.dev>
-References: <535189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
+Date: Thu, 25 Jun 2026 16:13:44 +0000
+Message-ID: <535307.rc3475899042@nixpkgs.nixlore.dev>
+In-Reply-To: <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
+References: <535307@nixpkgs.nixlore.dev> <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535189#issuecomment-4801699264
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#discussion_r3475899042
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked against release branch and don't foresee any issues against the commit histories
+> diff --git a/nixos/tests/freescout/upgrade.nix b/nixos/tests/freescout/upgrade.nix
+> @@ -0,0 +1,98 @@
+> +# This tests checks, wether upgrading between versions works fine
+> +# In the past, there have been releases that would require manual deletion of specific
 
-@NixOS/nixpkgs-merge-bot merge
+Why not delete all cache files on upgrade?
