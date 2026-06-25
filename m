@@ -1,30 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularityapp: init at 12.4.1
-Date: Thu, 25 Jun 2026 18:25:52 +0000
-Message-ID: <535346.c4802900063@nixpkgs.nixlore.dev>
-In-Reply-To: <535346@nixpkgs.nixlore.dev>
-References: <535346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: use vendored protobuf extensions only
+Date: Thu, 25 Jun 2026 18:26:42 +0000
+Message-ID: <535344.c4802907485@nixpkgs.nixlore.dev>
+In-Reply-To: <535344@nixpkgs.nixlore.dev>
+References: <535344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535346#issuecomment-4802900063
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535344#issuecomment-4802907485
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535346`
-Commit: [`54a6c5156cbd84e56fac6fec45e6b91516482b1a`](https://github.com/NixOS/nixpkgs/commit/54a6c5156cbd84e56fac6fec45e6b91516482b1a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54a6c5156cbd84e56fac6fec45e6b91516482b1a..pull/535346/head))
-Merge: [`fb8312b02b1c58039e6eceeba4127e3e898e1f22`](https://github.com/NixOS/nixpkgs/commit/fb8312b02b1c58039e6eceeba4127e3e898e1f22)
-
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/28191447569/attempts/1
+Command: `nixpkgs-review pr 535344`
+Commit: `e86e85b2a9f9f409d7445a91e640d3d378905d83`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- singularityapp
+- cve-bin-tool
+- google-cloud-sdk
+- google-cloud-sdk-gce
