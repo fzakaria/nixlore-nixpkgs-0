@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
-Date: Thu, 25 Jun 2026 20:14:36 +0000
-Message-ID: <535381.merged.1782418476@nixpkgs.nixlore.dev>
-In-Reply-To: <535381@nixpkgs.nixlore.dev>
-References: <535381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prow: 0-unstable-2026-06-15 -> 0-unstable-2026-06-24
+Date: Thu, 25 Jun 2026 20:14:45 +0000
+Message-ID: <535076.merged.1782418485@nixpkgs.nixlore.dev>
+In-Reply-To: <535076@nixpkgs.nixlore.dev>
+References: <535076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535381
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535076
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 810b41e3c27be5ff019d1b00da364f6e16655d72.
+Merged into master as 5e869d508970f8d389c0f667e4ac0b78820a27a9.
