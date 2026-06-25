@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dosbox-pure: 0-unstable-2026-06-16 -> 0-unstable-2026-06-26
-Date: Thu, 25 Jun 2026 18:36:45 +0000
-Message-ID: <535355.patch.7dda7a5bf9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <535355@nixpkgs.nixlore.dev>
-References: <535355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlc: 3.9a -> 3.12, use requireFile
+Date: Thu, 25 Jun 2026 18:38:05 +0000
+Message-ID: <535356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535355/commits/7dda7a5bf9a1b7f8346fcd1b5df8f973e4651705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535356
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/dosbox-pure.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Trying to download outside a browser yields an empty file, so automated download is no longer possible, it seems. Older versions are not available, so eventually this will fail.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-index 45b11b86e835..c86912e97cb3 100644
---- a/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-+++ b/pkgs/applications/emulators/libretro/cores/dosbox-pure.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "dosbox-pure";
--  version = "0-unstable-2026-06-16";
-+  version = "0-unstable-2026-06-26";
- 
-   src = fetchFromGitHub {
-     owner = "schellingb";
-     repo = "dosbox-pure";
--    rev = "5ec3ccfb4313d452c3b3faccea97443ba3d9db4d";
--    hash = "sha256-GFPh2z31vnACo8EEe83YRd7SVcPsSIe/vnPivaE2JYg=";
-+    rev = "424f2dfd6d08c587020857421b89a5d9acda4beb";
-+    hash = "sha256-QkHgLWW+gk106wNeF5bKYsA4e6IKPiXakWb92AImRQc=";
-   };
- 
-   hardeningDisable = [ "format" ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535356
+base-commit: 94ae3b6683917eda355d74e2346b71a6b09f7381
