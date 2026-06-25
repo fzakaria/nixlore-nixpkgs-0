@@ -1,69 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/doc/rl, doc/rl: announce nixexprs.tar.xz discontinuation
-Date: Thu, 25 Jun 2026 13:14:14 +0000
-Message-ID: <535272.patch.6026336a3976@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] {nixos/channel,make-tarball.nix}: argue for unbounded compression threads
+Date: Thu, 25 Jun 2026 13:14:15 +0000
+Message-ID: <535272.patch.54dc8286f92e@nixpkgs.nixlore.dev>
 In-Reply-To: <535272@nixpkgs.nixlore.dev>
 References: <535272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272/commits/6026336a39764b450a270174d1fd97bc7f670195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535272/commits/54dc8286f92edbe3aa7129f5c242e2e68b37602e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to allow some time for users to migrate between the tarballs and
-can reasonably link that to the 26.11 EOL one year from now.
-
-Until then our channel and tarball jobs will be twice as big.
 ---
- doc/release-notes/rl-2611.section.md              | 12 +++++++++++-
- nixos/doc/manual/release-notes/rl-2611.section.md | 12 +++++++++++-
- 2 files changed, 22 insertions(+), 2 deletions(-)
+ nixos/lib/make-channel.nix      | 3 +++
+ pkgs/top-level/make-tarball.nix | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 6989db9f75e3..38fb4334567f 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -4,7 +4,17 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- The {file}`nixexprs.tar.xz` tarball will be discontinued together with Nixpkgs
-+  27.05 after 2027-12-31. Migrate to the {file}`nixexprs.tar.zst` tarball
-+  instead.
+diff --git a/nixos/lib/make-channel.nix b/nixos/lib/make-channel.nix
+index fd2be792b7ac..098be3237dae 100644
+--- a/nixos/lib/make-channel.nix
++++ b/nixos/lib/make-channel.nix
+@@ -35,6 +35,9 @@ pkgs.releaseTools.makeSourceTarball {
+     NIX_STATE_DIR=$TMPDIR nix-env -f ../$releaseName/default.nix -qaP --meta --show-trace --xml \* > /dev/null
+     cd ..
+     chmod -R u+w $releaseName
 +
-+  This affects for example users who pull Nixpkgs as a flake input from
-+  https://channels.nixos.org:
++    # The compression tasks are shortlived; use all available CPUs (-T0) to
++    # prioritize fast channel advancement.
+     XZ_OPT="-T0" tar \
+       --create \
+       --file=$out/tarballs/$releaseName.tar.xz \
+diff --git a/pkgs/top-level/make-tarball.nix b/pkgs/top-level/make-tarball.nix
+index 356d519e82c9..eeaea8a32f36 100644
+--- a/pkgs/top-level/make-tarball.nix
++++ b/pkgs/top-level/make-tarball.nix
+@@ -64,6 +64,9 @@ pkgs.releaseTools.sourceTarball {
+   #   Some context: https://github.com/NixOS/infra/issues/438
+   distPhase = ''
+     mkdir -p $out/tarballs
 +
-+  ```diff
-+  -nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
-+  +nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-+  ```
- 
- ## Backward Incompatibilities {#sec-nixpkgs-release-26.11-incompatibilities}
- 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index 6600a0cb9479..b376c26eb194 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -4,7 +4,17 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
--- Create the first release note entry in this section!
-+- The {file}`nixexprs.tar.xz` tarball will be discontinued together with Nixpkgs
-+  27.05 after 2027-12-31. Migrate to the {file}`nixexprs.tar.zst` tarball
-+  instead.
-+
-+  This affects for example users who pull Nixpkgs as a flake input from
-+  https://channels.nixos.org:
-+
-+  ```diff
-+  -nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
-+  +nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-+  ```
- 
- ## New Modules {#sec-release-26.11-new-modules}
- 
++    # The compression tasks are shortlived; use all available CPUs (-T0) to
++    # prioritize fast channel advancement.
+     XZ_OPT="-T0" tar \
+       --create \
+       --xz \
