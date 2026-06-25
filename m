@@ -1,97 +1,57 @@
-From: "Ken Tobias" <634380+l1a@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] retch: init at 0.3.25
-Date: Thu, 25 Jun 2026 16:02:28 +0000
-Message-ID: <535318.patch.d6f4deab3003@nixpkgs.nixlore.dev>
-In-Reply-To: <535318@nixpkgs.nixlore.dev>
-References: <535318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Thu, 25 Jun 2026 16:02:29 +0000
+Message-ID: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535318/commits/d6f4deab3003dd1a2aa38a56d3e819ec68281820
-X-GitHub-Login: l1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-sonnet-4-6)
----
- maintainers/maintainer-list.nix   |  6 ++++
- pkgs/by-name/re/retch/package.nix | 53 +++++++++++++++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/re/retch/package.nix
+Continues https://github.com/NixOS/nixpkgs/pull/446307
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 26d7e7fa77b5..9ddd56736d98 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15154,6 +15154,12 @@
-     githubId = 27364685;
-     name = "Lorenzo Pasqui";
-   };
-+  l1a = {
-+    email = "kentobias@gmail.com";
-+    github = "l1a";
-+    githubId = 634380;
-+    name = "Ken Tobias";
-+  };
-   l1n = {
-     github = "l1n";
-     githubId = 1367322;
-diff --git a/pkgs/by-name/re/retch/package.nix b/pkgs/by-name/re/retch/package.nix
-new file mode 100644
-index 000000000000..14339e754216
---- /dev/null
-+++ b/pkgs/by-name/re/retch/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  installShellFiles,
-+  mandown,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  __structuredAttrs = true;
-+
-+  pname = "retch";
-+  version = "0.3.25";
-+
-+  src = fetchFromGitHub {
-+    owner = "l1a";
-+    repo = "retch";
-+    rev = "v${version}";
-+    hash = "sha256-wUVqqPQEqLcZMerG8H1baczYF9kMb3SctRtWGJeAgUQ=";
-+  };
-+
-+  cargoHash = "sha256-zF2PodKPYjKrhvNZUAxnkA0LlZQiAhEqralSPtTFJ0U=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+    mandown
-+  ];
-+
-+  postBuild = ''
-+    DATE="June 2026"
-+    mandown docs/retch.1.md RETCH 1 | sed -e 's/\\fB\\fB/\\fB/g' -e 's/\\fP\\fP/\\fP/g' -e "s/\\.TH \"RETCH\" 1/\\.TH \"RETCH\" \"1\" \"$DATE\" \"retch ${version}\" \"System Information Fetcher\"/" > docs/retch.1
-+  '';
-+
-+  postInstall = ''
-+    installManPage docs/retch.1
-+
-+    installShellCompletion --cmd retch \
-+      --bash <($out/bin/retch --completions bash) \
-+      --zsh <($out/bin/retch --completions zsh) \
-+      --fish <($out/bin/retch --completions fish)
-+  '';
-+
-+  meta = {
-+    description = "A fast, feature-rich system information fetcher written in Rust";
-+    homepage = "https://github.com/l1a/retch";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.l1a ];
-+    mainProgram = "retch";
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+  };
-+}
+This PR is created in order to have some smaller commits to understand the changes easier... I recommend to read commit-by-commit to understand the changes although I have to admit that some changes could be splitted to even smaller commits.
+
+Compared to the previous PR, this fully uses `systemd.tmpfiles` for the file management which fixes the case that when the user sets some different paths that the module doesn't break...
+
+A follow-up PR could be done to do the same for the `crowdsec-firewall-bouncer`.
+
+Also note: If everything's fine, I'd need to add an entry for the 26.11 changelog. Due to merge-conflicts I'd like to do that at the end.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535319
+base-commit: 1c8eee32f688a40c6ed0bd9ea8ab1dcd7a87cd4d
