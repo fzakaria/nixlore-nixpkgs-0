@@ -1,52 +1,62 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mastodon: 4.6.1 -> 4.6.2
-Date: Thu, 25 Jun 2026 18:14:24 +0000
-Message-ID: <535347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.6.1 -> 4.6.2
+Date: Thu, 25 Jun 2026 18:14:25 +0000
+Message-ID: <535347.patch.546a2ed6a15d@nixpkgs.nixlore.dev>
+In-Reply-To: <535347@nixpkgs.nixlore.dev>
+References: <535347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535347/commits/546a2ed6a15d46a7f68043752485c3a81085e24c
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Mastodon to version 4.6.2.
-
-Changelog:
-https://github.com/mastodon/mastodon/releases/tag/v4.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.6.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535347
-base-commit: 2fdabb0decf106b30caff5382f30190e1709ef0b
+ pkgs/by-name/ma/mastodon/source.nix | 4 ++--
+ pkgs/by-name/ma/mastodon/update.sh  | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index 00a99719379d..dc6982dca446 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.6.1";
++  version = "4.6.2";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-vnFmyLcIeiDHsVxh6BHFjolsGM0n2thOwt3MXrkjEx8=";
++    hash = "sha256-RA9yGmWyzwiD/skPxOB27hqRxMqKGFmMMDOvHR5FjqI=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-G1keSWDDpp0vBAOqQI8y8n7bmAeo9Hrdbo7R+cVZQwE=";
+diff --git a/pkgs/by-name/ma/mastodon/update.sh b/pkgs/by-name/ma/mastodon/update.sh
+index 75d7e9b74540..75027aed0b32 100755
+--- a/pkgs/by-name/ma/mastodon/update.sh
++++ b/pkgs/by-name/ma/mastodon/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p bundix coreutils diffutils nix-prefetch-github gnused jq yarn-berry_4.yarn-berry-fetcher
++#! nix-shell -i bash -p bundix coreutils diffutils nixfmt nix-prefetch-github gnused jq yarn-berry_4.yarn-berry-fetcher
+ set -e
+ 
+ OWNER=mastodon
+@@ -111,6 +111,9 @@ echo "Creating gemset.nix"
+ bundix --lockfile="$SOURCE_DIR/Gemfile.lock" --gemfile="$SOURCE_DIR/Gemfile"
+ echo "" >> gemset.nix  # Create trailing newline to please EditorConfig checks
+ 
++# Fix formatting
++nixfmt gemset.nix
++
+ echo "Updating yarnHash"
+ yarn-berry-fetcher missing-hashes "$SOURCE_DIR/yarn.lock" > missing-hashes.json
+ YARN_HASH="$(yarn-berry-fetcher prefetch "$SOURCE_DIR/yarn.lock" ./missing-hashes.json 2>/dev/null)"
