@@ -1,18 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: deprecate shell_interact()
-Date: Thu, 25 Jun 2026 08:35:41 +0000
-Message-ID: <535097.c4797353156@nixpkgs.nixlore.dev>
-In-Reply-To: <535097@nixpkgs.nixlore.dev>
-References: <535097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] vlc: libaacs repair and convention update
+Date: Thu, 25 Jun 2026 08:36:22 +0000
+Message-ID: <535189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535097#issuecomment-4797353156
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535189
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the thing is, the shell_interact for QEMU VMs has really bad UX and was the reason my former boss asked me to build this whole SSH backdoor thing in the first place.
+Bot-based backport to `release-26.05`, triggered by a label in #531177.
 
-That being said you have a point about the UX.
-There's some method to dump all commands from to connect to individual nodes (`dump_machine_ssh()`). I wonder, should have something like shell_interact, but as a wrapper for the SSH backdoor instead?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535189
+base-commit: 4062d36ebeae843c750011eef6b61ec9a9dbc9a9
