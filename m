@@ -1,59 +1,58 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cryptography: disable tests failing with overcommit
+Subject: [PATCH 0/3] [release-26.05] element-call: 0.18.0 -> 0.20.2
 Date: Thu, 25 Jun 2026 23:24:55 +0000
-Message-ID: <535423.patch.fbc8fd8ee3a0@nixpkgs.nixlore.dev>
-In-Reply-To: <535423@nixpkgs.nixlore.dev>
-References: <535423@nixpkgs.nixlore.dev>
+Message-ID: <535424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535423/commits/fbc8fd8ee3a085a4dbe937d6d579a07aabc77a93
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535424
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cryptography/default.nix      | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+- **element-call: 0.18.0 -> 0.20.1**
+- **element-call: add bartoostveen as a maintainer**
+- **element-call: 0.20.1 -> 0.20.2**
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 56fb295e6dd9..148402b9ce78 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenv,
-+  fetchpatch,
-   buildPythonPackage,
-   callPackage,
-   setuptools,
-@@ -36,6 +37,15 @@ buildPythonPackage rec {
-     hash = "sha256-mp+1Fw8xNBJD1DM8obAqYBP8erxXiP768+ifqRN1Uqs=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Add test marks where malloc failure is expected on systems with overcommit enabled
-+      name = "malloc-overcommit-mark.patch";
-+      url = "https://github.com/pyca/cryptography/commit/2efeba9cc67809b67e659bea8eaea680df2135e8.patch";
-+      hash = "sha256-06Z+sk2JTJ50CCnPf2vXyPL5BZeI98oc43LpccenzNg=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "--benchmark-disable" ""
-@@ -71,12 +81,6 @@ buildPythonPackage rec {
- 
-   pytestFlags = [ "--disable-pytest-warnings" ];
- 
--  disabledTests = [
--    # Tries to allocate 1 TiB with vm.overcommit_memory=1
--    # https://github.com/pyca/cryptography/pull/14782
--    "test_argon2_malloc_failure"
--  ];
--
-   disabledTestPaths = [
-     # save compute time by not running benchmarks
-     "tests/bench"
+backport of
+
+* https://github.com/NixOS/nixpkgs/pull/525940
+* https://github.com/NixOS/nixpkgs/pull/534252
+
+I backport this due to the security label in #534252, @bartoostveen please test
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535424
+base-commit: 18bb64dc631cb4d097d35bf3c79d06865d47735f
