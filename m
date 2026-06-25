@@ -1,19 +1,15 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tuicr: init at 0.18.0
-Date: Thu, 25 Jun 2026 19:56:31 +0000
-Message-ID: <535364.r4574501068@nixpkgs.nixlore.dev>
-In-Reply-To: <535364@nixpkgs.nixlore.dev>
-References: <535364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.21.2 -> 0.21.3
+Date: Thu, 25 Jun 2026 19:57:45 +0000
+Message-ID: <535333.c4803645608@nixpkgs.nixlore.dev>
+In-Reply-To: <535333@nixpkgs.nixlore.dev>
+References: <535333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535364#pullrequestreview-4574501068
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535333#issuecomment-4803645608
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-awesome sauce
-
-Reviewed-by: chocoblocko9 <chocoblocko9@users.noreply.github.com>
+Should this still be backported to 25.11 as well?
