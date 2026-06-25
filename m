@@ -1,25 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aln730" <aln730@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
-Date: Thu, 25 Jun 2026 22:47:58 +0000
-Message-ID: <535399.rc3478127790@nixpkgs.nixlore.dev>
-In-Reply-To: <535399.patch.63ba3230afaf@nixpkgs.nixlore.dev>
-References: <535399@nixpkgs.nixlore.dev> <535399.patch.63ba3230afaf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2026.5.0 -> 2026.6.0
+Date: Thu, 25 Jun 2026 22:48:22 +0000
+Message-ID: <535413.c4804832852@nixpkgs.nixlore.dev>
+In-Reply-To: <535413@nixpkgs.nixlore.dev>
+References: <535413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478127790
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535413#issuecomment-4804832852
+X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -50,7 +45,8 @@ buildNpmPackage rec {
->  
->    postPatch = ''
->      # https://github.com/bitwarden/clients/pull/20480
-> -    substituteInPlace package-lock.json apps/desktop/desktop_native/napi/package.json \
-> +    # still related, however patching apps/desktop/desktop_native/napi/package.json causes failures now
-> +    substituteInPlace package-lock.json \
->        --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
+## `nixpkgs-review` result
 
-This shouldn't be required anymore: https://github.com/bitwarden/clients/blob/f53f27ff3fcd00bd43551f98a7ad0dc1abcbe6db/package-lock.json#L9362-L9363
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535413`
+Commit: `9af52d38aa19bb0ca4cad2b3b038bdee50e8376b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bitwarden-cli
