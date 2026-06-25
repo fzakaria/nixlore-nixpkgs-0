@@ -1,51 +1,88 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pydrawise: migrate to finalAttrs
-Date: Thu, 25 Jun 2026 06:28:25 +0000
-Message-ID: <535151.patch.73608b95c696@nixpkgs.nixlore.dev>
-In-Reply-To: <535151@nixpkgs.nixlore.dev>
-References: <535151@nixpkgs.nixlore.dev>
+Subject: curl: pkgsStatic.curl produces dynamically-linked curl
+Date: Thu, 25 Jun 2026 06:29:35 +0000
+Message-ID: <535152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535151/commits/73608b95c6967281c498537451007340cc737c77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535152
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydrawise/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/pydrawise/default.nix b/pkgs/development/python-modules/pydrawise/default.nix
-index e0bfab484e61..dc6012d54806 100644
---- a/pkgs/development/python-modules/pydrawise/default.nix
-+++ b/pkgs/development/python-modules/pydrawise/default.nix
-@@ -15,7 +15,7 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pydrawise";
-   version = "2026.6.0";
-   pyproject = true;
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "dknowles2";
-     repo = "pydrawise";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-j1ovfQGi5DpDPWVwUA0mDIDztjVKkB7wFuK2HunXc3c=";
-   };
- 
-@@ -52,8 +52,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library for interacting with Hydrawise sprinkler controllers through the GraphQL API";
-     homepage = "https://github.com/dknowles2/pydrawise";
--    changelog = "https://github.com/dknowles2/pydrawise/releases/tag/${src.tag}";
-+    changelog = "https://github.com/dknowles2/pydrawise/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+- Unstable (26.11)
+
+### Describe the bug
+
+`pkgs.pkgsStatic.curl` produces the dynamically-linked curl, identical to `pkgs.curl`.
+
+### Steps to reproduce
+
+* Create a nix-shell that contains `pkgsStatic.curl`.
+* Run `ldd $(which curl)`
+
+
+### Expected behaviour
+
+Either a statically-linked curl binary.
+
+Or, a build error in case this is not possible.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Executed on a Debian system, but fetched a recent commit from nixos-unstable:
+
+```
+  fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/9ae611a455b90cf061d8f332b977e387bda8e1ca.tar.gz";
+    sha256 = "sha256:1znw228lgab6jw7kqsd2vvcryp0wsg2714p33lg74zm5ffaidpwr";
+  },
+```
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.94+deb13-amd64, Debian GNU/Linux, 13 (trixie), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.26.3`
+ - nixpkgs: `not found`
+
+
+### Notify maintainers
+
+@Scrumplex @balsoft @andir @leona-ya @pyrox0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535152
