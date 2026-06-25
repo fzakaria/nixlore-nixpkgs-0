@@ -1,34 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: add dotlambda to maintainers
-Date: Thu, 25 Jun 2026 22:39:47 +0000
-Message-ID: <535416.patch.bc291ffd049b@nixpkgs.nixlore.dev>
-In-Reply-To: <535416@nixpkgs.nixlore.dev>
-References: <535416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 149.0.7827.155-1 -> 149.0.7827.196-1
+Date: Thu, 25 Jun 2026 22:40:16 +0000
+Message-ID: <535411.r4575503290@nixpkgs.nixlore.dev>
+In-Reply-To: <535411@nixpkgs.nixlore.dev>
+References: <535411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535416/commits/bc291ffd049baf43959b06512bae9afe11301560
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535411#pullrequestreview-4575503290
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 0b5e59a90e85..e6afd9c8c03e 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -38,7 +38,10 @@ in
-       changelog = "https://github.com/jellyfin/jellyfin-ffmpeg/releases/tag/v${version}";
-       description = "${old.meta.description} (Jellyfin fork)";
-       homepage = "https://github.com/jellyfin/jellyfin-ffmpeg";
--      maintainers = with lib.maintainers; [ justinas ];
-+      maintainers = with lib.maintainers; [
-+        dotlambda
-+        justinas
-+      ];
-       pkgConfigModules = [ "libavutil" ];
-     };
-   })
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/qn3pfbmp8n46mhinqgmdfywjczzpdrr9-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535411`
+Commit: `ba4f4947add6a565c4d57cb821b37fbec8d9228c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
