@@ -1,34 +1,60 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Joachim Friedrich" <49515773+F-Joachim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud33: 33.0.5 -> 33.0.6
+Subject: [PATCH 1/1] asciidoctor.asciidoctor-vscode: 3.4.2 -> 3.4.5
 Date: Thu, 25 Jun 2026 14:04:39 +0000
-Message-ID: <535286.patch.bfe759a7596b@nixpkgs.nixlore.dev>
-In-Reply-To: <535286@nixpkgs.nixlore.dev>
-References: <535286@nixpkgs.nixlore.dev>
+Message-ID: <535287.patch.85c816b9c663@nixpkgs.nixlore.dev>
+In-Reply-To: <535287@nixpkgs.nixlore.dev>
+References: <535287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535286/commits/bfe759a7596b93a5fde94a197dcf190b08c49334
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535287/commits/85c816b9c66309cfa4ef10559d29beac9cd8d5ab
+X-GitHub-Login: F-Joachim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/nextcloud/server/releases/tag/v33.0.6
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../commands-abspath.patch                     | 18 ++++++++----------
+ .../asciidoctor.asciidoctor-vscode/default.nix |  4 ++--
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 115a8b9ea266..392485f78891 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -59,8 +59,8 @@ in
+diff --git a/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/commands-abspath.patch b/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/commands-abspath.patch
+index fc3b7fd177eb..f8e24a309940 100644
+--- a/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/commands-abspath.patch
++++ b/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/commands-abspath.patch
+@@ -1,13 +1,11 @@
+-diff --git a/package.json b/package.json
+-index 7ab70e8..2ebe541 100644
+ --- a/package.json
+ +++ b/package.json
+ @@ -437,7 +437,7 @@
+- 					},
+- 					"asciidoc.asciidoctorpdf_command": {
+- 						"type": "string",
+--						"default": "asciidoctor-pdf",
+-+						"default": "@ASCIIDOCTOR_PDF_BIN@",
+- 						"markdownDescription": "%asciidoc.asciidoctorpdf_command.desc%",
+- 						"markdownDeprecationMessage": "%asciidoc.asciidoctorpdf_command.deprecationMessage%",
+- 						"scope": "resource"
++           },
++           "asciidoc.asciidoctorpdf_command": {
++             "type": "string",
++-            "default": "asciidoctor-pdf",
+++            "default": "@ASCIIDOCTOR_PDF_BIN@",
++             "markdownDescription": "%asciidoc.asciidoctorpdf_command.desc%",
++             "markdownDeprecationMessage": "%asciidoc.asciidoctorpdf_command.deprecationMessage%",
++             "scope": "resource"
+diff --git a/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/default.nix
+index 3f7dabf2e256..19205609d398 100644
+--- a/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/asciidoctor.asciidoctor-vscode/default.nix
+@@ -8,8 +8,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "asciidoctor-vscode";
+     publisher = "asciidoctor";
+-    version = "3.4.2";
+-    hash = "sha256-HG3y7999xeE1erQZCnBgUPj/aC0Kwyn20PEZR9gKrxY=";
++    version = "3.4.5";
++    hash = "sha256-X7njFSqfb45l6ZTr7GDS3At6DMHyvBT41JoghOeVjwI=";
    };
  
-   nextcloud33 = generic {
--    version = "33.0.5";
--    hash = "sha256-7Ua5HY2k4fAjTQGIslvulEj6LzAYh+WygBPmtUfW3Mo=";
-+    version = "33.0.6";
-+    hash = "sha256-eRghpVAplE3gQxnPyvysSujn71a0zR78JjG/MLedFt4=";
-     packages = nextcloud33Packages;
-   };
- 
+   patches = [
