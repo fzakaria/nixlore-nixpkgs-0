@@ -1,21 +1,30 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lore, nixos/loreserver, nixosTests.loreserver: init at 0.8.4
-Date: Thu, 25 Jun 2026 21:21:33 +0000
-Message-ID: <532842.c4804268893@nixpkgs.nixlore.dev>
-In-Reply-To: <532842@nixpkgs.nixlore.dev>
-References: <532842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wasilibc: 27 -> 32
+Date: Thu, 25 Jun 2026 21:55:07 +0000
+Message-ID: <532941.c4804490313@nixpkgs.nixlore.dev>
+In-Reply-To: <532941@nixpkgs.nixlore.dev>
+References: <532941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532842#issuecomment-4804268893
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532941#issuecomment-4804490313
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although splitting up the derivation may indeed be worthwhile, by no means do you need to run loreserver to use lore. I just didn't make a NixOS module for the lore client because it does not need one. To install just the lore client, you can add lore to your `environment.systemPackages`, or add it to your nix profile using `nix profile add`. This will give you a copy of the `loreserver` binary since it is in the Rust workspace, but it won't have any other side effects like opening ports.
+## :x: `nixpkgs-review` result
 
-Splitting the derivation can go two ways:
-1. We could split it so that there is a lore and loreserver derivation that build the workspace members separately. This will cost more time in Hydra, but decreases the disk space required to just have the client alone since it's only one binary.
-2. If the Rust build infrastructure doesn't do it by default, the derivation can be set up with multiple outputs. So the `dev` output would get the shared objects for linking to, and the `bin` output would get the binaries, and so on.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`844ab1c`](https://github.com/Defelo/nixpkgs-review-gha/commit/844ab1c54c7b3c8d96fcf2c4c82185e2f2634d98))
 
-However I would like to stress again that as this PR stands it does not require you to run or use loreserver to use the lore client. A separate lore client NixOS module could be added if there were valuable declarative configurations to make for it (like global configuration values, or system-wide tweaks to make it run better.)
+Command: `nixpkgs-review pr 532941 --eval local -p firefox-unwrapped`
+Commit: [`a8a9a362ee5d23f2fa1ce1b047dea3189e4e9b85`](https://github.com/NixOS/nixpkgs/commit/a8a9a362ee5d23f2fa1ce1b047dea3189e4e9b85) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8a9a362ee5d23f2fa1ce1b047dea3189e4e9b85..pull/532941/head))
+Merge: [`dd0155e48ea3faec2a5e1a9909227e7bb1edd174`](https://github.com/NixOS/nixpkgs/commit/dd0155e48ea3faec2a5e1a9909227e7bb1edd174)
+
+Triggered by @sepointon (209542026)
+Logs: https://github.com/sepointon/nixpkgs-review-gha/actions/runs/28170457057/attempts/4
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- firefox-unwrapped
