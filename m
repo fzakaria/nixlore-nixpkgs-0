@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
-Date: Thu, 25 Jun 2026 23:09:29 +0000
-Message-ID: <535399.rc3478198406@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 23:14:55 +0000
+Message-ID: <535399.rc3478217165@nixpkgs.nixlore.dev>
 In-Reply-To: <535399.rc3478127790@nixpkgs.nixlore.dev>
 References: <535399@nixpkgs.nixlore.dev> <535399.rc3478127790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478198406
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478217165
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace package-lock.json \
 >        --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
 
-Empty out the hashes and retry, it could be a FOD moment.
+You are correct.
