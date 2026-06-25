@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Marx" <mmarx@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mediawiki: fix warning for tablePrefix on non-mysql databases
-Date: Thu, 25 Jun 2026 09:05:41 +0000
-Message-ID: <535199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: fix warning for tablePrefix on non-mysql databases
+Date: Thu, 25 Jun 2026 09:05:42 +0000
+Message-ID: <535199.patch.8274d91520ae@nixpkgs.nixlore.dev>
+In-Reply-To: <535199@nixpkgs.nixlore.dev>
+References: <535199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535199/commits/8274d91520ae327347d8558297d9d0b83be85671
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533640.
+The warning should trigger only when the database type is not `mysql`,
+but would currently trigger only if it is indeed `mysql`.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 62525d0ac3a6a921c1bf4630f415cd36a90381c1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535199
-base-commit: 4062d36ebeae843c750011eef6b61ec9a9dbc9a9
+ nixos/modules/services/web-apps/mediawiki.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+index af1dbcd223a7..b5a3e69209a6 100644
+--- a/nixos/modules/services/web-apps/mediawiki.nix
++++ b/nixos/modules/services/web-apps/mediawiki.nix
+@@ -616,7 +616,7 @@ in
+       ++ lib.optional (cfg.database.type != "sqlite" && cfg.database.path != null) ''
+         The services.mediawiki.database.path option will be ignored because services.mediawiki.database.type is not "sqlite".
+       ''
+-      ++ lib.optional (cfg.database.type == "mysql" && cfg.database.tablePrefix != null) ''
++      ++ lib.optional (cfg.database.type != "mysql" && cfg.database.tablePrefix != null) ''
+         The services.mediawiki.database.tablePrefix option has no effect when the services.mediawiki.database.type is not "mysql".
+       '';
+ 
