@@ -1,31 +1,23 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] unrar-wrapper: use tag instead of rev
-Date: Thu, 25 Jun 2026 14:15:33 +0000
-Message-ID: <535288.patch.3cfd6122b297@nixpkgs.nixlore.dev>
-In-Reply-To: <535288@nixpkgs.nixlore.dev>
-References: <535288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/journald-{gateway,remote}: remove TLS support
+Date: Thu, 25 Jun 2026 14:19:28 +0000
+Message-ID: <535263.c4800319020@nixpkgs.nixlore.dev>
+In-Reply-To: <535263@nixpkgs.nixlore.dev>
+References: <535263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535288/commits/3cfd6122b297201279c37ac82db3f9e00e7e1d6e
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535263#issuecomment-4800319020
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrar-wrapper/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Apparently journal-upload just crashes when connecting to HTTP2.
+> 
+> [systemd/systemd#39166](https://github.com/systemd/systemd/issues/39166)
+> 
+> I am getting more and more convinced we should build systemd with `-Dremote=false`. Non of this code works and it's all unmaintained buggy trash.
+> 
+> Pushed a fix by disabling http2 on nginx.... _sigh_
 
-diff --git a/pkgs/by-name/un/unrar-wrapper/package.nix b/pkgs/by-name/un/unrar-wrapper/package.nix
-index e72c856d4678..ddec94f3711d 100644
---- a/pkgs/by-name/un/unrar-wrapper/package.nix
-+++ b/pkgs/by-name/un/unrar-wrapper/package.nix
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "openSUSE";
-     repo = "unrar_wrapper";
--    rev = "unrar_wrapper-${finalAttrs.version}";
-+    tag = "unrar_wrapper-${finalAttrs.version}";
-     sha256 = "sha256-HjrUif8MrbtLjRQMAPZ/Y2o43rGSDj0HHY4fZQfKz5w=";
-   };
- 
+Yeah let's just kill it. No one is using it, and if they are, they should not 😀
