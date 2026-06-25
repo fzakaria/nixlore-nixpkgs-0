@@ -1,73 +1,40 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] cosmic-settings-daemon: 1.0.16 -> 1.1.0
-Date: Thu, 25 Jun 2026 19:19:27 +0000
-Message-ID: <535367.patch.c87a74434121@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] cosmic-screenshot: 1.0.16 -> 1.1.0
+Date: Thu, 25 Jun 2026 19:19:28 +0000
+Message-ID: <535367.patch.9f40eba48a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <535367@nixpkgs.nixlore.dev>
 References: <535367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535367/commits/c87a744341212a2705f9c9513c84fdc7502b58ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535367/commits/9f40eba48a5c0ba09ec6d52a974a4e6c562e1ffd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ae9ccfacda41fc17e2f8aee4addb6ae22df179a)
+(cherry picked from commit 1fa7a32bbe97e9e3642f51f3a3b578c9a674cbd1)
 ---
- pkgs/by-name/co/cosmic-settings-daemon/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/cosmic-screenshot/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-index 00c546752bc5..84aaa17fdf48 100644
---- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-@@ -7,6 +7,7 @@
-   adw-gtk3,
-   pkg-config,
-   libpulseaudio,
-+  pipewire,
-   libinput,
-   udev,
-   openssl,
-@@ -16,14 +17,14 @@
+diff --git a/pkgs/by-name/co/cosmic-screenshot/package.nix b/pkgs/by-name/co/cosmic-screenshot/package.nix
+index b5aa22076ca3..a335b3e56fed 100644
+--- a/pkgs/by-name/co/cosmic-screenshot/package.nix
++++ b/pkgs/by-name/co/cosmic-screenshot/package.nix
+@@ -11,14 +11,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-settings-daemon";
+   pname = "cosmic-screenshot";
 -  version = "1.0.16";
 +  version = "1.1.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-settings-daemon";
+     repo = "cosmic-screenshot";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-A+nOAadFWU+KRW54dP2WW6P6fabIs4z1AqC37LSZjUI=";
-+    hash = "sha256-6MLZpGGvE1EnUlRv2T6+iXy8B0aqBTNNrqDtBbeABYs=";
+-    hash = "sha256-DngKZDKfgVdSZLZAsPq+7p4r/go2Y6141LrCNGoxD1E=";
++    hash = "sha256-RYvc/3FoRnNkuYBVfCG75Bmfb8JWW1H4GKXyhq7CxaQ=";
    };
  
-   postPatch = ''
-@@ -33,18 +34,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/usr/share/themes/adw-gtk3' '${adw-gtk3}/share/themes/adw-gtk3'
-   '';
- 
--  cargoHash = "sha256-bz+JasI3WE30sKKgjofVO/42Ml4YY9Dw3JxnZmZVQk4=";
-+  cargoHash = "sha256-rpyMdwmcddsrXuIOI5T6Kh9+cB28DdUxotiqpeGqvCc=";
- 
-   separateDebugInfo = true;
-   __structuredAttrs = true;
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
- 
-   buildInputs = [
-     libinput
-     libpulseaudio
-     openssl
-     udev
-+    pipewire
-   ];
- 
-   makeFlags = [
+   cargoHash = "sha256-q0RJST1yeqPBjU5MseNZIrZw+brfDtQLKiw7wyViflE=";
