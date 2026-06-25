@@ -1,25 +1,19 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
-Date: Thu, 25 Jun 2026 16:43:30 +0000
-Message-ID: <535307.rc3476085096@nixpkgs.nixlore.dev>
-In-Reply-To: <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
-References: <535307@nixpkgs.nixlore.dev> <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release 25.11] charls: 2.4.2 -> 2.4.4
+Date: Thu, 25 Jun 2026 16:43:45 +0000
+Message-ID: <535256.r4573062599@nixpkgs.nixlore.dev>
+In-Reply-To: <535256@nixpkgs.nixlore.dev>
+References: <535256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#discussion_r3476085096
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535256#pullrequestreview-4573062599
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freescout/package.nix b/pkgs/by-name/fr/freescout/package.nix
-> @@ -0,0 +1,65 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  nixosTests,
-> +}:
-> +stdenv.mkDerivation rec {
+Approved.
 
-Instead of `rec` you could use `finalAttrs`.
+Thanks!
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
