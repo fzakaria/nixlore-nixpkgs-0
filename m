@@ -1,30 +1,27 @@
-From: "kilyanni" <github@nkilian.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] intel-oneapi-toolkit: add kilyanni as maintainer
-Date: Thu, 25 Jun 2026 16:11:19 +0000
-Message-ID: <535322.patch.671123705f14@nixpkgs.nixlore.dev>
-In-Reply-To: <535322@nixpkgs.nixlore.dev>
-References: <535322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
+Date: Thu, 25 Jun 2026 16:11:26 +0000
+Message-ID: <535307.rc3475884090@nixpkgs.nixlore.dev>
+In-Reply-To: <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
+References: <535307@nixpkgs.nixlore.dev> <535307.patch.6814d230d792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535322/commits/671123705f14f443e89353053b4eefb7f1a0e2dc
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#discussion_r3475884090
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-oneapi-toolkit/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/fr/freescout/package.nix b/pkgs/by-name/fr/freescout/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  preferLocalBuild = true;
+> +  pname = "freescout";
+> +  version = "1.8.225";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "freescout-help-desk";
+> +    repo = pname;
 
-diff --git a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-index 453ebdbe2e92..1d75f25e20fa 100644
---- a/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-+++ b/pkgs/by-name/in/intel-oneapi-toolkit/package.nix
-@@ -328,6 +328,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     maintainers = with lib.maintainers; [
-       balsoft
-+      kilyanni
-     ];
-     platforms = [ "x86_64-linux" ];
-   };
+Please write the name literally as we try to no longer substitute pname wherever possible
