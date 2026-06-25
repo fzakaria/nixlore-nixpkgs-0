@@ -1,15 +1,25 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
-Date: Thu, 25 Jun 2026 23:08:33 +0000
-Message-ID: <535399.c4804945540@nixpkgs.nixlore.dev>
-In-Reply-To: <535399@nixpkgs.nixlore.dev>
-References: <535399@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 23:09:29 +0000
+Message-ID: <535399.rc3478198406@nixpkgs.nixlore.dev>
+In-Reply-To: <535399.rc3478127790@nixpkgs.nixlore.dev>
+References: <535399@nixpkgs.nixlore.dev> <535399.rc3478127790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#issuecomment-4804945540
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478198406
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I saw the patch is merged, I am testing it right now.
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> @@ -50,7 +45,8 @@ buildNpmPackage rec {
+>  
+>    postPatch = ''
+>      # https://github.com/bitwarden/clients/pull/20480
+> -    substituteInPlace package-lock.json apps/desktop/desktop_native/napi/package.json \
+> +    # still related, however patching apps/desktop/desktop_native/napi/package.json causes failures now
+> +    substituteInPlace package-lock.json \
+>        --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
+
+Empty out the hashes and retry, it could be a FOD moment.
