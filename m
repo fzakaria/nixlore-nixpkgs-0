@@ -1,32 +1,49 @@
-From: "That1LinuxGuy" <mcallen71398@gmail.com>
+From: "zwang20" <zwang20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] newelle: add michaelAllen as maintainer
-Date: Thu, 25 Jun 2026 04:17:12 +0000
-Message-ID: <535135.patch.9dc02ded9950@nixpkgs.nixlore.dev>
-In-Reply-To: <535135@nixpkgs.nixlore.dev>
-References: <535135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rpcbind: 1.2.6 -> 1.2.9
+Date: Thu, 25 Jun 2026 04:28:39 +0000
+Message-ID: <535136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535135/commits/9dc02ded9950f26f01aca93ced914c8052c1bb77
-X-GitHub-Login: That1LinuxGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535136
+X-GitHub-Login: zwang20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/newelle/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+https://sourceforge.net/projects/rpcbind/files/rpcbind/1.2.9/
 
-diff --git a/pkgs/by-name/ne/newelle/package.nix b/pkgs/by-name/ne/newelle/package.nix
-index cb118e03f15f..a63aee43c276 100644
---- a/pkgs/by-name/ne/newelle/package.nix
-+++ b/pkgs/by-name/ne/newelle/package.nix
-@@ -104,6 +104,8 @@ python3Packages.buildPythonApplication {
-     mainProgram = "newelle";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      michaelAllen
-+    ];
-   };
- }
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535136
+base-commit: d2f2509d40167853d2d336c952b0cdea2d9c6677
