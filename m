@@ -1,48 +1,58 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.dpcontracts: migrate to pyproject
-Date: Thu, 25 Jun 2026 12:34:44 +0000
-Message-ID: <535264.patch.6e409a04d47d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.dpcontracts: enable tests
+Date: Thu, 25 Jun 2026 12:34:45 +0000
+Message-ID: <535264.patch.4204175122a0@nixpkgs.nixlore.dev>
 In-Reply-To: <535264@nixpkgs.nixlore.dev>
 References: <535264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535264/commits/6e409a04d47d3dcd8f6ecfb0b9fbaadd1c36f057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535264/commits/4204175122a053e92d4d83549dddcf044015cb0b
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dpcontracts/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/dpcontracts/default.nix     | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dpcontracts/default.nix b/pkgs/development/python-modules/dpcontracts/default.nix
-index 33ee4cff9675..e11f41ebb77f 100644
+index e11f41ebb77f..6844f28ebf13 100644
 --- a/pkgs/development/python-modules/dpcontracts/default.nix
 +++ b/pkgs/development/python-modules/dpcontracts/default.nix
-@@ -2,12 +2,13 @@
-   lib,
+@@ -3,6 +3,7 @@
    buildPythonPackage,
    fetchFromGitHub,
-+  setuptools,
+   setuptools,
++  pytestCheckHook,
  }:
  
  buildPythonPackage {
-   pname = "dpcontracts";
-   version = "unstable-2018-11-20";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -18,6 +19,10 @@ buildPythonPackage {
+@@ -19,12 +20,25 @@ buildPythonPackage {
      hash = "sha256-FygJPXo7lZ9tlfqY6KmPJ3PLIilMGLBr3013uj9hCEs=";
    };
  
-+  build-system = [
-+    setuptools
++  # Replacements in README.rst are necessary to check it with doctest
++  postPatch = ''
++    substituteInPlace README.rst \
++      --replace-fail " PreconditionError" " dpcontracts.PreconditionError" \
++      --replace-fail " PostconditionError" " dpcontracts.PostconditionError" \
++      --replace-fail ">>> class Counter:" $'>>> from dpcontracts import preserve\n    >>> class Counter:'
++  '';
++
+   build-system = [
+     setuptools
+   ];
+ 
+-  # package does not have any tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
 +  ];
 +
-   # package does not have any tests
-   doCheck = false;
++  enabledTestPaths = [
++    "README.rst"
++  ];
+ 
+   pythonImportsCheck = [ "dpcontracts" ];
  
