@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprwhspr-rs: 0.3.30 -> 0.3.31
-Date: Thu, 25 Jun 2026 02:25:53 +0000
-Message-ID: <534083.merged.1782354353@nixpkgs.nixlore.dev>
-In-Reply-To: <534083@nixpkgs.nixlore.dev>
-References: <534083@nixpkgs.nixlore.dev>
+Subject: Re: [26.05] Build failure: perl5Packages.ModuleCPANTSAnalyse
+Date: Thu, 25 Jun 2026 05:15:51 +0000
+Message-ID: <534519.c4796105150@nixpkgs.nixlore.dev>
+In-Reply-To: <534519@nixpkgs.nixlore.dev>
+References: <534519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534519#issuecomment-4796105150
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66271738346fb9a3ffaa6d9594b002da8204ae43.
+Happening in staging-next now: https://hydra.nixos.org/build/332527081
