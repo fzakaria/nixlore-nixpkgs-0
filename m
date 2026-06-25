@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Thu, 25 Jun 2026 00:22:14 +0000
-Message-ID: <527621.c4794735362@nixpkgs.nixlore.dev>
-In-Reply-To: <527621@nixpkgs.nixlore.dev>
-References: <527621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] onnxruntime: add OpenVINO EP support
+Date: Thu, 25 Jun 2026 00:24:48 +0000
+Message-ID: <527714.c4794748857@nixpkgs.nixlore.dev>
+In-Reply-To: <527714@nixpkgs.nixlore.dev>
+References: <527714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#issuecomment-4794735362
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714#issuecomment-4794748857
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you prefer cherry pick as a new commit or fixup in one commit and add you as co-author ?
+What's left to do here?
