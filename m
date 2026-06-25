@@ -1,25 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
-Date: Thu, 25 Jun 2026 23:14:55 +0000
-Message-ID: <535399.rc3478217165@nixpkgs.nixlore.dev>
-In-Reply-To: <535399.rc3478127790@nixpkgs.nixlore.dev>
-References: <535399@nixpkgs.nixlore.dev> <535399.rc3478127790@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.docling: security issues < 2.91.0
+Date: Thu, 25 Jun 2026 23:15:38 +0000
+Message-ID: <535197.c4804978613@nixpkgs.nixlore.dev>
+In-Reply-To: <535197@nixpkgs.nixlore.dev>
+References: <535197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478217165
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535197#issuecomment-4804978613
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -50,7 +45,8 @@ buildNpmPackage rec {
->  
->    postPatch = ''
->      # https://github.com/bitwarden/clients/pull/20480
-> -    substituteInPlace package-lock.json apps/desktop/desktop_native/napi/package.json \
-> +    # still related, however patching apps/desktop/desktop_native/napi/package.json causes failures now
-> +    substituteInPlace package-lock.json \
->        --replace-fail '"@napi-rs/cli": "3.5.1"' '"@napi-rs/cli": "3.2.0"'
+> 2.91.0
 
-You are correct.
+@LeSuisse Such a version doesn't exist: https://pypi.org/project/docling-core/#history
