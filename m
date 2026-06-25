@@ -1,15 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_580: 580.159.04 -> 580.173.02
-Date: Thu, 25 Jun 2026 18:15:59 +0000
-Message-ID: <535339.c4802808348@nixpkgs.nixlore.dev>
-In-Reply-To: <535339@nixpkgs.nixlore.dev>
-References: <535339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.70.0 -> 1.71.0
+Date: Thu, 25 Jun 2026 18:16:20 +0000
+Message-ID: <535343.r4573749684@nixpkgs.nixlore.dev>
+In-Reply-To: <535343@nixpkgs.nixlore.dev>
+References: <535343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535339#issuecomment-4802808348
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535343#pullrequestreview-4573749684
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed successful builds of `linuxPackages{,_latest}.nvidiaPackages.legacy_580.{mod,open}`
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
