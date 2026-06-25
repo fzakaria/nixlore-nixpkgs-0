@@ -1,50 +1,44 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: load tcp_diag kernel module if tcpstat node collector is enabled
-Date: Thu, 25 Jun 2026 20:20:35 +0000
-Message-ID: <535387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: load tcp_diag kernel module if tcpstat node collector is enabled
+Date: Thu, 25 Jun 2026 20:20:36 +0000
+Message-ID: <535387.patch.d7c43c564385@nixpkgs.nixlore.dev>
+In-Reply-To: <535387@nixpkgs.nixlore.dev>
+References: <535387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535387/commits/d7c43c564385e79b9c2c679b461412f41993239e
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 tcpstat depends on tcp_diag kernel module.
-If security.lockKernelModules is enabled, this module can't be loaded at runtime despite being required. Fix: load the kernel module if tcpstat is enabled.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+If security.lockKernelModules is enabled, this module can't be loaded at runtime despite being required.
+Fix: load the kernel module if tcpstat is enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535387
-base-commit: d988d616256c16836b7041f4e111d5f3aac85855
+ .../services/monitoring/prometheus/exporters.nix     | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index b1d7f62b582e..0860e615ac90 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -577,6 +577,18 @@ in
+         hardware.rtl-sdr.enable = mkDefault true;
+       })
+     ]
++    ++ [
++      (mkIf config.services.prometheus.exporters.node.enable {
++        # tcpstat depends on tcp_diag kernel module.
++        # If security.lockKernelModules is enabled, this module can't be loaded at runtime despite being required.
++        # Fix: load the kernel module if tcpstat is enabled.
++        boot.kernelModules =
++          lib.optionals (lib.elem "tcpstat" config.services.prometheus.exporters.node.enabledCollectors)
++            [
++              "tcp_diag"
++            ];
++      })
++    ]
+     ++ [
+       (mkIf config.services.postfix.enable {
+         services.prometheus.exporters.postfix.group = mkDefault config.services.postfix.setgidGroup;
