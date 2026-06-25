@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns: 5.1.1 -> 5.1.2
-Date: Thu, 25 Jun 2026 20:56:27 +0000
-Message-ID: <535247.merged.1782420987@nixpkgs.nixlore.dev>
-In-Reply-To: <535247@nixpkgs.nixlore.dev>
-References: <535247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sing-box: 1.13.13 -> 1.13.14
+Date: Thu, 25 Jun 2026 20:56:38 +0000
+Message-ID: <535391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535247
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82d9eaeac49ad373288cbb72ddea5b43e3a6b33c.
+Bot-based backport to `release-26.05`, triggered by a label in #535244.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535391
+base-commit: cd8c9bed8c2b2cdfd1564e562b2c6694142c9884
