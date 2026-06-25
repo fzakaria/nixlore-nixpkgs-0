@@ -1,51 +1,50 @@
 From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.fuzzywuzzy: migrate to pyproject
-Date: Thu, 25 Jun 2026 11:32:36 +0000
-Message-ID: <535254.patch.ad6ca3966bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.fuzzywuzzy: enable tests
+Date: Thu, 25 Jun 2026 11:32:37 +0000
+Message-ID: <535254.patch.0149e7ce8bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <535254@nixpkgs.nixlore.dev>
 References: <535254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535254/commits/ad6ca3966bdfd626cc8ea1caa7d36ec2a094a3fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535254/commits/0149e7ce8bb9c0a80d608f5e738a00db34f79192
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fuzzywuzzy/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fuzzywuzzy/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fuzzywuzzy/default.nix b/pkgs/development/python-modules/fuzzywuzzy/default.nix
-index 03faeaf38a80..b6181f23f9af 100644
+index b6181f23f9af..28dad040f86b 100644
 --- a/pkgs/development/python-modules/fuzzywuzzy/default.nix
 +++ b/pkgs/development/python-modules/fuzzywuzzy/default.nix
-@@ -2,6 +2,7 @@
+@@ -2,11 +2,10 @@
    lib,
    buildPythonPackage,
    fetchPypi,
-+  setuptools,
++  pytestCheckHook,
+   setuptools,
    levenshtein,
    pycodestyle,
-   hypothesis,
-@@ -11,7 +12,7 @@
+-  hypothesis,
+-  pytest,
+ }:
+ 
  buildPythonPackage (finalAttrs: {
-   pname = "fuzzywuzzy";
-   version = "0.18.0";
--  format = "setuptools";
-+  pyproject = true;
+@@ -27,9 +26,12 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [ levenshtein ];
  
-   __structuredAttrs = true;
- 
-@@ -21,7 +22,10 @@ buildPythonPackage (finalAttrs: {
-     sha256 = "1s00zn75y2dkxgnbw8kl8dw4p1mc77cv78fwfa4yb0274s96w0a5";
-   };
- 
--  propagatedBuildInputs = [ levenshtein ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ levenshtein ];
-+
    nativeCheckInputs = [
++    pytestCheckHook
      pycodestyle
-     hypothesis
+-    hypothesis
+-    pytest
++  ];
++
++  pythonImportsCheck = [
++    "fuzzywuzzy"
+   ];
+ 
+   meta = {
