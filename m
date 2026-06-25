@@ -1,86 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] python3Packages.scaleway: init at 2.11.0
-Date: Thu, 25 Jun 2026 23:27:47 +0000
-Message-ID: <535426.patch.1ff982dd2dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/32] python3Packages.linode-api4: init at 5.45.0
+Date: Thu, 25 Jun 2026 23:27:48 +0000
+Message-ID: <535426.patch.0988e147b546@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/1ff982dd2dfedf0e86312339f5debb85e45e3e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/0988e147b546fbd3e88e2b75be0c41a220bdb9a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Integrate Scaleway with your Python applications
+Official Python bindings for the Linode API
 
-https://github.com/scaleway/scaleway-sdk-python
+https://github.com/linode/linode_api4-python
 ---
- .../python-modules/scaleway/default.nix       | 44 +++++++++++++++++++
+ .../python-modules/linode-api4/default.nix    | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/scaleway/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/linode-api4/default.nix
 
-diff --git a/pkgs/development/python-modules/scaleway/default.nix b/pkgs/development/python-modules/scaleway/default.nix
+diff --git a/pkgs/development/python-modules/linode-api4/default.nix b/pkgs/development/python-modules/linode-api4/default.nix
 new file mode 100644
-index 000000000000..2d855b7ff6b9
+index 000000000000..153d1d207cf8
 --- /dev/null
-+++ b/pkgs/development/python-modules/scaleway/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/linode-api4/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  deprecated,
 +  fetchFromGitHub,
++  httpretty,
++  mock,
 +  nix-update-script,
-+  poetry-core,
-+  scaleway-core,
++  polling,
++  pytestCheckHook,
++  requests,
++  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "scaleway";
-+  version = "2.11.0";
++  pname = "linode-api4";
++  version = "5.45.0";
 +  pyproject = true;
-+
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "scaleway";
-+    repo = "scaleway-sdk-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-v/dN0vLXr+vCobcrH9E6wXS61qMHsESHyL5BEpsJPkM=";
++    owner = "linode";
++    repo = "linode_api4-python";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0FLF/LkU8SaR3itgMISbqOxmd4UZkGlTT3VDpmuv+QQ=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
++  build-system = [ setuptools ];
 +
-+  build-system = [ poetry-core ];
++  dependencies = [
++    deprecated
++    polling
++    requests
++  ];
 +
-+  dependencies = [ scaleway-core ];
++  nativeCheckInputs = [
++    httpretty
++    mock
++    pytestCheckHook
++  ];
 +
-+  # Tests require credentials
-+  doCheck = false;
++  pythonImportsCheck = [ "linode_api4" ];
 +
-+  pythonImportsCheck = [ "scaleway" ];
++  disabledTestPaths = [
++    # Tests require an API token
++    "test/integration/"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Integrate Scaleway with your Python applications";
-+    homepage = "https://github.com/scaleway/scaleway-sdk-python";
-+    changelog = "https://github.com/scaleway/scaleway-sdk-python/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    description = "Official Python bindings for the Linode API";
++    homepage = "https://github.com/linode/linode_api4-python";
++    changelog = "https://github.com/linode/linode_api4-python/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97a43d047b4f..33955e74f2dc 100644
+index 33955e74f2dc..e6b1042ae8ec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17772,6 +17772,8 @@ self: super: with self; {
+@@ -9274,6 +9274,8 @@ self: super: with self; {
  
-   scales = callPackage ../development/python-modules/scales { };
+   linode-api = callPackage ../development/python-modules/linode-api { };
  
-+  scaleway = callPackage ../development/python-modules/scaleway { };
++  linode-api4 = callPackage ../development/python-modules/linode-api4 { };
 +
-   scaleway-core = callPackage ../development/python-modules/scaleway-core { };
+   linode-metadata = callPackage ../development/python-modules/linode-metadata { };
  
-   scalib = callPackage ../development/python-modules/scalib { };
+   linuxdoc = callPackage ../development/python-modules/linuxdoc { };
