@@ -1,37 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_h2o:_2.3.0-rolling-2026-06-24_=E2=86=92_2.3.0-r?= =?utf-8?q?olling-2026-06-25;_binary_wrapper;_Brotli_optional?=
-Date: Thu, 25 Jun 2026 16:48:08 +0000
-Message-ID: <535213.c4802065637@nixpkgs.nixlore.dev>
-In-Reply-To: <535213@nixpkgs.nixlore.dev>
-References: <535213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] docker: 29.5.3 -> 29.6.0
+Date: Thu, 25 Jun 2026 16:49:58 +0000
+Message-ID: <535330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535213#issuecomment-4802065637
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-25.11`, triggered by a label in #535021.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535213`
-Commit: [`39e152cdbf81fe552a1cc478fdc050ef39306eb1`](https://github.com/NixOS/nixpkgs/commit/39e152cdbf81fe552a1cc478fdc050ef39306eb1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/39e152cdbf81fe552a1cc478fdc050ef39306eb1..pull/535213/head))
-Merge: [`c6b86fd583054093be6bea501435e5a8b47907ca`](https://github.com/NixOS/nixpkgs/commit/c6b86fd583054093be6bea501435e5a8b47907ca)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28185900568/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- h2o
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- h2o
+GitHub: https://github.com/NixOS/nixpkgs/pull/535330
+base-commit: 5d93574d8b07191f007b3d86f92ff8a6dbebfba9
