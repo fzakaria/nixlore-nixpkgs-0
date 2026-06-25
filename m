@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "jonathansmith9485" <jonathansmith9485@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: deprecate is* aliases in favor of hostPlatform.is*
-Date: Thu, 25 Jun 2026 15:20:40 +0000
-Message-ID: <518407.c4800987880@nixpkgs.nixlore.dev>
-In-Reply-To: <518407@nixpkgs.nixlore.dev>
-References: <518407@nixpkgs.nixlore.dev>
+Subject: Re: rpcs3: error loading libwolfssl
+Date: Thu, 25 Jun 2026 17:19:45 +0000
+Message-ID: <518208.c4802317136@nixpkgs.nixlore.dev>
+In-Reply-To: <518208@nixpkgs.nixlore.dev>
+References: <518208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518407#issuecomment-4800987880
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518208#issuecomment-4802317136
+X-GitHub-Login: jonathansmith9485
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased 4 time to fix merge conflicts
+Still have the bug here. So why this  issue is closed ?
