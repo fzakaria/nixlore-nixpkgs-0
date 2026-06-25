@@ -1,15 +1,15 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.18.3 -> 2.20.0
-Date: Mon, 15 Jun 2026 16:08:42 +0000
-Message-ID: <473800.closed.1781539722@nixpkgs.nixlore.dev>
-In-Reply-To: <473800@nixpkgs.nixlore.dev>
-References: <473800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpg_query: 17-6.1.0 -> 18.0.0
+Date: Thu, 25 Jun 2026 08:49:11 +0000
+Message-ID: <473973.merged.1782377351@nixpkgs.nixlore.dev>
+In-Reply-To: <473973@nixpkgs.nixlore.dev>
+References: <473973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473800
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473973
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f01f96aeb7c76b0203aba4cce93326739062b85d.
