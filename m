@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sharing: 1.2.2 -> 1.4.0
-Date: Thu, 25 Jun 2026 10:03:43 +0000
-Message-ID: <535223.patch.280ed2fae9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <535223@nixpkgs.nixlore.dev>
-References: <535223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfconf: 4.20.0 -> 4.21.2
+Date: Thu, 25 Jun 2026 10:05:04 +0000
+Message-ID: <535207.c4798074145@nixpkgs.nixlore.dev>
+In-Reply-To: <535207@nixpkgs.nixlore.dev>
+References: <535207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535223/commits/280ed2fae9aab76e6e4c67c0dd52a762baf2fd6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535207#issuecomment-4798074145
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/sharing/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Note that we don't package development Xfce versions in nixos-unstable.
 
-diff --git a/pkgs/by-name/sh/sharing/package.nix b/pkgs/by-name/sh/sharing/package.nix
-index 185080b2c5da..baf8f6f9b830 100644
---- a/pkgs/by-name/sh/sharing/package.nix
-+++ b/pkgs/by-name/sh/sharing/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "sharing";
--  version = "1.2.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "parvardegr";
-     repo = "sharing";
-     rev = "v${version}";
--    hash = "sha256-y5tAbyRGxr6lagU/+pLBN0VIpk3+SzKyXOehQk6NW+M=";
-+    hash = "sha256-JDL7LWo2HQGex93m7d37XCVTmcBHGnepMUgOGWoOpD4=";
-   };
- 
--  npmDepsHash = "sha256-2DwFkkoODDuLOxF63F1ywoXzjcMn/+H2ycRWlJlNcCI=";
-+  npmDepsHash = "sha256-AvlEpO2ySkX7+Qr3Am9jB31E1iuW5MParv0zt50/ib0=";
- 
-   dontNpmBuild = true;
- 
+I am aware of xfwl4, and of course packaging 4.21 reduces the work when 4.22 is out, but since upstream [does not provide](https://gitlab.xfce.org/xfce/xfwl4/-/blob/xfwl4-4.21.0/README.md?ref_type=tags&plain=1#L142) user support at this point, so this is probably best live in a separate branch or a separate flake (I guess I will try that myself in a few weeks)
