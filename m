@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nano: 9.0 -> 9.1
-Date: Thu, 25 Jun 2026 08:33:14 +0000
-Message-ID: <535023.rc3472968540@nixpkgs.nixlore.dev>
-In-Reply-To: <535023.patch.d1700adc89d1@nixpkgs.nixlore.dev>
-References: <535023@nixpkgs.nixlore.dev> <535023.patch.d1700adc89d1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Thu, 25 Jun 2026 08:35:22 +0000
+Message-ID: <534821.rc3472986686@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.patch.470365f638eb@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.patch.470365f638eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535023#discussion_r3472968540
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3472986686
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-> @@ -31,11 +31,11 @@ let
->  in
->  stdenv.mkDerivation rec {
->    pname = "nano";
-> -  version = "9.0";
-> +  version = "9.1";
->  
->    src = fetchurl {
->      url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+> diff --git a/nixos/modules/services/hardware/bezel.nix b/nixos/modules/services/hardware/bezel.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +{
+> +  options.services.bezel = {
+> +    enable = lib.mkEnableOption "Bezel trackpad gesture daemon";
+> +    package = lib.mkPackageOption pkgs "bezel" { };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.user.services.bezel = {
 
-```suggestion
-    url = "mirror://gnu/nano/nano-${version}.tar.xz";
-```
+I'd also add an `extraPrograms` option and add those + bash to the unit's path, otherwise it might result in file not found errors. [My implementation here](https://github.com/Indra55/bezel/pull/7/changes#diff-4ad855f964337fecadb8cfa4374fbfe8a041edd28e60398a91b85c927fd8862fR56)
