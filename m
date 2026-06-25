@@ -1,66 +1,29 @@
-From: "Sapphire" <imsapphire0@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] alcom: migrate to finalAttrs
-Date: Thu, 25 Jun 2026 16:08:54 +0000
-Message-ID: <535321.patch.bc04f02413de@nixpkgs.nixlore.dev>
-In-Reply-To: <535321@nixpkgs.nixlore.dev>
-References: <535321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snx-rs: 6.1.1 -> 6.1.2
+Date: Thu, 25 Jun 2026 16:08:55 +0000
+Message-ID: <535301.c4801636814@nixpkgs.nixlore.dev>
+In-Reply-To: <535301@nixpkgs.nixlore.dev>
+References: <535301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535321/commits/bc04f02413de2400eb123847fdf7f7b8495c1cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535301#issuecomment-4801636814
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b83f400a0fceccdf95877d109370b0dfe12e87d2)
----
- pkgs/by-name/al/alcom/package.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+@Shavyn wants to merge this PR.
 
-diff --git a/pkgs/by-name/al/alcom/package.nix b/pkgs/by-name/al/alcom/package.nix
-index 3a6fb61495a3..30268c8c0e23 100644
---- a/pkgs/by-name/al/alcom/package.nix
-+++ b/pkgs/by-name/al/alcom/package.nix
-@@ -17,21 +17,18 @@
-   webkitgtk_4_1,
- }:
- let
-+  subdir = "vrc-get-gui";
-+in
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "alcom";
-   version = "1.1.6";
--
-   src = fetchFromGitHub {
-     owner = "vrc-get";
-     repo = "vrc-get";
--    tag = "gui-v${version}";
-+    tag = "gui-v${finalAttrs.version}";
-     hash = "sha256-TpVHE3e3dMdBOtPVKomKvg5tQf42QWik18k5oVD2Hms=";
-   };
- 
--  subdir = "vrc-get-gui";
--in
--rustPlatform.buildRustPackage {
--  inherit pname version src;
--
-   nativeBuildInputs = [
-     cargo-about
-     cargo-tauri.hook
-@@ -56,8 +53,8 @@ rustPlatform.buildRustPackage {
-   buildAndTestSubdir = subdir;
- 
-   npmDeps = fetchNpmDeps {
--    inherit src;
--    sourceRoot = "${src.name}/${subdir}";
-+    inherit (finalAttrs) src;
-+    sourceRoot = "${finalAttrs.src.name}/${subdir}";
-     hash = "sha256-VyA2c2659Kg1DjLmmtvSAivltdraSBNArIu1XGENGmQ=";
-   };
-   npmRoot = subdir;
-@@ -70,4 +67,4 @@ rustPlatform.buildRustPackage {
-     broken = stdenv.hostPlatform.isDarwin;
-     mainProgram = "ALCOM";
-   };
--}
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: Shavyn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Shavyn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
