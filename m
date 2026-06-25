@@ -1,15 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Thu, 25 Jun 2026 16:50:48 +0000
-Message-ID: <535319.r4572897391@nixpkgs.nixlore.dev>
-In-Reply-To: <535319@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.12.21 -> 1.12.22
+Date: Thu, 25 Jun 2026 16:50:52 +0000
+Message-ID: <535060.merged.1782406252@nixpkgs.nixlore.dev>
+In-Reply-To: <535060@nixpkgs.nixlore.dev>
+References: <535060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#pullrequestreview-4572897391
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535060
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e8df576965e94985f6108021412ca9878691c785.
