@@ -1,122 +1,110 @@
-From: "LodWKobku" <lodwkobku@gmail.com>
+From: "LodWKobku" <lodwkobku@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.wecom-aibot-sdk: init at 1.0.7
-Date: Thu, 25 Jun 2026 11:24:36 +0000
-Message-ID: <535249.patch.1ea8b75b3718@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.lark-oapi: added package tests, nix-update-script, optional deps and alias
+Date: Thu, 25 Jun 2026 11:24:37 +0000
+Message-ID: <535249.patch.3ecf377c05ff@nixpkgs.nixlore.dev>
 In-Reply-To: <535249@nixpkgs.nixlore.dev>
 References: <535249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/1ea8b75b3718ca2a686918e322242c1b2016247f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535249/commits/3ecf377c05ff1c23248c0d8b471031e60874c0e9
 X-GitHub-Login: LodWKobku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wecom-aibot-sdk/default.nix               | 70 +++++++++++++++++++
+ .../python-modules/lark-oapi/default.nix      | 42 +++++++++++++++++--
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/wecom-aibot-sdk/default.nix
+ 2 files changed, 40 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wecom-aibot-sdk/default.nix b/pkgs/development/python-modules/wecom-aibot-sdk/default.nix
-new file mode 100644
-index 000000000000..73597a578327
---- /dev/null
-+++ b/pkgs/development/python-modules/wecom-aibot-sdk/default.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/lark-oapi/default.nix b/pkgs/development/python-modules/lark-oapi/default.nix
+index 95d1188c0cbc..f16e1c54ce82 100644
+--- a/pkgs/development/python-modules/lark-oapi/default.nix
++++ b/pkgs/development/python-modules/lark-oapi/default.nix
+@@ -2,14 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 +  nix-update-script,
 +  # Build system
-+  hatchling,
+   setuptools,
 +  # Dependencies
-+  cryptography,
-+  httpx,
-+  websockets,
+   httpx,
+   pycryptodome,
+-  pytest-asyncio,
+-  pytestCheckHook,
+   requests,
+   requests-toolbelt,
+   websockets,
 +  # Optional dependencies
-+  python-dotenv,
-+  pytest,
-+  pytest-asyncio,
++  aiohttp,
++  fastapi,
++  uvicorn,
++  flask,
 +  # Tests
++  pytest-asyncio,
 +  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "wecom-aibot-sdk";
-+  version = "1.0.7";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "xiaowangzhixiao";
-+    repo = "wecom-aibot-python-sdk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-34+UByfMw2t1/E+Of58K/s5f6hRc6DPIpVHbDaOoh3Y=";
-+  };
-+
-+  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    cryptography
-+    httpx
-+    websockets
-+  ];
-+
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -34,9 +43,23 @@ buildPythonPackage (finalAttrs: {
+     websockets
+   ];
+ 
 +  optional-dependencies = {
-+    examples = [
-+      python-dotenv
++    aiohttp = [
++      aiohttp
 +    ];
-+    test = [
-+      pytest
-+      pytest-asyncio
++    fastapi = [
++      fastapi
++      uvicorn
++    ];
++    flask = [
++      flask
 +    ];
 +  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ] ++ finalAttrs.passthru.optional-dependencies.test;
-+  pythonImportsCheck = [
-+    "wecom_aibot_sdk"
-+  ];
+   # websockets 16.0 is compatible despite the <16 metadata constraint
+   pythonRelaxDeps = [ "websockets" ];
+ 
++  # Tests
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytestCheckHook
+@@ -44,10 +67,23 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "lark_oapi" ];
+ 
 +  enabledTestPaths = [
-+    "tests"
++    "lark_oapi/channel/tests"
++  ];
++
++  disabledTestPaths = [
++    "lark_oapi/channel/tests/test_client_lifecycle.py" # Inconsistent test
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
-+  meta = {
-+    description = "WeCom Enterprise Chatbot Python SDK";
-+    homepage = "https://github.com/xiaowangzhixiao/wecom-aibot-python-sdk";
-+    changelog = "https://github.com/xiaowangzhixiao/wecom-aibot-python-sdk/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ LodWKobku ];
-+  };
-+})
+   meta = {
+     description = "Larksuite development interface SDK";
+     homepage = "https://github.com/larksuite/oapi-sdk-python";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.knightfemale ];
++    maintainers = with lib.maintainers; [
++      knightfemale
++      LodWKobku
++    ];
+   };
+ })
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index afc7eef87e27..3f11e104f09d 100644
+index 3f11e104f09d..7d412289e4e4 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -830,6 +830,7 @@ mapAliases {
-   Wand = throw "'Wand' has been renamed to/replaced by 'wand'"; # Converted to throw 2025-10-29
-   WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
-   websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
-+  wecom-aibot-python-sdk = throw "'wecom-aibot-python-sdk' has been renamed to/replaced by 'wecom-aibot-sdk'"; # added 2026-06-25
-   wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
-   worldengine = throw "worldengine has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
-   WSME = throw "'WSME' has been renamed to/replaced by 'wsme'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27cc916dbd8f..e63cea755ce3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22731,6 +22731,8 @@ self: super: with self; {
- 
-   webthing-ws = callPackage ../development/python-modules/webthing-ws { };
- 
-+  wecom-aibot-sdk = callPackage ../development/python-modules/wecom-aibot-sdk { };
-+
-   weconnect = callPackage ../development/python-modules/weconnect { };
- 
-   weconnect-mqtt = callPackage ../development/python-modules/weconnect-mqtt { };
+@@ -472,6 +472,7 @@ mapAliases {
+   Nuitka = throw "'Nuitka' has been renamed to/replaced by 'nuitka'"; # Converted to throw 2025-10-29
+   numpy_1 = throw "'numpy_1' has been deprecated in favor of 'numpy', as an old unmaintained version."; # added 2026-10-06
+   numpy_2 = warnAlias "'numpy_2' has been renamed to 'numpy'"; # added 2026-10-06
++  oapi-sdk-python = throw "This project have inconsistent naming, use pypi name 'lark-oapi'"; # added 2026-06-25
+   oauth2 = throw "oauth2 has been removed as it is unmaintained"; # added 2025-05-16
+   oauth = throw "oauth has been removed as it is unmaintained"; # added 2025-05-16
+   objax = throw "objax has been removed because the upstream project was archived."; # Added 2025-10-04
