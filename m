@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gradio: 6.9.0 -> 6.19.0
-Date: Thu, 25 Jun 2026 06:14:26 +0000
-Message-ID: <525155.c4796406300@nixpkgs.nixlore.dev>
-In-Reply-To: <525155@nixpkgs.nixlore.dev>
-References: <525155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
+Date: Thu, 25 Jun 2026 06:28:32 +0000
+Message-ID: <525187.c4796487289@nixpkgs.nixlore.dev>
+In-Reply-To: <525187@nixpkgs.nixlore.dev>
+References: <525187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525155#issuecomment-4796406300
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4796487289
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the current nixpkgs version fails as a consequence of security updates:
-```
-- starlette<1.0,>=0.40.0 not satisfied by version 1.1.0
-```
-(currently affecting `nixos-26.05` and `staging-next`)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7129
