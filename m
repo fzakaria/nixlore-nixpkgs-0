@@ -1,31 +1,46 @@
-From: "tsrk." <tsrk@tsrk.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] unofficial-homestuck-collection: upgrade Electron requirement to 14
-Date: Thu, 25 Jun 2026 11:08:12 +0000
-Message-ID: <535248.patch.3d57a5f9f96d@nixpkgs.nixlore.dev>
-In-Reply-To: <535248@nixpkgs.nixlore.dev>
-References: <535248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.13.13 -> 1.13.14
+Date: Thu, 25 Jun 2026 11:08:13 +0000
+Message-ID: <535244.c4798578021@nixpkgs.nixlore.dev>
+In-Reply-To: <535244@nixpkgs.nixlore.dev>
+References: <535244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535248/commits/3d57a5f9f96df3ad082e15d3c1f0a28149e4bccd
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535244#issuecomment-4798578021
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: tsrk. <tsrk@tsrk.me>
-(cherry picked from commit 7b38b2c0ded6b3f4068071432d2860b63c5dc82e)
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535244 -p sing-box -p sing-box.tests`
+Commit: [`03e732eb53b161cd7923a2f1d3b1296327d0cf57`](https://github.com/NixOS/nixpkgs/commit/03e732eb53b161cd7923a2f1d3b1296327d0cf57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03e732eb53b161cd7923a2f1d3b1296327d0cf57..pull/535244/head))
+Merge: [`cd044a220fcccbe4665a1b18e023e26baac3176a`](https://github.com/NixOS/nixpkgs/commit/cd044a220fcccbe4665a1b18e023e26baac3176a)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/28165429634/attempts/1
+
 ---
- ...14-to-force-removal-of-remote-module.patch |    40 +
- .../package.nix                               |     8 +-
- .../unofficial-homestuck-collection/yarn.lock | 15326 ++++++++++++++++
- 3 files changed, 15372 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
- create mode 100644 pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-[nixlore: this patch is 711865 bytes, so its hunks are left out. The file headers below are complete.]
+- sing-box
+- sing-box.tests.sing-box
 
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch b/pkgs/by-name/un/unofficial-homestuck-collection/0004-Upgrade-Electron-14-to-force-removal-of-remote-module.patch
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/package.nix b/pkgs/by-name/un/unofficial-homestuck-collection/package.nix
-diff --git a/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock b/pkgs/by-name/un/unofficial-homestuck-collection/yarn.lock
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3d57a5f9f96df3ad082e15d3c1f0a28149e4bccd.patch
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sing-box
