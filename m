@@ -1,42 +1,24 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_26: 26.3.1 -> 26.4.0
-Date: Thu, 25 Jun 2026 09:01:15 +0000
-Message-ID: <535198.patch.d2b1d30e061d@nixpkgs.nixlore.dev>
-In-Reply-To: <535198@nixpkgs.nixlore.dev>
-References: <535198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mediawiki: fix warning for tablePrefix on non-mysql databases
+Date: Thu, 25 Jun 2026 09:05:41 +0000
+Message-ID: <535199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535198/commits/d2b1d30e061d4bed4615295b3a226e3807a7f5e4
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v26.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533640.
 
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index 500d00eaaef0..3be4bfbc98f9 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -23,13 +23,16 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "26.3.1";
--  sha256 = "979b9b8308a8d2d4a27c662ed50448c85f970c0fd4f5ce8b98e8da78c441f2bc";
-+  version = "26.4.0";
-+  sha256 = "9eceb3621024069d91035b5471d2ebe86aa04d22dbeba72a782eaf36ff9183ac";
-   patches =
-     (
-       if (stdenv.hostPlatform.emulatorAvailable buildPackages) then
-         [
--          ./configure-emulator.patch
-+          (fetchpatch2 {
-+            url = "https://github.com/nodejs/node/commit/b087e922bde7bfd0cb4b7340bb473ddbbb84ee85.patch?full_index=1";
-+            hash = "sha256-338rkBx2OAKyaelFj6jePU+shl+KTAl29a8KBItbDqc=";
-+          })
-         ]
-       else
-         [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535199
+base-commit: 4062d36ebeae843c750011eef6b61ec9a9dbc9a9
