@@ -1,15 +1,37 @@
-From: "MultiCoreNop" <MultiCoreNop@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logseq
-Date: Thu, 25 Jun 2026 10:15:53 +0000
-Message-ID: <535206.c4798161563@nixpkgs.nixlore.dev>
-In-Reply-To: <535206@nixpkgs.nixlore.dev>
-References: <535206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] palemoon-bin: 34.3.0.1 -> 34.3.1
+Date: Thu, 25 Jun 2026 10:18:42 +0000
+Message-ID: <535219.r4569993932@nixpkgs.nixlore.dev>
+In-Reply-To: <535219@nixpkgs.nixlore.dev>
+References: <535219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535206#issuecomment-4798161563
-X-GitHub-Login: MultiCoreNop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535219#pullrequestreview-4569993932
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also ran that command on a Ubuntu system with Nix installed - also hangs there.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535219`
+Commit: `97891aa3aecc7b3847197b4a95190c729f66a35c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- palemoon-bin
+- palemoon-gtk2-bin
+
+---
+
+Runs, WebGL works, YouTube A/V playback works.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
