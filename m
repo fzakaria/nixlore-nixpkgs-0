@@ -1,32 +1,28 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Wed, 24 Jun 2026 06:25:34 +0000
-Message-ID: <534821.rc3464978857@nixpkgs.nixlore.dev>
-In-Reply-To: <534821.patch.adca85a3cf9a@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev> <534821.patch.adca85a3cf9a@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 08:35:22 +0000
+Message-ID: <534821.rc3472986686@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.patch.b7c283c3ef09@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.patch.b7c283c3ef09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3464978857
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3472986686
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260624062534.G6hlYKCBQNeYdqSLuIwW6xCjmTHtzIrZmvBFkgq6sMg@z>
+Message-ID: <20260625083522.YfNCGOa1vVIyL2px0uyLnX4THCZeuLXEUOKyAS7beko@z>
 
-> diff --git a/pkgs/by-name/be/bezel/package.nix b/pkgs/by-name/be/bezel/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/modules/services/hardware/bezel.nix b/nixos/modules/services/hardware/bezel.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  version = "0.1.1";
-> +  __structuredAttrs = true;
+> +{
+> +  options.services.bezel = {
+> +    enable = lib.mkEnableOption "Bezel trackpad gesture daemon";
+> +    package = lib.mkPackageOption pkgs "bezel" { };
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Indra55";
-> +    repo = "bezel";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-z//Twj5quYB9g218MwUFjRwxfwr3Vj1ip6jQaqnnRpQ=";
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.user.services.bezel = {
 
-I do not think it is suitable to add this package to Nixpkgs _now_.
-
-It was just created yesterday.
-
-See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+I'd also add an `extraPrograms` option and add those + bash to the unit's path, otherwise it might result in file not found errors. [My implementation here](https://github.com/Indra55/bezel/pull/7/changes#diff-4ad855f964337fecadb8cfa4374fbfe8a041edd28e60398a91b85c927fd8862fR56)
