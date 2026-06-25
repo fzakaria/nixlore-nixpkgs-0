@@ -1,33 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.checkedDerivation: init
-Date: Thu, 25 Jun 2026 00:15:44 +0000
-Message-ID: <533770.rc3471084631@nixpkgs.nixlore.dev>
-In-Reply-To: <533770.rc3470437622@nixpkgs.nixlore.dev>
-References: <533770@nixpkgs.nixlore.dev> <533770.rc3470437622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 13.3.0 -> 14.0.0
+Date: Thu, 25 Jun 2026 00:40:32 +0000
+Message-ID: <533614.c4794824584@nixpkgs.nixlore.dev>
+In-Reply-To: <533614@nixpkgs.nixlore.dev>
+References: <533614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533770#discussion_r3471084631
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533614#issuecomment-4794824584
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -372,10 +372,104 @@ rec {
-> [...]
-> +      strict = derivationStrict drvAttrs;
-> +      commonAttrs =
-> +        drvAttrs
-> +        // (
-> +          if !drvAttrs ? outputs || outputs == defaultOutputs then
-> +            {
-> +              out = mkOutput "out";
-> +            }
+## `nixpkgs-review` result
 
-I think the current behaviour is:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`oneOutputPackage.overrideAttrs { outputs = ["new" "out"]; }` → gives the `new` output of the new package
+Command: `nixpkgs-review pr 533614`
+Commit: `3fb3bd45d91f672da12647b472a2eacb57e1e167`
 
-`oneOutputPackage.out.overrideAttrs { outputs = ["new" "out"]; }` → gives the `out` output of the new package
+---
+### `x86_64-linux`
 
-If we make `oneOutputPackage` identical to `oneOutputPackage.out`, then this can’t remain true. But I might be misunderstanding the status quo?
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- flameshot
+- nixpkgs-manual
