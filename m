@@ -1,67 +1,40 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sd: do not install workspace xtask helper
-Date: Thu, 25 Jun 2026 19:19:03 +0000
-Message-ID: <535366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sd: do not install workspace xtask helper
+Date: Thu, 25 Jun 2026 19:19:04 +0000
+Message-ID: <535366.patch.d8a592339a34@nixpkgs.nixlore.dev>
+In-Reply-To: <535366@nixpkgs.nixlore.dev>
+References: <535366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535366/commits/d8a592339a349e82234e16cc1662f77da942d076
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-`sd` 1.1.0 is a Cargo workspace that includes both the CLI (`sd-cli`, installs as `sd`) and an internal build helper (`xtask`). Building the full workspace installed `xtask` into `$out/bin`, which is not meant for end users.
-
-Restrict `cargoBuildFlags` / `cargoTestFlags` to `--package=sd-cli` so only the intended binary is built and installed. Man pages and shell completions continue to come from the committed `gen/` tree.
+The sd 1.1.0 Cargo workspace builds both the sd CLI and an internal
+xtask build helper. Restrict cargo build/test to the sd-cli package so
+only the intended binary is installed.
 
 Resolves #512682
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-### Verification
-```console
-$ ls result/bin/
-sd
-$ result/bin/sd --version
-sd 1.0.0
-$ echo "hello world" | result/bin/sd world nix
-hello nix
-```
-Build also ran the package's cargo tests (22 passed, 1 ignored).
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Grok 4.3 (xAI)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535366
-base-commit: 132493b0b4f7f6bcc0aa8aede863a45805fb3021
+ pkgs/by-name/sd/sd/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/sd/sd/package.nix b/pkgs/by-name/sd/sd/package.nix
+index 4fa27641f1f0..e81eb4a00c00 100644
+--- a/pkgs/by-name/sd/sd/package.nix
++++ b/pkgs/by-name/sd/sd/package.nix
+@@ -18,6 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-iOCIX7hq8RqRihVQrVoU2qCTSziuJePxsexkDSCZS9c=";
+ 
++  # Only build the CLI; the workspace also has a build-only `xtask` helper.
++  cargoBuildFlags = [ "--package=sd-cli" ];
++  cargoTestFlags = [ "--package=sd-cli" ];
++
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
