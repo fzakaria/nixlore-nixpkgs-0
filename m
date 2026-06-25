@@ -1,20 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/apparmor: fix lsm loading order
-Date: Thu, 25 Jun 2026 16:58:12 +0000
-Message-ID: <535329.r4573163752@nixpkgs.nixlore.dev>
-In-Reply-To: <535329@nixpkgs.nixlore.dev>
-References: <535329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] vlc: libaacs repair and convention update
+Date: Thu, 25 Jun 2026 17:02:08 +0000
+Message-ID: <535189.c4802179906@nixpkgs.nixlore.dev>
+In-Reply-To: <535189@nixpkgs.nixlore.dev>
+References: <535189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535329#pullrequestreview-4573163752
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535189#issuecomment-4802179906
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nick-linux8 wants to merge this PR.
 
-The changes to incusd are *technically* breaking, though i don't think many people actually run that.
-The bpf/apparmor part is fine, but i'll wait for LXC people to take a look and merge in ~a week if no objections against a backport are raised and noone complains on the original PR.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: nick-linux8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: nick-linux8 is a maintainer of all touched packages on the release-26.05 branch.
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
