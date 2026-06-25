@@ -1,32 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/32] python3Packages.alibabacloud-vpc20160428: init at 7.1.2
-Date: Thu, 25 Jun 2026 23:27:22 +0000
-Message-ID: <535426.patch.ed69fa421684@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/32] python3Packages.alibabacloud-sts20150401: init at 1.2.0
+Date: Thu, 25 Jun 2026 23:27:23 +0000
+Message-ID: <535426.patch.712c83a9363d@nixpkgs.nixlore.dev>
 In-Reply-To: <535426@nixpkgs.nixlore.dev>
 References: <535426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/ed69fa421684474df07b608f051c84e8b9fa795d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426/commits/712c83a9363d117f04049be0af189a31e1a71988
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alibaba Cloud Virtual Private Cloud (20160428) SDK Library
-for Python
+Alibaba Cloud Sts (20150401) SDK Library for Python
 
-https://pypi.org/project/alibabacloud-vpc20160428/
+https://pypi.org/project/alibabacloud-sts20150401/
 ---
- .../alibabacloud-vpc20160428/default.nix      | 41 +++++++++++++++++++
+ .../alibabacloud-sts20150401/default.nix      | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
+ create mode 100644 pkgs/development/python-modules/alibabacloud-sts20150401/default.nix
 
-diff --git a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
+diff --git a/pkgs/development/python-modules/alibabacloud-sts20150401/default.nix b/pkgs/development/python-modules/alibabacloud-sts20150401/default.nix
 new file mode 100644
-index 000000000000..5c1c8e800018
+index 000000000000..553e38a09bfe
 --- /dev/null
-+++ b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-sts20150401/default.nix
 @@ -0,0 +1,41 @@
 +{
 +  lib,
@@ -38,16 +37,16 @@ index 000000000000..5c1c8e800018
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "alibabacloud-vpc20160428";
-+  version = "7.1.2";
++  pname = "alibabacloud-sts20150401";
++  version = "1.2.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "alibabacloud_vpc20160428";
++    pname = "alibabacloud_sts20150401";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-/9AcLNOeEmbbpZ2IeAkIxNNKVdZ4lY7OgBROhIakZIM=";
++    hash = "sha256-uXu8bL+1zycJ3bZBqJOZofbzAj2UwYM12pqTlWl538o=";
 +  };
 +
 +  build-system = [ setuptools ];
@@ -57,28 +56,28 @@ index 000000000000..5c1c8e800018
 +    darabonba-core
 +  ];
 +
-+  pythonImportsCheck = [ "alibabacloud_vpc20160428" ];
++  pythonImportsCheck = [ "alibabacloud_sts20150401" ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Alibaba Cloud Virtual Private Cloud (20160428) SDK Library for Python";
-+    homepage = "https://pypi.org/project/alibabacloud-vpc20160428/";
++    description = "Alibaba Cloud Sts (20150401) SDK Library for Python";
++    homepage = "https://pypi.org/project/alibabacloud-sts20150401/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb8685566bc0..d52a645a85de 100644
+index d52a645a85de..95315992b096 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -674,6 +674,8 @@ self: super: with self; {
+@@ -668,6 +668,8 @@ self: super: with self; {
  
-   alibabacloud-tea-util = callPackage ../development/python-modules/alibabacloud-tea-util { };
+   alibabacloud-openapi-util = callPackage ../development/python-modules/alibabacloud-openapi-util { };
  
-+  alibabacloud-vpc20160428 = callPackage ../development/python-modules/alibabacloud-vpc20160428 { };
++  alibabacloud-sts20150401 = callPackage ../development/python-modules/alibabacloud-sts20150401 { };
 +
-   aligator = callPackage ../development/python-modules/aligator { inherit (pkgs) aligator; };
+   alibabacloud-tea = callPackage ../development/python-modules/alibabacloud-tea { };
  
-   alive-progress = callPackage ../development/python-modules/alive-progress { };
+   alibabacloud-tea-openapi = callPackage ../development/python-modules/alibabacloud-tea-openapi { };
