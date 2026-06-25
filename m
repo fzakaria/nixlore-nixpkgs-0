@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "avycado13" <avycado13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libpulse: 0.7 -> 0.7.1
-Date: Thu, 25 Jun 2026 01:27:01 +0000
-Message-ID: <535116.patch.6837dcd0daab@nixpkgs.nixlore.dev>
-In-Reply-To: <535116@nixpkgs.nixlore.dev>
-References: <535116@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_eas-cli_18.7.0_=E2=86=92_20.3.0?=
+Date: Thu, 25 Jun 2026 01:27:59 +0000
+Message-ID: <535117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535116/commits/6837dcd0daab682c91ffec75b782db2d7ff6b845
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535117
+X-GitHub-Login: avycado13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libpulse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/libpulse/default.nix b/pkgs/development/python-modules/libpulse/default.nix
-index 3b07c0116fbc..272593c104b4 100644
---- a/pkgs/development/python-modules/libpulse/default.nix
-+++ b/pkgs/development/python-modules/libpulse/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "libpulse";
--  version = "0.7";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "xdegaye";
-     repo = "libpulse";
-     tag = finalAttrs.version;
--    hash = "sha256-JxWJaD/9WxvF/lajWWot10/urqGktr4JGGOJRNhbPjk=";
-+    hash = "sha256-y5X7Qld/dLwQYfzEqNYn9IiY/JwJ1TUIX0643m564LE=";
-   };
- 
-   postPatch = ''
+- Unstable (26.11)
+
+### Package name
+
+eas-cli
+
+### Upstream version
+
+20.3.0
+
+### Nixpkgs version
+
+18.7.0
+
+### Changelog
+
+https://github.com/expo/eas-cli/releases/tag/v20.3.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535117
