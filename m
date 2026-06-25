@@ -1,37 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/9]_ocamlPackages.ppx=5Fimport:_mark_as_broken_with_OCa?= =?utf-8?q?ml_=E2=89=A5_5.5?=
-Date: Thu, 25 Jun 2026 06:23:52 +0000
-Message-ID: <535150.patch.463b1ae1c65e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_6/9]_frama-c:_mark_as_broken_with_OCaml_=E2=89=A5_5.5?=
+Date: Thu, 25 Jun 2026 06:23:53 +0000
+Message-ID: <535150.patch.9fc943134748@nixpkgs.nixlore.dev>
 In-Reply-To: <535150@nixpkgs.nixlore.dev>
 References: <535150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535150/commits/463b1ae1c65ee7436eee40f4bfdd69b1d34bca21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535150/commits/9fc9431347481b81764e019d6ab4b93130a17c76
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppx_import/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/fr/frama-c/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
-index fdd59a094f5e..185154a4ec7b 100644
---- a/pkgs/development/ocaml-modules/ppx_import/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_import/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchurl,
-+  ocaml,
-   buildDunePackage,
-   ounit,
-   ppx_deriving,
-@@ -53,5 +54,6 @@ buildDunePackage {
-     description = "Syntax extension for importing declarations from interface files";
-     license = lib.licenses.mit;
-     homepage = "https://github.com/ocaml-ppx/ppx_import";
-+    broken = lib.versionAtLeast ocaml.version "5.5";
+diff --git a/pkgs/by-name/fr/frama-c/package.nix b/pkgs/by-name/fr/frama-c/package.nix
+index bb9229a8803a..e5e751dbe005 100644
+--- a/pkgs/by-name/fr/frama-c/package.nix
++++ b/pkgs/by-name/fr/frama-c/package.nix
+@@ -134,6 +134,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     platforms = lib.platforms.unix;
+     mainProgram = "frama-c";
+-    broken = !lib.versionAtLeast ocamlPackages.ocaml.version "4.14";
++    broken =
++      !lib.versionAtLeast ocamlPackages.ocaml.version "4.14"
++      || lib.versionAtLeast ocamlPackages.ocaml.version "5.5";
    };
- }
+ })
