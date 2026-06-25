@@ -1,35 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextcloud33: 33.0.5 -> 33.0.6
-Date: Thu, 25 Jun 2026 15:39:52 +0000
-Message-ID: <535312.patch.cb10a073bf79@nixpkgs.nixlore.dev>
-In-Reply-To: <535312@nixpkgs.nixlore.dev>
-References: <535312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.13.13 -> 1.14.0-alpha.34
+Date: Thu, 25 Jun 2026 15:40:28 +0000
+Message-ID: <535216.c4801237479@nixpkgs.nixlore.dev>
+In-Reply-To: <535216@nixpkgs.nixlore.dev>
+References: <535216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535312/commits/cb10a073bf791f2f1efc6317b3f09a823e76fb0e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535216#issuecomment-4801237479
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/nextcloud/server/releases/tag/v33.0.6
-(cherry picked from commit bfe759a7596b93a5fde94a197dcf190b08c49334)
----
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi @Prince213 , thanks!
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 115a8b9ea266..392485f78891 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -59,8 +59,8 @@ in
-   };
- 
-   nextcloud33 = generic {
--    version = "33.0.5";
--    hash = "sha256-7Ua5HY2k4fAjTQGIslvulEj6LzAYh+WygBPmtUfW3Mo=";
-+    version = "33.0.6";
-+    hash = "sha256-eRghpVAplE3gQxnPyvysSujn71a0zR78JjG/MLedFt4=";
-     packages = nextcloud33Packages;
-   };
- 
+I checked V2rayN and Throne, and you’re right—they’re using stable sing-box releases, not alpha pre-release versions. So this wasn’t really widely accepted by the sing-box community.
+
+For Xray, though, V2rayN and V2rayNG are using pre-release versions, while Throne is not—so I think it makes more sense to request this for Xray, not sing-box.
