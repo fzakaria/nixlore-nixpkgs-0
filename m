@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform: Improve Cargo.lock mismatch error message
-Date: Thu, 25 Jun 2026 13:51:19 +0000
-Message-ID: <531979.c4800055230@nixpkgs.nixlore.dev>
-In-Reply-To: <531979@nixpkgs.nixlore.dev>
-References: <531979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.36.1 -> 3.36.3
+Date: Thu, 25 Jun 2026 16:07:11 +0000
+Message-ID: <531878.c4801611224@nixpkgs.nixlore.dev>
+In-Reply-To: <531878@nixpkgs.nixlore.dev>
+References: <531878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531979#issuecomment-4800055230
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531878#issuecomment-4801611224
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/why-is-this-pr-ci-failing/78551/1
+tested and approved !
+@NixOS/nixpkgs-merge-bot merge
