@@ -1,63 +1,47 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.fuzzywuzzy: migrate to pyproject, enable __structuredAttrs, use finalAttrs, enable tests
-Date: Thu, 25 Jun 2026 11:48:14 +0000
-Message-ID: <535254.c4798876385@nixpkgs.nixlore.dev>
-In-Reply-To: <535254@nixpkgs.nixlore.dev>
-References: <535254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nomadnet: 1.2.0 -> 1.2.6
+Date: Thu, 25 Jun 2026 11:49:35 +0000
+Message-ID: <535257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535254#issuecomment-4798876385
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535257
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 535254`
-Commit: [`0149e7ce8bb9c0a80d608f5e738a00db34f79192`](https://github.com/NixOS/nixpkgs/commit/0149e7ce8bb9c0a80d608f5e738a00db34f79192) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0149e7ce8bb9c0a80d608f5e738a00db34f79192..pull/535254/head))
-Merge: [`2ecaaec94ec5cafaa9732f24d524df226eb9801d`](https://github.com/NixOS/nixpkgs/commit/2ecaaec94ec5cafaa9732f24d524df226eb9801d)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/28167106126/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- eyewitness
-- gnome-pass-search-provider
-- minimax-mcp
-- python313Packages.fuzzywuzzy
-- python313Packages.videocr
-- python314Packages.fuzzywuzzy
-- python314Packages.videocr
-- streamcontroller
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- eyewitness
-- gnome-pass-search-provider
-- minimax-mcp
-- python313Packages.fuzzywuzzy
-- python313Packages.videocr
-- python314Packages.fuzzywuzzy
-- python314Packages.videocr
-- streamcontroller
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- eyewitness
-- minimax-mcp
-- python313Packages.fuzzywuzzy
-- python313Packages.videocr
-- python314Packages.fuzzywuzzy
-- python314Packages.videocr
+GitHub: https://github.com/NixOS/nixpkgs/pull/535257
+base-commit: b14a5d3de3569f9c8050e25386bf2b2c844ff069
