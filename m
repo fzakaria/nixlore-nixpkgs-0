@@ -1,15 +1,15 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mfcl2690dwlpr: init at 4.0.0-1
-Date: Thu, 25 Jun 2026 05:25:43 +0000
-Message-ID: <529049.c4796156039@nixpkgs.nixlore.dev>
-In-Reply-To: <529049@nixpkgs.nixlore.dev>
-References: <529049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inventree: 1.3.0 -> 1.3.3
+Date: Thu, 25 Jun 2026 10:43:44 +0000
+Message-ID: <528994.c4798375065@nixpkgs.nixlore.dev>
+In-Reply-To: <528994@nixpkgs.nixlore.dev>
+References: <528994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529049#issuecomment-4796156039
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528994#issuecomment-4798375065
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All changes have been implemented and review has run against it. Thank you Sandro for the time
+Created Backport-PR #535236 . Removing [8.has: failed backport](https://github.com/NixOS/nixpkgs/issues?q=state%3Aopen%20label%3A%228.has%3A%20failed%20backport%22)
