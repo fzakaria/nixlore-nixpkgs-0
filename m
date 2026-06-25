@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylru: 1.2.1 -> 1.2.2
-Date: Thu, 25 Jun 2026 00:52:44 +0000
-Message-ID: <502857.closed.1782348764@nixpkgs.nixlore.dev>
-In-Reply-To: <502857@nixpkgs.nixlore.dev>
-References: <502857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
+Date: Thu, 25 Jun 2026 09:17:05 +0000
+Message-ID: <502829.merged.1782379025@nixpkgs.nixlore.dev>
+In-Reply-To: <502829@nixpkgs.nixlore.dev>
+References: <502829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502857
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502829
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dc1cb276f504f681859019f13c68f3517443d91d.
