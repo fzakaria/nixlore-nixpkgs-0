@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
-Date: Thu, 25 Jun 2026 20:02:48 +0000
-Message-ID: <535377.merged.1782417768@nixpkgs.nixlore.dev>
-In-Reply-To: <535377@nixpkgs.nixlore.dev>
-References: <535377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Thu, 25 Jun 2026 20:03:46 +0000
+Message-ID: <535381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535377
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535381
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07a2a7f0168c19ad10141b9c97a636fd3a2f868a.
+Bot-based backport to `release-25.11`, triggered by a label in #535377.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535381
+base-commit: 85d006143853bdb5aa0131a910834efe2cde634e
