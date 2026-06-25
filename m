@@ -1,15 +1,17 @@
-From: "ZZBaron" <ZZBaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jchempaint: 3.4-SNAPSHOT-2025-10-15 -> 3.4-SNAPSHOT-2026-04-24
-Date: Thu, 25 Jun 2026 22:11:41 +0000
-Message-ID: <534230.c4804597039@nixpkgs.nixlore.dev>
-In-Reply-To: <534230@nixpkgs.nixlore.dev>
-References: <534230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_8: 8.1.1 -> 8.1.2
+Date: Thu, 25 Jun 2026 23:03:42 +0000
+Message-ID: <534374.c4804922759@nixpkgs.nixlore.dev>
+In-Reply-To: <534374@nixpkgs.nixlore.dev>
+References: <534374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534230#issuecomment-4804597039
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#issuecomment-4804922759
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deprecates https://github.com/NixOS/nixpkgs/pull/497327
+> `radarr` and `sonarr` depend on ffmpeg 5.1.4
+
+https://github.com/NixOS/nixpkgs/pull/535419
