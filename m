@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mumble, murmur, mumble_overlay: migrate to pkgs/by-name
-Date: Thu, 25 Jun 2026 16:53:53 +0000
-Message-ID: <530537.rc3476146283@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 17:06:28 +0000
+Message-ID: <530537.rc3476223971@nixpkgs.nixlore.dev>
 In-Reply-To: <530537.rc3476131211@nixpkgs.nixlore.dev>
 References: <530537@nixpkgs.nixlore.dev> <530537.rc3476131211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#discussion_r3476146283
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530537#discussion_r3476223971
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,6 @@ Content-Transfer-Encoding: 8bit
 > +- The `mumble` and `murmur` packages no longer read the `config.mumble.jackSupport`, `config.mumble.speechdSupport` and `config.murmur.iceSupport` Nixpkgs configuration options.
 > +  Configure these feature flags through `.override` instead, for example `mumble.override { jackSupport = true; }` or `murmur.override { iceSupport = false; }`.
 
-I don't see any options being removed from `pkgs/config` in this diff; were they relying on `freeformType`?
+> I don't see any options being removed from `pkgs/config` in this diff; were they relying on `freeformType`?
+
+Yes
