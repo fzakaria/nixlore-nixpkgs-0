@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 1.70.0 -> 1.71.0
-Date: Thu, 25 Jun 2026 18:07:18 +0000
-Message-ID: <535343.patch.5863b9f515d6@nixpkgs.nixlore.dev>
-In-Reply-To: <535343@nixpkgs.nixlore.dev>
-References: <535343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kluctl: 2.27.0 -> 2.28.2
+Date: Thu, 25 Jun 2026 18:07:22 +0000
+Message-ID: <535289.r4573683810@nixpkgs.nixlore.dev>
+In-Reply-To: <535289@nixpkgs.nixlore.dev>
+References: <535289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535343/commits/5863b9f515d6d75ec758d13a0f83b280244d6bbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535289#pullrequestreview-4573683810
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buf/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bu/buf/package.nix b/pkgs/by-name/bu/buf/package.nix
-index 9cf5f276fa98..7a67796b2288 100644
---- a/pkgs/by-name/bu/buf/package.nix
-+++ b/pkgs/by-name/bu/buf/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buf";
--  version = "1.70.0";
-+  version = "1.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "buf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-C06/5a4icjgI35ADQKvlZ6JmCCyW/9e0aF9VIpLCqn0=";
-+    hash = "sha256-GrGtJzZoyyEoIyqc8iItH7/LhXNEuTKbDl+gdB/5bHw=";
-   };
- 
--  vendorHash = "sha256-Vveg7rBno66IPinVs9RJtzVJdtAJE55QZfWA3WIXGDQ=";
-+  vendorHash = "sha256-8FJtJ/mHldia6t5yIPUfCvOlsKJSzT/vVcF+WxRO1Mo=";
- 
-   patches = [
-     # Skip a test that requires networking to be available to work.
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
