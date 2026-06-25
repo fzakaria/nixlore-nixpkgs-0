@@ -1,12 +1,12 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Thu, 25 Jun 2026 10:55:14 +0000
-Message-ID: <527621.rc3473826791@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jun 2026 10:55:42 +0000
+Message-ID: <527621.rc3473829250@nixpkgs.nixlore.dev>
 In-Reply-To: <527621@nixpkgs.nixlore.dev>
 References: <527621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3473826791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621#discussion_r3473829250
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/matrix/matrix-authentication-service-upstream.nix b/nixos/tests/matrix/matrix-authentication-service-upstream.nix
 > @@ -0,0 +1,445 @@
 > [...]
-> +    def fetch(url, *opts):
-> +        """GET/POST `url` (with cookies) and return the response body."""
-> +        return dex1.succeed(f"curl -s {COOKIES} {' '.join(opts)} '{url.strip()}'")
 > +
+> +        # To login with Upstream (Dex) the page returns a clickable link; we hardcode
+> +        # it here since we already know its shape.
+> +        upstream_url = f"https://${masDomain}:8080/upstream/authorize/${masULID}?id={client_id}&kind=continue_authorization_grant"
+> +        mock_login_url = follow(follow(upstream_url))
 > +
-> +    def extract_csrf(html):
-> +        match = re.search(r'name="csrf" value="([^"]+)"', html)
-> +        assert match is not None, f"unable to find csrf token in {html}"
+> +        mock_body = fetch(mock_login_url)
+> +        _match = re.search(r'state=([^"&]+)">', mock_body)
 
-I'd prefer to use unittest assertions (`t.assertEqual` et al.), then we get diffs by default.
+Doesn't this depend on `state` being the last attribute in the DOM node?
