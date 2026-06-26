@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-aws: 1.6.0 -> 1.6.1
-Date: Fri, 26 Jun 2026 15:16:10 +0000
-Message-ID: <535703.patch.41ba770a2333@nixpkgs.nixlore.dev>
-In-Reply-To: <535703@nixpkgs.nixlore.dev>
-References: <535703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretspec: 0.12.0 -> 0.12.2
+Date: Fri, 26 Jun 2026 15:16:12 +0000
+Message-ID: <535704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535703/commits/41ba770a23333f69d95d8c0446503d2d135b3325
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535704
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-aws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumps secretspec from 0.12.0 to 0.12.2.
 
-diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-index bbbc3ae4decc..ea7b7541b8d7 100644
---- a/pkgs/development/python-modules/langchain-aws/default.nix
-+++ b/pkgs/development/python-modules/langchain-aws/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-aws";
--  version = "1.6.0";
-+  version = "1.6.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "langchain-ai";
-     repo = "langchain-aws";
-     tag = "langchain-aws==${finalAttrs.version}";
--    hash = "sha256-EZNzP4myJTwkdyAHcUS2RCGPtaUlzt3bgZ4Qsw2RgBs=";
-+    hash = "sha256-gvp4iS5cU7QhFNpHuS+ytxGVh+vWSlcS4cPV9O6c+tw=";
-   };
- 
-   postPatch = ''
+Changelog: https://github.com/cachix/secretspec/releases/tag/v0.12.2
+
+0.12.1 fixes a bug between secretspec and proton-pass-cli >= 2.0.3 which made the proton-pass provider unusable.
+
+Resolves #535495
+
+### Things done
+
+- Built on `x86_64-linux`
+- Ran the resulting binary: `secretspec 0.12.2`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535704
+base-commit: cdee966b5fdf9aa6ae21194e1ab105ae33a03df9
