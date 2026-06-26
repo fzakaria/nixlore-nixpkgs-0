@@ -1,60 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.banks: 2.4.3 -> 2.4.4
-Date: Fri, 26 Jun 2026 20:59:43 +0000
-Message-ID: <535800.c4813401726@nixpkgs.nixlore.dev>
-In-Reply-To: <535800@nixpkgs.nixlore.dev>
-References: <535800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pince: 0.4.5 -> 0.10.2
+Date: Fri, 26 Jun 2026 20:59:52 +0000
+Message-ID: <535812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535800#issuecomment-4813401726
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535812
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 535800`
-Commit: `08b369df1c3a2e9ec8a466d8c802858e871b92c0`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 34 packages built:
-
-- aider-chat-full
-- aider-chat-with-help
-- newelle
-- python313Packages.banks
-- python313Packages.llama-cloud
-- python313Packages.llama-index
-- python313Packages.llama-index-cli
-- python313Packages.llama-index-core
-- python313Packages.llama-index-embeddings-google-genai
-- python313Packages.llama-index-embeddings-huggingface
-- python313Packages.llama-index-embeddings-ollama
-- python313Packages.llama-index-embeddings-openai
-- python313Packages.llama-index-embeddings-openai-like
-- python313Packages.llama-index-graph-stores-neo4j
-- python313Packages.llama-index-graph-stores-neptune
-- python313Packages.llama-index-legacy
-- python313Packages.llama-index-llms-ollama
-- python313Packages.llama-index-llms-openai
-- python313Packages.llama-index-llms-openai-like
-- python313Packages.llama-index-node-parser-docling
-- python313Packages.llama-index-readers-database
-- python313Packages.llama-index-readers-file
-- python313Packages.llama-index-readers-json
-- python313Packages.llama-index-readers-s3
-- python313Packages.llama-index-readers-twitter
-- python313Packages.llama-index-readers-txtai
-- python313Packages.llama-index-readers-weather
-- python313Packages.llama-index-vector-stores-chroma
-- python313Packages.llama-index-vector-stores-faiss
-- python313Packages.llama-index-vector-stores-google
-- python313Packages.llama-index-vector-stores-milvus
-- python313Packages.llama-index-vector-stores-postgres
-- python313Packages.llama-index-vector-stores-qdrant
-- python314Packages.banks
+GitHub: https://github.com/NixOS/nixpkgs/pull/535812
+base-commit: b01742239786a125cf69168df4b590c0bb0fef5c
