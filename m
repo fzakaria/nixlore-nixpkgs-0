@@ -1,15 +1,15 @@
-From: "Red-M" <Red-M@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: compatibility tools missing fonts - displays missing character squares
-Date: Thu, 25 Jun 2026 23:42:09 +0000
-Message-ID: <527373.c4805102559@nixpkgs.nixlore.dev>
-In-Reply-To: <527373@nixpkgs.nixlore.dev>
-References: <527373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_26: 1.26.3 -> 1.26.4
+Date: Fri, 26 Jun 2026 06:07:25 +0000
+Message-ID: <527289.c4806826532@nixpkgs.nixlore.dev>
+In-Reply-To: <527289@nixpkgs.nixlore.dev>
+References: <527289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527373#issuecomment-4805102559
-X-GitHub-Login: Red-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527289#issuecomment-4806826532
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That also fixed my steamtinkerlaunch.
+This was merged 3+ weeks ago and still isn't available in unstable but in 26.05 🤔 How can that be?
