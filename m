@@ -1,274 +1,102 @@
-From: =?utf-8?q?B=C5=82a=C5=BCej_Sowa?= <bsowa123@gmail.com>
+From: "moy" <moy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccstudio: init at 21.0.0.00014
-Date: Fri, 26 Jun 2026 11:43:04 +0000
-Message-ID: <535605.patch.e1fca0f00835@nixpkgs.nixlore.dev>
-In-Reply-To: <535605@nixpkgs.nixlore.dev>
-References: <535605@nixpkgs.nixlore.dev>
+Subject: gccgo: fails to build in 26.05
+Date: Fri, 26 Jun 2026 11:45:51 +0000
+Message-ID: <535606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535605/commits/e1fca0f00835a225111407ae31cc426634b5cae7
-X-GitHub-Login: bjsowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535606
+X-GitHub-Login: moy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Opus 4.6
----
- pkgs/by-name/cc/ccstudio/package.nix | 248 +++++++++++++++++++++++++++
- 1 file changed, 248 insertions(+)
- create mode 100644 pkgs/by-name/cc/ccstudio/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cc/ccstudio/package.nix b/pkgs/by-name/cc/ccstudio/package.nix
-new file mode 100644
-index 000000000000..9c18b1dfe8b7
---- /dev/null
-+++ b/pkgs/by-name/cc/ccstudio/package.nix
-@@ -0,0 +1,248 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  buildFHSEnv,
-+  makeDesktopItem,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  stdenvNoCC,
-+  imagemagick,
-+  # buildInputs
-+  alsa-lib,
-+  at-spi2-atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-+  fakeroot,
-+  freetype,
-+  glib,
-+  gtk3,
-+  libusb-compat-0_1,
-+  libx11,
-+  libxcb,
-+  libxcomposite,
-+  libxdamage,
-+  libxext,
-+  libxfixes,
-+  libxkbcommon,
-+  libxrandr,
-+  libxtst,
-+  mesa,
-+  nspr,
-+  nss,
-+  pango,
-+  systemd,
-+  # FHS runtime deps (dlopen'd)
-+  libGL,
-+  libxkbfile,
-+  # parameters
-+  enabled-components ? [
-+    "PF_AM13X"
-+    "PF_ARM_MPU"
-+    "PF_AUTO"
-+    "PF_C28"
-+    "PF_C6000SC"
-+    "PF_DIGITAL_POWER"
-+    "PF_HERCULES"
-+    "PF_MMWAVE"
-+    "PF_MSP430"
-+    "PF_MSP432"
-+    "PF_MSPM0"
-+    "PF_MSPM33"
-+    "PF_OMAPL"
-+    "PF_PGA"
-+    "PF_SITARA_MCU"
-+    "PF_TM4C"
-+    "PF_WCONN"
-+  ],
-+}:
-+
-+let
-+  # Minimal FHS environment for the installer.
-+  # The .run binary and its sub-installers (extracted at runtime) are native
-+  # ELFs expecting /lib64/ld-linux-x86-64.so.2. We can't patchelf the
-+  # sub-installers since they don't exist until the main installer runs.
-+  # buildFHSEnv provides the dynamic linker even with an empty targetPkgs.
-+  #
-+  # extraBwrapArgs:
-+  #   --proc /proc: installer reads /proc/self for path resolution
-+  #   --bind .../etc/udev/rules.d: Blackhawk post-install copies udev rules here
-+  fhsInstallerEnv = buildFHSEnv {
-+    name = "ccs-installer-env";
-+    targetPkgs = _: [ ];
-+    runScript = "bash";
-+    extraPreBwrapCmds = ''
-+      mkdir -p /tmp/fake-udev-rules
-+    '';
-+    extraBwrapArgs = [
-+      "--proc /proc"
-+      "--bind /tmp/fake-udev-rules /etc/udev/rules.d"
-+    ];
-+  };
-+
-+  package = stdenvNoCC.mkDerivation rec {
-+    pname = "ccstudio";
-+    version-short = "21.0.0";
-+    version = "${version-short}.00014";
-+
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    src = fetchzip {
-+      url = "https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-J1VdearkvK/${version-short}/CCS_${version}_linux.zip";
-+      sha256 = "sha256-0qkXYkm9NH9XscarNzr01XVnin/+nezIe0lxsgO1rWc=";
-+    };
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+      fakeroot
-+      imagemagick
-+      makeWrapper
-+    ];
-+
-+    buildInputs = [
-+      alsa-lib
-+      at-spi2-atk
-+      cairo
-+      cups
-+      dbus
-+      expat
-+      freetype
-+      glib
-+      gtk3
-+      libusb-compat-0_1 # provides libusb-0.1.so.4 needed by sd560v2u and mspdebug
-+      libx11
-+      libxcb
-+      libxcomposite
-+      libxdamage
-+      libxext
-+      libxfixes
-+      libxkbcommon
-+      libxrandr
-+      libxtst
-+      mesa # provides libgbm.so.1
-+      nspr
-+      nss
-+      pango
-+      stdenv.cc.cc.lib
-+      systemd
-+    ];
-+
-+    desktopItem = makeDesktopItem {
-+      name = "ccstudio";
-+      exec = "ccstudio";
-+      icon = "ccstudio";
-+      desktopName = "Code Composer Studio 21";
-+      comment = "TI Code Composer Studio IDE for embedded development";
-+      categories = [
-+        "Development"
-+        "IDE"
-+      ];
-+      terminal = false;
-+      startupWMClass = "ccstudio";
-+    };
-+
-+    # musl prebuilds: serialport/usb ship both glibc and musl .node files;
-+    # we only use glibc, so musl deps are unsatisfiable and safe to ignore.
-+    # libpython3.9: FlashPythonSubprocess is linked against python 3.9
-+    # specifically (versioned soname); it won't work without that exact
-+    # version. This is an optional scripting tool most users don't need.
-+    autoPatchelfIgnoreMissingDeps = [
-+      "libc.musl-x86_64.so.1"
-+      "libpython3.9.so.1.0"
-+    ];
-+
-+    # Run the installer and patch the result.
-+    # The .zip contains a proprietary InstallBuilder .run binary and .pak
-+    # component files (not standard archives), so they must be unpacked by
-+    # the installer itself.
-+    #
-+    # Key workarounds:
-+    #   - fakeroot: makes the Blackhawk emupack post-install believe it runs as
-+    #     root (it aborts otherwise)
-+    #   - Fake `service`: the Blackhawk post-install tries to restart some
-+    #     services, so we no-op it
-+    buildPhase = ''
-+      export TMPDIR=$(mktemp -d)
-+
-+      mkdir -p $TMPDIR/fakebin
-+      printf '#!/bin/bash\nexit 0\n' > $TMPDIR/fakebin/service
-+      chmod +x $TMPDIR/fakebin/service
-+
-+      ${fhsInstallerEnv}/bin/ccs-installer-env -c "
-+        export PATH=$TMPDIR/fakebin:\$PATH
-+
-+        cd $PWD
-+        fakeroot ./ccs_setup_${version}.run \
-+          --mode unattended \
-+          --prefix $out/opt/ccstudio \
-+          --debuglevel 4 \
-+          --debugtrace $TMPDIR/ccs_install_debug.log \
-+          --enable-components ${lib.concatStringsSep "," enabled-components}
-+      "
-+
-+      mkdir -p $out/bin
-+
-+      ccs_bin=$out/opt/ccstudio/ccs/theia/ccstudio
-+
-+      # The debug server dlopen's sibling .so files (libxdsboard, libprsc,
-+      # libcmapi) at runtime. autoPatchelfHook rewrites RPATH to only Nix
-+      # store deps, so we need to restore the internal CCS library paths.
-+      makeWrapper "$ccs_bin" $out/bin/ccstudio \
-+        --prefix LD_LIBRARY_PATH : "$out/opt/ccstudio/ccs/ccs_base/common/uscif" \
-+        --prefix LD_LIBRARY_PATH : "$out/opt/ccstudio/ccs/ccs_base/common/bin" \
-+        --prefix LD_LIBRARY_PATH : "$out/opt/ccstudio/ccs/ccs_base/emulation/drivers" \
-+        --prefix LD_LIBRARY_PATH : "$out/opt/ccstudio/ccs/ccs_base/DebugServer/bin"
-+
-+      # Desktop entry
-+      mkdir -p $out/share/applications
-+      cp ${desktopItem}/share/applications/* $out/share/applications/
-+
-+      # Icons
-+      for size in 16 24 32 48 64 128 256; do
-+        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+        magick $out/opt/ccstudio/ccs/doc/ccs.png \
-+          -resize "$size"x"$size" \
-+          $out/share/icons/hicolor/"$size"x"$size"/apps/ccstudio.png
-+      done
-+    '';
-+
-+    meta = with lib; {
-+      description = "TI Code Composer Studio IDE for embedded development";
-+      longDescription = ''
-+        CCStudio™ IDE is part of TI's extensive CCStudio™ development ecosystem
-+        and is an integrated development environment for TI's microcontrollers,
-+        processors, wireless connectivity devices, and radar sensors.
-+      '';
-+      homepage = "https://www.ti.com/tool/CCSTUDIO";
-+      license = licenses.unfree;
-+      platforms = [ "x86_64-linux" ];
-+      maintainers = with lib.maintainers; [ bjsowa ];
-+    };
-+  };
-+
-+  # Runtime FHS wrapper.
-+  # autoPatchelfHook resolves most library deps via RPATH, but some libraries are
-+  # dlopen'd at runtime from system paths.
-+in
-+(buildFHSEnv {
-+  inherit (package) pname version meta;
-+
-+  runScript = "${package}/bin/ccstudio";
-+  extraInstallCommands = ''
-+    mkdir -p $out/share
-+    ln -sf ${package}/share/applications $out/share/applications
-+    ln -sf ${package}/share/icons $out/share/icons
-+  '';
-+  targetPkgs = _: [
-+    # dlopen'd at runtime
-+    libGL
-+    libxkbfile
-+  ];
-+}).overrideAttrs
-+  (_: {
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+  })
+- Stable (26.05)
+
+### Describe the bug
+
+Package gccgo doesn't build in current stable (it used to in the previous release).
+
+### Steps to reproduce
+
+Just try to instantiate the package:
+```
+$ nix-shell -p gccgo |& tee /tmp/nix-shell-gccgo.txt
+```
+The build fails. Full output attached: [nix-shell-gccgo.txt](https://github.com/user-attachments/files/29379528/nix-shell-gccgo.txt)
+
+Ideally the package should be fixed. Otherwise, perhaps the package should just be removed (doesn't build + no maintainer ...).
+
+### Expected behaviour
+
+It should build :-)
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+The end of the output is:
+
+       > make[4]: Entering directory '/build/build/x86_64-unknown-linux-gnu/libsanitizer'
+       > true "AR_FLAGS=rc" "CC_FOR_BUILD=gcc" "CFLAGS=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "CXXFLAGS=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "CFLAGS_FOR_BUILD=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed  -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "CFLAGS_FOR_TARGET=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "INSTALL=/nix/store/9s1f2d6d99gq1f142pi6xam51h0q1z4b-coreutils-static-9.10/bin/install -c" "INSTALL_DATA=/nix/store/9s1f2d6d99gq1f142pi6xam51h0q1z4b-coreutils-static-9.10/bin/install -c -m 644" "INSTALL_PROGRAM=/nix/store/9s1f2d6d99gq1f142pi6xam51h0q1z4b-coreutils-static-9.10/bin/install -c" "INSTALL_SCRIPT=/nix/store/9s1f2d6d99gq1f142pi6xam51h0q1z4b-coreutils-static-9.10/bin/install -c" "JC1FLAGS=" "LDFLAGS=-Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "LIBCFLAGS=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "LIBCFLAGS_FOR_TARGET=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "MAKE=make" "MAKEINFO=/build/gcc-15.2.0/missing makeinfo --split-size=5000000 --split-size=5000000   " "PICFLAG=" "PICFLAG_FOR_TARGET=" "SHELL=/nix/store/pzpmwj3agpmlkjfq0g62r2zxa7qysdya-bash-static-5.3/bin/bash" "RUNTESTFLAGS=" "exec_prefix=/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0" "infodir=/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/share/info" "libdir=/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib" "prefix=/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0" "includedir=/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/include" "AR=ar " "AS=/build/build/./gcc/as" "LD=/build/build/./gcc/collect-ld" "LIBCFLAGS=-O2 -I/nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -B/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ -idirafter /nix/store/q5wv2ldpcv5w8yb2wmsngsygvlxb73fk-glibc-2.42-67-dev/include -idirafter /nix/store/75jkvshvw6nbadwggndhkjmqqdfh6zv9-xgcc-15.2.0/lib/gcc/x86_64-unknown-linux-gnu/15.2.0/include-fixed -Wl,-rpath,/nix/store/ih0hrfkxjzxmfhy700cpzk8kgcd3h8ia-gccgo-15.2.0/lib -Wl,-L/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-rpath -Wl,/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib -Wl,-dynamic-linker=/nix/store/8kvxvr3pmsypxiypq4g8zy13glnfr7nx-glibc-2.42-67/lib/ld-linux-x86-64.so.2" "NM=/build/build/./gcc/nm" "PICFLAG=" "RANLIB=ranlib " "DESTDIR=" DO=all multi-do # make
+       > make[4]: Leaving directory '/build/build/x86_64-unknown-linux-gnu/libsanitizer'
+       > make[3]: Leaving directory '/build/build/x86_64-unknown-linux-gnu/libsanitizer'
+       > make[2]: Leaving directory '/build/build/x86_64-unknown-linux-gnu/libsanitizer'
+       > make[1]: Leaving directory '/build/build'
+       > make: *** [Makefile:1104: all] Error 2
+       For full logs, run:
+         nix log /nix/store/irmq3bvsqlj09cv7sn8sv8yvwp3f9zq4-gccgo-15.2.0.drv
+error: Cannot build '/nix/store/ii80f4f53p2h0yfdyr9v44ydv9sk1d6z-gccgo-wrapper-15.2.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/a6kj3izgkgrdg99nxvb5samnypd0aka6-gccgo-wrapper-15.2.0-man
+         /nix/store/crvwmr9kkx51pbijzabqvi6chkyvws49-gccgo-wrapper-15.2.0-info
+         /nix/store/p8cdsxqhss9184ah4v8gfwfsxx8n4690-gccgo-wrapper-15.2.0
+error: Build failed due to failed dependency
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.35, NixOS, 26.05 (Yarara), 26.05.3123.667d5cf1c595`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos-26.05"`
+ - nixpkgs: `/nix/store/kyxkqg6wydr9c3g87503spqa1mbr7q70-nixos-26.05/nixos`
+
+
+
+### Notify maintainers
+
+No maintainer according to search.nixos.org
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535606
