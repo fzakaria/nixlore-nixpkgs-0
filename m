@@ -1,15 +1,19 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "brainrake" <brainrake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.hydro: add HigherOrderLogic as maintainer; add update script
-Date: Thu, 25 Jun 2026 21:24:20 +0000
-Message-ID: <514271.merged.1782422660@nixpkgs.nixlore.dev>
-In-Reply-To: <514271@nixpkgs.nixlore.dev>
-References: <514271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.188.1 -> 2.189.0
+Date: Fri, 26 Jun 2026 16:03:51 +0000
+Message-ID: <514452.r4580889326@nixpkgs.nixlore.dev>
+In-Reply-To: <514452@nixpkgs.nixlore.dev>
+References: <514452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514271
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514452#pullrequestreview-4580889326
+X-GitHub-Login: brainrake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e390bfda1cace239a5b1b6558d5a1426d35fda57.
+Approved.
+
+LGTM
+
+Reviewed-by: brainrake <brainrake@users.noreply.github.com>
