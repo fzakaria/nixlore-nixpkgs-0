@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ku: 0.7.0 -> 0.7.1
-Date: Fri, 26 Jun 2026 16:05:57 +0000
-Message-ID: <535712.c4811272432@nixpkgs.nixlore.dev>
-In-Reply-To: <535712@nixpkgs.nixlore.dev>
-References: <535712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: add some generalization options
+Date: Fri, 26 Jun 2026 16:06:54 +0000
+Message-ID: <535695.c4811279289@nixpkgs.nixlore.dev>
+In-Reply-To: <535695@nixpkgs.nixlore.dev>
+References: <535695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535712#issuecomment-4811272432
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#issuecomment-4811279289
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevinpita wants to merge this PR.
+i'm maybe feeling unsure about this having notion on distinct service managers, as i'm inclined to consider this as the territory of the consuming environment. if not, i wonder to what extent we might see other stuff creep in that's mostly useful to a single consuming environment. to maybe phrase it differently: would one applications really support notifications by one service manager yet not by another?
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kevinpita is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kevinpita is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+edit: on jitsi i now received explanation on services not necessarily supporting specific notification protocols, so now this makes sense to me
