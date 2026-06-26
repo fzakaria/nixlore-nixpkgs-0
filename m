@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.83.2 -> 1.83.6
-Date: Fri, 26 Jun 2026 12:10:57 +0000
-Message-ID: <535610.merged.1782475857@nixpkgs.nixlore.dev>
-In-Reply-To: <535610@nixpkgs.nixlore.dev>
-References: <535610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] servarr-ffmpeg: 5.1.4 -> 5.1.10
+Date: Fri, 26 Jun 2026 12:12:25 +0000
+Message-ID: <535617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535610
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f493f07ee021d998aeffedcc59a99e97eb0489d0.
+Bot-based backport to `release-26.05`, triggered by a label in #535419.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535617
+base-commit: a18e15dfa2cf6a9150b1c0978ac706d47b31a512
