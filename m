@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] ffmpeg_8: 8.1.1 -> 8.1.2
-Date: Fri, 26 Jun 2026 12:03:02 +0000
-Message-ID: <534409.c4809394642@nixpkgs.nixlore.dev>
-In-Reply-To: <534409@nixpkgs.nixlore.dev>
-References: <534409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ffmpeg_7: 7.1.4 -> 7.1.5
+Date: Fri, 26 Jun 2026 12:03:49 +0000
+Message-ID: <534400.merged.1782475429@nixpkgs.nixlore.dev>
+In-Reply-To: <534400@nixpkgs.nixlore.dev>
+References: <534400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534409#issuecomment-4809394642
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534400
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified to be building on x86_64-linux: `/nix/store/wa2bsr12jirdsmnvynffd7r5z012rviz-ffmpeg-8.1.2-bin`
+Merged into release-26.05 as a18e15dfa2cf6a9150b1c0978ac706d47b31a512.
