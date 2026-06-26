@@ -1,27 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography: disable tests failing with overcommit
-Date: Fri, 26 Jun 2026 21:22:35 +0000
-Message-ID: <535423.rc3484196615@nixpkgs.nixlore.dev>
-In-Reply-To: <535423.rc3484122555@nixpkgs.nixlore.dev>
-References: <535423@nixpkgs.nixlore.dev> <535423.rc3484122555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_16: configure `openssl` installation
+Date: Fri, 26 Jun 2026 21:28:01 +0000
+Message-ID: <535500.merged.1782509281@nixpkgs.nixlore.dev>
+In-Reply-To: <535500@nixpkgs.nixlore.dev>
+References: <535500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535423#discussion_r3484196615
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535500
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -36,6 +37,21 @@ buildPythonPackage rec {
-> [...]
-> +      name = "15097.patch";
-> +      url = "https://github.com/pyca/cryptography/commit/2a3bb695e792ceeb2ee2b09706116343601d232a.patch";
-> +      hash = "sha256-77WvEO/PzL+XrMyqns3nYBKs3j7iciewe7w4lY7DSiw=";
-> +    })
-> +    # Same PR, instead of always disabling this test - probe for enabled overcommit first
-> +    (fetchpatch {
-> +      name = "probe-overcommit.patch";
-> +      url = "https://github.com/pyca/cryptography/commit/459c46badca39ce998fc00da80a848e070acf3c7.patch";
-
-Both were merged
+Merged into master as 7325194bbeda4f42e384687b7f640039581bf39c.
