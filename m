@@ -1,15 +1,15 @@
-From: "sharpchen" <sharpchen@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell-editor-services: 4.6.0 -> 4.7.0
-Date: Fri, 26 Jun 2026 03:53:44 +0000
-Message-ID: <535456.c4806213454@nixpkgs.nixlore.dev>
-In-Reply-To: <535456@nixpkgs.nixlore.dev>
-References: <535456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
+Date: Fri, 26 Jun 2026 03:54:36 +0000
+Message-ID: <535399.c4806217263@nixpkgs.nixlore.dev>
+In-Reply-To: <535399@nixpkgs.nixlore.dev>
+References: <535399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535456#issuecomment-4806213454
-X-GitHub-Login: sharpchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#issuecomment-4806217263
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+All the comments should be handled I supposed, I am sorry for all the trouble!.
