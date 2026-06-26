@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarr: 4.0.17.2952 -> 4.0.18.2971
-Date: Fri, 26 Jun 2026 09:27:51 +0000
-Message-ID: <535560.patch.9b5cdf8321e9@nixpkgs.nixlore.dev>
-In-Reply-To: <535560@nixpkgs.nixlore.dev>
-References: <535560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sonarr: 4.0.17.2952 -> 4.0.18.2971
+Date: Fri, 26 Jun 2026 09:28:21 +0000
+Message-ID: <535561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535560/commits/9b5cdf8321e963f336f38f09f1be7f6585ba5159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535561
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 040ef46d93a9b7731160fafa0c88c05eebf8dbb2)
----
- pkgs/by-name/so/sonarr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535349.
 
-diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
-index c367ecf56c56..a0629eb678da 100644
---- a/pkgs/by-name/so/sonarr/package.nix
-+++ b/pkgs/by-name/so/sonarr/package.nix
-@@ -21,7 +21,7 @@
-   applyPatches,
- }:
- let
--  version = "4.0.17.2952";
-+  version = "4.0.18.2971";
-   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
-   # the already patched lockfile to `fetchYarnDeps`.
-   src = applyPatches {
-@@ -29,7 +29,7 @@ let
-       owner = "Sonarr";
-       repo = "Sonarr";
-       tag = "v${version}";
--      hash = "sha256-nOpCKQqX6lHBcLtIC18CZ0nCrhXTjpEPcO0L2/kcNEo=";
-+      hash = "sha256-83qbbBNk42KjKZNvYaAINoWZa3uEgaV0eveGl9dKTd8=";
-     };
-     postPatch = ''
-       mv src/NuGet.Config NuGet.Config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535561
+base-commit: 138878fa2e5c73a4b68b5ffc49fec26675a672b9
