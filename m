@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freescout: init at 1.8.225
-Date: Fri, 26 Jun 2026 18:56:30 +0000
-Message-ID: <535307.r4581984155@nixpkgs.nixlore.dev>
-In-Reply-To: <535307@nixpkgs.nixlore.dev>
-References: <535307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation.containers: use stable symlink for catatonit init_path
+Date: Fri, 26 Jun 2026 18:56:31 +0000
+Message-ID: <535528.r4581984249@nixpkgs.nixlore.dev>
+In-Reply-To: <535528@nixpkgs.nixlore.dev>
+References: <535528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535307#pullrequestreview-4581984155
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535528#pullrequestreview-4581984249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
