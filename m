@@ -1,17 +1,17 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdup: 1.1.15 -> 1.1.16-unstable-2024-03-05
-Date: Fri, 26 Jun 2026 15:53:45 +0000
-Message-ID: <534126.r4580826586@nixpkgs.nixlore.dev>
-In-Reply-To: <534126@nixpkgs.nixlore.dev>
-References: <534126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civetweb: Add configurable build flags
+Date: Fri, 26 Jun 2026 16:35:25 +0000
+Message-ID: <534548.c4811490440@nixpkgs.nixlore.dev>
+In-Reply-To: <534548@nixpkgs.nixlore.dev>
+References: <534548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#pullrequestreview-4580826586
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534548#issuecomment-4811490440
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: fliiiix <fliiiix@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7138
