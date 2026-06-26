@@ -1,30 +1,24 @@
-From: "Mario" <191101255+wariuccio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castsponsorskip: set meta.mainProgram
-Date: Fri, 26 Jun 2026 15:30:12 +0000
-Message-ID: <535708.patch.9d1cd592dbe3@nixpkgs.nixlore.dev>
-In-Reply-To: <535708@nixpkgs.nixlore.dev>
-References: <535708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] jetbrains.rust-rover: 2026.1.2 -> 2026.1.3
+Date: Fri, 26 Jun 2026 15:35:23 +0000
+Message-ID: <535709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535708/commits/9d1cd592dbe3f8eec7ae16958835fd88b0c9e5af
-X-GitHub-Login: wariuccio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535709
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/castsponsorskip/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #532818.
 
-diff --git a/pkgs/by-name/ca/castsponsorskip/package.nix b/pkgs/by-name/ca/castsponsorskip/package.nix
-index 0635a3dfade5..457c3f36e7d4 100644
---- a/pkgs/by-name/ca/castsponsorskip/package.nix
-+++ b/pkgs/by-name/ca/castsponsorskip/package.nix
-@@ -30,6 +30,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "Skip YouTube sponsorships (and sometimes ads) on all local Google Cast devices";
-     homepage = "https://github.com/gabe565/CastSponsorSkip";
-+    mainProgram = "castsponsorskip";
-     changelog = "https://github.com/gabe565/CastSponsorSkip/releases";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535709
+base-commit: f65360df0582347e332cf4824632ccf68c0181b6
