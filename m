@@ -1,31 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.automower-ble: adjust license
-Date: Fri, 26 Jun 2026 18:25:03 +0000
-Message-ID: <535761.patch.383b0ced6206@nixpkgs.nixlore.dev>
-In-Reply-To: <535761@nixpkgs.nixlore.dev>
-References: <535761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ocamlPackages.batteries: 3.10.0 -> 3.11.0
+Date: Fri, 26 Jun 2026 18:25:39 +0000
+Message-ID: <535762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535761/commits/383b0ced6206789063ab2034f19b03b28b09ae66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535762
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/automower-ble/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535378.
 
-diff --git a/pkgs/development/python-modules/automower-ble/default.nix b/pkgs/development/python-modules/automower-ble/default.nix
-index 27fd0715d505..f8d1609b0bfe 100644
---- a/pkgs/development/python-modules/automower-ble/default.nix
-+++ b/pkgs/development/python-modules/automower-ble/default.nix
-@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Module to connect to Husqvarna Automower Connect";
-     homepage = "https://github.com/alistair23/AutoMower-BLE";
-     changelog = "https://github.com/alistair23/AutoMower-BLE/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.gpl3Only;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ fab ];
-   };
- })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535762
+base-commit: 69491ee2b1e028766bb256a8cb5cc500d2baaf5d
