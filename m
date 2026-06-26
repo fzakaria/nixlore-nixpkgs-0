@@ -1,15 +1,62 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skim: 4.7.0 -> 4.8.0
-Date: Fri, 26 Jun 2026 04:22:24 +0000
-Message-ID: <535299.c4806329344@nixpkgs.nixlore.dev>
-In-Reply-To: <535299@nixpkgs.nixlore.dev>
-References: <535299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: 3.15.4 -> 3.15.5
+Date: Fri, 26 Jun 2026 04:35:39 +0000
+Message-ID: <535470.c4806385935@nixpkgs.nixlore.dev>
+In-Reply-To: <535470@nixpkgs.nixlore.dev>
+References: <535470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535299#issuecomment-4806329344
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535470#issuecomment-4806385935
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/skim-rs/skim/releases/tag/v4.9.0, new release just today.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d350d81`](https://github.com/Defelo/nixpkgs-review-gha/commit/d350d81587dfbf2c1e4fd69082d1da5df105619f))
+
+Command: `nixpkgs-review pr 535470`
+Commit: [`2faacc8a14553383e50c8b0067a654964f4d1331`](https://github.com/NixOS/nixpkgs/commit/2faacc8a14553383e50c8b0067a654964f4d1331) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2faacc8a14553383e50c8b0067a654964f4d1331..pull/535470/head))
+Merge: [`77d80f92ad5a9abeadfbec50ab44d1b2b446efdd`](https://github.com/NixOS/nixpkgs/commit/77d80f92ad5a9abeadfbec50ab44d1b2b446efdd)
+
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/28216251531/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/0467j9gc4k388isanaqzfddsghr8hw8a-ovito-3.15.5
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/ddj8n1g9a5yzzpnycc0pgy40jqr9mdf0-ovito-3.15.5
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ovito
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ovito
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
