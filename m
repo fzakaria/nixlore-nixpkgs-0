@@ -1,15 +1,24 @@
-From: "airRnot1106" <airRnot1106@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensrc: 0.7.2 -> 0.7.3
-Date: Fri, 26 Jun 2026 12:11:42 +0000
-Message-ID: <535436.c4809454122@nixpkgs.nixlore.dev>
-In-Reply-To: <535436@nixpkgs.nixlore.dev>
-References: <535436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] servarr-ffmpeg: 5.1.4 -> 5.1.10
+Date: Fri, 26 Jun 2026 12:11:53 +0000
+Message-ID: <535419.c4809455228@nixpkgs.nixlore.dev>
+In-Reply-To: <535419@nixpkgs.nixlore.dev>
+References: <535419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535436#issuecomment-4809454122
-X-GitHub-Login: airRnot1106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535419#issuecomment-4809455228
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Backport failed for `release-25.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-25.11
+git worktree add -d .worktree/backport-535419-to-release-25.11 origin/release-25.11
+cd .worktree/backport-535419-to-release-25.11
+git switch --create backport-535419-to-release-25.11
+git cherry-pick -x d0c4459538416fdfe49f89fdbb99108477de2571
+```
