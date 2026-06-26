@@ -1,24 +1,27 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
-Date: Fri, 26 Jun 2026 15:30:03 +0000
-Message-ID: <534339.rc3482434055@nixpkgs.nixlore.dev>
-In-Reply-To: <534339.rc3455522525@nixpkgs.nixlore.dev>
-References: <534339@nixpkgs.nixlore.dev> <534339.rc3455522525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdup: 1.1.15 -> 1.1.16-unstable-2024-03-05
+Date: Fri, 26 Jun 2026 15:53:26 +0000
+Message-ID: <534126.rc3482572172@nixpkgs.nixlore.dev>
+In-Reply-To: <534126.rc3479780806@nixpkgs.nixlore.dev>
+References: <534126@nixpkgs.nixlore.dev> <534126.rc3479780806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#discussion_r3482434055
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#discussion_r3482572172
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-> @@ -425,6 +425,36 @@ def auto_patchelf_file(logger: Logger, path: Path, runtime_deps: list[Path], app
->              if "$ORIGIN" in existing_rpath:
->                  rpath.append(Path(existing_rpath))
+> diff --git a/pkgs/by-name/rd/rdup/package.nix b/pkgs/by-name/rd/rdup/package.nix
+> @@ -5,29 +5,38 @@
+> [...]
+> +  pcre2,
+> +  coreutils,
+>  }:
 >  
-> +    if relative_rpaths:
-> +        # Determine the store directory to identify which absolute paths can be made relative.
-> +        # Check NIX_STORE environment variable first, then fall back dynamically to libc_lib's grandparent
+>  stdenv.mkDerivation {
+>    pname = "rdup";
+> -  version = "1.1.15";
+> +  version = "1.1.16-unstable-2024-03-05";
 
-Whoops! Working in the airport on the way back from tacosprint.org
+ahh missed that commit :+1:
