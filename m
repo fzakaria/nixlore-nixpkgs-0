@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: 3.74 -> 3.75
-Date: Fri, 26 Jun 2026 12:04:59 +0000
-Message-ID: <535480.c4809408263@nixpkgs.nixlore.dev>
-In-Reply-To: <535480@nixpkgs.nixlore.dev>
-References: <535480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow: 1.3.0.0 -> 1.3.2
+Date: Fri, 26 Jun 2026 12:06:16 +0000
+Message-ID: <535195.c4809416937@nixpkgs.nixlore.dev>
+In-Reply-To: <535195@nixpkgs.nixlore.dev>
+References: <535195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535480#issuecomment-4809408263
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535195#issuecomment-4809416937
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535480 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }'`
-Commit: `ea8571420208c8cd296440053f88b4bc43ac537d`
+Command: `nixpkgs-review pr 535195`
+Commit: `c4db34a6b56e3f57fd990ba1c1b90fc33bb2769a`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- pykickstart
+- crow
