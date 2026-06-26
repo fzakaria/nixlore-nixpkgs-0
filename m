@@ -1,15 +1,24 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {,ungoogled-}chromium,chromedriver: 149.0.7827.196 -> 149.0.7827.200
-Date: Fri, 26 Jun 2026 21:28:01 +0000
-Message-ID: <535817.merged.1782509281@nixpkgs.nixlore.dev>
-In-Reply-To: <535817@nixpkgs.nixlore.dev>
-References: <535817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-25.11] {,ungoogled-}chromium,chromedriver: 149.0.7827.196 -> 149.0.7827.200
+Date: Fri, 26 Jun 2026 21:29:18 +0000
+Message-ID: <535823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535817
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957b7a2a1fd2d7dbf13b8c11c2cfc0d9c2da921d.
+Bot-based backport to `release-25.11`, triggered by a label in #535817.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535823
+base-commit: 3cac626ec5e3703e835f227687e88aa9e2f25701
