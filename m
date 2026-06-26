@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-smokeping-prober: 0.11.0 -> 0.12.0
-Date: Fri, 26 Jun 2026 19:07:53 +0000
-Message-ID: <535546.merged.1782500873@nixpkgs.nixlore.dev>
-In-Reply-To: <535546@nixpkgs.nixlore.dev>
-References: <535546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_16: configure `openssl` installation
+Date: Fri, 26 Jun 2026 19:09:59 +0000
+Message-ID: <535500.rc3483569646@nixpkgs.nixlore.dev>
+In-Reply-To: <535500.patch.6e2c110f765c@nixpkgs.nixlore.dev>
+References: <535500@nixpkgs.nixlore.dev> <535500.patch.6e2c110f765c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535546
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535500#discussion_r3483569646
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1370a7fcf4ecc0e0f1bee8db612eb41b0322ff26.
+> diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
+> @@ -64,7 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    cargoHash = "sha256-HVS89Wtjb2nIdyygP8bPRbVhyMRnJlZDfoCQqiMdVe0=";
+>  
+>    env = {
+> +    # https://docs.rs/openssl/latest/openssl/#manual
+>      OPENSSL_NO_VENDOR = true;
+> +    OPENSSL_DIR = "${lib.getDev openssl}";
+
+```suggestion
+    OPENSSL_DIR = lib.getDev openssl;
+```
+
+nit
