@@ -1,15 +1,17 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: add snapshot before activation option
-Date: Fri, 26 Jun 2026 20:16:47 +0000
-Message-ID: <535406.c4813125556@nixpkgs.nixlore.dev>
-In-Reply-To: <535406@nixpkgs.nixlore.dev>
-References: <535406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualisation.containers: use stable symlink for catatonit init_path
+Date: Fri, 26 Jun 2026 20:27:31 +0000
+Message-ID: <535528.r4582545977@nixpkgs.nixlore.dev>
+In-Reply-To: <535528@nixpkgs.nixlore.dev>
+References: <535528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535406#issuecomment-4813125556
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535528#pullrequestreview-4582545977
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test zfs
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
