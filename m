@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "mvonbuelow" <mvonbuelow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why not update your nixos-channel's extension??
-Date: Fri, 26 Jun 2026 07:55:52 +0000
-Message-ID: <533559.c4807476259@nixpkgs.nixlore.dev>
-In-Reply-To: <533559@nixpkgs.nixlore.dev>
-References: <533559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: enable bitmap terminals
+Date: Fri, 26 Jun 2026 08:04:53 +0000
+Message-ID: <533595.c4807538004@nixpkgs.nixlore.dev>
+In-Reply-To: <533595@nixpkgs.nixlore.dev>
+References: <533595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533559#issuecomment-4807476259
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533595#issuecomment-4807538004
+X-GitHub-Login: mvonbuelow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my apologies - looks like the right package is `vscode-extensions.ms-ceintl.vscode-language-pack-zh-hans`. perhaps you could file an updating request for this at https://discourse.nixos.org/c/learn/chinese/55 or https://discourse.nixos.org/c/dev/14?
+Thanks for the review @Uzlkav. I accidentally broke the branch history while working locally, so I’ve cleaned it up, addressed the requested changes, and opened a new PR: https://github.com/NixOS/nixpkgs/pull/535537 Sorry for the trouble...
