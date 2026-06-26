@@ -1,95 +1,93 @@
-From: "TANIGUCHI Kohei" <a.d.xvii.kal.mai@gmail.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.dbus-fast: fix tests on darwin
-Date: Fri, 26 Jun 2026 02:34:34 +0000
-Message-ID: <535453.patch.20e3e57bcd15@nixpkgs.nixlore.dev>
-In-Reply-To: <535453@nixpkgs.nixlore.dev>
-References: <535453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.15.1 -> 3.15.2
+Date: Fri, 26 Jun 2026 02:37:24 +0000
+Message-ID: <535354.c4805910742@nixpkgs.nixlore.dev>
+In-Reply-To: <535354@nixpkgs.nixlore.dev>
+References: <535354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535453/commits/20e3e57bcd15049fad6a804e36062d5cab9e6747
-X-GitHub-Login: cohei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535354#issuecomment-4805910742
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wheel already builds on Darwin; only the check phase failed there, which
-broke the whole derivation and its dependents. The test bus now starts, so the
-suite runs and passes.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Opus 4.8)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 535354`
+Commit: [`2e44e86fdb57e4b1702e7693cf56c6d6503a68d1`](https://github.com/NixOS/nixpkgs/commit/2e44e86fdb57e4b1702e7693cf56c6d6503a68d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2e44e86fdb57e4b1702e7693cf56c6d6503a68d1..pull/535354/head))
+Merge: [`b47a621a628a157f23b2ceb604766bbb590ed77a`](https://github.com/NixOS/nixpkgs/commit/b47a621a628a157f23b2ceb604766bbb590ed77a)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/28212763307/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/bs8kym3phvgw316l2kbbs6vaiabm3955-hmcl-3.15.2
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/k7x6p87i6hcrvb4jaxf6ar00l4iakbb6-hmcl-3.15.2
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/glajqr9bpqz84sr49z91pkkhwdbfjw2v-hmcl-3.15.2
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/5yhdw0na2kfgsvlvw174n24wmdkxn7xj-hmcl-3.15.2
+```
 ---
- .../python-modules/dbus-fast/default.nix      | 34 ++++++++++++++-----
- .../dbus-fast/session.darwin.conf             | 10 ++++++
- 2 files changed, 36 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/development/python-modules/dbus-fast/session.darwin.conf
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 3c2836d28232..cfcacb4c40ff 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -11,6 +11,7 @@
-   pytest-cov-stub,
-   python,
-   setuptools,
-+  stdenv,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -55,16 +56,33 @@ buildPythonPackage (finalAttrs: {
-     "dbus_fast.message"
-   ];
- 
--  checkPhase = ''
--    runHook preCheck
-+  checkPhase =
-+    let
-+      setupSessionConf =
-+        if stdenv.hostPlatform.isDarwin then
-+          # The session.conf that dbus ships on Darwin listens via launchd, which is
-+          # not available inside the build sandbox. Generate one that listens on a
-+          # private unix socket so dbus-run-session can spin up a throwaway bus for
-+          # the tests, the same way it does on Linux.
-+          ''
-+            sessionConf="$TMPDIR/session.conf"
-+            substitute ${./session.darwin.conf} "$sessionConf" --subst-var TMPDIR
-+          ''
-+        else
-+          "sessionConf=${dbus}/share/dbus-1/session.conf";
-+    in
-+    ''
-+      runHook preCheck
- 
--    # test_peer_interface times out
--    dbus-run-session \
--      --config-file=${dbus}/share/dbus-1/session.conf \
--      ${python.interpreter} -m pytest -k "not test_peer_interface"
-+      ${setupSessionConf}
- 
--    runHook postCheck
--  '';
-+      # test_peer_interface times out
-+      dbus-run-session \
-+        --config-file="$sessionConf" \
-+        ${python.interpreter} -m pytest -k "not test_peer_interface"
-+
-+      runHook postCheck
-+    '';
- 
-   meta = {
-     description = "Faster version of dbus-next";
-diff --git a/pkgs/development/python-modules/dbus-fast/session.darwin.conf b/pkgs/development/python-modules/dbus-fast/session.darwin.conf
-new file mode 100644
-index 000000000000..544015dd529d
---- /dev/null
-+++ b/pkgs/development/python-modules/dbus-fast/session.darwin.conf
-@@ -0,0 +1,10 @@
-+<!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
-+<busconfig>
-+  <type>session</type>
-+  <listen>unix:tmpdir=@TMPDIR@</listen>
-+  <policy context="default">
-+    <allow send_destination="*"/>
-+    <allow eavesdrop="true"/>
-+    <allow own="*"/>
-+  </policy>
-+</busconfig>
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hmcl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- hmcl
