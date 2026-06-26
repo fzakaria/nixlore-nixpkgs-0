@@ -1,15 +1,15 @@
-From: "JaccoVE" <JaccoVE@users.noreply.github.com>
+From: "mvonbuelow" <mvonbuelow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shotcut: Fails to launch
-Date: Fri, 26 Jun 2026 07:27:03 +0000
-Message-ID: <533958.closed.1782458823@nixpkgs.nixlore.dev>
-In-Reply-To: <533958@nixpkgs.nixlore.dev>
-References: <533958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuplot: enable bitmap terminals
+Date: Fri, 26 Jun 2026 07:32:49 +0000
+Message-ID: <533595.closed.1782459169@nixpkgs.nixlore.dev>
+In-Reply-To: <533595@nixpkgs.nixlore.dev>
+References: <533595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958
-X-GitHub-Login: JaccoVE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533595
+X-GitHub-Login: mvonbuelow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
