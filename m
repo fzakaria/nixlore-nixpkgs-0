@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unifi: LinkageError occurred while loading main class com.ubnt.ace.Launcher
-Date: Fri, 26 Jun 2026 12:25:08 +0000
-Message-ID: <516063.closed.1782476708@nixpkgs.nixlore.dev>
-In-Reply-To: <516063@nixpkgs.nixlore.dev>
-References: <516063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 2.0.3 -> 2.1.0
+Date: Fri, 26 Jun 2026 12:30:33 +0000
+Message-ID: <516342.merged.1782477033@nixpkgs.nixlore.dev>
+In-Reply-To: <516342@nixpkgs.nixlore.dev>
+References: <516342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516063
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516342
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 38e9f0cfdd109ff3823a698957f3f41d3a596f93.
