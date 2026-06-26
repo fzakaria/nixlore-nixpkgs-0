@@ -1,19 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: add dotlambda to maintainers
-Date: Fri, 26 Jun 2026 11:18:46 +0000
-Message-ID: <535416.r4579038302@nixpkgs.nixlore.dev>
-In-Reply-To: <535416@nixpkgs.nixlore.dev>
-References: <535416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.wai-app-file-cgi: pin to < 3.2.0 for mighttpd2
+Date: Fri, 26 Jun 2026 11:23:03 +0000
+Message-ID: <535246.merged.1782472983@nixpkgs.nixlore.dev>
+In-Reply-To: <535246@nixpkgs.nixlore.dev>
+References: <535246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535416#pullrequestreview-4579038302
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535246
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-❤️
-
-Reviewed-by: justinas <justinas@users.noreply.github.com>
+Merged into haskell-updates as 81ef0ce73be0b40cdc0a62b8fcd3becc008624fb.
