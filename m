@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cutlass: 0.4.0 -> 0.5.0
-Date: Fri, 26 Jun 2026 22:44:21 +0000
-Message-ID: <535846.patch.61e59b3dc45e@nixpkgs.nixlore.dev>
-In-Reply-To: <535846@nixpkgs.nixlore.dev>
-References: <535846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dix: 2.0.1 -> 2.1.0
+Date: Fri, 26 Jun 2026 22:45:24 +0000
+Message-ID: <535581.c4813914628@nixpkgs.nixlore.dev>
+In-Reply-To: <535581@nixpkgs.nixlore.dev>
+References: <535581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535846/commits/61e59b3dc45e012df1e6c4f613efc387522c1b63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535581#issuecomment-4813914628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cutlass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NotAShelf wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/cutlass/default.nix b/pkgs/development/python-modules/cutlass/default.nix
-index aaa22047148f..5b509469d996 100644
---- a/pkgs/development/python-modules/cutlass/default.nix
-+++ b/pkgs/development/python-modules/cutlass/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cutlass";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   # No tags on GitHub
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-+9Y7twguzeqGJP9813hAStzjLVlTeLD+JHrHndzA9AM=";
-+    hash = "sha256-dAxt/1EROwJix/Sz889XJ9MXfN1FBFQYSNeB3H43g7E=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: NotAShelf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NotAShelf is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
