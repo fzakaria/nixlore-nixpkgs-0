@@ -1,51 +1,97 @@
-From: "pwnwriter" <pwnwriter@users.noreply.github.com>
+From: "pwnwriter" <hi@pwnwriter.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] box-cli: init at 0.1.112
-Date: Fri, 26 Jun 2026 13:06:46 +0000
-Message-ID: <535650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] box-cli: init at 0.1.112
+Date: Fri, 26 Jun 2026 13:06:47 +0000
+Message-ID: <535650.patch.cb19bd309b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <535650@nixpkgs.nixlore.dev>
+References: <535650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535650/commits/cb19bd309b2a1d3a6e6daef372a45ccf2d76bc00
 X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `box-cli` at version 0.1.112, the CLI for [Ascii Box](https://ascii.dev) cloud sandboxes.
-
-  The package downloads prebuilt binaries for each supported platform from `ascii.dev`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535650
-base-commit: d19011f91d552d116cbda0b4176ae05c7fcff99b
+ pkgs/by-name/bo/box-cli/package.nix | 42 +++++++++++++++++++++++++++++
+ pkgs/by-name/bo/box-cli/sources.nix | 22 +++++++++++++++
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/bo/box-cli/package.nix
+ create mode 100644 pkgs/by-name/bo/box-cli/sources.nix
+
+diff --git a/pkgs/by-name/bo/box-cli/package.nix b/pkgs/by-name/bo/box-cli/package.nix
+new file mode 100644
+index 000000000000..d153e44b49f3
+--- /dev/null
++++ b/pkgs/by-name/bo/box-cli/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  installShellFiles,
++}:
++
++let
++  sources = import ./sources.nix;
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "box-cli";
++  version = "0.1.112";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchurl sources.${stdenv.hostPlatform.system};
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 $src $out/bin/box
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "CLI for Ascii Box cloud sandboxes";
++    homepage = "https://ascii.dev";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ pwnwriter ];
++    mainProgram = "box";
++    platforms = lib.attrNames sources;
++  };
++})
+diff --git a/pkgs/by-name/bo/box-cli/sources.nix b/pkgs/by-name/bo/box-cli/sources.nix
+new file mode 100644
+index 000000000000..9aab3af13384
+--- /dev/null
++++ b/pkgs/by-name/bo/box-cli/sources.nix
+@@ -0,0 +1,22 @@
++# NOTE:
++# To update: run `nix-prefetch-url` for each platform URL and convert to SRI hash.
++# URLs: https://ascii.dev/api/box/cli/download?platform={platform}&channel=ascii-prod
++# Last updated: 2026-06-26
++{
++  x86_64-linux = {
++    url = "https://ascii.dev/api/box/cli/download?platform=linux-x64&channel=ascii-prod";
++    hash = "sha256-DWQNenz/pmFVH5QM554lBk6+RwgOCjCBe7p+ZkHADTI=";
++  };
++  aarch64-linux = {
++    url = "https://ascii.dev/api/box/cli/download?platform=linux-arm64&channel=ascii-prod";
++    hash = "sha256-V2Sk6C1ZTRWlYQ2bVQTvK6PU8BkBPkmJMjUAo2Ul6+Q=";
++  };
++  x86_64-darwin = {
++    url = "https://ascii.dev/api/box/cli/download?platform=darwin-x64&channel=ascii-prod";
++    hash = "sha256-QI+ecq0O4dkKqdIvkONcYdXsS+EQLFIU35ulKGNSCRE=";
++  };
++  aarch64-darwin = {
++    url = "https://ascii.dev/api/box/cli/download?platform=darwin-arm64&channel=ascii-prod";
++    hash = "sha256-cyjMUGkWfNOggvtBfVqCijmcAj0P2SuFQORwg9EWbn0=";
++  };
++}
