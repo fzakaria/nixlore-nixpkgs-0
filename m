@@ -1,85 +1,119 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] docs: add header feature to nrd to inject a custom headers
-Date: Fri, 26 Jun 2026 13:26:10 +0000
-Message-ID: <535662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pkgs/nixos-render-docs: add --header, and --no-navheader
+Date: Fri, 26 Jun 2026 13:26:11 +0000
+Message-ID: <535662.patch.9dfe7560d5e6@nixpkgs.nixlore.dev>
+In-Reply-To: <535662@nixpkgs.nixlore.dev>
+References: <535662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535662/commits/9dfe7560d5e6ae6a7aaaa9a991f71f048608626b
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `header` feature to nixos-render-docs and untilize it in the following two commits.
-
-The header may contain arbitrary content.
-In case of nixpkgs / nixos we use it to display am improved nav bar to jump between manuals.
-
-The nix-manual may still be added as another tab later, we excluded that for now, because there is no way back from the nix manual
-
-Screenshots of different resolutions blow.
-
-## Nixpkgs manual
-
-### Desktop
-
-https://github.com/user-attachments/assets/74f41478-f094-49d7-b6a3-cdf22a76f522
-
-### Mobile
-
-https://github.com/user-attachments/assets/a1536933-0c0e-479c-9e6c-8f3452e3e1f8
-
-## Nixos manual
-
-### Desktop
-
-https://github.com/user-attachments/assets/84fa1d96-7b91-4c15-b72d-0af653917950
-
-### Mobile
-
-https://github.com/user-attachments/assets/8824283b-52c1-4b97-bb48-cc2d3517fc7d
-
-## Appendixes
-
-Look also fine to me.
-
-## Concerns
-
-- switching tabs is a very heavy job for the browser (exhaustive manual lenght)
-  - this will improve once we can split the pages
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+--header is a file pointing to an html fragment, when given injected as first child into <body>
+--no-navheader turns of nrd's own header if desired for a more clean look, in case the header states duplicate information
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535662
-base-commit: 89cf7a0e65f54c6990c3fab27e2148b2b5812295
+ .../src/nixos_render_docs/manual.py           | 15 ++++++++--
+ .../src/tests/test_html_header.py             | 30 +++++++++++++++++++
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
+
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+index a0b9beabc617..9177b0ad5202 100644
+--- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
++++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
+@@ -265,6 +265,8 @@ class HTMLParameters(NamedTuple):
+     sidebar_depth: int
+     media_dir: Path
+     sidebar_open: frozenset[str] = frozenset()
++    header: Path | None = None
++    no_navheader: bool = False
+ 
+ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+     _base_path: Path
+@@ -344,7 +346,8 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+         if toc.next:
+             next_link = f'<link rel="next" href="{toc.next.target.href()}" title="{toc.next.target.title}" />'
+             next_a = f'<a accesskey="n" href="{toc.next.target.href()}">Next</a>'
+-        if toc.prev or toc.parent or toc.next:
++        # nav_header is not disabled
++        if not self._html_params.no_navheader and (toc.prev or toc.parent or toc.next):
+             nav_html = "\n".join([
+                 '  <div class="navheader">',
+                 '   <table width="100%" summary="Navigation header">',
+@@ -381,6 +384,10 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+                 });
+             });
+         """
++        header_content = ""
++        if self._html_params.header:
++            with open(self._html_params.header) as header_file:
++                header_content = header_file.read()
+ 
+         return "\n".join([
+             '<?xml version="1.0" encoding="utf-8" standalone="no"?>',
+@@ -406,6 +413,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
+             ('  <button type="button" class="toc-toggle" popovertarget="manual-toc"'
+              ' popovertargetaction="toggle" aria-label="Toggle table of contents">'
+              '☰</button>') if sidebar else "",
++            header_content,
+             nav_html,
+             f'  <nav id="manual-toc" class="toc-sidebar" popover="auto">{sidebar}</nav>' if sidebar else "",
+             '  <main class="content">',
+@@ -757,6 +765,9 @@ def _build_cli_html(p: argparse.ArgumentParser) -> None:
+     p.add_argument('--chunk-toc-depth', nargs='?', action=_DeprecatedDepthFlag, default=None)
+     p.add_argument('--section-toc-depth', nargs='?', action=_DeprecatedDepthFlag, default=None)
+     # Positional
++    p.add_argument('--no-navheader', default=False, action='store_true')
++    p.add_argument('--header', type=Path,
++                   help='Inject any html fragment into the <body> as first child')
+     p.add_argument('infile', type=Path)
+     p.add_argument('outfile', type=Path)
+ 
+@@ -774,7 +785,7 @@ def _run_cli_html(args: argparse.Namespace) -> None:
+         md = HTMLConverter(
+             args.revision,
+             HTMLParameters(args.generator, args.stylesheet, args.script,
+-                           args.sidebar_depth, args.media_dir, sidebar_open),
++                           args.sidebar_depth, args.media_dir, sidebar_open, args.header, args.no_navheader),
+             json.load(manpage_urls), redirects)
+         md.convert(args.infile, args.outfile)
+ 
+diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
+new file mode 100644
+index 000000000000..7111959bea55
+--- /dev/null
++++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
+@@ -0,0 +1,30 @@
++from pathlib import Path
++
++import pytest
++from nixos_render_docs.manual import HTMLConverter, HTMLParameters
++
++SAMPLE_BOOK = "# Title {#book-title}\n## Subtitle\n"
++
++def render(tmp_path: Path, header: Path | None) -> str:
++    infile = tmp_path / "index.md"
++    infile.write_text(SAMPLE_BOOK)
++    outfile = tmp_path / "index.html"
++    params = HTMLParameters("", [], [], 2, sidebar_open = [], media_dir=tmp_path, header = header)
++    HTMLConverter("1.0.0", params, {}).convert(infile, outfile)
++    return outfile.read_text()
++
++
++def test_html_header_injected_at_start_of_body(tmp_path: Path) -> None:
++    fragment = '<header class="corp-nav">corporate navigation</header>'
++    header = tmp_path / "header.html"
++    header.write_text(fragment)
++
++    out = render(tmp_path, header)
++    assert fragment in out
++    # verify markers appear in this order
++    assert out.index(" <body>") < out.index(fragment) < out.index('<main class="content">')
++
++
++def test_html_header_absent_when_not_given(tmp_path: Path) -> None:
++    out = render(tmp_path, None)
++    assert "corp-nav" not in out
