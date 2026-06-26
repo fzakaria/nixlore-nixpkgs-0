@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] busybox: backport tar symlink bug fix
-Date: Fri, 26 Jun 2026 09:51:25 +0000
-Message-ID: <535282.closed.1782467485@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 09:51:26 +0000
+Message-ID: <535282.reopened.1782467486@nixpkgs.nixlore.dev>
 In-Reply-To: <535282@nixpkgs.nixlore.dev>
 References: <535282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
