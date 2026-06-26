@@ -1,17 +1,23 @@
-From: "FoxxMD" <FoxxMD@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: init at 0.15.0
-Date: Thu, 25 Jun 2026 15:18:11 +0000
-Message-ID: <519119.c4800965263@nixpkgs.nixlore.dev>
-In-Reply-To: <519119@nixpkgs.nixlore.dev>
-References: <519119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gcc: clean up Darwin patches
+Date: Fri, 26 Jun 2026 07:23:35 +0000
+Message-ID: <519065.rc3479804596@nixpkgs.nixlore.dev>
+In-Reply-To: <519065.rc3328044406@nixpkgs.nixlore.dev>
+References: <519065@nixpkgs.nixlore.dev> <519065.rc3328044406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519119#issuecomment-4800965263
-X-GitHub-Login: FoxxMD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519065#discussion_r3479804596
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't forgotten about this, but most of the free time I've been able to devote to MS lately has been directed towards the [ui rewrite](https://github.com/FoxxMD/multi-scrobbler/issues/500#issuecomment-4772862475) I've been planning for months.
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -152,39 +131,41 @@ optionals noSysDirs (
+>  # Here we apply patches by Iains (https://github.com/iains)
+>  # GitHub's "compare" API produces unstable diffs, so we resort to reusing
+>  # diffs from the Homebrew repo.
+> -++ optionals canApplyIainsDarwinPatches (
+> +++ optionals stdenv.targetPlatform.isDarwin (
 
-I'll be able to work on this after the next release, probably some time next week.
+The patches are relevant for cross‐compiling to Darwin (and shouldn’t be relevant for cross‐compiling to other platforms from Darwin, I think).
