@@ -1,19 +1,27 @@
-From: "stevecheckoway" <stevecheckoway@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yafc-ce: fails to launch on aarch64-darwin
-Date: Thu, 25 Jun 2026 22:33:22 +0000
-Message-ID: <530072.c4804735392@nixpkgs.nixlore.dev>
-In-Reply-To: <530072@nixpkgs.nixlore.dev>
-References: <530072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/swap: trigger device readiness
+Date: Fri, 26 Jun 2026 00:57:29 +0000
+Message-ID: <530286.c4805492855@nixpkgs.nixlore.dev>
+In-Reply-To: <530286@nixpkgs.nixlore.dev>
+References: <530286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530072#issuecomment-4804735392
-X-GitHub-Login: stevecheckoway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530286#issuecomment-4805492855
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @TheColorman and @diamond-deluxe,
+I tested this draft PR on NixOS 26.05 on a Hetzner VM where I consistently saw 
 
-Sorry for the delayed response. I didn't notice either message. I'm happy to assist in debugging or testing. I'm only minimally familiar with Nix, however.
+```
+dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.device: Job dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.device/start timed out. 
+Timed out waiting for device /dev/mapper/dev-disk-byx2dpartuuid-e2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97. 
+Dependency failed for /dev/mapper/dev-disk-byx2dpartuuid-e2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97. 
+Dependency failed for Swaps. 
+swap.target: Job swap.target/start failed with result 'dependency'. 
+dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.swap: Job dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.swap/start failed with result 'dependency'. 
+dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.device: Job dev-mapper-dev\x2ddisk\x2dbyx2dpartuuid\x2de2259c92x2da77cx2d45fdx2d94e2x2de48b4bc4bc97.device/start failed with result 'timeout'.
+```
 
-Looking at https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/ya/yafc-ce/package.nix, I don't see anything that would even hint at linking with libraries installed via HomeBrew. Could this be an issue with the SDL libraries rather than yafc-ce?
+and it resolved the issue.
