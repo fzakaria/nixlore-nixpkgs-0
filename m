@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 3.2.1 -> 3.2.2
-Date: Fri, 26 Jun 2026 10:32:54 +0000
-Message-ID: <535477.c4808727774@nixpkgs.nixlore.dev>
-In-Reply-To: <535477@nixpkgs.nixlore.dev>
-References: <535477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Fri, 26 Jun 2026 10:37:00 +0000
+Message-ID: <535319.rc3480794206@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc3475948756@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc3475948756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535477#issuecomment-4808727774
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3480794206
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arunoruto wants to merge this PR.
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -54,6 +54,16 @@ in
+> [...]
+> +    extraGroups = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      description = ''
+> +        List of additional groups that are assigned to the crowdsec user.
+> +
+> +        The main usecase for this is to allow reading group readable log files.
+> +      '';
+> +      defaultText = lib.literalExpression ''[ "systemd-journal" ]'';
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: arunoruto is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: arunoruto is a maintainer of all touched packages on the master branch.
+> This likely isn't what you want - providing a defaultText without a real default. ;)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Regarding this: The default value is automatically added at the bottom of the file.
