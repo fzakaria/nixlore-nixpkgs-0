@@ -1,27 +1,34 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffyml: init at 1.7.0
+Subject: [PATCH 1/1] pnpm_11: 11.8.0 -> 11.9.0
 Date: Fri, 26 Jun 2026 18:48:09 +0000
-Message-ID: <535583.c4812476210@nixpkgs.nixlore.dev>
-In-Reply-To: <535583@nixpkgs.nixlore.dev>
-References: <535583@nixpkgs.nixlore.dev>
+Message-ID: <535767.patch.b517e5b3bf7c@nixpkgs.nixlore.dev>
+In-Reply-To: <535767@nixpkgs.nixlore.dev>
+References: <535767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535583#issuecomment-4812476210
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535767/commits/b517e5b3bf7cbff9f882488ed3f72632306f819d
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 535583`
-Commit: `3e6b3f2d7e2885749f6da23a54ed15bee6a2cf4b`
-
+(cherry picked from commit 7a6046cd226647d0282cf22a84d537a45bf2d66e)
 ---
-### `x86_64-linux`
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- diffyml
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index b8606c879724..4723bd85a808 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -26,8 +26,8 @@ let
+       hash = "sha256-jnDdxmSbGLw9iVzzqQjAKR6kw4A5rYcixH4Bja8enPw=";
+     };
+     "11" = {
+-      version = "11.8.0";
+-      hash = "sha256-HpY6XEylFoVQugP8TujYc6dysHK3/OY7SP/yfXIOLpg=";
++      version = "11.9.0";
++      hash = "sha256-K1Z6pmAmI4B4rC4KM77D/r1g6WKYeqxpdFbzGAgZsoc=";
+     };
+   };
+ 
