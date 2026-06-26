@@ -1,10 +1,12 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {,ungoogled-}chromium,chromedriver: 149.0.7827.196 -> 149.0.7827.200
-Date: Fri, 26 Jun 2026 21:11:31 +0000
-Message-ID: <535817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium,chromedriver: 149.0.7827.196 -> 149.0.7827.200
+Date: Fri, 26 Jun 2026 21:11:32 +0000
+Message-ID: <535817.patch.b94af336c062@nixpkgs.nixlore.dev>
+In-Reply-To: <535817@nixpkgs.nixlore.dev>
+References: <535817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535817/commits/b94af336c06215e59b48d1867940ac4d84b349b3
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,37 @@ This update includes 3 security fixes.
 
 CVEs:
 CVE-2026-13281 CVE-2026-13282 CVE-2026-13283
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535817
-base-commit: 3e54d8b11c249ffe553a337467fd6a07e6add796
+ .../networking/browsers/chromium/info.json           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index fc3ece2ce796..4b9c865f726f 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -1,10 +1,10 @@
+ {
+   "chromium": {
+-    "version": "149.0.7827.196",
++    "version": "149.0.7827.200",
+     "chromedriver": {
+-      "version": "149.0.7827.197",
+-      "hash_darwin": "sha256-tN7s6s/pbfAGRCMcoT3QWYHD8QRq2gcHfFSXoSG9V5Y=",
+-      "hash_darwin_aarch64": "sha256-DZ8CZ4Obp67Zo2m4iyqUnShyhTK8+/75cJ/WmZZqQhE="
++      "version": "149.0.7827.201",
++      "hash_darwin": "sha256-MHCcid+7wdYm8uIdrUIlXrk8ADHNUUXzPyMPFGP98WY=",
++      "hash_darwin_aarch64": "sha256-Gwmdo9qNyV/BnCj18f0BFpNgDf28e8vjNF98e5/vVjQ="
+     },
+     "deps": {
+       "depot_tools": {
+@@ -21,8 +21,8 @@
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "43eb30368c6ca3d14d540487954abb2780aeae3a",
+-        "hash": "sha256-pwSfASgR4SiQTJBERhOVyR8mANYJk67f+u2pmCCW6ko=",
++        "rev": "c35c164b1b6d1adca9eddf914ed6d0d0743dba6a",
++        "hash": "sha256-b2gBRUzRjqVZEb/tWUL1JF6Afq5gHJ3aOM02My1FyYU=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
