@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.landmarks:_1.5_=E2=86=92_1.7?=
-Date: Fri, 26 Jun 2026 16:43:21 +0000
-Message-ID: <535485.c4811543185@nixpkgs.nixlore.dev>
-In-Reply-To: <535485@nixpkgs.nixlore.dev>
-References: <535485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cloudcheck: 11.0.0 -> 11.1.0
+Date: Fri, 26 Jun 2026 16:46:30 +0000
+Message-ID: <535234.c4811564362@nixpkgs.nixlore.dev>
+In-Reply-To: <535234@nixpkgs.nixlore.dev>
+References: <535234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535485#issuecomment-4811543185
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535234#issuecomment-4811564362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535731
+`bbot` update is in progress.
