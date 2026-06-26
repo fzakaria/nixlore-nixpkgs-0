@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606251 -> 0.1.202606261
-Date: Fri, 26 Jun 2026 16:51:14 +0000
-Message-ID: <535531.merged.1782492674@nixpkgs.nixlore.dev>
-In-Reply-To: <535531@nixpkgs.nixlore.dev>
-References: <535531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.66.1 -> 0.67.0
+Date: Fri, 26 Jun 2026 16:53:03 +0000
+Message-ID: <535469.c4811610396@nixpkgs.nixlore.dev>
+In-Reply-To: <535469@nixpkgs.nixlore.dev>
+References: <535469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535531
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535469#issuecomment-4811610396
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2d7dc80f80d67cda0b1cd1ceeaea64e106765a7.
+@NixOS/nixpkgs-merge-bot merge
