@@ -1,27 +1,27 @@
 From: "Uzlkav" <Uzlkav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bisq1: init at 1.10.2
-Date: Fri, 26 Jun 2026 05:34:37 +0000
-Message-ID: <534826.rc3479350066@nixpkgs.nixlore.dev>
-In-Reply-To: <534826.patch.754778ec9148@nixpkgs.nixlore.dev>
-References: <534826@nixpkgs.nixlore.dev> <534826.patch.754778ec9148@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 05:34:51 +0000
+Message-ID: <534826.c4806664185@nixpkgs.nixlore.dev>
+In-Reply-To: <534826@nixpkgs.nixlore.dev>
+References: <534826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#discussion_r3479350066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#issuecomment-4806664185
 X-GitHub-Login: Uzlkav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +    xz
-> +    gnupg
-> +  ];
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "bisq";
-> +      exec = "bisq";
+## `nixpkgs-review` result
 
-Oh and I forgot, these should refer to `$out/bin/bisq` and `$out/bin/bisq-hidpi` for the below
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534826`
+Commit: `754778ec914830f9cddbde6d2e720273769766f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bisq1
