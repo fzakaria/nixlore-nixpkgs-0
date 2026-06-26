@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linyaps-box: 2.2.0 -> 2.2.1
-Date: Fri, 26 Jun 2026 23:31:24 +0000
-Message-ID: <535857.patch.82d86164e4b2@nixpkgs.nixlore.dev>
-In-Reply-To: <535857@nixpkgs.nixlore.dev>
-References: <535857@nixpkgs.nixlore.dev>
+Subject: Re: blesh: No keyboard input after latest updates
+Date: Fri, 26 Jun 2026 23:32:48 +0000
+Message-ID: <535733.c4814108004@nixpkgs.nixlore.dev>
+In-Reply-To: <535733@nixpkgs.nixlore.dev>
+References: <535733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535857/commits/82d86164e4b2c7fea515cada29c277549935a7df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535733#issuecomment-4814108004
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linyaps-box/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Using your `b99cadb` `fetchFromGitHub` overlay, I diffed the source-built output against the nightly tarball from the same revision.
 
-diff --git a/pkgs/by-name/li/linyaps-box/package.nix b/pkgs/by-name/li/linyaps-box/package.nix
-index d4d11afd0e63..2bda17485993 100644
---- a/pkgs/by-name/li/linyaps-box/package.nix
-+++ b/pkgs/by-name/li/linyaps-box/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "linyaps-box";
--  version = "2.2.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "OpenAtom-Linyaps";
-     repo = "linyaps-box";
-     rev = finalAttrs.version;
--    hash = "sha256-s17BI5nftQFrDZQVKBJjQYSOJHDPlkA2VLG4Hd61xSY=";
-+    hash = "sha256-KULNPztaDeO6Dih98KcnawMz2rDjQd6AYT9FgAADhIg=";
-   };
- 
-   nativeBuildInputs = [
+The runtime tree is almost identical: the only shared runtime file that differs is `share/blesh/ble.sh`. Apart from build metadata/version-string differences, the functional differences are the two nixpkgs source patches I added. Unless something else is interacting here, those patches are the most likely cause. I'm still investigating.
+
+In the meantime, could you try this overlay to confirm whether the patches are responsible?
+
+```nix
+blesh.overrideAttrs {
+  patches = [];
+}
+```
