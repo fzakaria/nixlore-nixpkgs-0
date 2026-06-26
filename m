@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firewalld-gui: gui and applet not opening due to missing python libs
-Date: Fri, 26 Jun 2026 14:20:52 +0000
-Message-ID: <535350.c4810440828@nixpkgs.nixlore.dev>
-In-Reply-To: <535350@nixpkgs.nixlore.dev>
-References: <535350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensrc: 0.7.2 -> 0.7.3
+Date: Fri, 26 Jun 2026 14:25:23 +0000
+Message-ID: <535436.merged.1782483923@nixpkgs.nixlore.dev>
+In-Reply-To: <535436@nixpkgs.nixlore.dev>
+References: <535436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535350#issuecomment-4810440828
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the LLM analysis doesn't seem right.  The root cause is probably that `gobject-introspection` setup hook won't run at all if it's in buildInputs.
+Merged into master as ce29c55c7b1c12ba234ad7d68ad6ab0286895cfd.
