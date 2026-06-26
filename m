@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.9.2 -> 3.9.4
-Date: Fri, 26 Jun 2026 09:25:51 +0000
-Message-ID: <534599.rc3480423541@nixpkgs.nixlore.dev>
-In-Reply-To: <534599.rc3480304385@nixpkgs.nixlore.dev>
-References: <534599@nixpkgs.nixlore.dev> <534599.rc3480304385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
+Date: Fri, 26 Jun 2026 09:46:12 +0000
+Message-ID: <534652.rc3480528232@nixpkgs.nixlore.dev>
+In-Reply-To: <534652.rc3463832342@nixpkgs.nixlore.dev>
+References: <534652@nixpkgs.nixlore.dev> <534652.rc3463832342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534599#discussion_r3480423541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#discussion_r3480528232
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-> @@ -1,115 +1,44 @@
+> diff --git a/ci/github-script/stale-conflict.js b/ci/github-script/stale-conflict.js
+> @@ -0,0 +1,126 @@
 > [...]
->    disabledTestPaths = [
->      "nltk/test/unit/test_downloader.py" # Touches network
->    ];
->  
->    pythonImportsCheck = [ "nltk" ];
->  
-> +  # The fix for the CVE related to path traversal breaks running the tests,
-> +  # because the NLTK_DATA dir is placed outside of the project's directory,
+> +  item,
+> +  events,
+> +}) {
+> +  // Only PRs can be merge-conflicted or drafted. Staleness is the caller's job.
+> +  if (!(item.pull_request || context.payload.pull_request)) return
+> +  if (!item.labels.some(({ name }) => name === MERGE_CONFLICT_LABEL)) return
+> +  // Don't nudge or draft PRs the author has already parked as a draft.
+> +  if (item.draft) return log('stale-conflict', 'already a draft', true)
 
-linkFarm also just creates symlinks. I pushed a fix for us.
+cc https://github.com/NixOS/nixpkgs/issues/484075
