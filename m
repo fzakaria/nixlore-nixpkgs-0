@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 6.1.2 -> 6.1.3
-Date: Fri, 26 Jun 2026 19:21:39 +0000
-Message-ID: <535550.c4812733244@nixpkgs.nixlore.dev>
-In-Reply-To: <535550@nixpkgs.nixlore.dev>
-References: <535550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uthash: 2.3.0 -> 2.4.0
+Date: Fri, 26 Jun 2026 19:22:32 +0000
+Message-ID: <535437.merged.1782501752@nixpkgs.nixlore.dev>
+In-Reply-To: <535437@nixpkgs.nixlore.dev>
+References: <535437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535550#issuecomment-4812733244
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535437
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535780
+Merged into staging as e509e23929f1e2db15bc274e79f217b533fc294e.
