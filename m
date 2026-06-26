@@ -1,15 +1,24 @@
-From: "BergCyrill" <BergCyrill@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_kubernetes-helm:_build_fails_on_Darwin_=E2=80=94_preCheck_p?= =?utf-8?q?atches_test_files_at_cmd/helm/_that_moved_to_pkg/cmd/_in_4.2.0?=
-Date: Fri, 26 Jun 2026 14:18:51 +0000
-Message-ID: <532255.closed.1782483531@nixpkgs.nixlore.dev>
-In-Reply-To: <532255@nixpkgs.nixlore.dev>
-References: <532255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
+Date: Fri, 26 Jun 2026 14:23:47 +0000
+Message-ID: <532071.rc3481999341@nixpkgs.nixlore.dev>
+In-Reply-To: <532071.patch.cdb300c9a34d@nixpkgs.nixlore.dev>
+References: <532071@nixpkgs.nixlore.dev> <532071.patch.cdb300c9a34d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532255
-X-GitHub-Login: BergCyrill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#discussion_r3481999341
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
+> @@ -109,6 +134,10 @@ in
+>          HBOX_DATABASE_DATABASE = "homebox";
+>          HBOX_DATABASE_PORT = toString config.services.postgresql.settings.port;
+>        })
+> +
+> +      (mkIf (versionOlder config.system.stateVersion "26.11") {
+> +        HBOX_AUTH_API_KEY_PEPPER_FILE = "/etc/homebox/api-pepper-secret";
+
+I feel like this should rather be in $StateDirectory not in config.
