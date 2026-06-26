@@ -1,48 +1,25 @@
 From: "David Moody" <david.moody@scot.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add David-Moody
-Date: Fri, 26 Jun 2026 17:20:10 +0000
-Message-ID: <535746.patch.1f6deaff6d3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextflow: 25.10.2 -> 26.04.4
+Date: Fri, 26 Jun 2026 17:20:11 +0000
+Message-ID: <535746.patch.f35bb608fbc4@nixpkgs.nixlore.dev>
 In-Reply-To: <535746@nixpkgs.nixlore.dev>
 References: <535746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746/commits/1f6deaff6d3c8546398eadc710c3fb6fbcaf45e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746/commits/f35bb608fbc490ff6d5da450424290788504930c
 X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix      | 6 ++++++
- pkgs/by-name/ne/nextflow/package.nix | 1 +
- 2 files changed, 7 insertions(+)
+ pkgs/by-name/ne/nextflow/deps.json   | 6031 ++++++++++++++------------
+ pkgs/by-name/ne/nextflow/package.nix |   15 +-
+ 2 files changed, 3213 insertions(+), 2833 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e8786b2f3c06..37009e640161 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6289,6 +6289,12 @@
-     github = "David-Kopczynski";
-     githubId = 53194670;
-   };
-+  David-Moody = {
-+    name = "David Moody";
-+    email = "david.moody@scot.me.uk";
-+    github = "David-Moody";
-+    githubId = 63956662;
-+  };
-   david-sawatzke = {
-     email = "d-nix@sawatzke.dev";
-     github = "david-sawatzke";
+[nixlore: this patch is 297968 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/ne/nextflow/deps.json b/pkgs/by-name/ne/nextflow/deps.json
 diff --git a/pkgs/by-name/ne/nextflow/package.nix b/pkgs/by-name/ne/nextflow/package.nix
-index 0567008ed940..8645b5d6f39e 100644
---- a/pkgs/by-name/ne/nextflow/package.nix
-+++ b/pkgs/by-name/ne/nextflow/package.nix
-@@ -124,6 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       Etjean
-       mulatta
-+      David-Moody
-     ];
-     mainProgram = "nextflow";
-     platforms = lib.platforms.unix;
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f35bb608fbc490ff6d5da450424290788504930c.patch
