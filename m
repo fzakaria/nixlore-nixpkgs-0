@@ -1,41 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reticulated: 1.0.2 -> 1.0.3
-Date: Fri, 26 Jun 2026 17:01:38 +0000
-Message-ID: <535739.patch.e7c377cad513@nixpkgs.nixlore.dev>
-In-Reply-To: <535739@nixpkgs.nixlore.dev>
-References: <535739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] incus: 7.1.0 -> 7.2.0; incus-lts: backport 7.2 security fixes
+Date: Fri, 26 Jun 2026 17:03:33 +0000
+Message-ID: <535740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535739/commits/e7c377cad5134ee509f569ca0cd04abdb97cbcff
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reticulated/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535509.
 
-diff --git a/pkgs/by-name/re/reticulated/package.nix b/pkgs/by-name/re/reticulated/package.nix
-index 798e02fca3c6..417a86f40c50 100644
---- a/pkgs/by-name/re/reticulated/package.nix
-+++ b/pkgs/by-name/re/reticulated/package.nix
-@@ -7,15 +7,15 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "reticulated";
--  version = "1.0.2";
-+  version = "1.0.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "RFnexus";
-     repo = "reticulated";
--    tag = finalAttrs.version;
--    hash = "sha256-55eK9AObUw8JLn4sNC5O8dNrfscwTwQpkVQAR+O9Lcw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-02vdSKAEb59VucoDe5M+uSiNdyMybfQnhCr+LzGyNT0=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535740
+base-commit: 6b433ccc48a6924fd707f84fd40704634dbbc87a
