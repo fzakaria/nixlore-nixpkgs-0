@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] cargo-auditable: 0.7.2 -> 0.7.5
-Date: Fri, 26 Jun 2026 20:07:01 +0000
-Message-ID: <535793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-auditable: 0.7.2 -> 0.7.5
+Date: Fri, 26 Jun 2026 20:07:02 +0000
+Message-ID: <535793.patch.87a1f6a2bd51@nixpkgs.nixlore.dev>
+In-Reply-To: <535793@nixpkgs.nixlore.dev>
+References: <535793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535793/commits/87a1f6a2bd51cc804fe48815ba2e5b6e8984e502
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #522350.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f3fc4042f5058ab5766b7fb65046bebe26f13b76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535793
-base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
+ pkgs/by-name/ca/cargo-auditable/builder.nix | 2 ++
+ pkgs/by-name/ca/cargo-auditable/package.nix | 6 +++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
+index 348ff29ef61a..0fa045556116 100644
+--- a/pkgs/by-name/ca/cargo-auditable/builder.nix
++++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
+@@ -21,6 +21,8 @@ lib.extendMkDerivation {
+     {
+       inherit auditable pname;
+ 
++      __structuredAttrs = true;
++
+       src = fetchFromGitHub {
+         owner = "rust-secure-code";
+         repo = "cargo-auditable";
+diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
+index b74e0abbd515..371169459144 100644
+--- a/pkgs/by-name/ca/cargo-auditable/package.nix
++++ b/pkgs/by-name/ca/cargo-auditable/package.nix
+@@ -18,9 +18,9 @@ let
+     auditable-bootstrap = bootstrap;
+   };
+ 
+-  version = "0.7.2";
+-  hash = "sha256-hR6PjTOps8JSM7UbfGlCoZmmwtWExVqYwh4lxDiFWdc=";
+-  cargoHash = "sha256-JEfnUJ9J6Xak3AOCwQCnu+v+3Wl3QbXX20qVFWB6040=";
++  version = "0.7.5";
++  hash = "sha256-0VONJCv/msLcGenItWMLJ7DH79RTD6vsU9gX/nphh1g=";
++  cargoHash = "sha256-/iAYib+xDQSJ8B559/V7b994ErSUGsPSDx64jFF5B6I=";
+ 
+   # cargo-auditable cannot be built with cargo-auditable until cargo-auditable is built
+   bootstrap = auditableBuilder {
