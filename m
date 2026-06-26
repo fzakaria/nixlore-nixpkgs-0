@@ -1,97 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.stackit-core: init at 0.2.0
-Date: Fri, 26 Jun 2026 13:00:40 +0000
-Message-ID: <535645.patch.5b1ae4f3ad13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.stackit-iaas: init at 1.4.0
+Date: Fri, 26 Jun 2026 13:00:41 +0000
+Message-ID: <535645.patch.b8cfd14d25f0@nixpkgs.nixlore.dev>
 In-Reply-To: <535645@nixpkgs.nixlore.dev>
 References: <535645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535645/commits/5b1ae4f3ad13f9c96fb7b9e809b990dac53c4bcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535645/commits/b8cfd14d25f0c2edf65cc6766519ab4a218b3e97
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Core functionality for the STACKIT SDK
+STACKIT IaaS API client for Python
 
 https://github.com/stackitcloud/stackit-sdk-python
 ---
- .../python-modules/stackit-core/default.nix   | 56 +++++++++++++++++++
+ .../python-modules/stackit-iaas/default.nix   | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/stackit-core/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stackit-iaas/default.nix
 
-diff --git a/pkgs/development/python-modules/stackit-core/default.nix b/pkgs/development/python-modules/stackit-core/default.nix
+diff --git a/pkgs/development/python-modules/stackit-iaas/default.nix b/pkgs/development/python-modules/stackit-iaas/default.nix
 new file mode 100644
-index 000000000000..74ec02dad246
+index 000000000000..580cf78b99de
 --- /dev/null
-+++ b/pkgs/development/python-modules/stackit-core/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/stackit-iaas/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  cryptography,
 +  fetchPypi,
 +  hatchling,
 +  nix-update-script,
-+  poetry-core,
 +  pydantic,
-+  pyjwt,
++  python-dateutil,
 +  requests,
-+  setuptools,
-+  urllib3,
++  stackit-core,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "stackit-core";
-+  version = "0.2.0";
++  pname = "stackit-iaas";
++  version = "1.4.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "stackit_core";
++    pname = "stackit_iaas";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-uK+Rh3zbBg1paaMD2M8gvAszs0Wv2R9nnESphzgeLUc=";
++    hash = "sha256-k1I7I0QjUMfr79kSlIXEwqU59pSpw2oPjt+rqYYgV+o=";
 +  };
 +
-+  build-system = [
-+    poetry-core
-+    setuptools
-+  ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    cryptography
 +    pydantic
-+    pyjwt
++    python-dateutil
 +    requests
-+    urllib3
++    stackit-core
 +  ];
 +
-+  pythonImportsCheck = [ "stackit.core" ];
++  pythonImportsCheck = [ "stackit.iaas" ];
 +
-+  # Tests are not included in PyPI release
++  # Module has no tests
 +  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Core functionality for the STACKIT SDK";
++    description = "STACKIT IaaS API client for Python";
 +    homepage = "https://github.com/stackitcloud/stackit-sdk-python";
-+    changelog = "https://github.com/stackitcloud/stackit-sdk-python/releases/tag/core/v${finalAttrs.version}";
++    changelog = "https://github.com/stackitcloud/stackit-sdk-python/blob/services/iaas/v${finalAttrs.version}/services/iaas/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6b1042ae8ec..2013e1c07c85 100644
+index 2013e1c07c85..fe4d4494cef0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19063,6 +19063,8 @@ self: super: with self; {
+@@ -19065,6 +19065,8 @@ self: super: with self; {
  
-   stack-data = callPackage ../development/python-modules/stack-data { };
+   stackit-core = callPackage ../development/python-modules/stackit-core { };
  
-+  stackit-core = callPackage ../development/python-modules/stackit-core { };
++  stackit-iaas = callPackage ../development/python-modules/stackit-iaas { };
 +
    stackprinter = callPackage ../development/python-modules/stackprinter { };
  
