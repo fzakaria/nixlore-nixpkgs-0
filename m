@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libation: 13.4.5 -> 13.5.0
-Date: Fri, 26 Jun 2026 20:45:17 +0000
-Message-ID: <532610.c4813298434@nixpkgs.nixlore.dev>
-In-Reply-To: <532610@nixpkgs.nixlore.dev>
-References: <532610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] perlPackages: bulk security updates
+Date: Fri, 26 Jun 2026 20:48:38 +0000
+Message-ID: <533010.merged.1782506918@nixpkgs.nixlore.dev>
+In-Reply-To: <533010@nixpkgs.nixlore.dev>
+References: <533010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532610#issuecomment-4813298434
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533010
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into staging as a0e71622373bd6758277e1741023be9b80e26418.
