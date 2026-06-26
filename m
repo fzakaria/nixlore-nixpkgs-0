@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606251 -> 0.1.202606261
-Date: Fri, 26 Jun 2026 09:47:30 +0000
-Message-ID: <535531.c4808406819@nixpkgs.nixlore.dev>
-In-Reply-To: <535531@nixpkgs.nixlore.dev>
-References: <535531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260623 -> 1.0.2.20260625
+Date: Fri, 26 Jun 2026 09:47:36 +0000
+Message-ID: <535530.c4808407540@nixpkgs.nixlore.dev>
+In-Reply-To: <535530@nixpkgs.nixlore.dev>
+References: <535530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535531#issuecomment-4808406819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535530#issuecomment-4808407540
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535531`
-Commit: `45d57329b262785d1526de29709ee60203ef5de7`
+Command: `nixpkgs-review pr 535530`
+Commit: `233d9aeac1fc55a9b1669eca64dcca1297ba1818`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 8 packages built:
 
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+- parsedmarc (python313Packages.parsedmarc)
+- pretalx
+- python313Packages.checkdmarc
+- python313Packages.publicsuffixlist
+- python314Packages.checkdmarc
+- python314Packages.parsedmarc
+- python314Packages.publicsuffixlist
+- trustymail
