@@ -1,18 +1,17 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "xiaoyintx" <xiaoyintx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: enable bitmap terminals
-Date: Fri, 26 Jun 2026 06:47:31 +0000
-Message-ID: <533595.r4577225520@nixpkgs.nixlore.dev>
-In-Reply-To: <533595@nixpkgs.nixlore.dev>
-References: <533595@nixpkgs.nixlore.dev>
+Subject: Re: Why not update your nixos-channel's extension??
+Date: Fri, 26 Jun 2026 07:23:08 +0000
+Message-ID: <533559.c4807273042@nixpkgs.nixlore.dev>
+In-Reply-To: <533559@nixpkgs.nixlore.dev>
+References: <533559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533595#pullrequestreview-4577225520
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533559#issuecomment-4807273042
+X-GitHub-Login: xiaoyintx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> i think this is pending on [#516304](https://github.com/NixOS/nixpkgs/pull/516304)
 
-Hi, welcome to nixpkgs! Thanks for contributing.
-Diff looks good, have one proposed change to make the flag overridable. [Looks like](https://hydra.nixos.org/build/333015250) minc_widgets is failing to build for other reasons, so making this the default seems fine.
+Ok,thank you
