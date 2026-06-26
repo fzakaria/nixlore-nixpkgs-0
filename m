@@ -1,35 +1,24 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildVscode: enable strictDeps, __structuredAttrs
-Date: Fri, 26 Jun 2026 19:57:15 +0000
-Message-ID: <535789.patch.41af54d9b214@nixpkgs.nixlore.dev>
-In-Reply-To: <535789@nixpkgs.nixlore.dev>
-References: <535789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: avoid using singleton lists for licenses
+Date: Fri, 26 Jun 2026 20:00:17 +0000
+Message-ID: <535754.c4813018083@nixpkgs.nixlore.dev>
+In-Reply-To: <535754@nixpkgs.nixlore.dev>
+References: <535754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535789/commits/41af54d9b2140f9c460b0d0fc58e901e7b8ceca9
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535754#issuecomment-4813018083
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Encountered this while trying to repackage windsurf as devin-desktop.
+@llakala Some like a nice pr :D 
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/applications/editors/vscode/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+I did ran a small test script of my own, and found over 1893 affected packages (13188 non-unique attrpaths) that have singleton list for license tho :o
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index de93186c3db1..752ff76bf682 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -249,6 +249,9 @@ stdenv.mkDerivation (
-       })
-     ];
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     buildInputs = [
-       libsecret
-     ]
+- [my collect script :D](https://gist.github.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5#file-coollect-nix)
+- [raw json output](https://gist.githubusercontent.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5/raw/d2b2a49ab03d7d45f224cb59887270c43fec6f7b/raw.json)
+- [grouped by license, sub-grouped by position](https://gist.githubusercontent.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5/raw/d2b2a49ab03d7d45f224cb59887270c43fec6f7b/refined.json)
+
+
+Some of them may be generated, but we sadly dont have a way to filter them out (yet? https://github.com/NixOS/nixpkgs/issues/513818 :D)
