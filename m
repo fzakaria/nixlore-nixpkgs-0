@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libidn: 1.43 -> 1.44
-Date: Fri, 26 Jun 2026 19:36:12 +0000
-Message-ID: <535783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libidn: 1.43 -> 1.44
+Date: Fri, 26 Jun 2026 19:36:13 +0000
+Message-ID: <535783.patch.047f3ce2575d@nixpkgs.nixlore.dev>
+In-Reply-To: <535783@nixpkgs.nixlore.dev>
+References: <535783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535783/commits/047f3ce2575dcad5214b2c1e5db3dd51d48be02d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #532509.
+https://codeberg.org/libidn/libidn/src/tag/v1.44/NEWS
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: CVE-2026-57053
+(cherry picked from commit 2f05530db272b87de4091030b556e383ffc95ded)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535783
-base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
+ pkgs/by-name/li/libidn/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libidn/package.nix b/pkgs/by-name/li/libidn/package.nix
+index d36eedac8fe9..071b7f08f15d 100644
+--- a/pkgs/by-name/li/libidn/package.nix
++++ b/pkgs/by-name/li/libidn/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libidn";
+-  version = "1.43";
++  version = "1.44";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libidn/libidn-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-vcZiwS0EGyU50OY486bnQRMM2zOmRO80lpY6RDSC0WQ=";
++    sha256 = "sha256-SZYIurOmVlCg6lKIjBOo3uvj9xQI4xms2exS4C6xOVk=";
+   };
+ 
+   outputs = [
+@@ -30,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+   meta = {
++    changelog = "https://codeberg.org/libidn/libidn/src/tag/v${finalAttrs.version}/NEWS";
+     homepage = "https://www.gnu.org/software/libidn/";
+     description = "Library for internationalized domain names";
+ 
