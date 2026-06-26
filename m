@@ -1,15 +1,29 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: add showDelay option
-Date: Fri, 26 Jun 2026 18:02:37 +0000
-Message-ID: <532392.c4812112618@nixpkgs.nixlore.dev>
-In-Reply-To: <532392@nixpkgs.nixlore.dev>
-References: <532392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pygitguardian: 1.30.0 -> 1.31.0-unstable-2026-06-16; ggshield: 1.50.4 -> 1.52.0
+Date: Fri, 26 Jun 2026 18:33:19 +0000
+Message-ID: <532318.c4812377686@nixpkgs.nixlore.dev>
+In-Reply-To: <532318@nixpkgs.nixlore.dev>
+References: <532318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532392#issuecomment-4812112618
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532318#issuecomment-4812377686
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Majiir Do you see any problems with the latest revision?  I added the `toString` bit that you caught with the first one.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532318`
+Commit: `1904b886f716dd00b8251792758626812bc8cc18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ggshield
+- python313Packages.pygitguardian
+- python314Packages.pygitguardian
