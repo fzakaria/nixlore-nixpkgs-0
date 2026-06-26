@@ -1,51 +1,28 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] modctl: init at 0.2.2
-Date: Fri, 26 Jun 2026 07:59:49 +0000
-Message-ID: <534946.c4807502123@nixpkgs.nixlore.dev>
-In-Reply-To: <534946@nixpkgs.nixlore.dev>
-References: <534946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] busybox: fix tests
+Date: Fri, 26 Jun 2026 08:43:22 +0000
+Message-ID: <534656.rc3480209555@nixpkgs.nixlore.dev>
+In-Reply-To: <534656.rc3473709212@nixpkgs.nixlore.dev>
+References: <534656@nixpkgs.nixlore.dev> <534656.rc3473709212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534946#issuecomment-4807502123
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534656#discussion_r3480209555
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -221,60 +228,48 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +
+> +        # Use $bindir/busybox directly and 'which sh' instead of 'which ls' since /bin/sh exists in the sandbox but /bin/ls does not
+> +        sed -i 's|$(command -v busybox)|$bindir/busybox|' which/which-uses-default-path
+> +        sed -i "s/which ls/which sh/" which/which-uses-default-path
+> +
+> +        # Using yes seems to be ignoring the SIGPIPE signal, which causes the test to hang
+> +        # Use seq + sed hack to generate the same output instead
+> +        sed -i 's@text=`yes "$text" | head -c 9999`@text=`seq 9999 | sed -E "s/.+/$text/" | head -c 9999`@' md5sum.tests
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 534946`
-Commit: `860aca60fd9f6eb7f7c254783ed08a92b165a27f`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- modctl
-
----
-
-modctl
-<pre>@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-Running phase: fixupPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;fixupPhase&quot; }
-checking for references to /nix/var/nix/builds/nix-20015-315899393/ in /nix/store/yaqbrib7rl9ymcbj28p2k8sgb84aaw4w-modctl-0.2.2...
-/nix/store/cv1d7p48379km6a85h4zp6kr86brh32q-audit-tmpdir.sh: line 39: 27742 Done                       find &quot;$dir&quot; -type f -not -path &#x27;*/.build-id/*&#x27; -print0
-     27743 Segmentation fault: 11     | while IFS= read -r -d &#x27;&#x27; file; do
-    if isELF &quot;$file&quot;; then
-        printf &#x27;%s\0&#x27; &quot;$file&quot; 1&gt;&amp;3;
-    else
-        if isScript &quot;$file&quot;; then
-            filename=${file##*/}; dir=${file%/*}; if [ -e &quot;$dir/.$filename-wrapped&quot; ]; then
-                printf &#x27;%s\0&#x27; &quot;$file&quot; 1&gt;&amp;4;
-            fi;
-        fi;
-    fi;
-done
-patching script interpreter paths in /nix/store/yaqbrib7rl9ymcbj28p2k8sgb84aaw4w-modctl-0.2.2
-stripping (with command strip and flags -S) in  /nix/store/yaqbrib7rl9ymcbj28p2k8sgb84aaw4w-modctl-0.2.2/bin
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }</pre>
+It doesn't work because the sandbox has a `SIGPIPE` behavior that `yes` is not handling well.
+But this got me thinking that maybe this could be something specific to busybox's implementation, so I tried to use coreutils' one and that one works. Replacing the usage of `yes` with the coreutils one seems like a less invasive and more maintainable choice.
