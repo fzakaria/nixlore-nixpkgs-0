@@ -1,40 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gradle_9: 9.4.1 -> 9.5.1
-Date: Thu, 25 Jun 2026 23:27:34 +0000
-Message-ID: <526567.c4805034539@nixpkgs.nixlore.dev>
-In-Reply-To: <526567@nixpkgs.nixlore.dev>
-References: <526567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/oo7-service: init
+Date: Fri, 26 Jun 2026 00:03:33 +0000
+Message-ID: <526624.rc3478403463@nixpkgs.nixlore.dev>
+In-Reply-To: <526624.rc3473438872@nixpkgs.nixlore.dev>
+References: <526624@nixpkgs.nixlore.dev> <526624.rc3473438872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526567#issuecomment-4805034539
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#discussion_r3478403463
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/desktops/oo7.nix b/nixos/modules/services/desktops/oo7.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +let
+> +  cfg = config.services.oo7;
+> +in
+> +{
+> +  options = {
+> +    services.oo7 = {
+> +      enable = lib.mkEnableOption ''
+> +        Whether to enable oo7, a service providing the Secret Service D-Bus API.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 526567`
-Commit: `05716045a29a257ef9f7eeeec2723352f980dfb0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- corretto25 (javaPackages.compiler.corretto25)
-- ed-odyssey-materials-helper
-- freeplane
-- gaiasky
-- gradle_9
-- gradle_9-unwrapped
-- jabref
-- keyguard
-- modrinth-app
-- modrinth-app-unwrapped
-- pkl
-- pkl-lsp
-- scli
-- signal-cli
+Thanks for clarifying, I wasn't aware of that behavior
