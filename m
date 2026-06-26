@@ -1,73 +1,103 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Fri, 26 Jun 2026 16:51:53 +0000
-Message-ID: <535735@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] patchelf: 0.15.2 -> 0.19.1
+Date: Fri, 26 Jun 2026 16:51:54 +0000
+Message-ID: <535735.patch.29607508b9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735/commits/29607508b9c3a89a8001dda3c3597136fd31dbeb
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the `/nix/store` dynamic linker "stat storm" (#481620): the loader searches every `DT_RUNPATH` directory for every soname, producing thousands of failing `openat`/`stat` syscalls at process startup. This teaches glibc to read a per binary `.note.nixos.ldcache` `PT_NOTE` of pre resolved `DT_NEEDED` paths, written by `patchelf --build-resolution-cache`, and resolve a binary's direct dependencies straight from it. The note is consulted after `LD_LIBRARY_PATH` and before the `DT_RUNPATH` walk, so `LD_LIBRARY_PATH`, `LD_PRELOAD` and `/run/opengl-driver` overrides keep working.
+0.19.x clears the regressions that kept the default pinned at 0.15.2:
+PT_LOAD alignment on --set-rpath (NixOS/patchelf#528), the in-place
+PHT-growth collision check (NixOS/patchelf#643), and the .dynamic
+DT_INIT/DT_FINI/*_ARRAY fixup on relocation (NixOS/patchelf#639). It
+also adds --build-resolution-cache, including two follow-ups
+(NixOS/patchelf#658, NixOS/patchelf#659) that record run-path
+components unresolvable at patch time (empty, relative, or naming
+directories absent in the build sandbox such as /run/opengl-driver/lib)
+as "?" search hints, so a note's exact entry from a later directory
+cannot invert RUNPATH precedence for runtime-populated directories.
+Mass rebuild: patchelf is in stdenv.
 
-See [Making devenv start fast, and the whole nixpkgs with it](https://devenv.sh/blog/2026/06/26/making-devenv-start-fast-and-the-whole-nixpkgs-with-it/) for in-depth explanation of all approaches considered.
+https://github.com/NixOS/patchelf/releases/tag/0.19.1
 
-### Measured (default on, patched glibc vs stock, same package versions)
+Keep doCheck off in the derivation itself, since patchelf sits on the
+stdenv bootstrap path that every build depends on, and expose the suite
+through passthru.tests so CI still exercises it out of band.
 
-| command | failing `openat` before | after | reduction |
-| --- | --- | --- | --- |
-| `magick --version` | 1233 | 8 | 99.4% |
-| `devenv version` | 483 | 28 | 94% |
+Gate that job on the platform rather than on stdenv.name as the old
+doCheck did. pkgs.patchelf is pinned to the bootstrap stdenv by the
+final stage's overrides, so its stdenv.name is
+"bootstrap-stage4-stdenv-linux", and the old `stdenv.name ==
+"stdenv-linux"` condition was therefore never true for it: the suite has
+in fact been dead for the default patchelf rather than merely skipped
+outside a plain Linux stdenv, which is what the old comment about
+failing 8 of 24 tests implied. Cross needs no gate of its own, since
+mkDerivation already computes doCheck && canExecuteHostOnBuild, which is
+false there.
 
-Residual opens are the irreducible glibc-hwcaps probes plus a few runtime `dlopen`s not recorded in the note. Full numbers and method in the blog post above.
+nix-build -A patchelf.tests.makecheck runs the suite on the bootstrap
+stdenv and passes: 69 total, 65 pass, 4 skip, 0 fail, 0 error.
 
-### Why staging
-
-This rebuilds the world:
-* `ldcache.patch` is applied to the default glibc, so every binary runs under a note aware loader.
-* A stdenv fixup hook runs `patchelf --build-resolution-cache` over each output's ELF files (registered from `preFixup` so it lands at the end of `postFixup`, after autoPatchelfHook has finalised the interpreter and RPATH; honours `dontPatchELF`; batches via `xargs`).
-* The default `patchelf` is bumped 0.15.2 -> 0.19.0, which carries the writer and the relocation fixes that had kept it pinned.
-
-### Commits
-
-1. `patchelf: 0.15.2 -> 0.19.0` (standalone; happy to split into its own PR since the bump benefits everyone)
-2. `glibc: read a per-DSO resolution-cache note and generate it by default`
-
-
-
-### Disclosure
-
-This pull request description and the changes were prepared with assistance from Claude (Claude Code, Claude Opus 4.8); the commits carry `Assisted-by` trailers per the automation/AI policy.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality (`tests.glibc-resolution-cache`; patchelf 0.19.0 own suite passes 63/63).
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- NixOS Release Notes
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 4.8, Claude Fable 5, Claude Opus 5)
+Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535735
-base-commit: 1ea7aae21f49087bfaf46e1791e5abdb4e53403d
+ .../tools/misc/patchelf/default.nix           | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+index 086e18e94185..c26a5acae101 100644
+--- a/pkgs/development/tools/misc/patchelf/default.nix
++++ b/pkgs/development/tools/misc/patchelf/default.nix
+@@ -2,6 +2,8 @@
+   lib,
+   stdenv,
+   fetchurl,
++  # Tests
++  patchelf,
+ }:
+ 
+ # Note: this package is used for bootstrapping fetchurl, and thus
+@@ -11,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "patchelf";
+-  version = "0.15.2";
++  version = "0.19.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/NixOS/${pname}/releases/download/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
++    sha256 = "sha256-LM4B3pNlOCn2q2iiDC7CdeHACpRhEHBKJ+ko0ubohxY=";
+   };
+ 
+   strictDeps = true;
+@@ -24,8 +26,21 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  # fails 8 out of 24 tests, problems when loading libc.so.6
+-  doCheck = stdenv.name == "stdenv-linux";
++  # patchelf is part of the stdenv bootstrap, so enabling checks here would run
++  # the test suite on the critical path that every build depends on. Keep it off
++  # and run the suite out-of-band: passthru.tests rebuilds patchelf with checks
++  # enabled, so CI still exercises them without slowing the bootstrap.
++  doCheck = false;
++
++  # The suite is ELF-specific and fails outside Linux, so gate on the platform
++  # rather than on stdenv.name as the old doCheck did: pkgs.patchelf is pinned
++  # to the bootstrap stdenv, which never carried that name, so the old
++  # condition silently disabled the tests everywhere. Cross needs no gate of
++  # its own, since mkDerivation already forces doCheck off when the host cannot
++  # execute on the builder.
++  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
++    makecheck = patchelf.overrideAttrs { doCheck = true; };
++  };
+ 
+   meta = {
+     homepage = "https://github.com/NixOS/patchelf";
