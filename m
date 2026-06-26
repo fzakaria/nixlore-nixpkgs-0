@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmpCheckPhaseHook: init
-Date: Fri, 26 Jun 2026 17:24:55 +0000
-Message-ID: <535725.merged.1782494695@nixpkgs.nixlore.dev>
-In-Reply-To: <535725@nixpkgs.nixlore.dev>
-References: <535725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] buf: 1.70.0 -> 1.71.0
+Date: Fri, 26 Jun 2026 17:25:22 +0000
+Message-ID: <535660.c4811834103@nixpkgs.nixlore.dev>
+In-Reply-To: <535660@nixpkgs.nixlore.dev>
+References: <535660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535660#issuecomment-4811834103
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d862c1367f87bf8464b75ba16192891c3d3e1077.
+@NixOS/nixpkgs-merge-bot merge
