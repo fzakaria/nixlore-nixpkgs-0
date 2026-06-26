@@ -1,81 +1,103 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] darwin.Csu: drop
-Date: Fri, 26 Jun 2026 06:53:10 +0000
-Message-ID: <535508.patch.fa7fbd4ac9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] darwin.ICU: drop `x86_64-darwin` support
+Date: Fri, 26 Jun 2026 06:53:11 +0000
+Message-ID: <535508.patch.fafbfd85dbfb@nixpkgs.nixlore.dev>
 In-Reply-To: <535508@nixpkgs.nixlore.dev>
 References: <535508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535508/commits/fa7fbd4ac9c5e4e52a35ce200d5dd43b1e35d5d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535508/commits/fafbfd85dbfb9331b27a888ab0e0c7b246ea161a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ap/apple-sdk/common/propagate-inputs.nix   | 18 +++++++-----------
- pkgs/stdenv/darwin/default.nix                 |  2 --
- pkgs/top-level/darwin-aliases.nix              |  1 +
- 3 files changed, 8 insertions(+), 13 deletions(-)
+ .../darwin/by-name/ic/ICU/package.nix         | 74 ++++++++-----------
+ 1 file changed, 32 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
-index f9551b5b9bad..f6e9cf4e2ef2 100644
---- a/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/propagate-inputs.nix
-@@ -48,17 +48,13 @@ in
- self: super: {
-   # These packages are propagated only because other platforms include them in their libc (or otherwise by default).
-   # Reducing the number of special cases required to support Darwin makes supporting it easier for package authors.
--  propagatedBuildInputs =
--    super.propagatedBuildInputs or [ ]
--    ++ [
--      libiconv
--      darwin.libresolv
--      darwin.libsbuf
--      # Shipped with the SDK only as a library with no headers
--      (lib.getLib darwin.libutil)
--    ]
--    # x86_64-darwin links the object files from Csu when targeting very old releases
--    ++ lib.optionals stdenvNoCC.hostPlatform.isx86_64 [ darwin.Csu ];
-+  propagatedBuildInputs = super.propagatedBuildInputs or [ ] ++ [
-+    libiconv
-+    darwin.libresolv
-+    darwin.libsbuf
-+    # Shipped with the SDK only as a library with no headers
-+    (lib.getLib darwin.libutil)
-+  ];
+diff --git a/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix b/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+index d2678d47b0bc..300dd48f27f3 100644
+--- a/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
++++ b/pkgs/os-specific/darwin/by-name/ic/ICU/package.nix
+@@ -104,48 +104,38 @@ let
+     ++ lib.optional withStatic "static";
+     outputBin = "dev";
  
-   # The Darwin module for Swift requires certain headers to be included in the SDK (and not just be propagated).
-   buildPhase = super.buildPhase or "" + ''
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index f98c8ce0a53d..b19cdcc54de2 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -285,7 +285,6 @@ let
-   };
-   sdkDarwinPackages = prevStage: {
-     inherit (prevStage.darwin)
--      Csu
-       adv_cmds
-       copyfile
-       libiconv
-@@ -1059,7 +1058,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-             prevStage.updateAutotoolsGnuConfigScriptsHook
-             prevStage.updateAutotoolsGnuConfigScriptsHook.gnu_config
-           ]
--          ++ lib.optionals localSystem.isx86_64 [ prevStage.darwin.Csu ]
-           ++ (with prevStage.darwin; [
-             binutils
-             binutils.bintools
-diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index 2d4608cc2201..96aab9d0af29 100644
---- a/pkgs/top-level/darwin-aliases.nix
-+++ b/pkgs/top-level/darwin-aliases.nix
-@@ -108,6 +108,7 @@ stubs
+-    postPatch =
+-      lib.optionalString self.finalPackage.doCheck (
+-        ''
+-          # Skip test for missing encodingSamples data.
+-          substituteInPlace test/cintltst/ucsdetst.c \
+-            --replace-fail "&TestMailFilterCSS" "NULL"
+-
+-          # Disable failing tests
+-          substituteInPlace test/cintltst/cloctst.c \
+-            --replace-fail 'TESTCASE(TestCanonicalForm);' ""
+-
+-          substituteInPlace test/intltest/rbbitst.cpp \
+-            --replace-fail 'TESTCASE_AUTO(TestExternalBreakEngineWithFakeYue);' ""
+-
+-          # Add missing test data. It’s not included in the source release.
+-          chmod u+w "$NIX_BUILD_TOP/source/icu"
+-          tar -C "$NIX_BUILD_TOP/source" -axf ${lib.escapeShellArg icu78.src} icu/testdata
+-        ''
+-        + lib.optionalString stdenv.hostPlatform.isx86_64 ''
+-          # These tests fail under Rosetta 2 with a floating-point exception.
+-          substituteInPlace test/intltest/caltest.cpp \
+-            --replace-fail 'TESTCASE_AUTO(Test22633RollTwiceGetTimeOverflow);' "" \
+-            --replace-fail 'TESTCASE_AUTO(Test22750Roll);' ""
+-        ''
+-      )
+-      + ''
+-        # Otherwise `make install` is broken.
+-        substituteInPlace Makefile.in \
+-          --replace-fail '$(top_srcdir)/../LICENSE' "$NIX_BUILD_TOP/source/icu/LICENSE"
+-        substituteInPlace config/dist-data.sh \
+-          --replace-fail "\''${top_srcdir}/../LICENSE" "$NIX_BUILD_TOP/source/icu/LICENSE"
+-
+-        # Make sure this ICU build puts C++ symbols in a distinct namespace to avoid symbol clashes with other ICU
+-        # implementations (including both the system ICU and builds of the upstream ICU).
+-        # This breaks binary compatibility for the C++ API, but it’s not ABI stable anyway. Without doing this,
+-        # `dotnet` crashes on macOS 26.4 when linked against `libicucore.A.dylib` from Nixpkgs.
+-        substituteInPlace common/unicode/uvernum.h \
+-          --replace-fail 'U_ICU_VERSION_SUFFIX ' 'U_ICU_VERSION_SUFFIX _nix'
+-        # Only enable symbol renaming for C++ symbols. C symbols need to remain unversioned for compatibility.
+-        substituteInPlace common/unicode/uversion.h \
+-          --replace-fail U_DISABLE_RENAMING 0
+-      '';
++    postPatch = lib.optionalString self.finalPackage.doCheck ''
++      # Skip test for missing encodingSamples data.
++      substituteInPlace test/cintltst/ucsdetst.c \
++        --replace-fail "&TestMailFilterCSS" "NULL"
++
++      # Disable failing tests
++      substituteInPlace test/cintltst/cloctst.c \
++        --replace-fail 'TESTCASE(TestCanonicalForm);' ""
++
++      substituteInPlace test/intltest/rbbitst.cpp \
++        --replace-fail 'TESTCASE_AUTO(TestExternalBreakEngineWithFakeYue);' ""
++
++      # Add missing test data. It’s not included in the source release.
++      chmod u+w "$NIX_BUILD_TOP/source/icu"
++      tar -C "$NIX_BUILD_TOP/source" -axf ${lib.escapeShellArg icu78.src} icu/testdata
++
++      # Otherwise `make install` is broken.
++      substituteInPlace Makefile.in \
++        --replace-fail '$(top_srcdir)/../LICENSE' "$NIX_BUILD_TOP/source/icu/LICENSE"
++      substituteInPlace config/dist-data.sh \
++        --replace-fail "\''${top_srcdir}/../LICENSE" "$NIX_BUILD_TOP/source/icu/LICENSE"
++
++      # Make sure this ICU build puts C++ symbols in a distinct namespace to avoid symbol clashes with other ICU
++      # implementations (including both the system ICU and builds of the upstream ICU).
++      # This breaks binary compatibility for the C++ API, but it’s not ABI stable anyway. Without doing this,
++      # `dotnet` crashes on macOS 26.4 when linked against `libicucore.A.dylib` from Nixpkgs.
++      substituteInPlace common/unicode/uvernum.h \
++        --replace-fail 'U_ICU_VERSION_SUFFIX ' 'U_ICU_VERSION_SUFFIX _nix'
++      # Only enable symbol renaming for C++ symbols. C symbols need to remain unversioned for compatibility.
++      substituteInPlace common/unicode/uversion.h \
++        --replace-fail U_DISABLE_RENAMING 0
++    '';
  
-   ### C ###
- 
-+  Csu = throw "darwin.Csu has been removed, as it was only used on `x86_64-darwin`, which is no longer supported"; # added 2026-06-26
-   cctools = pkgs.cctools; # added 2024-07-17
-   cctools-apple = pkgs.cctools; # added 2024-07-01
-   cctools-llvm = pkgs.cctools; # added 2024-07-01
+     # remove dependency on bootstrap-tools in early stdenv build
+     postInstall =
