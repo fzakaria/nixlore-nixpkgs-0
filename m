@@ -1,170 +1,159 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] tests.glibc-resolution-cache: cover mutable RUNPATH and bad note alignment
-Date: Fri, 26 Jun 2026 16:52:00 +0000
-Message-ID: <535735.patch.4d9fb3781e25@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] tests.glibc-resolution-cache: keep the crafted note alive through fixup
+Date: Fri, 26 Jun 2026 16:52:01 +0000
+Message-ID: <535735.patch.a9723f8dd2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <535735@nixpkgs.nixlore.dev>
 References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735/commits/4d9fb3781e2564a4f8809479afa8aace5e9be81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735/commits/a9723f8dd2fd119b2c599f2369dbf4e51da0ddd1
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-prog-mutable links against a RUNPATH whose first component exists while
-the note is generated but holds no libfoo, the case patchelf records
-neither as a hit nor as a "?" search hint.  The test asserts the note
-carries the exact real/ entry and no hint for that directory, then
-populates the directory and requires the override to win.  That only
-holds because the loader now declines a cache whose RUNPATH is not
-entirely inside /nix/store, so this is the regression test for the
-stability predicate.
+The empty-descriptor fixture never carried a note, so every assertion
+about it was satisfied by a binary with no cache at all and could not
+have failed.
 
-A small native helper rewrites every PT_NOTE p_align to all ones, so the
-reader meets a non-power-of-two alignment on a real binary rather than a
-synthetic one, covering the walk's new validation and its termination.
+patchelf's --shrink-rpath calls removeResolutionCache(), deleting any
+.note.nixos.ldcache it did not itself write on the assumption that it is
+stale, and it runs from fixupOutput, ahead of the note hook in
+postFixup. Real packages are unaffected, since their note is written
+afterwards, which is exactly why the hook registers there. But a note
+placed by the linker is stripped before the binary ships, so the fixture
+shipped without one.
+
+Give it its own package carrying dontPatchELF alongside the
+dontGenerateLDCache it already needed, rather than relaxing the control
+package: control earns its name by running exactly the fixups the cached
+package runs, and weakening that would undermine every comparison in the
+test.
+
+Then close the hole that let this pass unnoticed. Being an SHT_NOTE
+section does not imply the loader can see it, because the reader only
+walks PT_NOTE segments, so assert that a PT_NOTE actually maps the
+section. Checked both ways against a binary with the note and one with
+it shrink-stripped.
 
 Assisted-by: Claude Code (Claude Opus 5)
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
- pkgs/test/glibc-resolution-cache/default.nix | 91 +++++++++++++++++++-
- 1 file changed, 87 insertions(+), 4 deletions(-)
+ pkgs/test/glibc-resolution-cache/default.nix | 63 ++++++++++++++++----
+ 1 file changed, 53 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/test/glibc-resolution-cache/default.nix b/pkgs/test/glibc-resolution-cache/default.nix
-index 31a93c9b75fc..de9ce2925e96 100644
+index de9ce2925e96..3f4360f1c86c 100644
 --- a/pkgs/test/glibc-resolution-cache/default.nix
 +++ b/pkgs/test/glibc-resolution-cache/default.nix
-@@ -28,10 +28,12 @@
- # A third fixture bakes a RUNPATH whose first directory does not exist while
- # the note is generated (the /run/opengl-driver/lib pattern): patchelf must
- # record it as a "?" search hint rather than drop it, so the loader still
--# probes it at run time. This test populates that directory afterwards with an
--# overriding libfoo and asserts the override wins over the note's exact real/
--# entry. The fixture relies on the sandbox build root being /build for both
--# the fixture build and this test, like the LD_DEBUG assumption above.
-+# probes it at run time. A companion fixture covers an existing but mutable
-+# absolute directory. Patchelf 0.19.1 emits no "?" hint for that case when the
-+# soname is absent, so glibc must decline the cache for any non-store RUNPATH
-+# and preserve first-match semantics if the directory is populated later.
-+# Both fixtures rely on the sandbox build root being /build for the fixture
-+# build and this test, like the LD_DEBUG assumption above.
- #
- # A fourth fixture links a hand-crafted note whose descriptor is a bare
- # "\0\0", i.e. an empty pair sequence, something patchelf never emits (it
-@@ -97,6 +99,10 @@ let
+@@ -40,10 +40,15 @@
+ # writes no note at all when it has nothing to record). The loader must treat
+ # it as an empty cache: no hits, graceful fallback to the normal RUNPATH walk,
+ # and the program still runs. Because the linker (not patchelf) places this
+-# note, it shares a PT_NOTE segment with the GNU build-id and ABI-tag notes,
+-# so this also exercises the reader stepping over foreign notes. It lives in
+-# the control package: generate-ld-cache rightly fails the build when a
+-# binary already carries a note with a different descriptor.
++# note, it lands in the 4-aligned PT_NOTE segment next to .note.ABI-tag, so it
++# also exercises the reader stepping over a foreign note inside one segment.
++#
++# That fixture needs its own package, built with both dontGenerateLDCache (the
++# note hook rightly fails a build whose binary already carries a note with a
++# different descriptor) and dontPatchELF, because patchelf --shrink-rpath
++# deletes a .note.nixos.ldcache it did not itself write and runs before the
++# note hook. Keeping it out of the control package leaves that package running
++# exactly the fixups the cached one does.
+ 
+ {
+   lib,
+@@ -58,11 +63,28 @@ let
+   # (when enabled) is written by the normal fixup hooks, and the interpreter is
+   # whatever the default stdenv uses.
+   mkProg =
+-    { generateCache }:
++    {
++      generateCache,
++      craftedNote ? false,
++    }:
+     stdenv.mkDerivation {
+-      name = "ld-cache-${if generateCache then "cached" else "control"}";
++      name = "ld-cache-${
++        if generateCache then
++          "cached"
++        else if craftedNote then
++          "crafted"
++        else
++          "control"
++      }";
+       dontUnpack = true;
+       dontGenerateLDCache = !generateCache;
++      # patchelf --shrink-rpath deletes any .note.nixos.ldcache it finds,
++      # treating a note it did not just write as stale, and it runs from
++      # fixupOutput, before the note hook. That is harmless for real packages
++      # (their note is written afterwards, in postFixup) but it would strip a
++      # note placed by the linker before this fixture ever runs, leaving a
++      # binary that silently tests nothing. Skip that pass here only.
++      dontPatchELF = craftedNote;
+       nativeBuildInputs = [ patchelf ];
+       buildPhase = ''
+         runHook preBuild
+@@ -103,7 +125,7 @@ let
            -L$out/lib/real -lfoo \
            -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/real"
  
-+        $CC main_foo.c -o $out/bin/prog-mutable \
-+          -L$out/lib/real -lfoo \
-+          -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/real"
-+
-         ${lib.optionalString (!generateCache) ''
+-        ${lib.optionalString (!generateCache) ''
++        ${lib.optionalString craftedNote ''
            # A well-formed note (padded to the 4-byte boundary, so readelf and
            # the loader agree on where it ends) whose descriptor is just the
-@@ -115,6 +121,45 @@ let
-           $CC main.c empty-note.s -o $out/bin/prog-empty \
-             -L$out/lib/dep -lbar -L$out/lib/real -lfoo \
-             -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/dep:$out/lib/real"
-+
-+          # Native helper used by the outer test to corrupt PT_NOTE p_align
-+          # values without depending on the ELF class of the test platform.
-+          printf '%s\n' \
-+            '#include <elf.h>' \
-+            '#include <fcntl.h>' \
-+            '#include <stdio.h>' \
-+            '#include <unistd.h>' \
-+            '#if __SIZEOF_POINTER__ == 8' \
-+            'typedef Elf64_Ehdr Ehdr;' \
-+            'typedef Elf64_Phdr Phdr;' \
-+            '#define NATIVE_CLASS ELFCLASS64' \
-+            '#else' \
-+            'typedef Elf32_Ehdr Ehdr;' \
-+            'typedef Elf32_Phdr Phdr;' \
-+            '#define NATIVE_CLASS ELFCLASS32' \
-+            '#endif' \
-+            'int main(int argc, char **argv) {' \
-+            '  if (argc != 2) return 2;' \
-+            '  int fd = open(argv[1], O_RDWR);' \
-+            '  Ehdr eh;' \
-+            '  if (fd < 0 || pread(fd, &eh, sizeof eh, 0) != sizeof eh' \
-+            '      || eh.e_ident[EI_CLASS] != NATIVE_CLASS' \
-+            '      || eh.e_phentsize != sizeof(Phdr)) return 2;' \
-+            '  int changed = 0;' \
-+            '  for (unsigned int i = 0; i < eh.e_phnum; ++i) {' \
-+            '    off_t off = eh.e_phoff + (off_t) i * eh.e_phentsize;' \
-+            '    Phdr ph;' \
-+            '    if (pread(fd, &ph, sizeof ph, off) != sizeof ph) return 2;' \
-+            '    if (ph.p_type == PT_NOTE) {' \
-+            '      ph.p_align = -1;' \
-+            '      if (pwrite(fd, &ph, sizeof ph, off) != sizeof ph) return 2;' \
-+            '      changed = 1;' \
-+            '    }' \
-+            '  }' \
-+            '  if (close(fd) != 0) return 2;' \
-+            '  return changed ? 0 : 1;' \
-+            '}' > corrupt-note-align.c
-+          $CC -Wall -Wextra -Werror -o $out/bin/corrupt-note-align corrupt-note-align.c
-         ''}
+           # end-of-sequence NUL plus one more: an empty cache.
+@@ -190,10 +212,17 @@ let
  
-         runHook postBuild
-@@ -133,6 +178,13 @@ let
-         # proves a library placed there at run time wins over the note's exact
-         # real/ entry.
-         patchelf --set-rpath "/build/ld-cache-runtime-libs:$out/lib/real" "$out/bin/prog-runtime"
-+
-+        # Unlike prog-runtime's missing directory, this directory exists when
-+        # patchelf builds the note. patchelf therefore records neither a "?"
-+        # hint nor a miss for it. The loader must still search it at run time
-+        # because an absolute non-store directory is mutable.
-+        mkdir -p /build/ld-cache-existing-libs
-+        patchelf --set-rpath "/build/ld-cache-existing-libs:$out/lib/real" "$out/bin/prog-mutable"
-       '';
-     };
- 
-@@ -226,6 +278,29 @@ runCommand "glibc-resolution-cache-test"
-     "$control/bin/prog-runtime" || rc=$?
+   cached = mkProg { generateCache = true; };
+   control = mkProg { generateCache = false; };
++  # Separate from `control` so that `control` keeps running exactly the fixups
++  # `cached` does, which is what makes it a fair comparison; only this fixture
++  # needs the shrink-rpath pass skipped.
++  crafted = mkProg {
++    generateCache = false;
++    craftedNote = true;
++  };
+ in
+ runCommand "glibc-resolution-cache-test"
+   {
+-    inherit cached control;
++    inherit cached control crafted;
+     nativeBuildInputs = [ binutils ]; # readelf
+     meta = {
+       description = "End-to-end test of the glibc DT_NEEDED resolution cache note";
+@@ -301,7 +330,21 @@ runCommand "glibc-resolution-cache-test"
+     "$control/bin/prog-mutable" || rc=$?
      [ "$rc" -eq 42 ]
  
-+    prog_mutable="$cached/bin/prog-mutable"
+-    prog_empty="$control/bin/prog-empty"
++    prog_empty="$crafted/bin/prog-empty"
 +
-+    echo "[test] patchelf records no search hint for an existing mutable directory"
-+    readelf -p .note.nixos.ldcache "$prog_mutable" \
-+      | grep -qF "=$cached/lib/real/libfoo.so.1"
-+    if readelf -p .note.nixos.ldcache "$prog_mutable" \
-+        | grep -qF "?/build/ld-cache-existing-libs"; then
-+      echo "  unexpected search hint for existing mutable directory" >&2
-+      exit 1
-+    fi
-+
-+    echo "[test] a mutable directory populated later still wins (returns 42)"
-+    mkdir -p /build/ld-cache-existing-libs
-+    cp "$cached/lib/over/libfoo.so.1" /build/ld-cache-existing-libs/
-+    rc=0
-+    "$prog_mutable" || rc=$?
-+    [ "$rc" -eq 42 ]
-+
-+    echo "[test] the mutable-directory control agrees (returns 42)"
-+    rc=0
-+    "$control/bin/prog-mutable" || rc=$?
-+    [ "$rc" -eq 42 ]
-+
-     prog_empty="$control/bin/prog-empty"
++    # Without this the rest of the empty-note block is satisfied just as well by
++    # a binary that has no note at all, which is exactly what shrink-rpath used
++    # to leave behind. The reader only walks PT_NOTE segments, so being an
++    # SHT_NOTE section is not enough: require the section to be mapped by one.
++    echo "[test] the linker-placed note survived the build and sits in a PT_NOTE"
++    readelf -lW "$prog_empty" | awk '
++      /^ +Type +Offset/            { inph = 1; idx = 0; next }
++      inph && NF == 0              { inph = 0 }
++      inph && $1 ~ /^[A-Z_]+$/     { if ($1 == "NOTE") note[sprintf("%02d", idx)] = 1; idx++ }
++      /Section to Segment mapping/ { inmap = 1; next }
++      inmap && ($1 in note)        { if (index($0, ".note.nixos.ldcache")) found = 1 }
++      END                          { exit found ? 0 : 1 }
++    '
  
      echo "[test] the crafted note carries an empty two-NUL descriptor"
-@@ -248,6 +323,14 @@ runCommand "glibc-resolution-cache-test"
-     "$prog_empty" || rc=$?
+     readelf -n "$prog_empty" | grep NixOS | grep -q 0x00000002
+@@ -326,7 +369,7 @@ runCommand "glibc-resolution-cache-test"
+     echo "[test] a malformed non-power-of-two PT_NOTE alignment cannot hang the loader"
+     cp "$prog" ./prog-bad-note-align
+     chmod u+w ./prog-bad-note-align
+-    "$control/bin/corrupt-note-align" ./prog-bad-note-align
++    "$crafted/bin/corrupt-note-align" ./prog-bad-note-align
+     rc=0
+     timeout 5 ./prog-bad-note-align || rc=$?
      [ "$rc" -eq 7 ]
- 
-+    echo "[test] a malformed non-power-of-two PT_NOTE alignment cannot hang the loader"
-+    cp "$prog" ./prog-bad-note-align
-+    chmod u+w ./prog-bad-note-align
-+    "$control/bin/corrupt-note-align" ./prog-bad-note-align
-+    rc=0
-+    timeout 5 ./prog-bad-note-align || rc=$?
-+    [ "$rc" -eq 7 ]
-+
-     echo "[test] PASS"
-     touch "$out"
-   ''
