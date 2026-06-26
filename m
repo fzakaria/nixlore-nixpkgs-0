@@ -1,17 +1,19 @@
-From: "xiaoyintx" <xiaoyintx@users.noreply.github.com>
+From: "JaccoVE" <JaccoVE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why not update your nixos-channel's extension??
-Date: Fri, 26 Jun 2026 07:23:08 +0000
-Message-ID: <533559.c4807273042@nixpkgs.nixlore.dev>
-In-Reply-To: <533559@nixpkgs.nixlore.dev>
-References: <533559@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut: Fails to launch
+Date: Fri, 26 Jun 2026 07:27:03 +0000
+Message-ID: <533958.c4807296944@nixpkgs.nixlore.dev>
+In-Reply-To: <533958@nixpkgs.nixlore.dev>
+References: <533958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533559#issuecomment-4807273042
-X-GitHub-Login: xiaoyintx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533958#issuecomment-4807296944
+X-GitHub-Login: JaccoVE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think this is pending on [#516304](https://github.com/NixOS/nixpkgs/pull/516304)
+Okay clear, it shows glog-0.7.1 as immediate parent:
 
-Ok,thank you
+https://github.com/user-attachments/assets/a9538b62-87cc-4dd8-bb7e-5f2a83d33ce2
+
+I think your probably right in that it should be some environment/runtime issue on my system if Shotcut runs fine for other users. Since the Flatpak workaround works for me, I will stop debugging the issue and use that instead. Thanks for your time!
