@@ -1,44 +1,33 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor: 0.4.9.10 -> 0.4.9.11
-Date: Fri, 26 Jun 2026 13:39:44 +0000
-Message-ID: <535673.patch.6051f30e3b22@nixpkgs.nixlore.dev>
-In-Reply-To: <535673@nixpkgs.nixlore.dev>
-References: <535673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docs: add header feature to nrd to inject a custom headers
+Date: Fri, 26 Jun 2026 13:40:30 +0000
+Message-ID: <535662.c4810110018@nixpkgs.nixlore.dev>
+In-Reply-To: <535662@nixpkgs.nixlore.dev>
+References: <535662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535673/commits/6051f30e3b2278e544c13b805877a9e092b54add
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535662#issuecomment-4810110018
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-release notes: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.11/ReleaseNotes
-diff: https://gitlab.torproject.org/tpo/core/tor/-/compare/tor-0.4.9.10...tor-0.4.9.11
-trove: https://gitlab.torproject.org/tpo/core/team/-/wikis/NetworkTeam/TROVE
+Seems we need to merge renderer changes before the usage changes. doc/default.nix imports a pinned nixpkgs version from ci/default.nix. 
 
-this release fixes one low severity security issue, where a malicious
-exit could crash a client.
+For working on the renderer this is a bit annoying / extra hussle.
 
-Fixes: TROVE-2026-026
----
- pkgs/by-name/to/tor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Steps/gates to merge this simple change:
 
-diff --git a/pkgs/by-name/to/tor/package.nix b/pkgs/by-name/to/tor/package.nix
-index 337689812576..702b491f22e2 100644
---- a/pkgs/by-name/to/tor/package.nix
-+++ b/pkgs/by-name/to/tor/package.nix
-@@ -46,11 +46,11 @@ in
+- merge the nrd changes (first commit of this  PR)
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tor";
--  version = "0.4.9.10";
-+  version = "0.4.9.11";
- 
-   src = fetchurl {
-     url = "https://dist.torproject.org/tor-${finalAttrs.version}.tar.gz";
--    hash = "sha256-3+6QTq6Pw4ouOzURVPisD8oqZkkDjxp+allGHeV9pH8=";
-+    hash = "sha256-LmwXIBGMgSrPAHn9R8+Rtr+rpddmwyHE09KijWoRqO0=";
-   };
- 
-   outputs = [
+- nrd change makes it into unstable channel
+- unstable channel is not broken.
+- somebody needs to bump ci/pinned.json
+
+- merge the --header invocations  (second two commits of this PR)
+
+- changes make it into unstable channel 
+- unstable channel is not broken.
+- somebody needs to bump flake.lock in nixos-homepage
+
+Seems like lot of bumping and channel unblocking to me for what should be trivial doc-changes
