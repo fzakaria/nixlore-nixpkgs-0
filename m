@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: backport tar symlink bug fix
-Date: Fri, 26 Jun 2026 09:51:26 +0000
-Message-ID: <535282.reopened.1782467486@nixpkgs.nixlore.dev>
-In-Reply-To: <535282@nixpkgs.nixlore.dev>
-References: <535282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.18.5 -> 2.19.1
+Date: Fri, 26 Jun 2026 09:52:06 +0000
+Message-ID: <535491.r4578491235@nixpkgs.nixlore.dev>
+In-Reply-To: <535491@nixpkgs.nixlore.dev>
+References: <535491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535491#pullrequestreview-4578491235
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
