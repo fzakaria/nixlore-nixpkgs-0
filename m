@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "darkone-linux" <darkone-linux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badsecrets: 1.2.0 -> 1.2.1
-Date: Fri, 26 Jun 2026 22:02:41 +0000
-Message-ID: <535820.r4582988336@nixpkgs.nixlore.dev>
-In-Reply-To: <535820@nixpkgs.nixlore.dev>
-References: <535820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canboat: init at 6.2.2
+Date: Fri, 26 Jun 2026 22:04:08 +0000
+Message-ID: <535827.closed.1782511448@nixpkgs.nixlore.dev>
+In-Reply-To: <535827@nixpkgs.nixlore.dev>
+References: <535827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535820#pullrequestreview-4582988336
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535827
+X-GitHub-Login: darkone-linux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Closed without merging.
