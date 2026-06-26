@@ -1,47 +1,87 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.landmarks:_1.5_=E2=86=92_1.7?=
-Date: Fri, 26 Jun 2026 05:26:55 +0000
-Message-ID: <535485@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.landmarks:_1.5_=E2=86=92_1.7?=
+Date: Fri, 26 Jun 2026 05:26:56 +0000
+Message-ID: <535485.patch.42cc694c39a7@nixpkgs.nixlore.dev>
+In-Reply-To: <535485@nixpkgs.nixlore.dev>
+References: <535485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535485/commits/42cc694c39a7cc0a95bbbe6eb1844b6e297151f8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535485
-base-commit: 6287cc28a6952c5ea43a4f9d8a3a887ad0b0817f
+ .../ocaml-modules/landmarks-ppx/default.nix          | 12 +++---------
+ pkgs/development/ocaml-modules/landmarks/default.nix | 10 ++++------
+ 2 files changed, 7 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+index dedaee7e9c5c..06923412f2f0 100644
+--- a/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
++++ b/pkgs/development/ocaml-modules/landmarks-ppx/default.nix
+@@ -1,8 +1,5 @@
+ {
+-  lib,
+   buildDunePackage,
+-  fetchpatch,
+-  ocaml,
+   landmarks,
+   ppxlib,
+ }:
+@@ -10,17 +7,14 @@
+ buildDunePackage {
+   pname = "landmarks-ppx";
+ 
+-  inherit (landmarks) src version;
++  minimalOCamlVersion = "5.3";
+ 
+-  patches = lib.optional (lib.versionAtLeast ppxlib.version "0.36") (fetchpatch {
+-    url = "https://github.com/LexiFi/landmarks/commit/367c229e3275a83f81343ba116374bb68abc9d83.patch";
+-    hash = "sha256-Qxue+++sNV6EHJGX1mbIeY2E2D5NuFpmIIBkTyvGvo8=";
+-  });
++  inherit (landmarks) src version;
+ 
+   buildInputs = [ ppxlib ];
+   propagatedBuildInputs = [ landmarks ];
+ 
+-  doCheck = lib.versionAtLeast ocaml.version "5.1";
++  doCheck = true;
+ 
+   meta = landmarks.meta // {
+     description = "Preprocessor instrumenting code using the landmarks library";
+diff --git a/pkgs/development/ocaml-modules/landmarks/default.nix b/pkgs/development/ocaml-modules/landmarks/default.nix
+index 757417c82f23..09600d6178c7 100644
+--- a/pkgs/development/ocaml-modules/landmarks/default.nix
++++ b/pkgs/development/ocaml-modules/landmarks/default.nix
+@@ -2,25 +2,23 @@
+   lib,
+   fetchFromGitHub,
+   buildDunePackage,
+-  ocaml,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "landmarks";
+-  version = "1.5";
+-  minimalOCamlVersion = "4.08";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "LexiFi";
+     repo = "landmarks";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eIq02D19OzDOrMDHE1Ecrgk+T6s9vj2X6B2HY+z+K8Q=";
++    hash = "sha256-9o9jf0M3zKc+Xojs4dqPRctYswSYqIo0jeOvkfdLfZ4=";
+   };
+ 
+-  doCheck = lib.versionAtLeast ocaml.version "4.08" && lib.versionOlder ocaml.version "5.0";
++  doCheck = true;
+ 
+   meta = {
+-    inherit (finalAttrs.src.meta) homepage;
++    homepage = "https://github.com/LexiFi/landmarks";
+     description = "Simple Profiling Library for OCaml";
+     longDescription = ''
+       Landmarks is a simple profiling library for OCaml. It provides
