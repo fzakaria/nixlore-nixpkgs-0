@@ -1,32 +1,61 @@
-From: "faukah" <fau@faukah.com>
+From: "Crocmagnon" <Crocmagnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coder: modernize
-Date: Fri, 26 Jun 2026 22:41:38 +0000
-Message-ID: <535843.patch.b0f0eee98668@nixpkgs.nixlore.dev>
-In-Reply-To: <535843@nixpkgs.nixlore.dev>
-References: <535843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_playwright_1.60.0_=E2=86=92_v1.61.1?=
+Date: Fri, 26 Jun 2026 22:41:57 +0000
+Message-ID: <535844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535843/commits/b0f0eee986681b22cfddc96b3f5085fff4bd3089
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535844
+X-GitHub-Login: Crocmagnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coder/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/co/coder/package.nix b/pkgs/by-name/co/coder/package.nix
-index 78adeb7f8819..e0059f106ed6 100644
---- a/pkgs/by-name/co/coder/package.nix
-+++ b/pkgs/by-name/co/coder/package.nix
-@@ -35,6 +35,9 @@ in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "coder";
-   version = channels.${channel}.version;
-+
-+  __structuredAttrs = true;
-+
-   src = fetchurl {
-     hash = (channels.${channel}.hash).${system};
- 
+- Unstable (26.11)
+
+### Package name
+
+playwright
+
+### Upstream version
+
+v1.61.1
+
+### Nixpkgs version
+
+v1.60.0
+
+### Changelog
+
+https://github.com/microsoft/playwright/releases/tag/v1.61.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@kalekseev
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535844
