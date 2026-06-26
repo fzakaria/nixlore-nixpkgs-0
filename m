@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kanboard - Cross-User Deletion of Persistent Login Sessions via Unvalidated Session ID
-Date: Fri, 26 Jun 2026 10:55:35 +0000
-Message-ID: <535589@nixpkgs.nixlore.dev>
+Subject: SeaweedFS: Path traversal in the S3 and Iceberg REST gateways allows cross-bucket access
+Date: Fri, 26 Jun 2026 10:55:39 +0000
+Message-ID: <535590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535590
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2001)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2002)
 
-## [CVE-2026-56774](https://nvd.nist.gov/vuln/detail/CVE-2026-56774)
+## [CVE-2026-54917](https://nvd.nist.gov/vuln/detail/CVE-2026-54917)
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+**7.8 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): High (H)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,27 +49,29 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Kanboard - Cross-User Deletion of Persistent Login Sessions via Unvalidated Session ID**
-Kanboard through 1.2.52, fixed in commit 928c68a, UserViewController::removeSession fails to validate the session id parameter before passing it to RememberMeSessionModel::remove, allowing authenticated users to delete other users' Remember Me sessions. Attackers can enumerate sequential session IDs and mass-invalidate persistent login sessions of any user, including administrators, forcing re-authentication and causing denial of service.
+**SeaweedFS: Path traversal in the S3 and Iceberg REST gateways allows cross-bucket access**
+SeaweedFS is a distributed storage system for object storage (S3), file systems, and Iceberg tables. Prior to 4.30, the S3 API gateway and the Iceberg REST catalog gateway construct their routers with mux.NewRouter().SkipClean(true). With path cleaning disabled, a .. segment inside the URL survives routing, so a request such as `GET /bucket-A/../evil-bucket/key`, is matched as bucket=bucket-A, object=../evil-bucket/key. The captured object key is then joined into a filer path with util.JoinPath (S3) / path.Join (Iceberg), which collapse the .. server-side, so the actual read or write lands in evil-bucket. This vulnerability is fixed in 4.30.
 
 ### References
 
-- [Researcher Disclosure](https://github.com/kanboard/kanboard/issues/5829) (`technical-description`, `exploit`)
-- [Pull Request](https://github.com/kanboard/kanboard/pull/5831) (`issue-tracking`)
-- [Patch Commit](https://github.com/kanboard/kanboard/commit/928c68aa2b7c00092dd71084d329b912e229f3d1) (`patch`)
-- https://www.vulncheck.com/advisories/kanboard-cross-user-deletion-of-persistent-login-sessions-via-unvalidated-session-id (`third-party-advisory`)
+- [https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-w62w-66v9-vvgv](https://github.com/seaweedfs/seaweedfs/security/advisories/GHSA-w62w-66v9-vvgv) (`x_refsource_CONFIRM`, `exploit`)
+- [https://github.com/seaweedfs/seaweedfs/pull/9687](https://github.com/seaweedfs/seaweedfs/pull/9687) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `kanboard` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+kanboard+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.52@nixos-26.05
-  - 1.2.52@nixos-unstable
-Affected package maintainers: cc @yzx9
+- `seaweedfs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+seaweedfs+in%3Atitle+-%3E+in%3Atitle))
+  - 4.19@nixos-26.05
+  - 4.31@nixos-unstable
+Affected package maintainers: cc @azahi, @cmacrae, @wozeparrot
 
+### Additional comment
+```
+Needs some backports
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/535589
+GitHub: https://github.com/NixOS/nixpkgs/issues/535590
