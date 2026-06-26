@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdlog: init at 1.10.0
-Date: Thu, 25 Jun 2026 09:17:05 +0000
-Message-ID: <502829.merged.1782379025@nixpkgs.nixlore.dev>
-In-Reply-To: <502829@nixpkgs.nixlore.dev>
-References: <502829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaytreesave: init at 0.4.0
+Date: Fri, 26 Jun 2026 03:20:16 +0000
+Message-ID: <502949.rc3478935960@nixpkgs.nixlore.dev>
+In-Reply-To: <502949.patch.b9e8d5cf65ec@nixpkgs.nixlore.dev>
+References: <502949@nixpkgs.nixlore.dev> <502949.patch.b9e8d5cf65ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502829
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502949#discussion_r3478935960
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc1cb276f504f681859019f13c68f3517443d91d.
+> diff --git a/pkgs/by-name/sw/swaytreesave/package.nix b/pkgs/by-name/sw/swaytreesave/package.nix
+
+just `"out"` is the default. you can remove this or add more (if there are man outputs or whatever)
