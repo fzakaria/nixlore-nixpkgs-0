@@ -1,61 +1,46 @@
-From: "Crocmagnon" <Crocmagnon@users.noreply.github.com>
+From: "sspeaks" <sspeaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_playwright_1.60.0_=E2=86=92_v1.61.1?=
-Date: Fri, 26 Jun 2026 22:41:57 +0000
-Message-ID: <535844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailspring: fix indefinite build hang during electron packaging
+Date: Fri, 26 Jun 2026 22:42:07 +0000
+Message-ID: <535845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535844
-X-GitHub-Login: Crocmagnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535845
+X-GitHub-Login: sspeaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## Description
 
-- Unstable (26.11)
+`mailspring` hangs forever during its build (the Electron packaging step), both on Hydra and reproducibly locally. See #535781 and the [Hydra log](https://hydra.nixos.org/build/332813026/nixlog/8).
 
-### Package name
+### Root cause
 
-playwright
+The build zips the already-unpacked `${electron.dist}` into `electron.zip` only so that `@electron/packager` (18.3.6) can unzip it again. Its `extract-zip` (2.0.1) dependency intermittently **deadlocks mid-extraction** on newer Node: the write stream for an entry never fires its completion event, so extraction `await`s a promise that never resolves. The process goes completely idle (all libuv workers parked in `futex_do_wait`, main thread in `epoll_wait`, ~0 syscalls) while the `---> Packaging for Ns` timer ticks on forever.
 
-### Upstream version
+I confirmed this by reproducing the exact Hydra derivation locally and stracing the hung `node app/build/build.js`: it had FDs open on `electron.zip` (read) and a half-written `libvk_swiftshader.so` (write), with no pending I/O. Because the failure depends on stream timing, it passed `nixpkgs-review` but hangs on Hydra.
 
-v1.61.1
+### Fix
 
-### Nixpkgs version
+Skip the zip round-trip entirely: hand `@electron/packager` the unpacked Electron dist and replace its extract step with a recursive copy (`fs.cpSync`), avoiding `extract-zip`. Also drops the now-unused `zip` `nativeBuildInput`.
 
-v1.60.0
+Verified with a local `nix build .#mailspring`: the build now completes instead of hanging, producing a working `bin/mailspring` that wraps `electron-41.7.2` with the assembled `app.asar`.
 
-### Changelog
+Fixes #535781
 
-https://github.com/microsoft/playwright/releases/tag/v1.61.1
+cc @wrench-exile-legacy
 
-### Additional context
+## Things done
 
-_No response_
-
-### Notify maintainers
-
-@kalekseev
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s):
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality: built and confirmed the indefinite hang is resolved; `result/bin/mailspring` is produced and references electron + the `app.asar`.
+- [x] Ran `nixpkgs-review`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md) and other READMEs
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/535844
+GitHub: https://github.com/NixOS/nixpkgs/pull/535845
+base-commit: 05d5cf8425f3622c0c28c00a61232d4501508791
