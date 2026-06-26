@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 152.0.2 -> 152.0.3
-Date: Fri, 26 Jun 2026 13:54:09 +0000
-Message-ID: <535573.merged.1782482049@nixpkgs.nixlore.dev>
-In-Reply-To: <535573@nixpkgs.nixlore.dev>
-References: <535573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] forge-mtg: 2.0.12 -> 2.0.13
+Date: Fri, 26 Jun 2026 13:54:19 +0000
+Message-ID: <535661.r4579983580@nixpkgs.nixlore.dev>
+In-Reply-To: <535661@nixpkgs.nixlore.dev>
+References: <535661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535661#pullrequestreview-4579983580
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa683f796d1ef34b1724f0d039ae31c1e2bd960d.
+Approved.
+
+Reviewed-by: dyegoaurelio <dyegoaurelio@users.noreply.github.com>
