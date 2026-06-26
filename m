@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.8.0 -> 11.9.0
-Date: Fri, 26 Jun 2026 18:48:08 +0000
-Message-ID: <535767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffyml: init at 1.7.0
+Date: Fri, 26 Jun 2026 18:48:09 +0000
+Message-ID: <535583.c4812476210@nixpkgs.nixlore.dev>
+In-Reply-To: <535583@nixpkgs.nixlore.dev>
+References: <535583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535767
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535583#issuecomment-4812476210
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534763.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 535583`
+Commit: `3e6b3f2d7e2885749f6da23a54ed15bee6a2cf4b`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535767
-base-commit: faa1c99088a521455d0507b7b99942c6ab30f8c7
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diffyml
