@@ -1,27 +1,27 @@
-From: "OlivierNicole" <OlivierNicole@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ansi: init at 0.7.0
-Date: Fri, 26 Jun 2026 12:02:20 +0000
-Message-ID: <535547.rc3481238524@nixpkgs.nixlore.dev>
-In-Reply-To: <535547.rc3480815807@nixpkgs.nixlore.dev>
-References: <535547@nixpkgs.nixlore.dev> <535547.rc3480815807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] concord-tui: 2.2.2 -> 2.2.7
+Date: Fri, 26 Jun 2026 12:02:47 +0000
+Message-ID: <535425.c4809393041@nixpkgs.nixlore.dev>
+In-Reply-To: <535425@nixpkgs.nixlore.dev>
+References: <535425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535547#discussion_r3481238524
-X-GitHub-Login: OlivierNicole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535425#issuecomment-4809393041
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ansi/default.nix b/pkgs/development/ocaml-modules/ansi/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    tyxml
-> +  ];
-> +
-> +  checkInputs = [
-> +    alcotest
-> +  ];
-> +
-> +  doCheck = true;
+## `nixpkgs-review` result
 
-I don’t think so? [It’s false by default](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-doCheck) in `mkDerivation`, and [I don’t see it being set](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/ocaml/dune.nix) in the definition of `buildDunePackage`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535425`
+Commit: `83b6da82fa1a986bd41af08b16eadb2027719b12`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- concord-tui
