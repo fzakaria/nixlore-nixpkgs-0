@@ -1,27 +1,42 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.9.2 -> 3.9.4
-Date: Fri, 26 Jun 2026 09:04:57 +0000
-Message-ID: <534599.rc3480318383@nixpkgs.nixlore.dev>
-In-Reply-To: <534599.rc3480304385@nixpkgs.nixlore.dev>
-References: <534599@nixpkgs.nixlore.dev> <534599.rc3480304385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.9.0 -> 5.10.7
+Date: Fri, 26 Jun 2026 09:15:43 +0000
+Message-ID: <534859.c4808192279@nixpkgs.nixlore.dev>
+In-Reply-To: <534859@nixpkgs.nixlore.dev>
+References: <534859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534599#discussion_r3480318383
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534859#issuecomment-4808192279
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nltk/default.nix b/pkgs/development/python-modules/nltk/default.nix
-> @@ -1,115 +1,44 @@
-> [...]
->    disabledTestPaths = [
->      "nltk/test/unit/test_downloader.py" # Touches network
->    ];
->  
->    pythonImportsCheck = [ "nltk" ];
->  
-> +  # The fix for the CVE related to path traversal breaks running the tests,
-> +  # because the NLTK_DATA dir is placed outside of the project's directory,
+## :white_check_mark: `nixpkgs-review` result
 
-I think it depends on how you install the library? It might require pkgs.linkFarm, for example, not too sure. It's very odd that this is how the authors decided to handle unwanted path traversal (instead of every other project which only patch vulnerable code...)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8330902`](https://github.com/Defelo/nixpkgs-review-gha/commit/83309021e8b409bf3399335ea5bb9a73e4931e28))
+
+Command: `nixpkgs-review pr 534859`
+Commit: [`93cc0978d03cc33330ac20c0a0147f1fb8e8aebf`](https://github.com/NixOS/nixpkgs/commit/93cc0978d03cc33330ac20c0a0147f1fb8e8aebf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93cc0978d03cc33330ac20c0a0147f1fb8e8aebf..pull/534859/head))
+Merge: [`4c8961837642edf1131efebdc02e4cd557e98aad`](https://github.com/NixOS/nixpkgs/commit/4c8961837642edf1131efebdc02e4cd557e98aad)
+
+Triggered by @Br1ght0ne (12615679)
+Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/28228745649/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- upsun
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- upsun
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- upsun
