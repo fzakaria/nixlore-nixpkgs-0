@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: nudge and draft stale merge-conflicted PRs
-Date: Fri, 26 Jun 2026 19:39:29 +0000
-Message-ID: <534652.c4812875018@nixpkgs.nixlore.dev>
-In-Reply-To: <534652@nixpkgs.nixlore.dev>
-References: <534652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-nixos-26.05] cargo-auditable: 0.7.2 -> 0.7.5
+Date: Fri, 26 Jun 2026 20:05:26 +0000
+Message-ID: <535009.c4813052114@nixpkgs.nixlore.dev>
+In-Reply-To: <535009@nixpkgs.nixlore.dev>
+References: <535009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534652#issuecomment-4812875018
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535009#issuecomment-4813052114
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/close-very-old-prs-which-seem-to-be-stale/78595/2
+Indeed, sorry for missing this! The `staging-nixos-26.05` branch hasn't been merged yet, so I'll revert.
