@@ -1,37 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] socat: 1.8.1.2 -> 1.8.1.3
-Date: Fri, 26 Jun 2026 19:21:05 +0000
-Message-ID: <535779.patch.8b4b26561ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <535779@nixpkgs.nixlore.dev>
-References: <535779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] redmine: 6.1.2 -> 6.1.3
+Date: Fri, 26 Jun 2026 19:21:36 +0000
+Message-ID: <535780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535779/commits/8b4b26561ff97ba3bad6339742cd5fc7d9eae346
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535780
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: http://www.dest-unreach.org/socat/CHANGES
----
- pkgs/by-name/so/socat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535550.
 
-diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
-index e4e6a23e58ed..40cf1ef10dcc 100644
---- a/pkgs/by-name/so/socat/package.nix
-+++ b/pkgs/by-name/so/socat/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "socat";
--  version = "1.8.1.2";
-+  version = "1.8.1.3";
- 
-   src = fetchurl {
-     url = "http://www.dest-unreach.org/socat/download/socat-${version}.tar.bz2";
--    hash = "sha256-Dht+rAxuPW+k1Vtjx/zd8D9KLqpZ+pOx8w3Cxz1Cqg0=";
-+    hash = "sha256-JbxkdikrLmFCIJicd7C2/Kh7slJdl0ezGmY5sftgJBg=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535780
+base-commit: 52d53cc5da64fa7c6e3eac1d8fd5a5fd7970834c
