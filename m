@@ -1,39 +1,15 @@
-From: "5aaee9" <7685264+5aaee9@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd: generate boot random seed with config esp path
-Date: Fri, 26 Jun 2026 08:09:49 +0000
-Message-ID: <535538.patch.4ffc664cd166@nixpkgs.nixlore.dev>
-In-Reply-To: <535538@nixpkgs.nixlore.dev>
-References: <535538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gotosocial: 0.21.2 -> 0.21.3
+Date: Fri, 26 Jun 2026 08:10:39 +0000
+Message-ID: <535379.merged.1782461439@nixpkgs.nixlore.dev>
+In-Reply-To: <535379@nixpkgs.nixlore.dev>
+References: <535379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535538/commits/4ffc664cd166cfe74c033e54f5513237daa612d2
-X-GitHub-Login: 5aaee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/loader/efi.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/loader/efi.nix b/nixos/modules/system/boot/loader/efi.nix
-index 2725d3678d52..523afbeed66e 100644
---- a/nixos/modules/system/boot/loader/efi.nix
-+++ b/nixos/modules/system/boot/loader/efi.nix
-@@ -1,4 +1,4 @@
--{ lib, ... }:
-+{ config, lib, ... }:
- {
-   options.boot.loader.efi = {
- 
-@@ -14,4 +14,10 @@
-       description = "Where the EFI System Partition is mounted.";
-     };
-   };
-+
-+  config = {
-+    # Applied to all bootloader support random seed initialization
-+    systemd.services.systemd-boot-random-seed.environment.SYSTEMD_ESP_PATH =
-+      config.boot.loader.efi.efiSysMountPoint;
-+  };
- }
+Merged into release-26.05 as 0aa63ff894fac19861504726aa78972294cf9133.
