@@ -1,119 +1,169 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pkgs/nixos-render-docs: add --header, and --no-navheader
-Date: Fri, 26 Jun 2026 13:26:11 +0000
-Message-ID: <535662.patch.9dfe7560d5e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] doc/doc-support: inject custom header via nixos-render-docs --header
+Date: Fri, 26 Jun 2026 13:26:12 +0000
+Message-ID: <535662.patch.4388cd791a88@nixpkgs.nixlore.dev>
 In-Reply-To: <535662@nixpkgs.nixlore.dev>
 References: <535662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535662/commits/9dfe7560d5e6ae6a7aaaa9a991f71f048608626b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535662/commits/4388cd791a882669b46fda4333b4fd0eb9f7ab9d
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---header is a file pointing to an html fragment, when given injected as first child into <body>
---no-navheader turns of nrd's own header if desired for a more clean look, in case the header states duplicate information
 ---
- .../src/nixos_render_docs/manual.py           | 15 ++++++++--
- .../src/tests/test_html_header.py             | 30 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
+ doc/doc-support/header.html |  7 ++++
+ doc/doc-support/package.nix |  2 +
+ doc/style.css               | 79 +++++++++++++++++++++++++++++++++++--
+ 3 files changed, 84 insertions(+), 4 deletions(-)
+ create mode 100644 doc/doc-support/header.html
 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-index a0b9beabc617..9177b0ad5202 100644
---- a/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/nixos_render_docs/manual.py
-@@ -265,6 +265,8 @@ class HTMLParameters(NamedTuple):
-     sidebar_depth: int
-     media_dir: Path
-     sidebar_open: frozenset[str] = frozenset()
-+    header: Path | None = None
-+    no_navheader: bool = False
- 
- class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-     _base_path: Path
-@@ -344,7 +346,8 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-         if toc.next:
-             next_link = f'<link rel="next" href="{toc.next.target.href()}" title="{toc.next.target.title}" />'
-             next_a = f'<a accesskey="n" href="{toc.next.target.href()}">Next</a>'
--        if toc.prev or toc.parent or toc.next:
-+        # nav_header is not disabled
-+        if not self._html_params.no_navheader and (toc.prev or toc.parent or toc.next):
-             nav_html = "\n".join([
-                 '  <div class="navheader">',
-                 '   <table width="100%" summary="Navigation header">',
-@@ -381,6 +384,10 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-                 });
-             });
-         """
-+        header_content = ""
-+        if self._html_params.header:
-+            with open(self._html_params.header) as header_file:
-+                header_content = header_file.read()
- 
-         return "\n".join([
-             '<?xml version="1.0" encoding="utf-8" standalone="no"?>',
-@@ -406,6 +413,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
-             ('  <button type="button" class="toc-toggle" popovertarget="manual-toc"'
-              ' popovertargetaction="toggle" aria-label="Toggle table of contents">'
-              '☰</button>') if sidebar else "",
-+            header_content,
-             nav_html,
-             f'  <nav id="manual-toc" class="toc-sidebar" popover="auto">{sidebar}</nav>' if sidebar else "",
-             '  <main class="content">',
-@@ -757,6 +765,9 @@ def _build_cli_html(p: argparse.ArgumentParser) -> None:
-     p.add_argument('--chunk-toc-depth', nargs='?', action=_DeprecatedDepthFlag, default=None)
-     p.add_argument('--section-toc-depth', nargs='?', action=_DeprecatedDepthFlag, default=None)
-     # Positional
-+    p.add_argument('--no-navheader', default=False, action='store_true')
-+    p.add_argument('--header', type=Path,
-+                   help='Inject any html fragment into the <body> as first child')
-     p.add_argument('infile', type=Path)
-     p.add_argument('outfile', type=Path)
- 
-@@ -774,7 +785,7 @@ def _run_cli_html(args: argparse.Namespace) -> None:
-         md = HTMLConverter(
-             args.revision,
-             HTMLParameters(args.generator, args.stylesheet, args.script,
--                           args.sidebar_depth, args.media_dir, sidebar_open),
-+                           args.sidebar_depth, args.media_dir, sidebar_open, args.header, args.no_navheader),
-             json.load(manpage_urls), redirects)
-         md.convert(args.infile, args.outfile)
- 
-diff --git a/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
+diff --git a/doc/doc-support/header.html b/doc/doc-support/header.html
 new file mode 100644
-index 000000000000..7111959bea55
+index 000000000000..1e1d504aa4a3
 --- /dev/null
-+++ b/pkgs/by-name/ni/nixos-render-docs/src/tests/test_html_header.py
-@@ -0,0 +1,30 @@
-+from pathlib import Path
++++ b/doc/doc-support/header.html
+@@ -0,0 +1,7 @@
++<div class="manual-header">
++    <nav class="manual-header--tabs">
++        <a class="manual-header--tab manual-header--tab-active" href="#">Nixpkgs</a>
++        <a class="manual-header--tab" href="https://nixos.org/manual/nixos/stable/">NixOS</a>
++    </nav>
++    <span class="manual-header--title">Nixpkgs Reference Manual</span>
++</div>
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index f2c37df39132..728bbe334501 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -119,6 +119,8 @@ stdenvNoCC.mkDerivation (
+         --script ./anchor-use.js \
+         --sidebar-depth 3 \
+         --nav ./nav.json \
++        --header ${./header.html}\
++        --no-navheader \
+         manual.md \
+         out/index.html
+ 
+diff --git a/doc/style.css b/doc/style.css
+index 8b426e72de24..ba0327093d75 100644
+--- a/doc/style.css
++++ b/doc/style.css
+@@ -398,6 +398,7 @@ div.appendix .variablelist .term {
+ 
+ :root {
+   --sidebar-width: 20rem;
++  --header-height: 3rem;
+   --background: #fff;
+   --main-text-color: #000;
+   --link-color: #405d99;
+@@ -528,7 +529,7 @@ nav.toc-sidebar summary {
+     min-height: 0;
+     display: grid;
+     grid-template-columns: minmax(0, 1fr);
+-    grid-template-rows: auto minmax(0, 1fr);
++    grid-template-rows: var(--header-height) auto minmax(0, 1fr);
+   }
+ 
+   body:has(> nav.toc-sidebar) {
+@@ -537,7 +538,7 @@ nav.toc-sidebar summary {
+ 
+   .navheader {
+     grid-column: 1 / -1;
+-    grid-row: 1;
++    grid-row: 2;
+   }
+ 
+   nav.toc-sidebar {
+@@ -548,7 +549,7 @@ nav.toc-sidebar summary {
+     /*  */
+     margin: 0;
+     grid-column: 1;
+-    grid-row: 2;
++    grid-row: 3;
+     max-height: none;
+     overflow-y: auto;
+     border: none;
+@@ -562,7 +563,7 @@ nav.toc-sidebar summary {
+ 
+   main.content {
+     grid-column: 1 / -1;
+-    grid-row: 2;
++    grid-row: 3;
+     overflow-y: auto;
+     padding: 0 1rem;
+   }
+@@ -571,3 +572,73 @@ nav.toc-sidebar summary {
+     grid-column: 2;
+   }
+ }
 +
-+import pytest
-+from nixos_render_docs.manual import HTMLConverter, HTMLParameters
++.manual-header {
++  background-color: var(--background);
++  border-bottom: 0.0625rem solid #d8d8d8;
++  display: flex;
++  flex-direction: column;
++}
 +
-+SAMPLE_BOOK = "# Title {#book-title}\n## Subtitle\n"
++.manual-header--title {
++  order: -1;
++  padding: 0.5rem 1rem 0;
++  font-size: 0.875rem;
++  font-weight: 500;
++  color: var(--small-heading-color);
++  text-align: center;
++}
 +
-+def render(tmp_path: Path, header: Path | None) -> str:
-+    infile = tmp_path / "index.md"
-+    infile.write_text(SAMPLE_BOOK)
-+    outfile = tmp_path / "index.html"
-+    params = HTMLParameters("", [], [], 2, sidebar_open = [], media_dir=tmp_path, header = header)
-+    HTMLConverter("1.0.0", params, {}).convert(infile, outfile)
-+    return outfile.read_text()
++.manual-header--tabs {
++  display: flex;
++  align-items: stretch;
++  justify-content: space-around;
++  margin: 0;
++  padding: 0;
++}
 +
++.manual-header--tab {
++  display: flex;
++  align-items: center;
++  padding: 0 1rem;
++  font-size: 0.875rem;
++  font-weight: 500;
++  color: var(--main-text-color);
++  text-decoration: none;
++  border-bottom: 0.1875rem solid transparent;
++  border-top: 0.1875rem solid transparent;
++  transition: border-bottom-color 0.15s ease;
++}
 +
-+def test_html_header_injected_at_start_of_body(tmp_path: Path) -> None:
-+    fragment = '<header class="corp-nav">corporate navigation</header>'
-+    header = tmp_path / "header.html"
-+    header.write_text(fragment)
++.manual-header--tab:hover {
++  border-bottom-color: var(--heading-color);
++  color: var(--main-text-color);
++}
 +
-+    out = render(tmp_path, header)
-+    assert fragment in out
-+    # verify markers appear in this order
-+    assert out.index(" <body>") < out.index(fragment) < out.index('<main class="content">')
++.manual-header--tab-active {
++  border-bottom-color: var(--heading-color);
++  color: var(--heading-color);
++  font-weight: 700;
++}
 +
++@media screen and (min-width: 768px) {
++  .manual-header {
++    height: var(--header-height);
++    flex-direction: row;
++    align-items: stretch;
++    grid-column: 1 / -1;
++    grid-row: 1;
++  }
 +
-+def test_html_header_absent_when_not_given(tmp_path: Path) -> None:
-+    out = render(tmp_path, None)
-+    assert "corp-nav" not in out
++  .manual-header--title {
++    order: 0;
++    margin-left: auto;
++    padding: 0 1rem;
++    align-self: center;
++  }
++
++  .manual-header--tabs {
++    justify-content: flex-start;
++    padding: 0 1rem;
++  }
++}
