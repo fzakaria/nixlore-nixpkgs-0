@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: 3.74 -> 3.75
-Date: Fri, 26 Jun 2026 12:32:10 +0000
-Message-ID: <535480.merged.1782477130@nixpkgs.nixlore.dev>
-In-Reply-To: <535480@nixpkgs.nixlore.dev>
-References: <535480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.191 -> 2.1.193
+Date: Fri, 26 Jun 2026 12:40:45 +0000
+Message-ID: <535497.r4579497477@nixpkgs.nixlore.dev>
+In-Reply-To: <535497@nixpkgs.nixlore.dev>
+References: <535497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535497#pullrequestreview-4579497477
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f911c5a1ead7a2710dbf50ceb16ab479ac4ed23.
+Approved.
+
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
