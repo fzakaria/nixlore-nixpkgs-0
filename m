@@ -1,15 +1,15 @@
-From: "Swofty-Developments" <Swofty-Developments@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ryubing-canary: init at 1.3.309
-Date: Tue, 23 Jun 2026 23:48:32 +0000
-Message-ID: <520808.c4784549425@nixpkgs.nixlore.dev>
-In-Reply-To: <520808@nixpkgs.nixlore.dev>
-References: <520808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: pass Java version via passthru
+Date: Fri, 26 Jun 2026 12:25:06 +0000
+Message-ID: <520988.merged.1782476706@nixpkgs.nixlore.dev>
+In-Reply-To: <520988@nixpkgs.nixlore.dev>
+References: <520988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520808#issuecomment-4784549425
-X-GitHub-Login: Swofty-Developments
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520988
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac let me know what you think!
+Merged into master as 25774720240198d45b73f73a4f01caf2542bede3.
