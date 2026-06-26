@@ -1,16 +1,17 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform: Improve Cargo.lock mismatch error message
-Date: Fri, 26 Jun 2026 06:46:21 +0000
-Message-ID: <531979.c4807037702@nixpkgs.nixlore.dev>
-In-Reply-To: <531979@nixpkgs.nixlore.dev>
-References: <531979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: add olefile deps to fix office2john.py
+Date: Fri, 26 Jun 2026 08:08:31 +0000
+Message-ID: <531939.c4807562254@nixpkgs.nixlore.dev>
+In-Reply-To: <531939@nixpkgs.nixlore.dev>
+References: <531939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531979#issuecomment-4807037702
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531939#issuecomment-4807562254
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Hm, it looks like this requires updating `cargoHash` on every rust package. I would say that hydra team should run this build and update all hashes?~~
-nvm, `cargoHash` is not affected
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7136
