@@ -1,19 +1,38 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: init at 1.10.2
-Date: Fri, 26 Jun 2026 05:24:12 +0000
-Message-ID: <534826.r4576876005@nixpkgs.nixlore.dev>
-In-Reply-To: <534826@nixpkgs.nixlore.dev>
-References: <534826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Fri, 26 Jun 2026 05:24:51 +0000
+Message-ID: <534821.rc3479312421@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.rc3464955073@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.rc3464955073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#pullrequestreview-4576876005
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3479312421
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> About using the original name -- I think **bisq1** is better, because when the original name was chosen, Bisq 2 did not exist yet. Now that Bisq 2 exists and is already in Nixpkgs as "bisq2", bisq1 seems most appropriate. "Bisq v1" is also how the Bisq organization refers to it, such as in their recent blog post: https://bisq.network/blog/security-incident-post-mortem/
+> diff --git a/nixos/modules/programs/bezel.nix b/nixos/modules/programs/bezel.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +    hardware.uinput.enable = true;
+> +    services.udev.extraRules = ''
+> +      KERNEL=="event*", SUBSYSTEM=="input", GROUP="input", MODE="0660"
+> +    '';
 
-Sounds reasonable, was also wondering about the throw that was added in the drop commit, whether that should be converted to a rename alias or something, but it seems it's been cleaned out now, so I'm good with bisq1.
+Also, sorry, I made a mistake, please forgive me:
 
-Changes look good, will build to test
+I should've written 0440 instead of 0600
+
+The dev also mentioned that ID_INPUT_TOUCH might not be valid so it's better to use ID_INPUT_TOUCHPAD I think
+
+corrected version:
+```
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHPAD}=="1", GROUP="input", MODE="0440"
+KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"
+```
+I will update my fork and Bezel PR
