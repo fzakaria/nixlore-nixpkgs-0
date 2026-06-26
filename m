@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zensical: 0.0.45 -> 0.0.46
-Date: Fri, 26 Jun 2026 15:38:10 +0000
-Message-ID: <535681.r4580719522@nixpkgs.nixlore.dev>
-In-Reply-To: <535681@nixpkgs.nixlore.dev>
-References: <535681@nixpkgs.nixlore.dev>
+Subject: Re: nsd: security issues < 4.14.3
+Date: Fri, 26 Jun 2026 15:40:15 +0000
+Message-ID: <535566.c4811073146@nixpkgs.nixlore.dev>
+In-Reply-To: <535566@nixpkgs.nixlore.dev>
+References: <535566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535681#pullrequestreview-4580719522
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535566#issuecomment-4811073146
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+None of these 4 advisories affect nsd 4.12.0 which is currently packaged (as of e96d4751b30be9c0420fa4cdafe77ae0445d059f). But if we do want to update, what a coincidence, I opened https://github.com/NixOS/nixpkgs/pull/535384 yesterday.
