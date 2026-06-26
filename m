@@ -1,50 +1,37 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "YoshiRulz" <OSSYoshiRulz+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yarg: 0.14.0 -> 0.15.0
-Date: Fri, 26 Jun 2026 06:41:05 +0000
-Message-ID: <535505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yarg: 0.14.0 -> 0.15.0
+Date: Fri, 26 Jun 2026 06:41:06 +0000
+Message-ID: <535505.patch.59ffa0c48356@nixpkgs.nixlore.dev>
+In-Reply-To: <535505@nixpkgs.nixlore.dev>
+References: <535505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535505/commits/59ffa0c483560c80c17c8f8515b5100ea0c0b58d
 X-GitHub-Login: YoshiRulz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran the update script.
-I've built it locally but have only done minimal testing. edit: Seems good, including the new features.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535505
-base-commit: af4738741fe0ee156f5dd132ead550367d190964
+ pkgs/by-name/ya/yarg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yarg/package.nix b/pkgs/by-name/ya/yarg/package.nix
+index 8c3d9003de21..8c9d02f77393 100644
+--- a/pkgs/by-name/ya/yarg/package.nix
++++ b/pkgs/by-name/ya/yarg/package.nix
+@@ -26,12 +26,12 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "yarg";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/YARC-Official/YARG/releases/download/v${finalAttrs.version}/YARG_v${finalAttrs.version}-Linux-x86_64.zip";
+     stripRoot = false;
+-    hash = "sha256-l83tnEO9hHFiaks7D/y9D1HJKihU7+cvsvkbIKkNeuk=";
++    hash = "sha256-xIWiQe0GSt6S9j2Xte/p+FHuO07Tv69zxS+OdNEI1sI=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
