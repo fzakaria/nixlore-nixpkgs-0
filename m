@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ISSOtm" <ISSOtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hhc: 0.5.0 -> 0.6.0
-Date: Thu, 10 Dec 2026 13:57:08 +0000
-Message-ID: <600355.c7588360721@nixpkgs.nixlore.dev>
-In-Reply-To: <600355@nixpkgs.nixlore.dev>
-References: <600355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Correct a maintainer's name
+Date: Fri, 26 Jun 2026 22:37:39 +0000
+Message-ID: <535842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600355#issuecomment-7588360721
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535842
+X-GitHub-Login: ISSOtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Fixed mei's first name. Note that the email address listed on her website is “`<anything>@compilescrim.es`”, but idk if the email address is load-bearing in Nix. (I do not use Nix, I just happened to notice the wrong name used for a friend in a screenshot :P)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 600355`
-Commit: `9bf6a845077f75365d19b39811f2dd9fb18de552`
+- Did not build the repo or anything since I don't use Nix and this should be a display-only metadata changed
+- *Seems* to be consistent with the `maintainers/` README?
+- No AI was used, only GitHub's “Edit this file” button and five minutes
+- Took the time to read the checklist and (admittedly) skim the linked documents
+
+Have a good evening! (Sent from a place where it's currently 30°C :)
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- hhc
+GitHub: https://github.com/NixOS/nixpkgs/pull/535842
+base-commit: 6bcec3db48c1a41b3b40f260272dd5a033369993
