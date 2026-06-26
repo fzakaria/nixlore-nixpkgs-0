@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stalwart_0_16
-Date: Fri, 26 Jun 2026 21:28:02 +0000
-Message-ID: <535421.closed.1782509282@nixpkgs.nixlore.dev>
-In-Reply-To: <535421@nixpkgs.nixlore.dev>
-References: <535421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.91.175 -> 1.91.180
+Date: Fri, 26 Jun 2026 21:38:05 +0000
+Message-ID: <535103.c4813612464@nixpkgs.nixlore.dev>
+In-Reply-To: <535103@nixpkgs.nixlore.dev>
+References: <535103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535421
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535103#issuecomment-4813612464
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535103`
+Commit: `32d449e60d2a1c287bc553718f0ff56fff3de542`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
