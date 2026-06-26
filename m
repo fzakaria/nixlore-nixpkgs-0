@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.urllib3-future: 2.21.902 -> 2.22.900
-Date: Fri, 26 Jun 2026 15:05:46 +0000
-Message-ID: <535700.patch.ca48af0c8c93@nixpkgs.nixlore.dev>
-In-Reply-To: <535700@nixpkgs.nixlore.dev>
-References: <535700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ggml-python: 0.0.42 -> 0.0.44-hip-radeon
+Date: Fri, 26 Jun 2026 15:06:04 +0000
+Message-ID: <535680.c4810793208@nixpkgs.nixlore.dev>
+In-Reply-To: <535680@nixpkgs.nixlore.dev>
+References: <535680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535700/commits/ca48af0c8c93c0f3180209e926042f1a34f6fca5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535680#issuecomment-4810793208
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urllib3-future/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tag `0.0.44` is available and points to exactly the same commit as `0.0.44-hip-radeon`.
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index 0b838f5c9290..b88083df4946 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "urllib3-future";
--  version = "2.21.902";
-+  version = "2.22.900";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
-     tag = version;
--    hash = "sha256-0D4B/3YpaGfegt/2vxiVkt14PhEna5pKFfDeKD5yT8c=";
-+    hash = "sha256-y31EzgiRN6X5lWlgv8MNYbMIuoTR13w9wgAT9rklx5s=";
-   };
- 
-   postPatch = ''
+https://github.com/abetlen/ggml-python/releases/tag/v0.0.44
+https://github.com/abetlen/ggml-python/releases/tag/v0.0.44-hip-radeon
