@@ -1,15 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] servarr-ffmpeg: 5.1.4 -> 5.1.10
-Date: Fri, 26 Jun 2026 09:47:40 +0000
-Message-ID: <535541.merged.1782467260@nixpkgs.nixlore.dev>
-In-Reply-To: <535541@nixpkgs.nixlore.dev>
-References: <535541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebase-memory-mcp: init at 0.8.1
+Date: Fri, 26 Jun 2026 09:50:01 +0000
+Message-ID: <535308.merged.1782467401@nixpkgs.nixlore.dev>
+In-Reply-To: <535308@nixpkgs.nixlore.dev>
+References: <535308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535541
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535308
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 2b39a54192bdd9236e91f52cb45e1bd52dbae109.
+Merged into master as 636ddc074ef450f3922a2c360047a506143e3821.
