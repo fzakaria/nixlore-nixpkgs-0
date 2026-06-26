@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.34 -> 4.36
-Date: Fri, 26 Jun 2026 12:20:58 +0000
-Message-ID: <535614.c4809514849@nixpkgs.nixlore.dev>
-In-Reply-To: <535614@nixpkgs.nixlore.dev>
-References: <535614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberchef: 11.0.0 -> 11.2.0
+Date: Fri, 26 Jun 2026 12:24:56 +0000
+Message-ID: <535618.c4809540143@nixpkgs.nixlore.dev>
+In-Reply-To: <535618@nixpkgs.nixlore.dev>
+References: <535618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535614#issuecomment-4809514849
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535618#issuecomment-4809540143
+X-GitHub-Login: sebastianblunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-535614-to-release-26.05 origin/release-26.05
-cd .worktree/backport-535614-to-release-26.05
-git switch --create backport-535614-to-release-26.05
-git cherry-pick -x 446b715ee13de4babc601d8f38150891b46c68a7
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535618`
+Commit: `1f3eacd0c6acdc37a5fe8c1f739864979f5768c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cyberchef
