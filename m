@@ -1,27 +1,24 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.12.3_=E2=86=92_5.12.4?=
-Date: Fri, 26 Jun 2026 06:49:08 +0000
-Message-ID: <535504.c4807052341@nixpkgs.nixlore.dev>
-In-Reply-To: <535504@nixpkgs.nixlore.dev>
-References: <535504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] yocto-cooker: init at 1.5.0
+Date: Fri, 26 Jun 2026 06:49:11 +0000
+Message-ID: <535506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535504#issuecomment-4807052341
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535506
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #533035.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535504`
-Commit: `d107b05be09495d7e4dea83fb7f24d0c20befccb`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zulip
+GitHub: https://github.com/NixOS/nixpkgs/pull/535506
+base-commit: de62bb3ec8cd9a5046bfeab1376fbbad7e8cbc8c
