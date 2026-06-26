@@ -1,34 +1,29 @@
-From: "Uzlkav" <Uzlkav@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: init at 1.10.2
-Date: Fri, 26 Jun 2026 02:34:19 +0000
-Message-ID: <534826.rc3478816893@nixpkgs.nixlore.dev>
-In-Reply-To: <534826.patch.754778ec9148@nixpkgs.nixlore.dev>
-References: <534826@nixpkgs.nixlore.dev> <534826.patch.754778ec9148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Fri, 26 Jun 2026 02:35:43 +0000
+Message-ID: <534821.rc3478819960@nixpkgs.nixlore.dev>
+In-Reply-To: <534821.rc3472986686@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev> <534821.rc3472986686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#discussion_r3478816893
-X-GitHub-Login: Uzlkav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3478819960
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
-> @@ -0,0 +1,246 @@
+> diff --git a/nixos/modules/services/hardware/bezel.nix b/nixos/modules/services/hardware/bezel.nix
+> @@ -0,0 +1,35 @@
 > [...]
+> +{
+> +  options.services.bezel = {
+> +    enable = lib.mkEnableOption "Bezel trackpad gesture daemon";
+> +    package = lib.mkPackageOption pkgs "bezel" { };
+> +  };
 > +
-> +  # Native libraries required by the JavaFX natives (libprism_es2.so,
-> +  # libglassgtk3.so, libglass.so) that Bisq extracts from its bundled
-> +  # javafx-graphics jar into ~/.openjfx/cache at runtime. Those .so files are
-> +  # bare (no rpath), so every direct NEEDED library must be on LD_LIBRARY_PATH.
-> +  # The set below is exactly the verified closure (readelf NEEDED + ldd
-> +  # not_found=0). The zulu21 JavaFX JDK wrapper only contributes
-> +  # cups/cairo/glib/gtk3/ffmpeg to LD_LIBRARY_PATH, which is insufficient.
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.user.services.bezel = {
 
-This is very verbose. At the least the below change should be made.
+~~I like the idea, but the user might configure to use other programs instead of the default.  Maybe adding an `extraConfig` option is better, since we don't want unnecessary programs to be installed.~~
 
-```suggestion
-  # Native libraries required by the JavaFX natives that Bisq extracts from its bundled
-  # javafx-graphics jar into ~/.openjfx/cache at runtime. Those .so files are
-  # bare (no rpath), so every direct NEEDED library must be on LD_LIBRARY_PATH.
-  # The set below is exactly the verified closure (readelf NEEDED + ldd not_found=0).
-```
+Nevermind, I see what you are saying.
