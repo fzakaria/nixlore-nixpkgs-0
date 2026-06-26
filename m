@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-run: 0.16.0 -> 0.16.1
-Date: Fri, 26 Jun 2026 09:44:10 +0000
-Message-ID: <535448.merged.1782467050@nixpkgs.nixlore.dev>
-In-Reply-To: <535448@nixpkgs.nixlore.dev>
-References: <535448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context7-mcp: 3.2.1 -> 3.2.2
+Date: Fri, 26 Jun 2026 09:47:04 +0000
+Message-ID: <535477.c4808403882@nixpkgs.nixlore.dev>
+In-Reply-To: <535477@nixpkgs.nixlore.dev>
+References: <535477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535477#issuecomment-4808403882
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79ef000f82ec589f884d3d20d9835f4443d33914.
+@NixOS/nixpkgs-merge-bot merge
