@@ -1,49 +1,59 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib/services: add some generalization options
-Date: Fri, 26 Jun 2026 14:25:31 +0000
-Message-ID: <535695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/services: add service readiness protocol support
+Date: Fri, 26 Jun 2026 14:25:32 +0000
+Message-ID: <535695.patch.03deb31b6bff@nixpkgs.nixlore.dev>
+In-Reply-To: <535695@nixpkgs.nixlore.dev>
+References: <535695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695/commits/03deb31b6bffea2f119bdec297672bd94413a907
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds generalization support for reloading & readiness.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535695
-base-commit: 298a89570e1dd1194847b404410be95894ec8397
+ lib/services/service.nix                         | 15 +++++++++++++++
+ nixos/modules/system/service/systemd/service.nix |  4 +++-
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/lib/services/service.nix b/lib/services/service.nix
+index 1bcf0845f0d7..57b40e7dbd66 100644
+--- a/lib/services/service.nix
++++ b/lib/services/service.nix
+@@ -50,5 +50,20 @@ in
+         '';
+       };
+     };
++
++    notificationProtocol = mkOption {
++      type = types.listOf (
++        types.enum [
++          "systemd"
++          "s6"
++        ]
++      );
++
++      default = [ ];
++      apply = v: lib.unique v;
++      description = ''
++        Notification protocol that this service supports with the underlying service manager.
++      '';
++    };
+   };
+ }
+diff --git a/nixos/modules/system/service/systemd/service.nix b/nixos/modules/system/service/systemd/service.nix
+index 5fdf70c53b08..cc764fc18dce 100644
+--- a/nixos/modules/system/service/systemd/service.nix
++++ b/nixos/modules/system/service/systemd/service.nix
+@@ -170,7 +170,9 @@ in
+       # TODO description;
+       wantedBy = lib.mkDefault [ "multi-user.target" ];
+       serviceConfig = {
+-        Type = lib.mkDefault "simple";
++        Type = lib.mkDefault (
++          if (config.serviceManager.notificationProtocol == "systemd") then "notify" else "simple"
++        );
+         Restart = lib.mkDefault "always";
+         RestartSec = lib.mkDefault "5";
+         ExecStart = [
