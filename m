@@ -1,16 +1,19 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscar: 1.7.1 -> 2.0.1
-Date: Fri, 26 Jun 2026 20:04:00 +0000
-Message-ID: <535743.c4813043184@nixpkgs.nixlore.dev>
-In-Reply-To: <535743@nixpkgs.nixlore.dev>
-References: <535743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "[Backport staging-nixos-26.05] cargo-auditable: 0.7.2 -> 0.7.5"
+Date: Fri, 26 Jun 2026 20:05:46 +0000
+Message-ID: <535792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535743#issuecomment-4813043184
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535792
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC it is now the preferred approach 
-For reference: https://github.com/nixos/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md#attributes-ssec-stdenv-attributes
+Reverts NixOS/nixpkgs#535009
+
+Should have gone to staging-26.05
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535792
+base-commit: 0e8a48be6cc744920b4ddb2c605c02222f576464
