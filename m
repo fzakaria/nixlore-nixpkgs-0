@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2026-06-06 -> 0-unstable-2026-06-22
-Date: Fri, 26 Jun 2026 09:29:13 +0000
-Message-ID: <535481.merged.1782466153@nixpkgs.nixlore.dev>
-In-Reply-To: <535481@nixpkgs.nixlore.dev>
-References: <535481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nginx: 1.30.2 -> 1.30.3; nginxMainline: 1.31.1 -> 1.31.2
+Date: Fri, 26 Jun 2026 09:30:05 +0000
+Message-ID: <535518.r4578342400@nixpkgs.nixlore.dev>
+In-Reply-To: <535518@nixpkgs.nixlore.dev>
+References: <535518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535481
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535518#pullrequestreview-4578342400
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b88e1e2e0f1668fd3429ba112bb6c399dea11c1.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
