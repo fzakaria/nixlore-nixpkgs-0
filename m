@@ -1,255 +1,170 @@
 From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] glibc: harden the resolution-cache reader
-Date: Fri, 26 Jun 2026 16:51:59 +0000
-Message-ID: <535735.patch.96d38a2a84bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] tests.glibc-resolution-cache: cover mutable RUNPATH and bad note alignment
+Date: Fri, 26 Jun 2026 16:52:00 +0000
+Message-ID: <535735.patch.4d9fb3781e25@nixpkgs.nixlore.dev>
 In-Reply-To: <535735@nixpkgs.nixlore.dev>
 References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735/commits/96d38a2a84bc8188220caf03b2a737cab578b35b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735/commits/4d9fb3781e2564a4f8809479afa8aace5e9be81c
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Three fixes from review of the note reader, none of which change the
-happy path:
+prog-mutable links against a RUNPATH whose first component exists while
+the note is generated but holds no libfoo, the case patchelf records
+neither as a hit nor as a "?" search hint.  The test asserts the note
+carries the exact real/ entry and no hint for that directory, then
+populates the directory and requires the override to win.  That only
+holds because the loader now declines a cache whose RUNPATH is not
+entirely inside /nix/store, so this is the regression test for the
+stability predicate.
 
-  * An exact "=<path>" entry was opened with open_verify alone, skipping
-    the __RTLD_SECURE && __libc_enable_secure S_ISUID check that
-    open_path applies.  A setuid program resolving a bare LD_PRELOAD or
-    LD_AUDIT name that also appears in its own cache could therefore
-    preload a non-setuid DSO out of its RUNPATH.  Apply open_path's check
-    verbatim, including the errno = ENOENT it leaves behind, so a
-    rejected file falls through to the normal search.  The "?<dir>"
-    branch needs nothing: it goes through open_path, which already
-    carries the check.
-
-  * The note walk clamped p_align below four but accepted any larger
-    value.  A non-power-of-two alignment (an all-ones p_align, say) can
-    overflow the ALIGN_UP inside ELF_NOTE_NEXT_OFFSET to zero, leaving
-    the cursor unmoved and hanging the loader.  Reject non-powers-of-two
-    and replace the pointer walk with an offset walk that bounds every
-    addition by the bytes remaining in the segment before performing it.
-    Each step now advances by at least sizeof (ElfW(Nhdr)), so the loop
-    terminates on any input, and the descriptor is in bounds by
-    construction, which lets the redundant desc_off checks go.
-
-  * The RUNPATH stability predicate accepted any absolute directory.
-    patchelf emits no "?" hint for a directory that exists at note
-    generation time but does not hold the soname, so if such a directory
-    is mutable and gains the library later, the loader would open the
-    cached "=" path from further down the RUNPATH and silently break
-    first-match order.  Require every component to live in /nix/store.
-
-The last one trades coverage for safety: a binary carrying any non-store
-RUNPATH component, notably the /run/opengl-driver/lib that
-addDriverRunpath adds, now declines the cache wholesale even though
-patchelf recorded that component correctly as a "?" hint.  Moving the
-immutability policy into patchelf (emit a hint for every non-store
-absolute directory, resolved or not) would let this predicate go back to
-rejecting only empty and relative components, which is the narrower
-statement of what is actually runtime-dependent.
+A small native helper rewrites every PT_NOTE p_align to all ones, so the
+reader meets a non-power-of-two alignment on a real binary rather than a
+synthetic one, covering the walk's new validation and its termination.
 
 Assisted-by: Claude Code (Claude Opus 5)
 Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
- .../development/libraries/glibc/ldcache.patch | 108 ++++++++++++------
- 1 file changed, 71 insertions(+), 37 deletions(-)
+ pkgs/test/glibc-resolution-cache/default.nix | 91 +++++++++++++++++++-
+ 1 file changed, 87 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/ldcache.patch b/pkgs/development/libraries/glibc/ldcache.patch
-index 7899dba925f3..3c1cb85a2882 100644
---- a/pkgs/development/libraries/glibc/ldcache.patch
-+++ b/pkgs/development/libraries/glibc/ldcache.patch
-@@ -2,7 +2,7 @@ diff --git a/elf/dl-load.c b/elf/dl-load.c
- index 00b9da9e..8fb0c2fa 100644
- --- a/elf/dl-load.c
- +++ b/elf/dl-load.c
--@@ -1920,6 +1920,202 @@ _dl_lookup_map (Lmid_t nsid, const char *name)
-+@@ -1920,6 +1920,220 @@ _dl_lookup_map (Lmid_t nsid, const char *name)
-    return NULL;
-  }
-  
-@@ -58,34 +58,52 @@ index 00b9da9e..8fb0c2fa 100644
- +      if (!covered)
- +        continue;
- +
--+      /* Walk the notes exactly like _dl_process_pt_gnu_property: bound the
--+         header read with (note + 1) - start < size, and advance with
--+         ELF_NOTE_NEXT_OFFSET using the segment's own p_align.  A walk with a
--+         fixed alignment desyncs on segments whose p_align differs (e.g. an
--+         8-byte-aligned .note.gnu.property) and can then run off the mapping.  */
--+      const ElfW(Nhdr) *note = (const void *) (phdr->p_vaddr + loader->l_addr);
-++      /* Walk using the segment's own p_align.  A fixed alignment desyncs on
-++         segments whose p_align differs (e.g. an 8-byte-aligned
-++         .note.gnu.property).  Validate every offset before using it: unlike
-++         the property-note reader, this parser can encounter arbitrary notes,
-++         including malformed values that would overflow ALIGN_UP.  */
-++      const char *notes = (const void *) (phdr->p_vaddr + loader->l_addr);
- +      const ElfW(Addr) size = phdr->p_memsz;
- +      ElfW(Addr) align = phdr->p_align;
--+      /* Notes are at least 4-byte aligned; guard a bogus p_align so the
--+         ALIGN_UP inside ELF_NOTE_NEXT_OFFSET cannot misbehave.  */
-++      /* ELF permits zero or one to mean no alignment constraint.  Notes
-++         themselves are at least 4-byte aligned.  All other values must be
-++         powers of two for the offset calculations below.  */
- +      if (align < 4)
- +        align = 4;
--+      const ElfW(Addr) start = (ElfW(Addr)) note;
-++      else if (!powerof2 (align))
-++        continue;
- +
--+      while ((ElfW(Addr)) (note + 1) - start < size)
-++      ElfW(Addr) offset = 0;
-++      while (offset <= size && sizeof (ElfW(Nhdr)) <= size - offset)
- +        {
-++          const ElfW(Nhdr) *note = (const void *) (notes + offset);
-++          const ElfW(Addr) remaining = size - offset;
-++
-++          /* Compute both aligned ends without overflowing.  The padding
-++             expression is safe because ALIGN is a validated power of two;
-++             every addition is first bounded by REMAINING.  */
-++          ElfW(Addr) desc_off = sizeof *note;
-++          if (note->n_namesz > remaining - desc_off)
-++            break;
-++          desc_off += note->n_namesz;
-++          ElfW(Addr) padding = (-desc_off) & (align - 1);
-++          if (padding > remaining - desc_off)
-++            break;
-++          desc_off += padding;
-++          if (note->n_descsz > remaining - desc_off)
-++            break;
-++          ElfW(Addr) next_off = desc_off + note->n_descsz;
-++
- +          /* Bound the name read against the segment before memcmp: a
- +             truncated final note could otherwise claim a 6-byte name that
- +             runs past the mapping.  && short-circuits, so the memcmp only
- +             runs once the 6 bytes are known to be in bounds.  */
- +          if (note->n_namesz == sizeof ELF_NOTE_NIXOS
- +              && note->n_type == NT_NIXOS_LD_CACHE
--+              && (ElfW(Addr)) ((const char *) (note + 1) + note->n_namesz)
--+                   - start <= size
- +              && memcmp (note + 1, ELF_NOTE_NIXOS, sizeof ELF_NOTE_NIXOS) == 0)
- +            {
--+              const char *desc = (const char *) note
--+                                 + ELF_NOTE_DESC_OFFSET (note->n_namesz, align);
-++              const char *desc = (const char *) note + desc_off;
- +              /* The descriptor must lie within the segment and end with two
- +                 NUL bytes; a conforming descriptor always does (the final
- +                 path-list's terminator plus the end-of-sequence NUL).
-@@ -99,27 +117,24 @@ index 00b9da9e..8fb0c2fa 100644
- +                 Nothing stricter is needed: the minimal descriptor "\0\0"
- +                 reads as an empty sequence, every lookup misses, and the
- +                 object falls back to the normal search, exactly as if the
--+                 note were absent or rejected here.  Compare via the
--+                 subtraction desc_off rather than
--+                 "desc + n_descsz <= start + size": on a 32-bit target
--+                 ElfW(Addr) is only 32 bits, and adding the untrusted
--+                 n_descsz straight to a pointer can wrap back into range,
--+                 defeating an address-comparison bound.  desc_off itself
--+                 cannot overflow: desc was derived from note, which the loop
--+                 above already established lies at or after start.  */
--+              const ElfW(Addr) desc_off = (ElfW(Addr)) desc - start;
-++                 note were absent or rejected here.  The bounds above use
-++                 offsets rather than "desc + n_descsz <= notes + size": on
-++                 a 32-bit target ElfW(Addr) is only 32 bits, and adding the
-++                 untrusted size straight to a pointer can wrap into range.  */
- +              if (note->n_descsz >= 2
--+                  && desc_off <= size
--+                  && note->n_descsz <= size - desc_off
- +                  && desc[note->n_descsz - 2] == '\0'
- +                  && desc[note->n_descsz - 1] == '\0')
- +                return desc;
- +              return (const char *) -1;
- +            }
- +
--+          note = ((const void *) note
--+                  + ELF_NOTE_NEXT_OFFSET (note->n_namesz, note->n_descsz,
--+                                          align));
-++          padding = (-next_off) & (align - 1);
-++          if (padding > remaining - next_off)
-++            break;
-++          next_off += padding;
-++          if (next_off == 0)
-++            break;
-++          offset += next_off;
- +        }
- +    }
- +
-@@ -165,9 +180,10 @@ index 00b9da9e..8fb0c2fa 100644
- +}
- +
- +/* Return true if LOADER's RUNPATH is stable enough for the resolution cache
--+   to replace the normal directory walk.  Empty and relative RUNPATH
--+   components are runtime-dependent because they are resolved against the
--+   caller's current directory; a recorded later hit must not bypass them.
-++   to replace the normal directory walk.  Only directories in the immutable
-++   Nix store qualify.  Empty, relative, and other absolute components can
-++   resolve differently at run time; a recorded later hit must not bypass
-++   them merely because the directory existed when the note was generated.
- +   The verdict is a pure function of the object's RUNPATH, so it is computed
- +   once and cached on the link map: re-deriving it later would wrongly flip
- +   to unstable after open_path marks a fully-nonexistent l_runpath_dirs dead
-@@ -190,7 +206,9 @@ index 00b9da9e..8fb0c2fa 100644
- +            for (struct r_search_path_elem **dirs
- +                   = loader->l_runpath_dirs.dirs;
- +                 *dirs != NULL; ++dirs)
--+              if ((*dirs)->dirnamelen == 0 || (*dirs)->dirname[0] != '/')
-++              if ((*dirs)->dirnamelen < sizeof "/nix/store/"
-++                  || memcmp ((*dirs)->dirname, "/nix/store/",
-++                             sizeof "/nix/store/" - 1) != 0)
- +                {
- +                  stable = -1;
- +                  break;
-@@ -205,7 +223,7 @@ index 00b9da9e..8fb0c2fa 100644
-  /* Map in the shared object file NAME.  */
-  
-  struct link_map *
--@@ -1930,6 +2126,7 @@ _dl_map_new_object (struct link_map *loader, const char *name,
-+@@ -1930,6 +2144,7 @@ _dl_map_new_object (struct link_map *loader, const char *name,
-    const char *origname = NULL;
-    char *realname;
-    char *name_copy;
-@@ -213,7 +231,7 @@ index 00b9da9e..8fb0c2fa 100644
-    struct link_map *l;
-    struct filebuf fb;
-  
--@@ -2030,6 +2227,76 @@ _dl_map_new_object (struct link_map *loader, const char *name,
-+@@ -2030,6 +2245,92 @@ _dl_map_new_object (struct link_map *loader, const char *name,
-  			loader ?: GL(dl_ns)[LM_ID_BASE]._ns_loaded,
-  			LA_SER_LIBPATH, &found_other_class);
-  
-@@ -272,6 +290,22 @@ index 00b9da9e..8fb0c2fa 100644
- +                                        loader ?: GL(dl_ns)[nsid]._ns_loaded,
- +                                        LA_SER_RUNPATH, mode,
- +                                        &found_other_class, false);
-++                      if (fd != -1
-++                          && __glibc_unlikely (mode & __RTLD_SECURE)
-++                          && __libc_enable_secure)
-++                        {
-++                          /* Match open_path's additional validation for bare
-++                             secure LD_PRELOAD/LD_AUDIT names.  An exact hint
-++                             must not bypass the S_ISUID requirement.  */
-++                          struct __stat64_t64 st;
-++                          if (__fstat64_time64 (fd, &st) != 0
-++                              || (st.st_mode & S_ISUID) == 0)
-++                            {
-++                              __close_nocancel (fd);
-++                              fd = -1;
-++                              errno = ENOENT;
-++                            }
-++                        }
- +                      if (fd != -1)
- +                        {
- +                          realname = __strdup (buf + 1);
-@@ -332,8 +366,8 @@ index 41e5e54a..cef48898 100644
- +       (NT_NIXOS_LD_CACHE), or (const char *) -1 once known to be absent.  */
- +    const char *l_nixos_resolve_cache;
- +
--+    /* Whether this object's DT_RUNPATH is free of runtime-dependent
--+       components, so the resolution note may replace the directory walk:
-++    /* Whether this object's DT_RUNPATH contains only immutable Nix store
-++       directories, so the resolution note may replace the directory walk:
- +       0 = not yet determined, 1 = stable, -1 = unstable.  Cached because
- +       the verdict must survive open_path later marking a fully-nonexistent
- +       l_runpath_dirs dead with (void *) -1.  */
+diff --git a/pkgs/test/glibc-resolution-cache/default.nix b/pkgs/test/glibc-resolution-cache/default.nix
+index 31a93c9b75fc..de9ce2925e96 100644
+--- a/pkgs/test/glibc-resolution-cache/default.nix
++++ b/pkgs/test/glibc-resolution-cache/default.nix
+@@ -28,10 +28,12 @@
+ # A third fixture bakes a RUNPATH whose first directory does not exist while
+ # the note is generated (the /run/opengl-driver/lib pattern): patchelf must
+ # record it as a "?" search hint rather than drop it, so the loader still
+-# probes it at run time. This test populates that directory afterwards with an
+-# overriding libfoo and asserts the override wins over the note's exact real/
+-# entry. The fixture relies on the sandbox build root being /build for both
+-# the fixture build and this test, like the LD_DEBUG assumption above.
++# probes it at run time. A companion fixture covers an existing but mutable
++# absolute directory. Patchelf 0.19.1 emits no "?" hint for that case when the
++# soname is absent, so glibc must decline the cache for any non-store RUNPATH
++# and preserve first-match semantics if the directory is populated later.
++# Both fixtures rely on the sandbox build root being /build for the fixture
++# build and this test, like the LD_DEBUG assumption above.
+ #
+ # A fourth fixture links a hand-crafted note whose descriptor is a bare
+ # "\0\0", i.e. an empty pair sequence, something patchelf never emits (it
+@@ -97,6 +99,10 @@ let
+           -L$out/lib/real -lfoo \
+           -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/real"
+ 
++        $CC main_foo.c -o $out/bin/prog-mutable \
++          -L$out/lib/real -lfoo \
++          -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/real"
++
+         ${lib.optionalString (!generateCache) ''
+           # A well-formed note (padded to the 4-byte boundary, so readelf and
+           # the loader agree on where it ends) whose descriptor is just the
+@@ -115,6 +121,45 @@ let
+           $CC main.c empty-note.s -o $out/bin/prog-empty \
+             -L$out/lib/dep -lbar -L$out/lib/real -lfoo \
+             -Wl,--enable-new-dtags -Wl,-rpath,"$out/lib/dep:$out/lib/real"
++
++          # Native helper used by the outer test to corrupt PT_NOTE p_align
++          # values without depending on the ELF class of the test platform.
++          printf '%s\n' \
++            '#include <elf.h>' \
++            '#include <fcntl.h>' \
++            '#include <stdio.h>' \
++            '#include <unistd.h>' \
++            '#if __SIZEOF_POINTER__ == 8' \
++            'typedef Elf64_Ehdr Ehdr;' \
++            'typedef Elf64_Phdr Phdr;' \
++            '#define NATIVE_CLASS ELFCLASS64' \
++            '#else' \
++            'typedef Elf32_Ehdr Ehdr;' \
++            'typedef Elf32_Phdr Phdr;' \
++            '#define NATIVE_CLASS ELFCLASS32' \
++            '#endif' \
++            'int main(int argc, char **argv) {' \
++            '  if (argc != 2) return 2;' \
++            '  int fd = open(argv[1], O_RDWR);' \
++            '  Ehdr eh;' \
++            '  if (fd < 0 || pread(fd, &eh, sizeof eh, 0) != sizeof eh' \
++            '      || eh.e_ident[EI_CLASS] != NATIVE_CLASS' \
++            '      || eh.e_phentsize != sizeof(Phdr)) return 2;' \
++            '  int changed = 0;' \
++            '  for (unsigned int i = 0; i < eh.e_phnum; ++i) {' \
++            '    off_t off = eh.e_phoff + (off_t) i * eh.e_phentsize;' \
++            '    Phdr ph;' \
++            '    if (pread(fd, &ph, sizeof ph, off) != sizeof ph) return 2;' \
++            '    if (ph.p_type == PT_NOTE) {' \
++            '      ph.p_align = -1;' \
++            '      if (pwrite(fd, &ph, sizeof ph, off) != sizeof ph) return 2;' \
++            '      changed = 1;' \
++            '    }' \
++            '  }' \
++            '  if (close(fd) != 0) return 2;' \
++            '  return changed ? 0 : 1;' \
++            '}' > corrupt-note-align.c
++          $CC -Wall -Wextra -Werror -o $out/bin/corrupt-note-align corrupt-note-align.c
+         ''}
+ 
+         runHook postBuild
+@@ -133,6 +178,13 @@ let
+         # proves a library placed there at run time wins over the note's exact
+         # real/ entry.
+         patchelf --set-rpath "/build/ld-cache-runtime-libs:$out/lib/real" "$out/bin/prog-runtime"
++
++        # Unlike prog-runtime's missing directory, this directory exists when
++        # patchelf builds the note. patchelf therefore records neither a "?"
++        # hint nor a miss for it. The loader must still search it at run time
++        # because an absolute non-store directory is mutable.
++        mkdir -p /build/ld-cache-existing-libs
++        patchelf --set-rpath "/build/ld-cache-existing-libs:$out/lib/real" "$out/bin/prog-mutable"
+       '';
+     };
+ 
+@@ -226,6 +278,29 @@ runCommand "glibc-resolution-cache-test"
+     "$control/bin/prog-runtime" || rc=$?
+     [ "$rc" -eq 42 ]
+ 
++    prog_mutable="$cached/bin/prog-mutable"
++
++    echo "[test] patchelf records no search hint for an existing mutable directory"
++    readelf -p .note.nixos.ldcache "$prog_mutable" \
++      | grep -qF "=$cached/lib/real/libfoo.so.1"
++    if readelf -p .note.nixos.ldcache "$prog_mutable" \
++        | grep -qF "?/build/ld-cache-existing-libs"; then
++      echo "  unexpected search hint for existing mutable directory" >&2
++      exit 1
++    fi
++
++    echo "[test] a mutable directory populated later still wins (returns 42)"
++    mkdir -p /build/ld-cache-existing-libs
++    cp "$cached/lib/over/libfoo.so.1" /build/ld-cache-existing-libs/
++    rc=0
++    "$prog_mutable" || rc=$?
++    [ "$rc" -eq 42 ]
++
++    echo "[test] the mutable-directory control agrees (returns 42)"
++    rc=0
++    "$control/bin/prog-mutable" || rc=$?
++    [ "$rc" -eq 42 ]
++
+     prog_empty="$control/bin/prog-empty"
+ 
+     echo "[test] the crafted note carries an empty two-NUL descriptor"
+@@ -248,6 +323,14 @@ runCommand "glibc-resolution-cache-test"
+     "$prog_empty" || rc=$?
+     [ "$rc" -eq 7 ]
+ 
++    echo "[test] a malformed non-power-of-two PT_NOTE alignment cannot hang the loader"
++    cp "$prog" ./prog-bad-note-align
++    chmod u+w ./prog-bad-note-align
++    "$control/bin/corrupt-note-align" ./prog-bad-note-align
++    rc=0
++    timeout 5 ./prog-bad-note-align || rc=$?
++    [ "$rc" -eq 7 ]
++
+     echo "[test] PASS"
+     touch "$out"
+   ''
