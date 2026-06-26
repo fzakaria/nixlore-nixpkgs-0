@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opkssh: 0.14.0 -> 0.15.0
-Date: Fri, 26 Jun 2026 09:22:48 +0000
-Message-ID: <535559.patch.d9473bf289e1@nixpkgs.nixlore.dev>
-In-Reply-To: <535559@nixpkgs.nixlore.dev>
-References: <535559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] sonarr: 4.0.17.2952 -> 4.0.18.2971
+Date: Fri, 26 Jun 2026 09:27:50 +0000
+Message-ID: <535560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535559/commits/d9473bf289e1709c04cbc0e24409d42aba02a7e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535560
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opkssh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-25.11`, triggered by a label in #535349.
 
-diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-index 1f583c50b702..9d45a4b6b3e8 100644
---- a/pkgs/by-name/op/opkssh/package.nix
-+++ b/pkgs/by-name/op/opkssh/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "opkssh";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "openpubkey";
-     repo = "opkssh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XvA5J4v3+QESJZIaZUdvPmCD/q92ifHlzI3Ejmt1pls=";
-+    hash = "sha256-COACiBNXHEpzZyGGYmz0uj0ubzYJFRabAEku2qOjLcg=";
-   };
- 
-   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
- 
--  vendorHash = "sha256-ASa4jXhLdCs+YTP65nkMsQErg22sbl8g0RgzfSFr67A=";
-+  vendorHash = "sha256-aRWu4yB83hBKtW78MVMg7l8iSzHdLgnYgskgt32tiLw=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535560
+base-commit: aeac031a23413666daa63533128fd82b93e1ea3c
