@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libarchive: 3.8.7 -> 3.8.8
-Date: Fri, 26 Jun 2026 18:23:12 +0000
-Message-ID: <535760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: 3.8.7 -> 3.8.8
+Date: Fri, 26 Jun 2026 18:23:13 +0000
+Message-ID: <535760.patch.681362a7ddd8@nixpkgs.nixlore.dev>
+In-Reply-To: <535760@nixpkgs.nixlore.dev>
+References: <535760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535760/commits/681362a7ddd8f277d7b022870edfcea28611e6e5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #534686.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ef24f13fc07c44bf13a0cd16f61aabdb166bddcc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535760
-base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
+ pkgs/by-name/li/libarchive/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index 8f9f756a2ee9..fe81d018859c 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -32,13 +32,13 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.8.7";
++  version = "3.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-LpD+lE+0PZi/3nYDVPXhBQL9A7mvqelOzRLskVtg9Y0=";
++    hash = "sha256-l8xh+z6lP7VnxMIf9tfoSByerjwN6Z4dE3JNA9zS3LM=";
+   };
+ 
+   outputs = [
