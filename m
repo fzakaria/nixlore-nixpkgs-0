@@ -1,30 +1,47 @@
-From: "Emily" <vcs@emily.moe>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/tests/installer: drop `x86_64-darwin` support
-Date: Fri, 26 Jun 2026 06:56:55 +0000
-Message-ID: <535511.patch.4c84757778f0@nixpkgs.nixlore.dev>
-In-Reply-To: <535511@nixpkgs.nixlore.dev>
-References: <535511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/tests/misc: use `x86_64-freebsd` instead of `x86_64-darwin`
+Date: Fri, 26 Jun 2026 06:59:11 +0000
+Message-ID: <535512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535511/commits/4c84757778f06303649662c0eac4c5d8a8e3ca0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535512
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Things done
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 76b3b62c0389..e3d184c42a15 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -677,7 +677,6 @@ let
-         # non-EFI tests can only run on x86
-         platforms = mkIf (!isEfi) [
-           "x86_64-linux"
--          "x86_64-darwin"
-           "i686-linux"
-         ];
-         inherit broken;
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535512
+base-commit: 4a1bc7f57ea0e4b4fd62bc63b2dd98afb3cbdfd8
