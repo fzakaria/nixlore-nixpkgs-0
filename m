@@ -1,49 +1,61 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paper-mono: init at 0.300
-Date: Fri, 26 Jun 2026 20:32:29 +0000
-Message-ID: <535804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paper-mono: init at 0.300
+Date: Fri, 26 Jun 2026 20:32:30 +0000
+Message-ID: <535804.patch.0fd81c6cf37b@nixpkgs.nixlore.dev>
+In-Reply-To: <535804@nixpkgs.nixlore.dev>
+References: <535804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535804/commits/0fd81c6cf37b8e5fd673edb6bfb5b5eb4bc5440b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Paper Mono](https://github.com/paper-design/paper-mono) font, a beautiful monospace font for design and code by [Paper](https://paper.design/).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535804
-base-commit: 3fccff125b649ff08f18dc371d4d5df40bcacef7
+ pkgs/by-name/pa/paper-mono/package.nix | 36 ++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/pa/paper-mono/package.nix
+
+diff --git a/pkgs/by-name/pa/paper-mono/package.nix b/pkgs/by-name/pa/paper-mono/package.nix
+new file mode 100644
+index 000000000000..424bc24446da
+--- /dev/null
++++ b/pkgs/by-name/pa/paper-mono/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  installFonts,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "paper-mono";
++  version = "0.300";
++  __structuredAttrs = true;
++
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
++  src = fetchzip {
++    url = "https://github.com/paper-design/paper-mono/releases/download/v${finalAttrs.version}/paper-mono-v${finalAttrs.version}.zip";
++    hash = "sha256-coWJoVnVrzap8iG5UV84UVQOSDQzgF+a9G5/pn8nD6A=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [ installFonts ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Beautiful monospace font for design and code by Paper";
++    homepage = "https://github.com/paper-design/paper-mono";
++    changelog = "https://github.com/paper-design/paper-mono/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.ofl;
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    platforms = lib.platforms.all;
++  };
++})
