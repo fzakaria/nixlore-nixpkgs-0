@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcevcdec: fix build on Darwin
-Date: Fri, 26 Jun 2026 22:01:54 +0000
-Message-ID: <535454.merged.1782511314@nixpkgs.nixlore.dev>
-In-Reply-To: <535454@nixpkgs.nixlore.dev>
-References: <535454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] motioneye: 0.43.1 -> 0.44.0
+Date: Fri, 26 Jun 2026 22:07:22 +0000
+Message-ID: <535230.c4813751832@nixpkgs.nixlore.dev>
+In-Reply-To: <535230@nixpkgs.nixlore.dev>
+References: <535230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535454
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535230#issuecomment-4813751832
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0474123eca1dabe3d477a903d0c8de0cee768d8f.
+> missing CVE references on the tornado commit
+missing changelog references too
+
+Thx
+Did not noticed it, it was just required because motioneye pinned this version.
