@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicothekiller" <Nicothekiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeema: 1.13.2 -> 1.14.0
-Date: Fri, 26 Jun 2026 22:50:14 +0000
-Message-ID: <535457.merged.1782514214@nixpkgs.nixlore.dev>
-In-Reply-To: <535457@nixpkgs.nixlore.dev>
-References: <535457@nixpkgs.nixlore.dev>
+Subject: Re: firewalld-gui: gui and applet not opening due to missing python libs
+Date: Fri, 26 Jun 2026 23:24:10 +0000
+Message-ID: <535350.c4814071501@nixpkgs.nixlore.dev>
+In-Reply-To: <535350@nixpkgs.nixlore.dev>
+References: <535350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535457
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535350#issuecomment-4814071501
+X-GitHub-Login: Nicothekiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71375615a2eb7eaa6101926ea917b6489a30bcd3.
+I tried unstable again in a VM. Its fixed now. Thanks for the help.
