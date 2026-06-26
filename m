@@ -1,15 +1,17 @@
-From: "dbast" <dbast@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: add Prometheus exporter support
-Date: Fri, 26 Jun 2026 20:10:25 +0000
-Message-ID: <532714.closed.1782504625@nixpkgs.nixlore.dev>
-In-Reply-To: <532714@nixpkgs.nixlore.dev>
-References: <532714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 13.4.5 -> 13.5.0
+Date: Fri, 26 Jun 2026 20:45:01 +0000
+Message-ID: <532610.r4582634625@nixpkgs.nixlore.dev>
+In-Reply-To: <532610@nixpkgs.nixlore.dev>
+References: <532610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532714
-X-GitHub-Login: dbast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532610#pullrequestreview-4582634625
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
