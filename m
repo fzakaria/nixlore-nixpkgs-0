@@ -1,35 +1,19 @@
-From: "Ben Potter" <me@bpmct.net>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coder: add bpmct, developmentcats, phorcys420 to maintainers
-Date: Fri, 26 Jun 2026 16:03:27 +0000
-Message-ID: <535719.patch.b8b221d8eb96@nixpkgs.nixlore.dev>
-In-Reply-To: <535719@nixpkgs.nixlore.dev>
-References: <535719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-electron: init at 2.2.3
+Date: Fri, 26 Jun 2026 16:03:55 +0000
+Message-ID: <535626.rc3482627066@nixpkgs.nixlore.dev>
+In-Reply-To: <535626.patch.52f977f030f1@nixpkgs.nixlore.dev>
+References: <535626@nixpkgs.nixlore.dev> <535626.patch.52f977f030f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535719/commits/b8b221d8eb960377b4db73851ff800d742c6ae67
-X-GitHub-Login: bpmct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535626#discussion_r3482627066
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Coder Agent (Anthropic Claude)
----
- pkgs/by-name/co/coder/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/no/notion-electron/package.nix b/pkgs/by-name/no/notion-electron/package.nix
 
-diff --git a/pkgs/by-name/co/coder/package.nix b/pkgs/by-name/co/coder/package.nix
-index f27e0b8ada55..154731d278c8 100644
---- a/pkgs/by-name/co/coder/package.nix
-+++ b/pkgs/by-name/co/coder/package.nix
-@@ -102,8 +102,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     license = lib.licenses.agpl3Only;
-     mainProgram = "coder";
-     maintainers = with lib.maintainers; [
-+      bpmct
-+      developmentcats
-       ghuntley
-       kylecarbs
-+      phorcys420
-     ];
-   };
- 
+Please actually build derivations when you check this "build on X" boxes, as this trivially fails for multiple reasons. 
+
+If you are using an LLM, please declare it as the guidelines say, as submitting obviously wrong things is often a mark of such usage.
