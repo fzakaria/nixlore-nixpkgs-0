@@ -1,80 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport staging-nixos-26.05] cargo-auditable: 0.7.2 -> 0.7.5"
-Date: Fri, 26 Jun 2026 20:05:47 +0000
-Message-ID: <535792.patch.b1a789fa1fe4@nixpkgs.nixlore.dev>
-In-Reply-To: <535792@nixpkgs.nixlore.dev>
-References: <535792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reticulated: 1.0.2 -> 1.0.3
+Date: Fri, 26 Jun 2026 20:05:54 +0000
+Message-ID: <535739.c4813054996@nixpkgs.nixlore.dev>
+In-Reply-To: <535739@nixpkgs.nixlore.dev>
+References: <535739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535792/commits/b1a789fa1fe4e45a773eb218326781acc4e0addd
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535739#issuecomment-4813054996
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-auditable/builder.nix | 7 +------
- pkgs/by-name/ca/cargo-auditable/package.nix | 8 +++-----
- 2 files changed, 4 insertions(+), 11 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
-index da652a61fcad..348ff29ef61a 100644
---- a/pkgs/by-name/ca/cargo-auditable/builder.nix
-+++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
-@@ -16,14 +16,11 @@ lib.extendMkDerivation {
-       auditable ? true,
-       hash ? "",
-       cargoHash ? "",
--      passthru ? { },
-       ...
-     }:
-     {
-       inherit auditable pname;
- 
--      __structuredAttrs = true;
--
-       src = fetchFromGitHub {
-         owner = "rust-secure-code";
-         repo = "cargo-auditable";
-@@ -48,9 +45,7 @@ lib.extendMkDerivation {
-         installManPage cargo-auditable/cargo-auditable.1
-       '';
- 
--      passthru = passthru // {
--        bootstrap = auditable-bootstrap;
--      };
-+      passthru.bootstrap = auditable-bootstrap;
- 
-       meta = {
-         description = "Tool to make production Rust binaries auditable";
-diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
-index 064df430d374..b74e0abbd515 100644
---- a/pkgs/by-name/ca/cargo-auditable/package.nix
-+++ b/pkgs/by-name/ca/cargo-auditable/package.nix
-@@ -2,7 +2,6 @@
-   buildPackages,
-   callPackage,
-   makeRustPlatform,
--  nix-update-script,
- }:
- let
-   # Need to use the build platform rustc and Cargo so that
-@@ -19,9 +18,9 @@ let
-     auditable-bootstrap = bootstrap;
-   };
- 
--  version = "0.7.5";
--  hash = "sha256-0VONJCv/msLcGenItWMLJ7DH79RTD6vsU9gX/nphh1g=";
--  cargoHash = "sha256-/iAYib+xDQSJ8B559/V7b994ErSUGsPSDx64jFF5B6I=";
-+  version = "0.7.2";
-+  hash = "sha256-hR6PjTOps8JSM7UbfGlCoZmmwtWExVqYwh4lxDiFWdc=";
-+  cargoHash = "sha256-JEfnUJ9J6Xak3AOCwQCnu+v+3Wl3QbXX20qVFWB6040=";
- 
-   # cargo-auditable cannot be built with cargo-auditable until cargo-auditable is built
-   bootstrap = auditableBuilder {
-@@ -33,5 +32,4 @@ in
- auditableBuilder {
-   inherit version hash cargoHash;
-   auditable = true;
--  passthru.updateScript = nix-update-script { };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535739`
+Commit: [`e7c377cad5134ee509f569ca0cd04abdb97cbcff`](https://github.com/NixOS/nixpkgs/commit/e7c377cad5134ee509f569ca0cd04abdb97cbcff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7c377cad5134ee509f569ca0cd04abdb97cbcff..pull/535739/head))
+Merge: [`38f7efb3f2c7f39b0a5594b8a3c1fb22fd1e4047`](https://github.com/NixOS/nixpkgs/commit/38f7efb3f2c7f39b0a5594b8a3c1fb22fd1e4047)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28253007595/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- reticulated
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- reticulated
