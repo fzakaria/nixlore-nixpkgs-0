@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.reportlab: 4.5.1 -> 5.0.0
-Date: Fri, 26 Jun 2026 07:35:42 +0000
-Message-ID: <534761.merged.1782459342@nixpkgs.nixlore.dev>
-In-Reply-To: <534761@nixpkgs.nixlore.dev>
-References: <534761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: keep denort in a separate output
+Date: Fri, 26 Jun 2026 07:36:00 +0000
+Message-ID: <534873.merged.1782459360@nixpkgs.nixlore.dev>
+In-Reply-To: <534873@nixpkgs.nixlore.dev>
+References: <534873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534761
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534873
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e45e90cd646eabe1fe5cde5c27419ed2a09d203.
+Merged into master as 5e8a08a2a8c8adc4f32add4a6f45a1b1bddd2bd5.
