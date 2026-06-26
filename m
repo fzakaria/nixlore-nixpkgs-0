@@ -1,27 +1,25 @@
-From: "sspeaks" <sspeaks@users.noreply.github.com>
+From: "akinomyoga" <akinomyoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: fix indefinite build hang during electron packaging
-Date: Fri, 26 Jun 2026 23:05:12 +0000
-Message-ID: <535845.c4813989841@nixpkgs.nixlore.dev>
-In-Reply-To: <535845@nixpkgs.nixlore.dev>
-References: <535845@nixpkgs.nixlore.dev>
+Subject: Re: blesh: No keyboard input after latest updates
+Date: Fri, 26 Jun 2026 23:06:43 +0000
+Message-ID: <535733.c4813995797@nixpkgs.nixlore.dev>
+In-Reply-To: <535733@nixpkgs.nixlore.dev>
+References: <535733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535845#issuecomment-4813989841
-X-GitHub-Login: sspeaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535733#issuecomment-4813995797
+X-GitHub-Login: akinomyoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I also tried clearing the cache:
+>
+> ```bash
+> source "$(blesh-share)/ble.sh"
+> ```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This doesn't clear the cache. You might try the following:
 
-Command: `nixpkgs-review pr 535845`
-Commit: `2462ba22c64f28dae65999c867e6f0528d590ff4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mailspring
+```console
+$ bash "$(blesh-share)/ble.sh" --clear-cache
+```
