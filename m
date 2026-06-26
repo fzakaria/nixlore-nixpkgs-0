@@ -1,53 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_h2o:_2.3.0-rolling-2026-06-25_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-06-29?=
-Date: Fri, 26 Jun 2026 15:46:48 +0000
-Message-ID: <535713@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_h2o:_2.3.0-rolling-2026-06-25_=E2=86=92_2.3.0-rolli?= =?utf-8?q?ng-2026-06-26?=
+Date: Fri, 26 Jun 2026 15:46:49 +0000
+Message-ID: <535713.patch.789715ba5b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <535713@nixpkgs.nixlore.dev>
+References: <535713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535713/commits/789715ba5b2f432b70aaab1bc56ee2d15b43e204
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest patchset included landing Zstandard as a feature
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535713
-base-commit: fbaf99e2dc669ca1d9b26900f8f3465d72a619aa
+ pkgs/by-name/h2/h2o/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/h2/h2o/package.nix b/pkgs/by-name/h2/h2o/package.nix
+index 595bb7bef992..6cb9d4a64ab7 100644
+--- a/pkgs/by-name/h2/h2o/package.nix
++++ b/pkgs/by-name/h2/h2o/package.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "h2o";
+-  version = "2.3.0-rolling-2026-06-25";
++  version = "2.3.0-rolling-2026-06-26";
+ 
+   src = fetchFromGitHub {
+     owner = "h2o";
+     repo = "h2o";
+-    rev = "58a9a054300a09235df52954101a49573762e0fc";
+-    hash = "sha256-TofY3JzWM4XNiMqna5KnmtBJETndJ/YY0sFY/0X99GA=";
++    rev = "428a48f16cb3d6035dee3c333ca14b1466b3f3ff";
++    hash = "sha256-DOVDElUOY+IuavcLR4KYwFYrBkooVmUbT8WUNao7Bwk=";
+   };
+ 
+   outputs = [
