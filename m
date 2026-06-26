@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "squat" <squat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacectl: 1.22.0 -> 1.23.0
-Date: Fri, 26 Jun 2026 19:17:18 +0000
-Message-ID: <535676.merged.1782501438@nixpkgs.nixlore.dev>
-In-Reply-To: <535676@nixpkgs.nixlore.dev>
-References: <535676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.53.0 -> 1.54.0
+Date: Fri, 26 Jun 2026 19:18:16 +0000
+Message-ID: <535775.c4812710747@nixpkgs.nixlore.dev>
+In-Reply-To: <535775@nixpkgs.nixlore.dev>
+References: <535775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535676
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535775#issuecomment-4812710747
+X-GitHub-Login: squat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a899b91efa6ddffef7a6ccfb4c21647cca7f2e8.
+@NixOS/nixpkgs-merge-bot merge
