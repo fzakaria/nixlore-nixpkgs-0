@@ -1,81 +1,59 @@
-From: "Emily" <vcs@emily.moe>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] apple-sdk: drop `x86_64-darwin` support
-Date: Fri, 26 Jun 2026 06:53:18 +0000
-Message-ID: <535508.patch.c84755936aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <535508@nixpkgs.nixlore.dev>
-References: <535508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] incus: 7.1.0 -> 7.2.0; incus-lts: backport 7.2 security fixes
+Date: Fri, 26 Jun 2026 06:53:20 +0000
+Message-ID: <535509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535508/commits/c84755936aa28c5e991edc49fcebb3eed38fd46a
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535509
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apple-sdk/common/plists.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+Changelog: https://github.com/lxc/incus/releases/tag/v7.2.0
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/plists.nix b/pkgs/by-name/ap/apple-sdk/common/plists.nix
-index a79581e7767d..304f02c6ee4d 100644
---- a/pkgs/by-name/ap/apple-sdk/common/plists.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/plists.nix
-@@ -28,26 +28,24 @@ let
-   # These files are all based off of Xcode spec files found in
-   # /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Xcode/PrivatePlugIns/IDEOSXSupportCore.ideplugin/Contents/Resources.
- 
--  # Based off of the "MacOSX Architectures.xcspec" file. All i386 stuff
--  # is removed because NixPkgs only supports darwin-x86_64 and darwin-arm64.
-+  # Based off of the "MacOSX Architectures.xcspec" file. All x86 stuff
-+  # is removed because Nixpkgs only supports aarch64-darwin.
-   Architectures = [
-     {
-       Identifier = "Standard";
-       Type = "Architecture";
--      Name = "Standard Architectures (Apple Silicon, 64-bit Intel)";
-+      Name = "Standard Architectures (Apple Silicon)";
-       RealArchitectures = [
-         "arm64"
--        "x86_64"
-       ];
-       ArchitectureSetting = "ARCHS_STANDARD";
-     }
-     {
-       Identifier = "Universal";
-       Type = "Architecture";
--      Name = "Universal (Apple Silicon, 64-bit Intel)";
-+      Name = "Universal (Apple Silicon)";
-       RealArchitectures = [
-         "arm64"
--        "x86_64"
-       ];
-       ArchitectureSetting = "ARCHS_STANDARD_32_64_BIT";
-     }
-@@ -60,17 +58,16 @@ let
-     {
-       Identifier = "Standard64bit";
-       Type = "Architecture";
--      Name = "Apple Silicon, 64-bit Intel";
-+      Name = "Apple Silicon";
-       RealArchitectures = [
-         "arm64"
--        "x86_64"
-       ];
-       ArchitectureSetting = "ARCHS_STANDARD_64_BIT";
-     }
-     {
-       Identifier = stdenvNoCC.hostPlatform.darwinArch;
-       Type = "Architecture";
--      Name = "Apple Silicon or Intel 64-bit";
-+      Name = "Apple Silicon";
-     }
-     {
-       Identifier = "Standard_Including_64_bit";
-@@ -78,7 +75,6 @@ let
-       Name = "Standard Architectures (including 64-bit)";
-       RealArchitectures = [
-         "arm64"
--        "x86_64"
-       ];
-       ArchitectureSetting = "ARCHS_STANDARD_INCLUDING_64_BIT";
-     }
+Advisories:
+- https://github.com/lxc/incus/security/advisories/GHSA-48q5-w887-33wv (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-73hr-m85f-64v9 (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-vxp5-584q-c479 (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-2q3f-q5pq-g8wv (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-v6mj-8pf4-hhw4 (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-f6m5-xw2g-xc4x (Critical)
+- https://github.com/lxc/incus/security/advisories/GHSA-c9f5-j9c3-mhrg (High)
+- https://github.com/lxc/incus/security/advisories/GHSA-64f3-v33m-w89f (High)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535509
+base-commit: 5699094b6a1b7632f8dbe7545798acd9ef5834ce
