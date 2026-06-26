@@ -1,29 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bittensor-drand: 1.3.0 -> 2.0.0
-Date: Fri, 26 Jun 2026 11:42:17 +0000
-Message-ID: <535522.c4809262714@nixpkgs.nixlore.dev>
-In-Reply-To: <535522@nixpkgs.nixlore.dev>
-References: <535522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {stdenv,darwin.*,apple-sdk,ld64}: drop `x86_64-darwin` support
+Date: Fri, 26 Jun 2026 11:42:24 +0000
+Message-ID: <535508.rc3481141214@nixpkgs.nixlore.dev>
+In-Reply-To: <535508.patch.c84755936aa2@nixpkgs.nixlore.dev>
+References: <535508@nixpkgs.nixlore.dev> <535508.patch.c84755936aa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535522#issuecomment-4809262714
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535508#discussion_r3481141214
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kilyanni wants to merge this PR.
+> diff --git a/pkgs/by-name/ap/apple-sdk/common/plists.nix b/pkgs/by-name/ap/apple-sdk/common/plists.nix
+> @@ -28,26 +28,24 @@ let
+> [...]
+>        ];
+>        ArchitectureSetting = "ARCHS_STANDARD";
+>      }
+>      {
+>        Identifier = "Universal";
+>        Type = "Architecture";
+> -      Name = "Universal (Apple Silicon, 64-bit Intel)";
+> +      Name = "Universal (Apple Silicon)";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+"Universal" feels like a misnomer if it supports only a single arch, should it be removed instead? Or maybe have it as:
+```suggestion
+      Name = "Universal (incl. Apple Silicon)";
+```
