@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xstatic-pygments: migrate to pyproject
-Date: Fri, 26 Jun 2026 22:15:56 +0000
-Message-ID: <535217.merged.1782512156@nixpkgs.nixlore.dev>
-In-Reply-To: <535217@nixpkgs.nixlore.dev>
-References: <535217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xstatic-jquery-ui: migrate to pyproject
+Date: Fri, 26 Jun 2026 22:18:18 +0000
+Message-ID: <535239.merged.1782512298@nixpkgs.nixlore.dev>
+In-Reply-To: <535239@nixpkgs.nixlore.dev>
+References: <535239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535239
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9558f03ea53439630a8ccd7039392288c5ab1a86.
+Merged into master as 5e96f60bcf72aa48d2cc9202440bb74b35efee46.
