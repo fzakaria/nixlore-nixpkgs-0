@@ -1,27 +1,25 @@
-From: "airRnot1106" <airRnot1106@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensrc: 0.7.2 -> 0.7.3
-Date: Fri, 26 Jun 2026 11:26:38 +0000
-Message-ID: <535436.c4809164702@nixpkgs.nixlore.dev>
-In-Reply-To: <535436@nixpkgs.nixlore.dev>
-References: <535436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] {stdenv,darwin.*,apple-sdk,ld64}: drop `x86_64-darwin` support
+Date: Fri, 26 Jun 2026 11:34:53 +0000
+Message-ID: <535508.rc3481107567@nixpkgs.nixlore.dev>
+In-Reply-To: <535508.rc3480816800@nixpkgs.nixlore.dev>
+References: <535508@nixpkgs.nixlore.dev> <535508.rc3480816800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535436#issuecomment-4809164702
-X-GitHub-Login: airRnot1106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535508#discussion_r3481107567
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json b/pkgs/by-name/ap/apple-sdk/metadata/disallowed-packages.json
+> @@ -36,12 +36,6 @@
+>        "system/libcorecrypto*"
+>      ]
+>    },
+> -  {
+> -    "package": "Csu",
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I packaged it because we did before, and it was a leaf source release package we could continue to build and use after the SDK update.
 
-Command: `nixpkgs-review pr 535436`
-Commit: `d9a63ad885414245fd50ee1bf9a5ab3791804de0`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- opensrc
+I checked the SDK shipped with Xcode 26.5. It still has the Csu object files. I haven’t checked Xcode 27 (because I’m not installing any beta stuff right now), which increases the minimum deployment target to 11.0, so they may be gone there. Regardless, we probably want to keep removing these files for now.
