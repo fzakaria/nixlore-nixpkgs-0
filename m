@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.legacy_580: 580.159.04 -> 580.173.02
-Date: Fri, 26 Jun 2026 18:08:09 +0000
-Message-ID: <535339.merged.1782497289@nixpkgs.nixlore.dev>
-In-Reply-To: <535339@nixpkgs.nixlore.dev>
-References: <535339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.8.1.1 -> 1.8.1.2
+Date: Fri, 26 Jun 2026 18:12:54 +0000
+Message-ID: <535404.c4812225780@nixpkgs.nixlore.dev>
+In-Reply-To: <535404@nixpkgs.nixlore.dev>
+References: <535404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535339
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535404#issuecomment-4812225780
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce645f6cc4da997d4676b492a8ef2dd76da04175.
+@trofi Can we quickly get 1.8.1.3?
