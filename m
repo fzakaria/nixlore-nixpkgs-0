@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DeftDawg" <deftdawg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] oui: 0.1.8 -> 2.0.6
-Date: Fri, 26 Jun 2026 21:18:53 +0000
-Message-ID: <535819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oui: 0.1.8 -> 2.0.6
+Date: Fri, 26 Jun 2026 21:18:54 +0000
+Message-ID: <535819.patch.8178992f0522@nixpkgs.nixlore.dev>
+In-Reply-To: <535819@nixpkgs.nixlore.dev>
+References: <535819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535819/commits/8178992f052233d94980d1f99e5be2dc8e93027c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529045.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2ecefb1e84ae6e01b686fee3f4772336fe99bbdd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535819
-base-commit: bc26245eca401cd98bc8d8790ef5512aa3b79778
+ pkgs/by-name/ou/oui/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ou/oui/package.nix b/pkgs/by-name/ou/oui/package.nix
+index ded93ea16c97..7e7506a684c8 100644
+--- a/pkgs/by-name/ou/oui/package.nix
++++ b/pkgs/by-name/ou/oui/package.nix
+@@ -2,20 +2,29 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "oui";
+-  version = "0.1.8";
++  version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "thatmattlove";
+     repo = "oui";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-RLm8V2fLFvOwjnnq16ZmhwVdtgXPaehan7JTX3Xz30w=";
++    hash = "sha256-fNG20pryfs6bDjeexpf8UlevHatY6zdvGCHSFrfz8io=";
+   };
+ 
+-  vendorHash = "sha256-TLVw4tnfvgK2h/Xj5LNNjDG4WQ83Bw8yBhZc16Tjmws=";
++  vendorHash = "sha256-EOu9imj0YwYhHX7ZzE9BzhkoDitC5AHjlwoWmQs0Rj4=";
++
++  checkFlags = [
++    # These tests require live IEEE network access, a local PostgreSQL server,
++    # and a writable home directory.
++    "-skip=^Test_(CollectAll|New)$"
++  ];
++
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "MAC Address CLI Toolkit";
