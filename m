@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/neovim: document WASM treesitter parsers
-Date: Fri, 26 Jun 2026 22:11:48 +0000
-Message-ID: <535770.merged.1782511908@nixpkgs.nixlore.dev>
-In-Reply-To: <535770@nixpkgs.nixlore.dev>
-References: <535770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Fri, 26 Jun 2026 22:12:42 +0000
+Message-ID: <535735.c4813776122@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535770
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4813776122
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66564cb2ce7aeacd7d6ac3db13a53b8b4171a54b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/making-devenv-start-fast-and-the-whole-nixpkgs-with-it/78594/3
