@@ -1,27 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdup: 1.1.15 -> 1.1.16-unstable-2024-03-05
-Date: Fri, 26 Jun 2026 14:51:51 +0000
-Message-ID: <534126.rc3482177438@nixpkgs.nixlore.dev>
-In-Reply-To: <534126.rc3479780806@nixpkgs.nixlore.dev>
-References: <534126@nixpkgs.nixlore.dev> <534126.rc3479780806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/86] Make staging-next from cherry-picked last staging-next-26.05
+Date: Fri, 26 Jun 2026 14:52:06 +0000
+Message-ID: <534248.c4810681021@nixpkgs.nixlore.dev>
+In-Reply-To: <534248@nixpkgs.nixlore.dev>
+References: <534248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534126#discussion_r3482177438
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248#issuecomment-4810681021
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rd/rdup/package.nix b/pkgs/by-name/rd/rdup/package.nix
-> @@ -5,29 +5,38 @@
-> [...]
-> +  pcre2,
-> +  coreutils,
->  }:
->  
->  stdenv.mkDerivation {
->    pname = "rdup";
-> -  version = "1.1.15";
-> +  version = "1.1.16-unstable-2024-03-05";
+Was including dcc6f5d9625e96e38e578f2daca963cf1c92886d (from https://github.com/NixOS/nixpkgs/pull/525241) here intentional?
 
-https://github.com/miekg/rdup/commit/e5467afa3b2c0e8d2686090665eb5bfccf398f15 is titled "Release 1.1.16", it just wasn't properly tagged
+This means that icu is pinned for nodejs on `master`, cc @aduh95.
