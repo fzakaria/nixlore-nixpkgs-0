@@ -1,27 +1,24 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] alcom: 1.1.5 -> 1.1.6, migrate to finalAttrs
-Date: Fri, 26 Jun 2026 08:54:20 +0000
-Message-ID: <535321.c4808044356@nixpkgs.nixlore.dev>
-In-Reply-To: <535321@nixpkgs.nixlore.dev>
-References: <535321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg_6: drop superfluous patch
+Date: Fri, 26 Jun 2026 08:54:44 +0000
+Message-ID: <535552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535321#issuecomment-4808044356
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #525643.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535321`
-Commit: `f4f26e3293807306db5bffdfb0e71bfbdf306fc2`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alcom
+GitHub: https://github.com/NixOS/nixpkgs/pull/535552
+base-commit: 0aa63ff894fac19861504726aa78972294cf9133
