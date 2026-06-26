@@ -1,30 +1,17 @@
-From: "YoshiRulz" <OSSYoshiRulz+git@gmail.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yarg: set `meta.mainProgram`
-Date: Fri, 26 Jun 2026 06:41:07 +0000
-Message-ID: <535505.patch.57f0453bce52@nixpkgs.nixlore.dev>
-In-Reply-To: <535505@nixpkgs.nixlore.dev>
-References: <535505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_4: apply patch for #18366 (dedup=on data corruption)
+Date: Fri, 26 Jun 2026 06:44:04 +0000
+Message-ID: <535501.r4577237592@nixpkgs.nixlore.dev>
+In-Reply-To: <535501@nixpkgs.nixlore.dev>
+References: <535501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535505/commits/57f0453bce527625da9716794e7351901b04e112
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535501#pullrequestreview-4577237592
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarg/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ya/yarg/package.nix b/pkgs/by-name/ya/yarg/package.nix
-index 8c9d02f77393..5ed47557f887 100644
---- a/pkgs/by-name/ya/yarg/package.nix
-+++ b/pkgs/by-name/ya/yarg/package.nix
-@@ -122,6 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/YARC-Official/YARG/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = with lib.maintainers; [ kira-bruneau ];
-+    mainProgram = "yarg";
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-   };
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>
