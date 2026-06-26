@@ -1,32 +1,36 @@
-From: "Emily" <vcs@emily.moe>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] ldacbt: fix `pname`
-Date: Fri, 26 Jun 2026 23:17:27 +0000
-Message-ID: <535855.patch.b8aef9774fa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] platformio: disable failing test in overriden marshmallow
+Date: Fri, 26 Jun 2026 23:17:28 +0000
+Message-ID: <535855.patch.3d2d83769d69@nixpkgs.nixlore.dev>
 In-Reply-To: <535855@nixpkgs.nixlore.dev>
 References: <535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/b8aef9774fa389f6a2e6ead882c12efea4bf8e7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/3d2d83769d69847322e2fc806834aa6090b325e0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per the guidelines in `pkgs/README.md`.
 ---
- pkgs/by-name/ld/ldacbt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/pl/platformio-core/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ld/ldacbt/package.nix b/pkgs/by-name/ld/ldacbt/package.nix
-index de766de0d615..007000dcbd24 100644
---- a/pkgs/by-name/ld/ldacbt/package.nix
-+++ b/pkgs/by-name/ld/ldacbt/package.nix
-@@ -5,7 +5,7 @@
- }:
+diff --git a/pkgs/by-name/pl/platformio-core/package.nix b/pkgs/by-name/pl/platformio-core/package.nix
+index f335bbe37d0d..13412ef77db5 100644
+--- a/pkgs/by-name/pl/platformio-core/package.nix
++++ b/pkgs/by-name/pl/platformio-core/package.nix
+@@ -24,7 +24,12 @@ let
+           hash = "sha256-l5pEhv8D6jRlU24SlsGQEkXda/b7KUdP9mAqrZCbl38=";
+         };
  
- stdenv.mkDerivation (finalAttrs: {
--  pname = "ldacBT";
-+  pname = "ldacbt";
-   version = "2.0.72";
- 
-   src = fetchFromGitHub {
+-        propagatedBuildInputs = with python3.pkgs; [ packaging ];
++        dependencies = with python3.pkgs; [ packaging ];
++
++        disabledTests = [
++          # 'year must be in 1..9999, not 292278994' instead of 'out of range'
++          "test_from_timestamp_with_overflow_value"
++        ];
+       });
+     };
+   };
