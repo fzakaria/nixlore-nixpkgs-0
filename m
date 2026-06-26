@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] alsa-ucm-conf-asahi: 8 -> 9
-Date: Fri, 26 Jun 2026 13:32:19 +0000
-Message-ID: <535669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-ucm-conf-asahi: 8 -> 9
+Date: Fri, 26 Jun 2026 13:32:20 +0000
+Message-ID: <535669.patch.d890ae4ed503@nixpkgs.nixlore.dev>
+In-Reply-To: <535669@nixpkgs.nixlore.dev>
+References: <535669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535669/commits/d890ae4ed50307b7a9100592ebacedbf8a7f5af7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #534522.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/AsahiLinux/alsa-ucm-conf-asahi/releases/tag/v9
+Diff: https://github.com/AsahiLinux/alsa-ucm-conf-asahi/compare/v8...v9
+(cherry picked from commit 779c8b826c58c129ed18e28dfc5a05bc7040f8ea)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535669
-base-commit: 75978a7fdee4de815b9402143786fd520e0f9fc5
+ pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
+index ba4df31df4ea..f52781a1dbe2 100644
+--- a/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
++++ b/pkgs/by-name/al/alsa-ucm-conf-asahi/package.nix
+@@ -9,13 +9,13 @@
+ let
+   alsa-ucm-conf-asahi = stdenvNoCC.mkDerivation (finalAttrs: {
+     pname = "alsa-ucm-conf-asahi";
+-    version = "8";
++    version = "9";
+ 
+     src = fetchFromGitHub {
+       owner = "AsahiLinux";
+       repo = "alsa-ucm-conf-asahi";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-FPrAzscc1ICSCQSqULaGLqG4UCq8GZU9XLV7TUSBBRM=";
++      hash = "sha256-F+NiEP4EKLUVV2oHSVY+fkXlzXcLyywNOolUy9DO8sI=";
+     };
+ 
+     installPhase = ''
