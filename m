@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.15.19 -> 0.15.20
-Date: Fri, 26 Jun 2026 08:40:44 +0000
-Message-ID: <535412.merged.1782463244@nixpkgs.nixlore.dev>
-In-Reply-To: <535412@nixpkgs.nixlore.dev>
-References: <535412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_mikmatch: 1.4 -> 1.5
+Date: Fri, 26 Jun 2026 08:41:40 +0000
+Message-ID: <535376.r4578055437@nixpkgs.nixlore.dev>
+In-Reply-To: <535376@nixpkgs.nixlore.dev>
+References: <535376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535376#pullrequestreview-4578055437
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as f792febdfd153b5425fde8b171b7099e5a1f36c4.
+Approved.
+
+Reviewed-by: vog <vog@users.noreply.github.com>
