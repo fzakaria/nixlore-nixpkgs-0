@@ -1,41 +1,42 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] blas: propagate openmpCheckPhaseHook
-Date: Fri, 26 Jun 2026 16:21:43 +0000
-Message-ID: <535725.patch.df838c503eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.numpy: propagate openmpCheckPhaseHook
+Date: Fri, 26 Jun 2026 16:21:44 +0000
+Message-ID: <535725.patch.b3944a1e3066@nixpkgs.nixlore.dev>
 In-Reply-To: <535725@nixpkgs.nixlore.dev>
 References: <535725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725/commits/df838c503eaeb72f9a100ccf8e5914fe65a11502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725/commits/b3944a1e306623cb152573d1aaad9ba569a9d67f
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/blas/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/numpy/2.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/bl/blas/package.nix b/pkgs/by-name/bl/blas/package.nix
-index 01ad1839c339..51deec6c5c64 100644
---- a/pkgs/by-name/bl/blas/package.nix
-+++ b/pkgs/by-name/bl/blas/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   lapack-reference,
-   openblas,
+diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+index be54cb4d312e..c62619db4422 100644
+--- a/pkgs/development/python-modules/numpy/2.nix
++++ b/pkgs/development/python-modules/numpy/2.nix
+@@ -19,6 +19,8 @@
+   coreutils,
+   lapack,
+ 
 +  openmpCheckPhaseHook,
-   isILP64 ? false,
-   blasProvider ? openblas,
- }:
-@@ -186,6 +187,10 @@ stdenv.mkDerivation {
-     "dev"
-   ];
++
+   # Reverse dependency
+   sage,
+ 
+@@ -122,6 +124,10 @@ buildPythonPackage (finalAttrs: {
+     ln -s ${placeholder "out"}/${finalAttrs.passthru.coreIncludeInnerDir} $out/include
+   '';
  
 +  propagatedNativeBuildInputs = [
 +    openmpCheckPhaseHook
 +  ];
 +
-   meta = (blasProvider'.meta or { }) // {
-     description = "${lib.getName blasProvider} with just the BLAS C and FORTRAN ABI";
-   };
+   preCheck = ''
+     pushd $out
+     # For numpy-config executable to be available during tests
