@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-cases: use setuptools_80
-Date: Fri, 26 Jun 2026 22:14:52 +0000
-Message-ID: <535826.merged.1782512092@nixpkgs.nixlore.dev>
-In-Reply-To: <535826@nixpkgs.nixlore.dev>
-References: <535826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-small: 10.0.3 -> 10.0.4
+Date: Fri, 26 Jun 2026 22:18:34 +0000
+Message-ID: <535801.merged.1782512314@nixpkgs.nixlore.dev>
+In-Reply-To: <535801@nixpkgs.nixlore.dev>
+References: <535801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535826
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fa37cf6c858bcccdd37df5f483624ab3b58e2014.
+Merged into master as 342907a98d1bf72e1fdf30fc8bfb3f712c3471aa.
