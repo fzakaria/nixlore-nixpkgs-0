@@ -1,51 +1,46 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] m1n1: 1.5.2 -> 1.6.0
-Date: Fri, 26 Jun 2026 11:11:58 +0000
-Message-ID: <535599.patch.fd9e2ea29be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] m1n1: remove broken font generation
+Date: Fri, 26 Jun 2026 11:11:59 +0000
+Message-ID: <535599.patch.e0143a836447@nixpkgs.nixlore.dev>
 In-Reply-To: <535599@nixpkgs.nixlore.dev>
 References: <535599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535599/commits/fd9e2ea29be7040361e862a0e8faa502c200def4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535599/commits/e0143a8364475b891cb75756ca0fd2816b5c7d89
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/AsahiLinux/m1n1/releases/tag/v1.6.0
-Diff: https://github.com/AsahiLinux/m1n1/compare/v1.5.2...v1.6.0
+This results in an oddly broken font, and it's unclear why it would be needed in the first place
 ---
- pkgs/by-name/m1/m1n1/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/m1/m1n1/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
 diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
-index ba9320acbde9..c836f162aee7 100644
+index c836f162aee7..9d03cb8f5057 100644
 --- a/pkgs/by-name/m1/m1n1/package.nix
 +++ b/pkgs/by-name/m1/m1n1/package.nix
-@@ -32,17 +32,23 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "m1n1";
--  version = "1.5.2";
-+  version = "1.6.0";
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   imagemagick,
+-  source-code-pro,
+   python3Packages,
+   nix-update-script,
+   nixos-icons,
+@@ -62,14 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
+     rustPlatform.cargoSetupHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "AsahiLinux";
-     repo = "m1n1";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rxop5r+EVXnp1OVkGT6MUwcl6yNTJxJSJuruZiaou7g=";
-+    hash = "sha256-yYXB2DhLcLqxaqwP5mII+j2PMIoXdZ35bpx/d0WSZA8=";
-     fetchSubmodules = true;
-   };
- 
--  cargoVendorDir = ".";
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version;
-+    src = "${finalAttrs.src}/rust";
-+    sourceRoot = "rust";
-+    hash = "sha256-iuiRp2FA5jnb3uh/p1gpc7Sznt1s4/UR91wEtXTf97o=";
-+  };
-+  cargoRoot = "rust";
- 
-   postPatch = lib.optionalString (customLogo != null) ''
-     magick ${customLogo} -resize 128x128 data/custom_128.png
+-  postConfigure = ''
+-    patchShebangs --build font/makefont.sh
+-    FONT_PATH=${source-code-pro}/share/fonts/opentype/SourceCodePro-Bold.otf
+-    rm font/{SourceCodePro-Bold.ttf,font.bin,font_retina.bin}
+-    ./font/makefont.sh 8 16 12 $FONT_PATH font/font.bin
+-    ./font/makefont.sh 16 32 25 $FONT_PATH font/font_retina.bin
+-  '';
+-
+   makeFlags = [
+     "ARCH=${stdenv.cc.targetPrefix}"
+     "RELEASE=1"
