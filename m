@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
-Date: Fri, 26 Jun 2026 15:18:53 +0000
-Message-ID: <534339.rc3482342545@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 15:20:36 +0000
+Message-ID: <534339.rc3482357285@nixpkgs.nixlore.dev>
 In-Reply-To: <534339.rc3455522525@nixpkgs.nixlore.dev>
 References: <534339@nixpkgs.nixlore.dev> <534339.rc3455522525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#discussion_r3482342545
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#discussion_r3482357285
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Determine the store directory to identify which absolute paths can be made relative.
 > +        # Check NIX_STORE environment variable first, then fall back dynamically to libc_lib's grandparent
 
-Removed the fallback.
+But the stale comment is still there?
