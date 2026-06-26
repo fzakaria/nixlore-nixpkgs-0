@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yocto-cooker: init at 1.5.0
-Date: Fri, 26 Jun 2026 06:49:13 +0000
-Message-ID: <533035.c4807052770@nixpkgs.nixlore.dev>
-In-Reply-To: <533035@nixpkgs.nixlore.dev>
-References: <533035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: 1.30.2 -> 1.30.3; nginxMainline: 1.31.1 -> 1.31.2
+Date: Fri, 26 Jun 2026 07:07:09 +0000
+Message-ID: <533009.c4807166119@nixpkgs.nixlore.dev>
+In-Reply-To: <533009@nixpkgs.nixlore.dev>
+References: <533009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533035#issuecomment-4807052770
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533009#issuecomment-4807166119
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535506
+with the current rebase all NixOS tests work.
