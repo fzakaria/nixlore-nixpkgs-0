@@ -1,17 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] pnpmBuildHook: init
-Date: Fri, 26 Jun 2026 18:24:14 +0000
-Message-ID: <535759.r4581805746@nixpkgs.nixlore.dev>
-In-Reply-To: <535759@nixpkgs.nixlore.dev>
-References: <535759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mirth:_rename_bin_mirth_=E2=86=92_mirthc?=
+Date: Fri, 26 Jun 2026 18:24:24 +0000
+Message-ID: <535726.merged.1782498264@nixpkgs.nixlore.dev>
+In-Reply-To: <535726@nixpkgs.nixlore.dev>
+References: <535726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535759#pullrequestreview-4581805746
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535726
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
+Merged into master as 850b1aa9d3dd0ad74759ec0169899c60c9f45bc6.
