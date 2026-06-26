@@ -1,35 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pgmpy: reduce openmp threads during tests
-Date: Fri, 26 Jun 2026 10:24:16 +0000
-Message-ID: <535575.patch.83517f4b0e82@nixpkgs.nixlore.dev>
-In-Reply-To: <535575@nixpkgs.nixlore.dev>
-References: <535575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sonarr: 4.0.17.2952 -> 4.0.18.2971
+Date: Fri, 26 Jun 2026 10:32:55 +0000
+Message-ID: <535561.c4808727884@nixpkgs.nixlore.dev>
+In-Reply-To: <535561@nixpkgs.nixlore.dev>
+References: <535561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535575/commits/83517f4b0e82a2468ea3a91c6637f63966d66948
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535561#issuecomment-4808727884
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These cause haywire on hydra, where the tests just grab all the logical
-cores it can get via openmp parallelization.
----
- pkgs/development/python-modules/pgmpy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@karaolidis wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/pgmpy/default.nix b/pkgs/development/python-modules/pgmpy/default.nix
-index cd30e613f033..6c7f3c808f9a 100644
---- a/pkgs/development/python-modules/pgmpy/default.nix
-+++ b/pkgs/development/python-modules/pgmpy/default.nix
-@@ -94,6 +94,10 @@ buildPythonPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  preCheck = ''
-+    export OMP_NUM_THREADS=1
-+  '';
-+
-   pythonImportsCheck = [ "pgmpy" ];
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: karaolidis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: karaolidis is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
