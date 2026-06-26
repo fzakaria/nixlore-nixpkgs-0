@@ -1,38 +1,31 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/lib/qemu-common: drop `x86_64-darwin` support
-Date: Fri, 26 Jun 2026 06:56:53 +0000
-Message-ID: <535511.patch.77b50cc00fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/qemu-vm: replace `x86_64-darwin` in example
+Date: Fri, 26 Jun 2026 06:56:54 +0000
+Message-ID: <535511.patch.ac9d740544dd@nixpkgs.nixlore.dev>
 In-Reply-To: <535511@nixpkgs.nixlore.dev>
 References: <535511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535511/commits/77b50cc00fe8bc9d219824508b1b2cb6c720447b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535511/commits/ac9d740544ddd0b60d18e97394d3cf172120abaf
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/qemu-common.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ nixos/modules/virtualisation/qemu-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
-index 9ff482b83f3a..346d3ffcef5a 100644
---- a/nixos/lib/qemu-common.nix
-+++ b/nixos/lib/qemu-common.nix
-@@ -46,15 +46,10 @@ rec {
-         powerpc64-linux = "${qemuPkg}/bin/qemu-system-ppc64 -machine powernv";
-         riscv32-linux = "${qemuPkg}/bin/qemu-system-riscv32 -machine virt";
-         riscv64-linux = "${qemuPkg}/bin/qemu-system-riscv64 -machine virt";
--        x86_64-darwin = "${qemuPkg}/bin/qemu-system-x86_64 -machine accel=${accel "kvm"} -cpu max";
-       };
-       otherHostGuestMatrix = {
-         aarch64-darwin = {
-           aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -machine virt,gic-version=2,accel=${accel "hvf"} -cpu max";
--          inherit (otherHostGuestMatrix.x86_64-darwin) x86_64-linux;
--        };
--        x86_64-darwin = {
--          x86_64-linux = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=${accel "hvf"} -cpu max";
-         };
-       };
- 
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index 8d2817c23bf0..d99a491b8579 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -740,7 +740,7 @@ in
+       default = pkgs;
+       defaultText = literalExpression "pkgs";
+       example = literalExpression ''
+-        import pkgs.path { system = "x86_64-darwin"; }
++        import pkgs.path { system = "aarch64-darwin"; }
+       '';
+       description = ''
+         Package set to use for the host-specific packages of the VM runner.
