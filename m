@@ -1,95 +1,193 @@
 From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sbsigntool: Fix cross-compilation
-Date: Fri, 26 Jun 2026 19:03:37 +0000
-Message-ID: <535773.patch.54e0bdd99d86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] efitools: Fix cross-compilation
+Date: Fri, 26 Jun 2026 19:03:38 +0000
+Message-ID: <535773.patch.7feb3143a6df@nixpkgs.nixlore.dev>
 In-Reply-To: <535773@nixpkgs.nixlore.dev>
 References: <535773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535773/commits/54e0bdd99d86ad96f3fdb901280d0be8db028cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535773/commits/7feb3143a6df8f0f54eb26594618bda4fc2db511
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-> Running phase: configurePhase
-       > substituteStream() in derivation sbsigntool-aarch64-unknown-linux-gnu-0.9.5: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'configure.ac')
-       > lib/ccan.git/tools/create-ccan-tree: line 21: getopt: command not found
-       > Usage: create-ccan-tree [options] <outdir> <depends>...
-       >
-       > options:
-       >   -a, --copy-all         copy all files in module tree (not just sources
-       >                    required for build)
-       >   -b, --build-type=TYPE  generate build infrastructure of TYPE
-       >                          (one of 'make', 'make+config', 'automake', 'waf')
-       For full logs, run:
-```
-is the error before the changes to address the cross-compilation issues.
+Failing to build in a cross-compiled setup. these changes address that.
 
-(cherry picked from commit abfe15ab4e7c0bf90a071d5bf59c21fc03db310f)
+(cherry picked from commit c7d0f5d1100c75cbdd7b6c5238f4b76263226c8f)
 ---
- pkgs/by-name/sb/sbsigntool/package.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+ pkgs/by-name/ef/efitools/cross.patch | 89 ++++++++++++++++++++++++++++
+ pkgs/by-name/ef/efitools/package.nix | 33 ++++++++++-
+ 2 files changed, 121 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ef/efitools/cross.patch
 
-diff --git a/pkgs/by-name/sb/sbsigntool/package.nix b/pkgs/by-name/sb/sbsigntool/package.nix
-index e0b8a4451fd7..4721ada70681 100644
---- a/pkgs/by-name/sb/sbsigntool/package.nix
-+++ b/pkgs/by-name/sb/sbsigntool/package.nix
-@@ -10,6 +10,11 @@
-   libuuid,
-   gnu-efi,
-   libbfd,
-+  util-linux,
+diff --git a/pkgs/by-name/ef/efitools/cross.patch b/pkgs/by-name/ef/efitools/cross.patch
+new file mode 100644
+index 000000000000..e1d853800b46
+--- /dev/null
++++ b/pkgs/by-name/ef/efitools/cross.patch
+@@ -0,0 +1,89 @@
++--- a/Make.rules
+++++ b/Make.rules
++@@ -68,35 +68,35 @@ endif
++ %.h: %.auth
++ 	./xxdi.pl $< > $@
++ 
++-%.hash: %.efi hash-to-efi-sig-list
++-	./hash-to-efi-sig-list $< $@
+++%.hash: %.efi
+++	hash-to-efi-sig-list $< $@
++ 
++-%-blacklist.esl: %.crt cert-to-efi-hash-list
++-	./cert-to-efi-sig-list $< $@
+++%-blacklist.esl: %.crt
+++	cert-to-efi-sig-list $< $@
++ 
++-%-hash-blacklist.esl: %.crt cert-to-efi-hash-list
++-	./cert-to-efi-hash-list $< $@
+++%-hash-blacklist.esl: %.crt
+++	cert-to-efi-hash-list $< $@
++ 
++-%.esl: %.crt cert-to-efi-sig-list
++-	./cert-to-efi-sig-list -g $(MYGUID) $< $@
+++%.esl: %.crt
+++	cert-to-efi-sig-list -g $(MYGUID) $< $@
++ 
++ getcert = $(shell if [ "$(1)" = "PK" -o "$(1)" = "KEK" ]; then echo "-c PK.crt -k PK.key"; else echo "-c KEK.crt -k KEK.key"; fi)
++ getvar = $(shell if [ "$(1)" = "PK" -o "$(1)" = "KEK" ]; then echo $(1); else echo db; fi)
++ 
++-%.auth: %.esl PK.crt KEK.crt sign-efi-sig-list
++-	./sign-efi-sig-list $(call getcert,$*) $(call getvar,$*) $< $@
+++%.auth: %.esl PK.crt KEK.crt
+++	sign-efi-sig-list $(call getcert,$*) $(call getvar,$*) $< $@
++ 
++-%-update.auth: %.esl PK.crt KEK.crt sign-efi-sig-list
++-	./sign-efi-sig-list -a $(call getcert,$*) $(call getvar,$*) $< $@
+++%-update.auth: %.esl PK.crt KEK.crt
+++	sign-efi-sig-list -a $(call getcert,$*) $(call getvar,$*) $< $@
++ 
++-%-pkupdate.auth: %.esl PK.crt sign-efi-sig-list
++-	./sign-efi-sig-list -a -c PK.crt -k PK.key $(call getvar,$*) $< $@
+++%-pkupdate.auth: %.esl PK.crt
+++	sign-efi-sig-list -a -c PK.crt -k PK.key $(call getvar,$*) $< $@
++ 
++-%-blacklist.auth: %-blacklist.esl KEK.crt sign-efi-sig-list
++-	./sign-efi-sig-list -a -c KEK.crt -k KEK.key dbx $< $@
+++%-blacklist.auth: %-blacklist.esl KEK.crt
+++	sign-efi-sig-list -a -c KEK.crt -k KEK.key dbx $< $@
++ 
++-%-pkblacklist.auth: %-blacklist.esl PK.crt sign-efi-sig-list
++-	./sign-efi-sig-list -a -c PK.crt -k PK.key dbx $< $@
+++%-pkblacklist.auth: %-blacklist.esl PK.crt
+++	sign-efi-sig-list -a -c PK.crt -k PK.key dbx $< $@
++ 
++ %.o: %.c
++ 	$(CC) $(INCDIR) $(CFLAGS) $(CPPFLAGS) -c $< -o $@
++--- a/Makefile
+++++ b/Makefile
++@@ -27,13 +27,11 @@ include Make.rules
++ 
++ EFISIGNED = $(patsubst %.efi,%-signed.efi,$(EFIFILES))
++ 
++-all: $(EFISIGNED) $(BINARIES) $(MANPAGES) noPK.auth $(KEYAUTH) \
+++all: $(EFISIGNED) $(BINARIES) noPK.auth $(KEYAUTH) \
++ 	$(KEYUPDATEAUTH) $(KEYBLACKLISTAUTH) $(KEYHASHBLACKLISTAUTH)
++ 
++ 
++ install: all
++-	$(INSTALL) -m 755 -d $(MANDIR)
++-	$(INSTALL) -m 644 $(MANPAGES) $(MANDIR)
++ 	$(INSTALL) -m 755 -d $(EFIDIR)
++ 	$(INSTALL) -m 755 $(EFIFILES) $(EFIDIR)
++ 	$(INSTALL) -m 755 -d $(BINDIR)
++@@ -65,11 +63,11 @@ DB.h: DB.auth
++ noPK.esl:
++ 	> noPK.esl
++ 
++-noPK.auth: noPK.esl PK.crt sign-efi-sig-list
++-	./sign-efi-sig-list -t "$(shell date --date='1 second' +'%Y-%m-%d %H:%M:%S')" -c PK.crt -k PK.key PK $< $@
+++noPK.auth: noPK.esl PK.crt
+++	sign-efi-sig-list -t "$(shell date --date='1 second' +'%Y-%m-%d %H:%M:%S')" -c PK.crt -k PK.key PK $< $@
++ 
++-ms-%.esl: ms-%.crt cert-to-efi-sig-list
++-	./cert-to-efi-sig-list -g $(MSGUID) $< $@
+++ms-%.esl: ms-%.crt
+++	cert-to-efi-sig-list -g $(MSGUID) $< $@
++ 
++ hashlist.h: HashTool.hash
++ 	cat $^ > /tmp/tmp.hash
+diff --git a/pkgs/by-name/ef/efitools/package.nix b/pkgs/by-name/ef/efitools/package.nix
+index 89787fdb0bee..f3cc209c7d1f 100644
+--- a/pkgs/by-name/ef/efitools/package.nix
++++ b/pkgs/by-name/ef/efitools/package.nix
+@@ -8,7 +8,13 @@
+   perlPackages,
+   help2man,
+   fetchzip,
++  pkgsCross,
++  efitools,
 +  buildPackages,
-+  deterministic-host-uname,
-+  # help2man runs host executables
-+  withMan ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
  }:
- 
++let
++  isCross = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
++in
  stdenv.mkDerivation (finalAttrs: {
-@@ -31,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-     automake
-     pkg-config
-     help2man
-+    util-linux # for getopt used by create-ccan-tree
-+    deterministic-host-uname # build system incorrectly uses uname to determine host CPU
-   ];
+   pname = "efitools";
+   version = "1.9.2";
+@@ -16,13 +22,17 @@ stdenv.mkDerivation (finalAttrs: {
    buildInputs = [
-     openssl
-@@ -39,27 +46,25 @@ stdenv.mkDerivation (finalAttrs: {
      gnu-efi
+     openssl
+-    sbsigntool
    ];
  
--  configurePhase = ''
--    runHook preConfigure
-+  preConfigure = ''
-+    substituteInPlace configure.ac --replace-fail "@@NIX_GNUEFI@@" "${gnu-efi}"
+   nativeBuildInputs = [
+     perl
+     perlPackages.FileSlurp
+     help2man
++    openssl
++    sbsigntool
++  ]
++  ++ lib.optionals isCross [
++    efitools
+   ];
  
--    substituteInPlace configure.ac --replace "@@NIX_GNUEFI@@" "${gnu-efi}"
--
--    lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size endian"
-+    CC=${lib.getExe buildPackages.stdenv.cc} lib/ccan.git/tools/create-ccan-tree --build-type=automake lib/ccan "talloc read_write_all build_assert array_size endian"
-     touch AUTHORS
-     touch ChangeLog
+   src = fetchzip {
+@@ -39,6 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
  
--    echo "SUBDIRS = lib/ccan src docs" >> Makefile.am
-+    echo "SUBDIRS = lib/ccan src ${lib.optionalString withMan "docs"}" > Makefile.am
+     # https://bugs.debian.org/1122408
+     ./objcopy-output-target.patch
++  ]
++  ++ lib.optionals isCross [
++    # Use builder's efitools to create sig lists for host
++    ./cross.patch
+   ];
  
-     aclocal
-     autoheader
-     autoconf
-     automake --add-missing -Wno-portability
--
--    ./configure --prefix=$out
--
--    runHook postConfigure
+   postPatch = ''
+@@ -47,9 +61,26 @@ stdenv.mkDerivation (finalAttrs: {
+     sed -i -e 's#$(DESTDIR)/usr#$(out)#g' Make.rules
+     sed -i '$asign-efi-sig-list.o flash-var.o: CFLAGS += -D_GNU_SOURCE' Makefile
+     substituteInPlace lib/console.c --replace "EFI_WARN_UNKOWN_GLYPH" "EFI_WARN_UNKNOWN_GLYPH"
++    # Fix cross-compilation: use $(AR) and $(NM) variables instead of hardcoded commands
++    substituteInPlace Make.rules --replace-fail 'ar rcv' '$(AR) rcv'
++    substituteInPlace Make.rules --replace-fail 'nm -D' '$(NM) -D'
+     patchShebangs .
    '';
  
 +  makeFlags = [
++    "ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
 +    "AR=${stdenv.cc.targetPrefix}ar"
++    "NM=${stdenv.cc.targetPrefix}nm"
++    "OBJCOPY=${stdenv.cc.targetPrefix}objcopy"
++  ]
++  ++ lib.optionals isCross [
++    "MANPAGES="
 +  ];
 +
++  passthru.tests = {
++    cross-aarch64 = pkgsCross.aarch64-multiplatform.efitools;
++  };
++
    meta = {
-     description = "Tools for maintaining UEFI signature databases";
-     homepage = "http://jk.ozlabs.org/docs/sbkeysync-maintaing-uefi-key-databases";
+     description = "Tools for manipulating UEFI secure boot platforms";
+     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/efitools.git";
