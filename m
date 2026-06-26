@@ -1,56 +1,63 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] openmpCheckPhaseHook: init
-Date: Fri, 26 Jun 2026 16:21:39 +0000
-Message-ID: <535725.patch.8ff970916b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] doc/openmpCheckPhaseHook: init
+Date: Fri, 26 Jun 2026 16:21:40 +0000
+Message-ID: <535725.patch.71fbdd6512fc@nixpkgs.nixlore.dev>
 In-Reply-To: <535725@nixpkgs.nixlore.dev>
 References: <535725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725/commits/8ff970916b975cfd1b79ff3751061526fe88614b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725/commits/71fbdd6512fcf27434aa34bbb9a830c1a8a2068b
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../op/openmpCheckPhaseHook/omp-check-hook.sh        | 11 +++++++++++
- pkgs/by-name/op/openmpCheckPhaseHook/package.nix     | 12 ++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
- create mode 100644 pkgs/by-name/op/openmpCheckPhaseHook/package.nix
+ doc/hooks/index.md                     |  1 +
+ doc/hooks/openmp-check-hook.section.md | 10 ++++++++++
+ doc/redirects.json                     |  3 +++
+ 3 files changed, 14 insertions(+)
+ create mode 100644 doc/hooks/openmp-check-hook.section.md
 
-diff --git a/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh b/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
+diff --git a/doc/hooks/index.md b/doc/hooks/index.md
+index 7fb76b72953e..63cc9b2ded64 100644
+--- a/doc/hooks/index.md
++++ b/doc/hooks/index.md
+@@ -34,6 +34,7 @@ nodejs-install-manuals.section.md
+ npm-build-hook.section.md
+ npm-config-hook.section.md
+ npm-install-hook.section.md
++openmp-check-hook.section.md
+ patch-rc-path-hooks.section.md
+ perl.section.md
+ pkg-config.section.md
+diff --git a/doc/hooks/openmp-check-hook.section.md b/doc/hooks/openmp-check-hook.section.md
 new file mode 100644
-index 000000000000..b3279b170360
+index 000000000000..5a5842eb5e29
 --- /dev/null
-+++ b/pkgs/by-name/op/openmpCheckPhaseHook/omp-check-hook.sh
-@@ -0,0 +1,11 @@
-+preCheckHooks+=('setupOmpCheck')
-+preInstallCheckHooks+=('setupOmpCheck')
++++ b/doc/hooks/openmp-check-hook.section.md
+@@ -0,0 +1,10 @@
++# openmpCheckPhaseHook {#setup-hook-omp-check}
 +
 +
-+setupOmpCheck() {
-+  # Limit number of OpenMP threads. Default is "all cores".
-+  # Using all cores causes high load on builders if checks are executed with NIX_BUILD_CORE parallelism.
-+  # This gets even worse if multiple builds are scheduled on the same machine, potentially growing O(n^3) without explicit core limits.
-+  export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
-+}
++This hook can be used to setup a check phase that
++requires running a OpenMP application. It mostly
++serves to limit `OMP_NUM_THREADS` to avoid overloading
++build machines.
 +
-diff --git a/pkgs/by-name/op/openmpCheckPhaseHook/package.nix b/pkgs/by-name/op/openmpCheckPhaseHook/package.nix
-new file mode 100644
-index 000000000000..9e30609e8de5
---- /dev/null
-+++ b/pkgs/by-name/op/openmpCheckPhaseHook/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  lib,
-+  makeSetupHook,
-+}:
-+
-+makeSetupHook {
-+  name = "omp-checkPhase-hook";
-+
-+  __structuredAttrs = true;
-+
-+  meta.license = lib.licenses.mit;
-+} ./omp-check-hook.sh
++This hook will not attempt to override an already existing
++definition of `OMP_NUM_THREADS` in the environment.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 51839e8ee9b0..c9d3a004e3e3 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -2881,6 +2881,9 @@
+   "setup-hook-mpi-check": [
+     "index.html#setup-hook-mpi-check"
+   ],
++  "setup-hook-omp-check": [
++    "index.html#setup-hook-omp-check"
++  ],
+   "ninja": [
+     "index.html#ninja"
+   ],
