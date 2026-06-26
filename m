@@ -1,49 +1,40 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] pnpmBuildHook: init
-Date: Fri, 26 Jun 2026 18:18:39 +0000
-Message-ID: <535759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeSetupHook: support structuredAttrs to unbreak adding to by-name
+Date: Fri, 26 Jun 2026 18:18:40 +0000
+Message-ID: <535759.patch.81a0274d02ae@nixpkgs.nixlore.dev>
+In-Reply-To: <535759@nixpkgs.nixlore.dev>
+References: <535759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535759/commits/81a0274d02ae06ef986ad60093977450f5b7222d
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partial backport of https://github.com/NixOS/nixpkgs/pull/487046 to unblock https://github.com/NixOS/nixpkgs/pull/532457. Tested that the `signal-desktop` builds on top of this.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit b4447260988b08afbf6d8286a1c3dfe669f04d7f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535759
-base-commit: 69491ee2b1e028766bb256a8cb5cc500d2baaf5d
+ pkgs/build-support/trivial-builders/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index b7aa72df8ba8..d59472b69fab 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -718,6 +718,7 @@ rec {
+       meta ? { },
+       passthru ? { },
+       substitutions ? { },
++      __structuredAttrs ? false,
+     }@args:
+     script:
+     runCommand name
+@@ -730,7 +731,7 @@ rec {
+           # TODO(@Artturin:) substitutions should be inside the env attrset
+           # but users are likely passing non-substitution arguments through substitutions
+           # turn off __structuredAttrs to unbreak substituteAll
+-          __structuredAttrs = false;
++          inherit __structuredAttrs;
+           pname = name;
+           version = "26.05pre-git";
+           inherit meta;
