@@ -1,49 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.8.0 -> 11.9.0
-Date: Fri, 26 Jun 2026 21:17:49 +0000
-Message-ID: <535767.r4582819717@nixpkgs.nixlore.dev>
-In-Reply-To: <535767@nixpkgs.nixlore.dev>
-References: <535767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] oui: 0.1.8 -> 2.0.6
+Date: Fri, 26 Jun 2026 21:18:53 +0000
+Message-ID: <535819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535767#pullrequestreview-4582819717
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #529045.
 
-## `nixpkgs-review` result
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 535767`
-Commit: `b517e5b3bf7cbff9f882488ed3f72632306f819d`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- authelia
-- autobrr
-- backrest
-- element-desktop
-- element-web (element-web-unwrapped)
-- misskey
-- nezha
-- nezha-theme-user
-- openlist
-- pnpm
-- qui
-- rmfakecloud
-- taler-challenger
-- taler-mdb
-- taler-merchant
-- taler-sync
-- taler-wallet-core
-- tests.pnpm.pnpm_11_v3
-- tests.pnpm.pnpm_11_v4
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/535819
+base-commit: bc26245eca401cd98bc8d8790ef5512aa3b79778
