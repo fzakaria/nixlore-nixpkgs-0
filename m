@@ -1,17 +1,17 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "0xsimulacra" <0xsimulacra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/oo7-service: init
-Date: Fri, 26 Jun 2026 07:04:15 +0000
-Message-ID: <526624.r4577363433@nixpkgs.nixlore.dev>
-In-Reply-To: <526624@nixpkgs.nixlore.dev>
-References: <526624@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop depends on EOL electron
+Date: Fri, 26 Jun 2026 20:20:21 +0000
+Message-ID: <526914.c4813146401@nixpkgs.nixlore.dev>
+In-Reply-To: <526914@nixpkgs.nixlore.dev>
+References: <526914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#pullrequestreview-4577363433
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526914#issuecomment-4813146401
+X-GitHub-Login: 0xsimulacra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Related: [bitwarden/clients#20448](https://github.com/bitwarden/clients/pull/20448)
 
-Reviewed-by: DaRacci <DaRacci@users.noreply.github.com>
+It seems to have been merged now.
