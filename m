@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [25.11] n8n: 1.123.40 -> 1.123.61
-Date: Fri, 26 Jun 2026 15:00:27 +0000
-Message-ID: <534929.merged.1782486027@nixpkgs.nixlore.dev>
-In-Reply-To: <534929@nixpkgs.nixlore.dev>
-References: <534929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tree-sitter-grammars: implement checkTreeSitterJson escape hatch
+Date: Fri, 26 Jun 2026 15:19:00 +0000
+Message-ID: <535039.rc3482343499@nixpkgs.nixlore.dev>
+In-Reply-To: <535039.rc3480278562@nixpkgs.nixlore.dev>
+References: <535039@nixpkgs.nixlore.dev> <535039.rc3480278562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534929
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039#discussion_r3482343499
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as a0757930244d835e8880bab999858c62f141366b.
+> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+> @@ -201,6 +201,10 @@ buildPythonPackage {
+>      pytestCheckHook
+>    ];
+>  
+> +  disabledTests = lib.optionals (!(grammarDrv.checkTreeSitterJson or true)) [
+
+It looks like the main difference is whether or not it removes the offending JSON file. One is just skipping it during the check phase and one is removing the actual file.
