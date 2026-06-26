@@ -1,15 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 6.5.2.1 -> 6.5.2.4
-Date: Fri, 26 Jun 2026 07:55:03 +0000
-Message-ID: <535533.c4807471222@nixpkgs.nixlore.dev>
-In-Reply-To: <535533@nixpkgs.nixlore.dev>
-References: <535533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.strct: support setuptools 82
+Date: Fri, 26 Jun 2026 07:56:17 +0000
+Message-ID: <535523.c4807478867@nixpkgs.nixlore.dev>
+In-Reply-To: <535523@nixpkgs.nixlore.dev>
+References: <535523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535533#issuecomment-4807471222
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535523#issuecomment-4807478867
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+https://github.com/shaypal5/strct/commit/5005a939b590cd992d985128a2c1dba230a7fe41 fixes this problem so fetchpatch?
