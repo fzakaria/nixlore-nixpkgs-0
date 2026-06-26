@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.google-cloud-videointelligence: 2.19.0 -> 2.20.0
-Date: Fri, 26 Jun 2026 07:00:23 +0000
-Message-ID: <535514.patch.b63733cca575@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.google-cloud-videointelligence: migrate to finalAttrs
+Date: Fri, 26 Jun 2026 07:00:24 +0000
+Message-ID: <535514.patch.7244197644a1@nixpkgs.nixlore.dev>
 In-Reply-To: <535514@nixpkgs.nixlore.dev>
 References: <535514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535514/commits/b63733cca575fdad78c6717580f65891d2337c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535514/commits/7244197644a197d5395482f07186ea737e0b3f94
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-videointelligence/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../google-cloud-videointelligence/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-cloud-videointelligence/default.nix b/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
-index 5173483e2350..c6f59b4c2306 100644
+index c6f59b4c2306..bd8325d2d9b9 100644
 --- a/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
 +++ b/pkgs/development/python-modules/google-cloud-videointelligence/default.nix
-@@ -14,13 +14,13 @@
+@@ -12,14 +12,14 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "google-cloud-videointelligence";
--  version = "2.19.0";
-+  version = "2.20.0";
+   version = "2.20.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "google_cloud_videointelligence";
-     inherit version;
--    hash = "sha256-ezIMGKBHWwjd6bYKD7/fiRUyDCCWYVn62AtVlAidVh4=";
-+    hash = "sha256-5EktMzhD8EAZG0cw/1igpK6hAINQBTh5vEBY3fYtqKA=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-5EktMzhD8EAZG0cw/1igpK6hAINQBTh5vEBY3fYtqKA=";
    };
  
-   build-system = [ setuptools ];
+@@ -60,8 +60,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Google Cloud Video Intelligence API client library";
+     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-videointelligence";
+-    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-videointelligence-v${version}/packages/google-cloud-videointelligence/CHANGELOG.md";
++    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-videointelligence-v${finalAttrs.version}/packages/google-cloud-videointelligence/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+-}
++})
