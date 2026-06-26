@@ -1,22 +1,27 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
-Date: Fri, 26 Jun 2026 01:17:23 +0000
-Message-ID: <535399.rc3478630898@nixpkgs.nixlore.dev>
-In-Reply-To: <535399.rc3478587554@nixpkgs.nixlore.dev>
-References: <535399@nixpkgs.nixlore.dev> <535399.rc3478587554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.dep-scan: migrate to container runtime
+Date: Fri, 26 Jun 2026 01:17:35 +0000
+Message-ID: <535092.c4805582548@nixpkgs.nixlore.dev>
+In-Reply-To: <535092@nixpkgs.nixlore.dev>
+References: <535092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478630898
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535092#issuecomment-4805582548
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -70,6 +63,7 @@ buildNpmPackage rec {
->    '';
->  
->    nodejs = nodejs_22;
-> +  electron = electron_41;
+## `nixpkgs-review` result
 
-Would it not limit overriding? I assume when migrating a package to finalAttrs, stuff usually located inside a let in block is moved out. ( I may be wrong, I am new (sorry))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535092 --package dep-scan.tests`
+Commit: `071f3de3c115843ee5466ca941e162f841d1ca07`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dep-scan.tests.dep-scan
