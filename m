@@ -1,18 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
-Date: Fri, 26 Jun 2026 00:52:43 +0000
-Message-ID: <535046.rc3478553966@nixpkgs.nixlore.dev>
-In-Reply-To: <535046.patch.589077b08ac0@nixpkgs.nixlore.dev>
-References: <535046@nixpkgs.nixlore.dev> <535046.patch.589077b08ac0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] python3Packages.pypdf: 6.13.2 -> 6.14.2
+Date: Fri, 26 Jun 2026 01:55:59 +0000
+Message-ID: <534697.merged.1782438959@nixpkgs.nixlore.dev>
+In-Reply-To: <534697@nixpkgs.nixlore.dev>
+References: <534697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#discussion_r3478553966
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534697
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
-
-```suggestion
-```
+Merged into release-25.11 as 12c3bdf221478fa71ea753023e87f217b8e5967c.
