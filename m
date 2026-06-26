@@ -1,43 +1,41 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] merve: add support for building without simdutf support
-Date: Fri, 26 Jun 2026 19:42:47 +0000
-Message-ID: <535786.patch.f9e1063171bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs_24: fix merve dependency
+Date: Fri, 26 Jun 2026 19:42:48 +0000
+Message-ID: <535786.patch.cba47cf5e84b@nixpkgs.nixlore.dev>
 In-Reply-To: <535786@nixpkgs.nixlore.dev>
 References: <535786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535786/commits/f9e1063171bf862c4d17997769cc0795223f6730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535786/commits/cba47cf5e84bdc7a2c5d1ef9507fe42bb4948610
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for Node.js 24.
 ---
- pkgs/by-name/me/merve/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/web/nodejs/nodejs.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/me/merve/package.nix b/pkgs/by-name/me/merve/package.nix
-index e8a210d551e6..066ac8fd351d 100644
---- a/pkgs/by-name/me/merve/package.nix
-+++ b/pkgs/by-name/me/merve/package.nix
-@@ -26,16 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
-     (lib.cmakeBool "MERVE_TESTING" finalAttrs.finalPackage.doCheck)
--    (lib.cmakeBool "MERVE_USE_SIMDUTF" true)
--  ];
-+  ]
-+  ++ lib.optional (simdutf != null) (lib.cmakeBool "MERVE_USE_SIMDUTF" true);
- 
-   nativeBuildInputs = [
-     cmake
-     validatePkgConfig
-   ];
--  buildInputs = [
--    simdutf
--  ];
-+  buildInputs = lib.optional (simdutf != null) simdutf;
-   checkInputs = [
-     gtest
-   ];
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 537ea51b87cf..10e5d65bf58f 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -144,7 +144,7 @@ let
+   );
+   useSharedNBytes = lib.versionAtLeast version (if majorVersion == "24" then "24.14.0" else "25.5");
+   useSharedLief = lib.versionAtLeast version "25.6";
+-  useSharedMerve = lib.versionAtLeast version (if majorVersion == 24 then "24.14.0" else "25.6.1");
++  useSharedMerve = lib.versionAtLeast version (if majorVersion == "24" then "24.14.0" else "25.6.1");
+   useSharedSQLite = lib.versionAtLeast version "22.5";
+   useSharedTemporal = majorVersion == "26";
+   useSharedZstd = lib.versionAtLeast version "22.15";
+@@ -190,7 +190,8 @@ let
+     inherit nbytes;
+   })
+   // (lib.optionalAttrs useSharedMerve {
+-    inherit merve;
++    # Merve cannot be built with simdutf_6, and upstream also disables simdutf support on the 24.x branch
++    merve = if majorVersion == "24" then (merve.override { simdutf = null; }) else merve;
+   })
+   // (lib.optionalAttrs useSharedZstd {
+     inherit zstd;
