@@ -1,100 +1,125 @@
 From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ha-linky: init at 1.8.0
-Date: Fri, 26 Jun 2026 19:42:31 +0000
-Message-ID: <535785.patch.9991adce2077@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/ha-linky: init at 1.8.0
+Date: Fri, 26 Jun 2026 19:42:32 +0000
+Message-ID: <535785.patch.e619ea3c7d42@nixpkgs.nixlore.dev>
 In-Reply-To: <535785@nixpkgs.nixlore.dev>
 References: <535785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535785/commits/9991adce2077a35b732dd40b5e81f9baffd253e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535785/commits/e619ea3c7d42bdd401b23f59f7c3713ff804bde0
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/ha-linky/config-path.patch | 19 +++++++++
- pkgs/by-name/ha/ha-linky/package.nix       | 48 ++++++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/ha/ha-linky/config-path.patch
- create mode 100644 pkgs/by-name/ha/ha-linky/package.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/home-automation/ha-linky.nix     | 87 +++++++++++++++++++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 nixos/modules/services/home-automation/ha-linky.nix
 
-diff --git a/pkgs/by-name/ha/ha-linky/config-path.patch b/pkgs/by-name/ha/ha-linky/config-path.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0fd01c232583..96e9544d34e9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -730,6 +730,7 @@
+   ./services/home-automation/esphome.nix
+   ./services/home-automation/evcc.nix
+   ./services/home-automation/govee2mqtt.nix
++  ./services/home-automation/ha-linky.nix
+   ./services/home-automation/home-assistant-matter-hub.nix
+   ./services/home-automation/home-assistant.nix
+   ./services/home-automation/homebridge.nix
+diff --git a/nixos/modules/services/home-automation/ha-linky.nix b/nixos/modules/services/home-automation/ha-linky.nix
 new file mode 100644
-index 000000000000..2a86da4e51a6
+index 000000000000..729b8d73de1d
 --- /dev/null
-+++ b/pkgs/by-name/ha/ha-linky/config-path.patch
-@@ -0,0 +1,19 @@
-+--- a/src/config.ts
-++++ b/src/config.ts
-+@@ -1,5 +1,7 @@
-+ import { readFileSync } from 'node:fs';
-+
-++const CONFIG_PATH = process.env.CONFIG_PATH || '/data/options.json'
-++
-+ export type MeterConfig = {
-+   prm: string;
-+   token: string;
-+@@ -25,7 +27,7 @@ export function getUserConfig(): UserConfig {
-+   let parsed: { meters?: any[]; costs?: any } = {};
-+
-+   try {
-+-    parsed = JSON.parse(readFileSync('/data/options.json', 'utf8'));
-++    parsed = JSON.parse(readFileSync(CONFIG_PATH, 'utf8'));
-+   } catch (e) {
-+     throw new Error('Cannot read user configuration: ' + e.toString());
-+   }
-diff --git a/pkgs/by-name/ha/ha-linky/package.nix b/pkgs/by-name/ha/ha-linky/package.nix
-new file mode 100644
-index 000000000000..5592888e3c47
---- /dev/null
-+++ b/pkgs/by-name/ha/ha-linky/package.nix
-@@ -0,0 +1,48 @@
++++ b/nixos/modules/services/home-automation/ha-linky.nix
+@@ -0,0 +1,87 @@
 +{
++  config,
 +  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs,
++  pkgs,
++  utils,
++  ...
 +}:
 +
-+buildNpmPackage (finalAttrs: {
-+  pname = "ha-linky";
-+  version = "1.8.0";
++let
++  inherit (lib)
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    types
++    ;
 +
-+  __structuredAttrs = true;
++  cfg = config.services.ha-linky;
++  format = pkgs.formats.json { };
++in
 +
-+  src = fetchFromGitHub {
-+    owner = "bokub";
-+    repo = "ha-linky";
-+    tag = finalAttrs.version;
-+    hash = "sha256-4hQ5bQ2CxlSDLw4yxakOpnij2gJ0FSyH8OWjX4iCkOE=";
++{
++  options.services.ha-linky = {
++    enable = mkEnableOption "Linky, an Home Assistant app to sync Energy dashboards with your Linky smart meter";
++
++    package = mkPackageOption pkgs "ha-linky" { };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = "/run/secrets/ha-linky-secrets";
++      description = ''
++        Environment file use to pass variables and secrets into the runtime.
++      '';
++    };
++
++    settings = mkOption {
++      type = format.type;
++      description = ''
++        ha-linky configuraiton as a nix attribute set. It supports substitution using `envsubst` from the `environmentFile`.
++
++        Check [ha-linky's README](https://github.com/bokub/ha-linky) for possible options.
++      '';
++    };
 +  };
 +
-+  npmDepsHash = "sha256-j8q0ouD9BSnQ3Yb2tsn+tON+YXh30fynnlDtNbtiVyQ=";
++  config = mkIf cfg.enable {
++    systemd.services.ha-linky =
++      let
++        configFile = format.generate "options.json" cfg.settings;
++        configPath = "/run/ha-linky/options.json";
++      in
++      {
++        wants = [ "network-online.target" ];
++        after = [ "network-online.target" ];
++        wantedBy = [ "multi-user.target" ];
 +
-+  patches = [
-+    ./config-path.patch
-+  ];
++        environment = {
++          CONFIG_PATH = configPath;
++        };
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/node_modules/ha-linky
-+    mkdir $out/bin
-+    mv node_modules package-lock.json repository.yaml tsconfig.json src \
-+      config.yaml dist icon.png logo.png package.json $out/lib/node_modules/ha-linky/
-+    makeWrapper ${lib.getExe nodejs} $out/bin/ha-linky \
-+      --add-flags "$out/lib/node_modules/ha-linky/dist/index.js" \
-+      --set "NODE_PATH" "$out/lib/node_modules/ha-linky/node_modules"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Home Assistant app to sync Energy dashboards with your Linky smart meter";
-+    homepage = "https://github.com/bokub/ha-linky";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ratcornu ];
-+    mainProgram = "ha-linky";
++        serviceConfig = {
++          EnvironmentFile = lib.optionals (cfg.environmentFile != null) [ cfg.environmentFile ];
++          ExecStartPre = utils.escapeSystemdExecArgs [
++            (lib.getExe pkgs.envsubst)
++            "-i"
++            configFile
++            "-o"
++            configPath
++          ];
++          ExecStart = utils.escapeSystemdExecArgs [
++            (lib.getExe cfg.package)
++          ];
++          DynamicUser = true;
++          PrivateTmp = true;
++          PrivateUsers = true;
++          ProtectHome = true;
++          Restart = "on-failure";
++          RuntimeDirectory = "ha-linky";
++          StateDirectory = "ha-linky";
++          User = "evcc";
++        };
++      };
 +  };
-+})
++
++  meta.maintainers = with lib.maintainers; [ ratcornu ];
++}
