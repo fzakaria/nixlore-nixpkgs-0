@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] socat: 1.8.1.1 -> 1.8.1.3
-Date: Fri, 26 Jun 2026 18:18:21 +0000
-Message-ID: <535758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] socat: 1.8.1.1 -> 1.8.1.2
+Date: Fri, 26 Jun 2026 18:18:22 +0000
+Message-ID: <535758.patch.712d9330c972@nixpkgs.nixlore.dev>
+In-Reply-To: <535758@nixpkgs.nixlore.dev>
+References: <535758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535758/commits/712d9330c972cf6baac9626aea09536c585e8167
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #535404.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: http://www.dest-unreach.org/socat/CHANGES
+(cherry picked from commit 2a567867307bdff584db00ba93b9a6d320ad136b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535758
-base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
+ pkgs/by-name/so/socat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/so/socat/package.nix b/pkgs/by-name/so/socat/package.nix
+index 40f1308046a3..e4e6a23e58ed 100644
+--- a/pkgs/by-name/so/socat/package.nix
++++ b/pkgs/by-name/so/socat/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "socat";
+-  version = "1.8.1.1";
++  version = "1.8.1.2";
+ 
+   src = fetchurl {
+     url = "http://www.dest-unreach.org/socat/download/socat-${version}.tar.bz2";
+-    hash = "sha256-Xrxja39CcFP5iAZpZSFlOmFMfgZGSRA1PL9U4jJ63Bs=";
++    hash = "sha256-Dht+rAxuPW+k1Vtjx/zd8D9KLqpZ+pOx8w3Cxz1Cqg0=";
+   };
+ 
+   postPatch = ''
