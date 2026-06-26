@@ -1,47 +1,51 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] m1n1: 1.5.2 -> 1.6.0, fix font
-Date: Fri, 26 Jun 2026 11:11:57 +0000
-Message-ID: <535599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] m1n1: 1.5.2 -> 1.6.0
+Date: Fri, 26 Jun 2026 11:11:58 +0000
+Message-ID: <535599.patch.fd9e2ea29be7@nixpkgs.nixlore.dev>
+In-Reply-To: <535599@nixpkgs.nixlore.dev>
+References: <535599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535599/commits/fd9e2ea29be7040361e862a0e8faa502c200def4
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/AsahiLinux/m1n1/releases/tag/v1.6.0
+Diff: https://github.com/AsahiLinux/m1n1/compare/v1.5.2...v1.6.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535599
-base-commit: 5699094b6a1b7632f8dbe7545798acd9ef5834ce
+ pkgs/by-name/m1/m1n1/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/m1/m1n1/package.nix b/pkgs/by-name/m1/m1n1/package.nix
+index ba9320acbde9..c836f162aee7 100644
+--- a/pkgs/by-name/m1/m1n1/package.nix
++++ b/pkgs/by-name/m1/m1n1/package.nix
+@@ -32,17 +32,23 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "m1n1";
+-  version = "1.5.2";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AsahiLinux";
+     repo = "m1n1";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rxop5r+EVXnp1OVkGT6MUwcl6yNTJxJSJuruZiaou7g=";
++    hash = "sha256-yYXB2DhLcLqxaqwP5mII+j2PMIoXdZ35bpx/d0WSZA8=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoVendorDir = ".";
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit (finalAttrs) pname version;
++    src = "${finalAttrs.src}/rust";
++    sourceRoot = "rust";
++    hash = "sha256-iuiRp2FA5jnb3uh/p1gpc7Sznt1s4/UR91wEtXTf97o=";
++  };
++  cargoRoot = "rust";
+ 
+   postPatch = lib.optionalString (customLogo != null) ''
+     magick ${customLogo} -resize 128x128 data/custom_128.png
