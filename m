@@ -1,42 +1,42 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crush: 0.74.1 -> 0.80.0
-Date: Fri, 26 Jun 2026 02:13:30 +0000
-Message-ID: <535451.patch.2e6fe9a6d94f@nixpkgs.nixlore.dev>
-In-Reply-To: <535451@nixpkgs.nixlore.dev>
-References: <535451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins: set updateScript, update dracula to 3.3.0
+Date: Fri, 26 Jun 2026 02:15:46 +0000
+Message-ID: <535167.c4805821242@nixpkgs.nixlore.dev>
+In-Reply-To: <535167@nixpkgs.nixlore.dev>
+References: <535167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535451/commits/2e6fe9a6d94fc6f6352e492e13d64f65d29d6845
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535167#issuecomment-4805821242
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crush/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/crush/package.nix b/pkgs/by-name/cr/crush/package.nix
-index 7e50b3456162..5ae09f724c6b 100644
---- a/pkgs/by-name/cr/crush/package.nix
-+++ b/pkgs/by-name/cr/crush/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "crush";
--  version = "0.74.1";
-+  version = "0.80.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "crush";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JnELv8Q2GlOKhYbBRUDY8m8XuyyoD71Tw5qbnpbNxVY=";
-+    hash = "sha256-joSzU5+gufb9cEsIOVVSnEO9+Xoy1g+gqzvmpbkIky8=";
-   };
- 
--  vendorHash = "sha256-D2GJ3ORyJy5Dn0MZJWgB3Wv1FyDoAWqLI3W0yU1q5Lw=";
-+  vendorHash = "sha256-cA39djwy7NOBeJELvrPSW2mRcyDEhsghPOzzQ9O180c=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8330902`](https://github.com/Defelo/nixpkgs-review-gha/commit/83309021e8b409bf3399335ea5bb9a73e4931e28))
+
+Command: `nixpkgs-review pr 535167`
+Commit: [`d65d083aa7a566062421a9d9a05d5d9b400e8dd7`](https://github.com/NixOS/nixpkgs/commit/d65d083aa7a566062421a9d9a05d5d9b400e8dd7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d65d083aa7a566062421a9d9a05d5d9b400e8dd7..pull/535167/head))
+Merge: [`6e96f7358ea3e6205c16e1e4456e15aca2b51bf9`](https://github.com/NixOS/nixpkgs/commit/6e96f7358ea3e6205c16e1e4456e15aca2b51bf9)
+
+Triggered by @Br1ght0ne (12615679)
+Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/28212740953/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tmuxPlugins.dracula
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tmuxPlugins.dracula
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tmuxPlugins.dracula
