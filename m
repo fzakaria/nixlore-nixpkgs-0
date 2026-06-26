@@ -1,17 +1,27 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sonarr: add nyanloutre to maintainers
-Date: Fri, 26 Jun 2026 14:40:31 +0000
-Message-ID: <535688.r4580305638@nixpkgs.nixlore.dev>
-In-Reply-To: <535688@nixpkgs.nixlore.dev>
-References: <535688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/services: add some generalization options
+Date: Fri, 26 Jun 2026 14:40:50 +0000
+Message-ID: <535695.rc3482109847@nixpkgs.nixlore.dev>
+In-Reply-To: <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
+References: <535695@nixpkgs.nixlore.dev> <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535688#pullrequestreview-4580305638
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3482109847
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -49,6 +50,54 @@ in
+> [...]
+> +        example = "SIGHUP";
+> +        description = ''
+> +          Configures the reload signal to send to the service manager.
+> +          Note: Setting this will set the respective setting for the type of notificationProtocol you want to use.
+> +        '';
+> +      };
+> +
+> +      reloadCommand = mkOption {
 
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+could potentially assign a value to `reloadCommand` conditional on `reloadSignal != null`... something like `"${pkgs.coreutils}/bin/kill -${reloadSignal} $MAINPID`
