@@ -1,19 +1,49 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: init at 1.10.2
-Date: Fri, 26 Jun 2026 04:20:19 +0000
-Message-ID: <534826.c4806321314@nixpkgs.nixlore.dev>
-In-Reply-To: <534826@nixpkgs.nixlore.dev>
-References: <534826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikit: fix version
+Date: Fri, 26 Jun 2026 04:21:20 +0000
+Message-ID: <534557.c4806325191@nixpkgs.nixlore.dev>
+In-Reply-To: <534557@nixpkgs.nixlore.dev>
+References: <534557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#issuecomment-4806321314
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534557#issuecomment-4806325191
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not super familar with the java ecosystem so forgive me if I misinterpret. Is your reasoning for re-adding this after #356730 that the upstream package now supports java 21? I do wonder if we should use the same name as that original package.
+## `nixpkgs-review` result
 
-Yes, exactly. Dependencies were renewed, so now it builds in Nixpkgs again.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-About using the original name -- I think **bisq1** is better, because when the original name was chosen, Bisq 2 did not exist yet. Now that Bisq 2 exists and is already in Nixpkgs as "bisq2", bisq1 seems most appropriate. "Bisq v1" is also how the Bisq organization refers to it, such as in their recent blog post: https://bisq.network/blog/security-incident-post-mortem/
+Command: `nixpkgs-review pr 534557`
+Commit: [`a4086e61ac7f294b034a1dc217bdd1ba6014782f`](https://github.com/NixOS/nixpkgs/commit/a4086e61ac7f294b034a1dc217bdd1ba6014782f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4086e61ac7f294b034a1dc217bdd1ba6014782f..pull/534557/head))
+Merge: [`e0171b8ae127aae278d32e1f36d08979edf22478`](https://github.com/NixOS/nixpkgs/commit/e0171b8ae127aae278d32e1f36d08979edf22478)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28216670921/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
