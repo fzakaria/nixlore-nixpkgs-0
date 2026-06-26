@@ -1,23 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "BergCyrill" <BergCyrill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] homebox: 0.25.0 -> 0.26.2
+Subject: =?utf-8?q?Re:_kubernetes-helm:_build_fails_on_Darwin_=E2=80=94_preCheck_p?= =?utf-8?q?atches_test_files_at_cmd/helm/_that_moved_to_pkg/cmd/_in_4.2.0?=
 Date: Fri, 26 Jun 2026 14:18:51 +0000
-Message-ID: <532071.rc3481970720@nixpkgs.nixlore.dev>
-In-Reply-To: <532071.patch.cdb300c9a34d@nixpkgs.nixlore.dev>
-References: <532071@nixpkgs.nixlore.dev> <532071.patch.cdb300c9a34d@nixpkgs.nixlore.dev>
+Message-ID: <532255.c4810425396@nixpkgs.nixlore.dev>
+In-Reply-To: <532255@nixpkgs.nixlore.dev>
+References: <532255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532071#discussion_r3481970720
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/532255#issuecomment-4810425396
+X-GitHub-Login: BergCyrill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-> @@ -121,18 +150,61 @@ in
->          }
->        ];
->      };
-> +    systemd.services.homebox-setup =
-> +      mkIf (cfg.settings.HBOX_AUTH_API_KEY_PEPPER_FILE == "/etc/homebox/api-pepper-secret")
-
-This always accesses HBOX_AUTH_API_KEY_PEPPER. People might still want to set it using the non _FILE version, in which case this errors.
+Ok I just wanted to start working on it but it is already fixed (by #530312)
