@@ -1,28 +1,22 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] busybox: fix tests
-Date: Fri, 26 Jun 2026 08:43:22 +0000
-Message-ID: <534656.rc3480209555@nixpkgs.nixlore.dev>
-In-Reply-To: <534656.rc3473709212@nixpkgs.nixlore.dev>
-References: <534656@nixpkgs.nixlore.dev> <534656.rc3473709212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tree-sitter-grammars: implement checkTreeSitterJson escape hatch
+Date: Fri, 26 Jun 2026 08:57:17 +0000
+Message-ID: <535039.rc3480278562@nixpkgs.nixlore.dev>
+In-Reply-To: <535039.patch.0408384d56c3@nixpkgs.nixlore.dev>
+References: <535039@nixpkgs.nixlore.dev> <535039.patch.0408384d56c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534656#discussion_r3480209555
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039#discussion_r3480278562
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -221,60 +228,48 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
-> +        # Use $bindir/busybox directly and 'which sh' instead of 'which ls' since /bin/sh exists in the sandbox but /bin/ls does not
-> +        sed -i 's|$(command -v busybox)|$bindir/busybox|' which/which-uses-default-path
-> +        sed -i "s/which ls/which sh/" which/which-uses-default-path
-> +
-> +        # Using yes seems to be ignoring the SIGPIPE signal, which causes the test to hang
-> +        # Use seq + sed hack to generate the same output instead
-> +        sed -i 's@text=`yes "$text" | head -c 9999`@text=`seq 9999 | sed -E "s/.+/$text/" | head -c 9999`@' md5sum.tests
+> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+> @@ -201,6 +201,10 @@ buildPythonPackage {
+>      pytestCheckHook
+>    ];
+>  
+> +  disabledTests = lib.optionals (!(grammarDrv.checkTreeSitterJson or true)) [
 
-It doesn't work because the sandbox has a `SIGPIPE` behavior that `yes` is not handling well.
-But this got me thinking that maybe this could be something specific to busybox's implementation, so I tried to use coreutils' one and that one works. Replacing the usage of `yes` with the coreutils one seems like a less invasive and more maintainable choice.
+in https://github.com/NixOS/nixpkgs/pull/524887 i saw there’s also excludeBrokenTreeSitterJson, what’s the difference vs this?
