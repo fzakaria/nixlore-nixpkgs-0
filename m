@@ -1,43 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RobinAngele" <RobinAngele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netwatch: 0.25.7 -> 0.25.8
-Date: Fri, 26 Jun 2026 05:35:46 +0000
-Message-ID: <535488.patch.fcda5023fe78@nixpkgs.nixlore.dev>
-In-Reply-To: <535488@nixpkgs.nixlore.dev>
-References: <535488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/clamav: warn that TCPSocket/TCPAddr are ignored under socket activation
+Date: Fri, 26 Jun 2026 05:36:08 +0000
+Message-ID: <535489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535488/commits/fcda5023fe78333229029339f0c57be291452428
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535489
+X-GitHub-Login: RobinAngele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netwatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The clamav daemon is socket-activated with only its unix `LocalSocket`. A socket-activated clamd uses only the file descriptors systemd passes and ignores `LocalSocket`/`TCPSocket`/`TCPAddr` from clamd.conf (undocumented upstream; see Debian #771911). Since `services.clamav.daemon.settings` accepts `TCPSocket`/`TCPAddr`, users set them expecting clamd to listen on TCP -- it never does, with no feedback.
 
-diff --git a/pkgs/by-name/ne/netwatch/package.nix b/pkgs/by-name/ne/netwatch/package.nix
-index e006a1eb566e..6c5bb39fb92a 100644
---- a/pkgs/by-name/ne/netwatch/package.nix
-+++ b/pkgs/by-name/ne/netwatch/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "netwatch-tui";
--  version = "0.25.7";
-+  version = "0.25.8";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "netwatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4QaUuKBnp3ygb5M+D/V2mhkZFRkEgWHRIxAlqEcvjwo=";
-+    hash = "sha256-vKAadOd5H0nsHbYMFSfEBOwxjZn5Df0Zm8Jicz0hpgg=";
-   };
- 
--  cargoHash = "sha256-S9iwtRNgVaWHC/OGxlxsUR4+oOeFhCgUaUvjNeig8Do=";
-+  cargoHash = "sha256-mpVa+iSDzPyWW3Q78ZroLW2BzO0suXG7Q6nJjjIgHqk=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Real-world symptom: Nextcloud `files_antivirus` in daemon TCP mode then fails every upload with HTTP 415 "No connection to anti virus".
+
+This adds a `warnings` entry pointing users to the unix socket, or to add the TCP listener to the socket unit. No behavior change.
+
+Replaces #534412.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535489
+base-commit: c540b7c87f2f84650507f6809d46a69ec1807dde
