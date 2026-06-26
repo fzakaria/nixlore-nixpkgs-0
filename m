@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 152.0.2 -> 152.0.3
+Subject: Re: [PATCH 0/1] tor: 0.4.9.10 -> 0.4.9.11
 Date: Fri, 26 Jun 2026 13:56:10 +0000
-Message-ID: <535573.c4810229147@nixpkgs.nixlore.dev>
-In-Reply-To: <535573@nixpkgs.nixlore.dev>
-References: <535573@nixpkgs.nixlore.dev>
+Message-ID: <535673.merged.1782482170@nixpkgs.nixlore.dev>
+In-Reply-To: <535673@nixpkgs.nixlore.dev>
+References: <535673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535573#issuecomment-4810229147
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535673
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535684
+Merged into master as bf96473b838ec2079293e8987c6febb67885e466.
