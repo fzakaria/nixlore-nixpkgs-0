@@ -1,23 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Fri, 26 Jun 2026 18:17:45 +0000
-Message-ID: <535735.c4812277972@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] socat: 1.8.1.1 -> 1.8.1.3
+Date: Fri, 26 Jun 2026 18:18:21 +0000
+Message-ID: <535758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4812277972
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535758
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uhm why does it have an open todo-list and says "Draft" in the body when the PR isn't? ANd I want to see your basement if you can nixpkgs-review this :p 
-> 
-> Anyways, blocking preemptively to make sure no overexcited committer merges this.
-> 
-> Yes, I know of the original PR and I do want to see it eventually.
-> 
-> However, downstream glibc patches are a massive danger-zone since we affect literally every process (short of static builds with musl, I know I know) of something built with Nix. I'll need to reserve a bunch of hours to look into this and this absolutely won't happen in the next few weeks.
+Bot-based backport to `staging-26.05`, triggered by a label in #535404.
 
-Thank you! @Mic92 is also going to run a bunch of smoke tests.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535758
+base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
