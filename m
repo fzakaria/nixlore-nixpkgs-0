@@ -1,17 +1,15 @@
-From: "SkohTV" <SkohTV@users.noreply.github.com>
+From: "vimlinuz" <vimlinuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-sans: use installFonts
-Date: Fri, 26 Jun 2026 00:27:14 +0000
-Message-ID: <528317.r4575949839@nixpkgs.nixlore.dev>
-In-Reply-To: <528317@nixpkgs.nixlore.dev>
-References: <528317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-sm: 0-unstable-2026-05-14 -> 0-unstable-2026-06-06
+Date: Fri, 26 Jun 2026 03:00:32 +0000
+Message-ID: <528546.c4805998772@nixpkgs.nixlore.dev>
+In-Reply-To: <528546@nixpkgs.nixlore.dev>
+References: <528546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528317#pullrequestreview-4575949839
-X-GitHub-Login: SkohTV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528546#issuecomment-4805998772
+X-GitHub-Login: vimlinuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SkohTV <SkohTV@users.noreply.github.com>
+@SkohTV Thanks for the review :)
