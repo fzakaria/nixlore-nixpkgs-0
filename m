@@ -1,53 +1,81 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] seaweedfs: 4.19 -> 4.36
-Date: Fri, 26 Jun 2026 12:32:32 +0000
-Message-ID: <535625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] seaweedfs: 4.19 -> 4.24
+Date: Fri, 26 Jun 2026 12:32:33 +0000
+Message-ID: <535625.patch.22737c1f79d1@nixpkgs.nixlore.dev>
+In-Reply-To: <535625@nixpkgs.nixlore.dev>
+References: <535625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535625/commits/22737c1f79d1840cf1c8da3d02fe922b1ca607a6
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/seaweedfs/seaweedfs/compare/4.19...4.36
-
-Fixes: #535590
-
-I've decided to backport all changes from master to the stable release. This includes fixes for Darwin and a version bump to the latest release. I can't vouch for backwards compatibility of the upstream code. Speaking from personal experience of using the software between those versions: it shouldn't break anything.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 484dbb043aae00b076f1ce45c756ad4b8d9d9507)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535625
-base-commit: 5307b6bd87979110c6cfc7fb0db5631fc3e464ce
+ pkgs/by-name/se/seaweedfs/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
+index dd015233d990..df8ae59e1a78 100644
+--- a/pkgs/by-name/se/seaweedfs/package.nix
++++ b/pkgs/by-name/se/seaweedfs/package.nix
+@@ -5,13 +5,14 @@
+   installShellFiles,
+   lib,
+   libredirect,
++  glibc,
+   nix-update-script,
+   stdenv,
+   versionCheckHook,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "seaweedfs";
+-  version = "4.19";
++  version = "4.24";
+ 
+   src = fetchFromGitHub {
+     owner = "seaweedfs";
+@@ -24,7 +25,7 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+       popd
+     '';
+-    hash = "sha256-xMfV3WE10iP8MqxYd5w8JRUL5O7vO6ATN1ZEHB8MRxg=";
++    hash = "sha256-PYVCoeO+EYZ87gNwd9r+wgkpoeLhKKmV8fOimKkqR6w";
+   };
+ 
+   postPatch = ''
+@@ -32,7 +33,11 @@ buildGoModule (finalAttrs: {
+     rm -rf unmaintained
+   '';
+ 
+-  vendorHash = "sha256-mGiA91y6ebbbdAu0+ZDylUDuZb8vcNaqeGv70/IFx9k=";
++  vendorHash = "sha256-lTCfs/4FrICgb+uESM3XZBdinQw9Z0GrHkCIwmKSRh8";
++
++  buildInputs = [
++    glibc.static
++  ];
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -64,6 +69,7 @@ buildGoModule (finalAttrs: {
+   };
+ 
+   preBuild = ''
++    export NIX_CFLAGS_LINK="-L${glibc.static}/lib"
+     ldflags+=" -X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\""
+   '';
+ 
+@@ -71,9 +77,10 @@ buildGoModule (finalAttrs: {
+     # Test all targets.
+     unset subPackages
+ 
++    export NIX_CFLAGS_LINK="-L${glibc.static}/lib"
+     # Remove tests that require specialized environment or additional setup
+     # that's not possible to achieve inside a sandbox.
+-    for i in test/{fuse_integration,kafka,s3,sftp,volume_server}; do
++    for i in test/{fuse_dlm,fuse_integration,fuse_p2p,kafka,nfs,s3,sftp,volume_server}; do
+       find "$i" -name '*_test.go' -delete
+     done
+ 
