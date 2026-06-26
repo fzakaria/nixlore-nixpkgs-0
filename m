@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-cli: 2026.7.16 -> 2026.8.18
+Subject: Re: [PATCH 0/1] zapzap: 6.5.2.1 -> 6.5.2.4
 Date: Fri, 26 Jun 2026 08:10:42 +0000
-Message-ID: <535521.merged.1782461442@nixpkgs.nixlore.dev>
-In-Reply-To: <535521@nixpkgs.nixlore.dev>
-References: <535521@nixpkgs.nixlore.dev>
+Message-ID: <535533.merged.1782461442@nixpkgs.nixlore.dev>
+In-Reply-To: <535533@nixpkgs.nixlore.dev>
+References: <535533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535533
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30cc3468a04ec1c0f2c8f0f2b46c54893d367e73.
+Merged into master as 729488574a2a9d11f1f774b56293b9f931be7da9.
