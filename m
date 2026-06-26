@@ -1,13 +1,13 @@
-From: "Geobert" <Geobert@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] darktable: 5.4.1 -> 5.6.0
-Date: Fri, 26 Jun 2026 12:59:38 +0000
-Message-ID: <534312.rc3481523948@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 13:02:23 +0000
+Message-ID: <534312.rc3481538170@nixpkgs.nixlore.dev>
 In-Reply-To: <534312.rc3481456772@nixpkgs.nixlore.dev>
 References: <534312@nixpkgs.nixlore.dev> <534312.rc3481456772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534312#discussion_r3481523948
-X-GitHub-Login: Geobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534312#discussion_r3481538170
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    fetchurl,
 > +  withAi ? false,
 
-Maintainer said that he/she will give up on maintaining the package if default to true so let’s keep it on false. It is easy enough to activate
+Agreed, I am merely commenting on the chosen name
