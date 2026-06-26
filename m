@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.dreo: 1.9.16 -> 1.9.20
-Date: Fri, 26 Jun 2026 12:20:13 +0000
-Message-ID: <535612.merged.1782476413@nixpkgs.nixlore.dev>
-In-Reply-To: <535612@nixpkgs.nixlore.dev>
-References: <535612@nixpkgs.nixlore.dev>
+Subject: Re: Authorization Bypass in API Key/OAuth Scopes via Path Parsing Discrepancy
+Date: Fri, 26 Jun 2026 12:20:46 +0000
+Message-ID: <535592.c4809513634@nixpkgs.nixlore.dev>
+In-Reply-To: <535592@nixpkgs.nixlore.dev>
+References: <535592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535612
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535592#issuecomment-4809513634
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecfee55eb292157e0723b2d8544b65f91e1656ae.
+The update to 1.8.1 was backported in https://github.com/NixOS/nixpkgs/pull/530082.
