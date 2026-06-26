@@ -1,21 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.9.2 -> 3.9.4
-Date: Thu, 25 Jun 2026 22:49:00 +0000
-Message-ID: <534599.c4804837148@nixpkgs.nixlore.dev>
-In-Reply-To: <534599@nixpkgs.nixlore.dev>
-References: <534599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
+Date: Fri, 26 Jun 2026 00:52:43 +0000
+Message-ID: <535046.rc3478553966@nixpkgs.nixlore.dev>
+In-Reply-To: <535046.patch.589077b08ac0@nixpkgs.nixlore.dev>
+References: <535046@nixpkgs.nixlore.dev> <535046.patch.589077b08ac0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534599#issuecomment-4804837148
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#discussion_r3478553966
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same results, different host.
+> diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
 
-Seems like this breakage is intentional, and in the name of security
-
-cc @leona-ya @SuperSandro2000 @erikarvstedt
-
-I'll merge in a day or two
+```suggestion
+```
