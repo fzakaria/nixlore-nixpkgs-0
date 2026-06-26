@@ -1,29 +1,37 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Fri, 26 Jun 2026 03:53:49 +0000
-Message-ID: <534821.rc3479035731@nixpkgs.nixlore.dev>
-In-Reply-To: <534821.rc3473004092@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev> <534821.rc3473004092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 2.0.76 -> 2.0.77, factorio-experimental: 2.0.76 -> 2.1.8
+Date: Fri, 26 Jun 2026 03:57:09 +0000
+Message-ID: <534815.c4806227160@nixpkgs.nixlore.dev>
+In-Reply-To: <534815@nixpkgs.nixlore.dev>
+References: <534815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#discussion_r3479035731
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534815#issuecomment-4806227160
+X-GitHub-Login: ChandlerSwift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bezel/package.nix b/pkgs/by-name/be/bezel/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      dispatches shell commands based on directional swipes or taps
-> +      along the edges (zones) of your trackpad.
-> +    '';
-> +    changelog = "https://github.com/Indra55/bezel/releases/tag/${finalAttrs.src.tag}";
-> +    homepage = "https://github.com/Indra55/bezel";
-> +    license = lib.licenses.gpl3Plus;
-> +    mainProgram = "bezel";
-> +    maintainers = with lib.maintainers; [ yiyu ];
+I tested space-age-experimental on x86_64-linux which seems to work fine. I launched all the other binaries but did no in-depth testing beyond getting to the main menu.
 
-> If you also gave me write access I could help you edit this module and you could verify it then
+---
 
-I've added you as a collaborator.  Please check your email for the invite.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534815`
+Commit: `2c1969565c1c8844acf0c68d2ca80f17df5925a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- factorio
+- factorio-demo (factorio-demo-experimental)
+- factorio-experimental
+- factorio-headless
+- factorio-headless-experimental
+- factorio-space-age
+- factorio-space-age-experimental
