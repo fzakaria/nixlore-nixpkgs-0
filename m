@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rymcast: drop
-Date: Fri, 26 Jun 2026 03:09:13 +0000
-Message-ID: <535455.closed.1782443353@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 03:09:18 +0000
+Message-ID: <535455.reopened.1782443358@nixpkgs.nixlore.dev>
 In-Reply-To: <535455@nixpkgs.nixlore.dev>
 References: <535455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
