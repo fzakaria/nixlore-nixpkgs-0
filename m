@@ -1,38 +1,136 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diffoscope: 321 -> 322
-Date: Fri, 26 Jun 2026 19:11:05 +0000
-Message-ID: <535774.patch.fd0bcdc69448@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diffoscope: fix tests
+Date: Fri, 26 Jun 2026 19:11:06 +0000
+Message-ID: <535774.patch.99f3b0d320df@nixpkgs.nixlore.dev>
 In-Reply-To: <535774@nixpkgs.nixlore.dev>
 References: <535774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535774/commits/fd0bcdc69448a33bda4a390d160954692f11577b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535774/commits/99f3b0d320df697890bc977705d24472211bfae5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-322-released/
 ---
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../fix-tests-with-zipdetails-4.006.patch     | 97 +++++++++++++++++++
+ pkgs/by-name/di/diffoscope/package.nix        |  2 +
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
 
+diff --git a/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch b/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
+new file mode 100644
+index 000000000000..04593b366e76
+--- /dev/null
++++ b/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
+@@ -0,0 +1,97 @@
++From fade8d04bfdbf473f3930feba7183957372e7fa7 Mon Sep 17 00:00:00 2001
++From: Michael Daniels <mdaniels5757@gmail.com>
++Date: Sun, 28 Jun 2026 16:20:43 -0400
++Subject: [PATCH] fix tests with zipdetails 4.006
++
++---
++ tests/comparators/test_zip.py            |  3 ++-
++ tests/data/zip2_zipdetails_expected_diff |  2 +-
++ tests/data/zip_zipdetails_expected_diff  | 10 +++++-----
++ 3 files changed, 8 insertions(+), 7 deletions(-)
++
++diff --git a/tests/comparators/test_zip.py b/tests/comparators/test_zip.py
++index 75ec38be..ecff1930 100644
++--- a/tests/comparators/test_zip.py
+++++ b/tests/comparators/test_zip.py
++@@ -81,7 +81,7 @@ def differences2(zip1, zip3):
++ 
++ 
++ @skip_unless_tools_exist("zipinfo", "zipdetails")
++-@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.004")
+++@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.006")
++ @skip_unless_tool_is_at_least("perl", io_compress_zip_version, "2.212")
++ def test_metadata(differences):
++     assert_diff(differences[0], "zip_zipinfo_expected_diff")
++@@ -96,6 +96,7 @@ def test_compressed_files(differences):
++ 
++ 
++ @skip_unless_tools_exist("zipinfo", "bsdtar", "zipdetails")
+++@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.006")
++ @skip_unless_tool_is_at_least("perl", io_compress_zip_version, "2.212")
++ def test_extra_fields(differences2):
++     assert_diff(differences2[0], "zip_bsdtar_expected_diff")
++diff --git a/tests/data/zip2_zipdetails_expected_diff b/tests/data/zip2_zipdetails_expected_diff
++index 291dca88..281cf6c5 100644
++--- a/tests/data/zip2_zipdetails_expected_diff
+++++ b/tests/data/zip2_zipdetails_expected_diff
++@@ -5,7 +5,7 @@
++  #
++  0064 Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++  0066   Length              0009 (9)
++- 0068   Flags               03 (3) 'Modification Access'
+++ 0068   Flags               03 (3) 'Modification & Access'
++ -0069   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -006D   Access Time         558AB45F (1435153503) 'Wed Jun 24 13:45:03 2015'
++ +0069   Modification Time   41414141 (1094795585) 'Fri Sep 10 05:53:05 2004'
++diff --git a/tests/data/zip_zipdetails_expected_diff b/tests/data/zip_zipdetails_expected_diff
++index 978c2583..50df2696 100644
++--- a/tests/data/zip_zipdetails_expected_diff
+++++ b/tests/data/zip_zipdetails_expected_diff
++@@ -23,7 +23,7 @@
++  #
++  0064 Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++  0066   Length              0009 (9)
++- 0068   Flags               03 (3) 'Modification Access'
+++ 0068   Flags               03 (3) 'Modification & Access'
++ -0069   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ +0069   Modification Time   558AB474 (1435153524) 'Wed Jun 24 13:45:24 2015'
++  006D   Access Time         558AB45F (1435153503) 'Wed Jun 24 13:45:03 2015'
++@@ -85,7 +85,7 @@
++  #
++ -01BF Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ -01C1   Length              0005 (5)
++--01C3   Flags               03 (3) 'Modification Access'
+++-01C3   Flags               03 (3) 'Modification & Access'
++ -01C4   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -01C8 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ -01CA   Length              000B (11)
++@@ -96,7 +96,7 @@
++ -01D3   GID                 000003E8 (1000)
++ +024E Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ +0250   Length              0005 (5)
++-+0252   Flags               03 (3) 'Modification Access'
++++0252   Flags               03 (3) 'Modification & Access'
++ +0253   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ +0257 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ +0259   Length              000B (11)
++@@ -163,7 +163,7 @@
++  #
++ -020D Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ -020F   Length              0005 (5)
++--0211   Flags               03 (3) 'Modification Access'
+++-0211   Flags               03 (3) 'Modification & Access'
++ -0212   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -0216 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ -0218   Length              000B (11)
++@@ -174,7 +174,7 @@
++ -0221   GID                 000003E8 (1000)
++ +029C Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ +029E   Length              0005 (5)
++-+02A0   Flags               03 (3) 'Modification Access'
++++02A0   Flags               03 (3) 'Modification & Access'
++ +02A1   Modification Time   558AB474 (1435153524) 'Wed Jun 24 13:45:24 2015'
++ +02A5 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ +02A7   Length              000B (11)
++-- 
++2.54.0
++
 diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index d44773153194..f821ac668755 100644
+index f821ac668755..dc5169673518 100644
 --- a/pkgs/by-name/di/diffoscope/package.nix
 +++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -109,12 +109,12 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "321";
-+  version = "322";
-   pyproject = true;
+@@ -126,6 +126,8 @@ python.pkgs.buildPythonApplication rec {
+     ./ignore_links.patch
+     # Remove flags output from an OCaml test's diff, as it's Debian-specific
+     ./remove-flags-from-ocaml-diff.patch
++    # https://salsa.debian.org/reproducible-builds/diffoscope/-/merge_requests/166
++    ./fix-tests-with-zipdetails-4.006.patch
+   ];
  
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-M/rsyUGlJDpU3o1RMfaN9fNMpOn9Xpz2ydflPUXVhD4=";
-+    hash = "sha256-dina2JdbLL/jfo4eMuUo62KggST95w0b7oonY86zjgk=";
-   };
- 
-   outputs = [
+   postPatch = ''
