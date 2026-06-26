@@ -1,71 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.xstatic-jquery-file-upload: migrate to pyproject
-Date: Fri, 26 Jun 2026 13:06:04 +0000
-Message-ID: <535639.c4809855332@nixpkgs.nixlore.dev>
-In-Reply-To: <535639@nixpkgs.nixlore.dev>
-References: <535639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/resolved: apply transformations to keys within resolved section
+Date: Fri, 26 Jun 2026 13:06:43 +0000
+Message-ID: <535649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535639#issuecomment-4809855332
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535649
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Because all options are below the [Resolve] section, and we nest them as such below `settings.Resolve` we need to apply the transformations one level down for it to match the relevant keys.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/NixOS/nixpkgs/pull/480872/changes#discussion_r3471868858
 
-Command: `nixpkgs-review pr 535639`
-Commit: [`41b27c4169b381ee5ab5b38a3bb9579b24688a15`](https://github.com/NixOS/nixpkgs/commit/41b27c4169b381ee5ab5b38a3bb9579b24688a15) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41b27c4169b381ee5ab5b38a3bb9579b24688a15..pull/535639/head))
-Merge: [`1307556735cae6ee27f499fb6a7d69f90c6d4f7c`](https://github.com/NixOS/nixpkgs/commit/1307556735cae6ee27f499fb6a7d69f90c6d4f7c)
+## Things done
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28239449896
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-file-upload.dist
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-file-upload.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-file-upload.dist
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-file-upload.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-file-upload.dist
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-file-upload.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-jquery-file-upload
-- python313Packages.xstatic-jquery-file-upload.dist
-- python314Packages.xstatic-jquery-file-upload
-- python314Packages.xstatic-jquery-file-upload.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/535649
+base-commit: 44ce2b479e199edd74f1b811fe7537630d3bfd0b
