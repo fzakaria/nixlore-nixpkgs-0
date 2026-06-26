@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: deprecate shell_interact()
-Date: Fri, 26 Jun 2026 12:50:39 +0000
-Message-ID: <535097.c4809733043@nixpkgs.nixlore.dev>
-In-Reply-To: <535097@nixpkgs.nixlore.dev>
-References: <535097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-unwrapped: 151.0.1 -> 152.0
+Date: Fri, 26 Jun 2026 13:02:38 +0000
+Message-ID: <535172.merged.1782478958@nixpkgs.nixlore.dev>
+In-Reply-To: <535172@nixpkgs.nixlore.dev>
+References: <535172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535097#issuecomment-4809733043
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i would rather argue that given i don't manually make use of interactive tests i wouldn't put too much stock into extrapolating from my data point
+Merged into release-25.11 as 4905983926283ae32902d8a56e2aa9ff901a5223.
