@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant.intents: fix license
-Date: Fri, 26 Jun 2026 11:10:46 +0000
-Message-ID: <535441.r4578994539@nixpkgs.nixlore.dev>
-In-Reply-To: <535441@nixpkgs.nixlore.dev>
-References: <535441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Fri, 26 Jun 2026 11:15:06 +0000
+Message-ID: <535319.c4809051308@nixpkgs.nixlore.dev>
+In-Reply-To: <535319@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535441#pullrequestreview-4578994539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-4809051308
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7137
