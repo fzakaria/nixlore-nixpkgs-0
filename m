@@ -1,17 +1,15 @@
-From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: add kacper-uminski, pyml: 20231101 -> 20250807, infer: init at 1.3.0, codechecker: 6.24.0 -> 6.28.0
-Date: Fri, 26 Jun 2026 14:37:37 +0000
-Message-ID: <535237.c4810570487@nixpkgs.nixlore.dev>
-In-Reply-To: <535237@nixpkgs.nixlore.dev>
-References: <535237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] [Backport release-26.05] claude-code: 2.1.148 -> 2.1.187
+Date: Fri, 26 Jun 2026 14:43:01 +0000
+Message-ID: <535156.c4810612600@nixpkgs.nixlore.dev>
+In-Reply-To: <535156@nixpkgs.nixlore.dev>
+References: <535156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535237#issuecomment-4810570487
-X-GitHub-Login: kacper-uminski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535156#issuecomment-4810612600
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! I added `__structuredAttrs = true;` to codechecker as well (and added myself as a maintainer). ~~Pyml failed to build with some python errors when I tried to add `__structuredAttrs` there.~~
-
-Never mind, I cannot reproduce this again. It all builds fine with `__structuredAttrs = true;` in pyml too. :)
+@adamcstephens I was also thinking about this problem.  I like the `minimumReleaseAge` idea!
