@@ -1,31 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.stackit-objectstorage: init at 1.4.0
-Date: Fri, 26 Jun 2026 13:00:42 +0000
-Message-ID: <535645.patch.904287afeb7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.stackit-resourcemanager: init at 0.8.0
+Date: Fri, 26 Jun 2026 13:00:43 +0000
+Message-ID: <535645.patch.b7ddb52e4e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <535645@nixpkgs.nixlore.dev>
 References: <535645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535645/commits/904287afeb7d45c11a715238ca4f07940cc860ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535645/commits/b7ddb52e4e7dd03dba8590802b25087536b29619
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-STACKIT Object Storage API client for Python
+STACKIT Resource Manager API client for Python
 
 https://github.com/stackitcloud/stackit-sdk-python
 ---
- .../stackit-objectstorage/default.nix         | 49 +++++++++++++++++++
+ .../stackit-resourcemanager/default.nix       | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/stackit-objectstorage/default.nix
+ create mode 100644 pkgs/development/python-modules/stackit-resourcemanager/default.nix
 
-diff --git a/pkgs/development/python-modules/stackit-objectstorage/default.nix b/pkgs/development/python-modules/stackit-objectstorage/default.nix
+diff --git a/pkgs/development/python-modules/stackit-resourcemanager/default.nix b/pkgs/development/python-modules/stackit-resourcemanager/default.nix
 new file mode 100644
-index 000000000000..499da6e5c652
+index 000000000000..797ab9845688
 --- /dev/null
-+++ b/pkgs/development/python-modules/stackit-objectstorage/default.nix
++++ b/pkgs/development/python-modules/stackit-resourcemanager/default.nix
 @@ -0,0 +1,49 @@
 +{
 +  lib,
@@ -40,16 +40,16 @@ index 000000000000..499da6e5c652
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "stackit-objectstorage";
-+  version = "1.4.0";
++  pname = "stackit-resourcemanager";
++  version = "0.8.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "stackit_objectstorage";
++    pname = "stackit_resourcemanager";
 +    inherit (finalAttrs) version;
-+    hash = "sha256-SjgStN4QKxmfBhcGqAKQn55TrpsIWHadW9cg+BTIvb4=";
++    hash = "sha256-9EVCvqtBMIV/Wn9GXPAt7+72V732PBvusxAvC6PAA/4=";
 +  };
 +
 +  build-system = [ hatchling ];
@@ -61,7 +61,7 @@ index 000000000000..499da6e5c652
 +    stackit-core
 +  ];
 +
-+  pythonImportsCheck = [ "stackit.objectstorage" ];
++  pythonImportsCheck = [ "stackit.resourcemanager" ];
 +
 +  # Module has no tests
 +  doCheck = false;
@@ -69,22 +69,22 @@ index 000000000000..499da6e5c652
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "STACKIT Object Storage API client for Python";
++    description = "STACKIT Resource Manager API client for Python";
 +    homepage = "https://github.com/stackitcloud/stackit-sdk-python";
-+    changelog = "https://github.com/stackitcloud/stackit-sdk-python/blob/services/objectstorage/v${finalAttrs.version}/services/objectstorage/CHANGELOG.md";
++    changelog = "https://github.com/stackitcloud/stackit-sdk-python/blob/services/resourcemanager/v${finalAttrs.version}/services/resourcemanager/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe4d4494cef0..8da86298f57e 100644
+index 8da86298f57e..9d69c24741f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19067,6 +19067,8 @@ self: super: with self; {
+@@ -19069,6 +19069,8 @@ self: super: with self; {
  
-   stackit-iaas = callPackage ../development/python-modules/stackit-iaas { };
+   stackit-objectstorage = callPackage ../development/python-modules/stackit-objectstorage { };
  
-+  stackit-objectstorage = callPackage ../development/python-modules/stackit-objectstorage { };
++  stackit-resourcemanager = callPackage ../development/python-modules/stackit-resourcemanager { };
 +
    stackprinter = callPackage ../development/python-modules/stackprinter { };
  
