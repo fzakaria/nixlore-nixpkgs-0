@@ -1,27 +1,24 @@
-From: "dstremur" <dstremur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oscar: 1.7.1 -> 2.0.1
-Date: Fri, 26 Jun 2026 17:27:03 +0000
-Message-ID: <535743.c4811846985@nixpkgs.nixlore.dev>
-In-Reply-To: <535743@nixpkgs.nixlore.dev>
-References: <535743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] asahi-audio: 3.4 -> 4.0
+Date: Fri, 26 Jun 2026 17:31:00 +0000
+Message-ID: <535748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535743#issuecomment-4811846985
-X-GitHub-Login: dstremur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #534523.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535743`
-Commit: `9354293256d756d66e9207b6632de124c7281f0c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oscar
+GitHub: https://github.com/NixOS/nixpkgs/pull/535748
+base-commit: 67eb2f9e74c24bde29eacf5c3ee4f20bb96099a8
