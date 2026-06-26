@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ggml-python: 0.0.42 -> 0.0.44-hip-radeon
-Date: Fri, 26 Jun 2026 18:48:40 +0000
-Message-ID: <535680.c4812479620@nixpkgs.nixlore.dev>
-In-Reply-To: <535680@nixpkgs.nixlore.dev>
-References: <535680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffyml: init at 1.7.0
+Date: Fri, 26 Jun 2026 18:48:47 +0000
+Message-ID: <535583.r4581941931@nixpkgs.nixlore.dev>
+In-Reply-To: <535583@nixpkgs.nixlore.dev>
+References: <535583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535680#issuecomment-4812479620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535583#pullrequestreview-4581941931
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please create a PR yourself, the bot cannot handle that case
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
