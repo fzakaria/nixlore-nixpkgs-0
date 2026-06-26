@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitte: 0.8.0 -> 0.8.1
-Date: Fri, 26 Jun 2026 21:03:43 +0000
-Message-ID: <535706.c4813426876@nixpkgs.nixlore.dev>
-In-Reply-To: <535706@nixpkgs.nixlore.dev>
-References: <535706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyswitchbot: 2.2.0 -> 2.3.0
+Date: Fri, 26 Jun 2026 21:04:33 +0000
+Message-ID: <535807.c4813432065@nixpkgs.nixlore.dev>
+In-Reply-To: <535807@nixpkgs.nixlore.dev>
+References: <535807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535706#issuecomment-4813426876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535807#issuecomment-4813432065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orzklv wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: orzklv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: orzklv is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 535807`
+Commit: `010968d92369871d285651fd4c6890741fb5a2e8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.pyswitchbot
+- python314Packages.pyswitchbot
+- tests.home-assistant-components.bluetooth
+- tests.home-assistant-components.mopeka
+- tests.home-assistant-components.shelly
+- tests.home-assistant-components.switchbot
