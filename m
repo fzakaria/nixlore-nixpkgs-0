@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] lasuite-docs: 5.1.0 -> 5.3.0
-Date: Fri, 26 Jun 2026 11:51:08 +0000
-Message-ID: <535409.r4579206240@nixpkgs.nixlore.dev>
-In-Reply-To: <535409@nixpkgs.nixlore.dev>
-References: <535409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.genai-prices: 0.0.66 -> 0.0.67
+Date: Fri, 26 Jun 2026 11:51:17 +0000
+Message-ID: <535476.merged.1782474677@nixpkgs.nixlore.dev>
+In-Reply-To: <535476@nixpkgs.nixlore.dev>
+References: <535476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535409#pullrequestreview-4579206240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535476
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as a09203881d9c0e045e22c9a0ed937c205d090d33.
