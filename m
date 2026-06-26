@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RobinAngele" <RobinAngele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] eddie: fix path mismatch error
-Date: Thu, 25 Jun 2026 23:36:09 +0000
-Message-ID: <534416.merged.1782430569@nixpkgs.nixlore.dev>
-In-Reply-To: <534416@nixpkgs.nixlore.dev>
-References: <534416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clamav: warn that TCPSocket/TCPAddr are ignored under socket activation
+Date: Fri, 26 Jun 2026 05:11:17 +0000
+Message-ID: <534412.closed.1782450677@nixpkgs.nixlore.dev>
+In-Reply-To: <534412@nixpkgs.nixlore.dev>
+References: <534412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534416
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534412
+X-GitHub-Login: RobinAngele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2d974be1fc378caf64fb7667bd1944ffc75432bc.
+Closed without merging.
