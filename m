@@ -1,44 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] poppler: fix build with Clang
-Date: Fri, 26 Jun 2026 23:17:26 +0000
-Message-ID: <535855.patch.c79bfd86cb0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] ldacbt: fix `pname`
+Date: Fri, 26 Jun 2026 23:17:27 +0000
+Message-ID: <535855.patch.b8aef9774fa3@nixpkgs.nixlore.dev>
 In-Reply-To: <535855@nixpkgs.nixlore.dev>
 References: <535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/c79bfd86cb0a2914c78f6767678e6d06adbe29f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/b8aef9774fa389f6a2e6ead882c12efea4bf8e7f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Per the guidelines in `pkgs/README.md`.
 ---
- pkgs/development/libraries/poppler/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ld/ldacbt/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index a993e864d200..19b690099e07 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   fetchFromGitLab,
-   cairo,
-+  clang-tools,
-   cmake,
-   boost,
-   curl,
-@@ -81,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals (!minimal) [
-     glib # for glib-mkenums
-+  ]
-+  ++ lib.optionals stdenv.cc.isClang [
-+    # Pick up the `clang-scan-deps` wrapper for CMake; see:
-+    #
-+    # * <https://github.com/NixOS/nixpkgs/issues/452260>
-+    # * <https://github.com/NixOS/nixpkgs/pull/514323>
-+    clang-tools
-   ];
+diff --git a/pkgs/by-name/ld/ldacbt/package.nix b/pkgs/by-name/ld/ldacbt/package.nix
+index de766de0d615..007000dcbd24 100644
+--- a/pkgs/by-name/ld/ldacbt/package.nix
++++ b/pkgs/by-name/ld/ldacbt/package.nix
+@@ -5,7 +5,7 @@
+ }:
  
-   buildInputs = [
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "ldacBT";
++  pname = "ldacbt";
+   version = "2.0.72";
+ 
+   src = fetchFromGitHub {
