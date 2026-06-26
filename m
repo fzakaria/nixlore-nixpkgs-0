@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perl5Packages.ModuleCPANTSAnalyse: 1.02 -> 1.03
-Date: Fri, 26 Jun 2026 05:25:30 +0000
-Message-ID: <535185.closed.1782451530@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 05:25:31 +0000
+Message-ID: <535185.reopened.1782451531@nixpkgs.nixlore.dev>
 In-Reply-To: <535185@nixpkgs.nixlore.dev>
 References: <535185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
