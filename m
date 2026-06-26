@@ -1,19 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exa-py: 2.13.1-unstable-2026-06-03 -> 2.14.0
-Date: Fri, 26 Jun 2026 19:05:58 +0000
-Message-ID: <532743.r4582035794@nixpkgs.nixlore.dev>
-In-Reply-To: <532743@nixpkgs.nixlore.dev>
-References: <532743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyscale: 0.4.0 -> 0.5.0
+Date: Fri, 26 Jun 2026 19:06:29 +0000
+Message-ID: <532704.c4812618347@nixpkgs.nixlore.dev>
+In-Reply-To: <532704@nixpkgs.nixlore.dev>
+References: <532704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532743#pullrequestreview-4582035794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532704#issuecomment-4812618347
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Let's see if the bot accepts drafts
 
-https://github.com/exa-labs/exa-py/compare/42fde906ecd069c15ad4888e1585b395a0db7edf...v2.14.0
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+It does not.
