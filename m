@@ -1,52 +1,90 @@
-From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: use nixos-render-docs from tree
-Date: Fri, 26 Jun 2026 15:08:30 +0000
-Message-ID: <535702.patch.77ea5f7ed3d3@nixpkgs.nixlore.dev>
-In-Reply-To: <535702@nixpkgs.nixlore.dev>
-References: <535702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 1.165.0 -> 1.166.0
+Date: Fri, 26 Jun 2026 15:12:58 +0000
+Message-ID: <535697.c4810848134@nixpkgs.nixlore.dev>
+In-Reply-To: <535697@nixpkgs.nixlore.dev>
+References: <535697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535702/commits/77ea5f7ed3d3ec1480f57a7f10a10bfc2a0a6308
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535697#issuecomment-4810848134
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the small cost of building 'nixos-render-docs', a small python package.
-For the benefit of improved iteration speed during refinement of the docs rendering
-See: https://github.com/NixOS/nixpkgs/pull/535662 for motivation
----
- ci/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/ci/default.nix b/ci/default.nix
-index 6ade8164d503..eb7b45e4bbb5 100644
---- a/ci/default.nix
-+++ b/ci/default.nix
-@@ -38,6 +38,17 @@ let
-       check = treefmt.check nixFilesSrc;
-     };
- 
-+  # nixos-render-docs and nixos-render-docs-redirects
-+  # Should be used from tree to build the matching in-tree documentation
-+  docPkgs = pkgs.extend (
-+    final: prev: {
-+      nixos-render-docs = final.callPackage ../pkgs/by-name/ni/nixos-render-docs/package.nix { };
-+      nixos-render-docs-redirects =
-+        final.callPackage ../pkgs/by-name/ni/nixos-render-docs-redirects/package.nix
-+          { };
-+    }
-+  );
-+
- in
- rec {
-   inherit pkgs fmt;
-@@ -53,7 +64,7 @@ rec {
-   # CI jobs
-   lib-tests = import ../lib/tests/release.nix { inherit pkgs; };
-   manual-nixos = (import ../nixos/release.nix { }).manual.${system} or null;
--  manual-nixpkgs = (import ../doc { inherit pkgs; });
-+  manual-nixpkgs = (import ../doc { pkgs = docPkgs; });
-   nixpkgs-vet = pkgs.callPackage ./nixpkgs-vet.nix {
-     nix = pkgs.nixVersions.latest;
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535697`
+Commit: [`48f6a2b67bfa72de5518402c13a5cb2477781310`](https://github.com/NixOS/nixpkgs/commit/48f6a2b67bfa72de5518402c13a5cb2477781310) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48f6a2b67bfa72de5518402c13a5cb2477781310..pull/535697/head))
+Merge: [`808ca4cbb41ddbe85652738434a85d1214f4126d`](https://github.com/NixOS/nixpkgs/commit/808ca4cbb41ddbe85652738434a85d1214f4126d)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28246405697/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/7ydhy6hlhacgp36q5mfi4skpyh3a262k-qovery-cli-1.166.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/jf98p58kh046f4a4sfz1qphgvsqr9nwf-qovery-cli-1.166.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/mha8qdg01pppakc4znkwjklgzbsisnlb-qovery-cli-1.166.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/yw9j69in8wdp6c5gmq0qxf9lrn69yhwq-qovery-cli-1.166.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- qovery-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- qovery-cli
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- qovery-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- qovery-cli
