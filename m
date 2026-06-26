@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-authentication-service: init
-Date: Fri, 26 Jun 2026 11:30:09 +0000
-Message-ID: <527621.merged.1782473409@nixpkgs.nixlore.dev>
-In-Reply-To: <527621@nixpkgs.nixlore.dev>
-References: <527621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.harlequin-odbc: init at 0.4.0 and add flag
+Date: Fri, 26 Jun 2026 15:48:32 +0000
+Message-ID: <527799.c4811141173@nixpkgs.nixlore.dev>
+In-Reply-To: <527799@nixpkgs.nixlore.dev>
+References: <527799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527621
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527799#issuecomment-4811141173
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d57a99c600aafb1c55b9d49d719c98d9d50e1191.
+could i get a review on this?
