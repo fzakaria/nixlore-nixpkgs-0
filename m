@@ -1,24 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jan-Niklas Burfeind" <git@aiyionpri.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yocto-cooker: init at 1.5.0
-Date: Fri, 26 Jun 2026 06:49:11 +0000
-Message-ID: <535506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yocto-cooker: init at 1.5.0
+Date: Fri, 26 Jun 2026 06:49:12 +0000
+Message-ID: <535506.patch.783d4cee7d40@nixpkgs.nixlore.dev>
+In-Reply-To: <535506@nixpkgs.nixlore.dev>
+References: <535506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535506/commits/783d4cee7d40ff4b383be7f86e3a11aa104f75e8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533035.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3745a9ebfc8b0782084a570efe1cb36985313eae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535506
-base-commit: de62bb3ec8cd9a5046bfeab1376fbbad7e8cbc8c
+ pkgs/by-name/yo/yocto-cooker/package.nix | 39 ++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/yo/yocto-cooker/package.nix
+
+diff --git a/pkgs/by-name/yo/yocto-cooker/package.nix b/pkgs/by-name/yo/yocto-cooker/package.nix
+new file mode 100644
+index 000000000000..9f077b6665f9
+--- /dev/null
++++ b/pkgs/by-name/yo/yocto-cooker/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "yocto-cooker";
++  version = "1.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cpb-";
++    repo = "yocto-cooker";
++    tag = finalAttrs.version;
++    hash = "sha256-h4fmpYzErOiu5M7XHuqlRUvDpXUoOC0c/HGs9a5PZNg=";
++  };
++
++  build-system = with python3Packages; [
++    setuptools
++  ];
++
++  dependencies = with python3Packages; [
++    jsonschema
++    urllib3
++    pyjson5
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  meta = {
++    description = "Meta buildtool for Yocto Project based Linux embedded systems";
++    homepage = "https://github.com/cpb-/yocto-cooker";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ aiyion ];
++    mainProgram = "cooker";
++  };
++})
