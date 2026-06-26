@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doggo: 1.1.7 -> 1.2.0
-Date: Fri, 26 Jun 2026 07:44:55 +0000
-Message-ID: <535496.r4577650780@nixpkgs.nixlore.dev>
-In-Reply-To: <535496@nixpkgs.nixlore.dev>
-References: <535496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [27.05] ci/eval: clean up after `x86_64-darwin` removal
+Date: Fri, 26 Jun 2026 07:45:16 +0000
+Message-ID: <535510.c4807411268@nixpkgs.nixlore.dev>
+In-Reply-To: <535510@nixpkgs.nixlore.dev>
+References: <535510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535496#pullrequestreview-4577650780
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535510#issuecomment-4807411268
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Yeah, that would be fine. I have a big branch where I grepped down everything I could. I can probably split off that commit or fold it into a miscellaneous clean‐ups PR later.
