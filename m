@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] thunderbird-latest-unwrapped: 151.0.1 -> 152.0
-Date: Fri, 26 Jun 2026 13:02:38 +0000
-Message-ID: <535172.merged.1782478958@nixpkgs.nixlore.dev>
-In-Reply-To: <535172@nixpkgs.nixlore.dev>
-References: <535172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
+Date: Fri, 26 Jun 2026 13:04:57 +0000
+Message-ID: <535285.c4809846910@nixpkgs.nixlore.dev>
+In-Reply-To: <535285@nixpkgs.nixlore.dev>
+References: <535285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535172
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#issuecomment-4809846910
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 4905983926283ae32902d8a56e2aa9ff901a5223.
+I'm inclined to add `dontCheckRuntimeDeps` to esphome, at least on Darwin, since I really see no reason why this should randomly fail only on Python 3.14.
