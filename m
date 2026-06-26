@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.quack-kernels: 0.5.2 -> 0.5.3
-Date: Fri, 26 Jun 2026 07:57:43 +0000
-Message-ID: <535520.merged.1782460663@nixpkgs.nixlore.dev>
-In-Reply-To: <535520@nixpkgs.nixlore.dev>
-References: <535520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.29.0 -> 1.30.0
+Date: Fri, 26 Jun 2026 07:58:19 +0000
+Message-ID: <535532.merged.1782460699@nixpkgs.nixlore.dev>
+In-Reply-To: <535532@nixpkgs.nixlore.dev>
+References: <535532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535520
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535532
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada20b75436c2f6f7c82bb74bc26445ecd4b3f5d.
+Merged into master as c95f179d44cde9a54ed59fcb7be05e80dd18e113.
