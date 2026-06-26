@@ -1,24 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikit: fix version
-Date: Fri, 26 Jun 2026 04:11:26 +0000
-Message-ID: <534557.rc3479083443@nixpkgs.nixlore.dev>
-In-Reply-To: <534557.rc3477974667@nixpkgs.nixlore.dev>
-References: <534557@nixpkgs.nixlore.dev> <534557.rc3477974667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: init at 1.10.2
+Date: Fri, 26 Jun 2026 04:17:12 +0000
+Message-ID: <534826.rc3479102100@nixpkgs.nixlore.dev>
+In-Reply-To: <534826.rc3478784305@nixpkgs.nixlore.dev>
+References: <534826@nixpkgs.nixlore.dev> <534826.rc3478784305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534557#discussion_r3479083443
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534826#discussion_r3479102100
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-> @@ -93,17 +99,22 @@ buildPythonApplication (finalAttrs: {
->      cd test/units
->    '';
->  
-> +  doInstallCheck = true;
-> +  versionCheckProgramArg = [ "--version" ];
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> diff --git a/pkgs/by-name/bi/bisq1/package.nix b/pkgs/by-name/bi/bisq1/package.nix
+> @@ -0,0 +1,246 @@
+> [...]
+> +        -XX:+UseStringDeduplication \
+> +        -Djava.net.preferIPv4Stack=true \
+> +        --add-exports=javafx.graphics/com.sun.javafx.scene=ALL-UNNAMED \
+> +        --add-exports=javafx.controls/com.sun.javafx.scene.control=ALL-UNNAMED \
+> +        --add-exports=javafx.controls/com.sun.javafx.scene.control.behavior=ALL-UNNAMED \
+> +        --add-opens=javafx.controls/javafx.scene.control.skin=ALL-UNNAMED \
+> +        -classpath @out@/lib/app/desktop.jar:@out@/lib/app/* \
+> +        ${args} bisq.desktop.app.BisqAppMain "$@"
 
-Thanks. pushed.
+I somewhat reduced, and documented, this list. `writeShellScript` feels right for this because it uses shell conventions (backslash for multiline commands, `"$@"` variable expansion, etc).
