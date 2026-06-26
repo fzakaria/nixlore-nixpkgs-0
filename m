@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frida-tools: 14.10.2 -> 14.10.4
-Date: Fri, 26 Jun 2026 09:22:10 +0000
-Message-ID: <535535.c4808234922@nixpkgs.nixlore.dev>
-In-Reply-To: <535535@nixpkgs.nixlore.dev>
-References: <535535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: generate boot random seed with config esp path
+Date: Fri, 26 Jun 2026 09:23:16 +0000
+Message-ID: <535538.r4578272535@nixpkgs.nixlore.dev>
+In-Reply-To: <535538@nixpkgs.nixlore.dev>
+References: <535538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535535#issuecomment-4808234922
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535538#pullrequestreview-4578272535
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eyJhb wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eyJhb is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eyJhb is a maintainer of all touched packages on the master branch.
+Also, please send this to staging-nixos instead of staging-next.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Pull requests will only be accepted into staging-next when there is an active pending staging-next to master merge, generally for fixes for the current staging-next only. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging. This is not a fix for staging-next, AFAICT, and you're half a day late for the previous staging-next https://github.com/NixOS/nixpkgs/pull/534570.
