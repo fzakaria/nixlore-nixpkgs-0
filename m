@@ -1,22 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-appservice-discord: drop
-Date: Fri, 26 Jun 2026 02:31:47 +0000
-Message-ID: <529299.rc3478811245@nixpkgs.nixlore.dev>
-In-Reply-To: <529299.rc3408892745@nixpkgs.nixlore.dev>
-References: <529299@nixpkgs.nixlore.dev> <529299.rc3408892745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: Add dataDir options
+Date: Fri, 26 Jun 2026 11:46:23 +0000
+Message-ID: <529250.rc3481159951@nixpkgs.nixlore.dev>
+In-Reply-To: <529250.rc3468967709@nixpkgs.nixlore.dev>
+References: <529250@nixpkgs.nixlore.dev> <529250.rc3468967709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529299#discussion_r3478811245
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529250#discussion_r3481159951
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1433,6 +1433,7 @@ mapAliases {
->    material-kwin-decoration = throw "'material-kwin-decoration' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
->    mathlibtools = throw "mathlibtools has been removed as it was archived upstream in 2023"; # Added 2025-07-09
->    matomo_5 = throw "'matomo_5' has been renamed to/replaced by 'matomo'"; # Converted to throw 2025-10-27
-> +  matrix-appservice-discord = throw "'matrix-appservice-discord' has been removed as it is no longer actively maintained upstream. Use the actively-maintained puppeting bridge 'mautrix-discord' instead"; # Added 2026-06-08
+> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+> @@ -305,8 +315,7 @@ in
+>            RestrictNamespaces = true;
+>            RestrictRealtime = true;
+>            RestrictSUIDSGID = true;
+> -          inherit StateDirectory;
 
-I meant the 3rd party Nix packaging, not upstream.
+Maybe but it's a very restrictive way. For me, i need to mount another disk and i want use it only for some applications not for all services. It's for that, i add this option like on any other services like forgejo and nextcloud for example. If i mount /var/lib on my "data" disk, all services store the data on /var/lib so my data disk it's used to store everything and i don't want that. Because, it's not very relevant to store everything. If you have any other idea how to do that, i'm open to discuss about that. Maybe a better approach or systemd options
