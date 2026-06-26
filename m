@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lynis: 3.1.6 -> 3.1.7
+Subject: Re: [PATCH 0/1] ocamlPackages.batteries: 3.10.0 -> 3.11.0
 Date: Fri, 26 Jun 2026 18:24:24 +0000
-Message-ID: <535270.merged.1782498264@nixpkgs.nixlore.dev>
-In-Reply-To: <535270@nixpkgs.nixlore.dev>
-References: <535270@nixpkgs.nixlore.dev>
+Message-ID: <535378.merged.1782498264@nixpkgs.nixlore.dev>
+In-Reply-To: <535378@nixpkgs.nixlore.dev>
+References: <535378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535378
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa718819ddf1f65cca04945d5261c6ef87db911a.
+Merged into master as d12f9b7e74032cb08aa2fc06c7b79de614e8ff67.
