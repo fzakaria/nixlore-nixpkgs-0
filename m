@@ -1,72 +1,247 @@
 From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] config: Backport attrPathsDisallowedForInternalUse stub
-Date: Fri, 26 Jun 2026 23:45:03 +0000
-Message-ID: <535860.patch.71592b6f1bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ci/eval: Refactor attrpaths.nix to a more generic pre-eval.nix
+Date: Fri, 26 Jun 2026 23:45:04 +0000
+Message-ID: <535860.patch.3d1b399879d0@nixpkgs.nixlore.dev>
 In-Reply-To: <535860@nixpkgs.nixlore.dev>
 References: <535860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535860/commits/71592b6f1bf02a4f9021a4883b7ea933f49d0417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535860/commits/3d1b399879d0295bf60c2b9407f7203d7d3a39bd
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very similar to how the aliases.nix overlay can be removed to
-prevent usage of them in Nixpkgs itself, but this config attribute
-allows preventing use of other existing attributes in Nixpkgs.
-
-Needed for a follow-up commit.
-
+(cherry picked from commit 19a31658dc39324c9acf8d81198cd7137bdc1e92)
 ---
+ ci/eval/chunk.nix    |  8 ++--
+ ci/eval/default.nix  | 26 ++++++-------
+ ci/eval/outpaths.nix |  2 +-
+ ci/eval/pre-eval.nix | 88 ++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 106 insertions(+), 18 deletions(-)
+ create mode 100644 ci/eval/pre-eval.nix
 
-Only the option itself is backported, not its implementation.
-
-(cherry picked from commit 7cc4d7dea8843ae0176e465f333587e0b657b042)
----
- pkgs/top-level/config.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
-
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index a240a8294078..40f735e714a2 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -51,6 +51,38 @@ let
-       internal = true;
-     };
+diff --git a/ci/eval/chunk.nix b/ci/eval/chunk.nix
+index e1759c2c6615..4fabea659ad7 100644
+--- a/ci/eval/chunk.nix
++++ b/ci/eval/chunk.nix
+@@ -2,8 +2,8 @@
+ {
+   lib ? import ../../lib,
+   path ? ../..,
+-  # The file containing all available attribute paths, which are split into chunks here
+-  attrpathFile,
++  # The file containing the preEval result
++  preEvalFile,
+   chunkSize,
+   myChunk,
+   includeBroken,
+@@ -12,8 +12,8 @@
+ }:
  
-+    attrPathsDisallowedForInternalUse = mkOption {
-+      type = types.listOf (
-+        types.submodule {
-+          options.attrPath = lib.mkOption {
-+            type = types.listOf types.str;
-+            description = ''
-+              Attribute path to disallow.
-+              This option has no effect on 25.11.
-+            '';
-+          };
-+          options.reason = lib.mkOption {
-+            type = types.nullOr types.str;
-+            default = null;
-+            example = /* because */ "it's dangerous.";
-+            description = ''
-+              Reason for it being disallowed.
-+              This option has no effect on 25.11.
-+            '';
-+          };
-+        }
-+      );
-+      internal = true;
-+      default = [ ];
-+      description = ''
-+        List of attribute paths that may not be used by other packages in Nixpkgs.
-+
-+        Should usually only be defined by Nixpkgs CI.
-+
-+        This option has no effect on 25.11.
-+      '';
-+    };
-+
-     # Config options
+ let
+-  attrpaths = lib.importJSON attrpathFile;
+-  myAttrpaths = lib.sublist (chunkSize * myChunk) chunkSize attrpaths;
++  preEvalResult = lib.importJSON preEvalFile;
++  myAttrpaths = lib.sublist (chunkSize * myChunk) chunkSize preEvalResult.paths;
  
-     warnUndeclaredOptions = mkOption {
+   unfiltered = import ./outpaths.nix {
+     inherit path;
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index 2e8bec41ca5d..547fcf1f26be 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -38,7 +38,7 @@ let
+       fileset = unions (
+         map (lib.path.append ../..) [
+           ".version"
+-          "ci/eval/attrpaths.nix"
++          "ci/eval/pre-eval.nix"
+           "ci/eval/chunk.nix"
+           "ci/eval/outpaths.nix"
+           "default.nix"
+@@ -56,11 +56,11 @@ let
+     builtins.readFile ../../pkgs/top-level/release-supported-systems.json
+   );
+ 
+-  attrpathsSuperset =
++  preEval =
+     {
+       evalSystem,
+     }:
+-    runCommand "attrpaths-superset.json"
++    runCommand "pre-eval"
+       {
+         src = nixpkgs;
+         # Don't depend on -dev outputs to reduce closure size for CI.
+@@ -73,15 +73,15 @@ let
+         export NIX_STATE_DIR=$(mktemp -d)
+         mkdir $out
+         export GC_INITIAL_HEAP_SIZE=4g
+-        command time -f "Attribute eval done [%MKB max resident, %Es elapsed] %C" \
++        command time -f "Pre-eval done [%MKB max resident, %Es elapsed] %C" \
+           nix-instantiate --eval --strict --json --show-trace \
+-            "$src/ci/eval/attrpaths.nix" \
+-            -A paths \
++            "$src/ci/eval/pre-eval.nix" \
++            -A result \
+             -I "$src" \
+             --argstr extraNixpkgsConfigJson ${lib.escapeShellArg (builtins.toJSON extraNixpkgsConfig)} \
+             --option restrict-eval true \
+             --option allow-import-from-derivation false \
+-            --option eval-system "${evalSystem}" > $out/paths.json
++            --option eval-system "${evalSystem}" > $out/result.json
+       '';
+ 
+   singleSystem =
+@@ -90,8 +90,8 @@ let
+       # Note that this is intentionally not called `system`,
+       # because `--argstr system` would only be passed to the ci/default.nix file!
+       evalSystem ? builtins.currentSystem,
+-      # The path to the `paths.json` file from `attrpathsSuperset`
+-      attrpathFile ? "${attrpathsSuperset { inherit evalSystem; }}/paths.json",
++      # The path to the `result.json` file from `preEval`
++      preEvalFile ? "${preEval { inherit evalSystem; }}/result.json",
+     }:
+     let
+       singleChunk = writeShellScript "single-chunk" ''
+@@ -121,12 +121,12 @@ let
+           --show-trace \
+           --arg chunkSize "$chunkSize" \
+           --arg myChunk "$myChunk" \
+-          --arg attrpathFile "${attrpathFile}" \
++          --arg preEvalFile "${preEvalFile}" \
+           --arg systems "[ \"$system\" ]" \
+           --arg includeBroken ${lib.boolToString includeBroken} \
+           --argstr extraNixpkgsConfigJson ${lib.escapeShellArg (builtins.toJSON extraNixpkgsConfig)} \
+           -I ${nixpkgs} \
+-          -I ${attrpathFile} \
++          -I ${preEvalFile} \
+           > "$outputDir/result/$myChunk" \
+           2> "$outputDir/stderr/$myChunk"
+         exitCode=$?
+@@ -164,7 +164,7 @@ let
+         echo "System: $evalSystem"
+         cores=$NIX_BUILD_CORES
+         echo "Cores: $cores"
+-        attrCount=$(jq length "${attrpathFile}")
++        attrCount=$(jq '.paths | length' "${preEvalFile}")
+         echo "Attribute count: $attrCount"
+         echo "Chunk size: $chunkSize"
+         # Same as `attrCount / chunkSize` but rounded up
+@@ -316,7 +316,7 @@ let
+ in
+ {
+   inherit
+-    attrpathsSuperset
++    preEval
+     singleSystem
+     diff
+     combine
+diff --git a/ci/eval/outpaths.nix b/ci/eval/outpaths.nix
+index 6c29ff403b47..bec41250016c 100755
+--- a/ci/eval/outpaths.nix
++++ b/ci/eval/outpaths.nix
+@@ -6,7 +6,7 @@
+   includeBroken ? true, # set this to false to exclude meta.broken packages from the output
+   path ? ./../..,
+ 
+-  # used by ./attrpaths.nix
++  # used by ./pre-eval.nix
+   attrNamesOnly ? false,
+ 
+   # Set this to `null` to build for builtins.currentSystem only
+diff --git a/ci/eval/pre-eval.nix b/ci/eval/pre-eval.nix
+new file mode 100644
+index 000000000000..2d5a092747ad
+--- /dev/null
++++ b/ci/eval/pre-eval.nix
+@@ -0,0 +1,88 @@
++# This file does a fast pre-evaluation of Nixpkgs to determine:
++# - paths: A *superset* of all attrpaths of derivations which might be part of a release on *any* platform.
++#
++# This expression runs single-threaded under all current Nix
++# implementations, but much faster and with much less memory
++# used than ./outpaths.nix itself.
++#
++# Once you have the list of attrnames you can split it up into
++# $NUM_CORES batches and evaluate the outpaths separately for each
++# batch, in parallel.
++#
++# To dump the result:
++#
++#   nix-instantiate --eval --strict --json ci/eval/pre-eval.nix -A result
++#
++{
++  lib ? import (path + "/lib"),
++  trace ? false,
++  path ? ./../..,
++  extraNixpkgsConfigJson ? "{}",
++}:
++let
++
++  # TODO: Use mapAttrsToListRecursiveCond when this PR lands:
++  # https://github.com/NixOS/nixpkgs/pull/395160
++  justAttrNames =
++    path: value:
++    let
++      result =
++        if path == [ "AAAAAASomeThingsFailToEvaluate" ] || !(lib.isAttrs value) then
++          [ ]
++        else if lib.isDerivation value then
++          [ path ]
++        else
++          lib.pipe value [
++            (lib.mapAttrsToList (
++              name: value:
++              lib.addErrorContext "while evaluating package set attribute path '${
++                lib.showAttrPath (path ++ [ name ])
++              }'" (justAttrNames (path ++ [ name ]) value)
++            ))
++            lib.concatLists
++          ];
++    in
++    lib.traceIf trace "** ${lib.showAttrPath path}" result;
++
++  outpaths = import ./outpaths.nix {
++    inherit path;
++    extraNixpkgsConfig = builtins.fromJSON extraNixpkgsConfigJson;
++    attrNamesOnly = true;
++  };
++
++  paths = [
++    # Some of the following are based on variants, which are disabled with `attrNamesOnly = true`.
++    # Until these have been removed from release.nix / hydra, we manually add them to the list.
++    [
++      "pkgsLLVM"
++      "stdenv"
++    ]
++    [
++      "pkgsArocc"
++      "stdenv"
++    ]
++    [
++      "pkgsZig"
++      "stdenv"
++    ]
++    [
++      "pkgsStatic"
++      "stdenv"
++    ]
++    [
++      "pkgsMusl"
++      "stdenv"
++    ]
++  ]
++  ++ justAttrNames [ ] outpaths;
++
++  names = map lib.showAttrPath paths;
++
++in
++{
++  # TODO: Do we still need these? Probably not
++  inherit paths names;
++  result = {
++    inherit paths;
++  };
++}
