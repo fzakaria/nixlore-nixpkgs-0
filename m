@@ -1,88 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] prowler: new dependencies
-Date: Fri, 26 Jun 2026 01:27:54 +0000
-Message-ID: <535426.c4805624447@nixpkgs.nixlore.dev>
-In-Reply-To: <535426@nixpkgs.nixlore.dev>
-References: <535426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-desktop: 2026.5.0 -> 2026.6.0, migrated to finalAttrs
+Date: Fri, 26 Jun 2026 01:31:38 +0000
+Message-ID: <535399.rc3478667655@nixpkgs.nixlore.dev>
+In-Reply-To: <535399.rc3478587554@nixpkgs.nixlore.dev>
+References: <535399@nixpkgs.nixlore.dev> <535399.rc3478587554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535426#issuecomment-4805624447
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535399#discussion_r3478667655
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> @@ -70,6 +63,7 @@ buildNpmPackage rec {
+>    '';
+>  
+>    nodejs = nodejs_22;
+> +  electron = electron_41;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That is normal and expected. Overriding an input with `overrideAttrs` is atypical. Ask yourself: if electron, why not then add every input to the output attrs? Why does every derivation not do that.
 
-Command: `nixpkgs-review pr 535426`
-Commit: `13efe068ab74ddac97c5e320f82f8fc0a042d995`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 62 packages built:
-
-- python313Packages.alibabacloud-actiontrail20200706
-- python313Packages.alibabacloud-cs20151215
-- python313Packages.alibabacloud-darabonba-array
-- python313Packages.alibabacloud-darabonba-encode-util
-- python313Packages.alibabacloud-darabonba-map
-- python313Packages.alibabacloud-darabonba-signature-util
-- python313Packages.alibabacloud-darabonba-string
-- python313Packages.alibabacloud-darabonba-time
-- python313Packages.alibabacloud-ecs20140526
-- python313Packages.alibabacloud-gateway-oss
-- python313Packages.alibabacloud-gateway-oss-util
-- python313Packages.alibabacloud-gateway-sls
-- python313Packages.alibabacloud-gateway-sls-util
-- python313Packages.alibabacloud-gateway-spi
-- python313Packages.alibabacloud-openapi-util
-- python313Packages.alibabacloud-oss-util
-- python313Packages.alibabacloud-oss20190517
-- python313Packages.alibabacloud-ram20150501
-- python313Packages.alibabacloud-rds20140815
-- python313Packages.alibabacloud-sas20181203
-- python313Packages.alibabacloud-sls20201230
-- python313Packages.alibabacloud-sts20150401
-- python313Packages.alibabacloud-tea-openapi
-- python313Packages.alibabacloud-tea-util
-- python313Packages.alibabacloud-tea-xml
-- python313Packages.alibabacloud-vpc20160428
-- python313Packages.aliyun-log-fastpb
-- python313Packages.darabonba-core
-- python313Packages.linode-api4
-- python313Packages.scaleway
-- python313Packages.scaleway-core
-- python314Packages.alibabacloud-actiontrail20200706
-- python314Packages.alibabacloud-cs20151215
-- python314Packages.alibabacloud-darabonba-array
-- python314Packages.alibabacloud-darabonba-encode-util
-- python314Packages.alibabacloud-darabonba-map
-- python314Packages.alibabacloud-darabonba-signature-util
-- python314Packages.alibabacloud-darabonba-string
-- python314Packages.alibabacloud-darabonba-time
-- python314Packages.alibabacloud-ecs20140526
-- python314Packages.alibabacloud-gateway-oss
-- python314Packages.alibabacloud-gateway-oss-util
-- python314Packages.alibabacloud-gateway-sls
-- python314Packages.alibabacloud-gateway-sls-util
-- python314Packages.alibabacloud-gateway-spi
-- python314Packages.alibabacloud-openapi-util
-- python314Packages.alibabacloud-oss-util
-- python314Packages.alibabacloud-oss20190517
-- python314Packages.alibabacloud-ram20150501
-- python314Packages.alibabacloud-rds20140815
-- python314Packages.alibabacloud-sas20181203
-- python314Packages.alibabacloud-sls20201230
-- python314Packages.alibabacloud-sts20150401
-- python314Packages.alibabacloud-tea-openapi
-- python314Packages.alibabacloud-tea-util
-- python314Packages.alibabacloud-tea-xml
-- python314Packages.alibabacloud-vpc20160428
-- python314Packages.aliyun-log-fastpb
-- python314Packages.darabonba-core
-- python314Packages.linode-api4
-- python314Packages.scaleway
-- python314Packages.scaleway-core
+Yes, using `override`+`overrideAttrs` can be awkward, but it’s less awkward than the confusion of mixing fn params and derivation attrs. IMO, attrs that are not used by the function (in this case `buildNpmPackage`, but usually `stdenv.mkDerivation`) should be avoided to reduce confusion about their purpose; i.e., seeing it there makes me ask: “how does buildNpmPackage use the `electron` attr?” (it doesn’t, ofc). This has precedent in the move to `env` and the use of `passthru` and `meta`. The case where it’s useful to add to `passthru` is if it is expected some consumer would need to refer to it (which is not the case with bitwarden-desktop).
