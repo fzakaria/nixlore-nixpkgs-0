@@ -1,31 +1,19 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/services: add some generalization options
-Date: Fri, 26 Jun 2026 18:29:31 +0000
-Message-ID: <535695.rc3483376705@nixpkgs.nixlore.dev>
-In-Reply-To: <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
-References: <535695@nixpkgs.nixlore.dev> <535695.patch.aae4936e0734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.7.1 -> 1.7.2
+Date: Fri, 26 Jun 2026 18:29:59 +0000
+Message-ID: <535757.r4581836264@nixpkgs.nixlore.dev>
+In-Reply-To: <535757@nixpkgs.nixlore.dev>
+References: <535757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535695#discussion_r3483376705
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535757#pullrequestreview-4581836264
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/services/service.nix b/lib/services/service.nix
-> @@ -49,6 +50,50 @@ in
-> [...]
-> +        Notification protocol you want to use.
-> +      '';
->      };
->    };
-> +
-> +  config.assertions = [
-> +    {
-> +      assetion = (config.process.reloadSignal && config.process.reloadCommand);
+Approved.
 
-```suggestion
-      assertion = (config.process.reloadSignal && config.process.reloadCommand);
-```
+@NixOS/nixpkgs-merge-bot merge
 
-typo missing r
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
