@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.parsedmarc: 10.1.1 -> 10.2.0
-Date: Fri, 26 Jun 2026 03:45:41 +0000
-Message-ID: <535445.merged.1782445541@nixpkgs.nixlore.dev>
-In-Reply-To: <535445@nixpkgs.nixlore.dev>
-References: <535445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hmcl: 3.15.1 -> 3.15.2
+Date: Fri, 26 Jun 2026 03:48:32 +0000
+Message-ID: <535354.merged.1782445712@nixpkgs.nixlore.dev>
+In-Reply-To: <535354@nixpkgs.nixlore.dev>
+References: <535354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535445
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535354
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 931c5169c3d3a00c5a0ea42857c40bf030a44d70.
+Merged into master as d17e5c19df08ebc4dc18fe40c236b7c608077f00.
