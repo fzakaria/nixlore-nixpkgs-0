@@ -1,12 +1,12 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.tree-sitter-grammars: implement checkTreeSitterJson escape hatch
-Date: Fri, 26 Jun 2026 15:19:00 +0000
-Message-ID: <535039.rc3482343499@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 15:20:28 +0000
+Message-ID: <535039.rc3482356121@nixpkgs.nixlore.dev>
 In-Reply-To: <535039.rc3480278562@nixpkgs.nixlore.dev>
 References: <535039@nixpkgs.nixlore.dev> <535039.rc3480278562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039#discussion_r3482343499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535039#discussion_r3482356121
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  disabledTests = lib.optionals (!(grammarDrv.checkTreeSitterJson or true)) [
 
-It looks like the main difference is whether or not it removes the offending JSON file. One is just skipping it during the check phase and one is removing the actual file.
+I think I'm going to pull the bumps into the other PR I have and keep this focused around the test/check since I'm not entirely sure about runtime implications and wanted to just get these bumps across for outdated grammars.
