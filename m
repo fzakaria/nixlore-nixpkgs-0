@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mowerick" <Mowerick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.44 -> 0.6.45
-Date: Fri, 26 Jun 2026 17:31:50 +0000
-Message-ID: <535749.patch.af9bc9491136@nixpkgs.nixlore.dev>
-In-Reply-To: <535749@nixpkgs.nixlore.dev>
-References: <535749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notion-electron: init at 2.2.3
+Date: Fri, 26 Jun 2026 17:32:34 +0000
+Message-ID: <535626.rc3483066222@nixpkgs.nixlore.dev>
+In-Reply-To: <535626.rc3482627066@nixpkgs.nixlore.dev>
+References: <535626@nixpkgs.nixlore.dev> <535626.rc3482627066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535749/commits/af9bc9491136565f6a8c8237eb3ede953b5bcb97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535626#discussion_r3483066222
+X-GitHub-Login: Mowerick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-hack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/no/notion-electron/package.nix b/pkgs/by-name/no/notion-electron/package.nix
 
-diff --git a/pkgs/by-name/ca/cargo-hack/package.nix b/pkgs/by-name/ca/cargo-hack/package.nix
-index ef1c22deebbf..8b820ec01132 100644
---- a/pkgs/by-name/ca/cargo-hack/package.nix
-+++ b/pkgs/by-name/ca/cargo-hack/package.nix
-@@ -7,14 +7,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-hack";
--  version = "0.6.44";
-+  version = "0.6.45";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-f45zkLoj4gZ7U+2B560lLEpYYrGyXjiaMd6XMEzF2NE=";
-+    hash = "sha256-WehLSSE1g6mu8GNJQzyVeu80pqswE+SModgwOAP//bE=";
-   };
- 
--  cargoHash = "sha256-dG5MTWPcBGnOBthF1V8jbcOLXSb/O34N8slpIXR+2c8=";
-+  cargoHash = "sha256-YlM89NaI+9iDb4KiTYAhCJtN3G+j6q44xo79ZcyKr6M=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+@RossSmyth i wrote this myself as i use the same derivation for my nixpkgs overlay for my nixos configuration.
+I added this comment to just mention why i added this flag. Foolish as i am i did not put any more thoughts into it. Of course its breaking thanks for your input. 
+
+I would like to think LLMs do not even make such a mistake....
+
+BR
