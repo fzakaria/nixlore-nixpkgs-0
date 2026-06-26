@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.synchronicity: 0.12.4 -> 0.12.5
-Date: Fri, 26 Jun 2026 07:26:35 +0000
-Message-ID: <535524.patch.19f67254d965@nixpkgs.nixlore.dev>
-In-Reply-To: <535524@nixpkgs.nixlore.dev>
-References: <535524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-cli: 2026.7.16 -> 2026.8.18
+Date: Fri, 26 Jun 2026 07:28:01 +0000
+Message-ID: <535521.c4807302722@nixpkgs.nixlore.dev>
+In-Reply-To: <535521@nixpkgs.nixlore.dev>
+References: <535521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535524/commits/19f67254d96546f1ff9d104844f209a3258b26a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535521#issuecomment-4807302722
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/synchronicity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/synchronicity/default.nix b/pkgs/development/python-modules/synchronicity/default.nix
-index 6285888a6def..6159c5869090 100644
---- a/pkgs/development/python-modules/synchronicity/default.nix
-+++ b/pkgs/development/python-modules/synchronicity/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "synchronicity";
--  version = "0.12.4";
-+  version = "0.12.5";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "modal-labs";
-     repo = "synchronicity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ny2TdzNJYNV02cFQoxY0HlfeQAy3Ewea+NusL6l5tSg=";
-+    hash = "sha256-npn6SX3NV0Vcq305zyi0jEFGpdyoTESpnDTyuf+WKsQ=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535521`
+Commit: `150f52081dfb41993ba8718acaa7d0ada853b26f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devin-cli
