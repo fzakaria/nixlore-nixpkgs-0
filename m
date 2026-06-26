@@ -1,49 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pgmpy: reduce openmp threads during tests
-Date: Fri, 26 Jun 2026 10:24:15 +0000
-Message-ID: <535575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pgmpy: reduce openmp threads during tests
+Date: Fri, 26 Jun 2026 10:24:16 +0000
+Message-ID: <535575.patch.83517f4b0e82@nixpkgs.nixlore.dev>
+In-Reply-To: <535575@nixpkgs.nixlore.dev>
+References: <535575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535575/commits/83517f4b0e82a2468ea3a91c6637f63966d66948
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These cause haywire on hydra, where the tests just grab all the logical cores it can get via openmp parallelization.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These cause haywire on hydra, where the tests just grab all the logical
+cores it can get via openmp parallelization.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535575
-base-commit: e73de5be04e0eff4190a1432b946d469c794e7b4
+ pkgs/development/python-modules/pgmpy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pgmpy/default.nix b/pkgs/development/python-modules/pgmpy/default.nix
+index cd30e613f033..6c7f3c808f9a 100644
+--- a/pkgs/development/python-modules/pgmpy/default.nix
++++ b/pkgs/development/python-modules/pgmpy/default.nix
+@@ -94,6 +94,10 @@ buildPythonPackage (finalAttrs: {
+     writableTmpDirAsHomeHook
+   ];
+ 
++  preCheck = ''
++    export OMP_NUM_THREADS=1
++  '';
++
+   pythonImportsCheck = [ "pgmpy" ];
+ 
+   meta = {
