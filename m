@@ -1,17 +1,28 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ffmpeg_6: drop superfluous patch
-Date: Fri, 26 Jun 2026 11:36:38 +0000
-Message-ID: <535552.c4809228605@nixpkgs.nixlore.dev>
-In-Reply-To: <535552@nixpkgs.nixlore.dev>
-References: <535552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.6.14 -> 3.6.15
+Date: Fri, 26 Jun 2026 11:38:35 +0000
+Message-ID: <535427.c4809240603@nixpkgs.nixlore.dev>
+In-Reply-To: <535427@nixpkgs.nixlore.dev>
+References: <535427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535552#issuecomment-4809228605
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535427#issuecomment-4809240603
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the actual `5.1.4 -> 5.1.10` bump and related security implications not apply here?
+build fails on aarch64-darwin:
+```
+(node:59923) Warning: File descriptor 16 closed but not opened in unmanaged mode
+(Use `node --trace-warnings ...` to show where the warning was created)
+➤ YN0000: └ Completed in 13s 781ms
+➤ YN0000: ┌ Link step
+➤ YN0001: │ Error: While persisting /nix/var/nix/b/0nr3ai0dcdybsvxzdxsbf5jjhc/source/.yarn/cache/tar-npm-7.4.3-1dbbd1ffc3-12a2a4fc6d.zip/node_modules/tar/ -> /nix/var/nix/b/0nr3ai0dc>
+➤ YN0000: └ Completed in 4s 767ms
+➤ YN0000: · Failed with errors in 18s 981ms
+```
 
-What do you mean ? This is from an older PR that prevents the backport of the 5.1.10 bump
+It does not on master.
+Seems like it may be this issue: https://github.com/NixOS/nixpkgs/issues/525627
+I'm looking into a fix
