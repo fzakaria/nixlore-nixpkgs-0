@@ -1,12 +1,12 @@
 From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.grace: init at 0.3.0
-Date: Fri, 26 Jun 2026 10:43:39 +0000
-Message-ID: <535549.rc3480826192@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 10:43:55 +0000
+Message-ID: <535549.rc3480827716@nixpkgs.nixlore.dev>
 In-Reply-To: <535549.patch.26f41474f631@nixpkgs.nixlore.dev>
 References: <535549@nixpkgs.nixlore.dev> <535549.patch.26f41474f631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535549#discussion_r3480826192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535549#discussion_r3480827716
 X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,50 @@
 > [...]
 > +
-> +  checkInputs = [
-> +    core
-> +    ppx_jane
-> +    dedent
-> +  ];
-> +
 > +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "A fancy diagnostics library that allows your compilers to exit with grace";
+> +    homepage = "https://github.com/johnyob/grace";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.otini ];
 
-can be removed
+```suggestion
+    maintainers = with lib.maintainers; [ otini ];
+```
