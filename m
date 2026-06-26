@@ -1,76 +1,17 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocsipersist:_2.0.0_=E2=86=92_2.1.0?=
-Date: Fri, 26 Jun 2026 05:57:17 +0000
-Message-ID: <535494.patch.fa133b4f85ee@nixpkgs.nixlore.dev>
-In-Reply-To: <535494@nixpkgs.nixlore.dev>
-References: <535494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.14.13 -> 1.14.15
+Date: Fri, 26 Jun 2026 05:58:52 +0000
+Message-ID: <535429.r4577013359@nixpkgs.nixlore.dev>
+In-Reply-To: <535429@nixpkgs.nixlore.dev>
+References: <535429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535494/commits/fa133b4f85eede7a4f4ec98eff0aee7081a32108
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535429#pullrequestreview-4577013359
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocsipersist/lib.nix         | 35 +++++++------------
- 1 file changed, 12 insertions(+), 23 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/ocaml-modules/ocsipersist/lib.nix b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
-index 339e1c11d0f6..d498b0e41eb2 100644
---- a/pkgs/development/ocaml-modules/ocsipersist/lib.nix
-+++ b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
-@@ -1,41 +1,30 @@
- {
-   lib,
-   buildDunePackage,
--  applyPatches,
--  fetchpatch,
-   fetchFromGitHub,
-+  js_of_ocaml,
-   lwt_ppx,
-   lwt,
- }:
- 
- buildDunePackage (finalAttrs: {
-   pname = "ocsipersist-lib";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
--  src = applyPatches {
-+  minimalOCamlVersion = "4.13";
- 
--    src = fetchFromGitHub {
--      owner = "ocsigen";
--      repo = "ocsipersist";
--      tag = finalAttrs.version;
--      hash = "sha256-7CKKwJxqxUpCMNs4xGbsMZ6Qud9AnczBStTXS+N21DU=";
--    };
--
--    patches = [
--      # Migrate to logs
--      (fetchpatch {
--        url = "https://github.com/ocsigen/ocsipersist/commit/1fc0088b4dc2226f01863dd25f8ed56528c5543d.patch";
--        hash = "sha256-WR7SW8jAAo47AIQ7UMQNF8FTXgj6FbxIqFjrLhu7wFs=";
--        excludes = [
--          "*.opam"
--          "dune-project"
--        ];
--      })
--    ];
-+  src = fetchFromGitHub {
-+    owner = "ocsigen";
-+    repo = "ocsipersist";
-+    tag = finalAttrs.version;
-+    hash = "sha256-YJzfgeyNXgBXAK607ROUXUmSpMKYx63ofZaBB8dnsq4=";
-   };
- 
-   buildInputs = [ lwt_ppx ];
--  propagatedBuildInputs = [ lwt ];
-+  propagatedBuildInputs = [
-+    js_of_ocaml
-+    lwt
-+  ];
- 
-   meta = {
-     description = "Persistent key/value storage (for Ocsigen) - support library";
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
