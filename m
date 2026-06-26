@@ -1,15 +1,28 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ranger: 1.9.4-unstable-2026-04-26 -> 1.9.4-unstable-2026-07-12
-Date: Wed, 24 Jun 2026 18:19:16 +0000
-Message-ID: <518871.c4792367658@nixpkgs.nixlore.dev>
-In-Reply-To: <518871@nixpkgs.nixlore.dev>
-References: <518871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modular-services: add portable `process.environment`
+Date: Fri, 26 Jun 2026 15:10:22 +0000
+Message-ID: <518860.rc3482289445@nixpkgs.nixlore.dev>
+In-Reply-To: <518860.patch.608690995f21@nixpkgs.nixlore.dev>
+References: <518860@nixpkgs.nixlore.dev> <518860.patch.608690995f21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518871#issuecomment-4792367658
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518860#discussion_r3482289445
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao, you converted this to draft because of the leading 0 in the version number, right? Or was there more going on?
+> diff --git a/lib/services/service.nix b/lib/services/service.nix
+> @@ -49,6 +49,31 @@ in
+> [...]
+>        };
+> +      environment = lib.mkOption {
+> +        type = types.attrsOf (
+> +          types.nullOr (
+> +            types.oneOf [
+> +              types.str
+> +              types.path
+> +              types.package
+
+`coercedTo (either path package) (x: "${x}") str` would be better, because then we can't have different interpretations of e.g. those types. (e.g. `toString` which doesn't carry string context on path values)
+Leaving that open could lead to subtle bugs in other service manager integrations.
