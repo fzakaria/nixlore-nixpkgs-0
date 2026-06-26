@@ -1,63 +1,47 @@
-From: "geoffdavis" <geoffdavis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?cliamp:_build_fails_on_darwin_=E2=80=94_unix_socket_path_exceed?= =?utf-8?q?s_sun=5Fpath_limit_in_test?=
-Date: Fri, 26 Jun 2026 05:57:05 +0000
-Message-ID: <535493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.ocsipersist:_2.0.0_=E2=86=92_2.1.0?=
+Date: Fri, 26 Jun 2026 05:57:16 +0000
+Message-ID: <535494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535493
-X-GitHub-Login: geoffdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535494
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Things done
 
-`cliamp` fails to build on Darwin (reproduced on aarch64-darwin) because a
-test in its check phase cannot bind a unix-domain socket. The socket path,
-rooted in the sandbox build directory via `t.TempDir()`, is **107 bytes** —
-longer than macOS's **104-byte** `sun_path` limit — so `bind()` returns
-`EINVAL`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```
---- FAIL: TestServerMultipleRequestsSameConnection (0.00s)
-    client_test.go:189: NewServer: ipc: listen: listen unix /nix/var/nix/builds/nix-44617-2709901054/TestServerMultipleRequestsSameConnection3822053512/001/cliamp.sock: bind: invalid argument
-FAIL    cliamp/ipc      0.325s
-FAIL
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-On Linux the limit is 108 bytes, so the same path stays just under it — which
-is why Hydra (Linux) builds pass and this only manifests on Darwin. The
-existing `__darwinAllowLocalNetworking = true` does not help, since it only
-affects TCP / `net/http/httptest`, not unix sockets.
-
-### Steps To Reproduce
-
-On a Darwin machine:
-
-```sh
-nix build --impure --expr \
-  'with import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixpkgs-unstable.tar.gz") {}; cliamp'
-```
-
-### Expected behavior
-
-`cliamp` builds on Darwin.
-
-### Additional context
-
-Affects current `cliamp` (1.57.1) and earlier (also reproduced on 1.50.0).
-
-Fix proposed in #535492: skip `TestServerMultipleRequestsSameConnection` on
-Darwin via `checkFlags`. Verified building 1.57.1 on aarch64-darwin with that
-change; the rest of the test suite still runs and passes.
-
-### Notify maintainers
-
-@supermarin
-
-### Metadata
-
-- `nix run nixpkgs#cliamp` on aarch64-darwin (nix-darwin), sandboxed build.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/535493
+GitHub: https://github.com/NixOS/nixpkgs/pull/535494
+base-commit: 335792f6eb1f838996192006edb1e53577e524bc
