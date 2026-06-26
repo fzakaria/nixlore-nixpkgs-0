@@ -1,44 +1,298 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] managarr: 0.7.2 -> 0.7.3
-Date: Fri, 26 Jun 2026 01:03:59 +0000
-Message-ID: <535446.patch.1d470e25375f@nixpkgs.nixlore.dev>
-In-Reply-To: <535446@nixpkgs.nixlore.dev>
-References: <535446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: Enable structuredAttrs
+Date: Fri, 26 Jun 2026 01:04:05 +0000
+Message-ID: <535295.c4805520974@nixpkgs.nixlore.dev>
+In-Reply-To: <535295@nixpkgs.nixlore.dev>
+References: <535295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535446/commits/1d470e25375fd9a66f4a6a5f66ffc9c6d678e2f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535295#issuecomment-4805520974
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/managarr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-index f5af6e545ce2..77788ad68e26 100644
---- a/pkgs/by-name/ma/managarr/package.nix
-+++ b/pkgs/by-name/ma/managarr/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "managarr";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Dark-Alex-17";
-     repo = "managarr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-10wM6OI3XqFQKyspJU6fqnE3GyzxNaquQlPjn3nS774=";
-+    hash = "sha256-NdKtyvWNFBhXb6bxclfa/68/5WqOhlqLnEd0e2LQ10Q=";
-   };
- 
--  cargoHash = "sha256-7myysFoBYTosHPZ3gzSzXhN8+wbHHF/73b6wQqdlKe8=";
-+  cargoHash = "sha256-yecVTD/UC0vNuCRpLBr7GxT3Bs+Zs5oZHNcBa2HQns4=";
- 
-   nativeBuildInputs = [ perl ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535295`
+Commit: `8a6cb8c20dae81e34b1acede080d4614a55816ff`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- fspy
+
+  :fast_forward: 1 package blacklisted:
+
+- appimage-run-tests
+
+  :x: 13 packages failed to build:
+
+- bitscope.chart
+- bitscope.console
+- bitscope.display
+- bitscope.dso
+- bitscope.logic
+- bitscope.meter
+- bitscope.proto
+- bitscope.server
+- celestegame
+- cisco-packet-tracer_9
+- heptabase
+- jai
+- pixinsight
+
+  :white_check_mark: 248 packages built:
+
+- acli
+- aja-desktop-software
+- altair
+- altus
+- android-studio (androidStudioPackages.stable)
+- android-studio-for-platform (androidStudioForPlatformPackages.stable)
+- androidStudioForPlatformPackages.canary
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- ankama-launcher
+- anki-bin
+- antigravity-fhs
+- apidog
+- appimage-run
+- archon-lite
+- arduino
+- arduino-ci
+- arduino-cli
+- arduino-core
+- arduino-ide
+- arma3-unix-launcher
+- artisan
+- artix-games-launcher
+- aws-workspaces
+- badlion-client
+- bazecor
+- beeper
+- betterdiscord-installer
+- beyond-all-reason
+- beyond-identity
+- bigpemu
+- bitcomet
+- bloomrpc
+- bolt-launcher
+- bootstrap-studio
+- bottles
+- bs-manager
+- buckets
+- buttercup-desktop
+- c2000-cgt
+- cables
+- caido-desktop
+- caja-dropbox
+- capacities
+- caprine-bin
+- chatzone-desktop
+- chrysalis
+- clash-nyanpasu
+- clickup
+- clockify
+- cockroachdb
+- code-cursor-fhs
+- codux
+- conda
+- cozy-drive
+- crypto-org-wallet
+- cubelify
+- cura-appimage
+- davinci-resolve
+- davinci-resolve-studio
+- dbgate
+- decent-sampler
+- deskreen
+- dropbox
+- dropbox-cli
+- electron-fiddle
+- electron-mail
+- esphome
+- everdo
+- expressvpn
+- fahclient
+- faugus-launcher
+- fflogs
+- fiddler-everywhere
+- firefly-desktop
+- flexoptix-app
+- fluent-reader
+- framesh
+- freelens-bin
+- ftb-app
+- game-rs
+- gdevelop
+- gearlever
+- golden-cheetah-bin
+- gsender
+- hamrs
+- hamrs-pro
+- hamsket
+- handheld-daemon-ui
+- heroic
+- heroic-unwrapped
+- heynote
+- hifile
+- hoppscotch
+- hover
+- httpie-desktop
+- hydralauncher
+- immersed
+- insomnia
+- insync
+- irccloud
+- itch
+- jan
+- jbrowse
+- jet-pilot
+- jetbrains-toolbox
+- kchat
+- keet
+- kingstvis
+- kirimoto
+- kiro-fhs
+- kmeet
+- kodiPackages.steam-launcher
+- krunker
+- labymod-launcher
+- lbry
+- ldtk
+- ledger-live-desktop
+- left4gore-bin
+- lens
+- lightworks
+- listen1
+- lmath
+- lmstudio
+- losslesscut-bin
+- lunar-client
+- lunatask
+- lutris
+- lutris-free
+- lycheeslicer
+- mathpix-snipping-tool
+- me3
+- mendeley
+- minigalaxy
+- mobilecoin-wallet
+- mochi
+- mockoon
+- molotov
+- motrix
+- mqttx
+- msecli
+- muffon
+- mycrypto
+- nero-umu
+- nordpass
+- nosql-booster
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- nuclear
+- nxwitness-client
+- olympus
+- omnissa-horizon-client
+- onlyoffice-desktopeditors
+- osu-lazer-bin
+- p3x-onenote
+- paperlib
+- parsify
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudio2024
+- pdfstudioviewer
+- pinokio
+- plasticscm-client-complete
+- plasticscm-client-core
+- plasticscm-client-gui
+- platformio (platformio-chrootenv)
+- playonlinux
+- plex
+- plex-desktop
+- plex-htpc
+- plexamp
+- protontricks
+- protonup-qt
+- proxyman
+- pureref
+- qidi-slicer-bin
+- qidi-studio
+- quartus-prime-lite
+- quba
+- quiet
+- railway-wallet
+- rambox
+- raven-reader
+- recaf-launcher
+- redact
+- remnote
+- requestly
+- rimsort
+- saleae-logic-2
+- shticker-book-unwritten
+- sidequest
+- simplex-chat-desktop
+- sleek-todo
+- snipaste
+- sonixd
+- sozi
+- ssb-patchwork
+- starc
+- status-im
+- steam
+- steam-art-manager
+- steam-rom-manager
+- steam-run
+- steam-run-free
+- steam-tui
+- steamcmd
+- stm32cubemx
+- sunsama
+- svp
+- teensyduino
+- tests.buildFHSEnv.liblzma
+- tests.buildFHSEnv.libtinfo
+- timeular
+- todesk
+- todoist-electron
+- trezor-suite
+- trucky
+- tusk
+- tutanota-desktop
+- umu-launcher
+- unigine-superposition
+- unityhub
+- unvanquished
+- upscayl
+- via
+- vial
+- vmware-workstation
+- volanta
+- vscode-fhs
+- vscodium-fhs
+- wechat
+- wechat-uos
+- wootility
+- wowup-cf
+- xivlauncher
+- xlights
+- xnconvert
+- xnviewmp
+- xunlei-uos
+- zecwallet-lite
+- zed-editor-fhs
+- zettlr
+- zoho-mail-desktop
+- zoom-us
