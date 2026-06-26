@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport staging-26.05] python3Packages.asgiref: 3.11.0 -> 3.11.1; migrate to pyproject
-Date: Fri, 26 Jun 2026 18:30:56 +0000
-Message-ID: <535764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.asgiref: migrate to pyproject
+Date: Fri, 26 Jun 2026 18:30:57 +0000
+Message-ID: <535764.patch.a5df227633bc@nixpkgs.nixlore.dev>
+In-Reply-To: <535764@nixpkgs.nixlore.dev>
+References: <535764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535764/commits/a5df227633bc20213f57c38a0a93d779a4d27081
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #527554.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bb8b3495ed290b4845703046d454edd6ee945b3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535764
-base-commit: 3337e16b693bdd583daf319a5762fdb82e29b2db
+ pkgs/development/python-modules/asgiref/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asgiref/default.nix b/pkgs/development/python-modules/asgiref/default.nix
+index 727587c610cd..630a0f9b0d2a 100644
+--- a/pkgs/development/python-modules/asgiref/default.nix
++++ b/pkgs/development/python-modules/asgiref/default.nix
+@@ -5,13 +5,14 @@
+   fetchFromGitHub,
+   pytest-asyncio,
+   pytestCheckHook,
++  setuptools,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   version = "3.11.0";
+   pname = "asgiref";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "django";
+@@ -20,7 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-2ZaUIWGF5cQVNj95b7WiKGsn2wYsoJmJ/CfPhIEZdjc=";
+   };
+ 
+-  propagatedBuildInputs = [ typing-extensions ];
++  build-system = [ setuptools ];
++
++  dependencies = [ typing-extensions ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
