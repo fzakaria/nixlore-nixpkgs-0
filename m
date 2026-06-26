@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] openmpCheckPhaseHook: init
-Date: Fri, 26 Jun 2026 16:22:22 +0000
-Message-ID: <535725.closed.1782490942@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jun 2026 16:22:23 +0000
+Message-ID: <535725.reopened.1782490943@nixpkgs.nixlore.dev>
 In-Reply-To: <535725@nixpkgs.nixlore.dev>
 References: <535725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
