@@ -1,40 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.habluetooth: 6.8.1 -> 6.26.5
-Date: Fri, 26 Jun 2026 23:17:55 +0000
-Message-ID: <535855.patch.2b94a3ae45c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] Merge master into staging-next
+Date: Fri, 26 Jun 2026 23:17:56 +0000
+Message-ID: <535855.patch.2dd874483972@nixpkgs.nixlore.dev>
 In-Reply-To: <535855@nixpkgs.nixlore.dev>
 References: <535855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/2b94a3ae45c30024e962dbb360430298dc578365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855/commits/2dd874483972b6617c64531c4b0ebcd29603afbd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/habluetooth/blob/v6.26.5/CHANGELOG.md
----
- pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 8ede59b6de0d..1bf121660201 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "habluetooth";
--  version = "6.8.1";
-+  version = "6.26.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a6qYBCN4nlJ0KRqGSbE6D5YySrvhi2kqAArMKa5A6sM=";
-+    hash = "sha256-IM3M4fWTdD4wT3UsNiLZq7QX3p9pf+lR3x84vuOICMM=";
-   };
- 
-   build-system = [
+[nixlore: commit 2dd874483972b6617c64531c4b0ebcd29603afbd is a merge and has no patch of its own.]
