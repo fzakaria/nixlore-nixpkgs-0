@@ -1,24 +1,30 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: avoid using singleton lists for licenses
-Date: Fri, 26 Jun 2026 20:00:17 +0000
-Message-ID: <535754.c4813018083@nixpkgs.nixlore.dev>
-In-Reply-To: <535754@nixpkgs.nixlore.dev>
-References: <535754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.7.42 -> 3.9.8
+Date: Fri, 26 Jun 2026 20:00:37 +0000
+Message-ID: <535788.c4813020534@nixpkgs.nixlore.dev>
+In-Reply-To: <535788@nixpkgs.nixlore.dev>
+References: <535788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535754#issuecomment-4813018083
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535788#issuecomment-4813020534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@llakala Some like a nice pr :D 
+@qweered wants to merge this PR.
 
-I did ran a small test script of my own, and found over 1893 affected packages (13188 non-unique attrpaths) that have singleton list for license tho :o
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
 
-- [my collect script :D](https://gist.github.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5#file-coollect-nix)
-- [raw json output](https://gist.githubusercontent.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5/raw/d2b2a49ab03d7d45f224cb59887270c43fec6f7b/raw.json)
-- [grouped by license, sub-grouped by position](https://gist.githubusercontent.com/Sigmanificient/8a1616115b68df26c44e4b4938f19ab5/raw/d2b2a49ab03d7d45f224cb59887270c43fec6f7b/refined.json)
-
-
-Some of them may be generated, but we sadly dont have a way to filter them out (yet? https://github.com/NixOS/nixpkgs/issues/513818 :D)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
