@@ -1,24 +1,77 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.ocsipersist:?= =?utf-8?q?_2.0.0_=E2=86=92_2.1.0?=
-Date: Fri, 26 Jun 2026 16:19:54 +0000
-Message-ID: <535721@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.ocsipersist:_2.0.0_=E2=86=92_2.1.0?=
+Date: Fri, 26 Jun 2026 16:19:55 +0000
+Message-ID: <535721.patch.b4a0f1f20169@nixpkgs.nixlore.dev>
+In-Reply-To: <535721@nixpkgs.nixlore.dev>
+References: <535721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535721/commits/b4a0f1f20169290fba9e62918158358bc6a90158
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535494.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fa133b4f85eede7a4f4ec98eff0aee7081a32108)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535721
-base-commit: ac9e10a38557fd630034643d7b499fd64ffa0ded
+ .../ocaml-modules/ocsipersist/lib.nix         | 35 +++++++------------
+ 1 file changed, 12 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocsipersist/lib.nix b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
+index 339e1c11d0f6..d498b0e41eb2 100644
+--- a/pkgs/development/ocaml-modules/ocsipersist/lib.nix
++++ b/pkgs/development/ocaml-modules/ocsipersist/lib.nix
+@@ -1,41 +1,30 @@
+ {
+   lib,
+   buildDunePackage,
+-  applyPatches,
+-  fetchpatch,
+   fetchFromGitHub,
++  js_of_ocaml,
+   lwt_ppx,
+   lwt,
+ }:
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "ocsipersist-lib";
+-  version = "2.0.0";
++  version = "2.1.0";
+ 
+-  src = applyPatches {
++  minimalOCamlVersion = "4.13";
+ 
+-    src = fetchFromGitHub {
+-      owner = "ocsigen";
+-      repo = "ocsipersist";
+-      tag = finalAttrs.version;
+-      hash = "sha256-7CKKwJxqxUpCMNs4xGbsMZ6Qud9AnczBStTXS+N21DU=";
+-    };
+-
+-    patches = [
+-      # Migrate to logs
+-      (fetchpatch {
+-        url = "https://github.com/ocsigen/ocsipersist/commit/1fc0088b4dc2226f01863dd25f8ed56528c5543d.patch";
+-        hash = "sha256-WR7SW8jAAo47AIQ7UMQNF8FTXgj6FbxIqFjrLhu7wFs=";
+-        excludes = [
+-          "*.opam"
+-          "dune-project"
+-        ];
+-      })
+-    ];
++  src = fetchFromGitHub {
++    owner = "ocsigen";
++    repo = "ocsipersist";
++    tag = finalAttrs.version;
++    hash = "sha256-YJzfgeyNXgBXAK607ROUXUmSpMKYx63ofZaBB8dnsq4=";
+   };
+ 
+   buildInputs = [ lwt_ppx ];
+-  propagatedBuildInputs = [ lwt ];
++  propagatedBuildInputs = [
++    js_of_ocaml
++    lwt
++  ];
+ 
+   meta = {
+     description = "Persistent key/value storage (for Ocsigen) - support library";
