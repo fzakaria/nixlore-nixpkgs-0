@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.automower-ble: 0.2.8 -> 0.2.9
-Date: Fri, 26 Jun 2026 18:25:02 +0000
-Message-ID: <535761.patch.2dc8c49862c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.automower-ble: adjust license
+Date: Fri, 26 Jun 2026 18:25:03 +0000
+Message-ID: <535761.patch.383b0ced6206@nixpkgs.nixlore.dev>
 In-Reply-To: <535761@nixpkgs.nixlore.dev>
 References: <535761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535761/commits/2dc8c49862c4f041dddc0d63c15151c7fe514ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535761/commits/383b0ced6206789063ab2034f19b03b28b09ae66
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/automower-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/automower-ble/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/automower-ble/default.nix b/pkgs/development/python-modules/automower-ble/default.nix
-index 555f64574762..27fd0715d505 100644
+index 27fd0715d505..f8d1609b0bfe 100644
 --- a/pkgs/development/python-modules/automower-ble/default.nix
 +++ b/pkgs/development/python-modules/automower-ble/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "automower-ble";
--  version = "0.2.8";
-+  version = "0.2.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alistair23";
-     repo = "AutoMower-BLE";
-     tag = finalAttrs.version;
--    hash = "sha256-GawjNtk2mEBo9Xe1k1z0tk1RWU0N0JddeC6NZbnLpxc=";
-+    hash = "sha256-3Hiplg4PTu84H890JwTja7wopB7bSYteGXR7RQ/J++0=";
+@@ -35,7 +35,7 @@ buildPythonPackage (finalAttrs: {
+     description = "Module to connect to Husqvarna Automower Connect";
+     homepage = "https://github.com/alistair23/AutoMower-BLE";
+     changelog = "https://github.com/alistair23/AutoMower-BLE/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ fab ];
    };
- 
-   build-system = [ setuptools ];
+ })
