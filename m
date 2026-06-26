@@ -1,47 +1,30 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "faukah" <fau@faukah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coder: add faukah to maintainers; modernize
-Date: Fri, 26 Jun 2026 22:41:36 +0000
-Message-ID: <535843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coder: add faukah to maintainers
+Date: Fri, 26 Jun 2026 22:41:37 +0000
+Message-ID: <535843.patch.9304e80e02bb@nixpkgs.nixlore.dev>
+In-Reply-To: <535843@nixpkgs.nixlore.dev>
+References: <535843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535843/commits/9304e80e02bb576257e188981d5eb677cb206dd5
 X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535843
-base-commit: cdb82e36e0fd73881383a2a4d93cd68148ba31c8
+ pkgs/by-name/co/coder/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/co/coder/package.nix b/pkgs/by-name/co/coder/package.nix
+index ceae273edbdb..78adeb7f8819 100644
+--- a/pkgs/by-name/co/coder/package.nix
++++ b/pkgs/by-name/co/coder/package.nix
+@@ -101,6 +101,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       bpmct
+       developmentcats
++      faukah
+       kylecarbs
+       phorcys420
+     ];
