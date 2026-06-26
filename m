@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cryptography: disable tests failing with overcommit
-Date: Fri, 26 Jun 2026 21:03:35 +0000
-Message-ID: <535423.rc3484122555@nixpkgs.nixlore.dev>
-In-Reply-To: <535423.patch.6cddca7cc4ef@nixpkgs.nixlore.dev>
-References: <535423@nixpkgs.nixlore.dev> <535423.patch.6cddca7cc4ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.44.0 -> 0.44.1
+Date: Fri, 26 Jun 2026 21:03:42 +0000
+Message-ID: <535502.c4813426776@nixpkgs.nixlore.dev>
+In-Reply-To: <535502@nixpkgs.nixlore.dev>
+References: <535502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535423#discussion_r3484122555
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535502#issuecomment-4813426776
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-> @@ -36,6 +37,21 @@ buildPythonPackage rec {
-> [...]
-> +      name = "15097.patch";
-> +      url = "https://github.com/pyca/cryptography/commit/2a3bb695e792ceeb2ee2b09706116343601d232a.patch";
-> +      hash = "sha256-77WvEO/PzL+XrMyqns3nYBKs3j7iciewe7w4lY7DSiw=";
-> +    })
-> +    # Same PR, instead of always disabling this test - probe for enabled overcommit first
-> +    (fetchpatch {
-> +      name = "probe-overcommit.patch";
-> +      url = "https://github.com/pyca/cryptography/commit/459c46badca39ce998fc00da80a848e070acf3c7.patch";
+@tebriel wants to merge this PR.
 
-Please fetch the merged commits only and otherwise vendor the patch please
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
