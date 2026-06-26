@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servarr-ffmpeg: 5.1.4 -> 5.1.10
-Date: Fri, 26 Jun 2026 12:12:28 +0000
-Message-ID: <535419.c4809458908@nixpkgs.nixlore.dev>
-In-Reply-To: <535419@nixpkgs.nixlore.dev>
-References: <535419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] gitlab: 18.11.5 -> 18.11.6
+Date: Fri, 26 Jun 2026 12:13:41 +0000
+Message-ID: <535192.merged.1782476021@nixpkgs.nixlore.dev>
+In-Reply-To: <535192@nixpkgs.nixlore.dev>
+References: <535192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535419#issuecomment-4809458908
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535192
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535617
+Merged into release-25.11 as 962a75962cad227c496ab5eb87d5260983d97281.
