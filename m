@@ -1,17 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/86] Make staging-next from cherry-picked last staging-next-26.05
-Date: Fri, 26 Jun 2026 15:00:53 +0000
-Message-ID: <534248.c4810752732@nixpkgs.nixlore.dev>
-In-Reply-To: <534248@nixpkgs.nixlore.dev>
-References: <534248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
+Date: Fri, 26 Jun 2026 15:18:53 +0000
+Message-ID: <534339.rc3482342545@nixpkgs.nixlore.dev>
+In-Reply-To: <534339.rc3455522525@nixpkgs.nixlore.dev>
+References: <534339@nixpkgs.nixlore.dev> <534339.rc3455522525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534248#issuecomment-4810752732
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#discussion_r3482342545
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- It was useful to reduce the amount of rebuilds.
-- All this gets undone in the following `staging-next` iteration, i.e. `staging` state was unchanged by this.
-- I guess it would be best to finish PR #520553 soon, so that the icu in nodejs doesn't flap back and forth.  (and having it newer on stable than on unstable over longer term would weird in itself)
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -425,6 +425,36 @@ def auto_patchelf_file(logger: Logger, path: Path, runtime_deps: list[Path], app
+>              if "$ORIGIN" in existing_rpath:
+>                  rpath.append(Path(existing_rpath))
+>  
+> +    if relative_rpaths:
+> +        # Determine the store directory to identify which absolute paths can be made relative.
+> +        # Check NIX_STORE environment variable first, then fall back dynamically to libc_lib's grandparent
+
+Removed the fallback.
