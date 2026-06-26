@@ -1,35 +1,172 @@
 From: "Nicholas Sidwell" <nicholas@sidwell.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add euphemism
-Date: Fri, 26 Jun 2026 20:30:56 +0000
-Message-ID: <535802.patch.dfd7419cf6c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nub: init at 0.2.3
+Date: Fri, 26 Jun 2026 20:30:57 +0000
+Message-ID: <535802.patch.82076607835b@nixpkgs.nixlore.dev>
 In-Reply-To: <535802@nixpkgs.nixlore.dev>
 References: <535802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535802/commits/dfd7419cf6c593d877202de10adf49b7ed41cfcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535802/commits/82076607835bc6a5273b05b24e9f1813a022f60c
 X-GitHub-Login: euphemism
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/nu/nub/package.nix | 147 ++++++++++++++++++++++++++++++++
+ 1 file changed, 147 insertions(+)
+ create mode 100644 pkgs/by-name/nu/nub/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index afcc1774d0dd..3d5785271041 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8467,6 +8467,12 @@
-     github = "eum3l";
-     name = "Emil";
-   };
-+  euphemism = {
-+    email = "nixpkgs@sidwell.dev";
-+    github = "euphemism";
-+    githubId = 1179754;
-+    name = "Nicholas Sidwell";
+diff --git a/pkgs/by-name/nu/nub/package.nix b/pkgs/by-name/nu/nub/package.nix
+new file mode 100644
+index 000000000000..66b6dace083a
+--- /dev/null
++++ b/pkgs/by-name/nu/nub/package.nix
+@@ -0,0 +1,147 @@
++{
++  autoPatchelfHook,
++  common-updater-scripts,
++  curl,
++  fetchurl,
++  installShellFiles,
++  jq,
++  lib,
++  makeWrapper,
++  stdenv,
++  stdenvNoCC,
++  writeShellScript,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "nub";
++
++  version = "0.2.3";
++
++  src =
++    finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++
++  sourceRoot = ".";
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ]
++  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  # The prebuilt Linux binary and nub-native.node link glibc (libc, libm, libgcc_s)
++  # and hard-code a /lib64 interpreter — autoPatchelfHook rewrites both for the Nix store.
++  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++    stdenv.cc.libc
++  ];
++
++  dontConfigure = true;
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out"
++    cp -r bin "$out/bin"
++    cp -r runtime "$out/runtime"
++    chmod +x "$out/bin/nub" "$out/bin/nubx"
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    sources = {
++      "x86_64-linux" = fetchurl {
++        url = "https://github.com/nubjs/nub/releases/download/v${finalAttrs.version}/nub-linux-x64.tar.gz";
++        hash = "sha256-QPUUjsQZiKI79tIu1mc6nAq2nAhOrtqiQaw2pZf4g9s=";
++      };
++      "aarch64-linux" = fetchurl {
++        url = "https://github.com/nubjs/nub/releases/download/v${finalAttrs.version}/nub-linux-arm64.tar.gz";
++        hash = "sha256-lEHMcwyw/fWswHYrKW+ZfyWQ4O0acco8qWqSo0p6hVI=";
++      };
++      "x86_64-darwin" = fetchurl {
++        url = "https://github.com/nubjs/nub/releases/download/v${finalAttrs.version}/nub-darwin-x64.tar.gz";
++        hash = "sha256-b4+lsazFqgR9FEfR6T0F1GrNQUbKMyokiSUttSk7MA0=";
++      };
++      "aarch64-darwin" = fetchurl {
++        url = "https://github.com/nubjs/nub/releases/download/v${finalAttrs.version}/nub-darwin-arm64.tar.gz";
++        hash = "sha256-tVDiXNEZ25XJ1W+xTOyXKVbh2DXOoVIoyGJc0TzXf5Q=";
++      };
++    };
++
++    tests = {
++      version = stdenvNoCC.mkDerivation {
++        name = "nub-version-test";
++
++        buildInputs = [ finalAttrs.finalPackage ];
++
++        dontBuild = true;
++
++        dontConfigure = true;
++
++        dontUnpack = true;
++
++        installPhase = ''
++          mkdir -p $out
++
++          if ! nub --version | grep -q v${finalAttrs.version}; then
++            echo "nub --version output incorrect"
++
++            exit 1
++          fi
++
++          if ! nubx --version | grep -q v${finalAttrs.version}; then
++            echo "nubx --version output incorrect"
++
++            exit 1
++          fi
++        '';
++      };
++    };
++
++    updateScript = writeShellScript "update-nub" ''
++      set -o errexit
++
++      export PATH="${
++        lib.makeBinPath [
++          common-updater-scripts
++          curl
++          jq
++        ]
++      }"
++
++      NEW_VERSION=$(
++        curl --silent https://api.github.com/repos/nubjs/nub/releases/latest \
++          | jq -r '.tag_name | ltrimstr("v")'
++      )
++
++      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
++        echo "The new version same as the old version."
++
++        exit 0
++      fi
++
++      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
++        update-source-version "nub" "$NEW_VERSION" \
++          --ignore-same-version \
++          --source-key="sources.$platform"
++      done
++    '';
 +  };
-   eureka-cpu = {
-     email = "github.eureka@gmail.com";
-     github = "eureka-cpu";
++
++  meta = {
++    description = "Fast TypeScript-first runtime and pnpm-compatible package manager for Node";
++    homepage = "https://nubjs.com";
++    downloadPage = "https://github.com/nubjs/nub/releases";
++    license = lib.licenses.mit;
++    mainProgram = "nub";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = builtins.attrNames finalAttrs.passthru.sources;
++    maintainers = with lib.maintainers; [ euphemism ];
++  };
++})
