@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.transformer-engine: 2.16 -> 2.16.1
+Subject: [PATCH 0/1] [Backport release-26.05] temporal_capi: 0.2.3 -> 0.2.4
 Date: Fri, 26 Jun 2026 13:25:17 +0000
-Message-ID: <535657.patch.557e029ef3a8@nixpkgs.nixlore.dev>
-In-Reply-To: <535657@nixpkgs.nixlore.dev>
-References: <535657@nixpkgs.nixlore.dev>
+Message-ID: <535658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535657/commits/557e029ef3a83fcd7aca44ba035fb2bc72252a83
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/TransformerEngine/compare/v2.16...v2.16.1
+Bot-based backport to `release-26.05`, triggered by a label in #535572.
 
-Changelog: https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.16.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../development/python-modules/transformer-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
-index 6a656dd359d8..db8647113d7e 100644
---- a/pkgs/development/python-modules/transformer-engine/default.nix
-+++ b/pkgs/development/python-modules/transformer-engine/default.nix
-@@ -80,7 +80,7 @@ let
- in
- buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
-   pname = "transformer-engine";
--  version = "2.16";
-+  version = "2.16.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -90,7 +90,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-     # Their CMakeLists.txt does not easily let us inject dependencies
-     fetchSubmodules = true;
--    hash = "sha256-PUs/qIdF894232GmdjLsDD2rzU5NPTt/u20v93yZTog=";
-+    hash = "sha256-jYQZwgBedpCALhXYw2qH7PwIoSz6ttUje78xjdF+CYc=";
-   };
- 
-   patches = optionals cudaSupport [
+GitHub: https://github.com/NixOS/nixpkgs/pull/535658
+base-commit: 75978a7fdee4de815b9402143786fd520e0f9fc5
