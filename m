@@ -1,32 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Revert "gccNGPackages_15: 15.2.0 -> 15.3.0"
-Date: Fri, 26 Jun 2026 09:14:49 +0000
-Message-ID: <535556.patch.37be0a2dedac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Revert "gcc: fix download issue for new release"
+Date: Fri, 26 Jun 2026 09:14:50 +0000
+Message-ID: <535556.patch.035141be98cd@nixpkgs.nixlore.dev>
 In-Reply-To: <535556@nixpkgs.nixlore.dev>
 References: <535556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535556/commits/37be0a2dedace2a185db8ae448dd848aedbfadde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535556/commits/035141be98cd7f4d904535ce60ffcbeb360ccf32
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a960983be330dfaff54f72c4fd50b1b47eafbcec.
+This reverts commit a237f34fe760618b117993a49018e4199ae66880.
 ---
- pkgs/development/compilers/gcc/ng/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/fetchurl/mirrors.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/ng/default.nix b/pkgs/development/compilers/gcc/ng/default.nix
-index 4eb9ca23b9b5..c849367aa1fc 100644
---- a/pkgs/development/compilers/gcc/ng/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/default.nix
-@@ -14,7 +14,7 @@
- }@packageSetArgs:
- let
-   versions = {
--    "15.3.0".officialRelease.sha256 = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
-+    "15.2.0".officialRelease.sha256 = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
-   }
-   // gccVersions;
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index cf30c54fe8c3..5d7ebc7cd87b 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -54,8 +54,6 @@
  
+   # GCC
+   gcc = [
+-    "https://gcc.gnu.org/pub/gcc/"
+-    "https://sourceware.org/pub/gcc/"
+     "https://mirror.koddos.net/gcc/"
+     "https://bigsearcher.com/mirrors/gcc/"
+     "ftp://ftp.nluug.nl/mirror/languages/gcc/"
