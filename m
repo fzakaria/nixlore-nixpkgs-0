@@ -1,28 +1,30 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.6.14 -> 3.6.15
-Date: Fri, 26 Jun 2026 11:38:35 +0000
-Message-ID: <535427.c4809240603@nixpkgs.nixlore.dev>
-In-Reply-To: <535427@nixpkgs.nixlore.dev>
-References: <535427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciimol: 1.2.5 -> 1.2.7
+Date: Fri, 26 Jun 2026 11:42:08 +0000
+Message-ID: <535484.c4809261819@nixpkgs.nixlore.dev>
+In-Reply-To: <535484@nixpkgs.nixlore.dev>
+References: <535484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535427#issuecomment-4809240603
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535484#issuecomment-4809261819
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fails on aarch64-darwin:
-```
-(node:59923) Warning: File descriptor 16 closed but not opened in unmanaged mode
-(Use `node --trace-warnings ...` to show where the warning was created)
-➤ YN0000: └ Completed in 13s 781ms
-➤ YN0000: ┌ Link step
-➤ YN0001: │ Error: While persisting /nix/var/nix/b/0nr3ai0dcdybsvxzdxsbf5jjhc/source/.yarn/cache/tar-npm-7.4.3-1dbbd1ffc3-12a2a4fc6d.zip/node_modules/tar/ -> /nix/var/nix/b/0nr3ai0dc>
-➤ YN0000: └ Completed in 4s 767ms
-➤ YN0000: · Failed with errors in 18s 981ms
-```
+@tomasriveral wants to merge this PR.
 
-It does not on master.
-Seems like it may be this issue: https://github.com/NixOS/nixpkgs/issues/525627
-I'm looking into a fix
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tomasriveral is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tomasriveral is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
