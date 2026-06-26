@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Fri, 26 Jun 2026 11:15:06 +0000
-Message-ID: <535319.c4809051308@nixpkgs.nixlore.dev>
-In-Reply-To: <535319@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: add dotlambda to maintainers
+Date: Fri, 26 Jun 2026 11:18:46 +0000
+Message-ID: <535416.r4579038302@nixpkgs.nixlore.dev>
+In-Reply-To: <535416@nixpkgs.nixlore.dev>
+References: <535416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-4809051308
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535416#pullrequestreview-4579038302
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7137
+❤️
+
+Reviewed-by: justinas <justinas@users.noreply.github.com>
