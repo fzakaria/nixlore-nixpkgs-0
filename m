@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
-Date: Fri, 26 Jun 2026 15:49:06 +0000
-Message-ID: <535046.c4811147080@nixpkgs.nixlore.dev>
-In-Reply-To: <535046@nixpkgs.nixlore.dev>
-References: <535046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] tree-sitter-grammars: misc updates / repo migrations
+Date: Fri, 26 Jun 2026 15:55:20 +0000
+Message-ID: <535038.merged.1782489320@nixpkgs.nixlore.dev>
+In-Reply-To: <535038@nixpkgs.nixlore.dev>
+References: <535038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#issuecomment-4811147080
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535038
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The broken test is somewhere in `test/torchaudio_unittest/models`. I'll update this once I have it narrowed down.
-
-UPDATE 1: Just running `test/torchaudio_unittest/models/models_test.py` and none of the subtests causes the build to hang after reporting test results on Darwin.
-
-UPDATE 2: Problem test found and disabled, see suggested changes.
+Merged into master as 120f498f12a6f29a6e91c1781fa92f5de991cdea.
