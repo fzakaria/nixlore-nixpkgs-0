@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.45.1 -> 1.46.0
-Date: Sat, 27 Jun 2026 10:12:29 +0000
-Message-ID: <535666.merged.1782555149@nixpkgs.nixlore.dev>
-In-Reply-To: <535666@nixpkgs.nixlore.dev>
-References: <535666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
+Date: Sat, 27 Jun 2026 10:23:57 +0000
+Message-ID: <535825.c4816730540@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535666
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4816730540
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 666b22454c7e2a76aa837d613ebbd646c3c54686.
+Actually in `unstable`, I would ideally force `linuxManualConfig` users to specify a `features` argument in order to make the mandatory nature of specifying `features` more explicit:
+
+`feature ? {},` would become `features,` in `build.nix`.
