@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260618031303 -> 20260627053650
-Date: Sat, 27 Jun 2026 17:12:02 +0000
-Message-ID: <536007.merged.1782580322@nixpkgs.nixlore.dev>
-In-Reply-To: <536007@nixpkgs.nixlore.dev>
-References: <536007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pystiebeleltron: 0.3.0 -> 0.3.2
+Date: Sat, 27 Jun 2026 17:20:54 +0000
+Message-ID: <535970.r4585793999@nixpkgs.nixlore.dev>
+In-Reply-To: <535970@nixpkgs.nixlore.dev>
+References: <535970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536007
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535970#pullrequestreview-4585793999
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ba779a4c4ff298f3a4a874ce16bf6a420169b69.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
