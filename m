@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] proton-ge-bin: GE-Proton10-34 -> GE-Proton11-1
-Date: Sat, 27 Jun 2026 01:49:27 +0000
-Message-ID: <535768.merged.1782524967@nixpkgs.nixlore.dev>
-In-Reply-To: <535768@nixpkgs.nixlore.dev>
-References: <535768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] teleport_17: 17.7.24 -> 17.7.25; teleport_18: 18.8.3 -> 18.9.1
+Date: Sat, 27 Jun 2026 02:18:37 +0000
+Message-ID: <535834.r4583738760@nixpkgs.nixlore.dev>
+In-Reply-To: <535834@nixpkgs.nixlore.dev>
+References: <535834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535768
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535834#pullrequestreview-4583738760
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 09b5d448f9b65caf7747b4660f7ef23c1cdc70ca.
+Approved.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
