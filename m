@@ -1,25 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pnpm_10: 10.34.0 -> 10.34.4
-Date: Sat, 27 Jun 2026 10:34:36 +0000
-Message-ID: <525381.rc3485849560@nixpkgs.nixlore.dev>
-In-Reply-To: <525381.rc3485058440@nixpkgs.nixlore.dev>
-References: <525381@nixpkgs.nixlore.dev> <525381.rc3485058440@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 15:02:14 +0000
+Message-ID: <525381.merged.1782572534@nixpkgs.nixlore.dev>
+In-Reply-To: <525381@nixpkgs.nixlore.dev>
+References: <525381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525381#discussion_r3485849560
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525381
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-> @@ -21,10 +21,16 @@ let
->        version = "10.29.2";
->        hash = "sha256-hAL2daH0zJ1PJ7v6s1wtSi4dfrATHfA9rQlhnoZnTQw=";
->      };
-> -    "10" = {
-> +    # 10.34.1 made a breaking change that causes
-> +    # ERR_PNPM_MISSING_TARBALL_INTEGRITY error for some packages.
-> +    "10_34_0" = {
-
-`n8n` and `session-desktop` now work with `pnpm_10`, `vue-language-server` and `sharkey` still fails due to `ERR_PNPM_MISSING_TARBALL_INTEGRITY`.
+Merged into master as 2916cac9ca35ad938e545d1e1c99ffff98e38df8.
