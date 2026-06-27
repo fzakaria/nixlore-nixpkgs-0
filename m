@@ -1,12 +1,12 @@
 From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.types-lxml: 2026.01.01 -> 2026.02.16, add dependency
-Date: Sat, 27 Jun 2026 13:41:12 +0000
-Message-ID: <507572.rc3486114486@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 21:41:02 +0000
+Message-ID: <507572.rc3486832191@nixpkgs.nixlore.dev>
 In-Reply-To: <507572.rc3445079377@nixpkgs.nixlore.dev>
 References: <507572@nixpkgs.nixlore.dev> <507572.rc3445079377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#discussion_r3486114486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#discussion_r3486832191
 X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchPypi {
 
-Apparently this "fix" got lost, let me actually fix it this time.
+Done.
