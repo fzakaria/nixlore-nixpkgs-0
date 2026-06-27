@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cssbeautifier: 1.15.4 -> 2.0.1
-Date: Sat, 27 Jun 2026 03:28:52 +0000
-Message-ID: <535895.patch.357a443f0930@nixpkgs.nixlore.dev>
-In-Reply-To: <535895@nixpkgs.nixlore.dev>
-References: <535895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10_29_2: mark insecure
+Date: Sat, 27 Jun 2026 03:31:00 +0000
+Message-ID: <535889.r4583945704@nixpkgs.nixlore.dev>
+In-Reply-To: <535889@nixpkgs.nixlore.dev>
+References: <535889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535895/commits/357a443f0930174ff669723133c93a62908b2853
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889#pullrequestreview-4583945704
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cssbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cssbeautifier/default.nix b/pkgs/development/python-modules/cssbeautifier/default.nix
-index b3c2267f95aa..dd420b6103bd 100644
---- a/pkgs/development/python-modules/cssbeautifier/default.nix
-+++ b/pkgs/development/python-modules/cssbeautifier/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "cssbeautifier";
--  version = "1.15.4";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-m7CNw/ZMEBoBZ38Sis8BkFkUz0Brr4dDTc3gW3TArPU=";
-+    hash = "sha256-9hAsBYnIW+PBoBbO527jZh7kvV2ojUil+HCL+vZjriY=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Changes LGTM
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
