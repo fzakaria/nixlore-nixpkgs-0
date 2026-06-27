@@ -1,50 +1,44 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dixous-cli: upgrade wasm to 126
-Date: Sat, 27 Jun 2026 08:07:10 +0000
-Message-ID: <535935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasm-bindgen-cli_0_2_126: init
+Date: Sat, 27 Jun 2026 08:07:11 +0000
+Message-ID: <535935.patch.abd6081647d0@nixpkgs.nixlore.dev>
+In-Reply-To: <535935@nixpkgs.nixlore.dev>
+References: <535935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535935/commits/abd6081647d0c35ab434647b35185b980169a9a5
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the Dioxus CLI issue when running in projects not being compatible with the wasm version.
-Ref: https://github.com/NixOS/nixpkgs/pull/517838#issuecomment-4815994367 comment.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535935
-base-commit: fd6ed41c537f8666ed7c933553e00c53988be412
+ .../wa/wasm-bindgen-cli_0_2_126/package.nix   | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+
+diff --git a/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+new file mode 100644
+index 000000000000..f4cb05a610d2
+--- /dev/null
++++ b/pkgs/by-name/wa/wasm-bindgen-cli_0_2_126/package.nix
+@@ -0,0 +1,19 @@
++{
++  buildWasmBindgenCli,
++  fetchCrate,
++  rustPlatform,
++}:
++
++buildWasmBindgenCli rec {
++  src = fetchCrate {
++    pname = "wasm-bindgen-cli";
++    version = "0.2.126";
++    hash = "sha256-H6Is3fiZVxZCfOMWK5dWMSrtn50VGv0sfdnsT+cTtyk=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src;
++    inherit (src) pname version;
++    hash = "sha256-VucqkXbCi4qtQzY/HrXiDnbSURsagPsdNVMn1Tw3UiY=";
++  };
++}
