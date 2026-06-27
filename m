@@ -1,19 +1,15 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.42.2 -> 1.42.3
-Date: Sat, 27 Jun 2026 05:51:50 +0000
-Message-ID: <535872.r4584313657@nixpkgs.nixlore.dev>
-In-Reply-To: <535872@nixpkgs.nixlore.dev>
-References: <535872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] calibre: 9.9.0 -> 9.10.0
+Date: Sat, 27 Jun 2026 05:52:51 +0000
+Message-ID: <535897.c4815463043@nixpkgs.nixlore.dev>
+In-Reply-To: <535897@nixpkgs.nixlore.dev>
+References: <535897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535872#pullrequestreview-4584313657
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535897#issuecomment-4815463043
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
