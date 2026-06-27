@@ -1,96 +1,77 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add Festival support with modules programs and service
-Date: Sat, 27 Jun 2026 20:34:47 +0000
-Message-ID: <536089.c4821417277@nixpkgs.nixlore.dev>
-In-Reply-To: <536089@nixpkgs.nixlore.dev>
-References: <536089@nixpkgs.nixlore.dev>
+Subject: discord: missing icon
+Date: Sat, 27 Jun 2026 20:38:43 +0000
+Message-ID: <536113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536089#issuecomment-4821417277
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536113
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Stable (26.05)
 
-Command: `nixpkgs-review pr 536089`
-Commit: `22d5e8bf099e994e3145ae1e4ccec9ebc9fdde33`
+### Describe the bug
+
+By installing Discord, the icon is not set correctly:
+
+https://github.com/user-attachments/assets/d6d84bb1-c8fa-40ef-af89-7e2ffd5d84c4
+
+### Steps to reproduce
+
+Just install Discord and find it in the menu to see that no icon is associated to its .desktop file.
+
+### Expected behaviour
+
+Icon shown.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/1e81df36-3f1b-4486-8ef8-519e6868a9c6
+
+https://github.com/user-attachments/assets/ddc40591-f01e-4cb2-a5c4-e84e4ad3513d
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.36, Athena OS Nix, 26.11 (Zokor), 26.11pre1022855.e73de5be04e0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/fhzxfsn1qknfgp5kkx8d46cmc042gfj2-nixos/nixos`
+
+### Notify maintainers
+
+@Artturin @FlameFlag @Infinidoge @jopejoe1 @Scrumplex
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 65 packages built:
-
-- festival
-- festival-czech
-- festivalVoices.cmu_indic_ben_rm_cg
-- festivalVoices.cmu_indic_guj_ad_cg
-- festivalVoices.cmu_indic_guj_dp_cg
-- festivalVoices.cmu_indic_guj_kt_cg
-- festivalVoices.cmu_indic_hin_ab_cg
-- festivalVoices.cmu_indic_kan_plv_cg
-- festivalVoices.cmu_indic_mar_aup_cg
-- festivalVoices.cmu_indic_mar_slp_cg
-- festivalVoices.cmu_indic_pan_amp_cg
-- festivalVoices.cmu_indic_tam_sdr_cg
-- festivalVoices.cmu_indic_tel_kpn_cg
-- festivalVoices.cmu_indic_tel_sk_cg
-- festivalVoices.cmu_indic_tel_ss_cg
-- festivalVoices.cmu_us_aew_cg
-- festivalVoices.cmu_us_ahw_cg
-- festivalVoices.cmu_us_aup_cg
-- festivalVoices.cmu_us_awb_cg
-- festivalVoices.cmu_us_axb_cg
-- festivalVoices.cmu_us_bdl_cg
-- festivalVoices.cmu_us_clb_cg
-- festivalVoices.cmu_us_eey_cg
-- festivalVoices.cmu_us_fem_cg
-- festivalVoices.cmu_us_gka_cg
-- festivalVoices.cmu_us_jmk_cg
-- festivalVoices.cmu_us_ksp_cg
-- festivalVoices.cmu_us_ljm_cg
-- festivalVoices.cmu_us_lnh_cg
-- festivalVoices.cmu_us_rms_cg
-- festivalVoices.cmu_us_rxr_cg
-- festivalVoices.cmu_us_slp_cg
-- festivalVoices.cmu_us_slt_cg
-- festivalVoices.czech_mbrola_cz2
-- festivalVoices.en1_mbrola
-- festivalVoices.kal_diphone
-- festivalVoices.rab_diphone
-- festivalVoices.upc_ca_bet_clunits
-- festivalVoices.upc_ca_bet_hts
-- festivalVoices.upc_ca_eli_clunits
-- festivalVoices.upc_ca_eli_hts
-- festivalVoices.upc_ca_eva_clunits
-- festivalVoices.upc_ca_eva_hts
-- festivalVoices.upc_ca_jan_clunits
-- festivalVoices.upc_ca_jan_hts
-- festivalVoices.upc_ca_mar_clunits
-- festivalVoices.upc_ca_mar_hts
-- festivalVoices.upc_ca_ona_clunits
-- festivalVoices.upc_ca_ona_hts
-- festivalVoices.upc_ca_pau_clunits
-- festivalVoices.upc_ca_pau_hts
-- festivalVoices.upc_ca_pep_clunits
-- festivalVoices.upc_ca_pep_hts
-- festivalVoices.upc_ca_pol_clunits
-- festivalVoices.upc_ca_pol_hts
-- festivalVoices.upc_ca_teo_clunits
-- festivalVoices.upc_ca_teo_hts
-- festivalVoices.upc_ca_uri_clunits
-- festivalVoices.upc_ca_uri_hts
-- festivalVoices.us1_mbrola
-- festivalVoices.us2_mbrola
-- festivalVoices.us3_mbrola
-- nixpkgs-manual
-- speech-tools
-- upc_ca_base
+GitHub: https://github.com/NixOS/nixpkgs/issues/536113
