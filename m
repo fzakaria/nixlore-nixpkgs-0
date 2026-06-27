@@ -1,15 +1,27 @@
-From: "vmfunc" <vmfunc@users.noreply.github.com>
+From: "findus" <findus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-06-11 -> 0-unstable-2026-06-23
-Date: Sat, 27 Jun 2026 06:36:28 +0000
-Message-ID: <534825.c4815672589@nixpkgs.nixlore.dev>
-In-Reply-To: <534825@nixpkgs.nixlore.dev>
-References: <534825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oven-media-engine: 0.17.1-> 0.20.5
+Date: Sat, 27 Jun 2026 06:47:23 +0000
+Message-ID: <534977.rc3485488990@nixpkgs.nixlore.dev>
+In-Reply-To: <534977.rc3483540464@nixpkgs.nixlore.dev>
+References: <534977@nixpkgs.nixlore.dev> <534977.rc3483540464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534825#issuecomment-4815672589
-X-GitHub-Login: vmfunc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534977#discussion_r3485488990
+X-GitHub-Login: findus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ov/oven-media-engine/ffmpeg-ome-minimal.nix b/pkgs/by-name/ov/oven-media-engine/ffmpeg-ome-minimal.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    description = "Minimal FFmpeg build for OvenMediaEngine, replicating its upstream InstallPrerequisites.cmake configuration";
+> +    homepage = "https://ffmpeg.org";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = lib.platforms.linux;
+> +  };
+
+yes sorry, for some reason I thought it would be in scope of the package.nix maintainer list.
