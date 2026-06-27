@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_18/34]_[Backport_staging-nixos-26.05]_nixos/tests:_Load_?= =?utf-8?q?root_profile_in_nspa=E2=80=A6?=
+Subject: [PATCH 10/10] Merge release-25.11 into staging-nixos-25.11
 Date: Sat, 27 Jun 2026 10:42:30 +0000
-Message-ID: <535987.patch.33cf3d011f68@nixpkgs.nixlore.dev>
-In-Reply-To: <535987@nixpkgs.nixlore.dev>
-References: <535987@nixpkgs.nixlore.dev>
+Message-ID: <535988.patch.4e46b9d3b1c5@nixpkgs.nixlore.dev>
+In-Reply-To: <535988@nixpkgs.nixlore.dev>
+References: <535988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/33cf3d011f68b8a74f3debe9fd65ad87e5a0c05d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535988/commits/4e46b9d3b1c5d7e78a8afb4b8b48468a71870e52
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 33cf3d011f68b8a74f3debe9fd65ad87e5a0c05d is a merge and has no patch of its own.]
+[nixlore: commit 4e46b9d3b1c5d7e78a8afb4b8b48468a71870e52 is a merge and has no patch of its own.]
