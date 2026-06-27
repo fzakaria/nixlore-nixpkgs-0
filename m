@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.data-grand-lyon-ha: 0.8.0 -> 0.9.0
-Date: Sat, 27 Jun 2026 19:48:04 +0000
-Message-ID: <536040.r4586089228@nixpkgs.nixlore.dev>
-In-Reply-To: <536040@nixpkgs.nixlore.dev>
-References: <536040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: respect cudaCapabilities
+Date: Sat, 27 Jun 2026 20:38:17 +0000
+Message-ID: <535873.r4586190381@nixpkgs.nixlore.dev>
+In-Reply-To: <535873@nixpkgs.nixlore.dev>
+References: <535873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536040#pullrequestreview-4586089228
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535873#pullrequestreview-4586190381
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
