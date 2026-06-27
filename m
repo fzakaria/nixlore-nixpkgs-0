@@ -1,59 +1,52 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktailctl: 0.21.5 -> 0.22.0
-Date: Sat, 27 Jun 2026 13:14:50 +0000
-Message-ID: <536037.patch.a0389e0e8c11@nixpkgs.nixlore.dev>
-In-Reply-To: <536037@nixpkgs.nixlore.dev>
-References: <536037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dixous-cli: upgrade wasm to 126
+Date: Sat, 27 Jun 2026 13:18:56 +0000
+Message-ID: <535935.c4817808703@nixpkgs.nixlore.dev>
+In-Reply-To: <535935@nixpkgs.nixlore.dev>
+References: <535935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536037/commits/a0389e0e8c113d79e94954dbe9b682a9913c518b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535935#issuecomment-4817808703
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/f-koehler/KTailctl/compare/v0.21.5...v0.22.0
-Changelog: https://github.com/f-koehler/KTailctl/releases/tag/v0.22.0
----
- pkgs/by-name/kt/ktailctl/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kt/ktailctl/package.nix b/pkgs/by-name/kt/ktailctl/package.nix
-index 883b2c93e090..739c374a00b4 100644
---- a/pkgs/by-name/kt/ktailctl/package.nix
-+++ b/pkgs/by-name/kt/ktailctl/package.nix
-@@ -11,21 +11,21 @@
- }:
- 
- let
--  version = "0.21.5";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "f-koehler";
-     repo = "KTailctl";
-     rev = "v${version}";
--    hash = "sha256-DqPerb8NcNynMMmoG8Ld0ZEyhrNg2q17TaErAbXIHC0=";
-+    hash = "sha256-20hR/N3m1BsbMGiaWVV/SH/OHgfk7ZC1+WWhYqQpIls=";
-   };
- 
-   goDeps =
-     (buildGoModule {
-       pname = "ktailctl-go-wrapper";
-       inherit src version;
--      modRoot = "src/wrapper";
--      vendorHash = "sha256-jA1yortzyaBOP9GenmARhBBNDdpkGo9DNz0CXlh3BIU=";
-+      modRoot = "src/tailscale/wrapper";
-+      vendorHash = "sha256-h2gf9igVOguNRroGK6qvinUlEkpeZ2YJTtKArvlMj88=";
-     }).goModules;
- in
- stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ stdenv.mkDerivation {
-   inherit version src;
- 
-   postPatch = ''
--    cp -r --reflink=auto ${goDeps} src/wrapper/vendor
-+    cp -r --reflink=auto ${goDeps} src/tailscale/wrapper/vendor
-   '';
- 
-   # needed for go build to work
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 535935`
+Commit: [`71101bbb822041df2f053eeabb9e2d5b76f834f7`](https://github.com/NixOS/nixpkgs/commit/71101bbb822041df2f053eeabb9e2d5b76f834f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/71101bbb822041df2f053eeabb9e2d5b76f834f7..pull/535935/head))
+Merge: [`895fb3e0b348a0914b2c95b9f96e60036b389ca0`](https://github.com/NixOS/nixpkgs/commit/895fb3e0b348a0914b2c95b9f96e60036b389ca0)
+
+Triggered by @CathalMullan (37139470)
+Logs: https://github.com/CathalMullan/nixpkgs-review-gha/actions/runs/28289650109/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- dioxus-cli
+- wasm-bindgen-cli_0_2_126
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- dioxus-cli
+- wasm-bindgen-cli_0_2_126
+
+---
+### `x86_64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- dioxus-cli
+- wasm-bindgen-cli_0_2_126
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- dioxus-cli
+- wasm-bindgen-cli_0_2_126
