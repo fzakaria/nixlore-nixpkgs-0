@@ -1,66 +1,118 @@
-From: "Mathtician" <mathtician@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: recreate module symlinks on every launch
-Date: Sat, 27 Jun 2026 00:29:14 +0000
-Message-ID: <535867.patch.ccfb602b885b@nixpkgs.nixlore.dev>
-In-Reply-To: <535867@nixpkgs.nixlore.dev>
-References: <535867@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.afdko
+Date: Sat, 27 Jun 2026 00:29:32 +0000
+Message-ID: <535868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535867/commits/ccfb602b885b3c752f81338dcabeae0e2eece464
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535868
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of commit b49b623a ("discord: use distro layout for stable on Linux", PR #515876),
-Discord's launch script runs a `discord-stage-modules` script defined in `linux.nix`,
-which creates symlinks from `~/.config/discord/<version>/modules/<module_name>`
-to the corresponding Nix store paths so Discord can find them.
-It checks whether this has already been done by looking for `installed.json` in the same dir,
-which it also creates, and skips link creation if so.
-However, since the dir is indexed by Discord version number,
-the links are not refreshed when opening a new build of Discord with the same version number as an older build.
-If the old build is then GC'd, the links break and Discord fails to start
-with an error such as `Cannot find module 'discord_desktop_core'`.
-Deleting the module folder entirely allows for it to be recreated and for Discord to start without issue.
-This problem and solution are attested on the wiki, albeit with less explanation:
-https://wiki.nixos.org/wiki/Discord#Crash_on_start-up.
-The package fix is to delete and recreate the `modules` folder on each launch,
-as it is small and does not contain any data meant to persist between launches:
-it has only the module links, `installed.json`, and a `pending/` download directory
-recreated by Discord's updater on startup.
-The fix ensures that the links always point to the Nix store of the build of Discord being run,
-so they will not be broken by GC.
+### Nixpkgs version
 
-Assisted-by: Claude Fable 5 in Claude Code
-(cherry picked from commit 8f5437cf20d11ed4da6d78e140c4ef303eadcc7e)
+- Unstable (26.11)
+
+### Steps to reproduce
+
+-
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/333060708
+
+### Relevant log output
+
+```console
+FAILED tests/addfeatures_test.py::test_feature_file[spec6h_ii] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec6h_iii_1] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec6h_iii_3d] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec8a] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec8b] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec8c] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec8d] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9a] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9b] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9c1] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9c2] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9c3] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9d] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9e] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9f] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec9g] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[spec10] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug453] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug457] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug463] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug501] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug502] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug504] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug505] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug506] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug509] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug512] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug514] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug568] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[bug633] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[name] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[size] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[size2] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[multiple_feature_blocks] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[omitted_GlyphClassDef] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_SinglePos_horizontal] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_SinglePos_vertical] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_PairPos_horizontal] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_PairPos_vertical] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_ChainSinglePos_horizontal] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[ZeroValue_ChainSinglePos_vertical] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[MultipleLookupsPerGlyph] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_feature_file[MultipleLookupsPerGlyph2] - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/addfeatures_test.py::test_heap_after_free_bug1349 - subprocess.CalledProcessError: Command '['addfeatures', '-f', '/nix/var/nix...
+FAILED tests/makeotf_test.py::test_ttf_input_font_bug680 - subprocess.CalledProcessError: Command '['makeotf', '-V', '-r', '-f', '/nix...
+FAILED tests/makeotf_test.py::test_outline_from_processed_layer_bug703 - subprocess.CalledProcessError: Command '['makeotf', '-amnd', '-f', '/nix/va...
+FAILED tests/makeotf_test.py::test_cli_numerics - AssertionError: assert False
+FAILED tests/makeotf_test.py::test_missing_ufo_libplist_bug1306[missing-libplist-cidkeyed-Unable to open lib.plist in source UFO font.-0] - AssertionError: assert 2 == 0
+= 93 failed, 1196 passed, 8 skipped, 332 deselected, 8 xfailed in 918.07s (0:15:18) =
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+aarch64-darwin
+
+### Notify maintainers
+
+@sternenseemann
+
+cc @dotlambda as this corresponds to deff7230186bd8b7253ae0f5b2b6860a5370cf5d
+
+
 ---
- .../instant-messengers/discord/linux.nix          | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index 51bdeadd412e..e6f62c4c729f 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -152,14 +152,13 @@ let
-   stageModules = writeShellScript "discord-stage-modules" ''
-     store_modules="$1"
-     modules_dir="''${XDG_CONFIG_HOME:-$HOME/.config}/${lib.toLower binaryName}/${version}/modules"
--    if [ ! -f "$modules_dir/installed.json" ]; then
--      mkdir -p "$modules_dir"
--      for m in ${lib.concatStringsSep " " (lib.attrNames moduleSrcs)}; do
--        ln -sfn "$store_modules/$m" "$modules_dir/$m"
--      done
--      echo '${builtins.toJSON (lib.mapAttrs (_: mod: { installedVersion = mod; }) moduleVersions)}' \
--        > "$modules_dir/installed.json"
--    fi
-+    rm -rf "$modules_dir"
-+    mkdir -p "$modules_dir"
-+    for m in ${lib.concatStringsSep " " (lib.attrNames moduleSrcs)}; do
-+      ln -sn "$store_modules/$m" "$modules_dir/$m"
-+    done
-+    echo '${builtins.toJSON (lib.mapAttrs (_: mod: { installedVersion = mod; }) moduleVersions)}' \
-+      > "$modules_dir/installed.json"
-   '';
- 
-   disableBreakingUpdates =
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535868
