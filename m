@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.BytesRandomSecure: add patch for CVE-2026-11625
-Date: Sat, 27 Jun 2026 11:34:30 +0000
-Message-ID: <536005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.BytesRandomSecure: add patch for CVE-2026-11625
+Date: Sat, 27 Jun 2026 11:34:31 +0000
+Message-ID: <536005.patch.98143898b6a6@nixpkgs.nixlore.dev>
+In-Reply-To: <536005@nixpkgs.nixlore.dev>
+References: <536005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536005/commits/98143898b6a630bd7433afabfb6386523f08e054
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535973.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f74dae849727a177dafb8686c1d573b945ff69ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536005
-base-commit: 4e244187afb26b26c921d6fd234e973bacbd5fd2
+ pkgs/top-level/perl-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index bc8b10a2ddd0..510cf11aab10 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -2886,6 +2886,13 @@ with self;
+       url = "mirror://cpan/authors/id/D/DA/DAVIDO/Bytes-Random-Secure-0.29.tar.gz";
+       hash = "sha256-U7vTOeahHvygfGGaYVx8GIpouyvoSaHLfvw91Nmuha4=";
+     };
++    patches = [
++      (fetchpatch {
++        name = "CVE-2026-11625.patch";
++        url = "https://security.metacpan.org/patches/B/Bytes-Random-Secure/0.29/CVE-2026-11625-r1.patch";
++        hash = "sha256-EDPFvFjqGtN5/TiJlarqKMrtH6kEQD6rOA7B2moBkiA=";
++      })
++    ];
+     propagatedBuildInputs = [
+       CryptRandomSeed
+       MathRandomISAAC
