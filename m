@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10_29_2: mark insecure
-Date: Sat, 27 Jun 2026 03:36:38 +0000
-Message-ID: <535889.merged.1782531398@nixpkgs.nixlore.dev>
-In-Reply-To: <535889@nixpkgs.nixlore.dev>
-References: <535889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pnpm_10_29_2: mark insecure
+Date: Sat, 27 Jun 2026 03:37:42 +0000
+Message-ID: <535896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535896
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36a7519f14fea1c8e6b1fe331524cfc5517ba2e4.
+Bot-based backport to `release-26.05`, triggered by a label in #535889.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535896
+base-commit: 9f4ba7361aec6c59fd2e91b246e1b535d1015090
