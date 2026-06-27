@@ -1,24 +1,62 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
-Date: Sat, 27 Jun 2026 01:37:08 +0000
-Message-ID: <535878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl{,Minimal}: patch shebang of wcurl script with host runtimeShell
+Date: Sat, 27 Jun 2026 01:37:09 +0000
+Message-ID: <535878.patch.2cf18b02d4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <535878@nixpkgs.nixlore.dev>
+References: <535878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535878/commits/2cf18b02d4fae92f1c719a7e1538bdf7688df18b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #493004.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 341ec4198d06f7312d63b970d92292be38ca2b7a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535878
-base-commit: 5e047ca43b9432f68dc118e352759c9b1999a9ce
+ pkgs/by-name/cu/curlMinimal/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index dc50ca16529f..5873126fd9d5 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -6,6 +6,8 @@
+   perl,
+   nixosTests,
+   autoreconfHook,
++  buildPackages,
++  runtimeShellPackage,
+   brotliSupport ? false,
+   brotli,
+   c-aresSupport ? false,
+@@ -82,6 +84,9 @@ assert
+     ]) > 1
+   );
+ 
++let
++  isCross = !lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+   version = "8.20.0";
+@@ -248,7 +253,19 @@ stdenv.mkDerivation (finalAttrs: {
+     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}
+     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4
+     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}.4.4.0
++  ''
++  # The wcurl shell script found in `''${!outputBin}/bin`, is located in the
++  # source along with all the scripts patched in `postPatch` above.
++  # `patchShebangs` at that stage causes the host intended wcurl script to get
++  # the buildPlatform's runtimeShell shebang, instead of the hostPlatform's. To
++  # make sure this doesn't happen we disallow it, and fix it above in the
++  # postInstall, and also with the conditional hostPlatform's
++  # runtimeShellPackage added in buildInputs.
++  + lib.optionalString isCross ''
++    patchShebangs --update --host "''${!outputBin}/bin"
+   '';
++  disallowedReferences = lib.optional isCross buildPackages.runtimeShellPackage;
++  buildInputs = lib.optional isCross runtimeShellPackage;
+ 
+   passthru =
+     let
