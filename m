@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pnpm_8: mark insecure
-Date: Sat, 27 Jun 2026 05:14:52 +0000
-Message-ID: <535905.patch.aa378c0be68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pnpm_9: mark insecure
+Date: Sat, 27 Jun 2026 05:14:53 +0000
+Message-ID: <535905.patch.b0ed2e0e81db@nixpkgs.nixlore.dev>
 In-Reply-To: <535905@nixpkgs.nixlore.dev>
 References: <535905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535905/commits/aa378c0be68ca966cf5cf9c51fc81271b35b3e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535905/commits/b0ed2e0e81db3459e16c7fdc9d1572092ac73573
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-index 4339c86d09cb..d89bd2034f84 100644
+index d89bd2034f84..bd06623361bb 100644
 --- a/pkgs/development/tools/pnpm/default.nix
 +++ b/pkgs/development/tools/pnpm/default.nix
-@@ -9,6 +9,15 @@ let
-     "8" = {
-       version = "8.15.9";
-       hash = "sha256-2qJ6C1QbxjUyP/lsLe2ZVGf/n+bWn/ZwIVWKqa2dzDY=";
+@@ -22,6 +22,15 @@ let
+     "9" = {
+       version = "9.15.9";
+       hash = "sha256-z4anrXZEBjldQoam0J1zBxFyCsxtk+nc6ax6xNxKKKc=";
 +      knownVulnerabilities = [
 +        "CVE-2026-48995"
 +        "CVE-2026-50014"
@@ -34,5 +34,5 @@ index 4339c86d09cb..d89bd2034f84 100644
 +        "CVE-2026-55699"
 +      ];
      };
-     "9" = {
-       version = "9.15.9";
+     # 10.29.3 made a breaking change: https://github.com/pnpm/pnpm/issues/10601.
+     # Pnpm packages that depend on electron builder must be upgraded to 26.8.2 or newer
