@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.flexcache: remove unused dependency pytest-mpl
-Date: Sat, 27 Jun 2026 00:24:53 +0000
-Message-ID: <535829.closed.1782519893@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 00:24:54 +0000
+Message-ID: <535829.reopened.1782519894@nixpkgs.nixlore.dev>
 In-Reply-To: <535829@nixpkgs.nixlore.dev>
 References: <535829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
