@@ -1,34 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nspawn-container: add `virtualisation.writableStore`
-Date: Sat, 27 Jun 2026 10:24:26 +0000
-Message-ID: <528685.rc3485839749@nixpkgs.nixlore.dev>
-In-Reply-To: <528685.rc3482248871@nixpkgs.nixlore.dev>
-References: <528685@nixpkgs.nixlore.dev> <528685.rc3482248871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tradicted-trading-journal: init at 1.0.0
+Date: Sat, 27 Jun 2026 23:49:35 +0000
+Message-ID: <528742.rc3487017923@nixpkgs.nixlore.dev>
+In-Reply-To: <528742.patch.c2e1cb41ba7c@nixpkgs.nixlore.dev>
+References: <528742@nixpkgs.nixlore.dev> <528742.patch.c2e1cb41ba7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528685#discussion_r3485839749
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528742#discussion_r3487017923
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nspawn-container/default.nix b/nixos/modules/virtualisation/nspawn-container/default.nix
-> @@ -143,9 +159,56 @@ in
+> diff --git a/pkgs/by-name/tr/tradicted-trading-journal/package.nix b/pkgs/by-name/tr/tradicted-trading-journal/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +                ${pkgs.coreutils}/bin/mkdir "$target"
-> +              else
-> +                : > "$target"
-> +              fi
-> +              ${pkgs.util-linux}/bin/mount --bind "$entry" "$target"
-> +            done < ${closure}/store-paths
-> +            : > "$RUN_NSPAWN_STORE_DIR/.populated"
-> +          fi
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  meta = {
+> +    description = "Free open-source desktop trading journal by Tradicted";
+> +    homepage = "https://www.tradicted.com";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ ];
 
-i've admittedly felt out of my depth, and in retrospect i should have handled that better.
-that said, i managed to improve it a bit with this - thanks.
-
-> wouldn't it be easier to just pass through all bind-mounts you care about rather than this bash dance?
-
-it's simpler now, if limited by needing to know the store paths still.
-
-@mweinelt: i wanted to still make sure i got it right.
+New packages without maintainers are not accepted; please add yourself in a separate commit by following the instructions in [maintainers/README.md](https://github.com/NixOS/nixpkgs/tree/master/maintainers/README.md). (Please add it as the first commit in this PR instead of in another PR.)
