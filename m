@@ -1,34 +1,34 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/52] nixos/systemd/importd: add Varlink API
-Date: Sat, 27 Jun 2026 10:40:13 +0000
-Message-ID: <535985.patch.3003651b5ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/52] nixos/systemd/machined: add Varlink API
+Date: Sat, 27 Jun 2026 10:40:14 +0000
+Message-ID: <535985.patch.ff55fdd00331@nixpkgs.nixlore.dev>
 In-Reply-To: <535985@nixpkgs.nixlore.dev>
 References: <535985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/3003651b5ab140b6287de122cebdd7098890d60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/ff55fdd00331493823ddd2fad7d898ed70d9ac13
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds io.systemd.Import by default.
+This adds io.systemd.Machine by default.
 
-Change-Id: Idad216f83af2f3402b864a162373f04968725b7b
+Change-Id: I05e595d22ad06504e2b3aacb48c74e7683057ce3
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
  nixos/modules/system/boot/systemd.nix | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index ee6a64189c46..81acb33df53b 100644
+index 81acb33df53b..41ccdcd0e4bb 100644
 --- a/nixos/modules/system/boot/systemd.nix
 +++ b/nixos/modules/system/boot/systemd.nix
-@@ -180,6 +180,7 @@ let
-   ]
-   ++ optionals cfg.package.withImportd [
-     "systemd-importd.service"
-+    "systemd-importd.socket"
-   ]
-   ++ optionals cfg.package.withMachined [
+@@ -186,6 +186,7 @@ let
      "machine.slice"
+     "machines.target"
+     "systemd-machined.service"
++    "systemd-machined.socket"
+   ]
+   ++ optionals cfg.package.withNspawn [
+     "systemd-nspawn@.service"
