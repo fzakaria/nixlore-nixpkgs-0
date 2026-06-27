@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-smarttub: 0.0.47 -> 0.0.48
-Date: Sat, 27 Jun 2026 06:08:38 +0000
-Message-ID: <535919.patch.6ba6b67a9c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-smarttub: migrate to finalAttrs
+Date: Sat, 27 Jun 2026 06:08:39 +0000
+Message-ID: <535919.patch.d31c61f700b1@nixpkgs.nixlore.dev>
 In-Reply-To: <535919@nixpkgs.nixlore.dev>
 References: <535919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535919/commits/6ba6b67a9c491b82ab4d9468e36840b9163270d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535919/commits/d31c61f700b1a65b8e374f9d57de091228831c82
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-smarttub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-smarttub/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-smarttub/default.nix b/pkgs/development/python-modules/python-smarttub/default.nix
-index 4bca217d6b6f..92d69807e2ae 100644
+index 92d69807e2ae..f705b32a1940 100644
 --- a/pkgs/development/python-modules/python-smarttub/default.nix
 +++ b/pkgs/development/python-modules/python-smarttub/default.nix
-@@ -15,14 +15,14 @@
+@@ -13,7 +13,7 @@
+   python-dateutil,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "python-smarttub";
--  version = "0.0.47";
-+  version = "0.0.48";
+   version = "0.0.48";
    pyproject = true;
- 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "mdz";
      repo = "python-smarttub";
-     tag = "v${version}";
--    hash = "sha256-jKNXViqyRFPeHmoUGL9BGUUcVTQ1w3uJy7J8OlFikPw=";
-+    hash = "sha256-+iaRZO4jPpVnE8Tj8SwjMUXS3xB7vd/ztRYNE2B48Ro=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-+iaRZO4jPpVnE8Tj8SwjMUXS3xB7vd/ztRYNE2B48Ro=";
    };
  
-   build-system = [
+@@ -48,8 +48,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python API for SmartTub enabled hot tubs";
+     homepage = "https://github.com/mdz/python-smarttub";
+-    changelog = "https://github.com/mdz/python-smarttub/releases/tag/v${version}";
++    changelog = "https://github.com/mdz/python-smarttub/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
