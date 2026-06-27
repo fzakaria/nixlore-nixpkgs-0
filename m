@@ -1,17 +1,19 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inter: use installFonts
-Date: Fri, 26 Jun 2026 20:00:01 +0000
-Message-ID: <528264.r4582384721@nixpkgs.nixlore.dev>
-In-Reply-To: <528264@nixpkgs.nixlore.dev>
-References: <528264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: also install barry
+Date: Sat, 27 Jun 2026 05:54:47 +0000
+Message-ID: <528275.r4584316796@nixpkgs.nixlore.dev>
+In-Reply-To: <528275@nixpkgs.nixlore.dev>
+References: <528275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528264#pullrequestreview-4582384721
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528275#pullrequestreview-4584316796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Build is currently failing due to missing output for webfonts
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
