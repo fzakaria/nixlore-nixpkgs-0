@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flash-linear-attention: 0.5.0 -> 0.5.1
-Date: Sat, 27 Jun 2026 12:51:35 +0000
-Message-ID: <536029.patch.bc937b84a74b@nixpkgs.nixlore.dev>
-In-Reply-To: <536029@nixpkgs.nixlore.dev>
-References: <536029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] tabbyapi: unstable-2026-06-13 -> unstable-2026-06-27; nixos/tabbyapi: add writable HOME and cache
+Date: Sat, 27 Jun 2026 12:52:02 +0000
+Message-ID: <536030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536029/commits/bc937b84a74bf72de8e1d8de8970002d5ae2bf26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536030
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit de48634a6e7a6212ce13cd52c8429029b2f1ff07)
----
- .../python-modules/flash-linear-attention/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #536021.
 
-diff --git a/pkgs/development/python-modules/flash-linear-attention/default.nix b/pkgs/development/python-modules/flash-linear-attention/default.nix
-index 9cce12efe716..14fd32763b38 100644
---- a/pkgs/development/python-modules/flash-linear-attention/default.nix
-+++ b/pkgs/development/python-modules/flash-linear-attention/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "flash-linear-attention";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "fla-org";
-     repo = "flash-linear-attention";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g66yGHaBwEyjb+of76tKTtV/7as/2xQuqcjbGs4E3rU=";
-+    hash = "sha256-vxNbZ+FkxJh2E0TF09Z7ghkm8eas7Q96heeSXwgV4uU=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536030
+base-commit: 1de3e5a5ab62edfc00f87e9287b8d9c8c2f638de
