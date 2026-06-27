@@ -1,34 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dnsdist: inherit both NixOS tests
-Date: Sat, 27 Jun 2026 04:59:37 +0000
-Message-ID: <535902.patch.261068a53f30@nixpkgs.nixlore.dev>
-In-Reply-To: <535902@nixpkgs.nixlore.dev>
-References: <535902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10_29_2: mark insecure
+Date: Sat, 27 Jun 2026 05:00:18 +0000
+Message-ID: <535889.c4815318387@nixpkgs.nixlore.dev>
+In-Reply-To: <535889@nixpkgs.nixlore.dev>
+References: <535889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535902/commits/261068a53f307e5eb66e9524bffeb7ae5321c34a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889#issuecomment-4815318387
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise `nix-build -A dnsdist.tests` doesn't build anything.
----
- pkgs/by-name/dn/dnsdist/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Well the actual CVEs have been around for a month. We just didn't take care of them soon enough in the security tracker.
 
-diff --git a/pkgs/by-name/dn/dnsdist/package.nix b/pkgs/by-name/dn/dnsdist/package.nix
-index b55b67b3bdb6..4da51ddf2a40 100644
---- a/pkgs/by-name/dn/dnsdist/package.nix
-+++ b/pkgs/by-name/dn/dnsdist/package.nix
-@@ -89,9 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  passthru.tests = {
--    inherit (nixosTests) dnsdist;
--  };
-+  passthru.tests = nixosTests.dnsdist;
- 
-   meta = {
-     changelog = "https://www.dnsdist.org/changelog.html";
+Either way, I don't think an older issue would have helped here, as the only way people notice these things is by breaking glass.
+
+If pnpm was exclusively used within nixpkgs, I'd also be more lenient on marking packages as insecure. But it is often used in dev shells as well, so it's definitely a good idea to mark it as insecure this way.
