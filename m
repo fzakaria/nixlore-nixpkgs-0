@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.t-smart-tmux-session-manager: 2.8.0 -> 2.11.1
-Date: Sat, 27 Jun 2026 05:43:12 +0000
-Message-ID: <535911.patch.52ce512c35c0@nixpkgs.nixlore.dev>
-In-Reply-To: <535911@nixpkgs.nixlore.dev>
-References: <535911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kicad-small: 10.0.3 -> 10.0.4
+Date: Sat, 27 Jun 2026 05:43:23 +0000
+Message-ID: <535912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535911/commits/52ce512c35c061e20a38924f1748c50d9d06836f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535912
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #535801.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index c4ae37f164e1..385de7d5eb8d 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -1209,13 +1209,13 @@ in
- 
-   t-smart-tmux-session-manager = mkTmuxPlugin rec {
-     pluginName = "t-smart-tmux-session-manager";
--    version = "2.8.0";
-+    version = "2.11.1";
-     rtpFilePath = "t-smart-tmux-session-manager.tmux";
-     src = pkgs.fetchFromGitHub {
-       owner = "joshmedeski";
-       repo = "t-smart-tmux-session-manager";
-       rev = "v${version}";
--      hash = "sha256-EMDEEIWJ+XFOk0WsQPAwj9BFBVDNwFUCyd1ScceqKpc=";
-+      hash = "sha256-iEiTF4NPUCVDp+bIfrbRx8HE1NrTJtxd667fTk0EfEA=";
-     };
-     nativeBuildInputs = [ pkgs.makeWrapper ];
-     postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535912
+base-commit: 714a5f8c4ead6b31148d829288440ed033ccc041
