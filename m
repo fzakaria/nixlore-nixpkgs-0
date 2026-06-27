@@ -1,12 +1,12 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 29.18.0 -> 29.19.0
-Date: Sat, 27 Jun 2026 09:56:32 +0000
-Message-ID: <535918.r4584899169@nixpkgs.nixlore.dev>
-In-Reply-To: <535918@nixpkgs.nixlore.dev>
-References: <535918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-go: 0.31.0 -> 0.32.0
+Date: Sat, 27 Jun 2026 09:57:06 +0000
+Message-ID: <535906.r4584900070@nixpkgs.nixlore.dev>
+In-Reply-To: <535906@nixpkgs.nixlore.dev>
+References: <535906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535918#pullrequestreview-4584899169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535906#pullrequestreview-4584900070
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
