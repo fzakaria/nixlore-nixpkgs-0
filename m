@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.31.0 -> 0.32.0
-Date: Sat, 27 Jun 2026 05:20:39 +0000
-Message-ID: <535906.patch.8f4dedd2cdfb@nixpkgs.nixlore.dev>
-In-Reply-To: <535906@nixpkgs.nixlore.dev>
-References: <535906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxmf-rs: 0.5.0 -> 0.5.1
+Date: Sat, 27 Jun 2026 05:22:59 +0000
+Message-ID: <535885.c4815377593@nixpkgs.nixlore.dev>
+In-Reply-To: <535885@nixpkgs.nixlore.dev>
+References: <535885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535906/commits/8f4dedd2cdfb4d1c9540d871498aad1e686db18a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535885#issuecomment-4815377593
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index bb2900f0ab30..9dc8babd6be0 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "immich-go";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u+laNZ0/UncwH+3Ylk7g40DB99dAbQRrBNOVk80FrMc=";
-+    hash = "sha256-bMbLMlLZpzFP7Zh9kqWzEELt3MdOR8HMkH0gTU8qD9U=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
-@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-C6IQ6g5vdGqv8mzdTzLicZqP5lh3l2uNH2gIZELNAHg=";
-+  vendorHash = "sha256-BwrP+eG+XPcTAbSKhJk0BOrfBlNeLHEeRhq49ZkQhwY=";
- 
-   # options used by upstream:
-   # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 535885`
+Commit: [`4691f591f438818eb2076b60344790ac9c9e4ecf`](https://github.com/NixOS/nixpkgs/commit/4691f591f438818eb2076b60344790ac9c9e4ecf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4691f591f438818eb2076b60344790ac9c9e4ecf..pull/535885/head))
+Merge: [`3dea6da9f632a0b79d5db1071fcee13a254fce25`](https://github.com/NixOS/nixpkgs/commit/3dea6da9f632a0b79d5db1071fcee13a254fce25)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28279163146/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- lxmf-rs
