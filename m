@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "cdombroski" <cdombroski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildNimPackage: enable structuredAttrs by default
-Date: Sat, 27 Jun 2026 10:31:35 +0000
-Message-ID: <534352.merged.1782556295@nixpkgs.nixlore.dev>
-In-Reply-To: <534352@nixpkgs.nixlore.dev>
-References: <534352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.3.7 -> 1.3.8
+Date: Sat, 27 Jun 2026 15:35:04 +0000
+Message-ID: <534476.c4818832147@nixpkgs.nixlore.dev>
+In-Reply-To: <534476@nixpkgs.nixlore.dev>
+References: <534476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534352
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534476#issuecomment-4818832147
+X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27fa74e6615a6f87402b566c911fc9d2a1ff7aa8.
+@NixOS/nixpkgs-merge-bot merge
