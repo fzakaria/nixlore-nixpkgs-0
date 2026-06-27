@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
-Date: Sat, 27 Jun 2026 10:55:20 +0000
-Message-ID: <535825.c4816932679@nixpkgs.nixlore.dev>
-In-Reply-To: <535825@nixpkgs.nixlore.dev>
-References: <535825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] incus: 7.1.0 -> 7.2.0; incus-lts: backport 7.2 security fixes
+Date: Sat, 27 Jun 2026 10:56:46 +0000
+Message-ID: <535740.r4585021834@nixpkgs.nixlore.dev>
+In-Reply-To: <535740@nixpkgs.nixlore.dev>
+References: <535740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4816932679
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535740#pullrequestreview-4585021834
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't guarantee that the output of the structured config is accurate, unfortunately. It is not a complete definition.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
