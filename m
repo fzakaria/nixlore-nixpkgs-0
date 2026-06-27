@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dominikpaulus" <dominikpaulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-ofi-nccl: init at 1.19.2
-Date: Sat, 27 Jun 2026 06:39:23 +0000
-Message-ID: <534262.merged.1782542363@nixpkgs.nixlore.dev>
-In-Reply-To: <534262@nixpkgs.nixlore.dev>
-References: <534262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_8: 8.1.1 -> 8.1.2
+Date: Sat, 27 Jun 2026 07:22:23 +0000
+Message-ID: <534374.c4815806338@nixpkgs.nixlore.dev>
+In-Reply-To: <534374@nixpkgs.nixlore.dev>
+References: <534374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534262
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534374#issuecomment-4815806338
+X-GitHub-Login: dominikpaulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cabb2222a52083b9c648901affa9573b6c4ac9b.
+Was this intentionally backported to `staging` instead of `staging-next`? (Given that this is a security-relevant release)
