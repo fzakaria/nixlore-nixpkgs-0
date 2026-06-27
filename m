@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.23.0 -> 1.23.1
-Date: Sat, 27 Jun 2026 20:10:10 +0000
-Message-ID: <536097.merged.1782591010@nixpkgs.nixlore.dev>
-In-Reply-To: <536097@nixpkgs.nixlore.dev>
-References: <536097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.0 -> 1.23.1
+Date: Sat, 27 Jun 2026 20:11:01 +0000
+Message-ID: <536111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536097
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2bd62d6a30aff9712c0ffbe52ef084c81d0a1ce3.
+Bot-based backport to `staging-26.05`, triggered by a label in #536097.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536111
+base-commit: a034bfd8a20c9eb507297ea76b63a09850f70b64
