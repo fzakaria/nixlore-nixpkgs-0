@@ -1,17 +1,27 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.101.0_=E2=86=92_1.105.0?=
-Date: Sat, 27 Jun 2026 09:38:21 +0000
-Message-ID: <535718.r4584850103@nixpkgs.nixlore.dev>
-In-Reply-To: <535718@nixpkgs.nixlore.dev>
-References: <535718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pnpmBuildHook: init
+Date: Sat, 27 Jun 2026 10:02:26 +0000
+Message-ID: <535759.c4816563047@nixpkgs.nixlore.dev>
+In-Reply-To: <535759@nixpkgs.nixlore.dev>
+References: <535759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535718#pullrequestreview-4584850103
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535759#issuecomment-4816563047
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535759`
+Commit: `5a3bc0d928a221ea18e5c1e557dd1043985e4461`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pnpmBuildHook
