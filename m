@@ -1,66 +1,66 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nick-linux8" <nick-linux8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-smarttub: 0.0.47 -> 0.0.48
-Date: Sat, 27 Jun 2026 06:28:49 +0000
-Message-ID: <535919.c4815639861@nixpkgs.nixlore.dev>
-In-Reply-To: <535919@nixpkgs.nixlore.dev>
-References: <535919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mlt: 7.38.0 -> 7.40.0, add new dep rnnoise
+Date: Sat, 27 Jun 2026 06:28:54 +0000
+Message-ID: <535923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535919#issuecomment-4815639861
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535923
+X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### ~~DO NOT MERGE UNTIL PR #524863 MAKES IT TO MASTER WILL NOT BUILD WITHOUT IT~~
+**This has been rebased and builds no issues, therefore ready for review**
+## Summary
+Update MLT from 7.38.0 → 7.40.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+**New hard dependency:** `rnnoise` (required by upstream v7.40.0; builds successfully and loads as plugin).
 
-Command: `nixpkgs-review pr 535919`
-Commit: [`6ba6b67a9c491b82ab4d9468e36840b9163270d3`](https://github.com/NixOS/nixpkgs/commit/6ba6b67a9c491b82ab4d9468e36840b9163270d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ba6b67a9c491b82ab4d9468e36840b9163270d3..pull/535919/head))
-Merge: [`8f2bee6cb0190db168e6fd292e8f88ab2ab04446`](https://github.com/NixOS/nixpkgs/commit/8f2bee6cb0190db168e6fd292e8f88ab2ab04446)
+**Additional modules enabled:** Previously optional/missing deps now included to match upstream's recommended build:
+- `alsa-lib` (Linux-only): rtaudio backend stability
+- `fontconfig` + `pango`: reliable text/subtitle rendering
+- `libexif`: EXIF metadata support in image producers
+- `libebur128`: EBU R128 loudness metering/filter
+- `lilv`: LV2 audio plugin hosting
+- `libspatialaudio`: spatial audio module prep (Qt6 gated)
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28281103581/attempts/1
+These enable better feature support within Kdenlive, Shotcut, and similar editors. Minor fix: replaced deprecated `--replace` with `--replace-fail` in postFixup. Added the opencv change mentioned in PR above as not to overwrite it.
+## Changelogs
+https://github.com/mltframework/mlt/releases/tag/v7.40.0
+[v7.38.0...v7.40.0](https://github.com/mltframework/mlt/compare/v7.38.0...v7.40.0) - Full(every commit)
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/dxq990yvhn24wq0p10fxm98cxbm2n9n5-python3.13-python-smarttub-0.0.48-dist \
-  /nix/store/jpwrmcn0xcpy8fc204inf5bsqmzlzri5-python3.14-python-smarttub-0.0.48 \
-  /nix/store/qgyg0psr1zcnssqp5gziqn8npbzw9753-python3.13-python-smarttub-0.0.48 \
-  /nix/store/10yynj8kix45prmqzdaqzhx28dxg54hl-python3.14-python-smarttub-0.0.48-dist
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/x6fbkvad521y0rac9ng6pr8dz9izjp44-python3.14-python-smarttub-0.0.48 \
-  /nix/store/lmr8ygpbpizgvb8waf32dck5z2wzfqjs-python3.14-python-smarttub-0.0.48-dist \
-  /nix/store/ig9xprbpxny1li8dc0whpg21c8jc0703-python3.13-python-smarttub-0.0.48 \
-  /nix/store/2wclx8fbjnnxazim7nsxnc40xzjcmypa-python3.13-python-smarttub-0.0.48-dist
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-darwin` (sandbox = false)
-:white_check_mark: 2 packages built:
-
-- python313Packages.python-smarttub
-- python314Packages.python-smarttub
-
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 2 packages built:
-
-- python313Packages.python-smarttub
-- python314Packages.python-smarttub
+GitHub: https://github.com/NixOS/nixpkgs/pull/535923
+base-commit: 222f8888242d18c30d284f1bb6a2e1bea43b9d76
