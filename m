@@ -1,17 +1,19 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "davidlghellin" <davidlghellin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] feishin: pnpm_10_29_2 -> pnpm_10
-Date: Sat, 27 Jun 2026 08:44:37 +0000
-Message-ID: <535943.r4584739811@nixpkgs.nixlore.dev>
-In-Reply-To: <535943@nixpkgs.nixlore.dev>
-References: <535943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gose: 0.11.4 -> 0.11.10
+Date: Sat, 27 Jun 2026 08:44:56 +0000
+Message-ID: <535939.rc3485698581@nixpkgs.nixlore.dev>
+In-Reply-To: <535939.patch.36f77b44ad26@nixpkgs.nixlore.dev>
+References: <535939@nixpkgs.nixlore.dev> <535939.patch.36f77b44ad26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535943#pullrequestreview-4584739811
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535939#discussion_r3485698581
+X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/gose/package.nix b/pkgs/by-name/go/gose/package.nix
 
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+```suggestion
+    homepage = "https://codeberg.org/stv0g/gose";
+```
