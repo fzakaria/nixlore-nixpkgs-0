@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/14]_gvfs:_1.60.0_=E2=86=92_1.60.1?=
-Date: Sat, 27 Jun 2026 12:46:13 +0000
-Message-ID: <536024.patch.26994a62fc70@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/14]_gnome-control-center:_50.2_=E2=86=92_50.3?=
+Date: Sat, 27 Jun 2026 12:46:14 +0000
+Message-ID: <536024.patch.896b3cb560ad@nixpkgs.nixlore.dev>
 In-Reply-To: <536024@nixpkgs.nixlore.dev>
 References: <536024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/26994a62fc70526bea1f2c659c89b30520ca8f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/896b3cb560adde101574f68d7a9f400ee61265d8
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.60.0...1.60.1
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/50.2...50.3
 ---
- pkgs/by-name/gv/gvfs/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
-index cc87126e8e35..0310a8c5e75a 100644
---- a/pkgs/by-name/gv/gvfs/package.nix
-+++ b/pkgs/by-name/gv/gvfs/package.nix
-@@ -46,11 +46,11 @@
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index d4d1d2eeaa6e..c019f5cdd555 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -77,11 +77,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gvfs";
--  version = "1.60.0";
-+  version = "1.60.1";
+   pname = "gnome-control-center";
+-  version = "50.2";
++  version = "50.3";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZIJz8GnpLH48ATuSFI6CyQHwgETis7FMbPvVImn2tkY=";
-+    hash = "sha256-kOq6Mzq30xp/3q3kWVSlE8NmHM672aE4qrP7SB37nkA=";
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-tWvriHuUMumAp1e5juydMdiWlev/tHkbPDvUeWI6kmE=";
++    hash = "sha256-Bu67D9MFbE2NeLvTdUyWEI84HXC3YNpCPFAklGlEKHw=";
    };
  
    patches = [
