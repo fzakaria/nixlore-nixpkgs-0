@@ -1,15 +1,24 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: update to pnpm 11
-Date: Sat, 27 Jun 2026 11:10:49 +0000
-Message-ID: <535933.c4817021032@nixpkgs.nixlore.dev>
-In-Reply-To: <535933@nixpkgs.nixlore.dev>
-References: <535933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] nodejs_24: fix majorVersion check
+Date: Sat, 27 Jun 2026 11:10:58 +0000
+Message-ID: <535999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535933#issuecomment-4817021032
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535999
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin failures will be fixed once NixOS/nixpkgs#525627 gets closed.
+Bot-based backport to `staging-26.05`, triggered by a label in #535786.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535999
+base-commit: f56d408654422f250b5f6f6a86f7c0f454b12a3f
