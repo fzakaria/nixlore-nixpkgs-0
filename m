@@ -1,66 +1,54 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mlt: 7.38.0 -> 7.40.0, add new dep rnnoise
-Date: Sat, 27 Jun 2026 06:28:54 +0000
-Message-ID: <535923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mlt: 7.38.0 -> 7.40.0, add new dep rnnoise
+Date: Sat, 27 Jun 2026 06:28:55 +0000
+Message-ID: <535923.patch.634bccc9b0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <535923@nixpkgs.nixlore.dev>
+References: <535923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535923/commits/634bccc9b0b629261dbc74c41d8c6ead8fc260dc
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### ~~DO NOT MERGE UNTIL PR #524863 MAKES IT TO MASTER WILL NOT BUILD WITHOUT IT~~
-**This has been rebased and builds no issues, therefore ready for review**
-## Summary
-Update MLT from 7.38.0 → 7.40.0.
-
-**New hard dependency:** `rnnoise` (required by upstream v7.40.0; builds successfully and loads as plugin).
-
-**Additional modules enabled:** Previously optional/missing deps now included to match upstream's recommended build:
-- `alsa-lib` (Linux-only): rtaudio backend stability
-- `fontconfig` + `pango`: reliable text/subtitle rendering
-- `libexif`: EXIF metadata support in image producers
-- `libebur128`: EBU R128 loudness metering/filter
-- `lilv`: LV2 audio plugin hosting
-- `libspatialaudio`: spatial audio module prep (Qt6 gated)
-
-These enable better feature support within Kdenlive, Shotcut, and similar editors. Minor fix: replaced deprecated `--replace` with `--replace-fail` in postFixup. Added the opencv change mentioned in PR above as not to overwrite it.
-## Changelogs
-https://github.com/mltframework/mlt/releases/tag/v7.40.0
-[v7.38.0...v7.40.0](https://github.com/mltframework/mlt/compare/v7.38.0...v7.40.0) - Full(every commit)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535923
-base-commit: 222f8888242d18c30d284f1bb6a2e1bea43b9d76
+ pkgs/by-name/ml/mlt/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ml/mlt/package.nix b/pkgs/by-name/ml/mlt/package.nix
+index 85216c588e67..4f9f8cb9d754 100644
+--- a/pkgs/by-name/ml/mlt/package.nix
++++ b/pkgs/by-name/ml/mlt/package.nix
+@@ -18,6 +18,7 @@
+   makeWrapper,
+   movit,
+   opencv4,
++  rnnoise,
+   rtaudio,
+   rubberband,
+   sox,
+@@ -44,13 +45,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mlt";
+-  version = "7.38.0";
++  version = "7.40.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tZWkgDffNZwJgfrFQNKfS+QzpcjaM0SEBbyxrVBqubc=";
++    hash = "sha256-rw1jnQJzbtpGsIe/AFMiy7k/3X0vkfkY3rG4E419aVM=";
+     # The submodule contains glaxnimate code, since MLT uses internally some functions defined in glaxnimate.
+     # Since glaxnimate is not available as a library upstream, we cannot remove for now this dependency on
+     # submodules until upstream exports glaxnimate as a library: https://gitlab.com/mattbas/glaxnimate/-/issues/545
+@@ -84,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libvorbis
+     libxml2
+     movit
++    rnnoise
+     rtaudio
+     rubberband
+     sox
