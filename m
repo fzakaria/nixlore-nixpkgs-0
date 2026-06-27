@@ -1,66 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gren: 0.6.5 -> 0.6.6
-Date: Sat, 27 Jun 2026 02:39:20 +0000
-Message-ID: <535888.patch.a9c1e5762a19@nixpkgs.nixlore.dev>
-In-Reply-To: <535888@nixpkgs.nixlore.dev>
-References: <535888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm_10_29_2: mark insecure
+Date: Sat, 27 Jun 2026 02:58:19 +0000
+Message-ID: <535889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535888/commits/a9c1e5762a19d40610038140f3a549c53cdfdce5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gren/generated-backend-package.nix | 8 ++++----
- pkgs/by-name/gr/gren/package.nix                   | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+fixes https://github.com/NixOS/nixpkgs/issues/535580
 
-diff --git a/pkgs/by-name/gr/gren/generated-backend-package.nix b/pkgs/by-name/gr/gren/generated-backend-package.nix
-index 6ff48bab9b53..a097c4ec8656 100644
---- a/pkgs/by-name/gr/gren/generated-backend-package.nix
-+++ b/pkgs/by-name/gr/gren/generated-backend-package.nix
-@@ -29,11 +29,11 @@
- }:
- mkDerivation {
-   pname = "gren";
--  version = "0.6.5";
-+  version = "0.6.6";
-   src = fetchgit {
-     url = "https://github.com/gren-lang/compiler.git";
--    sha256 = "1865x63y0kcp2ax49333i5512vwh845iiyq3b30jm31pr113csvr";
--    rev = "ba2a2153b78086d75fe01ba45bdd630d6f5fc2fc";
-+    sha256 = "02hin22kyh2zgxn2fklnfa60iw3ppfr3xnv4z7r39vkf6c2q7fhq";
-+    rev = "03c52374f82036e7a3276a94e345a4aa98738b9b";
-     fetchSubmodules = true;
-   };
-   isLibrary = false;
-@@ -83,6 +83,6 @@ mkDerivation {
-   jailbreak = true;
-   homepage = "https://gren-lang.org";
-   description = "The `gren` command line interface";
--  license = lib.licensesSpdx."BSD-3-Clause";
-+  license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-   mainProgram = "gren";
- }
-diff --git a/pkgs/by-name/gr/gren/package.nix b/pkgs/by-name/gr/gren/package.nix
-index 84ad7637623c..69af8be0e155 100644
---- a/pkgs/by-name/gr/gren/package.nix
-+++ b/pkgs/by-name/gr/gren/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gren";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "gren-lang";
-     repo = "compiler";
-     tag = finalAttrs.version;
--    hash = "sha256-eWs2Qsg3jCrBWAP7GAtBkG8RSoljjES6EpdN4IfpxaA=";
-+    hash = "sha256-GLqDBTNu7jTy+WTbPrK7d/AIjHKWTidsf19AP4WwEQo=";
-   };
- 
-   buildInputs = [ nodejs ];
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535889
+base-commit: 0271261382780981378f0a87821e78ef98e6eebd
