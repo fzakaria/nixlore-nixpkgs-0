@@ -1,23 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages.rocqnavi: init at 0.5.0
-Date: Sat, 27 Jun 2026 07:56:15 +0000
-Message-ID: <535921.rc3485624525@nixpkgs.nixlore.dev>
-In-Reply-To: <535921.patch.cbe7fae92176@nixpkgs.nixlore.dev>
-References: <535921@nixpkgs.nixlore.dev> <535921.patch.cbe7fae92176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kicad-small: 10.0.3 -> 10.0.4
+Date: Sat, 27 Jun 2026 07:56:20 +0000
+Message-ID: <535912.c4815969771@nixpkgs.nixlore.dev>
+In-Reply-To: <535912@nixpkgs.nixlore.dev>
+References: <535912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535921#discussion_r3485624525
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535912#issuecomment-4815969771
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocq-modules/rocqnavi/default.nix b/pkgs/development/rocq-modules/rocqnavi/default.nix
-> @@ -0,0 +1,48 @@
-> +{
-> +  lib,
-> +  mkRocqDerivation,
-> +  which,
-
-```suggestion
-```
+https://github.com/user-attachments/assets/b3e45bd3-4474-41de-b35f-94a2873a497d
