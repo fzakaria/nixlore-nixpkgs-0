@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pnpm_10_29_2: security issues < 10.33.4
-Date: Sat, 27 Jun 2026 08:37:02 +0000
-Message-ID: <535580.c4816127471@nixpkgs.nixlore.dev>
-In-Reply-To: <535580@nixpkgs.nixlore.dev>
-References: <535580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feishin: pnpm_10_29_2 -> pnpm_10
+Date: Sat, 27 Jun 2026 08:37:07 +0000
+Message-ID: <535716.r4584723444@nixpkgs.nixlore.dev>
+In-Reply-To: <535716@nixpkgs.nixlore.dev>
+References: <535716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535580#issuecomment-4816127471
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535716#pullrequestreview-4584723444
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least it looks like not all packages using the old electron-builder are affected, I'm not sure what it depends on.
+Approved.
+
+Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
