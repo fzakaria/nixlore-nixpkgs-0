@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/14]_gnome-nibbles:_4.5.1_=E2=86=92_4.5.2?=
-Date: Sat, 27 Jun 2026 12:46:17 +0000
-Message-ID: <536024.patch.bbfadae61b53@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/14]_gnome-shell-extensions:_50.1_=E2=86=92_50.2?=
+Date: Sat, 27 Jun 2026 12:46:18 +0000
+Message-ID: <536024.patch.b9175251c1d3@nixpkgs.nixlore.dev>
 In-Reply-To: <536024@nixpkgs.nixlore.dev>
 References: <536024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/bbfadae61b5305c96bfbafc6dfde29c4dd676a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/b9175251c1d3b41e5427b3fcbff7bf5d817b9706
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.5.1...4.5.2
+https://gitlab.gnome.org/GNOME/gnome-shell-extensions/-/compare/50.1...50.2
 ---
- pkgs/by-name/gn/gnome-nibbles/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-shell-extensions/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-nibbles/package.nix b/pkgs/by-name/gn/gnome-nibbles/package.nix
-index 8938be27fcf2..baa3797da150 100644
---- a/pkgs/by-name/gn/gnome-nibbles/package.nix
-+++ b/pkgs/by-name/gn/gnome-nibbles/package.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/package.nix b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+index b29313b056f0..4c74b9e8b0bd 100644
+--- a/pkgs/by-name/gn/gnome-shell-extensions/package.nix
++++ b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+@@ -15,11 +15,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-nibbles";
--  version = "4.5.1";
-+  version = "4.5.2";
+   pname = "gnome-shell-extensions";
+-  version = "50.1";
++  version = "50.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
--    hash = "sha256-hLrSgl05uL9wHvZEqrFrLcfnK7Q+P4cC0j7slhPSljc=";
-+    hash = "sha256-dnKdO1Ys14Yq0wWQw71A/SUfnUu1xTuqhBUBl/Ixpfo=";
+     url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-RqXkpebEWNOftCNabYgzy9+8a+YLCeDw14Dxvm1aEmE=";
++    hash = "sha256-ofHWxSjS0pJuh02+nbFuu7nRiVZPil2++bMWqwSPodE=";
    };
  
-   nativeBuildInputs = [
+   patches = [
