@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sdl_gamecontrollerdb: 0-unstable-2026-06-12 -> 0-unstable-2026-06-26
-Date: Sat, 27 Jun 2026 15:08:16 +0000
-Message-ID: <536062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-06-12 -> 0-unstable-2026-06-26
+Date: Sat, 27 Jun 2026 15:08:17 +0000
+Message-ID: <536062.patch.5a51a8d58c9f@nixpkgs.nixlore.dev>
+In-Reply-To: <536062@nixpkgs.nixlore.dev>
+References: <536062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536062/commits/5a51a8d58c9f65ab8352a6248c160c0bb150d50a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536026.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9302bd5507628bc5acf8dd96d71532b84245717c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536062
-base-commit: ea27db90b20fc5d77a31007bd745378ea9ba2127
+ pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
+index a0e88a3b31dd..4a7ec7a46f7c 100644
+--- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
++++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sdl_gamecontrollerdb";
+-  version = "0-unstable-2026-06-12";
++  version = "0-unstable-2026-06-26";
+ 
+   src = fetchFromGitHub {
+     owner = "mdqinc";
+     repo = "SDL_GameControllerDB";
+-    rev = "998d5b08b5b33bdf3a63b2ef8f2ac4ccc664e2f6";
+-    hash = "sha256-OdamCeHnPH0zc5Uac6KMpltIIEQMAfQwcopzg5ytUy8=";
++    rev = "513c72e34569e0f471dde7aa26eecb23946c3ef7";
++    hash = "sha256-IZ6BYtxFRu8Kt+Ege3xf+E9dlMBHXFWvdvYdKEFAIM8=";
+   };
+ 
+   dontBuild = true;
