@@ -1,57 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.microsoft-kiota-serialization-text: 1.10.3 -> 1.11.6
-Date: Sat, 27 Jun 2026 08:54:25 +0000
-Message-ID: <535955.patch.bdd24ff79f66@nixpkgs.nixlore.dev>
-In-Reply-To: <535955@nixpkgs.nixlore.dev>
-References: <535955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waydroid-helper: add missing dependency
+Date: Sat, 27 Jun 2026 08:55:15 +0000
+Message-ID: <535956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535955/commits/bdd24ff79f66ef8c8a695799982779fdccb36c7d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535956
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-serialization-text-v1.10.3...microsoft-kiota-serialization-text-v1.11.6
+Adds missing dependency added in 0.2.9
 
-Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-serialization-text-microsoft-kiota-serialization-text-v1.11.6
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../microsoft-kiota-serialization-text/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-index 800a324d4bc8..bae91e5e83ec 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  flit-core,
-   microsoft-kiota-abstractions,
-   pytest-asyncio,
-   pytest-mock,
-@@ -13,19 +13,19 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-text";
--  version = "1.10.3";
-+  version = "1.11.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-text-v${version}";
--    hash = "sha256-r0u+erTSKBWzLV7VfwWUYh7lyJS1hDh5A0Tzk3pFzo4=";
-+    hash = "sha256-hhYQsNcy+jVVmKiDuB1nGpx+aA7toM6WDFoU5Vnu5Vs=";
-   };
- 
-   sourceRoot = "${src.name}/packages/serialization/text/";
- 
--  build-system = [ poetry-core ];
-+  build-system = [ flit-core ];
- 
-   dependencies = [
-     microsoft-kiota-abstractions
+GitHub: https://github.com/NixOS/nixpkgs/pull/535956
+base-commit: d4aba47551044ebd237ed70fb4c96ddde89c64cd
