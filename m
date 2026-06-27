@@ -1,57 +1,51 @@
-From: "Ben Millwood" <thebenmachine+git@gmail.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/outline: fix crash from quoted DATABASE_URL default
-Date: Sat, 27 Jun 2026 15:15:59 +0000
-Message-ID: <536063.patch.e774dd9ac0b4@nixpkgs.nixlore.dev>
-In-Reply-To: <536063@nixpkgs.nixlore.dev>
-References: <536063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [25.11] github-mcp-server: 1.0.5 -> 1.1.2
+Date: Sat, 27 Jun 2026 15:16:24 +0000
+Message-ID: <536064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536063/commits/e774dd9ac0b41959856f03343260324be1a2cad1
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536064
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR #532600 changed DATABASE_URL to be set via "${DATABASE_URL:-default}"
-so it can be overridden from the environment. But the default is produced
-by lib.escapeShellArg, which wraps its value in single quotes. Inside a
-double-quoted ${VAR:-default} expansion the default undergoes parameter
-expansion but not quote removal, so the literal single quotes ended up in
-the connection string. outline then failed to parse it ("Failed to parse:
-'postgres://localhost/outline?host=/run/postgresql'") and crashed on every
-start, never opening its port.
+Backported due to CVE-2026-48529/GHSA-pjp5-fpmr-3349 (#535960)
 
-Only substitute the default when DATABASE_URL is unset, which keeps
-escapeShellArg in an unquoted assignment context where the shell strips
-the quotes as intended.
+(cherry picked from commit caf0d2495bce3edcf02b48dd39d6743acda8f0e9)
 
-Assisted-by: Claude Code, with Claude Opus 4.8
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/web-apps/outline.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-index 6046b2005858..bb0ab5f2751c 100644
---- a/nixos/modules/services/web-apps/outline.nix
-+++ b/nixos/modules/services/web-apps/outline.nix
-@@ -836,12 +836,18 @@ in
-           ${
-             if (cfg.databaseUrl == "local") then
-               ''
--                export DATABASE_URL="''${DATABASE_URL:-${lib.escapeShellArg localPostgresqlUrl}}"
-+                if [ -z "''${DATABASE_URL:-}" ]; then
-+                  DATABASE_URL=${lib.escapeShellArg localPostgresqlUrl}
-+                fi
-+                export DATABASE_URL
-                 export PGSSLMODE="''${PGSSLMODE:-disable}"
-               ''
-             else
-               ''
--                export DATABASE_URL="''${DATABASE_URL:-${lib.escapeShellArg cfg.databaseUrl}}"
-+                if [ -z "''${DATABASE_URL:-}" ]; then
-+                  DATABASE_URL=${lib.escapeShellArg cfg.databaseUrl}
-+                fi
-+                export DATABASE_URL
-               ''
-           }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/536064
+base-commit: ee44977615a7802f946652f95d72335544f97b3a
