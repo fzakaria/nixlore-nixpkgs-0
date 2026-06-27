@@ -1,16 +1,19 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffoscope: 321 -> 322
-Date: Sat, 27 Jun 2026 06:29:28 +0000
-Message-ID: <535774.c4815643627@nixpkgs.nixlore.dev>
-In-Reply-To: <535774@nixpkgs.nixlore.dev>
-References: <535774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.copy-toolkit: 2021-12-20 -> 1.1
+Date: Sat, 27 Jun 2026 06:31:08 +0000
+Message-ID: <535654.r4584429666@nixpkgs.nixlore.dev>
+In-Reply-To: <535654@nixpkgs.nixlore.dev>
+References: <535654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535774#issuecomment-4815643627
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535654#pullrequestreview-4584429666
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry!, I approved the changes before noticing that diffoscope still doesn't build :-(
-EDIT: See #535901
+Approved.
+
+This is just an internal metadata `version` change to match upstream versioning. The source package has not changed.
+
+Reviewed-by: sedlund <sedlund@users.noreply.github.com>
