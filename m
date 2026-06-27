@@ -1,51 +1,32 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Arian van Putten" <arian@arianvp.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/52] ty: 0.0.52 -> 0.0.53
-Date: Sat, 27 Jun 2026 10:40:02 +0000
-Message-ID: <535985.patch.ae557015a9cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/52] nixos/systemd/tmpfiles: add credstore.conf
+Date: Sat, 27 Jun 2026 10:40:03 +0000
+Message-ID: <535985.patch.8651ab7d4d79@nixpkgs.nixlore.dev>
 In-Reply-To: <535985@nixpkgs.nixlore.dev>
 References: <535985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/ae557015a9ccf0ceb4ae8b486490c3c850baa797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/8651ab7d4d794604b937906cd65dc1344cd16233
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.53
-Diff: https://github.com/astral-sh/ty/compare/0.0.52...0.0.53
+This creates the /{etc,run}/credstore{,.encrypted} directories
+from which ImportCredential= picks up credentials
 ---
- pkgs/by-name/ty/ty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/system/boot/systemd/tmpfiles.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 48a4dbae05f2..ca6f502ade0f 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -17,7 +17,7 @@
+diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+index c606ff1ac50b..631a02645d9b 100644
+--- a/nixos/modules/system/boot/systemd/tmpfiles.nix
++++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
+@@ -317,6 +317,7 @@ in
+         mkdir -p $out/lib/tmpfiles.d
+         cd $out/lib/tmpfiles.d
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ty";
--  version = "0.0.52";
-+  version = "0.0.53";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     repo = "ty";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-p9fTzQ4DYvnwrtLdpSTekBV4ZbR1KETR8dfsbp8CDpo=";
-+    hash = "sha256-0msHGoPm2b7OX0Lax/yr2Uism1RxsH4DxhxlQP/aFpU=";
-   };
- 
-   # For Darwin platforms, remove the integration test for file notifications,
-@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoBuildFlags = [ "--package=ty" ];
- 
--  cargoHash = "sha256-NUIdYOeyRsR/ZQueEXshYdWTnSeQiRjZRRi2ag8Dm48=";
-+  cargoHash = "sha256-DapI+Wv4KNlbGUCRIiAybyKNYipRIFd5O2fYy9Uatjg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ];
++        ln -s "${systemd}/example/tmpfiles.d/credstore.conf"
+         ln -s "${systemd}/example/tmpfiles.d/home.conf"
+         ln -s "${systemd}/example/tmpfiles.d/journal-nocow.conf"
+         ln -s "${systemd}/example/tmpfiles.d/portables.conf"
