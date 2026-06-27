@@ -1,32 +1,37 @@
-From: "Arian van Putten" <arian@arianvp.me>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/52] nixos/systemd/tmpfiles: add credstore.conf
-Date: Sat, 27 Jun 2026 10:40:03 +0000
-Message-ID: <535985.patch.8651ab7d4d79@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/52] nano: 9.0 -> 9.1
+Date: Sat, 27 Jun 2026 10:40:04 +0000
+Message-ID: <535985.patch.d4d4a78d3259@nixpkgs.nixlore.dev>
 In-Reply-To: <535985@nixpkgs.nixlore.dev>
 References: <535985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/8651ab7d4d794604b937906cd65dc1344cd16233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535985/commits/d4d4a78d32591023662c8da385e38e0f360de4b7
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This creates the /{etc,run}/credstore{,.encrypted} directories
-from which ImportCredential= picks up credentials
+Changes: https://www.nano-editor.org/news.php
 ---
- nixos/modules/system/boot/systemd/tmpfiles.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/na/nano/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index c606ff1ac50b..631a02645d9b 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -317,6 +317,7 @@ in
-         mkdir -p $out/lib/tmpfiles.d
-         cd $out/lib/tmpfiles.d
+diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
+index e4a2d0b1ea96..2ab07429d9e6 100644
+--- a/pkgs/by-name/na/nano/package.nix
++++ b/pkgs/by-name/na/nano/package.nix
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "9.0";
++  version = "9.1";
  
-+        ln -s "${systemd}/example/tmpfiles.d/credstore.conf"
-         ln -s "${systemd}/example/tmpfiles.d/home.conf"
-         ln -s "${systemd}/example/tmpfiles.d/journal-nocow.conf"
-         ln -s "${systemd}/example/tmpfiles.d/portables.conf"
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    hash = "sha256-nzhDdLSWEQoltzrVpf67OEeDxuMYizcGP2d6yQgBP94=";
++    hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
