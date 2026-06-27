@@ -1,47 +1,23 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glycin-thumbnailer: remove redundant `shopt -s failglob`
-Date: Sat, 27 Jun 2026 07:55:08 +0000
-Message-ID: <535931.patch.64262df5c3cd@nixpkgs.nixlore.dev>
-In-Reply-To: <535931@nixpkgs.nixlore.dev>
-References: <535931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.rocqnavi: init at 0.5.0
+Date: Sat, 27 Jun 2026 07:56:15 +0000
+Message-ID: <535921.rc3485624525@nixpkgs.nixlore.dev>
+In-Reply-To: <535921.patch.cbe7fae92176@nixpkgs.nixlore.dev>
+References: <535921@nixpkgs.nixlore.dev> <535921.patch.cbe7fae92176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535931/commits/64262df5c3cd5405117ac819d3770ffbd7c7b7e0
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535921#discussion_r3485624525
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a leftover from when we didn't have `enabledLoaders` yet in
-#503377.
----
- pkgs/by-name/gl/glycin-thumbnailer/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/rocq-modules/rocqnavi/default.nix b/pkgs/development/rocq-modules/rocqnavi/default.nix
+> @@ -0,0 +1,48 @@
+> +{
+> +  lib,
+> +  mkRocqDerivation,
+> +  which,
 
-diff --git a/pkgs/by-name/gl/glycin-thumbnailer/package.nix b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
-index f90b4dd1e43e..f35f43a68f37 100644
---- a/pkgs/by-name/gl/glycin-thumbnailer/package.nix
-+++ b/pkgs/by-name/gl/glycin-thumbnailer/package.nix
-@@ -55,16 +55,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # Thumbnailer files are in `glycin-loaders`, but we provide them in this package
-   postInstall = ''
-     mkdir -p $out/share/thumbnailers
--    (
--      shopt -s failglob
- 
--      for loader in ${lib.concatStringsSep " " glycin-loaders.passthru.enabledLoaders}; do
--        substitute \
--          "../glycin-loaders/glycin-$loader/glycin-$loader.thumbnailer.in" \
--          "$out/share/thumbnailers/glycin-$loader.thumbnailer" \
--          --subst-var-by "BINDIR" "$out/bin"
--      done
--    )
-+    for loader in ${lib.concatStringsSep " " glycin-loaders.passthru.enabledLoaders}; do
-+      substitute \
-+        "../glycin-loaders/glycin-$loader/glycin-$loader.thumbnailer.in" \
-+        "$out/share/thumbnailers/glycin-$loader.thumbnailer" \
-+        --subst-var-by "BINDIR" "$out/bin"
-+    done
-   '';
- 
-   passthru.tests = {
+```suggestion
+```
