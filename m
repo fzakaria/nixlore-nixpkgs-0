@@ -1,103 +1,123 @@
-From: "secretmango" <secretmango@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/virtualization: virtualisation.useEFIBoot and virtualisation.qemu do not exist
-Date: Sat, 27 Jun 2026 14:04:13 +0000
-Message-ID: <536051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] awscli2: 2.34.24 -> 2.35.11
+Date: Sat, 27 Jun 2026 14:04:23 +0000
+Message-ID: <536046.c4818238063@nixpkgs.nixlore.dev>
+In-Reply-To: <536046@nixpkgs.nixlore.dev>
+References: <536046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536051
-X-GitHub-Login: secretmango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536046#issuecomment-4818238063
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
+Command: `nixpkgs-review pr 536046`
+Commit: `1639f596fd48c9330c47704faccf2a696ad73493`
 
-virt-manager does not show UEFI (OVMF) as available boot option, even though the package is installed.
+---
+### `x86_64-linux`
 
-Since many months I have removed these 2 options that I found on search.nixos.org, because nix tells me they dont exist.
+  :fast_forward: 1 package marked as broken and skipped:
 
-```nix
-virtualisation = {
-        useEFIBoot = true;
-        qemu.guestAgent.enable = true;
-};
-```
+- python313Packages.kserve
 
-### Steps to reproduce
+  :x: 2 packages failed to build:
 
-enable those 2 options and rebuild
+- git-remote-codecommit
+- liquidsoap
 
-### Expected behaviour
+  :white_check_mark: 64 packages built:
 
-they are shown and seem essential so they should work
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-error: The option `virtualisation.qemu' does not exist. Definition values:
-       - In `/nix/store/fmf45pahn2nxrh90g9slhgdzm350pk4h-source/configuration/modules/packages.nix':
-           {
-             guestAgent = {
-               enable = true;
-             };
-           }
-
-       Did you mean `virtualisation.xen', `virtualisation.incus' or `virtualisation.kvmgt'?
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."PC".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.
-
-
-       error: The option `virtualisation.useEFIBoot' does not exist. Definition values:
-       - In `/nix/store/ajf4vmm9lrhjhmhcmif3w2v6ry3qjsq5-source/configuration/modules/packages.nix': true
-
-       Did you mean `virtualisation.cri-o', `virtualisation.hypervGuest' or `virtualisation.kvmgt'?
-Command 'nix --extra-experimental-features 'nix-command flakes' build --print-out-paths '/etc/nixos#nixosConfigurations."PC".config.system.build.nixos-rebuild' --no-link' returned non-zero exit status 1.
-```
-
-### Additional context
-
-I am on NixOS unstable with flakes enabled, updated yesterday. The bug exists since quite a while.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.36, NixOS, 26.11 (Zokor), 26.11.20260626.e73de5b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.7`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/kfs4nfy1705ksbn0gv15ls921cc90h2z-source`
-
-
-### Notify maintainers
-
-libvirt: @fpletz @lovesegfault @phip1611 
+- aider-chat-full
+- aider-chat-with-help
+- alpaca
+- awscli2
+- bash-my-aws
+- libretranslate (python313Packages.libretranslate)
+- newelle
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.bpemb
+- python313Packages.cltk
+- python313Packages.fastai
+- python313Packages.fuzzytm
+- python313Packages.gensim
+- python313Packages.kokoro
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.natasha
+- python313Packages.navec
+- python313Packages.slovnet
+- python313Packages.smart-open
+- snakemake (python313Packages.snakemake)
+- python313Packages.snakemake-executor-plugin-cluster-generic
+- python313Packages.snakemake-logger-plugin-rich
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-http
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.spacy
+- python313Packages.spacy-curated-transformers
+- python313Packages.spacy-lookups-data
+- python313Packages.spacy-transformers
+- python313Packages.textacy
+- python313Packages.textnets
+- python313Packages.translatehtml
+- python313Packages.weasel
+- tts
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+git-remote-codecommit
+<pre>&gt;   from botocore.hooks import HierarchicalEmitter, PrefixTrie
+E   ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/store/kndhmq561dzm0favf6v5q701jqvg6xdp-python3.13-botocore-1.42.31/lib/python3.13/site-packages/botocore/hooks.py)
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/536051
+/nix/store/mv6cwdvivvqif6rhmfd0jn0rf2iryaa4-awscli2-2.35.11/lib/python3.13/site-packages/awscli/lazy_emitter.py:26: ImportError
+=========================== short test summary info ============================
+FAILED test/context_test.py::test_without_profile - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_invalid_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_profile - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_multiple_profiles - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_bad_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_github - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_gov_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_different_partition - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_profile_and_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_nonexistant_profile - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_unset_region - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_without_credentials - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+FAILED test/context_test.py::test_with_assume_role_provider - ImportError: cannot import name &#x27;PrefixTrie&#x27; from &#x27;botocore.hooks&#x27; (/nix/st...
+========================= 14 failed, 9 passed in 0.91s =========================</pre>
