@@ -1,33 +1,51 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mongodb-ce: 8.2.7 -> 8.2.11
-Date: Sat, 27 Jun 2026 09:39:11 +0000
-Message-ID: <521695.c4816437966@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 09:53:25 +0000
+Message-ID: <521695.c4816525260@nixpkgs.nixlore.dev>
 In-Reply-To: <521695@nixpkgs.nixlore.dev>
 References: <521695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521695#issuecomment-4816437966
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521695#issuecomment-4816525260
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol I fixed it on my side with:
+## :white_check_mark: `nixpkgs-review` result
 
-```diff
-diff --git a/pkgs/by-name/mo/mongodb-ce/package.nix b/pkgs/by-name/mo/mongodb-ce/package.nix
-index 66b2d4306e..42f7ce2151 100644
---- a/pkgs/by-name/mo/mongodb-ce/package.nix
-+++ b/pkgs/by-name/mo/mongodb-ce/package.nix
-@@ -48,6 +48,10 @@
-   doInstallCheck = stdenv.hostPlatform.isDarwin;
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/mongod";
-+  # Apple's LibreSSL tries to read this while running `mongod --version`
-+  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    (allow file-read* (literal "/private/etc/ssl/openssl.cnf"))
-+  '';
- 
-   passthru = {
-     sources = {
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+
+Command: `nixpkgs-review pr 521695`
+Commit: [`d1c6c4f6eab656f47b4db44d06ae73e49f1a108a`](https://github.com/NixOS/nixpkgs/commit/d1c6c4f6eab656f47b4db44d06ae73e49f1a108a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1c6c4f6eab656f47b4db44d06ae73e49f1a108a..pull/521695/head))
+Merge: [`e0a8929a2dba6d61e2b17dceb26007a5bc8bfd1d`](https://github.com/NixOS/nixpkgs/commit/e0a8929a2dba6d61e2b17dceb26007a5bc8bfd1d)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28285614208/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-ce
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mongodb-ce
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-ce
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mongodb-ce
