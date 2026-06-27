@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Diax170" <Diax170@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sif: 0-unstable-2026-06-11 -> 0-unstable-2026-06-23
-Date: Sat, 27 Jun 2026 07:36:59 +0000
-Message-ID: <534825.merged.1782545819@nixpkgs.nixlore.dev>
-In-Reply-To: <534825@nixpkgs.nixlore.dev>
-References: <534825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
+Date: Sat, 27 Jun 2026 08:08:31 +0000
+Message-ID: <534821.c4816006535@nixpkgs.nixlore.dev>
+In-Reply-To: <534821@nixpkgs.nixlore.dev>
+References: <534821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-4816006535
+X-GitHub-Login: Diax170
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35c9a25220bf9e30348687fee1c6a1a3e33b015c.
+Okay I found some time and the Bezel module now uses `services.udev.extraRules` again. There's a `services.bezel.enableUdevRules` which enable the extra rule. But I'm not sure whether it sould also enable [`hardware.uinput.enable`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/uinput.nix) (it currently doesn't) since it also contains udev rules. And it seems like the input group already has access to `/dev/input/event*` so the rules are probably redundant
