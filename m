@@ -1,34 +1,34 @@
-From: "Kira Sokolova" <Kyra256@proton.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koreader: install icon
-Date: Sat, 27 Jun 2026 17:45:31 +0000
-Message-ID: <536082.patch.abc5fb339d07@nixpkgs.nixlore.dev>
-In-Reply-To: <536082@nixpkgs.nixlore.dev>
-References: <536082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tola: init at 0.7.1
+Date: Sat, 27 Jun 2026 17:57:05 +0000
+Message-ID: <536074.c4819870800@nixpkgs.nixlore.dev>
+In-Reply-To: <536074@nixpkgs.nixlore.dev>
+References: <536074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536082/commits/abc5fb339d0759c62cf80848f0003852bb059bea
-X-GitHub-Login: kirasok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536074#issuecomment-4819870800
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- installs KOReader icon into `share/icons`
----
- pkgs/by-name/ko/koreader/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ko/koreader/package.nix b/pkgs/by-name/ko/koreader/package.nix
-index b107abda4212..915e3855fabc 100644
---- a/pkgs/by-name/ko/koreader/package.nix
-+++ b/pkgs/by-name/ko/koreader/package.nix
-@@ -101,6 +101,10 @@ stdenv.mkDerivation {
-   + ''
-     cp -r ${src_repo}/resources/fonts/* $out/lib/koreader/fonts/
-   ''
-+  # Install icon
-+  + ''
-+    install -Dm444 ${src_repo}/resources/koreader.svg $out/share/icons/hicolor/scalable/apps/koreader.svg
-+  ''
-   # Remove broken symlinks
-   + ''
-     find $out -xtype l -print -delete
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536074`
+Commit: `0c82b9032c2e2ff672b3ce1af46e72b998746b4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tola
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tola
