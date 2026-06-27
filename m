@@ -1,15 +1,26 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: 0.21.5 -> 0.22.0
-Date: Sat, 27 Jun 2026 14:19:05 +0000
-Message-ID: <536037.merged.1782569945@nixpkgs.nixlore.dev>
-In-Reply-To: <536037@nixpkgs.nixlore.dev>
-References: <536037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.numpy: fix build
+Date: Sat, 27 Jun 2026 14:19:10 +0000
+Message-ID: <536047.rc3486179945@nixpkgs.nixlore.dev>
+In-Reply-To: <536047.patch.69fe6e919a91@nixpkgs.nixlore.dev>
+References: <536047@nixpkgs.nixlore.dev> <536047.patch.69fe6e919a91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536047#discussion_r3486179945
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 336f23290700c0153a14913768a551e744c6b443.
+> diff --git a/pkgs/development/python-modules/numpy/2.nix b/pkgs/development/python-modules/numpy/2.nix
+> @@ -48,13 +48,6 @@ buildPythonPackage (finalAttrs: {
+>      hash = "sha256-RiC1dLoDamK5B2VzHBL0V//K/Vix25q11wNGcl3Witk=";
+>    };
+>  
+> -  patches = lib.optionals python.hasDistutilsCxxPatch [
+> -    # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
+> -    # Patching of numpy.distutils is needed to prevent it from undoing the
+> -    # patch to distutils.
+> -    ./numpy-distutils-C++.patch
+
+Delete the file too?
