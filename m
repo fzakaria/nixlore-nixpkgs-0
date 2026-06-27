@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] filebrowser: 2.63.14 -> 2.63.15
-Date: Sat, 27 Jun 2026 04:37:19 +0000
-Message-ID: <533883.merged.1782535039@nixpkgs.nixlore.dev>
-In-Reply-To: <533883@nixpkgs.nixlore.dev>
-References: <533883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.4.16 -> 2.5.0
+Date: Sat, 27 Jun 2026 13:47:25 +0000
+Message-ID: <533669.c4818059442@nixpkgs.nixlore.dev>
+In-Reply-To: <533669@nixpkgs.nixlore.dev>
+References: <533669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533883
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533669#issuecomment-4818059442
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2eaeb63996e798d5e441ed13092e409fdb69811f.
+[2.5.1 has released](https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.5.1), is there a way to get this bot to update the package to 2.5.1?
