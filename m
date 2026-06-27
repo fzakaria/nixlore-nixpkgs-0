@@ -1,15 +1,18 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.101.0_=E2=86=92_1.105.0?=
-Date: Sat, 27 Jun 2026 10:43:53 +0000
-Message-ID: <535718.merged.1782557033@nixpkgs.nixlore.dev>
-In-Reply-To: <535718@nixpkgs.nixlore.dev>
-References: <535718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
+Date: Sat, 27 Jun 2026 10:44:44 +0000
+Message-ID: <535825.c4816863020@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535718
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4816863020
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d53c36e1890253144803f8ed593eb9ec33b53682.
+If @K900 agrees, I'll create a new PR with the following changes:
+- make `systemd-boot.nix` assertion even stricter by always expecting an explicit `efiBootStub = true`. This would only manifest when users create a fully custom (not using `linuxManualConfig`) kernel package, for example from a prebuilt kernel.
+- autodetect features in `linuxManualConfig` as @ninelore suggested
+- keep the changes from my previous PR: `features ? {}` and trivial `inherit` in the `passthru`
