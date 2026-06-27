@@ -1,15 +1,25 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPnpmDeps: drop serve
-Date: Fri, 26 Jun 2026 17:34:23 +0000
-Message-ID: <525377.merged.1782495263@nixpkgs.nixlore.dev>
-In-Reply-To: <525377@nixpkgs.nixlore.dev>
-References: <525377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pnpm_10: 10.34.0 -> 10.34.4
+Date: Sat, 27 Jun 2026 02:52:25 +0000
+Message-ID: <525381.rc3485058440@nixpkgs.nixlore.dev>
+In-Reply-To: <525381.patch.d93350e0c21f@nixpkgs.nixlore.dev>
+References: <525381@nixpkgs.nixlore.dev> <525381.patch.d93350e0c21f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525377
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525381#discussion_r3485058440
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff677dc84022c4f440226d9e3a25101cab359be3.
+> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+> @@ -21,10 +21,16 @@ let
+>        version = "10.29.2";
+>        hash = "sha256-hAL2daH0zJ1PJ7v6s1wtSi4dfrATHfA9rQlhnoZnTQw=";
+>      };
+> -    "10" = {
+> +    # 10.34.1 made a breaking change that causes
+> +    # ERR_PNPM_MISSING_TARBALL_INTEGRITY error for some packages.
+> +    "10_34_0" = {
+
+This needs to have `knownVulnerabilities` added.
