@@ -1,17 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gcc: update to 14.4 and 15.3, cleanup patches on darwin
-Date: Sat, 27 Jun 2026 10:40:46 +0000
-Message-ID: <531338.c4816831720@nixpkgs.nixlore.dev>
-In-Reply-To: <531338@nixpkgs.nixlore.dev>
-References: <531338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nixos/netbox: uplift
+Date: Sat, 27 Jun 2026 13:24:09 +0000
+Message-ID: <531455.rc3486082870@nixpkgs.nixlore.dev>
+In-Reply-To: <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
+References: <531455@nixpkgs.nixlore.dev> <531455.patch.7f7d069ad7fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338#issuecomment-4816831720
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531455#discussion_r3486082870
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything builds with the current revision. Tested building `stdenv`, `stdenvNoCC`, `gcc`, `gccNGPackages_15.gcc`, `gfortran`, and `python3Packages.numpy` on all `aarch64-linux`, `aarch64-darwin`, `x86_64-linux`. `numpy` fails to build on `aarch64-darwin` because of a patch failing to apply, but this is an unrelated error, and `openblas` still builds, which requires `gfortran`. 
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -6,118 +6,431 @@
+> [...]
+> +      LDAP support is automatically enabled when `services.netbox.ldapConfigFile` is configured.
+> +    '')
+> +    (mkRenamedOptionModule
+> +      [ "services" "netbox" "ldapConfigPath" ]
+> +      [ "services" "netbox" "ldapConfigFile" ]
+> +    )
+> +    (mkRemovedOptionModule [ "services" "nginx" "gunicornArgs" ] ''
+> +      Removed in favor of `services.netbox.gunicorn.extraArgs`, an attribue set passed to `lib.cli.toCommandLineGNU`.
 
-Note, all these changes were tested with `--option substitute false`, it seems that some builds are poisoned or something in the cache, so that it breaks with the error that caused #532074 to get reverted, especially on `aarch64-linux`.
+Nit: 'attribu(t)e'
