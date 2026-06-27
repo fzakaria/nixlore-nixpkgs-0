@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-tasks: 2.22.0 -> 2.23.0
-Date: Sat, 27 Jun 2026 21:48:41 +0000
-Message-ID: <536128.patch.df7836ba8799@nixpkgs.nixlore.dev>
-In-Reply-To: <536128@nixpkgs.nixlore.dev>
-References: <536128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] lib.sources: small performance improvements
+Date: Sat, 27 Jun 2026 21:55:27 +0000
+Message-ID: <536129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536128/commits/df7836ba8799d6f1ffa42e4cc8a4656f0959723d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536129
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Now that we have #519085, we can partially apply key `hasPrefix` and `hasSuffix` calls. These are load-bearing for any calls to `cleanSource`, which is commonly used in lib.fileset calls. Now, the `isPath` checks only get run once!
 
-diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-index 2983e4425d86..65b873d63b94 100644
---- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.22.0";
-+  version = "2.23.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_tasks";
-     inherit version;
--    hash = "sha256-vJfYR/HfvxtgK2e5Kbe69XD+o13O2q2rta39+BameEE=";
-+    hash = "sha256-ptosEUpNtaWVk+umSYekv2lzoPSLGjGj1Kz/tvTHvrk=";
-   };
- 
-   build-system = [ setuptools ];
+We also stop double-filtering if `src` didn't come from `lib.sources` (common case), and avoid filtering at all if no `filter` function was passed to `cleanSourceWith`. This second case is unlikely to happen, but it makes me happier.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536129
+base-commit: 6d8d36cd56e4d1ae51bbddcd1c8b41f2a7cd60d4
