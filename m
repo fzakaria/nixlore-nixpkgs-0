@@ -1,15 +1,17 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccusage: init at 20.0.6
-Date: Fri, 26 Jun 2026 07:48:37 +0000
-Message-ID: <526554.merged.1782460117@nixpkgs.nixlore.dev>
-In-Reply-To: <526554@nixpkgs.nixlore.dev>
-References: <526554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/README: fix wrong workflow reference
+Date: Sat, 27 Jun 2026 08:58:04 +0000
+Message-ID: <526164.r4584764461@nixpkgs.nixlore.dev>
+In-Reply-To: <526164@nixpkgs.nixlore.dev>
+References: <526164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526554
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526164#pullrequestreview-4584764461
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c43d9bd03474a0a2e5c8b87b1b175423f4847547.
+Approved.
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
