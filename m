@@ -1,30 +1,31 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bind: enable structuredAttrs
-Date: Sat, 27 Jun 2026 12:54:29 +0000
-Message-ID: <536032.patch.3af077a023c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bind: add bartoostveen as a maintainer
+Date: Sat, 27 Jun 2026 12:54:30 +0000
+Message-ID: <536032.patch.dc51fd7311aa@nixpkgs.nixlore.dev>
 In-Reply-To: <536032@nixpkgs.nixlore.dev>
 References: <536032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536032/commits/3af077a023c39694c0c72d75f3c4e1922873c149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536032/commits/dc51fd7311aa5c07ebb050111a3e659d9ccc7287
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bind/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/bi/bind/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bi/bind/package.nix b/pkgs/by-name/bi/bind/package.nix
-index 89c72de4556d..a1d35167c524 100644
+index a1d35167c524..9446086b2828 100644
 --- a/pkgs/by-name/bi/bind/package.nix
 +++ b/pkgs/by-name/bi/bind/package.nix
-@@ -111,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -154,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://downloads.isc.org/isc/bind9/cur/${lib.versions.majorMinor finalAttrs.version}/doc/arm/html/notes.html#notes-for-bind-${
+       lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+     }";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ bartoostveen ];
+     platforms = lib.platforms.unix;
  
-   enableParallelBuilding = true;
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   doCheck = with stdenv.hostPlatform; !isStatic && isLinux;
-   checkTarget = "unit";
+     outputsToInstall = [
