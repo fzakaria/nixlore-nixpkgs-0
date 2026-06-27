@@ -1,40 +1,36 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tabbyapi: unstable-2026-06-13 -> unstable-2026-06-27
-Date: Sat, 27 Jun 2026 12:32:55 +0000
-Message-ID: <536021.patch.a05d7f9e1234@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tabbyapi: add writable HOME and cache
+Date: Sat, 27 Jun 2026 12:32:56 +0000
+Message-ID: <536021.patch.d384512ee80d@nixpkgs.nixlore.dev>
 In-Reply-To: <536021@nixpkgs.nixlore.dev>
 References: <536021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536021/commits/a05d7f9e123495a8394c30b3ea96ffc7c82fba41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536021/commits/d384512ee80dbd84755962da3cb02105d8225ef3
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tabbyapi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/tabbyapi.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
-index d4027e187c8d..cac9ebfe2c59 100644
---- a/pkgs/by-name/ta/tabbyapi/package.nix
-+++ b/pkgs/by-name/ta/tabbyapi/package.nix
-@@ -7,14 +7,14 @@
- }:
- python3Packages.buildPythonApplication {
-   pname = "tabbyapi";
--  version = "0-unstable-2026-06-13";
-+  version = "0-unstable-2026-06-27";
-   pyproject = true;
+diff --git a/nixos/modules/services/web-apps/tabbyapi.nix b/nixos/modules/services/web-apps/tabbyapi.nix
+index 0340e69775a7..bd937b0d5685 100644
+--- a/nixos/modules/services/web-apps/tabbyapi.nix
++++ b/nixos/modules/services/web-apps/tabbyapi.nix
+@@ -167,6 +167,13 @@ in
+       wantedBy = [ "multi-user.target" ];
+       description = "TabbyAPI - OAI compatible server for Exllama";
  
-   src = fetchFromGitHub {
-     owner = "theroyallab";
-     repo = "tabbyAPI";
--    rev = "54850882315d509c984f9fe07fb8f5d04a0b4ba9";
--    hash = "sha256-rIpI3pCJtfU1AEHBwQCIwuOh4c14N/z8VlX0hdxOC60=";
-+    rev = "3cf468c28362c28be1c8fc731ce1ccaf7b2206d0";
-+    hash = "sha256-s97YFyij2/oYlClmV2laDrCkkoK4uVZgRsn5WwftLag=";
-   };
- 
-   build-system = with python3Packages; [
++      # Triton & huggingface downloader need writable cache folders
++      environment = {
++        HOME = "/var/lib/tabbyapi";
++        XDG_CACHE_HOME = "/var/lib/tabbyapi/.cache";
++        TRITON_CACHE_DIR = "/tmp/triton";
++      };
++
+       serviceConfig = {
+         ExecStart = "${lib.getExe cfg.package} --config=${configFile}";
+         Restart = "on-failure";
