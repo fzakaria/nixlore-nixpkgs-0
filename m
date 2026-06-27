@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] envoy-bin: 1.38.2 -> 1.39.0
-Date: Sat, 27 Jun 2026 13:58:30 +0000
-Message-ID: <536049.patch.065ead44ec64@nixpkgs.nixlore.dev>
-In-Reply-To: <536049@nixpkgs.nixlore.dev>
-References: <536049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaperglot-cli: 1.2.0 -> 1.2.1
+Date: Sat, 27 Jun 2026 13:58:44 +0000
+Message-ID: <535989.c4818168445@nixpkgs.nixlore.dev>
+In-Reply-To: <535989@nixpkgs.nixlore.dev>
+References: <535989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536049/commits/065ead44ec64717485df7d2a40483d8d97c88ca2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535989#issuecomment-4818168445
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/envoy-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-index 47ad70b28786..fcbf5d0a0033 100644
---- a/pkgs/by-name/en/envoy-bin/package.nix
-+++ b/pkgs/by-name/en/envoy-bin/package.nix
-@@ -7,7 +7,7 @@
-   versionCheckHook,
- }:
- let
--  version = "1.38.2";
-+  version = "1.39.0";
-   inherit (stdenvNoCC.hostPlatform) system;
-   throwSystem = throw "envoy-bin is not available for ${system}.";
- 
-@@ -20,8 +20,8 @@ let
- 
-   hash =
-     {
--      aarch64-linux = "sha256-nHFdDu2KrzqZgw7glwvDtevH1CIbvB4vP/chBWHanX0=";
--      x86_64-linux = "sha256-h3RKH8mY1ncHjJcDEToZLQgwutxoiGYkQWMoR/yziJk=";
-+      aarch64-linux = "sha256-7lOk9TdVZvFZRNycsDr7H8Io3zj2FzfGd/E5ITIVr88=";
-+      x86_64-linux = "sha256-RAna3IeTHY+GdjFMvYMHHLZRJftP6sP2M1gAWA36khg=";
-     }
-     .${system} or throwSystem;
- in
+@NixOS/nixpkgs-merge-bot merge
