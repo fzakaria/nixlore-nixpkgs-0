@@ -1,49 +1,31 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authelia: Use fetcherVersion=4 to fix broken darwin build
-Date: Sat, 27 Jun 2026 11:07:33 +0000
-Message-ID: <535997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authelia: Do not mark darwin build as broken anymore
+Date: Sat, 27 Jun 2026 11:07:34 +0000
+Message-ID: <535997.patch.9eada5cf7b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <535997@nixpkgs.nixlore.dev>
+References: <535997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535997/commits/9eada5cf7b9dcdf590561746da7fe1df02692efa
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Draft PR to check whether this fixes the broken darwin build
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535997
-base-commit: 362f7c3865c6de164f4ed981f5b53374d7145995
+ pkgs/by-name/au/authelia/web.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
+index 0cb4a5747a5d..b2a4a5313508 100644
+--- a/pkgs/by-name/au/authelia/web.nix
++++ b/pkgs/by-name/au/authelia/web.nix
+@@ -62,8 +62,4 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     runHook postInstall
+   '';
+-
+-  # (node:24500) Warning: File descriptor 19 closed but not opened in unmanaged mode
+-  # (node:24500) Warning: File descriptor 19 opened in unmanaged mode twice
+-  meta.broken = stdenv.hostPlatform.isDarwin;
+ })
