@@ -1,15 +1,22 @@
-From: "selenelunii" <selenelunii@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glycin in flatpak apps fails to launch, all SVG rendering broken, "Loader process exited early with status '1'Command"
-Date: Sat, 27 Jun 2026 16:26:58 +0000
-Message-ID: <535787.c4819107457@nixpkgs.nixlore.dev>
-In-Reply-To: <535787@nixpkgs.nixlore.dev>
-References: <535787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Sat, 27 Jun 2026 17:09:41 +0000
+Message-ID: <535735.rc3486443340@nixpkgs.nixlore.dev>
+In-Reply-To: <535735.patch.29607508b9c3@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev> <535735.patch.29607508b9c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535787#issuecomment-4819107457
-X-GitHub-Login: selenelunii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#discussion_r3486443340
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i also have this problem! i don't know how to help to report it
+> diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
+> @@ -24,7 +24,6 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  # fails 8 out of 24 tests, problems when loading libc.so.6
+
+If this is no longer the case after the bump, please `doCheck = true`. (However, I could also be convinced this was just Claude being dumb.)
