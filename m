@@ -1,41 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-assistant-desktop: 0.4.0 -> 0.4.2
-Date: Sat, 27 Jun 2026 13:41:55 +0000
-Message-ID: <536044.patch.aee003a252c6@nixpkgs.nixlore.dev>
-In-Reply-To: <536044@nixpkgs.nixlore.dev>
-References: <536044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresqlPackages.{age,pg_hint_plan,pg_safeupdate,pgaudit}: clean up sources
+Date: Sat, 27 Jun 2026 13:46:50 +0000
+Message-ID: <536045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536044/commits/aee003a252c6e601564d75106597043166dcd3bb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536045
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/desktop-app/compare/0.4.0...0.4.2
+Some of the extensions manage their sources per PG major version - maintenance lagged a bit behind on these.
 
-Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.4.2
+None of these are available for PG 19, yet, but that's more than expected at this stage.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index ef4eaff433f0..54179caddd17 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -30,13 +30,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.4.0";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-Gx6bmipNRT5V5EHSCP6KjZ8Lgt7BcNV8zo0nrhaVmOs=";
-+    hash = "sha256-AzKUv0lEpxM4lVEmgDV89RCD78YKcGNj1FTBs8spdyI=";
-   };
- 
-   patches = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/536045
+base-commit: 4675fd9869ffea04605b360fd465fc2a1f3e4fa2
