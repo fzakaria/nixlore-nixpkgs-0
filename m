@@ -1,27 +1,27 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid-helper: add missing dependency
-Date: Sat, 27 Jun 2026 09:00:18 +0000
-Message-ID: <535956.c4816247927@nixpkgs.nixlore.dev>
-In-Reply-To: <535956@nixpkgs.nixlore.dev>
-References: <535956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_8, pnpm_9: mark insecure
+Date: Sat, 27 Jun 2026 09:01:12 +0000
+Message-ID: <535905.c4816251592@nixpkgs.nixlore.dev>
+In-Reply-To: <535905@nixpkgs.nixlore.dev>
+References: <535905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535956#issuecomment-4816247927
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535905#issuecomment-4816251592
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I also think this is a good opportunity for figuring out which packages aren't used or maintained anyway and drop them rather then keep wasting time fixing them every so often.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Where we got no response from maintainers, I agree with this.
 
-Command: `nixpkgs-review pr 535956`
-Commit: `c6202049fb490b29fa21b7528cf8ab2cab75502a`
+For maintained packages, how are we supposed to fix this?
+Pnpm lockfiles are quite big, one of the bigger ones I've seen is 38k lines and 1.3M. Vendoring them (whether we include the new lock file or write it as a patch), would go against https://github.com/NixOS/nixpkgs/issues/327064.
+I've checked some of these packages and usually upstreams just forget about keeping pnpm up to date (or their whole project in which case we may consider dropping them).
 
----
-### `x86_64-linux`
+If we want to mark them as insecure the only other option right now I see is forking upstream projects.
 
-  :white_check_mark: 1 package built:
+>  We should probably use an override to mark the package insecure but to not break all the applications that are using it via vendoring as broken when backporting this.
 
-- waydroid-helper
+I'm not sure if I understand it, do you mean that for each package depending on `pnpm_8` and `pnpm_9`, we should override pnpm to remove `meta.knownVulnerabilities` from them? I'm not sure how it would work the other way around.
