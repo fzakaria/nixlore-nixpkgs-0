@@ -1,38 +1,32 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/34] nano: 9.0 -> 9.1
-Date: Sat, 27 Jun 2026 10:42:36 +0000
-Message-ID: <535987.patch.31bb29fabc8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/34] nano: remove pname substitution anti-pattern
+Date: Sat, 27 Jun 2026 10:42:37 +0000
+Message-ID: <535987.patch.41d769b35cfc@nixpkgs.nixlore.dev>
 In-Reply-To: <535987@nixpkgs.nixlore.dev>
 References: <535987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/31bb29fabc8ee0e109b507eede0271b4c6e4f852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/41d769b35cfc60ab72a1a671c965490e17b2dd2d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.nano-editor.org/news.php
-(cherry picked from commit d4d4a78d32591023662c8da385e38e0f360de4b7)
+(cherry picked from commit d1700adc89d1ae68efe880a8a88f6735c3872680)
 ---
- pkgs/by-name/na/nano/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/na/nano/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
-index e4a2d0b1ea96..2ab07429d9e6 100644
+index 2ab07429d9e6..2e68584027ee 100644
 --- a/pkgs/by-name/na/nano/package.nix
 +++ b/pkgs/by-name/na/nano/package.nix
-@@ -31,11 +31,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nano";
--  version = "9.0";
-+  version = "9.1";
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   version = "9.1";
  
    src = fetchurl {
-     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
--    hash = "sha256-nzhDdLSWEQoltzrVpf67OEeDxuMYizcGP2d6yQgBP94=";
-+    hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
+-    url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
++    url = "mirror://gnu/nano/nano-${version}.tar.xz";
+     hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
    };
  
-   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
