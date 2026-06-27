@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] tabbyapi: unstable-2026-06-13 -> unstable-2026-06-27; nixos/tabbyapi: add writable HOME and cache
-Date: Sat, 27 Jun 2026 12:52:02 +0000
-Message-ID: <536030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tabbyapi: unstable-2026-06-13 -> unstable-2026-06-27
+Date: Sat, 27 Jun 2026 12:52:03 +0000
+Message-ID: <536030.patch.69dabba80d79@nixpkgs.nixlore.dev>
+In-Reply-To: <536030@nixpkgs.nixlore.dev>
+References: <536030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536030/commits/69dabba80d79adce0a3945fc6f20a34bf0a2aa11
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536021.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a05d7f9e123495a8394c30b3ea96ffc7c82fba41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536030
-base-commit: 1de3e5a5ab62edfc00f87e9287b8d9c8c2f638de
+ pkgs/by-name/ta/tabbyapi/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
+index d4027e187c8d..cac9ebfe2c59 100644
+--- a/pkgs/by-name/ta/tabbyapi/package.nix
++++ b/pkgs/by-name/ta/tabbyapi/package.nix
+@@ -7,14 +7,14 @@
+ }:
+ python3Packages.buildPythonApplication {
+   pname = "tabbyapi";
+-  version = "0-unstable-2026-06-13";
++  version = "0-unstable-2026-06-27";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "theroyallab";
+     repo = "tabbyAPI";
+-    rev = "54850882315d509c984f9fe07fb8f5d04a0b4ba9";
+-    hash = "sha256-rIpI3pCJtfU1AEHBwQCIwuOh4c14N/z8VlX0hdxOC60=";
++    rev = "3cf468c28362c28be1c8fc731ce1ccaf7b2206d0";
++    hash = "sha256-s97YFyij2/oYlClmV2laDrCkkoK4uVZgRsn5WwftLag=";
+   };
+ 
+   build-system = with python3Packages; [
