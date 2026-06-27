@@ -1,49 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pear-desktop: unpinn pnpm to stop depending on marked insecure package and bring it back to cache
-Date: Sat, 27 Jun 2026 05:23:44 +0000
-Message-ID: <535908@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] luaPackages.teal-language-server: 0.1.3-1 -> 0.1.4-1
+Date: Sat, 27 Jun 2026 05:23:45 +0000
+Message-ID: <535907.patch.3efe3c35b5ae@nixpkgs.nixlore.dev>
+In-Reply-To: <535907@nixpkgs.nixlore.dev>
+References: <535907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535907/commits/3efe3c35b5ae432bca177e26554dc3f2ee210b4c
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by starting it via ./result/bin/pear-desktop and listening to some Bring Me The Horizon.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535908
-base-commit: 82db513e4bdfb9749f06ba022a564a55e0055b52
+ pkgs/development/lua-modules/generated-packages.nix | 12 +++++-------
+ pkgs/development/lua-modules/overrides.nix          |  6 +++---
+ 2 files changed, 8 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index bf81a8f8e457..def14215c9b5 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -5937,7 +5937,6 @@ final: prev: {
+       buildLuarocksPackage,
+       fetchFromGitHub,
+       fetchurl,
+-      inspect,
+       ltreesitter,
+       lua-cjson,
+       luafilesystem,
+@@ -5947,22 +5946,21 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "teal-language-server";
+-      version = "0.1.3-1";
++      version = "0.1.4-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/teal-language-server-0.1.3-1.rockspec";
+-          sha256 = "1mqg294rgzcfbfam0qdab3z93j7gsx250hs9f271337gqki34848";
++          url = "mirror://luarocks/teal-language-server-0.1.4-1.rockspec";
++          sha256 = "0hgjlpyc90r3m4n4y6k8vjf5cdkv1q5b1mrfc31pssrhfwplq5hq";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "teal-language";
+         repo = "teal-language-server";
+-        tag = "0.1.3";
+-        hash = "sha256-XuHm6AbcBmv0fyQjlJlBMWqJlGYoveW7BEEN+axMRhw=";
++        tag = "0.1.4";
++        hash = "sha256-5SdKjE690zxLAl2Kwcy2Bk49KUrpkYBPviK+mrQnMec=";
+       };
+ 
+       propagatedBuildInputs = [
+         argparse
+-        inspect
+         ltreesitter
+         lua-cjson
+         luafilesystem
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 6819850eef40..0bbadc0ac269 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -1178,9 +1178,9 @@ in
+     '';
+     postConfigure = (old.postConfigure or "") + ''
+       substituteInPlace ''${rockspecFilename} \
+-        --replace-fail '"ltreesitter == 0.1.0",' '"ltreesitter >= 0.2.0",' \
+-        --replace-fail '"luv == 1.51.0",' '"luv >= 1.51.0",' \
+-        --replace-fail '"tl == 0.24.5",' '"tl >= 0.24.5",'
++        --replace-fail '"ltreesitter == 0.3.0",' '"ltreesitter >= 0.3.0",' \
++        --replace-fail '"luv == 1.52.1",' '"luv >= 1.52.1",' \
++        --replace-fail '"tl == 0.24.8",' '"tl >= 0.24.8",'
+     '';
+   });
+ 
