@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ddhx: 0.9.3 -> 0.10.0
-Date: Sat, 27 Jun 2026 09:33:53 +0000
-Message-ID: <535966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddhx: 0.9.3 -> 0.10.0
+Date: Sat, 27 Jun 2026 09:33:54 +0000
+Message-ID: <535966.patch.baa5a220fe0c@nixpkgs.nixlore.dev>
+In-Reply-To: <535966@nixpkgs.nixlore.dev>
+References: <535966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535966/commits/baa5a220fe0cef8c495eed0e69a5e8b4e7b1e317
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535736.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit fdff66f505315add89b754d5e184e8af8c25b52b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535966
-base-commit: b7cb20f2937213b18f02b77fe695f7b4eb7342a1
+ pkgs/by-name/dd/ddhx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/dd/ddhx/package.nix b/pkgs/by-name/dd/ddhx/package.nix
+index e69826b472ed..033080c49167 100644
+--- a/pkgs/by-name/dd/ddhx/package.nix
++++ b/pkgs/by-name/dd/ddhx/package.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildDubPackage (finalAttrs: {
+   pname = "ddhx";
+-  version = "0.9.3";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dd86k";
+     repo = "ddhx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7sXXkn/B9iN8Iq4X/Rj7BufdHKDBS1aG3pXcInG+UaI=";
++    hash = "sha256-1dbY7xUOpwihrppuB+tyHuV2b12E4Yv2J69LXULxmg0=";
+   };
+ 
+   dubLock = ./dub-lock.json;
