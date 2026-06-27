@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/14]_gspell:_1.14.3_=E2=86=92_1.14.4?=
-Date: Sat, 27 Jun 2026 12:46:21 +0000
-Message-ID: <536024.patch.ea0b4e6872ec@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_13/14]_libshumate:_1.6.1_=E2=86=92_1.6.2?=
+Date: Sat, 27 Jun 2026 12:46:22 +0000
+Message-ID: <536024.patch.965125e46533@nixpkgs.nixlore.dev>
 In-Reply-To: <536024@nixpkgs.nixlore.dev>
 References: <536024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/ea0b4e6872ec13d6e3343645c3cf5ae8271231e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/965125e46533f923607b0a60c53a57d31bbe6984
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gspell/-/compare/1.14.3...1.14.4
+https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.6.1...1.6.2
 ---
- pkgs/by-name/gs/gspell/package.nix | 4 ++--
+ pkgs/by-name/li/libshumate/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gspell/package.nix b/pkgs/by-name/gs/gspell/package.nix
-index 2f210c57d9a2..d0b0af2b7e26 100644
---- a/pkgs/by-name/gs/gspell/package.nix
-+++ b/pkgs/by-name/gs/gspell/package.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/by-name/li/libshumate/package.nix b/pkgs/by-name/li/libshumate/package.nix
+index 0321a1e27dc2..de1ae55529a8 100644
+--- a/pkgs/by-name/li/libshumate/package.nix
++++ b/pkgs/by-name/li/libshumate/package.nix
+@@ -23,7 +23,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "gspell";
--  version = "1.14.3";
-+  version = "1.14.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libshumate";
+-  version = "1.6.1";
++  version = "1.6.2";
  
    outputs = [
      "out"
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gspell/${lib.versions.majorMinor version}/gspell-${version}.tar.xz";
--    hash = "sha256-6LOcZ1VvdUlTYpUvgcokG1o8F8dZYLd/yT+nAsYSpaQ=";
-+    hash = "sha256-5zqJ1oxw+HSK77aw9c/f7D/xc89ESYN/1ssX0en89IY=";
+     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-s2qtNFAHkXhfVGaE0PLtZE5IGf9Oha5noiRfFZ7MstQ=";
++    hash = "sha256-IjZLuY+LUgM0M2q4IkAZagljSJuGpbODKOG+orZPOp4=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [
