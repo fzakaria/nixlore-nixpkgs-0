@@ -1,30 +1,73 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 9.9.0 -> 9.10.0
-Date: Sat, 27 Jun 2026 03:27:44 +0000
-Message-ID: <535892.c4815032707@nixpkgs.nixlore.dev>
-In-Reply-To: <535892@nixpkgs.nixlore.dev>
-References: <535892@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.ai-edge-litert
+Date: Sat, 27 Jun 2026 03:28:04 +0000
+Message-ID: <535894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535892#issuecomment-4815032707
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535894
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 535892`
-Commit: `7d1088918c897f20ea27b93832157662a107761d`
+### Steps to reproduce
+
+1. nix-build -A python3Packages.ai-edge-litert
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/332839043
+
+### Relevant log output
+
+```console
+searching for dependencies of /nix/store/31sq1gg1i9cfk0ld3ljf6f6iyly1942p-python3.13-ai-edge-litert-2.1.5/lib/python3.13/site-packages/ai_edge_litert/vendors/intel_openvino/dispatch/libLiteRtDispatch_IntelOpenvino.so
+    libopenvino.so.2620 -> not found!
+    libopenvino_tensorflow_lite_frontend.so.2620 -> not found!
+```
+
+### Additional context
+
+Seems to be due to https://github.com/NixOS/nixpkgs/pull/532720 causing imcompatible openvino
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.35, NixOS, 26.11 (Zokor), 26.11.20260616.567a49d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+
+### Notify maintainers
+
+@mweinelt 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- calibre
-- calibre-no-speech
-- convertx
-- unbook
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/535894
