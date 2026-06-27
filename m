@@ -1,67 +1,30 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blesh: No keyboard input after latest updates
-Date: Sat, 27 Jun 2026 03:14:54 +0000
-Message-ID: <535733.c4814979408@nixpkgs.nixlore.dev>
-In-Reply-To: <535733@nixpkgs.nixlore.dev>
-References: <535733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] cargo-auditable: 0.7.2 -> 0.7.5
+Date: Sat, 27 Jun 2026 03:32:33 +0000
+Message-ID: <535793.c4815050653@nixpkgs.nixlore.dev>
+In-Reply-To: <535793@nixpkgs.nixlore.dev>
+References: <535793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535733#issuecomment-4814979408
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535793#issuecomment-4815050653
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found the root cause.
+@RossSmyth wants to merge this PR.
 
-In a Linux sandboxed build, `mwg_pp.awk` runs `./make_command.sh hash ...`, but `make_command.sh` has `#!/usr/bin/env bash`. Since `/usr/bin/env` is not available in the Nix Linux sandbox, the command fails with:
-```text
-sh: ./make_command.sh: not found
-```
-`mwg_pp.awk` currently does not check the exit status of the command expansion, so the hash expansion becomes empty and the generated output contains `local hash=''`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RossSmyth is a maintainer of all touched packages on the staging-26.05 branch.
 
-I confirmed this locally by forcing a rebuild with `--option sandbox true`; it reproduces the same empty hashes and the same `sh: ./make_command.sh: not found` messages.
-
-On the Nixpkgs side, the fix should be to patch the build-time shebang:
-```nix
-postPatch = ''
-  patchShebangs --build make_command.sh
-'';
-```
-I also confirmed this fix under `--option sandbox true`: after adding `patchShebangs --build make_command.sh`, the generated `decode.cmap` and `decode.bind` hashes are non-empty, `local hash=''` no longer appears, and keyboard input works after `ble-attach`.
-
-@akinomyoga For upstream, I think it would be safer to fail the build when command expansion fails. A minimal change would be:
-```diff
-diff --git a/make/mwg_pp.awk b/make/mwg_pp.awk
-index cfce5715..571d0d1b 100755
---- a/make/mwg_pp.awk
-+++ b/make/mwg_pp.awk
-@@ -1397,7 +1397,7 @@ function data_define(pair, _sep, _i, _k, _v, _capt, _rex) {
- function data_print(key) {
-   add_line(d_data[key]);
- }
--function execute(command, _line, _caps, _n, _cfile) {
-+function execute(command, _line, _caps, _n, _cfile, _status) {
-   if (match(command, /^(>>?)[[:blank:]]*([^[:blank:]]*)/, _caps) > 0) {
-     # 出力先の変更
-     fflush(m_outpath);
-@@ -1408,9 +1408,10 @@ function execute(command, _line, _caps, _n, _cfile) {
-     }
-   } else {
-     _n = 0;
--    while ((command | getline _line) > 0)
-+    while ((_status = (command | getline _line)) > 0)
-       _lines[_n++] = _line;
--    close(command);
-+    if (_status < 0 || close(command) != 0)
-+      print_error("mwgpp:#%$", "command failed: " command);
- 
-     _cfile = "$(" command ")";
-     gsub(/[\\"]/, "\\\\&", _cfile);
-```
-I can also open an upstream PR for this guard, together with the `skip-readonly-runtime-dir.patch` change if useful. However, both changes are already available as patch files, so I am also fine with you applying/adapting them directly on your side.
-
-If you take them directly, I would appreciate being added as a co-author:
-```text
-Co-authored-by: Katsumi Takeuchi <contact@hibi.day>
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
