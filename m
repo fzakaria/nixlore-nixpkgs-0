@@ -1,15 +1,17 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blesh: No keyboard input after latest updates
-Date: Sat, 27 Jun 2026 11:18:23 +0000
-Message-ID: <535733.c4817064305@nixpkgs.nixlore.dev>
-In-Reply-To: <535733@nixpkgs.nixlore.dev>
-References: <535733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
+Date: Sat, 27 Jun 2026 11:18:53 +0000
+Message-ID: <535825.c4817066040@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535733#issuecomment-4817064305
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4817066040
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now fixed on the master branch. It should reach nixos-unstable soon after the usual tests pass.
+@ninelore Yes yes! Sorry I wasn't clear, I only mean in the case where the user wants to have the `efiBootStub` enabled for example in order to enable `systemd-boot`
+
+EDIT: If the user wants to have `systemd-boot`, THEN, their must have `CONFIG_EFI_STUB` explicitly in their config.
