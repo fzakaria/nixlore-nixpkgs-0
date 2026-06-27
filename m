@@ -1,63 +1,49 @@
-From: "Katsumi Takeuchi" <contact@hibi.day>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blesh: patch build helper shebangs
-Date: Sat, 27 Jun 2026 10:00:37 +0000
-Message-ID: <535972.patch.a530361ef2b7@nixpkgs.nixlore.dev>
-In-Reply-To: <535972@nixpkgs.nixlore.dev>
-References: <535972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.BytesRandomSecure: add patch for CVE-2026-11625
+Date: Sat, 27 Jun 2026 10:01:42 +0000
+Message-ID: <535973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535972/commits/a530361ef2b70186ea6dec789790ac57de1f58f4
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535973
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex CLI with gpt-5.5 default (OpenAI)
----
- pkgs/by-name/bl/blesh/package.nix                     |  8 ++++----
- pkgs/by-name/bl/blesh/skip-readonly-runtime-dir.patch | 10 ----------
- 2 files changed, 4 insertions(+), 14 deletions(-)
- delete mode 100644 pkgs/by-name/bl/blesh/skip-readonly-runtime-dir.patch
+Fixes: #535963
 
-diff --git a/pkgs/by-name/bl/blesh/package.nix b/pkgs/by-name/bl/blesh/package.nix
-index 38f0304d1509..74fba950d70b 100644
---- a/pkgs/by-name/bl/blesh/package.nix
-+++ b/pkgs/by-name/bl/blesh/package.nix
-@@ -28,10 +28,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     # Fix the cache invalidation not working; see
-     # https://github.com/NixOS/nixpkgs/pull/521218#issuecomment-4641313131
-     ./fix-cache-invalidation.patch
--    # ble.sh reaches a runtime-dir fallback under the install base when the
--    # others are unusable (always on WSL); see
--    # https://github.com/NixOS/nixpkgs/pull/521218#issuecomment-4686973408
--    ./skip-readonly-runtime-dir.patch
-   ];
- 
-   # ble.sh embeds the commit id, normally read from .git, which fetchFromGitHub omits.
-@@ -41,6 +37,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     "BLE_GIT_BRANCH=master"
-   ];
- 
-+  postPatch = ''
-+    patchShebangs --build make_command.sh make
-+  '';
-+
-   doCheck = true;
-   # auto-detection runs `make -n check` without makeFlags, which fails without BLE_GIT_COMMIT_ID
-   checkTarget = "check";
-diff --git a/pkgs/by-name/bl/blesh/skip-readonly-runtime-dir.patch b/pkgs/by-name/bl/blesh/skip-readonly-runtime-dir.patch
-deleted file mode 100644
-index e03f56fc2646..000000000000
---- a/pkgs/by-name/bl/blesh/skip-readonly-runtime-dir.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
----- a/ble.pp
--+++ b/ble.pp
--@@ -1934,6 +1934,7 @@
-- function ble/base/initialize-runtime-directory/.base {
--   local tmp_dir=$_ble_base/run
--   if [[ ! -d $tmp_dir ]]; then
--+    [[ -w $_ble_base ]] || return 1
--     ble/bin/mkdir -p "$tmp_dir" || return 1
--     ble/bin/chmod a+rwxt "$tmp_dir" || return 1
--   fi
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535973
+base-commit: 4f2f60c1f93cc4765fdee9a938ee97e61fc24202
