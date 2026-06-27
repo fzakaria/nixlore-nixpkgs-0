@@ -1,15 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-25.11] libheif: mark vulnerable
-Date: Sat, 27 Jun 2026 11:05:22 +0000
-Message-ID: <527171.closed.1782558322@nixpkgs.nixlore.dev>
-In-Reply-To: <527171@nixpkgs.nixlore.dev>
-References: <527171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Sat, 27 Jun 2026 23:13:33 +0000
+Message-ID: <527401.c4822837739@nixpkgs.nixlore.dev>
+In-Reply-To: <527401@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527171
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#issuecomment-4822837739
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3131
