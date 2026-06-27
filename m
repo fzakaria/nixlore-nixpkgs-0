@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] feishin: pnpm_10_29_2 -> pnpm_10
-Date: Sat, 27 Jun 2026 08:37:11 +0000
-Message-ID: <535943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feishin: pnpm_10_29_2 -> pnpm_10
+Date: Sat, 27 Jun 2026 08:37:12 +0000
+Message-ID: <535943.patch.ca7ea526c7ba@nixpkgs.nixlore.dev>
+In-Reply-To: <535943@nixpkgs.nixlore.dev>
+References: <535943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535943/commits/ca7ea526c7ba7fc7a346f680a694979f9ac80627
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535716.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 407aea00ffb74fe4e07eab4dd433c021a072ac3f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535943
-base-commit: dccaa28efc9e92b3ae2c5e988ac934cbe9a04ffa
+ pkgs/by-name/fe/feishin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+index 4e2f82063d42..f8a1a7ee214c 100644
+--- a/pkgs/by-name/fe/feishin/package.nix
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -8,7 +8,7 @@
+   mpv-unwrapped,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_10_29_2,
++  pnpm_10,
+   darwin,
+   actool,
+   copyDesktopItems,
+@@ -42,7 +42,7 @@ buildNpmPackage {
+       version
+       src
+       ;
+-    pnpm = pnpm_10_29_2;
++    pnpm = pnpm_10;
+     fetcherVersion = 3;
+     hash = "sha256-zNOGJ24G0xcgsGK4DmbBm7d1PHTp7IJS+RTALGRtfDg=";
+   };
+@@ -50,7 +50,7 @@ buildNpmPackage {
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+   nativeBuildInputs = [
+-    pnpm_10_29_2
++    pnpm_10
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
