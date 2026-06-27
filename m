@@ -1,15 +1,15 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/oo7-service: init
-Date: Fri, 26 Jun 2026 21:07:07 +0000
-Message-ID: <526624.c4813447037@nixpkgs.nixlore.dev>
-In-Reply-To: <526624@nixpkgs.nixlore.dev>
-References: <526624@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop depends on EOL electron
+Date: Sat, 27 Jun 2026 00:35:00 +0000
+Message-ID: <526914.c4814354020@nixpkgs.nixlore.dev>
+In-Reply-To: <526914@nixpkgs.nixlore.dev>
+References: <526914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526624#issuecomment-4813447037
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526914#issuecomment-4814354020
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @DaRacci for the time you put into review this pr. I'll see if we can get it merged
+Patch isn't included in #535399 either, so it's not going to be available in nixpkgs until another PR.
