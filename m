@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-26.05] nodejs_24: fix majorVersion check
-Date: Sat, 27 Jun 2026 11:25:36 +0000
-Message-ID: <535999.merged.1782559536@nixpkgs.nixlore.dev>
-In-Reply-To: <535999@nixpkgs.nixlore.dev>
-References: <535999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: call configure.py directly
+Date: Sat, 27 Jun 2026 11:27:13 +0000
+Message-ID: <536002.r4585084975@nixpkgs.nixlore.dev>
+In-Reply-To: <536002@nixpkgs.nixlore.dev>
+References: <536002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535999
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536002#pullrequestreview-4585084975
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as a034bfd8a20c9eb507297ea76b63a09850f70b64.
+The PR's base branch is set to `master`, but this PR causes 13998 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
