@@ -1,19 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: allow `override` and `overrideAppImage`
-Date: Sat, 27 Jun 2026 20:04:12 +0000
-Message-ID: <536109.c4821036876@nixpkgs.nixlore.dev>
-In-Reply-To: <536109@nixpkgs.nixlore.dev>
-References: <536109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] unityhub: 3.18.0 -> 3.18.2
+Date: Sat, 27 Jun 2026 20:04:24 +0000
+Message-ID: <536110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536109#issuecomment-4821036876
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536110
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note that the current implementation will cause desktop items (or other entries in the original appimage from `appimageTools.extract` bound by let-in) to still refer to the old definition
+Bot-based backport to `release-26.05`, triggered by a label in #531514.
 
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+install+appimageTools.extract&type=code
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-im thinking of making `extraInstallCommands` in wrap type 2 and pass `appimageContents` as a shell variable so there's no need for `appimageTools.extract` calls
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536110
+base-commit: 266a0eac86f91990a2c598eab2f077da35af02a7
