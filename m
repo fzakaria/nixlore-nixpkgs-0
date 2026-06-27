@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl.tclRequiresCheckHook: refer to tclsh by absolute path
-Date: Sat, 27 Jun 2026 05:40:47 +0000
-Message-ID: <527901.r4584287010@nixpkgs.nixlore.dev>
-In-Reply-To: <527901@nixpkgs.nixlore.dev>
-References: <527901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] onnxruntime: add OpenVINO EP support
+Date: Sat, 27 Jun 2026 20:39:25 +0000
+Message-ID: <527714.c4821477951@nixpkgs.nixlore.dev>
+In-Reply-To: <527714@nixpkgs.nixlore.dev>
+References: <527714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527901#pullrequestreview-4584287010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527714#issuecomment-4821477951
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea but how does that interact with multiple versions of tclsh? Maybe we should use one from path if exists and if not, fall back to the pinned version? But I really have no idea about tcl so that could also be a none issue.
+>  I'll co-author people later, just wanted to get the rebase PR ready.
+
+I think that's still missing.
