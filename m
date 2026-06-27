@@ -1,27 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caesura: 0.27.2 -> 0.31.0
-Date: Sat, 27 Jun 2026 07:51:54 +0000
-Message-ID: <535791.rc3485614094@nixpkgs.nixlore.dev>
-In-Reply-To: <535791.patch.4958cbdb484d@nixpkgs.nixlore.dev>
-References: <535791@nixpkgs.nixlore.dev> <535791.patch.4958cbdb484d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.alibabacloud-ram20150501: 1.2.0 -> 1.2.1
+Date: Sat, 27 Jun 2026 07:57:12 +0000
+Message-ID: <535665.r4584636038@nixpkgs.nixlore.dev>
+In-Reply-To: <535665@nixpkgs.nixlore.dev>
+References: <535665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535791#discussion_r3485614094
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535665#pullrequestreview-4584636038
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caesura/package.nix b/pkgs/by-name/ca/caesura/package.nix
-> @@ -16,32 +17,44 @@ let
-> [...]
-> +            actual_image.width = stored_image.width;
-> +            actual_image.height = stored_image.height;
-> +        }
-> +        if let (Some(actual_audio), Some(stored_audio)) = (&mut actual.audio, &stored.audio) {'
->    '';
->  
->    preCheck = ''
-> +    export HOME=$TMPDIR
+Approved.
 
-Please use `tmpdirAsHomeHook`.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
