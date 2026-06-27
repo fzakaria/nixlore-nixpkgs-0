@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] [Backport release-26.05] libslirp: 4.9.1 -> 4.9.3 (#529311)
+Subject: [PATCH 09/10] Merge release-25.11 into staging-nixos-25.11
 Date: Sat, 27 Jun 2026 10:42:29 +0000
-Message-ID: <535987.patch.2c35e1f7c8f6@nixpkgs.nixlore.dev>
-In-Reply-To: <535987@nixpkgs.nixlore.dev>
-References: <535987@nixpkgs.nixlore.dev>
+Message-ID: <535988.patch.7ea314a22c59@nixpkgs.nixlore.dev>
+In-Reply-To: <535988@nixpkgs.nixlore.dev>
+References: <535988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/2c35e1f7c8f6bc4dba0c316cb09fce348b46556a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535988/commits/7ea314a22c5900d2d942144db07714c3cab6e00b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2c35e1f7c8f6bc4dba0c316cb09fce348b46556a is a merge and has no patch of its own.]
+[nixlore: commit 7ea314a22c5900d2d942144db07714c3cab6e00b is a merge and has no patch of its own.]
