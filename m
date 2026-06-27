@@ -1,21 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hypothesis: Fix CI=1 leaking into nix-shell invocations.
-Date: Sat, 27 Jun 2026 09:13:44 +0000
-Message-ID: <535822.c4816317457@nixpkgs.nixlore.dev>
-In-Reply-To: <535822@nixpkgs.nixlore.dev>
-References: <535822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 1.8.1 -> 1.8.2-0
+Date: Sat, 27 Jun 2026 09:15:32 +0000
+Message-ID: <535766.c4816324556@nixpkgs.nixlore.dev>
+In-Reply-To: <535766@nixpkgs.nixlore.dev>
+References: <535766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535822#issuecomment-4816317457
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535766#issuecomment-4816324556
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked in the latest version: https://github.com/HypothesisWorks/hypothesis/blob/v6.155.7/hypothesis/src/hypothesis/_settings.py#L390-L413
-
-So you can replace the `CI=1` in the hook with:
-
-- `TF_BUILD=true`
-- `bamboo.buildKey=1`
-- any other from the list in the link above
+The 1.8.2-0 is not a real release but an artifact of their release process: https://github.com/NixOS/nixpkgs/pull/532867#issuecomment-4779632520
