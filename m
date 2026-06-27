@@ -1,42 +1,52 @@
 From: "Rasmus Enevoldsen" <rasmus@enev.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/programs/festival: init
-Date: Sat, 27 Jun 2026 18:36:01 +0000
-Message-ID: <536089.patch.a644352ec4db@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixos/sevices/festival.nix: init
+Date: Sat, 27 Jun 2026 18:36:02 +0000
+Message-ID: <536089.patch.112d624a4978@nixpkgs.nixlore.dev>
 In-Reply-To: <536089@nixpkgs.nixlore.dev>
 References: <536089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536089/commits/a644352ec4dba09c53304a81c2067389fd8fdaa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536089/commits/112d624a49786b0b1d2b5d246c793e1fda947b4f
 X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Test all options in services.festival exept for
+- services.festival.openFirewll
+- heap
+
+Testing the Heap at a maximum value takes more RAM then what the VM has.
+It has been tested locally.
+
 Assisted-by: Claude Sonnet 4.6 Low
 ---
- nixos/modules/module-list.nix       |  1 +
- nixos/modules/programs/festival.nix | 98 +++++++++++++++++++++++++++++
- 2 files changed, 99 insertions(+)
- create mode 100644 nixos/modules/programs/festival.nix
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/audio/festival.nix | 155 ++++++++++++++++++++++
+ nixos/tests/all-tests.nix                 |   1 +
+ nixos/tests/festival.nix                  |  84 ++++++++++++
+ 4 files changed, 241 insertions(+)
+ create mode 100644 nixos/modules/services/audio/festival.nix
+ create mode 100644 nixos/tests/festival.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bf8283bd0b02..00f4022d198d 100644
+index 00f4022d198d..839974008650 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -214,6 +214,7 @@
-   ./programs/extra-container.nix
-   ./programs/fcast-receiver.nix
-   ./programs/feedbackd.nix
-+  ./programs/festival.nix
-   ./programs/firefox.nix
-   ./programs/firejail.nix
-   ./programs/fish.nix
-diff --git a/nixos/modules/programs/festival.nix b/nixos/modules/programs/festival.nix
+@@ -436,6 +436,7 @@
+   ./services/amqp/activemq/default.nix
+   ./services/amqp/rabbitmq.nix
+   ./services/audio/alsa.nix
++  ./services/audio/festival.nix
+   ./services/audio/gmediarender.nix
+   ./services/audio/gonic.nix
+   ./services/audio/goxlr-utility.nix
+diff --git a/nixos/modules/services/audio/festival.nix b/nixos/modules/services/audio/festival.nix
 new file mode 100644
-index 000000000000..1b9089b8973a
+index 000000000000..a094353811f8
 --- /dev/null
-+++ b/nixos/modules/programs/festival.nix
-@@ -0,0 +1,98 @@
++++ b/nixos/modules/services/audio/festival.nix
+@@ -0,0 +1,155 @@
 +{
 +  config,
 +  lib,
@@ -44,94 +54,253 @@ index 000000000000..1b9089b8973a
 +  ...
 +}:
 +let
-+  inherit (lib)
-+    literalExpression
-+    mkIf
-+    mkOption
-+    types
-+    ;
-+
-+  cfg = config.programs.festival;
-+
++  inherit (lib) mkIf mkOption types;
++  cfg = config.services.festival;
++  progCfg = config.programs.festival;
 +in
 +{
-+  options = {
-+    programs.festival = {
-+      enable = lib.mkEnableOption "Festival";
++  options.services.festival = {
++    enable = lib.mkEnableOption "the Festival TTS server";
 +
-+      package = lib.mkPackageOption pkgs "festival" { };
++    package = mkOption {
++      type = types.package;
++      default =
++        if progCfg.enable then
++          progCfg.finalPackage
++        else
++          pkgs.festival.withVoices (
++            voices: with voices; [
++              kal_diphone
++            ]
++          );
++      defaultText = lib.literalExpression ''
++        if config.programs.festival.enable then config.programs.festival.finalPackage
++        else pkgs.festival.withVoices (voices: with voices; [ kal_diphone ])
++      '';
++      description = ''
++        The Festival package to use for the server.
++      '';
++    };
 +
-+      defaultVoice = mkOption {
-+        type = types.functionTo types.package;
-+        default = voices: voices.kal_diphone;
-+        defaultText = literalExpression "voices: voices.kal_diphone";
-+        example = literalExpression "voices: voices.cmu_us_slt_cg";
-+        description = ''
-+          The voice Festival should use by default. The voice is automatically
-+          included — you do not need to repeat it in {option}`extraVoices`.
-+        '';
-+      };
++    port = mkOption {
++      type = types.port;
++      default = 1314;
++      description = ''
++        Port for the Festival server to listen on.
++        Sets the `server_port` Scheme variable in `siteinit.scm`.
++      '';
++    };
 +
-+      extraVoices = mkOption {
-+        default = _voices: [ ];
-+        type = types.functionTo (types.listOf types.package);
-+        defaultText = literalExpression "voices: [ ]";
-+        example = literalExpression "voices: with voices; [ kal_diphone cmu_us_aew ]";
-+        description = ''
-+          Extra voices available to Festival.
-+        '';
-+      };
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to open port {option}`services.festival.port` in the firewall.
 +
-+      extraSiteInit = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example = ''
-+          (Parameter.set 'Audio_Method 'Audio_Command)
-+          (Parameter.set 'Audio_Command "''${alsa-utils}/bin/aplay -q -c 1 -t raw -f s16 -r $SR $FILE")
-+        '';
-+        description = ''
-+          Extra Scheme code to append to Festival's {file}`siteinit.scm`.
-+          Uses can be found in the Festival manual.
-+        '';
-+      };
++        ::: {.warning}
++        The Festival server protocol offers no encryption. Before exposing
++        it to a network, configure access control via
++        {option}`services.festival.extraSiteInit` (e.g. `server_access_list`,
++        `server_deny_list`, `server_passwd`).
++        :::
++      '';
++    };
 +
-+      speechdSupport = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Enables support for interoperability on Festival's side between Festival and speech-dispatcher.
-+          Note:
-+           - Do not add too many voices to Festival
-+           - Festival still needs to be available as a daemon (see {option}`sevices.festival`)
-+        '';
-+      };
++    extraSiteInit = mkOption {
++      type = types.lines;
++      default = "";
++      description = ''
++        Extra Scheme expressions appended to {file}`siteinit.scm` for the server
++        package. Evaluated after the port setting.
++        Useful for access control variables such as `server_access_list`,
++        `server_deny_list`, and `server_passwd`.
++      '';
++    };
 +
-+      finalPackage = mkOption {
-+        type = types.package;
-+        visible = false;
-+        readOnly = true;
-+        description = ''
-+          The Festival package including any overrides and extra voices.
-+        '';
-+      };
++    heap = mkOption {
++      type = types.nullOr (types.ints.between 0 67108863);
++      default = null;
++      example = 1000000;
++      description = ''
++        Scheme heap size in Lisp cells (`festival --heap`). Bounded at
++        67108863. Past this, `heap * 32` overflows a signed 32-bit int
++        and crashes Festival.
++      '';
++    };
++
++    finalPackage = mkOption {
++      type = types.package;
++      visible = false;
++      readOnly = true;
++      description = ''
++        The Festival package used by the server, with port and server
++        site-init baked in.
++      '';
 +    };
 +  };
 +
 +  config = mkIf cfg.enable {
-+    programs.festival.finalPackage =
++    services.festival.finalPackage =
 +      let
-+        defaultVoicePkg = cfg.defaultVoice cfg.package.packages;
-+        allVoices = voices: cfg.extraVoices voices ++ [ (cfg.defaultVoice voices) ];
++        serverSiteInit =
++          lib.optionalString (cfg.port != 1314) "(set! server_port ${toString cfg.port})\n"
++          + cfg.extraSiteInit;
 +      in
-+      (cfg.package.override { withSpeechdSupport = cfg.speechdSupport; }).withSiteInitConfig allVoices {
-+        defaultVoice = defaultVoicePkg.passthru.voiceName;
-+        extraSiteInit = cfg.extraSiteInit;
-+      };
++      if serverSiteInit == "" then
++        cfg.package
++      else
++        let
++          oldFestlibdir = "export FESTLIBDIR=\${FESTLIBDIR-'${cfg.package}/lib'}";
++          newFestlibdir = "export FESTLIBDIR=\${FESTLIBDIR-'${lib.placeholder "out"}/lib'}";
++        in
++        pkgs.symlinkJoin {
++          name = "festival-server";
++          paths = [ cfg.package ];
++          meta.mainProgram = "festival";
++          nativeBuildInputs = [ pkgs.makeWrapper ];
++          postBuild = ''
++            source ${pkgs.makeWrapper}/nix-support/setup-hook
++            cp --remove-destination $(realpath $out/lib/siteinit.scm) $out/lib/siteinit.scm
++            chmod u+w $out/lib/siteinit.scm
++            substituteInPlace $out/lib/siteinit.scm \
++              --replace-fail "(provide 'siteinit)" ""
++            cat >> $out/lib/siteinit.scm << 'EOF'
++            ${serverSiteInit}
++            (provide 'siteinit)
++            EOF
++            for bin in $out/bin/*; do
++              if [[ "$(basename "$bin")" != *"-wrapped" ]]; then
++                cp --remove-destination $(realpath "$bin") "$bin"
++                chmod u+w "$bin"
++                substituteInPlace "$bin" \
++                  --replace-fail \
++                    ${pkgs.lib.escapeShellArg oldFestlibdir} \
++                    ${pkgs.lib.escapeShellArg newFestlibdir}
++              fi
++            done
++          '';
++        };
 +
-+    environment.systemPackages = [ cfg.finalPackage ];
++    systemd.user.services.festival = {
++      description = "Festival speech synthesis server";
++      wantedBy = [ "default.target" ];
++      restartTriggers = [ cfg.finalPackage ];
++      serviceConfig = {
++        ExecStart =
++          "${lib.getExe cfg.finalPackage} --server"
++          + lib.optionalString (cfg.heap != null) " --heap ${toString cfg.heap}";
++        Restart = "on-failure";
++      };
++    };
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
 +  };
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ WiredMic ];
 +  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 93de2aeb2ded..2c3a046b26b8 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -579,6 +579,7 @@ in
+   fedimintd = runTest ./fedimintd.nix;
+   ferm = runTest ./ferm.nix;
+   ferretdb = import ./ferretdb.nix { inherit pkgs runTest; };
++  festival = runTest ./festival.nix;
+   fider = runTest ./fider.nix;
+   filebrowser = runTest ./filebrowser.nix;
+   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
+diff --git a/nixos/tests/festival.nix b/nixos/tests/festival.nix
+new file mode 100644
+index 000000000000..7a8954cb5072
+--- /dev/null
++++ b/nixos/tests/festival.nix
+@@ -0,0 +1,84 @@
++{
++  pkgs,
++  self,
++  lib,
++  ...
++}:
++
++# tests:
++# - if the server works
++# - if the port is correct
++# - if extraSiteInit works
++# - if the festival_client can produce audio
++
++let
++  testPort = 6969;
++  testPassword = "testpass";
++in
++{
++  name = "festival-server";
++
++  nodes.machine =
++    { config, pkgs, ... }:
++    {
++      boot.kernelModules = [ "snd-aloop" ];
++
++      programs.festival = {
++        enable = true;
++        defaultVoice = v: v.kal_diphone;
++      };
++
++      services.festival = {
++        enable = true;
++        port = testPort;
++        extraSiteInit = ''(set! server_passwd "${toString testPassword}")'';
++      };
++
++      environment.systemPackages = [ pkgs.alsa-utils ];
++
++      users.users.machine = {
++        isNormalUser = true;
++        linger = true;
++        password = "machine";
++      };
++    };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("festival.service", "machine")
++
++    # Port test — note the closing quote was missing before
++    machine.succeed(
++      "su - machine -c 'journalctl --user --no-pager -o cat'"
++      " | grep -qE 'Festival server started on port ${toString testPort}'"
++    )
++
++    # Wrong password attempt
++    machine.execute(
++      "echo 'Festival test.' | festival_client"
++      " --port ${toString testPort} --passwd wrongpass"
++      " --ttw --otype riff --output /tmp/noauth.wav || true"
++    )
++
++    # Server should have logged a rejection
++    machine.succeed(
++      "su - machine -c 'journalctl --user --no-pager -o cat'"
++      " | grep -q 'rejected'"
++    )
++
++    # Festival Client test
++    machine.succeed(
++      "echo 'Festival test. Festival test.' | festival_client"
++      " --port ${toString testPort} --passwd ${toString testPassword}"
++      " --ttw --otype riff --output /tmp/tts-out.wav"
++    )
++    size = int(machine.succeed("stat -c %s /tmp/tts-out.wav").strip())
++    assert size > 10000, f"Festival WAV too small: {size} bytes"
++
++    machine.fail(
++      "su - machine -c 'journalctl --user --no-pager -o cat'"
++      " | grep -qE 'command not found|Cannot load wavefile|SIOD ERROR'"
++    )
++  '';
 +}
