@@ -1,36 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: update to pnpm 11
-Date: Sat, 27 Jun 2026 08:36:47 +0000
-Message-ID: <535933.c4816126837@nixpkgs.nixlore.dev>
-In-Reply-To: <535933@nixpkgs.nixlore.dev>
-References: <535933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] feishin: pnpm_10_29_2 -> pnpm_10
+Date: Sat, 27 Jun 2026 08:37:11 +0000
+Message-ID: <535943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535933#issuecomment-4816126837
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #535716.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 535933`
-Commit: [`9db30afab530488312db89e648687299103dcdb8`](https://github.com/NixOS/nixpkgs/commit/9db30afab530488312db89e648687299103dcdb8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9db30afab530488312db89e648687299103dcdb8..pull/535933/head))
-Merge: [`0bccb5b6bd04e553025fe330a9c5df0d6be11fe4`](https://github.com/NixOS/nixpkgs/commit/0bccb5b6bd04e553025fe330a9c5df0d6be11fe4)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28283929635/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-darwin` (sandbox = false)
-:x: 1 package failed to build:
-
-- pgrok
-
----
-### `aarch64-darwin` (sandbox = false)
-:x: 1 package failed to build:
-
-- pgrok
+GitHub: https://github.com/NixOS/nixpkgs/pull/535943
+base-commit: dccaa28efc9e92b3ae2c5e988ac934cbe9a04ffa
