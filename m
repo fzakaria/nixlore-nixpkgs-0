@@ -1,30 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freescout: configure meta.changelog
-Date: Sat, 27 Jun 2026 14:22:13 +0000
-Message-ID: <536055.patch.652ecb4d6f29@nixpkgs.nixlore.dev>
-In-Reply-To: <536055@nixpkgs.nixlore.dev>
-References: <536055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] astal.source: 0-unstable-2025-11-26 -> 0-unstable-2026-5-16
+Date: Sat, 27 Jun 2026 14:32:01 +0000
+Message-ID: <535870.c4818436267@nixpkgs.nixlore.dev>
+In-Reply-To: <535870@nixpkgs.nixlore.dev>
+References: <535870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536055/commits/652ecb4d6f29c21d100d1289077b2b858f041748
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535870#issuecomment-4818436267
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freescout/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+I had spent maybe 30 minutes just searching for that PR and couldn't find it -_-
 
-diff --git a/pkgs/by-name/fr/freescout/package.nix b/pkgs/by-name/fr/freescout/package.nix
-index 3e025467f52c..20a2a42f6bad 100644
---- a/pkgs/by-name/fr/freescout/package.nix
-+++ b/pkgs/by-name/fr/freescout/package.nix
-@@ -54,6 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   meta = with lib; {
-+    changelog = "https://github.com/freescout-help-desk/freescout/releases/tag/${finalAttrs.src.tag}";
-     description = "Free self-hosted help desk & shared mailbox";
-     license = licenses.agpl3Only;
-     homepage = "https://freescout.net/";
+And no, it's not any different, it does exactly what your PR does lol
+
+The only difference is that everything is in one PR. I can close this if you feel that's appropriate
