@@ -1,50 +1,49 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] luaPackages.mini-test: 0.17.0-1 -> 0.18.0-1
+Subject: [PATCH 0/1] pear-desktop: unpinn pnpm to stop depending on marked insecure package and bring it back to cache
 Date: Sat, 27 Jun 2026 05:23:44 +0000
-Message-ID: <535907.patch.b92a3029b56c@nixpkgs.nixlore.dev>
-In-Reply-To: <535907@nixpkgs.nixlore.dev>
-References: <535907@nixpkgs.nixlore.dev>
+Message-ID: <535908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535907/commits/b92a3029b56c947ce909c5fb51a62796855567a7
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Tested by starting it via ./result/bin/pear-desktop and listening to some Bring Me The Horizon.
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 26528d92737f..bf81a8f8e457 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -4712,21 +4712,21 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "mini.test";
--      version = "0.17.0-1";
-+      version = "0.18.0-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/mini.test-0.17.0-1.rockspec";
--          sha256 = "0k9qvizfb3if0r20zid8had91ckkfy061lznvmi4r9hyy421dwfw";
-+          url = "mirror://luarocks/mini.test-0.18.0-1.rockspec";
-+          sha256 = "0k0pdp5qalfhcmdaqi0mz3s0p7rwq88bjcs6b7s5z80rqrhji67k";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/echasnovski/mini.test/archive/v0.17.0.zip";
--        sha256 = "0hffg59cn8dlhnjnkcfs9vannf10n2j33lna2d8zbaxajxaa8jks";
-+        url = "https://github.com/nvim-mini/mini.test/archive/v0.18.0.zip";
-+        sha256 = "1q1qy3f0mxrqx96gq4q3h4w2qip40lqkyd9vs65zc76wj9wx37hw";
-       };
- 
-       disabled = luaOlder "5.1";
- 
-       meta = {
--        homepage = "https://github.com/echasnovski/mini.test";
-+        homepage = "https://github.com/nvim-mini/mini.test";
-         license = lib.licenses.mit;
-         description = "Test neovim plugins. Part of the mini.nvim suite.";
-       };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/535908
+base-commit: 82db513e4bdfb9749f06ba022a564a55e0055b52
