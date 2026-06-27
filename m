@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File Browser: Out-of-scope file deletion by a Create-only scoped user via symlink-following RemoveAll in upload failure-cleanup
-Date: Sat, 27 Jun 2026 04:32:53 +0000
-Message-ID: <535565.closed.1782534773@nixpkgs.nixlore.dev>
-In-Reply-To: <535565@nixpkgs.nixlore.dev>
-References: <535565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.45.1 -> 1.46.0
+Date: Sat, 27 Jun 2026 04:42:56 +0000
+Message-ID: <535666.r4584140404@nixpkgs.nixlore.dev>
+In-Reply-To: <535666@nixpkgs.nixlore.dev>
+References: <535666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535565
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535666#pullrequestreview-4584140404
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
