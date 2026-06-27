@@ -1,15 +1,27 @@
-From: "Diax170" <Diax170@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bezel: 1.0.0 -> 1.1.0, nixos/bezel: init
-Date: Sat, 27 Jun 2026 08:08:31 +0000
-Message-ID: <534821.c4816006535@nixpkgs.nixlore.dev>
-In-Reply-To: <534821@nixpkgs.nixlore.dev>
-References: <534821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oven-media-engine: 0.17.1-> 0.20.5
+Date: Sat, 27 Jun 2026 08:14:18 +0000
+Message-ID: <534977.c4816022106@nixpkgs.nixlore.dev>
+In-Reply-To: <534977@nixpkgs.nixlore.dev>
+References: <534977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534821#issuecomment-4816006535
-X-GitHub-Login: Diax170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534977#issuecomment-4816022106
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I found some time and the Bezel module now uses `services.udev.extraRules` again. There's a `services.bezel.enableUdevRules` which enable the extra rule. But I'm not sure whether it sould also enable [`hardware.uinput.enable`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/uinput.nix) (it currently doesn't) since it also contains udev rules. And it seems like the input group already has access to `/dev/input/event*` so the rules are probably redundant
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534977`
+Commit: `f82f84664d59b462cd5ad75e98609dd0b13e3f93`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oven-media-engine
