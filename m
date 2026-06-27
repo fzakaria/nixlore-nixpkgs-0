@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ogulcancelik" <ogulcancelik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl_gamecontrollerdb: 0-unstable-2026-06-12 -> 0-unstable-2026-06-26
-Date: Sat, 27 Jun 2026 12:46:53 +0000
-Message-ID: <536026.patch.9302bd550762@nixpkgs.nixlore.dev>
-In-Reply-To: <536026@nixpkgs.nixlore.dev>
-References: <536026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herdr: fix darwin build
+Date: Sat, 27 Jun 2026 12:49:00 +0000
+Message-ID: <536027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536026/commits/9302bd5507628bc5acf8dd96d71532b84245717c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536027
+X-GitHub-Login: ogulcancelik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix Herdr's Darwin build by making the vendored `libghostty-vt` Zig build see the Apple SDK tools it probes for.
 
-diff --git a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-index a0e88a3b31dd..4a7ec7a46f7c 100644
---- a/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-+++ b/pkgs/by-name/sd/sdl_gamecontrollerdb/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sdl_gamecontrollerdb";
--  version = "0-unstable-2026-06-12";
-+  version = "0-unstable-2026-06-26";
- 
-   src = fetchFromGitHub {
-     owner = "mdqinc";
-     repo = "SDL_GameControllerDB";
--    rev = "998d5b08b5b33bdf3a63b2ef8f2ac4ccc664e2f6";
--    hash = "sha256-OdamCeHnPH0zc5Uac6KMpltIIEQMAfQwcopzg5ytUy8=";
-+    rev = "513c72e34569e0f471dde7aa26eecb23946c3ef7";
-+    hash = "sha256-IZ6BYtxFRu8Kt+Ege3xf+E9dlMBHXFWvdvYdKEFAIM8=";
-   };
- 
-   dontBuild = true;
+Herdr's build script runs `zig build` for vendored `libghostty-vt`. On Darwin, Zig 0.15 calls `xcode-select --print-path` and `xcrun --sdk macosx --show-sdk-path` while resolving the native libc/SDK. The Nix build environment did not provide those commands, so the package failed with `DarwinSdkNotFound`.
+
+This adds Darwin-only shims for those SDK discovery commands and adds `cctools` for `libtool`.
+
+Upstream issue: https://github.com/ogulcancelik/herdr/issues/830
+
+Validation:
+- `git diff --check`
+- Reproduced the underlying Zig failure on macOS by hiding Apple SDK tools from `PATH`
+- Verified the same vendored Zig build succeeds with equivalent `xcode-select`/`xcrun` shims plus `libtool`
+- Confirmed by another affected Darwin user here: https://github.com/ogulcancelik/herdr/issues/830#issuecomment-4817549745
+
+AI assistance was used to investigate the failure and prepare this patch. I reviewed the resulting change.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536027
+base-commit: 8e416e946722a9165dbe79f695bd3a34be4eac82
