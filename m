@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubo: Fix typo in fuse setting
-Date: Sat, 27 Jun 2026 11:18:04 +0000
-Message-ID: <535996.merged.1782559084@nixpkgs.nixlore.dev>
-In-Reply-To: <535996@nixpkgs.nixlore.dev>
-References: <535996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.BytesRandomSecureTiny: add patch for CVE-2026-11702
+Date: Sat, 27 Jun 2026 11:20:42 +0000
+Message-ID: <535971.merged.1782559242@nixpkgs.nixlore.dev>
+In-Reply-To: <535971@nixpkgs.nixlore.dev>
+References: <535971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535996
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535971
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8635805e369fe9d6298bebd2bdf35574519ec6e.
+Merged into master as 4352ea32e8f87b40b788ad152cf5b6ede5b850d1.
