@@ -1,19 +1,17 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "LuminarLeaf" <LuminarLeaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.copy-toolkit: 2021-12-20 -> 1.1
-Date: Sat, 27 Jun 2026 06:31:08 +0000
-Message-ID: <535654.r4584429666@nixpkgs.nixlore.dev>
-In-Reply-To: <535654@nixpkgs.nixlore.dev>
-References: <535654@nixpkgs.nixlore.dev>
+Subject: Re: linux_zen: installs vmlinuz instead of bzImage on x86_64-linux
+Date: Sat, 27 Jun 2026 06:35:13 +0000
+Message-ID: <535850.c4815669041@nixpkgs.nixlore.dev>
+In-Reply-To: <535850@nixpkgs.nixlore.dev>
+References: <535850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535654#pullrequestreview-4584429666
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535850#issuecomment-4815669041
+X-GitHub-Login: LuminarLeaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/user-attachments/assets/b0b655e8-0509-40fc-bb80-3fffd32d0dc1
 
-This is just an internal metadata `version` change to match upstream versioning. The source package has not changed.
-
-Reviewed-by: sedlund <sedlund@users.noreply.github.com>
+Same issue with xanmod
