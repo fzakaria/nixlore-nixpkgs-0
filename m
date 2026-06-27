@@ -1,53 +1,34 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/34] libgit2: add withExperimentalSha256 argument
+Subject: [PATCH 07/10] Reapply "linux_6_12: 6.12.93 -> 6.12.94"
 Date: Sat, 27 Jun 2026 10:42:27 +0000
-Message-ID: <535987.patch.6df0ff292cea@nixpkgs.nixlore.dev>
-In-Reply-To: <535987@nixpkgs.nixlore.dev>
-References: <535987@nixpkgs.nixlore.dev>
+Message-ID: <535988.patch.bdb36c4976a9@nixpkgs.nixlore.dev>
+In-Reply-To: <535988@nixpkgs.nixlore.dev>
+References: <535988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/6df0ff292cea6f899cb8a1da05e0e7945dac58d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535988/commits/bdb36c4976a9b17cb2d0fe9f8c4b5de10fd9ba1e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bff3d1a971098e1a7e2ae1c7a1de31f7e04a1d66)
+This reverts commit 34fd6dd31739292f25d016c2ae19d4ca5a8d3ba1.
 ---
- pkgs/by-name/li/libgit2/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
-index bfac9149df06..6ecfe9388430 100644
---- a/pkgs/by-name/li/libgit2/package.nix
-+++ b/pkgs/by-name/li/libgit2/package.nix
-@@ -17,6 +17,7 @@
-   gitstatus,
-   llhttp,
-   withGssapi ? false,
-+  withExperimentalSha256 ? false,
-   krb5,
- }:
- 
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DUSE_HTTP_PARSER=llhttp"
-     "-DUSE_SSH=ON"
-     (lib.cmakeBool "USE_GSSAPI" withGssapi)
-+    (lib.cmakeBool "EXPERIMENTAL_SHA256" withExperimentalSha256)
-     "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isWindows [
-@@ -89,6 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
-     )
-   '';
- 
-+  postInstall = lib.optionalString withExperimentalSha256 ''
-+    # Downstream Rust bindings (git2-rs / git2-sys) expect experimental headers
-+    # to be located at 'git2/experimental.h', but upstream libgit2 installs them
-+    # into 'git2-experimental/' when EXPERIMENTAL_SHA256 is enabled.
-+    ln -s git2-experimental $dev/include/git2
-+  '';
-+
-   passthru.tests = lib.mapAttrs (_: v: v.override { libgit2 = finalAttrs.finalPackage; }) {
-     inherit libgit2-glib;
-     inherit (python3Packages) pygit2;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index c71350cfe8a5..54ff5434cfe3 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "6.12": {
+-        "version": "6.12.93",
+-        "hash": "sha256:18sg154hqw8l98pfim2hjm1y604h5dwn9gj3gyncas8bgjl4h9j9",
++        "version": "6.12.94",
++        "hash": "sha256:1ln83ljmc7wr1nrjjq1hp1m1vx54j7i6i15m3hqb73a1p4ra5679",
+         "lts": true
+     },
+     "6.18": {
