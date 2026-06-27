@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] appimageTools: allow `override` and `overrideAppImage`
-Date: Sat, 27 Jun 2026 22:04:53 +0000
-Message-ID: <536109.closed.1782597893@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 22:04:55 +0000
+Message-ID: <536109.reopened.1782597895@nixpkgs.nixlore.dev>
 In-Reply-To: <536109@nixpkgs.nixlore.dev>
 References: <536109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
