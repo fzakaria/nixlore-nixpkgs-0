@@ -1,19 +1,23 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: use nixos-render-docs from tree
-Date: Sat, 27 Jun 2026 08:34:36 +0000
-Message-ID: <535702.c4816114593@nixpkgs.nixlore.dev>
-In-Reply-To: <535702@nixpkgs.nixlore.dev>
-References: <535702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
+Date: Sat, 27 Jun 2026 08:35:43 +0000
+Message-ID: <535825.c4816121598@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535702#issuecomment-4816114593
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4816121598
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently that's NixOS Cache. The Nixpkgs CI cachix would also be acceptable, if we can be confident the majority of PRs would end up building an identical nixos-render-docs drv. [↩](https://github.com/NixOS/nixpkgs/pull/535702#user-content-fnref-1-08078006491019f3d55ab431265951ba)
+> I still don't understand this code so I asked Claude again since it has all the context and seems confident:
 
-I'm pretty certain the largest majority of all PRs would use the same nixos-render-docs. docs prs that change nixos-render-docs would usually not be mixed with stdenv changes. Since they are totally different scopes.
+Have you familiarized yourself with our [AI/LLM policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) yet?
 
-As you noticed we use the *from-tree nixos-render-docs* for building the *nixos manual* and it doesnt seem to be a problem. We can try using the same *from-tree nixos-render-docs* which is already cached at this point for also building the nixpkgs-manual.
+In particular, I'd like to point out the following:
+
+> Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately, without simply forwarding messages back and forth to automated tools.
+
+If this is clearly not the case there is no way for this PR to continue.
