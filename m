@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.5.4 -> 4.5.5
-Date: Sat, 27 Jun 2026 04:21:40 +0000
-Message-ID: <532804.c4815196081@nixpkgs.nixlore.dev>
-In-Reply-To: <532804@nixpkgs.nixlore.dev>
-References: <532804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.35.0 -> 5.36.0
+Date: Sat, 27 Jun 2026 04:29:07 +0000
+Message-ID: <532907.r4584123577@nixpkgs.nixlore.dev>
+In-Reply-To: <532907@nixpkgs.nixlore.dev>
+References: <532907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532804#issuecomment-4815196081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532907#pullrequestreview-4584123577
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #535899
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
