@@ -1,23 +1,21 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openmpCheckPhaseHook: init
-Date: Sat, 27 Jun 2026 11:36:05 +0000
-Message-ID: <535725.c4817200883@nixpkgs.nixlore.dev>
-In-Reply-To: <535725@nixpkgs.nixlore.dev>
-References: <535725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
+Date: Sat, 27 Jun 2026 11:39:30 +0000
+Message-ID: <535825.c4817218773@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535725#issuecomment-4817200883
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4817218773
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was intended to catch *most* of the runaway `OMP_NUM_THREADS` situation. As part of that, i decided to remove all undocumented explicit definitions of `OMP_NUM_THREADS` as i suspected it was being copied around as a bandaid fix a lot, without real considerations being put in.
+In the end, it looks like a lot of simplifications could be made by just removing the `features` attribute all together. Instead, whenever a kernel feature is required, we could instead directly check the kernel's config attributes. 
 
-I also believe the default of 1 thread is sensible. It avoids a whole bunch of headaches of race conditions and other non-reproducible behavior.
+It's a little bit less flexible if those kernel config change names upstream, but more straightforward to understand and work with I think.
 
-> sometimes had in the past for specific kernels on some CPUs only manifested in parallel runs,
+In the extreme case of the user packaging a prebuilt kernel, they would still have to provide a config with at least the few options that are being checked by the rest of nixpkgs/NixOS.
 
-I don't think this is *ever* a useful indicator for builds done on hydra. This *may* be a useful indicator during testing/updating, fair.
-
-Two threads are manageable by hydra. If you want two threads, open a PR (against staging-next) and review-request me, we can do that relatively quickly. Put a comment why, so the rationale is documented. But the default wherever there isn't an explicit number should be 1 i think.
+Of course, this wouldn't be a solution for `26.05` as it would change the user interface.
