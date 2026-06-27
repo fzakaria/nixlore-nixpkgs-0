@@ -1,47 +1,66 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nezha-theme-nazhua: 0.8.0 -> 1.2.0
-Date: Sat, 27 Jun 2026 07:01:30 +0000
-Message-ID: <535927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha-theme-nazhua: 0.8.0 -> 1.2.0
+Date: Sat, 27 Jun 2026 07:01:31 +0000
+Message-ID: <535927.patch.a32b83d1cf31@nixpkgs.nixlore.dev>
+In-Reply-To: <535927@nixpkgs.nixlore.dev>
+References: <535927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535927/commits/a32b83d1cf315cc4121fa027d4b4454c872ac9fc
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535927
-base-commit: a1e44e83e254f86221c1a36831babacccfdf0730
+ .../by-name/ne/nezha-theme-nazhua/package.nix | 26 ++++---------------
+ 1 file changed, 5 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+index 307939677eb6..63453cf78be9 100644
+--- a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+@@ -1,38 +1,22 @@
+ {
+   lib,
+-  stdenvNoCC,
++  buildNpmPackage,
+   fetchFromGitHub,
+-  yarnConfigHook,
+-  yarnBuildHook,
+-  yarnInstallHook,
+-  fetchYarnDeps,
+-  nodejs,
+   nix-update-script,
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++buildNpmPackage (finalAttrs: {
+   pname = "nezha-theme-nazhua";
+-  version = "0.8.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hi2shark";
+     repo = "nazhua";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kXiFvVSwOXn/MDwQIBmN+1wp8wO4P9hw1zcYcTBHmXA=";
++    hash = "sha256-lyrkWJDMMMellM8lIaZMvxXJT54gjjP4gnwxMcytrdA=";
+   };
+ 
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-/CQsG3iQdPyKHdApeMzq4w90NsMBdLXUP2lya8vtK5Q=";
+-  };
+-
+-  nativeBuildInputs = [
+-    yarnConfigHook
+-    yarnBuildHook
+-    yarnInstallHook
+-    # Needed for executing package.json scripts
+-    nodejs
+-  ];
++  npmDepsHash = "sha256-V+fdXp2QevPRYQQ4j5w9OQro6w3qnyi7imhgzGdUiVs=";
+ 
+   # Copied from .github/workflows/release.yml
+   env = {
