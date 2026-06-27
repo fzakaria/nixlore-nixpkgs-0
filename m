@@ -1,30 +1,71 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matcha: 0.40.1 -> 0.43.0
-Date: Sat, 27 Jun 2026 12:28:08 +0000
-Message-ID: <536016.c4817486705@nixpkgs.nixlore.dev>
-In-Reply-To: <536016@nixpkgs.nixlore.dev>
-References: <536016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xstatic-bootbox: migrate to pyproject
+Date: Sat, 27 Jun 2026 12:31:42 +0000
+Message-ID: <536018.c4817508434@nixpkgs.nixlore.dev>
+In-Reply-To: <536018@nixpkgs.nixlore.dev>
+References: <536018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536016#issuecomment-4817486705
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536018#issuecomment-4817508434
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andrinoff wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: andrinoff is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: andrinoff is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 536018`
+Commit: [`5f8a935b506d612f249692d28ee2487134a80301`](https://github.com/NixOS/nixpkgs/commit/5f8a935b506d612f249692d28ee2487134a80301) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f8a935b506d612f249692d28ee2487134a80301..pull/536018/head))
+Merge: [`0beaebfcdca6d77df33e8c934a38af397e8dd695`](https://github.com/NixOS/nixpkgs/commit/0beaebfcdca6d77df33e8c934a38af397e8dd695)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28289095800
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootbox.dist
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootbox.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootbox.dist
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootbox.dist
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootbox.dist
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootbox.dist
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- bepasty
+- bepasty.dist
+- python313Packages.xstatic-bootbox
+- python313Packages.xstatic-bootbox.dist
+- python314Packages.xstatic-bootbox
+- python314Packages.xstatic-bootbox.dist
