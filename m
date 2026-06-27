@@ -1,39 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-webrisk: 1.21.0 -> 1.22.0
-Date: Sat, 27 Jun 2026 08:42:44 +0000
-Message-ID: <535951.patch.4f9bbfc5a8f3@nixpkgs.nixlore.dev>
-In-Reply-To: <535951@nixpkgs.nixlore.dev>
-References: <535951@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.ai-edge-litert
+Date: Sat, 27 Jun 2026 08:42:45 +0000
+Message-ID: <535894.c4816156005@nixpkgs.nixlore.dev>
+In-Reply-To: <535894@nixpkgs.nixlore.dev>
+References: <535894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535951/commits/4f9bbfc5a8f392c4231ec5d5522b0c1a74d6a35d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535894#issuecomment-4816156005
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-webrisk-v1.22.0/packages/google-cloud-webrisk/CHANGELOG.md
----
- .../python-modules/google-cloud-webrisk/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This regressed in the openvino 2026.2.1 update, which ai-edge-litert is not expecting. I honestly expected them to release an updated [version](https://pypi.org/project/ai-edge-litert/#history) by now, but they surely have not.
 
-diff --git a/pkgs/development/python-modules/google-cloud-webrisk/default.nix b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-index e99b9f90c206..b1bd9f39a93e 100644
---- a/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-webrisk/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-webrisk";
--  version = "1.21.0";
-+  version = "1.22.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_webrisk";
-     inherit (finalAttrs) version;
--    hash = "sha256-/PcV2opz3zaGerJk6rCOQNwZbxV2FqY/3BLMNQzO8Pc=";
-+    hash = "sha256-OjJcQDXpbtq4RB8Cev6UgCqvDByOXmoJ306oFlQtryQ=";
-   };
- 
-   build-system = [ setuptools ];
+We are not doing a source build for ai-edge-litert, so our options are fairly limited.
+
+```
+    libopenvino.so.2620 -> not found!
+    libopenvino_tensorflow_lite_frontend.so.2620 -> not found!
+```
+
+This says it wants openvino 2026.2.0, but we have 2026.2.1.
