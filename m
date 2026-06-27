@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cook-cli: 0.32.0 -> 0.32.1
-Date: Sat, 27 Jun 2026 14:56:39 +0000
-Message-ID: <536059.patch.2e64b7222e7a@nixpkgs.nixlore.dev>
-In-Reply-To: <536059@nixpkgs.nixlore.dev>
-References: <536059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] shaperglot-cli: 1.2.0 -> 1.2.1
+Date: Sat, 27 Jun 2026 15:02:08 +0000
+Message-ID: <536058.c4818586342@nixpkgs.nixlore.dev>
+In-Reply-To: <536058@nixpkgs.nixlore.dev>
+References: <536058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536059/commits/2e64b7222e7a78c92fdc1cfd039417f4779b23fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536058#issuecomment-4818586342
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cook-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
-index 45b16aa6fd80..b71119b5aee7 100644
---- a/pkgs/by-name/co/cook-cli/package.nix
-+++ b/pkgs/by-name/co/cook-cli/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cook-cli";
--  version = "0.32.0";
-+  version = "0.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "cooklang";
-     repo = "cookcli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Lft44tBo8l+EhqEHuq6mKBVTjgpewd34SPtloVwkmGc=";
-+    hash = "sha256-r6h7IHYvy3/3OS+6aueHj9ONXSYJ1K7gq7pcNTqN8wY=";
-   };
- 
--  cargoHash = "sha256-pSvf3xW5UJWc6Z39w2FI5yoZS8KJpQj04LcTrNFrtGk=";
-+  cargoHash = "sha256-agUqBXhLsjS1nVRwzuiUZomhcYdiXBLU1xX9xh8zN+c=";
- 
-   # Build without the self-updating feature
-   buildNoDefaultFeatures = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
