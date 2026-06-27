@@ -1,8 +1,8 @@
 From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lore, nixos/loreserver, nixosTests.loreserver: init at 0.8.4
-Date: Sat, 27 Jun 2026 15:39:08 +0000
-Message-ID: <532842.closed.1782574748@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 15:39:13 +0000
+Message-ID: <532842.reopened.1782574753@nixpkgs.nixlore.dev>
 In-Reply-To: <532842@nixpkgs.nixlore.dev>
 References: <532842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
