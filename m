@@ -1,50 +1,61 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/34] cargo-auditable: 0.7.2 -> 0.7.5
-Date: Sat, 27 Jun 2026 10:42:31 +0000
-Message-ID: <535987.patch.612b911b331b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/34] cargo-auditable: add nix-update-script
+Date: Sat, 27 Jun 2026 10:42:32 +0000
+Message-ID: <535987.patch.54720e047e56@nixpkgs.nixlore.dev>
 In-Reply-To: <535987@nixpkgs.nixlore.dev>
 References: <535987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/612b911b331b4766e08aad9e8e58a3adadb806b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/54720e047e563207f5a3124499832f3dea242d43
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f3fc4042f5058ab5766b7fb65046bebe26f13b76)
+(cherry picked from commit 5cd317d2dab4c51471a8603f55ad3728eea811e1)
 ---
- pkgs/by-name/ca/cargo-auditable/builder.nix | 2 ++
- pkgs/by-name/ca/cargo-auditable/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-auditable/builder.nix | 5 ++++-
+ pkgs/by-name/ca/cargo-auditable/package.nix | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ca/cargo-auditable/builder.nix b/pkgs/by-name/ca/cargo-auditable/builder.nix
-index 348ff29ef61a..0fa045556116 100644
+index 0fa045556116..da652a61fcad 100644
 --- a/pkgs/by-name/ca/cargo-auditable/builder.nix
 +++ b/pkgs/by-name/ca/cargo-auditable/builder.nix
-@@ -21,6 +21,8 @@ lib.extendMkDerivation {
+@@ -16,6 +16,7 @@ lib.extendMkDerivation {
+       auditable ? true,
+       hash ? "",
+       cargoHash ? "",
++      passthru ? { },
+       ...
+     }:
      {
-       inherit auditable pname;
+@@ -47,7 +48,9 @@ lib.extendMkDerivation {
+         installManPage cargo-auditable/cargo-auditable.1
+       '';
  
-+      __structuredAttrs = true;
-+
-       src = fetchFromGitHub {
-         owner = "rust-secure-code";
-         repo = "cargo-auditable";
+-      passthru.bootstrap = auditable-bootstrap;
++      passthru = passthru // {
++        bootstrap = auditable-bootstrap;
++      };
+ 
+       meta = {
+         description = "Tool to make production Rust binaries auditable";
 diff --git a/pkgs/by-name/ca/cargo-auditable/package.nix b/pkgs/by-name/ca/cargo-auditable/package.nix
-index b74e0abbd515..371169459144 100644
+index 371169459144..064df430d374 100644
 --- a/pkgs/by-name/ca/cargo-auditable/package.nix
 +++ b/pkgs/by-name/ca/cargo-auditable/package.nix
-@@ -18,9 +18,9 @@ let
-     auditable-bootstrap = bootstrap;
-   };
- 
--  version = "0.7.2";
--  hash = "sha256-hR6PjTOps8JSM7UbfGlCoZmmwtWExVqYwh4lxDiFWdc=";
--  cargoHash = "sha256-JEfnUJ9J6Xak3AOCwQCnu+v+3Wl3QbXX20qVFWB6040=";
-+  version = "0.7.5";
-+  hash = "sha256-0VONJCv/msLcGenItWMLJ7DH79RTD6vsU9gX/nphh1g=";
-+  cargoHash = "sha256-/iAYib+xDQSJ8B559/V7b994ErSUGsPSDx64jFF5B6I=";
- 
-   # cargo-auditable cannot be built with cargo-auditable until cargo-auditable is built
-   bootstrap = auditableBuilder {
+@@ -2,6 +2,7 @@
+   buildPackages,
+   callPackage,
+   makeRustPlatform,
++  nix-update-script,
+ }:
+ let
+   # Need to use the build platform rustc and Cargo so that
+@@ -32,4 +33,5 @@ in
+ auditableBuilder {
+   inherit version hash cargoHash;
+   auditable = true;
++  passthru.updateScript = nix-update-script { };
+ }
