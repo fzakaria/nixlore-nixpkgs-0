@@ -1,15 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/34] [Backport staging-nixos-26.05] cargo-auditable: 0.7.2 -> 0.7.5 (#535009)
-Date: Sat, 27 Jun 2026 10:42:35 +0000
-Message-ID: <535987.patch.b6a402afb566@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/34] nano: 9.0 -> 9.1
+Date: Sat, 27 Jun 2026 10:42:36 +0000
+Message-ID: <535987.patch.31bb29fabc8e@nixpkgs.nixlore.dev>
 In-Reply-To: <535987@nixpkgs.nixlore.dev>
 References: <535987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/b6a402afb5665cd5bc4dece5e1fac2df62e17209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535987/commits/31bb29fabc8ee0e109b507eede0271b4c6e4f852
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b6a402afb5665cd5bc4dece5e1fac2df62e17209 is a merge and has no patch of its own.]
+Changes: https://www.nano-editor.org/news.php
+(cherry picked from commit d4d4a78d32591023662c8da385e38e0f360de4b7)
+---
+ pkgs/by-name/na/nano/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
+index e4a2d0b1ea96..2ab07429d9e6 100644
+--- a/pkgs/by-name/na/nano/package.nix
++++ b/pkgs/by-name/na/nano/package.nix
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "9.0";
++  version = "9.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    hash = "sha256-nzhDdLSWEQoltzrVpf67OEeDxuMYizcGP2d6yQgBP94=";
++    hash = "sha256-X0d2QnTLdTI0nOCqIOwQ8ejoUabp+j62aBLEPRltsEI=";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
