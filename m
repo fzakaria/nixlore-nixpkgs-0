@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] pnpm_8, pnpm_9: mark insecure
-Date: Sat, 27 Jun 2026 19:31:58 +0000
-Message-ID: <536106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pnpm_8: mark insecure
+Date: Sat, 27 Jun 2026 19:31:59 +0000
+Message-ID: <536106.patch.58ddca0e1af0@nixpkgs.nixlore.dev>
+In-Reply-To: <536106@nixpkgs.nixlore.dev>
+References: <536106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536106/commits/58ddca0e1af00896d94b594d7b02b82b0d2fa89d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535905.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit aa378c0be68ca966cf5cf9c51fc81271b35b3e49)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536106
-base-commit: 39894d27c14ae6ff031db72b0b3b28b2cdc28a8e
+ pkgs/development/tools/pnpm/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 4339c86d09cb..d89bd2034f84 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -9,6 +9,15 @@ let
+     "8" = {
+       version = "8.15.9";
+       hash = "sha256-2qJ6C1QbxjUyP/lsLe2ZVGf/n+bWn/ZwIVWKqa2dzDY=";
++      knownVulnerabilities = [
++        "CVE-2026-48995"
++        "CVE-2026-50014"
++        "CVE-2026-50015"
++        "CVE-2026-50016"
++        "CVE-2026-50017"
++        "CVE-2026-50573"
++        "CVE-2026-55699"
++      ];
+     };
+     "9" = {
+       version = "9.15.9";
