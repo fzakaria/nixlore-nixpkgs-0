@@ -1,54 +1,83 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herdr: fix Darwin builds
-Date: Sat, 27 Jun 2026 12:18:16 +0000
-Message-ID: <536015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herdr: add darwin support, fix meta, and improve update script
+Date: Sat, 27 Jun 2026 12:18:17 +0000
+Message-ID: <536015.patch.4ae55400650b@nixpkgs.nixlore.dev>
+In-Reply-To: <536015@nixpkgs.nixlore.dev>
+References: <536015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536015/commits/4ae55400650b2acd7cf3f57a3d873f586531a2c2
 X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-herdr wasn't building on Darwin systems as can be see in these hydra logs: https://hydra.nixos.org/build/332986051/nixlog/1
-To fix this, I added an Xcode select script inspired by the upstream repo and their `package.nix` and the cctools. With this, the problem has been fixed.
-
-I also added a versionCheckHook just in case (I guess rust projects don't need it really, but better to be safe than sorry).
-
-I checked the licence of the project, and it is an `agpl3Plus`, not `agpl3Only`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Add xcode-select wrapper for darwin builds to fix compilation
+- Add versionCheckHook for install checks
+- Fix license and update homepage
+- Add custom dependency argument to nix-update-script to enable
+  auto-updates of zig dependencies
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536015
-base-commit: 966d849dfc98635f19aff76f537fe99124bcfb38
+ pkgs/by-name/he/herdr/package.nix | 27 ++++++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
+index 8b6971264498..a5f4887bfd03 100644
+--- a/pkgs/by-name/he/herdr/package.nix
++++ b/pkgs/by-name/he/herdr/package.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   zig_0_15,
++  cctools,
++  xcbuild,
++  versionCheckHook,
+   nix-update-script,
+ }:
+-
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "herdr";
+   version = "0.7.0";
+@@ -28,7 +31,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-pgGu8+NwvFcj6SrN4VaTHLeHdA7QY731ctyrHZwgFAc=";
+   };
+ 
+-  nativeBuildInputs = [ zig_0_15.hook ];
++  nativeBuildInputs = [
++    zig_0_15.hook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    cctools
++    xcbuild
++  ];
+ 
+   # Upstream binary tests are renamed, added, or changed between releases and
+   # depend on host process details, so Nix-only patches for them are brittle.
+@@ -44,13 +53,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     chmod -R u+w "$ZIG_GLOBAL_CACHE_DIR/p"
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--custom-dep"
++      "zigDeps"
++    ];
++  };
+ 
+   meta = {
+     description = "Agent multiplexer that lives in your terminal";
+-    homepage = "https://github.com/ogulcancelik/herdr";
++    homepage = "https://herdr.dev";
+     changelog = "https://github.com/ogulcancelik/herdr/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.agpl3Only;
++    license = lib.licenses.agpl3Plus;
+     maintainers = with lib.maintainers; [ kevinpita ];
+     mainProgram = "herdr";
+     platforms = lib.platforms.unix;
