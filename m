@@ -1,37 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/14]_gnome-sudoku:_50.1_=E2=86=92_50.2.1?=
-Date: Sat, 27 Jun 2026 12:46:20 +0000
-Message-ID: <536024.patch.d307681706cd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_12/14]_gspell:_1.14.3_=E2=86=92_1.14.4?=
+Date: Sat, 27 Jun 2026 12:46:21 +0000
+Message-ID: <536024.patch.ea0b4e6872ec@nixpkgs.nixlore.dev>
 In-Reply-To: <536024@nixpkgs.nixlore.dev>
 References: <536024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/d307681706cd909bbda639d61dddd02942cf9ce4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024/commits/ea0b4e6872ec13d6e3343645c3cf5ae8271231e9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-sudoku/-/compare/50.1...50.2.1
+https://gitlab.gnome.org/GNOME/gspell/-/compare/1.14.3...1.14.4
 ---
- pkgs/by-name/gn/gnome-sudoku/package.nix | 4 ++--
+ pkgs/by-name/gs/gspell/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-sudoku/package.nix b/pkgs/by-name/gn/gnome-sudoku/package.nix
-index 44a730fa2289..38250650fe57 100644
---- a/pkgs/by-name/gn/gnome-sudoku/package.nix
-+++ b/pkgs/by-name/gn/gnome-sudoku/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/gs/gspell/package.nix b/pkgs/by-name/gs/gspell/package.nix
+index 2f210c57d9a2..d0b0af2b7e26 100644
+--- a/pkgs/by-name/gs/gspell/package.nix
++++ b/pkgs/by-name/gs/gspell/package.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-sudoku";
--  version = "50.1";
-+  version = "50.2.1";
+ stdenv.mkDerivation rec {
+   pname = "gspell";
+-  version = "1.14.3";
++  version = "1.14.4";
+ 
+   outputs = [
+     "out"
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-sudoku/${lib.versions.major finalAttrs.version}/gnome-sudoku-${finalAttrs.version}.tar.xz";
--    hash = "sha256-CwbJd37Ns1oPzZLRZJZCVJ3oFmKfSJ9dkzMVo03Me+I=";
-+    hash = "sha256-ZKtGEAg+eMiV4T4C/pUHj5f44DwKj6h83EKFv3KzO58=";
+     url = "mirror://gnome/sources/gspell/${lib.versions.majorMinor version}/gspell-${version}.tar.xz";
+-    hash = "sha256-6LOcZ1VvdUlTYpUvgcokG1o8F8dZYLd/yT+nAsYSpaQ=";
++    hash = "sha256-5zqJ1oxw+HSK77aw9c/f7D/xc89ESYN/1ssX0en89IY=";
    };
  
    nativeBuildInputs = [
