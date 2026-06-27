@@ -1,38 +1,28 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waydroid-helper: add missing dependency
-Date: Sat, 27 Jun 2026 08:55:16 +0000
-Message-ID: <535956.patch.c6202049fb49@nixpkgs.nixlore.dev>
-In-Reply-To: <535956@nixpkgs.nixlore.dev>
-References: <535956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-workflows: 1.22.0 -> 1.23.0
+Date: Sat, 27 Jun 2026 08:56:37 +0000
+Message-ID: <535950.c4816226620@nixpkgs.nixlore.dev>
+In-Reply-To: <535950@nixpkgs.nixlore.dev>
+References: <535950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535956/commits/c6202049fb490b29fa21b7528cf8ab2cab75502a
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535950#issuecomment-4816226620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waydroid-helper/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/waydroid-helper/package.nix b/pkgs/by-name/wa/waydroid-helper/package.nix
-index 828e9caf19c9..089e1f37332b 100644
---- a/pkgs/by-name/wa/waydroid-helper/package.nix
-+++ b/pkgs/by-name/wa/waydroid-helper/package.nix
-@@ -21,6 +21,7 @@
-   libxml2,
-   systemd,
-   unzip,
-+  vte-gtk4,
-   nix-update-script,
-   fetchpatch,
- }:
-@@ -83,6 +84,7 @@ python3Packages.buildPythonApplication {
-     libadwaita
-     libxml2
-     systemd
-+    vte-gtk4
-   ];
- 
-   dontUseCmakeConfigure = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535950`
+Commit: `54a72d01670a85d287d8442538de2deac4169966`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.google-cloud-workflows
+- python314Packages.google-cloud-workflows
