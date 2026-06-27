@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.licenses: add compound licenses
-Date: Wed, 24 Jun 2026 20:55:21 +0000
-Message-ID: <468378.c4793535913@nixpkgs.nixlore.dev>
-In-Reply-To: <468378@nixpkgs.nixlore.dev>
-References: <468378@nixpkgs.nixlore.dev>
+Subject: Re: pinta: build does not support webp images
+Date: Sat, 27 Jun 2026 11:58:57 +0000
+Message-ID: <468167.c4817309678@nixpkgs.nixlore.dev>
+In-Reply-To: <468167@nixpkgs.nixlore.dev>
+References: <468167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468378#issuecomment-4793535913
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468167#issuecomment-4817309678
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/compound-licenses/78532/2
+The issue is still true for Pinta 3.1.2 on
+- host os: `Linux 6.18.35, NixOS, 26.11 (Zokor), 26.11.20260610.9ae611a`
+pinging:
+@thiagokokada
