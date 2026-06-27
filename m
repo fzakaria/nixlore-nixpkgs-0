@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: also install barry
-Date: Sat, 27 Jun 2026 05:59:51 +0000
-Message-ID: <528275.merged.1782539991@nixpkgs.nixlore.dev>
-In-Reply-To: <528275@nixpkgs.nixlore.dev>
-References: <528275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waydroid-helper: {0.2.7 -> 0.2.9, bump to fuse3}
+Date: Sat, 27 Jun 2026 08:55:59 +0000
+Message-ID: <528340.c4816223501@nixpkgs.nixlore.dev>
+In-Reply-To: <528340@nixpkgs.nixlore.dev>
+References: <528340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528340#issuecomment-4816223501
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c1d183f6b43f28680a41340eb23f7d7019bf7ad.
+@skver0 hey, please try https://github.com/NixOS/nixpkgs/pull/535956 
+Should fix your issue
