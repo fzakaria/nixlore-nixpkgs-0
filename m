@@ -1,23 +1,27 @@
-From: "darkone-linux" <darkone-linux@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: logseq
-Date: Sat, 27 Jun 2026 13:39:51 +0000
-Message-ID: <535206.c4817989902@nixpkgs.nixlore.dev>
-In-Reply-To: <535206@nixpkgs.nixlore.dev>
-References: <535206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
+Date: Sat, 27 Jun 2026 13:48:27 +0000
+Message-ID: <535285.rc3486128179@nixpkgs.nixlore.dev>
+In-Reply-To: <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
+References: <535285@nixpkgs.nixlore.dev> <535285.patch.97581f4d142c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535206#issuecomment-4817989902
-X-GitHub-Login: darkone-linux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#discussion_r3486128179
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this isn't the first time I've run into build issues with Logseq (or Electron-related dependencies) on Nixpkgs, I eventually decided to stop relying on the native package and instead created an AppImage-based overlay for my own setup.
+> diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
+> @@ -0,0 +1,188 @@
+> [...]
+> +    ":"
+> +    "$out/${python.sitePackages}:${python.pkgs.makePythonPath finalAttrs.passthru.dependencies}"
+> +  ];
+> +
+> +  disabledTestPaths = [
+> +    # consider disabling these tests if test phase is taking excessively long
+> +    # "tests/e2e/slow"
+> +  ];
 
-The overlay is available here:
-
-* https://github.com/darkone-linux/darkone-nixos-framework/commit/85861f7fc026a82bda847d90e82ec5fc97b466b3
-
-It's obviously more of a workaround than a proper fix, but it has proven to be much more reliable for me than dealing with recurring Electron build failures.
-
-I thought it might be worth mentioning in case it helps others affected by the same issue.
+What are we going to do with that?
