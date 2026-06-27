@@ -1,17 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
-Date: Sat, 27 Jun 2026 06:58:51 +0000
-Message-ID: <535825.rc3485501679@nixpkgs.nixlore.dev>
-In-Reply-To: <535825.patch.6f20c42cefe9@nixpkgs.nixlore.dev>
-References: <535825@nixpkgs.nixlore.dev> <535825.patch.6f20c42cefe9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.59 -> 0.2.62
+Date: Sat, 27 Jun 2026 06:59:42 +0000
+Message-ID: <535805.c4815733514@nixpkgs.nixlore.dev>
+In-Reply-To: <535805@nixpkgs.nixlore.dev>
+References: <535805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#discussion_r3485501679
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535805#issuecomment-4815733514
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-
-This changes the semantics a little bit, but I think for the better.
+@NixOS/nixpkgs-merge-bot merge
