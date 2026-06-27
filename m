@@ -1,71 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xstatic-bootbox: migrate to pyproject
-Date: Sat, 27 Jun 2026 12:31:42 +0000
-Message-ID: <536018.c4817508434@nixpkgs.nixlore.dev>
-In-Reply-To: <536018@nixpkgs.nixlore.dev>
-References: <536018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tabbyapi: unstable-2026-06-13 -> unstable-2026-06-27; nixos/tabbyapi: add writable HOME and cache
+Date: Sat, 27 Jun 2026 12:32:54 +0000
+Message-ID: <536021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536018#issuecomment-4817508434
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536021
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumps tabbyapi & fixes issues with triton cache
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 536018`
-Commit: [`5f8a935b506d612f249692d28ee2487134a80301`](https://github.com/NixOS/nixpkgs/commit/5f8a935b506d612f249692d28ee2487134a80301) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f8a935b506d612f249692d28ee2487134a80301..pull/536018/head))
-Merge: [`0beaebfcdca6d77df33e8c934a38af397e8dd695`](https://github.com/NixOS/nixpkgs/commit/0beaebfcdca6d77df33e8c934a38af397e8dd695)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28289095800
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootbox.dist
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootbox.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootbox.dist
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootbox.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootbox.dist
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootbox.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- bepasty
-- bepasty.dist
-- python313Packages.xstatic-bootbox
-- python313Packages.xstatic-bootbox.dist
-- python314Packages.xstatic-bootbox
-- python314Packages.xstatic-bootbox.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/536021
+base-commit: cb868ce3991c1936757ec7643c2220a72524c6f0
