@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] requestly: 1.6.0 -> 26.6.29
-Date: Fri, 19 Jun 2026 07:13:58 +0000
-Message-ID: <473286.c4749335321@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 19:40:39 +0000
+Message-ID: <473286.c4820790819@nixpkgs.nixlore.dev>
 In-Reply-To: <473286@nixpkgs.nixlore.dev>
 References: <473286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473286#issuecomment-4749335321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473286#issuecomment-4820790819
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for requestly is: https://requestly.io
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/requestly/http-interceptor-desktop-app/releases/tag/v26.6.8)
+- [Release on GitHub](https://github.com/requestly/http-interceptor-desktop-app/releases/tag/v26.6.22)
 
-- [Compare changes on GitHub](https://github.com/requestly/requestly-desktop-app/compare/v1.6.0...v26.6.8)
+- [Compare changes on GitHub](https://github.com/requestly/requestly-desktop-app/compare/v1.6.0...v26.6.22)
 
 ###### Impact
 
@@ -35,14 +35,14 @@ meta.homepage for requestly is: https://requestly.io
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 26.6.8 with grep in /nix/store/4824csa2j1rnlqqc8414mysm43b7hxzg-requestly-26.6.8
-- found 26.6.8 in filename of file in /nix/store/4824csa2j1rnlqqc8414mysm43b7hxzg-requestly-26.6.8
+- found 26.6.22 with grep in /nix/store/k1q9zz2n2zyg7780k8k02n7cpmv0i51a-requestly-26.6.22
+- found 26.6.22 in filename of file in /nix/store/k1q9zz2n2zyg7780k8k02n7cpmv0i51a-requestly-26.6.22
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-2 total rebuild path(s)
+4 total rebuild path(s)
 
 2 package rebuild(s)
 
@@ -55,7 +55,7 @@ requestly
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/4824csa2j1rnlqqc8414mysm43b7hxzg-requestly-26.6.8 \
+nix-store -r /nix/store/k1q9zz2n2zyg7780k8k02n7cpmv0i51a-requestly-26.6.22 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A requestly https://github.com/r-ryantm/nixpkgs/archive/20c6ceb64c14302e4875dc249014567a26af084a.tar.gz
+nix-build -A requestly https://github.com/r-ryantm/nixpkgs/archive/ee8d75dd0b91a42bbada6e65edeb1c631ba007e3.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/20c6ceb64c14302e4875dc249014567a26af084a#requestly
+nix build github:r-ryantm/nixpkgs/ee8d75dd0b91a42bbada6e65edeb1c631ba007e3#requestly
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4824csa2j1rnlqqc8414mysm43b7hxzg-requestly-26.6.8
-ls -la /nix/store/4824csa2j1rnlqqc8414mysm43b7hxzg-requestly-26.6.8/bin
+ls -la /nix/store/k1q9zz2n2zyg7780k8k02n7cpmv0i51a-requestly-26.6.22
+ls -la /nix/store/k1q9zz2n2zyg7780k8k02n7cpmv0i51a-requestly-26.6.22/bin
 ```
 ---
 
@@ -94,7 +94,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `20c6ceb64c14302e4875dc249014567a26af084a`
+Commit: `ee8d75dd0b91a42bbada6e65edeb1c631ba007e3`
 
 ---
 ### `x86_64-linux`
