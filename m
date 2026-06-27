@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.getExe' in the Python module tree fails due to infinite recursion (involving isDerivation)
-Date: Sat, 27 Jun 2026 22:12:33 +0000
-Message-ID: <535642.c4822312168@nixpkgs.nixlore.dev>
-In-Reply-To: <535642@nixpkgs.nixlore.dev>
-References: <535642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] efitools: Fix cross-compile
+Date: Sat, 27 Jun 2026 22:17:05 +0000
+Message-ID: <535773.merged.1782598625@nixpkgs.nixlore.dev>
+In-Reply-To: <535773@nixpkgs.nixlore.dev>
+References: <535773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535642#issuecomment-4822312168
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535773
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Ah, yes of course- I looked at it very long but somehow completely missed that simply removing the `python.pkgs` from `argcomplete = lib.getExe' python.pkgs.argcomplete "register-python-argcomplete";` is not a good idea here - well, this is a little embarrassing 😅
+Merged into release-26.05 as aa892169bf14e015a24075f436421a97d2e5124b.
