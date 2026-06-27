@@ -1,30 +1,52 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blesh: No keyboard input after latest updates
-Date: Sat, 27 Jun 2026 00:58:17 +0000
-Message-ID: <535733.c4814445057@nixpkgs.nixlore.dev>
-In-Reply-To: <535733@nixpkgs.nixlore.dev>
-References: <535733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.142.0 -> 0.142.2
+Date: Sat, 27 Jun 2026 01:02:57 +0000
+Message-ID: <535821.c4814461050@nixpkgs.nixlore.dev>
+In-Reply-To: <535821@nixpkgs.nixlore.dev>
+References: <535821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535733#issuecomment-4814445057
-X-GitHub-Login: recutita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535821#issuecomment-4814461050
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be about the substituted build output, not the runtime behavior of the patches.
+## :white_check_mark: `nixpkgs-review` result
 
-The substituted `pkgs.blesh` output has empty generated hashes in `share/blesh/ble.sh` (`local hash=''` for decode.cmap/decode.bind). Forcing a local rebuild of the same package fixes those generated hashes:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-```bash
-nix --extra-experimental-features 'nix-command flakes' build --impure --option substitute false --expr '
-let
-  pkgs = import (builtins.getFlake "nixpkgs") { system = builtins.currentSystem; };
-in
-  pkgs.blesh.overrideAttrs (old: {
-    name = "${old.pname}-${old.version}-force";
-  })
-'
-```
+Command: `nixpkgs-review pr 535821`
+Commit: [`398e27c34805b8195374d00621886e22f0baae86`](https://github.com/NixOS/nixpkgs/commit/398e27c34805b8195374d00621886e22f0baae86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/398e27c34805b8195374d00621886e22f0baae86..pull/535821/head))
+Merge: [`118867bd3b7f218d576956ddbd7e94044921d260`](https://github.com/NixOS/nixpkgs/commit/118867bd3b7f218d576956ddbd7e94044921d260)
 
-The locally rebuilt output contains the expected non-empty decode.cmap/decode.bind hashes, while the substituted output does not. I also confirmed that the locally rebuilt output fixes keyboard input in the same container.
+Triggered by @jeafleohj (26931381)
+Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/28266257288/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
