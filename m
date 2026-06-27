@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ISSOtm" <ISSOtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: mark web build broken on darwin
-Date: Sat, 27 Jun 2026 00:32:12 +0000
-Message-ID: <535866.merged.1782520332@nixpkgs.nixlore.dev>
-In-Reply-To: <535866@nixpkgs.nixlore.dev>
-References: <535866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Correct a maintainer's name
+Date: Sat, 27 Jun 2026 00:32:50 +0000
+Message-ID: <535842.c4814345795@nixpkgs.nixlore.dev>
+In-Reply-To: <535842@nixpkgs.nixlore.dev>
+References: <535842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535842#issuecomment-4814345795
+X-GitHub-Login: ISSOtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58319b105ef202e25dac0c2a0bb4198065fe5837.
+I did not close that PR myself, it seems like I'm having an issue related to shallow clones, haha... I'll do some debugging, sorry!
