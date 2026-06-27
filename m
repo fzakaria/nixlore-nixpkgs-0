@@ -1,49 +1,33 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] doc/neovim: misc fixes
-Date: Sat, 27 Jun 2026 02:23:01 +0000
-Message-ID: <535886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] ci/owners: add NixOS/neovim for neovim doc
+Date: Sat, 27 Jun 2026 02:23:02 +0000
+Message-ID: <535886.patch.23507e17e7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <535886@nixpkgs.nixlore.dev>
+References: <535886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535886/commits/23507e17e7f2edd691dfcc70e1d4b0b410c4e1ee
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Was looking through it while doing the wasm update. Found a few things that looked wrong and decided to do a full pass over it. I also added neovim team to codeowners for the docs so we get pinged on updates to them.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Make the @NixOS/neovim team the codeowner for the Neovim languages/frameworks documentation section.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/535886
-base-commit: 4675fd9869ffea04605b360fd465fc2a1f3e4fa2
+ ci/OWNERS | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 99972715f8e4..a37d9b33ae67 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -361,7 +361,8 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/development/lua-modules         @NixOS/lua
+ 
+ # Neovim
+-/pkgs/applications/editors/neovim      @NixOS/neovim
++/pkgs/applications/editors/neovim           @NixOS/neovim
++/doc/languages-frameworks/neovim.section.md @NixOS/neovim
+ 
+ # VimPlugins
+ /pkgs/applications/editors/vim/plugins         @NixOS/neovim
