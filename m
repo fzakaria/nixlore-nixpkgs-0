@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.strct: support setuptools 82
-Date: Sat, 27 Jun 2026 02:38:05 +0000
-Message-ID: <535523.r4583777893@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jun 2026 03:06:55 +0000
+Message-ID: <535523.merged.1782529615@nixpkgs.nixlore.dev>
 In-Reply-To: <535523@nixpkgs.nixlore.dev>
 References: <535523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535523#pullrequestreview-4583777893
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535523
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into staging as 931ac3bead91e6f60aff78f62a27e327f3279943.
