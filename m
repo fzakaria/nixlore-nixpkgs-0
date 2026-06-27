@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_8, pnpm_9: mark insecure
-Date: Sat, 27 Jun 2026 19:32:00 +0000
-Message-ID: <535905.c4820713213@nixpkgs.nixlore.dev>
-In-Reply-To: <535905@nixpkgs.nixlore.dev>
-References: <535905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.data-grand-lyon-ha: 0.8.0 -> 0.9.0
+Date: Sat, 27 Jun 2026 19:48:04 +0000
+Message-ID: <536040.r4586089228@nixpkgs.nixlore.dev>
+In-Reply-To: <536040@nixpkgs.nixlore.dev>
+References: <536040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535905#issuecomment-4820713213
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536040#pullrequestreview-4586089228
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536106
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
