@@ -1,30 +1,19 @@
-From: "eana" <eana@users.noreply.github.com>
+From: "BenRaz123" <BenRaz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu-mcp-server: init at 1.0.0
-Date: Sat, 27 Jun 2026 09:49:03 +0000
-Message-ID: <524062.rc3485793567@nixpkgs.nixlore.dev>
-In-Reply-To: <524062.rc3485432333@nixpkgs.nixlore.dev>
-References: <524062@nixpkgs.nixlore.dev> <524062.rc3485432333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
+Date: Sat, 27 Jun 2026 16:19:26 +0000
+Message-ID: <524127.c4819062809@nixpkgs.nixlore.dev>
+In-Reply-To: <524127@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524062#discussion_r3485793567
-X-GitHub-Login: eana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#issuecomment-4819062809
+X-GitHub-Login: BenRaz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentofu-mcp-server/package.nix b/pkgs/by-name/op/opentofu-mcp-server/package.nix
-> @@ -0,0 +1,67 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  fetchPnpmDeps,
-> +  nodejs,
-> +  nix-update-script,
-> +  pnpm_8,
+@l0b0 
 
-Thanks for the heads up. I'm aware of #529286 and have been looking into migrating away from pnpm_8.
+Once again, thanks for reviewing! Do you have any more suggestions or do you want to approve the PR?
 
-The constraint is that v1.0.0 ships lockfileVersion: '6.0' (pnpm 8 format), which pnpm 9, 10, and 11 all reject - so a straight version swap isn't possible for this tag. The upstream main branch already has a lockfileVersion: '9.0' lockfile compatible with pnpm 10, but hasn't been tagged yet.
-
-Will give upstream one more week to tag v1.0.1 - if not, will bump to an unstable snapshot of main with pnpm_10 + fetcherVersion = 4, which will address both #529286 and #529285 in one shot.
+(If you want to approve the PR, I think you might have to appoint yourself as a reviewer but I'm not sure)
