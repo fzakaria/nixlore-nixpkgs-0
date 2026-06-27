@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-mpl: 0.18.0 -> 0.19.0
-Date: Sat, 27 Jun 2026 19:24:47 +0000
-Message-ID: <536103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-mpl: 0.18.0 -> 0.19.0
+Date: Sat, 27 Jun 2026 19:24:48 +0000
+Message-ID: <536103.patch.8b8a66589be5@nixpkgs.nixlore.dev>
+In-Reply-To: <536103@nixpkgs.nixlore.dev>
+References: <536103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536103/commits/8b8a66589be58af369517aa6a10d18b8c21c7bb8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,55 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/matplotlib/pytest-mpl/compare/v0.18.0...v0.19.0
 
 Changelog: https://github.com/matplotlib/pytest-mpl/releases/tag/v0.19.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536103
-base-commit: 2bd62d6a30aff9712c0ffbe52ef084c81d0a1ce3
+ .../python-modules/pytest-mpl/default.nix         | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-mpl/default.nix b/pkgs/development/python-modules/pytest-mpl/default.nix
+index f3f672324d35..7cc159faa61c 100644
+--- a/pkgs/development/python-modules/pytest-mpl/default.nix
++++ b/pkgs/development/python-modules/pytest-mpl/default.nix
+@@ -12,16 +12,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "pytest-mpl";
+-  version = "0.18.0";
++  version = "0.19.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "matplotlib";
+     repo = "pytest-mpl";
+-    tag = "v${version}";
+-    hash = "sha256-9fMhVgeEL4bjNIegmJV7lisrdzp27h0syn9pMwzX4Gg=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-qSOGGq2lOikm3kwZmGI1hFkuPU+zuh0iGL9TbH6ktEQ=";
+   };
+ 
+   build-system = [
+@@ -43,6 +43,10 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Following are broken since at least a1548780dbc79d76360580691dc1bb4af4e837f6
+     "tests/subtests/test_subtest.py"
++    # https://github.com/matplotlib/pytest-mpl/issues/263
++    "tests/test_baseline_path.py::test_config"
++    "tests/test_results_always.py::test_config"
++    "tests/test_use_full_test_name.py::test_config"
+   ];
+ 
+   # need to set MPLBACKEND=agg for headless matplotlib for darwin
+@@ -59,9 +63,10 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = {
++    changelog = "https://github.com/matplotlib/pytest-mpl/blob/${finalAttrs.src.tag}/CHANGES.md";
+     description = "Pytest plugin to help with testing figures output from Matplotlib";
+     homepage = "https://github.com/matplotlib/pytest-mpl";
+     license = lib.licenses.bsd3;
+     maintainers = [ ];
+   };
+-}
++})
