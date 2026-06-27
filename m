@@ -1,19 +1,15 @@
-From: "kevinpita" <kevinpita@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: fix Darwin builds
-Date: Sat, 27 Jun 2026 21:41:19 +0000
-Message-ID: <536015.r4586311660@nixpkgs.nixlore.dev>
-In-Reply-To: <536015@nixpkgs.nixlore.dev>
-References: <536015@nixpkgs.nixlore.dev>
+Subject: Re: Dragonfly: RESTORE operations may crash the server
+Date: Sat, 27 Jun 2026 21:48:29 +0000
+Message-ID: <535962.c4822106778@nixpkgs.nixlore.dev>
+In-Reply-To: <535962@nixpkgs.nixlore.dev>
+References: <535962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536015#pullrequestreview-4586311660
-X-GitHub-Login: kevinpita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535962#issuecomment-4822106778
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM!
-
-Could you squash the commits before merging?
+#536124 updates to 1.39.0.
