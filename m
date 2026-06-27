@@ -1,23 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
-Date: Sat, 27 Jun 2026 19:51:18 +0000
-Message-ID: <535046.r4576038817@nixpkgs.nixlore.dev>
-In-Reply-To: <535046@nixpkgs.nixlore.dev>
-References: <535046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cosmic: sort and refactor package attrs, fix libcosmicAppHook wrapping
+Date: Sat, 27 Jun 2026 20:02:52 +0000
+Message-ID: <534694.r4586126462@nixpkgs.nixlore.dev>
+In-Reply-To: <534694@nixpkgs.nixlore.dev>
+References: <534694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#pullrequestreview-4576038817
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534694#pullrequestreview-4586126462
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-### skorch
-Darwin now works on `skorch` so remove `badPlatform`
-
-### torchaudio
-1. Removed unused input
-2. Added suggested testing libraries per `CONTRIBUTING.md`
-3. Disabled one test class on Darwin that was causing the build to hang after Pytest completion.
+The commit reordering the attributes also adds new attributes like `env.VERGEN_GIT_SHA`. Please split that commit into one that reorders existing attributes and a second one that adds new ones.
