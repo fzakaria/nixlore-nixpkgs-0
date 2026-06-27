@@ -1,15 +1,23 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] Cosmic stable 1.1.0
-Date: Sat, 27 Jun 2026 19:29:51 +0000
-Message-ID: <534794.c4820692371@nixpkgs.nixlore.dev>
-In-Reply-To: <534794@nixpkgs.nixlore.dev>
-References: <534794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
+Date: Sat, 27 Jun 2026 19:47:18 +0000
+Message-ID: <535046.rc3486667625@nixpkgs.nixlore.dev>
+In-Reply-To: <535046.patch.a74832c7732d@nixpkgs.nixlore.dev>
+References: <535046@nixpkgs.nixlore.dev> <535046.patch.a74832c7732d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534794#issuecomment-4820692371
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#discussion_r3486667625
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was kinda 50-50 on it which is why I didn't raise this. Looking back, there's some buzz around it. Might be a good idea to add it to the module.
+> diff --git a/pkgs/development/python-modules/torchaudio/default.nix b/pkgs/development/python-modules/torchaudio/default.nix
+
+```suggestion
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Passes, but hangs the build after Pytest completes
+    "test/torchaudio_unittest/models/models_test.py::TestConvTasNet"
+  ];
+```
