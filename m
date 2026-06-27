@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxmf-rs: 0.5.0 -> 0.5.1
-Date: Sat, 27 Jun 2026 05:28:17 +0000
-Message-ID: <535885.merged.1782538097@nixpkgs.nixlore.dev>
-In-Reply-To: <535885@nixpkgs.nixlore.dev>
-References: <535885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pear-desktop: unpinn pnpm to stop depending on marked insecure package and bring it back to cache
+Date: Sat, 27 Jun 2026 05:29:08 +0000
+Message-ID: <535908.rc3485337277@nixpkgs.nixlore.dev>
+In-Reply-To: <535908.rc3485334710@nixpkgs.nixlore.dev>
+References: <535908@nixpkgs.nixlore.dev> <535908.rc3485334710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535885
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535908#discussion_r3485337277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82db513e4bdfb9749f06ba022a564a55e0055b52.
+> diff --git a/pkgs/by-name/pe/pear-desktop/package.nix b/pkgs/by-name/pe/pear-desktop/package.nix
+> @@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    pnpmDeps = fetchPnpmDeps {
+>      inherit (finalAttrs) pname version src;
+> -    pnpm = pnpm_10_29_2;
+> +    pnpm = pnpm_10;
+>      fetcherVersion = 3;
+
+Is this really necessary to unbreak the application?
