@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-download-manager: 0.3.1 -> 0.3.2
-Date: Sat, 27 Jun 2026 17:09:54 +0000
-Message-ID: <535980.c4819556124@nixpkgs.nixlore.dev>
-In-Reply-To: <535980@nixpkgs.nixlore.dev>
-References: <535980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20260618031303 -> 20260627053650
+Date: Sat, 27 Jun 2026 17:12:02 +0000
+Message-ID: <536007.merged.1782580322@nixpkgs.nixlore.dev>
+In-Reply-To: <536007@nixpkgs.nixlore.dev>
+References: <536007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535980#issuecomment-4819556124
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#534046
+Merged into master as 9ba779a4c4ff298f3a4a874ce16bf6a420169b69.
