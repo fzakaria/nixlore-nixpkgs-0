@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] unityhub: 3.18.0 -> 3.18.2
-Date: Sat, 27 Jun 2026 20:04:24 +0000
-Message-ID: <536110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unityhub: 3.18.0 -> 3.18.2
+Date: Sat, 27 Jun 2026 20:04:25 +0000
+Message-ID: <536110.patch.88491d663de3@nixpkgs.nixlore.dev>
+In-Reply-To: <536110@nixpkgs.nixlore.dev>
+References: <536110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536110/commits/88491d663de349742aeb527b698ace6ea5814095
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531514.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 37bca776d61047071f3c895bd085548b271dfedf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536110
-base-commit: 266a0eac86f91990a2c598eab2f077da35af02a7
+ pkgs/by-name/un/unityhub/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unityhub/package.nix b/pkgs/by-name/un/unityhub/package.nix
+index 6f4b55e58262..d183faafb7a6 100644
+--- a/pkgs/by-name/un/unityhub/package.nix
++++ b/pkgs/by-name/un/unityhub/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unityhub";
+-  version = "3.18.0";
++  version = "3.18.2";
+ 
+   src = fetchurl {
+     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${version}-amd64.deb";
+-    hash = "sha256-JDkmF8ANvW0j5L+92prUcVFqDbUGXkxxUZPjtOqwDlk=";
++    hash = "sha256-4sluuD2g70X98N6Pk9lpC//IFpePpHZf/mowDbh0S8g=";
+   };
+ 
+   nativeBuildInputs = [
