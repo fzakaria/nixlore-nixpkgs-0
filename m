@@ -1,17 +1,15 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "David-Moody" <David-Moody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caido: 0.56.2 -> 0.57.0
-Date: Sat, 27 Jun 2026 14:41:37 +0000
-Message-ID: <535636.r4585462628@nixpkgs.nixlore.dev>
-In-Reply-To: <535636@nixpkgs.nixlore.dev>
-References: <535636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextflow: 25.10.2 -> 26.04.4
+Date: Sat, 27 Jun 2026 14:45:39 +0000
+Message-ID: <535746.c4818502480@nixpkgs.nixlore.dev>
+In-Reply-To: <535746@nixpkgs.nixlore.dev>
+References: <535746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535636#pullrequestreview-4585462628
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746#issuecomment-4818502480
+X-GitHub-Login: David-Moody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: octodi <octodi@users.noreply.github.com>
+Both suggestions make total sense, added.
