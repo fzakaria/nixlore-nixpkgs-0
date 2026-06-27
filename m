@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] pnpmBuildHook: init
+Subject: Re: [PATCH 0/1] linux: fixes systemd-boot assertion issue introduced by #535309
 Date: Sat, 27 Jun 2026 11:12:15 +0000
-Message-ID: <535759.r4585055755@nixpkgs.nixlore.dev>
-In-Reply-To: <535759@nixpkgs.nixlore.dev>
-References: <535759@nixpkgs.nixlore.dev>
+Message-ID: <535825.c4817029881@nixpkgs.nixlore.dev>
+In-Reply-To: <535825@nixpkgs.nixlore.dev>
+References: <535825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535759#pullrequestreview-4585055755
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4817029881
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+I agree with fixing the feature checks, but it has to be done treewide.
