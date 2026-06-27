@@ -1,50 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sun617" <sun617@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cssbeautifier: 1.15.4 -> 2.0.1
-Date: Sat, 27 Jun 2026 04:25:37 +0000
-Message-ID: <535900.patch.f6f55b1da729@nixpkgs.nixlore.dev>
-In-Reply-To: <535900@nixpkgs.nixlore.dev>
-References: <535900@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cantarell-fonts
+Date: Sat, 27 Jun 2026 04:25:53 +0000
+Message-ID: <535887.c4815215298@nixpkgs.nixlore.dev>
+In-Reply-To: <535887@nixpkgs.nixlore.dev>
+References: <535887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535900/commits/f6f55b1da7292da352d455e71f3a1a6ecad637bb
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535887#issuecomment-4815215298
+X-GitHub-Login: sun617
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cssbeautifier/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+The build log cuts off before the actual failure. The crash is in afdko's `otfautohint`, which `cantarell-fonts` runs to hint its variable font (`scripts/make-variable-font.py` → `otfautohint --exclude-glyphs uni0424 build/src/Cantarell-VF.otf`). It exits 1 but only logs an empty `ERROR:`; running it with `--traceback` on the intermediate `Cantarell-VF.otf` reveals an assertion failure:
 
-diff --git a/pkgs/development/python-modules/cssbeautifier/default.nix b/pkgs/development/python-modules/cssbeautifier/default.nix
-index b3c2267f95aa..65533d884fa0 100644
---- a/pkgs/development/python-modules/cssbeautifier/default.nix
-+++ b/pkgs/development/python-modules/cssbeautifier/default.nix
-@@ -5,17 +5,16 @@
-   fetchPypi,
-   jsbeautifier,
-   setuptools,
--  six,
- }:
- 
- buildPythonPackage rec {
-   pname = "cssbeautifier";
--  version = "1.15.4";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-m7CNw/ZMEBoBZ38Sis8BkFkUz0Brr4dDTc3gW3TArPU=";
-+    hash = "sha256-9hAsBYnIW+PBoBbO527jZh7kvV2ojUil+HCL+vZjriY=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -23,7 +22,6 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     editorconfig
-     jsbeautifier
--    six
-   ];
- 
-   # Module has no tests
+```
+multiprocessing.pool.RemoteTraceback:
+"""
+Traceback (most recent call last):
+  File ".../multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+  File ".../afdko/otfautohint/hinter.py", line 2439, in hint
+    return cls.impl._hint(*name)
+  File ".../afdko/otfautohint/hinter.py", line 2558, in _hint
+    self.hHinter.convertToStemLists()
+  File ".../afdko/otfautohint/hinter.py", line 1894, in convertToStemLists
+    self.calcInstanceStems(glidx)
+  File ".../afdko/otfautohint/hinter.py", line 2010, in calcInstanceStems
+    assert lo is not None and hi is not None
+AssertionError
+"""
+```
+
+(afdko 5.0.1, python 3.13.)
+
+This lines up with the afdko-5 theory: `cantarell-fonts` 0.311 declares `afdko>=4.0.3` and its `uv.lock` pins **4.0.3**, but nixpkgs now ships **afdko 5.0.1**. The `calcInstanceStems` assertion is in otfautohint's variable-font instance-stem code, so afdko 5's VF hinting regressed for this font. Pinning the build's afdko back to 4.x (or having cantarell-fonts use it) should restore the build until afdko 5 support lands upstream.
