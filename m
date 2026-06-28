@@ -1,19 +1,17 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archon-lite: add desktop entry
-Date: Sun, 28 Jun 2026 21:33:26 +0000
-Message-ID: <536137.r4588126697@nixpkgs.nixlore.dev>
-In-Reply-To: <536137@nixpkgs.nixlore.dev>
-References: <536137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto-rust: 0.25.3 -> 0.26.0
+Date: Sun, 28 Jun 2026 21:42:51 +0000
+Message-ID: <536104.r4588137306@nixpkgs.nixlore.dev>
+In-Reply-To: <536104@nixpkgs.nixlore.dev>
+References: <536104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536137#pullrequestreview-4588126697
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536104#pullrequestreview-4588137306
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Confirming that current iteration lacks a desktop entry, and that this version will create one. Per my understanding of the code there are no unrelated entries in the `extraInstallCommands` so LGTM!
-
-Reviewed-by: hekazu <hekazu@users.noreply.github.com>
+Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
