@@ -1,15 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Sun, 28 Jun 2026 22:18:47 +0000
-Message-ID: <534657.c4827570476@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.9.2 -> 3.9.4
+Date: Sun, 28 Jun 2026 22:43:35 +0000
+Message-ID: <534599.merged.1782686615@nixpkgs.nixlore.dev>
+In-Reply-To: <534599@nixpkgs.nixlore.dev>
+References: <534599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4827570476
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixpkgs review is always scrutinized into oblivion, whether it's written by human hands or not. I'm not sure what the issue is here, there is already LLM generated code in nixpkgs. This just adds claude specific files, which many people will find useful, myself included.
+Merged into master as c91b16ff8ca0b8e4de2638e28575c1b5628f9445.
