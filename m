@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/49] Revert "emacs: fix build on darwin"
-Date: Sun, 28 Jun 2026 16:54:09 +0000
-Message-ID: <536365.patch.75de6157388d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/49] Revert "gtk-mac-integration: Fix build on darwin"
+Date: Sun, 28 Jun 2026 16:54:10 +0000
+Message-ID: <536365.patch.7c7067ca4276@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/75de6157388d55f8b8c2c4576f23591de8f3c0f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/7c7067ca42769adef5ed97749b2564e33855117c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 27f813249bb0dc258b17be085f7a2f5edd8c3622.
+This reverts commit 30585245b95977313ae04446f15f1447818be62e.
 ---
- .../applications/editors/emacs/make-emacs.nix | 21 +++++--------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+ pkgs/by-name/gt/gtk-mac-integration/package.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index ce8cd1d2b9ba..1a650a3b2af6 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -116,8 +116,6 @@
- 
-   # test
-   callPackage,
+diff --git a/pkgs/by-name/gt/gtk-mac-integration/package.nix b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+index 26b30559c991..19976e462e15 100644
+--- a/pkgs/by-name/gt/gtk-mac-integration/package.nix
++++ b/pkgs/by-name/gt/gtk-mac-integration/package.nix
+@@ -9,8 +9,6 @@
+   gtk ? gtk3,
+   gtk3,
+   gobject-introspection,
 -  # TODO: Clean up on `staging`
 -  llvmPackages,
  }:
  
- assert (withGTK3 && !withNS && variant != "macport") -> withX || withPgtk;
-@@ -254,11 +252,7 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-   ]
-   ++ lib.optionals (withPgtk || withX && (withGTK3 || withXwidgets)) [ wrapGAppsHook3 ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    sigtool
+ stdenv.mkDerivation rec {
+@@ -30,8 +28,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+     gtk-doc
+     gobject-introspection
 -    # TODO: Clean up on `staging`
 -    llvmPackages.lld
--  ];
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
+   ];
+   buildInputs = [ glib ];
+   propagatedBuildInputs = [ gtk ];
+@@ -40,13 +36,6 @@ stdenv.mkDerivation rec {
+     gtkdocize
+   '';
  
-   buildInputs = [
-     gnutls
-@@ -424,15 +418,10 @@ stdenv.mkDerivation (finalAttrs: {
-       NATIVE_FULL_AOT = "1";
-       LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
-     }
--    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--      # workaround for ld64 hardening issue
--      #
--      # TODO: Clean up on `staging`
--      NIX_CFLAGS_COMPILE =
--        "-fuse-ld=lld"
--        # Fixes intermittent segfaults when compiled with LLVM >= 7.0.
--        # See https://github.com/NixOS/nixpkgs/issues/127902
--        + lib.optionalString (variant == "macport") " -isystem ${./macport-noescape-noop}";
-+    // lib.optionalAttrs (variant == "macport") {
-+      # Fixes intermittent segfaults when compiled with LLVM >= 7.0.
-+      # See https://github.com/NixOS/nixpkgs/issues/127902
-+      NIX_CFLAGS_COMPILE = "-isystem ${./macport-noescape-noop}";
-     };
- 
-   enableParallelBuilding = true;
+-  # Fix for ld64 hardening issue
+-  #
+-  # TODO: Clean up on `staging`
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-  };
+-
+   meta = {
+     description = "Provides integration for GTK applications into the Mac desktop";
+     license = lib.licenses.lgpl21;
