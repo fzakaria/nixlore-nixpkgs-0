@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.45 -> 0.1.46
-Date: Sun, 28 Jun 2026 21:11:19 +0000
-Message-ID: <536426.c4827406788@nixpkgs.nixlore.dev>
-In-Reply-To: <536426@nixpkgs.nixlore.dev>
-References: <536426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-monitor: 3.1.0 -> 4.0.0
+Date: Sun, 28 Jun 2026 21:12:22 +0000
+Message-ID: <536393.c4827409187@nixpkgs.nixlore.dev>
+In-Reply-To: <536393@nixpkgs.nixlore.dev>
+References: <536393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536426#issuecomment-4827406788
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536393#issuecomment-4827409187
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536444
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536393`
+Commit: `cfd5429d2119e051625f27317f9dc01b2856c9e2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-monitor
