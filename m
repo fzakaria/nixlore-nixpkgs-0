@@ -1,50 +1,36 @@
-From: "Luna5akura" <Luna5akura@users.noreply.github.com>
+From: "luna5akura" <734514717@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] spotify-ad-muter: init at 1.0.0
-Date: Sun, 28 Jun 2026 06:34:36 +0000
-Message-ID: <536212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add luna5akura
+Date: Sun, 28 Jun 2026 06:34:37 +0000
+Message-ID: <536212.patch.09a109bf7d1d@nixpkgs.nixlore.dev>
+In-Reply-To: <536212@nixpkgs.nixlore.dev>
+References: <536212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536212/commits/09a109bf7d1d5b98a5eda8d5eda3803a25955ba0
 X-GitHub-Login: Luna5akura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **maintainers: add luna5akura**
-- **spotify-ad-muter: init at 1.0.0**
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536212
-base-commit: 03ceeac46a578185724ff96604756dfb87d31f0c
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 468483a76188..aec4cc69d83d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16407,6 +16407,12 @@
+     githubId = 112084382;
+     name = "Luna Heyman";
+   };
++  luna5akura = {
++    email = "734514717@qq.com";
++    github = "Luna5akura";
++    githubId = 118539965;
++    name = "LunaSakura";
++  };
+   luna_1024 = {
+     email = "contact@luna.computer";
+     github = "luna-1024";
