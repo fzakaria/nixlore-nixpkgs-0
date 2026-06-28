@@ -1,52 +1,15 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ndg: 2.8.0 -> 2.9.0
-Date: Sun, 28 Jun 2026 15:59:27 +0000
-Message-ID: <536347.patch.4b15247cf265@nixpkgs.nixlore.dev>
-In-Reply-To: <536347@nixpkgs.nixlore.dev>
-References: <536347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport staging-26.05] nodejs_24: limit pinning of LLVM to darwin
+Date: Sun, 28 Jun 2026 15:59:48 +0000
+Message-ID: <536341.c4826630376@nixpkgs.nixlore.dev>
+In-Reply-To: <536341@nixpkgs.nixlore.dev>
+References: <536341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536347/commits/4b15247cf2654f363661d35295cad0388f4d7a7c
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536341#issuecomment-4826630376
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nd/ndg/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
-index ef5c17e03fc1..ecdb4bf013dd 100644
---- a/pkgs/by-name/nd/ndg/package.nix
-+++ b/pkgs/by-name/nd/ndg/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ndg";
--  version = "2.8.0";
-+  version = "2.9.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "feel-co";
-     repo = "ndg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YIKEyzh0NFQlD0O92LQQNMoVCDwV8yw1Xz0Iu+4ZC5U=";
-+    hash = "sha256-be9NxraQyoB4wLjiPHxpmklfJYuB+Qs/x69P395I1Fk=";
-   };
- 
--  cargoHash = "sha256-r4lNSZuGFtNTOkIyd7skdEmA61lfbetI03tIUD+MO+Y=";
-+  cargoHash = "sha256-N0em5kNY94sdPv3Fcpprk09yx1yKo8GZMWND/FJSSIw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/feel-co/ndg";
-     changelog = "https://github.com/feel-co/ndg/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.mpl20;
--    maintainers = [ lib.teams.feel-co ];
-     mainProgram = "ndg";
-+    teams = [ lib.teams.feel-co ];
-   };
- })
+@ofborg build nodejs.passthru.tests
