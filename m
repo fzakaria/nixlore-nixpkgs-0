@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backgroundremover: 0.3.4 -> 0.4.4
+Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2025-06-24 -> 3.35-unstable-2026-04-21
 Date: Sun, 28 Jun 2026 21:25:55 +0000
-Message-ID: <536318.c4827441490@nixpkgs.nixlore.dev>
-In-Reply-To: <536318@nixpkgs.nixlore.dev>
-References: <536318@nixpkgs.nixlore.dev>
+Message-ID: <536392.c4827441510@nixpkgs.nixlore.dev>
+In-Reply-To: <536392@nixpkgs.nixlore.dev>
+References: <536392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536318#issuecomment-4827441490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536392#issuecomment-4827441510
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
