@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixVersions: drop nix_2_28 and nix_2_30
-Date: Sun, 28 Jun 2026 18:01:53 +0000
-Message-ID: <536372.c4826935428@nixpkgs.nixlore.dev>
-In-Reply-To: <536372@nixpkgs.nixlore.dev>
-References: <536372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.combine: add deprecation warning
+Date: Sun, 28 Jun 2026 18:04:54 +0000
+Message-ID: <536382.c4826944262@nixpkgs.nixlore.dev>
+In-Reply-To: <536382@nixpkgs.nixlore.dev>
+References: <536382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536372#issuecomment-4826935428
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536382#issuecomment-4826944262
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe the CI is adding backport labels because we are touching nixpkgs CI code? @NixOS/nixpkgs-ci any guidance on the matter? Should we just manually backport the one commit to keep things in sync?
-
-Yep. We can manually backport the needful.
+Uh. Do I need to modify https://github.com/NixOS/nixpkgs/blob/a3c4f75762353302bb3167b84446e50666ec5b67/pkgs/top-level/nixpkgs-basic-release-checks.nix to add a deprecation warning? (I thought this would be easy!)
