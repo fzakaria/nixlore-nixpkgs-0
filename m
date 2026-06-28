@@ -1,37 +1,24 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] SDL2_ttf: split `dev` output
-Date: Sun, 28 Jun 2026 22:42:17 +0000
-Message-ID: <536473.patch.7eb5bba1b996@nixpkgs.nixlore.dev>
-In-Reply-To: <536473@nixpkgs.nixlore.dev>
-References: <536473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] python3Packages.nltk: 3.9.2 -> 3.9.4
+Date: Sun, 28 Jun 2026 22:44:22 +0000
+Message-ID: <536474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536473/commits/7eb5bba1b99672aad856202acd21508ae3649847
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-output size changes:
-out: 200K -> 100K
-dev: 0 -> 104K
----
- pkgs/by-name/sd/SDL2_ttf/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #534599.
 
-diff --git a/pkgs/by-name/sd/SDL2_ttf/package.nix b/pkgs/by-name/sd/SDL2_ttf/package.nix
-index fe27887ddfbb..ac53f4a4860c 100644
---- a/pkgs/by-name/sd/SDL2_ttf/package.nix
-+++ b/pkgs/by-name/sd/SDL2_ttf/package.nix
-@@ -21,6 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Cyvx57ZWitvbybuSRkP3nZ3tr+Bh+h7Wh9HZrE5FO/0=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   nativeBuildInputs = [
-     SDL2
-     pkg-config
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536474
+base-commit: c4dc8128a8d12da3faf70cd459635b7ee38cbff9
