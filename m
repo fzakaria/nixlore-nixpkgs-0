@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: 3.9.2 -> 3.9.4
-Date: Sun, 28 Jun 2026 22:44:24 +0000
-Message-ID: <534599.c4827630376@nixpkgs.nixlore.dev>
-In-Reply-To: <534599@nixpkgs.nixlore.dev>
-References: <534599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/foot: only modify the prompt when running inside foot
+Date: Sun, 28 Jun 2026 22:58:46 +0000
+Message-ID: <534737.c4827664199@nixpkgs.nixlore.dev>
+In-Reply-To: <534737@nixpkgs.nixlore.dev>
+References: <534737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534599#issuecomment-4827630376
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534737#issuecomment-4827664199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536474
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3133
