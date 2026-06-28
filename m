@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.11.22 -> 0.11.25
-Date: Sun, 28 Jun 2026 14:53:29 +0000
-Message-ID: <536096.merged.1782658409@nixpkgs.nixlore.dev>
-In-Reply-To: <536096@nixpkgs.nixlore.dev>
-References: <536096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.8-unstable-2026-05-22 -> 11.9-unstable-2026-06-27
+Date: Sun, 28 Jun 2026 15:10:02 +0000
+Message-ID: <536079.c4826506002@nixpkgs.nixlore.dev>
+In-Reply-To: <536079@nixpkgs.nixlore.dev>
+References: <536079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536096
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536079#issuecomment-4826506002
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08bbeb4f13347cb830f1ad61628165c5b93c77a8.
+@NixOS/nixpkgs-merge-bot merge
