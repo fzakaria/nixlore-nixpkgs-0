@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd-rs: skip more tests on darwin
-Date: Sun, 28 Jun 2026 20:50:56 +0000
-Message-ID: <536355.merged.1782679856@nixpkgs.nixlore.dev>
-In-Reply-To: <536355@nixpkgs.nixlore.dev>
-References: <536355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.betterthantomorrow.calva: 2.0.591 -> 2.0.593
+Date: Sun, 28 Jun 2026 20:52:32 +0000
+Message-ID: <536204.merged.1782679952@nixpkgs.nixlore.dev>
+In-Reply-To: <536204@nixpkgs.nixlore.dev>
+References: <536204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536204
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0506446a8b4051d4c39c66e2651d52ac84b776c9.
+Merged into master as 402d6c5495bb87bf8cc632b3ef0fe5392a73282e.
