@@ -1,29 +1,29 @@
-From: "Elec3137" <Elec3137@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tmp: allow customizing tmpfs options
-Date: Sun, 28 Jun 2026 06:18:20 +0000
-Message-ID: <495404.rc3487450463@nixpkgs.nixlore.dev>
-In-Reply-To: <495404.rc3293550761@nixpkgs.nixlore.dev>
-References: <495404@nixpkgs.nixlore.dev> <495404.rc3293550761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.control: 3.6.1 -> 4.2.1
+Date: Sun, 28 Jun 2026 13:35:55 +0000
+Message-ID: <495334.c4826261843@nixpkgs.nixlore.dev>
+In-Reply-To: <495334@nixpkgs.nixlore.dev>
+References: <495334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495404#discussion_r3487450463
-X-GitHub-Login: Elec3137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495334#issuecomment-4826261843
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
-> @@ -60,25 +60,52 @@ in
-> [...]
-> +        '';
-> +      };
->      };
->    };
->  
->    config = {
-> -    # When changing remember to update /tmp mount in virtualisation/qemu-vm.nix
-> +    boot.tmp.tmpfsFinalOptions = [
+## `nixpkgs-review` result
 
-I personally would actually like to have `tmpfsFinalOptions` exposed since I mount an extra tmpfs on my systems for manual use; I currently use [a terrible hack](https://git.federated.nexus/electria/nixowos/src/branch/main/defaults/system.nix#:~:text=fileSystems.%22,%7D%3B) to copy the mount options.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Although if there's a better way I'd love to hear it.
+Command: `nixpkgs-review pr 495334`
+Commit: `2c443cbed0420ebd61b27f70a07edf892b71a1bf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- octavePackages.communications
+- octavePackages.control
+- octavePackages.signal
