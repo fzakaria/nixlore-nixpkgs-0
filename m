@@ -1,39 +1,102 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtree: 1.14.2 -> 1.14.5
-Date: Sun, 28 Jun 2026 21:39:42 +0000
-Message-ID: <536455.patch.289e6957b5b8@nixpkgs.nixlore.dev>
-In-Reply-To: <536455@nixpkgs.nixlore.dev>
-References: <536455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: make progress meter visible
+Date: Sun, 28 Jun 2026 21:40:57 +0000
+Message-ID: <536450.c4827478106@nixpkgs.nixlore.dev>
+In-Reply-To: <536450@nixpkgs.nixlore.dev>
+References: <536450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536455/commits/289e6957b5b8f93b5dd40b388eb072a83b0e8876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536450#issuecomment-4827478106
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f3a29643f8257b5732b7cf59bfa7b8e834939cc)
----
- pkgs/by-name/gt/gtree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gt/gtree/package.nix b/pkgs/by-name/gt/gtree/package.nix
-index fcd242aaf754..6fbaff137fa3 100644
---- a/pkgs/by-name/gt/gtree/package.nix
-+++ b/pkgs/by-name/gt/gtree/package.nix
-@@ -11,13 +11,13 @@
- # it's updated.
- buildGo126Module (finalAttrs: {
-   pname = "gtree";
--  version = "1.14.2";
-+  version = "1.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "ddddddO";
-     repo = "gtree";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LMVXC22fTrPt4S5HkErMrpZwwanN5blY/TPUE8bg95s=";
-+    hash = "sha256-tGmRVRy+xUq/WEYz7QktR7xuxKFbCWO7LSbAmSAodYw=";
-   };
- 
-   vendorHash = "sha256-Vd5VKKl79Qu5R7jOYS1CTtQuAis9vWUbpBWnEI7sgpk=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536450`
+Commit: `a231a7fe7e9f1518114981b0f82eb92e0933a891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 76 packages built:
+
+- tests.fetchFirefoxAddon.simple (tests.fetchFirefoxAddon.overridden-source)
+- tests.fetchFromBitbucket.withEncodedWhitespace
+- tests.fetchFromBitbucket.withEncodedWhitespaceGit
+- tests.fetchFromBitbucket.withoutWhitespace
+- tests.fetchFromGitHub.describe-tag
+- tests.fetchFromGitHub.dumb-http-signed-tag
+- tests.fetchFromGitHub.fetchTags
+- tests.fetchFromGitHub.leave-git
+- tests.fetchFromGitHub.rootDir
+- tests.fetchFromGitHub.simple
+- tests.fetchFromGitHub.simple-tag
+- tests.fetchFromGitHub.sparseCheckout
+- tests.fetchFromGitHub.sparseCheckoutNonConeMode
+- tests.fetchFromGitHub.submodule-deep
+- tests.fetchFromGitHub.submodule-leave-git
+- tests.fetchFromGitHub.submodule-leave-git-deep
+- tests.fetchFromGitHub.submodule-simple
+- tests.fetchNextcloudApp.simple-sha256
+- tests.fetchNextcloudApp.simple-sha512
+- tests.fetchgit.collect-rev
+- tests.fetchgit.describe-tag
+- tests.fetchgit.dumb-http-signed-tag
+- tests.fetchgit.fetchTags
+- tests.fetchgit.leave-git
+- tests.fetchgit.prefetch-git-no-add-path
+- tests.fetchgit.rootDir
+- tests.fetchgit.simple
+- tests.fetchgit.simple-tag
+- tests.fetchgit.sparseCheckout
+- tests.fetchgit.sparseCheckoutNonConeMode
+- tests.fetchgit.submodule-deep
+- tests.fetchgit.submodule-leave-git
+- tests.fetchgit.submodule-leave-git-deep
+- tests.fetchgit.submodule-revision-count
+- tests.fetchgit.submodule-simple
+- tests.fetchgit.withGitConfig
+- tests.fetchpatch.decode
+- tests.fetchpatch.fileWithApostrophe
+- tests.fetchpatch.fileWithSpace
+- tests.fetchpatch.full
+- tests.fetchpatch.hunks
+- tests.fetchpatch.relative
+- tests.fetchpatch.simple
+- tests.fetchpatch2.decode
+- tests.fetchpatch2.fileWithApostrophe
+- tests.fetchpatch2.fileWithSpace
+- tests.fetchpatch2.full
+- tests.fetchpatch2.hunks
+- tests.fetchpatch2.relative
+- tests.fetchpatch2.simple
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.header
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
+- tests.fetchzip.hiddenDir
+- tests.fetchzip.postFetch
+- tests.fetchzip.simple
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.pnpm.pnpm-fixup-state-db
+- tests.pnpm.pnpm-workspaces.legacy
+- tests.pnpm.pnpm-workspaces.structured
+- tests.pnpm.pnpm_11_v3
+- tests.pnpm.pnpm_11_v4
+- tests.prefer-remote-fetch.fetchFromGitHub
+- tests.prefer-remote-fetch.fetchgit
+- tests.prefer-remote-fetch.fetchurl
+- tests.prefer-remote-fetch.fetchzip
+- tests.testers.runCommand.bork
+- tests.testers.runCommand.dns-resolution
