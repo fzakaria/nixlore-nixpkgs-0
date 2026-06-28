@@ -1,82 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] openresty: add update script
-Date: Sun, 28 Jun 2026 01:29:52 +0000
-Message-ID: <536168.patch.05f57a7e9c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nginx: fix test and update script passthru
+Date: Sun, 28 Jun 2026 01:29:53 +0000
+Message-ID: <536168.patch.e9f301fcf7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <536168@nixpkgs.nixlore.dev>
 References: <536168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536168/commits/05f57a7e9c40dbb80390b79212232c79f63cc61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536168/commits/e9f301fcf7c34eca2691c6f321b2e6e3a349abe9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Otherwise all nginx forks gain all of nginx' tests.
 ---
- pkgs/servers/http/openresty/default.nix | 38 +++++++++++++++++++++----
- 1 file changed, 33 insertions(+), 5 deletions(-)
+ pkgs/servers/http/nginx/generic.nix | 45 +++++++++++++++--------------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
-index 8e60573f4a51..c58ddabc4ea3 100644
---- a/pkgs/servers/http/openresty/default.nix
-+++ b/pkgs/servers/http/openresty/default.nix
-@@ -7,17 +7,21 @@
-   libpq,
-   nixosTests,
-   withPostgres ? true,
-+  curl,
-+  jq,
-+  nix-update,
-+  writeShellApplication,
-   ...
- }@args:
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index f65cd0044fbb..019261aecfcb 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -46,9 +46,7 @@ outer@{
+   postInstall ? "",
+   meta ? null,
+   nginx-doc ? outer.nginx-doc,
+-  passthru ? {
+-    tests = { };
+-  },
++  passthru ? { },
+ }:
  
- callPackage ../nginx/generic.nix args rec {
-   pname = "openresty";
--  nginxVersion = "1.27.1";
--  version = "${nginxVersion}.2";
-+  version = "1.27.1.2";
-+  nginxVersion = lib.concatStringsSep "." (lib.init (lib.splitString "." version));
+ let
+@@ -281,25 +279,28 @@ stdenv.mkDerivation {
  
-   src = fetchurl {
-     url = "https://openresty.org/download/openresty-${version}.tar.gz";
--    sha256 = "sha256-dPB29+NksqmabF+btTHCdhDHiYWr6Va0QrGSoilfdUg=";
-+    hash = "sha256-dPB29+NksqmabF+btTHCdhDHiYWr6Va0QrGSoilfdUg=";
+   passthru = {
+     inherit modules;
+-    tests = {
+-      inherit (nixosTests)
+-        nginx
+-        nginx-auth
+-        nginx-etag
+-        nginx-etag-compression
+-        nginx-globalredirect
+-        nginx-http3
+-        nginx-proxyprotocol
+-        nginx-pubhtml
+-        nginx-sso
+-        nginx-status-page
+-        nginx-unix-socket
+-        ;
+-      variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
+-      acme-integration = nixosTests.acme.nginx;
+-      acme-integration-without-reload = nixosTests.acme.nginx-without-reload;
+-    }
+-    // passthru.tests;
++    tests =
++      passthru.tests or {
++        inherit (nixosTests)
++          nginx
++          nginx-auth
++          nginx-etag
++          nginx-etag-compression
++          nginx-globalredirect
++          nginx-http3
++          nginx-proxyprotocol
++          nginx-pubhtml
++          nginx-sso
++          nginx-status-page
++          nginx-unix-socket
++          ;
++        variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
++        acme-integration = nixosTests.acme.nginx;
++        acme-integration-without-reload = nixosTests.acme.nginx-without-reload;
++      };
++  }
++  // lib.optionalAttrs (passthru ? updateScript) {
++    inherit (passthru) updateScript;
    };
  
-   # generic.nix applies fixPatch on top of every patch defined there.
-@@ -59,8 +63,32 @@ callPackage ../nginx/generic.nix args rec {
-     ln -s $out/nginx/html $out/html
-   '';
- 
--  passthru.tests = {
--    inherit (nixosTests) openresty-lua;
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) openresty-lua;
-+    };
-+    updateScript = lib.getExe (writeShellApplication {
-+      name = "openresty-update";
-+      runtimeInputs = [
-+        curl
-+        jq
-+        nix-update
-+      ];
-+      text = ''
-+        version="$(
-+          curl -fsSL https://api.github.com/repos/openresty/openresty/tags?per_page=1 |
-+            jq -r '.[0].name' |
-+            sed 's/^v//'
-+        )"
-+        echo "Local: ${version}"
-+        echo "Latest: $version"
-+
-+        nix-update \
-+          --override-filename="pkgs/servers/http/openresty/default.nix" \
-+          --version="''${version}" \
-+          openresty
-+      '';
-+    });
-   };
- 
-   meta = {
+   meta =
