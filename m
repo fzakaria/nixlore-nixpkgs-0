@@ -1,32 +1,55 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proton-ge-bin: package is not self-contained, breaking non-Steam usage
-Date: Sun, 28 Jun 2026 20:41:54 +0000
-Message-ID: <536380.c4827334805@nixpkgs.nixlore.dev>
-In-Reply-To: <536380@nixpkgs.nixlore.dev>
-References: <536380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyadi-iio: init at 0.0.21
+Date: Sun, 28 Jun 2026 20:42:32 +0000
+Message-ID: <536438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536380#issuecomment-4827334805
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536438
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please be aware, that the package provides the compattool on a different output, so that people can not accidentally add it to `environement.systemPackages`. That avoids that the snippet from 1. is actually building.
+Analog Device's Python API for interacting with some of their devices, e.g. the [ADALM-PLUTO](https://wiki.analog.com/university/tools/pluto) SDR.
 
-The eval error should looks like this:
+#### Notes
+- The tests require an auxiliary package; I do think it makes sense to include this so tests can run, but I do not think this auxiliary package should be exposed in nixpkgs (it can be refactored later if the need arises).
+  - On a related note, almost all of the tests are skipped---it's unclear to me if the tests being skipped are important or are specific to certain configurations. Their test suite is designed in such a way that not all tests will run in one go.
+- Unlike some of Analog Device's other packages, this package uses a custom unfree license ("ADI BSD"):
+> Use of the software either in source or binary form or filter designs resulting from the use of this software, must be connected to, run on or loaded to an Analog Devices Inc. component.
 
-```
-pkgs.buildEnv error: The store path /nix/store/w7fpm38d89kkm8i8da3rjbzx9029mbmv-proton-ge-bin-GE-Proton10-34 is a file and can't be merged into an environment using pkgs.buildEnv! at /nix/store/pai2wycnlspqn7x9a7kc45rp3kbf0mr0-builder.pl line 140.
-```
+## Things done
 
-That is not very useful tho as error, but should IMHO direct people that they are actually doing something unintended.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Aside that, the approach by @Gliczy should archive the declarative solution that you are looking for according your initial post.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-And as extra hint, the solution 3 you are providing is not correct, `programs.steam` is not a home-manager module, that is from nixos.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-What me wonders, where did you get the expected behavior description from? As we are here just repackaging the proton-ge package from github, i am confused that you are claiming that proton distrubutions are expecting a `dist` on top level, or is that just AI hallucination? 
-
-
-About the find command, if executed like this `find -L /nix/store/*-proton-ge-bin-*/ -name "wine64"` you will acutally find the wine64 binary in `files/bin` (where its placed by upstream). That is due to the fact that find is not following links and we just link `$src` to `$steamcompattool`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536438
+base-commit: ffa7c7aa95712c0d529bc944e473a370c5d72958
