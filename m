@@ -1,36 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecad: require big-parallel system feature
-Date: Sun, 28 Jun 2026 04:24:04 +0000
-Message-ID: <536195.patch.4dd449d23243@nixpkgs.nixlore.dev>
-In-Reply-To: <536195@nixpkgs.nixlore.dev>
-References: <536195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] umpire: remove cudatoolkit, enable strictDeps, __structuredAttrs
+Date: Sun, 28 Jun 2026 04:29:00 +0000
+Message-ID: <536196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536195/commits/4dd449d232439498293fe62ae355f87c5338fb20
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536196
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we allocate a build slot that is too small for the amount of
-work this package build requires.
+## Things done
 
-(cherry picked from commit 54d67fe2555e90ca7cfbbb36dcc125fd16fe5945)
+Related: https://github.com/NixOS/nixpkgs/issues/232501
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/fr/freecad/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 5e04316c6f8d..84ea9b6761bd 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -146,6 +146,9 @@ freecad-utils.makeCustomizable (
-       };
-     };
- 
-+    # 6.9k object files, cuts down build time from 2-3 hours to 15 minutes
-+    requiredSystemFeatures = [ "big-parallel" ];
-+
-     meta = {
-       homepage = "https://www.freecad.org";
-       description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";
+GitHub: https://github.com/NixOS/nixpkgs/pull/536196
+base-commit: bcb52fa87abbc7ec046c4817d85950c35dae92b7
