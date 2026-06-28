@@ -1,15 +1,16 @@
-From: "korih" <korih@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatsapp-mac: 2.26.10.18 -> 2.26.17.19
-Date: Sat, 27 Jun 2026 04:40:05 +0000
-Message-ID: <515683.closed.1782535205@nixpkgs.nixlore.dev>
-In-Reply-To: <515683@nixpkgs.nixlore.dev>
-References: <515683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav: 1.7.52 -> 1.7.53
+Date: Sun, 28 Jun 2026 20:52:40 +0000
+Message-ID: <516037.c4827360476@nixpkgs.nixlore.dev>
+In-Reply-To: <516037@nixpkgs.nixlore.dev>
+References: <516037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515683
-X-GitHub-Login: korih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516037#issuecomment-4827360476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #536440
