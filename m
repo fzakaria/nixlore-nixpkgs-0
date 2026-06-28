@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao3downloader: 2026.4.9 -> 2026.6.1
-Date: Sun, 28 Jun 2026 02:35:09 +0000
-Message-ID: <536081.merged.1782614109@nixpkgs.nixlore.dev>
-In-Reply-To: <536081@nixpkgs.nixlore.dev>
-References: <536081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.98.5 -> 1.100.0
+Date: Sun, 28 Jun 2026 03:29:07 +0000
+Message-ID: <536107.c4824620901@nixpkgs.nixlore.dev>
+In-Reply-To: <536107@nixpkgs.nixlore.dev>
+References: <536107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536081
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536107#issuecomment-4824620901
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2624ed4a77e878f8543c93158bd24a58c51f800b.
+RC; not out yet
