@@ -1,19 +1,24 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDubPackage: remove references to std headers
-Date: Sun, 28 Jun 2026 22:06:45 +0000
-Message-ID: <536447.r4588160909@nixpkgs.nixlore.dev>
-In-Reply-To: <536447@nixpkgs.nixlore.dev>
-References: <536447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] comaps: 2026.03.23-5 -> 2026.06.05-11
+Date: Sun, 28 Jun 2026 22:07:11 +0000
+Message-ID: <536462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536447#pullrequestreview-4588160909
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536462
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #535408.
 
-Looks good to me :+1:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536462
+base-commit: e46107fc759224517523a2f8160f749d62c426e8
