@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodejs: require big-parallel system feature
-Date: Sun, 28 Jun 2026 02:42:05 +0000
-Message-ID: <536180.closed.1782614525@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 02:42:06 +0000
+Message-ID: <536180.reopened.1782614526@nixpkgs.nixlore.dev>
 In-Reply-To: <536180@nixpkgs.nixlore.dev>
 References: <536180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
