@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: avoid using singleton lists for licenses
-Date: Sun, 28 Jun 2026 00:58:31 +0000
-Message-ID: <535754.reopened.1782608311@nixpkgs.nixlore.dev>
-In-Reply-To: <535754@nixpkgs.nixlore.dev>
-References: <535754@nixpkgs.nixlore.dev>
+Subject: Re: dnsdist: security issues < 2.0.7
+Date: Sun, 28 Jun 2026 01:44:05 +0000
+Message-ID: <535567.closed.1782611045@nixpkgs.nixlore.dev>
+In-Reply-To: <535567@nixpkgs.nixlore.dev>
+References: <535567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535754
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535567
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
