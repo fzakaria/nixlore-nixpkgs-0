@@ -1,44 +1,75 @@
-From: "Ellie Ford" <me@ellie.fm>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] direnv-nvim: init at 0-unstable-2026-06-28
-Date: Sun, 28 Jun 2026 21:33:40 +0000
-Message-ID: <536452.patch.f4d3320c44ca@nixpkgs.nixlore.dev>
-In-Reply-To: <536452@nixpkgs.nixlore.dev>
-References: <536452@nixpkgs.nixlore.dev>
+Subject: wl-clipboard: fails to build on aarch64-darwin
+Date: Sun, 28 Jun 2026 21:37:03 +0000
+Message-ID: <536453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536452/commits/f4d3320c44ca1c6d9072c6d6d58b01a55763afef
-X-GitHub-Login: rv32ima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536453
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a new Neovim plugin called [direnv.nvim](https://github.com/NotAShelf/direnv.nvim), which aims to improve direnv support for Neovim users, similar to direnv.vim.
----
- .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 3f970303d764..13943f0f3b3a 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5291,6 +5291,20 @@ final: prev: {
-     meta.hydraPlatforms = [ ];
-   };
- 
-+  direnv-nvim = buildVimPlugin {
-+    pname = "direnv.nvim";
-+    version = "0-unstable-2026-06-28";
-+    src = fetchFromGitHub {
-+      owner = "NotAShelf";
-+      repo = "direnv.nvim";
-+      rev = "9258f9f10c4c729d8296fce0e3ecb12543daad06";
-+      hash = "sha256-b5PpmkYWaDGLNcu+36tRR5ycATHYBjs9WrV8/jfmooQ=";
-+    };
-+    meta.homepage = "https://github.com/NotAShelf/direnv.nvim/";
-+    meta.license = lib.licenses.mpl20;
-+    meta.hydraPlatforms = [ ];
-+  };
-+
-   distant-nvim = buildVimPlugin {
-     pname = "distant.nvim";
-     version = "0.1.2-unstable-2024-10-17";
+- Unstable (26.11)
+
+### Describe the bug
+
+`wl-clipboard` has `aarch64-darwin` as a supported platform via the `unix` attribute here: https://github.com/NixOS/nixpkgs/commit/11fc036357c11d5a09d1a8e93c6a62c604febab1
+
+However, its inputs do not, such as the `wayland` protocol. This means in order to build the package you must allow unsupported systems.
+
+### Steps to reproduce
+
+Add `wl-clipboard` to an expression and build on aarch64-darwin
+
+### Expected behaviour
+
+Either wl-clipboard builds on aarch64-darwin if it is truly supported, or it is removed as a supported platform.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+Not relevant
+
+### Notify maintainers
+@wegank
+@dywedir 
+@kashw2 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536453
