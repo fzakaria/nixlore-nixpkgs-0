@@ -1,34 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] tpm2-tss: don't test on 32-bit
-Date: Sun, 28 Jun 2026 12:23:06 +0000
-Message-ID: <536281.patch.db6a86467918@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] lemmy-server: allow warnings
+Date: Sun, 28 Jun 2026 12:23:07 +0000
+Message-ID: <536281.patch.87e2e48e4e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <536281@nixpkgs.nixlore.dev>
 References: <536281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/db6a86467918a3cd155b8e0eedee144d628931ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/87e2e48e4e3d3fc4057446c16a59af901e4c08bd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swtpm doesn't build on 32-bit targets so we can't run the tests.
+Remember kids, don't -Werror in production.
 ---
- pkgs/development/libraries/tpm2-tss/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/web-apps/lemmy/server.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index b4bce91d0878..6bf372a5dd92 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -167,7 +167,9 @@ stdenv.mkDerivation (finalAttrs: {
-     stdenv.buildPlatform.canExecute stdenv.hostPlatform
-     && !stdenv.hostPlatform.isDarwin
-     # Tests rely on mocking, which can't work with static libs.
--    && !stdenv.hostPlatform.isStatic;
-+    && !stdenv.hostPlatform.isStatic
-+    # swtpm does not build on 32-bit targets
-+    && !stdenv.hostPlatform.is32bit;
-   # Since we rewrote the load path in the dynamic loader for the TCTI
-   # The various tcti implementation should be placed in their target directory
-   # before we could run tests, so we make turn checkPhase into installCheckPhase
+diff --git a/pkgs/servers/web-apps/lemmy/server.nix b/pkgs/servers/web-apps/lemmy/server.nix
+index c3cb5c6444e1..1b6028b4f37e 100644
+--- a/pkgs/servers/web-apps/lemmy/server.nix
++++ b/pkgs/servers/web-apps/lemmy/server.nix
+@@ -49,6 +49,9 @@ rustPlatform.buildRustPackage rec {
+ 
+     PROTOC = "${protobuf}/bin/protoc";
+     PROTOC_INCLUDE = "${protobuf}/include";
++
++    # #[deny(warnings)] trips on newer rustc
++    RUSTFLAGS = "--cap-lints warn";
+   };
+   nativeBuildInputs = [
+     protobuf
