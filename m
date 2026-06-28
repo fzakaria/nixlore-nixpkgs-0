@@ -1,19 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fstracke" <fstracke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq: Refusing to evaluate with Electron version 39.8.10 is EOL
-Date: Sun, 28 Jun 2026 19:57:24 +0000
-Message-ID: <528213.c4827224714@nixpkgs.nixlore.dev>
-In-Reply-To: <528213@nixpkgs.nixlore.dev>
-References: <528213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamlib: update hamlib to version 4.7.1
+Date: Sun, 28 Jun 2026 20:06:34 +0000
+Message-ID: <528494.c4827248757@nixpkgs.nixlore.dev>
+In-Reply-To: <528494@nixpkgs.nixlore.dev>
+References: <528494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528213#issuecomment-4827224714
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#issuecomment-4827248757
+X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case people don't stumble into the other issue, I shared in a comment a not-too-convoluted way of using logseq from an old nixpkgs revision.
-https://github.com/NixOS/nixpkgs/issues/535206#issuecomment-4818425933
-
-I still don't have any good news from upstream.
-If you want to, you can leave some support on this issue: https://github.com/logseq/og/issues/32
+@SuperSandro2000 it now runs using fetchFromGithub
