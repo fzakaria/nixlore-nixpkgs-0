@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.13.0 -> 0.14.2
-Date: Sun, 28 Jun 2026 14:09:20 +0000
-Message-ID: <536316.patch.b6d4449398a9@nixpkgs.nixlore.dev>
-In-Reply-To: <536316@nixpkgs.nixlore.dev>
-References: <536316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.symex: 0.2 -> 0.3
+Date: Sun, 28 Jun 2026 14:09:47 +0000
+Message-ID: <536179.closed.1782655787@nixpkgs.nixlore.dev>
+In-Reply-To: <536179@nixpkgs.nixlore.dev>
+References: <536179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536316/commits/b6d4449398a92718cfaed03bc0e954b6dd8ab448
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536179
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index f799a92f56d1..efac4477c3ae 100644
---- a/pkgs/by-name/bo/bottom/package.nix
-+++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bottom";
--  version = "0.13.0";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
-     tag = finalAttrs.version;
--    hash = "sha256-UlkdYrfIjZU6N9W3KSZj4Au333DdejQG3TPRu5CjuBE=";
-+    hash = "sha256-0RaMkTmX6figTBjAxoH57330pHpVJJP8br33FxezqB0=";
-   };
- 
--  cargoHash = "sha256-bQOhLlnMHFq5O5OUPWGmt00miKJTycBdhDUnfuUWPVk=";
-+  cargoHash = "sha256-wCcc0t8MA0koeGdqVcz4uYKChU7gtHTQ8yqZGNigSxA=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
+Closed without merging.
