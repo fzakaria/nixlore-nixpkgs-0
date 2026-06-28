@@ -1,49 +1,49 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove afldcr
-Date: Sun, 28 Jun 2026 19:46:28 +0000
-Message-ID: <536422.patch.faf3cd7aebaa@nixpkgs.nixlore.dev>
-In-Reply-To: <536422@nixpkgs.nixlore.dev>
-References: <536422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] codebase-memory-mcp: build web ui
+Date: Sun, 28 Jun 2026 19:46:40 +0000
+Message-ID: <536423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536422/commits/faf3cd7aebaa8081e6607586463c38e3e014d731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5ebfc9291158dea9b09acf8e1d602b45098e7b7)
----
- maintainers/maintainer-list.nix     | 6 ------
- pkgs/by-name/po/polybar/package.nix | 1 -
- 2 files changed, 7 deletions(-)
+Last PR for today :) and the webui now works
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 055ef818066f..0aa4b13688f1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -765,12 +765,6 @@
-     githubId = 168;
-     name = "Alexander Flatter";
-   };
--  afldcr = {
--    email = "alex@fldcr.com";
--    github = "afldcr";
--    githubId = 335271;
--    name = "James Alexander Feldman-Crough";
--  };
-   afontain = {
-     email = "afontain@posteo.net";
-     github = "necessarily-equal";
-diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
-index 1890481c389c..6dbc1090a714 100644
---- a/pkgs/by-name/po/polybar/package.nix
-+++ b/pkgs/by-name/po/polybar/package.nix
-@@ -132,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
--      afldcr
-       moni
-     ];
-     mainProgram = "polybar";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536423
+base-commit: dd89817143ff31a0973917ddabc1d59e1c360f45
