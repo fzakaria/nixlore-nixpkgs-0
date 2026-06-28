@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.coloraide: 8.8.1 -> 8.14
-Date: Sun, 28 Jun 2026 01:50:29 +0000
-Message-ID: <536175.patch.97d59da3f73e@nixpkgs.nixlore.dev>
-In-Reply-To: <536175@nixpkgs.nixlore.dev>
-References: <536175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] dnsdist: 2.0.5 -> 2.0.7
+Date: Sun, 28 Jun 2026 01:56:24 +0000
+Message-ID: <536172.c4824025603@nixpkgs.nixlore.dev>
+In-Reply-To: <536172@nixpkgs.nixlore.dev>
+References: <536172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536175/commits/97d59da3f73e03ffc90f693f87d71a58b08edd1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536172#issuecomment-4824025603
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/coloraide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/coloraide/default.nix b/pkgs/development/python-modules/coloraide/default.nix
-index cc2533a56feb..60dbabd52364 100644
---- a/pkgs/development/python-modules/coloraide/default.nix
-+++ b/pkgs/development/python-modules/coloraide/default.nix
-@@ -7,7 +7,7 @@
-   typing-extensions,
- }:
- let
--  version = "8.8.1";
-+  version = "8.14";
- in
- buildPythonPackage {
-   pname = "coloraide";
-@@ -18,7 +18,7 @@ buildPythonPackage {
-     owner = "facelessuser";
-     repo = "coloraide";
-     tag = version;
--    hash = "sha256-a6FAMtvJMKkMfJVNjlxb7ayIPVZwsGYktO9bkRJjmL4=";
-+    hash = "sha256-a47ccWCixhORgNuo5QZUp4b8Sog0yQYk4jTi1gpksDo=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536172`
+Commit: `1faac95b497cadb14c8e5ffcc0ef221c8afa9559`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dnsdist
