@@ -1,41 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Stebalien" <Stebalien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: 2.20260207.0 -> 2.20260626.0
-Date: Sun, 28 Jun 2026 17:09:08 +0000
-Message-ID: <536359.c4826804472@nixpkgs.nixlore.dev>
-In-Reply-To: <536359@nixpkgs.nixlore.dev>
-References: <536359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] brave: 1.91.175 -> 1.91.180
+Date: Sun, 28 Jun 2026 17:09:14 +0000
+Message-ID: <536271.r4587856133@nixpkgs.nixlore.dev>
+In-Reply-To: <536271@nixpkgs.nixlore.dev>
+References: <536271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536359#issuecomment-4826804472
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536271#pullrequestreview-4587856133
+X-GitHub-Login: Stebalien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536359`
-Commit: `f996d69b98daf1c220cb78ac362bca8867011f25`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- invidious
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- invidious
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- invidious
+Reviewed-by: Stebalien <Stebalien@users.noreply.github.com>
