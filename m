@@ -1,38 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postorius: modernize
-Date: Sun, 28 Jun 2026 15:54:07 +0000
-Message-ID: <530749.c4826616478@nixpkgs.nixlore.dev>
-In-Reply-To: <530749@nixpkgs.nixlore.dev>
-References: <530749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] watt: init at 1.2.0
+Date: Sun, 28 Jun 2026 15:57:27 +0000
+Message-ID: <530895.rc3488144469@nixpkgs.nixlore.dev>
+In-Reply-To: <530895.patch.451d7918ff45@nixpkgs.nixlore.dev>
+References: <530895@nixpkgs.nixlore.dev> <530895.patch.451d7918ff45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530749#issuecomment-4826616478
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530895#discussion_r3488144469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/hardware/watt.nix b/nixos/modules/services/hardware/watt.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +  ...
+> +}:
+> +let
+> +  inherit (lib.modules) mkIf;
+> +  inherit (lib.options) mkOption mkEnableOption mkPackageOption;
+> +  inherit (lib.types) submodule;
+> +  inherit (lib.lists) optional;
+> +  inherit (lib.meta) getExe;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
-
-Command: `nixpkgs-review pr 530749`
-Commit: [`7a8118414e046da727c839fee84837f4386ebd45`](https://github.com/NixOS/nixpkgs/commit/7a8118414e046da727c839fee84837f4386ebd45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7a8118414e046da727c839fee84837f4386ebd45..pull/530749/head))
-Merge: [`8cf937a0ab013f713f47f370e4f86d9de0cec5cb`](https://github.com/NixOS/nixpkgs/commit/8cf937a0ab013f713f47f370e4f86d9de0cec5cb)
-
-Triggered by @Eveeifyeve (88671402)
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/28327634314/attempts/1
-
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+```suggestion
+  inherit (lib) mkIf mkOption mkEnableOption mkPackageOption optional getExe;
+  inherit (lib.types) submodule;
+```
+Those are implementation details.
