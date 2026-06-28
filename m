@@ -1,99 +1,70 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onnxruntime: CUDA execution provider fails to load
-Date: Sun, 28 Jun 2026 03:04:00 +0000
-Message-ID: <536183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eas-cli: 18.7.0 -> 20.4.0
+Date: Sun, 28 Jun 2026 03:04:50 +0000
+Message-ID: <536184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536183
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536184
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+   Update `eas-cli` from 18.7.0 to 20.4.0.
 
-- Unstable (26.11)
+   Upstream release notes: https://github.com/expo/eas-cli/releases/tag/v20.4.0
 
-### Describe the bug
+   This also runs `yarn build` during the package build so the oclif command files are
+ generated before installation. Without this, most `eas` subcommands are missing from the
+ installed package.
 
-onnxruntime fails to load the CUDAExecutionProvider with an `libonnxruntime_providers_cuda.so: undefined symbol: nvrtcGetProgramLogSize` error.
+   The update refreshes the Yarn offline-cache hashes; no new nixpkgs build/runtime inputs
+ are added.
 
-I've bisected the issue to the bump of cuda-frontend here: https://github.com/NixOS/nixpkgs/pull/526689 .
+  Related: incorporates the `yarn build` fix from #512975 and supersedes it by updating
+ `eas-cli` to 20.4.0.
 
-It looks like in cudnn-frontend 1.19.0 introduces a new `include/cudnn_frontend/experimental/nvrtc_shim.h` that causes undefined nvrtc symbols like `nvrtcGetProgramLogSize` to be included in programs/libraries that include the CUDNN::cudnn_all cmake target. It's unclear to me whether cudnn-frontend is intended to handle the nvrtc dependency itself, or expects the consumer to link against it...  There is a NV_CUDNN_FRONTEND_USE_DYNAMIC_LOADING define, which if set, looks like it might resolve the issue, but it's unclear whether that is intended to be used by consumers or not.
+   Closes #535117.
+   Closes #512803.
 
-### Steps to reproduce
+   Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
 
-Create example.nix:
-```
-let
-  nixpkgs = builtins.getFlake("nixpkgs/nixos-unstable");
-  pkgs = nixpkgs.legacyPackages.x86_64-linux.pkgsCuda;
-in
-  pkgs.python3.withPackages (p: with p; [ onnxruntime ])
-```
-Run as follows:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix build -f example.nix --impure && ./result/bin/python3 -c "import onnxruntime; onnxruntime.InferenceSession('model.onnx', providers=[('CUDAExecutionProvider', {})])"
-```
-with `model.onnx` as any valid model, for example [this](https://github.com/microsoft/onnxruntime/blob/main/samples/nodejs/01_basic-usage/model.onnx) .
+   ## Things done
 
-See error messages like the following:
-```
-2026-06-27 19:48:18.340348418 [E:onnxruntime:Default, provider_bridge_ort.cc:2369 TryGetProviderInfo_CUDA] /build/source/onnxruntime/core/session/provider_bridge_ort.cc:1962 onnxruntime::Provider& onnxruntime::ProviderLibrary::Get() [ONNXRuntimeError] : 1 : FAIL : Failed to load library /homecache/danielrf/src/onnxruntime/nix-test/result/lib/python3.13/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so with error: /homecache/danielrf/src/onnxruntime/nix-test/result/lib/python3.13/site-packages/onnxruntime/capi/libonnxruntime_providers_cuda.so: undefined symbol: nvrtcGetProgramLogSize
+   - Built on platform:
+     - [x] x86_64-linux
+     - [ ] aarch64-linux
+     - [ ] aarch64-darwin
+   - Tested, as applicable:
+     - [ ] [NixOS tests] in [nixos/tests].
+     - [ ] [Package tests] at `passthru.tests`.
+     - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+   - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+   - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+   - Nixpkgs Release Notes
+     - [ ] Package update: when the change is major or breaking.
+   - NixOS Release Notes
+     - [ ] Module addition: when adding a new NixOS module.
+     - [ ] Module update: when the change is significant.
+   - [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other
+ READMEs.
+   - [x] Follows the [automation/AI policy].
 
-2026-06-27 19:48:18.340393547 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:1094 CreateExecutionProviderFactoryInstance] Failed to create CUDAExecutionProvider. Require cuDNN 9.* and CUDA 12.*. Please install all dependencies as mentioned in the GPU requirements page (https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html#requirements), make sure they're in the PATH, and that your GPU is supported.
-```
+   [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+   [Package tests]:
+ https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+   [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Expected behaviour
-
-It should not crash
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.26, NixOS, 26.05 (Yarara), 26.05.20260430.15f4ee4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.6`
- - nixpkgs: `/nix/store/wjfxdzblindbl9sp2hbwhi4iyh5jh348-source`
-
-### Notify maintainers
-
-@NixOS/cuda-maintainers 
+   [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+   [automation/AI policy]:
+ https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+   [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+   [maintainers/README.md]:
+ https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+   [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+   [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+   [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/536183
+GitHub: https://github.com/NixOS/nixpkgs/pull/536184
+base-commit: 2624ed4a77e878f8543c93158bd24a58c51f800b
