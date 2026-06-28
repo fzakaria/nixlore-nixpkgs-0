@@ -1,19 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
-Date: Sun, 28 Jun 2026 16:55:00 +0000
-Message-ID: <536304.r4587831881@nixpkgs.nixlore.dev>
-In-Reply-To: <536304@nixpkgs.nixlore.dev>
-References: <536304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glib: fix build on Darwin
+Date: Sun, 28 Jun 2026 16:55:04 +0000
+Message-ID: <536363.rc3488219537@nixpkgs.nixlore.dev>
+In-Reply-To: <536363.rc3488212992@nixpkgs.nixlore.dev>
+References: <536363@nixpkgs.nixlore.dev> <536363.rc3488212992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536304#pullrequestreview-4587831881
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536363#discussion_r3488219537
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+> @@ -24,6 +24,8 @@
+>    gi-docgen,
+>    # use util-linuxMinimal to avoid circular dependency (util-linux, systemd, glib)
+>    util-linuxMinimal ? null,
+> +  # TODO: Clean up on `staging`.
 
-Approved automatically on behalf of @schembriaiden (81376423) following the successful run of `nixpkgs-review` ([Logs](https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/28324253565/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+It won’t be necessary after https://github.com/NixOS/nixpkgs/pull/536365/changes/aa4638ce9f0d959dbeb3d515e1bf4c96faa126b1.
