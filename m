@@ -1,51 +1,44 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-06-11 -> 1.0.0-alpha.1-unstable-2026-06-25
-Date: Sun, 28 Jun 2026 11:48:15 +0000
-Message-ID: <536178.c4825992890@nixpkgs.nixlore.dev>
-In-Reply-To: <536178@nixpkgs.nixlore.dev>
-References: <536178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.moyopy: 0.12.0 -> 0.13.0
+Date: Sun, 28 Jun 2026 11:51:06 +0000
+Message-ID: <536190.c4825999330@nixpkgs.nixlore.dev>
+In-Reply-To: <536190@nixpkgs.nixlore.dev>
+References: <536190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536178#issuecomment-4825992890
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536190#issuecomment-4825999330
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#536178](https://github.com/NixOS/nixpkgs/pull/536178)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 536178`
-Commit: [`a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e`](https://github.com/NixOS/nixpkgs/commit/a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e..pull/536178/head))
-Merge: [`560620851ddb95ab9378d19b5bc9bd6bb354491a`](https://github.com/NixOS/nixpkgs/commit/560620851ddb95ab9378d19b5bc9bd6bb354491a)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28319094225
+Command: `nixpkgs-review pr 536190`
+Commit: `5c769b1942f87bf26937d8b2ac31c8c254f0cad3`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- dutctl
+- python313Packages.moyopy
+- python314Packages.moyopy
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- dutctl
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dutctl
+- python313Packages.moyopy
+- python314Packages.moyopy
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- dutctl
+- python313Packages.moyopy
+- python314Packages.moyopy
