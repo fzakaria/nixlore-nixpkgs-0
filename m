@@ -1,29 +1,29 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory-hydra: run upstream test suite
-Date: Sun, 28 Jun 2026 21:53:59 +0000
-Message-ID: <502029.rc3488593152@nixpkgs.nixlore.dev>
-In-Reply-To: <502029.rc3488171305@nixpkgs.nixlore.dev>
-References: <502029@nixpkgs.nixlore.dev> <502029.rc3488171305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keto: run upstream test suite
+Date: Sun, 28 Jun 2026 22:00:25 +0000
+Message-ID: <502025.rc3488600938@nixpkgs.nixlore.dev>
+In-Reply-To: <502025.rc3488176871@nixpkgs.nixlore.dev>
+References: <502025@nixpkgs.nixlore.dev> <502025.rc3488176871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3488593152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502025#discussion_r3488600938
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
-> @@ -25,23 +28,55 @@ buildGoModule (finalAttrs: {
+> diff --git a/pkgs/by-name/ke/keto/package.nix b/pkgs/by-name/ke/keto/package.nix
+> @@ -1,48 +1,84 @@
 > [...]
+> -    rev = "v${version}";
+> +    tag = "v${finalAttrs.version}";
+>      hash = "sha256-wRtz4RvJ7LxVnSLmXVZFGa9QXjcPnDNJxHKosbyTed0=";
+>    };
 >  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  # tests use dynamic port assignment via port `0`
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  preCheck = ''
-> +    export version="${finalAttrs.src.tag}"
-> +    export GOFLAGS=''${GOFLAGS//-trimpath/}
+>    vendorHash = "sha256-B27aC4yXS36eOoq53+RWp0vq1Oqw2aR+gOjv0m+b/I4=";
+>  
+> +  __structuredAttrs = true;
 
-after reviewing what `allowGoReference` entails [1]. It was not deemed necessary, so I removed it entirely.
+I updated it. 
 
-[1] https://github.com/NixOS/nixpkgs/blob/02546b904fb5161a79c3c95d333bec9b1f740b0a/doc/languages-frameworks/go.section.md?plain=1#L186
+However, for what it's worth. Need to have a conversation about standardizing what should be whitespaced or not with nix formatting team. Ideally, I would like to have these types of changes settled when I run `nix fmt`
