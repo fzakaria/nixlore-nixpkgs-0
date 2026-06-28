@@ -1,52 +1,52 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ndg: 2.8.0 -> 2.9.0
-Date: Sun, 28 Jun 2026 15:59:26 +0000
-Message-ID: <536347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ndg: 2.8.0 -> 2.9.0
+Date: Sun, 28 Jun 2026 15:59:27 +0000
+Message-ID: <536347.patch.4b15247cf265@nixpkgs.nixlore.dev>
+In-Reply-To: <536347@nixpkgs.nixlore.dev>
+References: <536347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536347/commits/4b15247cf2654f363661d35295cad0388f4d7a7c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/feel-co/ndg/releases/tag/v2.9.0
-
-Closes #536288
-
-Also fixes the maintainers attribute since its a team not a maintainer
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536347
-base-commit: 061964a2fce93e4c5e9264142fb058abd22f2239
+ pkgs/by-name/nd/ndg/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/nd/ndg/package.nix b/pkgs/by-name/nd/ndg/package.nix
+index ef5c17e03fc1..ecdb4bf013dd 100644
+--- a/pkgs/by-name/nd/ndg/package.nix
++++ b/pkgs/by-name/nd/ndg/package.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ndg";
+-  version = "2.8.0";
++  version = "2.9.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "feel-co";
+     repo = "ndg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YIKEyzh0NFQlD0O92LQQNMoVCDwV8yw1Xz0Iu+4ZC5U=";
++    hash = "sha256-be9NxraQyoB4wLjiPHxpmklfJYuB+Qs/x69P395I1Fk=";
+   };
+ 
+-  cargoHash = "sha256-r4lNSZuGFtNTOkIyd7skdEmA61lfbetI03tIUD+MO+Y=";
++  cargoHash = "sha256-N0em5kNY94sdPv3Fcpprk09yx1yKo8GZMWND/FJSSIw=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/feel-co/ndg";
+     changelog = "https://github.com/feel-co/ndg/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mpl20;
+-    maintainers = [ lib.teams.feel-co ];
+     mainProgram = "ndg";
++    teams = [ lib.teams.feel-co ];
+   };
+ })
