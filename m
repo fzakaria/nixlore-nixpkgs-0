@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] signal-desktop: 8.13.0 -> 8.15.0
-Date: Sun, 28 Jun 2026 14:30:08 +0000
-Message-ID: <536273.r4587668882@nixpkgs.nixlore.dev>
-In-Reply-To: <536273@nixpkgs.nixlore.dev>
-References: <536273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: fix hydra icon links
+Date: Sun, 28 Jun 2026 14:31:58 +0000
+Message-ID: <536317.merged.1782657118@nixpkgs.nixlore.dev>
+In-Reply-To: <536317@nixpkgs.nixlore.dev>
+References: <536317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536273#pullrequestreview-4587668882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536317
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 535f62f7ff3baaf26b0955687b1905995a20f7da.
