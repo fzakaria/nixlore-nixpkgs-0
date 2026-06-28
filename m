@@ -1,27 +1,29 @@
 From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oathkeeper: run upstream test suite
-Date: Sun, 28 Jun 2026 21:22:15 +0000
-Message-ID: <502030.rc3488554975@nixpkgs.nixlore.dev>
-In-Reply-To: <502030.rc3488173232@nixpkgs.nixlore.dev>
-References: <502030@nixpkgs.nixlore.dev> <502030.rc3488173232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory-hydra: run upstream test suite
+Date: Sun, 28 Jun 2026 21:53:59 +0000
+Message-ID: <502029.rc3488593152@nixpkgs.nixlore.dev>
+In-Reply-To: <502029.rc3488171305@nixpkgs.nixlore.dev>
+References: <502029@nixpkgs.nixlore.dev> <502029.rc3488171305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502030#discussion_r3488554975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3488593152
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oa/oathkeeper/package.nix b/pkgs/by-name/oa/oathkeeper/package.nix
-> @@ -1,49 +1,112 @@
+> diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
+> @@ -25,23 +28,55 @@ buildGoModule (finalAttrs: {
 > [...]
-> +        # --- FAIL: TestClientCredentialsCache (0.18s)
-> +        #     --- FAIL: TestClientCredentialsCache/method=tokenToCache (0.13s)
-> +        #         --- FAIL: TestClientCredentialsCache/method=tokenToCache/case=cache_value (0.01s)
-> +        #             authenticator_oauth2_client_credentials_cache_test.go:62:
-> +        #                     Error:          Expected value not to be nil.
-> +        #         --- FAIL: TestClientCredentialsCache/method=tokenToCache/case=cached_invalid_json_value_should_not_working (0.01s)
-> +        #             authenticator_oauth2_client_credentials_cache_test.go:77:
-> +        #                     Error:          Expected nil, but got: &oauth2.Token{AccessToken:"some-token", TokenType:"Bearer", RefreshToken:"", Expiry:time.Date(2026, time.June, 24, 22, 41, 47, 887223251, time.UTC), ExpiresIn:0, raw:interface {}(nil), expiryDelta:0}
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  # tests use dynamic port assignment via port `0`
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  preCheck = ''
+> +    export version="${finalAttrs.src.tag}"
+> +    export GOFLAGS=''${GOFLAGS//-trimpath/}
 
-it's not limited to aarch64-linux, I forgot to update comment.
+after reviewing what `allowGoReference` entails [1]. It was not deemed necessary, so I removed it entirely.
+
+[1] https://github.com/NixOS/nixpkgs/blob/02546b904fb5161a79c3c95d333bec9b1f740b0a/doc/languages-frameworks/go.section.md?plain=1#L186
