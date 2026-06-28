@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
-Date: Sun, 28 Jun 2026 16:27:15 +0000
-Message-ID: <506201.rc3488181520@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 16:27:45 +0000
+Message-ID: <506201.rc3488182146@nixpkgs.nixlore.dev>
 In-Reply-To: <506201.patch.8c66bf04962d@nixpkgs.nixlore.dev>
 References: <506201@nixpkgs.nixlore.dev> <506201.patch.8c66bf04962d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#discussion_r3488181520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#discussion_r3488182146
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/tdarr/node.nix b/nixos/modules/services/misc/tdarr/node.nix
-> @@ -10,10 +10,33 @@ let
-> [...]
-> +    text = builtins.readFile ./apply-node-db-config.sh;
-> +  };
->    nodeConfigFiles = lib.mapAttrs (
->      nodeId: nodeCfg:
->      pkgs.writeText "Tdarr_Node_Config_${nodeId}.json" (
-> -      builtins.toJSON { pathTranslators = nodeCfg.pathTranslators; }
-> +      builtins.toJSON {
-> +        nodeName = nodeCfg.name;
+> diff --git a/nixos/modules/services/misc/tdarr/tdarr.md b/nixos/modules/services/misc/tdarr/tdarr.md
+> @@ -167,6 +167,13 @@ Path translators enable cross-mount-point file access by mapping server paths to
+>  }
+>  ```
+>  
+> +::: {.note}
+> +`pathTranslators` cannot be set via environment variables (a tdarr upstream
+> +limitation), so they are written to the node's JSON config file.  The module
+> +writes all node settings to this file to prevent tdarr from resetting
+> +`pathTranslators` to its empty default on startup.
 
-Can we dedupe this list of settings with the one below?
+```suggestion
+`pathTranslators` cannot be set via environment variables (a tdarr upstream limitation), so they are written to the node's JSON config file.
+The module
+writes all node settings to this file to prevent tdarr from resetting `pathTranslators` to its empty default on startup.
+```
