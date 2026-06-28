@@ -1,82 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nginx: fix test and update script passthru
-Date: Sun, 28 Jun 2026 01:29:53 +0000
-Message-ID: <536168.patch.e9f301fcf7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] openresty: 1.27.1.2 -> 1.31.1.1
+Date: Sun, 28 Jun 2026 01:29:54 +0000
+Message-ID: <536168.patch.e9f2aca3d1d2@nixpkgs.nixlore.dev>
 In-Reply-To: <536168@nixpkgs.nixlore.dev>
 References: <536168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536168/commits/e9f301fcf7c34eca2691c6f321b2e6e3a349abe9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536168/commits/e9f2aca3d1d2bcd255fec2f86fa10e5e93cd1528
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise all nginx forks gain all of nginx' tests.
----
- pkgs/servers/http/nginx/generic.nix | 45 +++++++++++++++--------------
- 1 file changed, 23 insertions(+), 22 deletions(-)
+https://openresty.org/en/changelog-1031001.html (1.31.x)
+https://openresty.org/en/changelog-1029002.html (1.29.x)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index f65cd0044fbb..019261aecfcb 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -46,9 +46,7 @@ outer@{
-   postInstall ? "",
-   meta ? null,
-   nginx-doc ? outer.nginx-doc,
--  passthru ? {
--    tests = { };
--  },
-+  passthru ? { },
- }:
+Fixes:
+CVE-2026-1642
+CVE-2026-9256
+CVE-2026-27651
+CVE-2026-27654
+CVE-2026-27784
+CVE-2026-28753
+CVE-2026-28755
+CVE-2026-32647
+CVE-2026-40460
+CVE-2026-40701
+CVE-2026-42934
+CVE-2026-42945
+CVE-2026-42946
+---
+ pkgs/servers/http/openresty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/openresty/default.nix b/pkgs/servers/http/openresty/default.nix
+index c58ddabc4ea3..36e3acade7a8 100644
+--- a/pkgs/servers/http/openresty/default.nix
++++ b/pkgs/servers/http/openresty/default.nix
+@@ -16,12 +16,12 @@
  
- let
-@@ -281,25 +279,28 @@ stdenv.mkDerivation {
+ callPackage ../nginx/generic.nix args rec {
+   pname = "openresty";
+-  version = "1.27.1.2";
++  version = "1.31.1.1";
+   nginxVersion = lib.concatStringsSep "." (lib.init (lib.splitString "." version));
  
-   passthru = {
-     inherit modules;
--    tests = {
--      inherit (nixosTests)
--        nginx
--        nginx-auth
--        nginx-etag
--        nginx-etag-compression
--        nginx-globalredirect
--        nginx-http3
--        nginx-proxyprotocol
--        nginx-pubhtml
--        nginx-sso
--        nginx-status-page
--        nginx-unix-socket
--        ;
--      variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
--      acme-integration = nixosTests.acme.nginx;
--      acme-integration-without-reload = nixosTests.acme.nginx-without-reload;
--    }
--    // passthru.tests;
-+    tests =
-+      passthru.tests or {
-+        inherit (nixosTests)
-+          nginx
-+          nginx-auth
-+          nginx-etag
-+          nginx-etag-compression
-+          nginx-globalredirect
-+          nginx-http3
-+          nginx-proxyprotocol
-+          nginx-pubhtml
-+          nginx-sso
-+          nginx-status-page
-+          nginx-unix-socket
-+          ;
-+        variants = lib.recurseIntoAttrs nixosTests.nginx-variants;
-+        acme-integration = nixosTests.acme.nginx;
-+        acme-integration-without-reload = nixosTests.acme.nginx-without-reload;
-+      };
-+  }
-+  // lib.optionalAttrs (passthru ? updateScript) {
-+    inherit (passthru) updateScript;
+   src = fetchurl {
+     url = "https://openresty.org/download/openresty-${version}.tar.gz";
+-    hash = "sha256-dPB29+NksqmabF+btTHCdhDHiYWr6Va0QrGSoilfdUg=";
++    hash = "sha256-ZbeLqt0/CYQFXeib8T9KGTLlv+nDGTIDehNOorGgzkI=";
    };
  
-   meta =
+   # generic.nix applies fixPatch on top of every patch defined there.
