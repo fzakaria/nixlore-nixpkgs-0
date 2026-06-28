@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gefyra: 2.5.1 -> 2.5.2
-Date: Sun, 28 Jun 2026 17:09:07 +0000
-Message-ID: <536369.patch.4de1f3c866d6@nixpkgs.nixlore.dev>
-In-Reply-To: <536369@nixpkgs.nixlore.dev>
-References: <536369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: 2.20260207.0 -> 2.20260626.0
+Date: Sun, 28 Jun 2026 17:09:08 +0000
+Message-ID: <536359.c4826804472@nixpkgs.nixlore.dev>
+In-Reply-To: <536359@nixpkgs.nixlore.dev>
+References: <536359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536369/commits/4de1f3c866d66740ab232afe544b5bf48ed8fe6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536359#issuecomment-4826804472
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/gefyra/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/gefyra/package.nix b/pkgs/by-name/ge/gefyra/package.nix
-index 14a29ca5908e..7176b2bb2bb9 100644
---- a/pkgs/by-name/ge/gefyra/package.nix
-+++ b/pkgs/by-name/ge/gefyra/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gefyra";
--  version = "2.5.1";
-+  version = "2.5.2";
- 
-   src = fetchzip {
-     url = "https://github.com/gefyrahq/gefyra/releases/download/${finalAttrs.version}/gefyra-${finalAttrs.version}-linux-amd64.zip";
--    hash = "sha256-RwosuoLT7lONDvUsWHQBHr52On4M5B8FoHEgUdPJwmI=";
-+    hash = "sha256-GqM1BU4pmVp8XTQMqe3if7W1cJUPxnc7V06Z9WlZ9wE=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536359`
+Commit: `f996d69b98daf1c220cb78ac362bca8867011f25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- invidious
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- invidious
