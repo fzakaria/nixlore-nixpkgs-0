@@ -1,42 +1,53 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: fix typo in derivation
-Date: Sun, 28 Jun 2026 15:50:30 +0000
-Message-ID: <536344.patch.38c44143d786@nixpkgs.nixlore.dev>
-In-Reply-To: <536344@nixpkgs.nixlore.dev>
-References: <536344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] md-tui: 0.10.2 -> 0.10.3
+Date: Sun, 28 Jun 2026 15:53:49 +0000
+Message-ID: <536345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536344/commits/38c44143d78644394f0b50c5695904c58e33c213
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536345
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index 823cd488c5b8..3388b484ebe8 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -9,15 +9,16 @@
- }:
- 
- let
--  buildNodejs =
--    callPackage ./nodejs.nix {
-+  buildNodejs = callPackage ./nodejs.nix (
-+    {
-       inherit openssl;
-       python = python3;
-     }
-     // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-       # libcxx21 makes FD tracking unreliable on Darwin. Pinning to libcxx20:
-       stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
--    };
-+    }
-+  );
- 
-   gypPatches =
-     if stdenv.buildPlatform.isDarwin then
+## Things done
+
+Diff: https://github.com/henriklovhaug/md-tui/compare/v0.10.2...v0.10.3
+Changelog: https://github.com/henriklovhaug/md-tui/blob/v0.10.3/CHANGELOG.md
+
+cc @0x61nas
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536345
+base-commit: 668fe80c428e752b3ffd52e441a360527ac19c1f
