@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_guile-hoot:_0.8.0_=E2=86=92_0.9.0?=
-Date: Sun, 28 Jun 2026 13:23:51 +0000
-Message-ID: <535215.merged.1782653031@nixpkgs.nixlore.dev>
-In-Reply-To: <535215@nixpkgs.nixlore.dev>
-References: <535215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: fix static build
+Date: Sun, 28 Jun 2026 13:37:04 +0000
+Message-ID: <535370.merged.1782653824@nixpkgs.nixlore.dev>
+In-Reply-To: <535370@nixpkgs.nixlore.dev>
+References: <535370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535215
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535370
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e639e76ca1a0e170f2a34a006065fdcf12ee3800.
+Merged into staging as 964949b656ede684dc921f303ae894d85cc9cd57.
