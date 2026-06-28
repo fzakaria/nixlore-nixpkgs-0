@@ -1,38 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares-nixos-extensions: fix logo lamdas for version 0.3.23
-Date: Sun, 28 Jun 2026 16:11:28 +0000
-Message-ID: <536199.c4826661111@nixpkgs.nixlore.dev>
-In-Reply-To: <536199@nixpkgs.nixlore.dev>
-References: <536199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntpd-rs: skip more tests on darwin
+Date: Sun, 28 Jun 2026 16:13:43 +0000
+Message-ID: <536355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536199#issuecomment-4826661111
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536355
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 536199`
-Commit: [`6fe1cfdcaf1b07897ffd548506dcb7cebd518b16`](https://github.com/NixOS/nixpkgs/commit/6fe1cfdcaf1b07897ffd548506dcb7cebd518b16) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fe1cfdcaf1b07897ffd548506dcb7cebd518b16..pull/536199/head))
-Merge: [`5bf537847a5298b1aad7b41966804c32d21c6e49`](https://github.com/NixOS/nixpkgs/commit/5bf537847a5298b1aad7b41966804c32d21c6e49)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @Eveeifyeve (88671402)
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/28327898247/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- calamares-nixos
-- calamares-nixos-extensions
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- calamares-nixos
-- calamares-nixos-extensions
+GitHub: https://github.com/NixOS/nixpkgs/pull/536355
+base-commit: 2f821c78df1b1c5571b3f857fc809669f81979bd
