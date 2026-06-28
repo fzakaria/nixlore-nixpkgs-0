@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.betterthantomorrow.calva: 2.0.591 -> 2.0.593
-Date: Sun, 28 Jun 2026 20:52:32 +0000
-Message-ID: <536204.merged.1782679952@nixpkgs.nixlore.dev>
-In-Reply-To: <536204@nixpkgs.nixlore.dev>
-References: <536204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codebase-memory-mcp: build web ui
+Date: Sun, 28 Jun 2026 20:52:39 +0000
+Message-ID: <536423.r4588086129@nixpkgs.nixlore.dev>
+In-Reply-To: <536423@nixpkgs.nixlore.dev>
+References: <536423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536204
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536423#pullrequestreview-4588086129
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 402d6c5495bb87bf8cc632b3ef0fe5392a73282e.
+Approved.
+
+Reviewed-by: blackheaven <blackheaven@users.noreply.github.com>
