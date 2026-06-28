@@ -1,54 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3Packages.aiohttp-jinja2: fix build with aiohttp 3.14
-Date: Sun, 28 Jun 2026 12:23:05 +0000
-Message-ID: <536281.patch.8240c4665a80@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] tpm2-tss: don't test on 32-bit
+Date: Sun, 28 Jun 2026 12:23:06 +0000
+Message-ID: <536281.patch.db6a86467918@nixpkgs.nixlore.dev>
 In-Reply-To: <536281@nixpkgs.nixlore.dev>
 References: <536281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/8240c4665a8083eef1f75d2d6f29ffed313c627d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/db6a86467918a3cd155b8e0eedee144d628931ec
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+swtpm doesn't build on 32-bit targets so we can't run the tests.
 ---
- .../python-modules/aiohttp-jinja2/aiohttp-3.14.patch  | 11 +++++++++++
- .../python-modules/aiohttp-jinja2/default.nix         |  5 +++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-jinja2/aiohttp-3.14.patch
+ pkgs/development/libraries/tpm2-tss/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-jinja2/aiohttp-3.14.patch b/pkgs/development/python-modules/aiohttp-jinja2/aiohttp-3.14.patch
-new file mode 100644
-index 000000000000..7070f63fefb1
---- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-jinja2/aiohttp-3.14.patch
-@@ -0,0 +1,11 @@
-+--- a/aiohttp_jinja2/__init__.py
-++++ b/aiohttp_jinja2/__init__.py
-+@@ -38,7 +38,7 @@
-+     "APP_CONTEXT_PROCESSORS_KEY"
-+ )
-+ APP_KEY: Final = web.AppKey[jinja2.Environment]("APP_KEY")
-+-REQUEST_CONTEXT_KEY: Final = "aiohttp_jinja2_context"
-++REQUEST_CONTEXT_KEY: Final = web.RequestKey("jinja_context", dict)
-+ 
-+ _T = TypeVar("_T")
-+ _P = ParamSpec("_P")
-\ No newline at end of file
-diff --git a/pkgs/development/python-modules/aiohttp-jinja2/default.nix b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-index 9ccf48edc5e1..d917bc9eaced 100644
---- a/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-jinja2/default.nix
-@@ -20,6 +20,11 @@ buildPythonPackage rec {
-     hash = "sha256-o6f/UmTlvKUuiuVHu/0HYbcklSMNQ40FtsCRW+YZsOI=";
-   };
- 
-+  patches = [
-+    # Adapted from https://github.com/aio-libs/aiohttp-jinja2/pull/1025
-+    ./aiohttp-3.14.patch
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+index b4bce91d0878..6bf372a5dd92 100644
+--- a/pkgs/development/libraries/tpm2-tss/default.nix
++++ b/pkgs/development/libraries/tpm2-tss/default.nix
+@@ -167,7 +167,9 @@ stdenv.mkDerivation (finalAttrs: {
+     stdenv.buildPlatform.canExecute stdenv.hostPlatform
+     && !stdenv.hostPlatform.isDarwin
+     # Tests rely on mocking, which can't work with static libs.
+-    && !stdenv.hostPlatform.isStatic;
++    && !stdenv.hostPlatform.isStatic
++    # swtpm does not build on 32-bit targets
++    && !stdenv.hostPlatform.is32bit;
+   # Since we rewrote the load path in the dynamic loader for the TCTI
+   # The various tcti implementation should be placed in their target directory
+   # before we could run tests, so we make turn checkPhase into installCheckPhase
