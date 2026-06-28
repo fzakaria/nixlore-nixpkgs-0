@@ -1,37 +1,44 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: install binary to `$out/opt/OpenLinkHub`
-Date: Sun, 28 Jun 2026 16:25:56 +0000
-Message-ID: <536197.c4826696822@nixpkgs.nixlore.dev>
-In-Reply-To: <536197@nixpkgs.nixlore.dev>
-References: <536197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: 0.11.3 -> 0.11.5
+Date: Sun, 28 Jun 2026 16:27:08 +0000
+Message-ID: <536354.c4826699838@nixpkgs.nixlore.dev>
+In-Reply-To: <536354@nixpkgs.nixlore.dev>
+References: <536354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536197#issuecomment-4826696822
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536354#issuecomment-4826699838
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Command: `nixpkgs-review pr 536197`
-Commit: [`dcc4fcf8aeae1f77d81e63241e0d753c2dffc8cd`](https://github.com/NixOS/nixpkgs/commit/dcc4fcf8aeae1f77d81e63241e0d753c2dffc8cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcc4fcf8aeae1f77d81e63241e0d753c2dffc8cd..pull/536197/head))
-Merge: [`f4bd694e9f42aa178c3889b218a19b0aaa00459b`](https://github.com/NixOS/nixpkgs/commit/f4bd694e9f42aa178c3889b218a19b0aaa00459b)
+Command: `nixpkgs-review pr 536354`
+Commit: [`29a5480f48891c42936aaca4e2aa78ae515044f9`](https://github.com/NixOS/nixpkgs/commit/29a5480f48891c42936aaca4e2aa78ae515044f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29a5480f48891c42936aaca4e2aa78ae515044f9..pull/536354/head))
+Merge: [`e3ff4d8c51e8e09802b7196c8798ad25abf83e52`](https://github.com/NixOS/nixpkgs/commit/e3ff4d8c51e8e09802b7196c8798ad25abf83e52)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28328488178/attempts/1
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/28328188851/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- openlinkhub
+- regbot (regclient, regctl, regsync)
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- openlinkhub
+- regbot (regclient, regctl, regsync)
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- regbot (regclient, regctl, regsync)
