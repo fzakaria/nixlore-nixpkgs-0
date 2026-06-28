@@ -1,26 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blurrq" <blurrq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux: 3.6a -> 3.7
-Date: Sun, 28 Jun 2026 21:57:16 +0000
-Message-ID: <522296.rc3488597087@nixpkgs.nixlore.dev>
-In-Reply-To: <522296.patch.2b54fe9cd4d0@nixpkgs.nixlore.dev>
-References: <522296@nixpkgs.nixlore.dev> <522296.patch.2b54fe9cd4d0@nixpkgs.nixlore.dev>
+Subject: Re: qmplay2: yt-dlp update
+Date: Sun, 28 Jun 2026 22:52:39 +0000
+Message-ID: <522179.c4827649404@nixpkgs.nixlore.dev>
+In-Reply-To: <522179@nixpkgs.nixlore.dev>
+References: <522179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#discussion_r3488597087
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522179#issuecomment-4827649404
+X-GitHub-Login: blurrq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tm/tmux/package.nix b/pkgs/by-name/tm/tmux/package.nix
-> @@ -99,7 +90,10 @@ stdenv.mkDerivation (finalAttrs: {
->            ln -sv ${ncurses}/share/terminfo/t/{tmux,tmux-256color,tmux-direct} $out/share/terminfo/t
->          ''
->      );
-> -    updateScript = nix-update-script { };
-> +    updateScript = writeShellScript "update-tmux" ''
-> +      latest=$(${lib.getExe curl} -s https://api.github.com/repos/tmux/tmux/releases/latest | ${lib.getExe jq} -r .tag_name)
+@ProxyVT
+@kashw2
 
-```suggestion
-      latest=$(${lib.getExe curl} -s ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} https://api.github.com/repos/tmux/tmux/releases/latest | ${lib.getExe jq} -r .tag_name)
+here is new version of qmplay2
+
+https://github.com/user-attachments/assets/28352efb-33c1-4108-ad61-7d50e54056bd
+
+not sure this message is needed with nix manager, at my flake i also add
 ```
+substituteInPlace src/gui/MainWidget.cpp \
+  --replace-fail \
+    'if (settings.getBool("AutoUpdates"))' \
+    'if (false) // nix: disabled, updates are managed by nixpkgs'
+```
+https://github.com/user-attachments/assets/2aab610d-2249-40a1-843b-e1cf4d7c629b
