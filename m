@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/49] Revert "iamb: fix darwin build"
-Date: Sun, 28 Jun 2026 16:54:34 +0000
-Message-ID: <536365.patch.1077d6b0cd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/49] Revert "starship: fix build on Darwin"
+Date: Sun, 28 Jun 2026 16:54:35 +0000
+Message-ID: <536365.patch.45ffb993fa87@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/1077d6b0cd9569c66d51aaa8480bfc86ce6c2070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/45ffb993fa878471256a11256487ba64240f7f9d
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 8f575ecf14910e22d1bf6a41c3ad1b6c8af27533.
+This reverts commit 883e799eb2843d1438a5ce76ed8ac4a924cf6ce5.
 ---
- pkgs/by-name/ia/iamb/package.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+ pkgs/by-name/st/starship/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
-index 59f21eb62b36..8a15554b29cf 100644
---- a/pkgs/by-name/ia/iamb/package.nix
-+++ b/pkgs/by-name/ia/iamb/package.nix
-@@ -6,8 +6,6 @@
-   writableTmpDirAsHomeHook,
-   versionCheckHook,
-   nix-update-script,
+diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+index d5482bf24114..877f887a9569 100644
+--- a/pkgs/by-name/st/starship/package.nix
++++ b/pkgs/by-name/st/starship/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
 -  llvmPackages,
--  stdenv,
- }:
+   installShellFiles,
+   writableTmpDirAsHomeHook,
+   gitMinimal,
+@@ -23,24 +22,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-pStNE8SMMVavL3ld6RO+5QQRJPXpqlU3asccS2tUoMQ=";
+   };
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -29,17 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     installShellFiles
+-  nativeBuildInputs = [
+-    installShellFiles
 -  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # TODO: Remove once #536365 reaches this branch
--    llvmPackages.lld
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     writableTmpDirAsHomeHook
    ];
  
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    # TODO: Remove once #536365 reaches this branch
+-  env = {
+-    TZDIR = "${tzdata}/share/zoneinfo";
+-  }
+-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    # Work around ld64's libc++ hardening issue.
+-    #
+-    # TODO: Remove once #536365 reaches this branch.
 -    NIX_CFLAGS_LINK = "-fuse-ld=lld";
 -  };
--
++  env.TZDIR = "${tzdata}/share/zoneinfo";
+ 
    postInstall = ''
-     installManPage $src/docs/iamb.{1,5}
-     install -D $src/docs/iamb.svg -t $out/share/icons/hicolor/scalable/apps
+     presetdir=$out/share/starship/presets/
