@@ -1,32 +1,17 @@
-From: "tempergate" <tempergate@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] far2l: Enable plugins
-Date: Sun, 28 Jun 2026 23:38:26 +0000
-Message-ID: <536419.rc3488718759@nixpkgs.nixlore.dev>
-In-Reply-To: <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
-References: <536419@nixpkgs.nixlore.dev> <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.5 -> 4.5.0
+Date: Sun, 28 Jun 2026 23:41:21 +0000
+Message-ID: <536339.r4588264533@nixpkgs.nixlore.dev>
+In-Reply-To: <536339@nixpkgs.nixlore.dev>
+References: <536339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536419#discussion_r3488718759
-X-GitHub-Login: tempergate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536339#pullrequestreview-4588264533
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
-> @@ -53,57 +87,104 @@ stdenv.mkDerivation rec {
-> [...]
-> -      pcre
->      ]
-> +    # NetRocks plugin
->      ++ lib.optionals withNetRocks [
->        openssl
->        libssh
->        libnfs
->        neon
+Approved.
 
-also add here
-```
-gnutls
-libtasn1
-p11-kit
-```
+Reviewed-by: Zebradil <Zebradil@users.noreply.github.com>
