@@ -1,42 +1,30 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] liblsl: minor formatting stuff
-Date: Sun, 28 Jun 2026 07:14:00 +0000
-Message-ID: <536218.patch.50dea106778c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] liblsl: fix darwin build
+Date: Sun, 28 Jun 2026 07:14:01 +0000
+Message-ID: <536218.patch.27e3c344fdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <536218@nixpkgs.nixlore.dev>
 References: <536218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536218/commits/50dea106778c23cdda007265b5a23d064cb3ccf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536218/commits/27e3c344fdb1f5de98f585da433e8ee05bbec9aa
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/liblsl/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/liblsl/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/liblsl/package.nix b/pkgs/by-name/li/liblsl/package.nix
-index 94f4694a873a..296d6096a824 100644
+index 296d6096a824..7c4de86a9154 100644
 --- a/pkgs/by-name/li/liblsl/package.nix
 +++ b/pkgs/by-name/li/liblsl/package.nix
-@@ -16,14 +16,17 @@ stdenv.mkDerivation (finalAttrs: {
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-Xu/Bdv+aA+XG/fPBNDPcHELem17vaV86e6F8zfVI//o=";
-   };
--  passthru.updateScript = nix-update-script { };
+@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   __structuredAttrs = true;
-   strictDeps = true;
-   separateDebugInfo = true;
-   nativeBuildInputs = [ cmake ];
+   cmakeFlags = [
+     (lib.cmakeBool "LSL_UNIXFOLDERS" true)
++    (lib.cmakeBool "LSL_FRAMEWORK" false)
+   ];
  
--  cmakeFlags = [ "-DLSL_UNIXFOLDERS=ON" ];
-+  cmakeFlags = [
-+    (lib.cmakeBool "LSL_UNIXFOLDERS" true)
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "C++ lsl library for multi-modal time-synched data transmission over the local network";
+   passthru.updateScript = nix-update-script { };
