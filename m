@@ -1,44 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regclient: 0.11.3 -> 0.11.5
-Date: Sun, 28 Jun 2026 16:27:08 +0000
-Message-ID: <536354.c4826699838@nixpkgs.nixlore.dev>
-In-Reply-To: <536354@nixpkgs.nixlore.dev>
-References: <536354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: add nix-shell update script using nix-update
+Date: Sun, 28 Jun 2026 16:27:37 +0000
+Message-ID: <536312.c4826701075@nixpkgs.nixlore.dev>
+In-Reply-To: <536312@nixpkgs.nixlore.dev>
+References: <536312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536354#issuecomment-4826699838
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536312#issuecomment-4826701075
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
-
-Command: `nixpkgs-review pr 536354`
-Commit: [`29a5480f48891c42936aaca4e2aa78ae515044f9`](https://github.com/NixOS/nixpkgs/commit/29a5480f48891c42936aaca4e2aa78ae515044f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29a5480f48891c42936aaca4e2aa78ae515044f9..pull/536354/head))
-Merge: [`e3ff4d8c51e8e09802b7196c8798ad25abf83e52`](https://github.com/NixOS/nixpkgs/commit/e3ff4d8c51e8e09802b7196c8798ad25abf83e52)
-
-Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/28328188851/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- regbot (regclient, regctl, regsync)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- regbot (regclient, regctl, regsync)
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :x: 1 package failed to build:
-
-- regbot (regclient, regctl, regsync)
+The auto updates weren't happening because there was a draft PR open for an older update: https://github.com/NixOS/nixpkgs/pull/533535. You can see that in the [latest log](https://nixpkgs-update-logs.nix-community.org/zed-editor/2026-06-28.log) from the update bot. I closed that draft PR since it's for a version that is already merged, so that should unblock the updater. I don't think this PR is needed.
