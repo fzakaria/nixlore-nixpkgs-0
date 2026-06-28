@@ -1,16 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appimageTools: allow `override` and `overrideAppImage`
-Date: Sun, 28 Jun 2026 00:32:25 +0000
-Message-ID: <536109.c4823351913@nixpkgs.nixlore.dev>
-In-Reply-To: <536109@nixpkgs.nixlore.dev>
-References: <536109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.niquests: 3.19.1 -> 3.20.0
+Date: Sun, 28 Jun 2026 00:41:03 +0000
+Message-ID: <536147.merged.1782607263@nixpkgs.nixlore.dev>
+In-Reply-To: <536147@nixpkgs.nixlore.dev>
+References: <536147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536109#issuecomment-4823351913
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason `extendMkDerivation` exists is to try and get rid of ad-hoc override implementations. `overridePythonAttrs` and friends will hopefully be deprecated sometime in the future. 
-https://github.com/NixOS/nixpkgs/pull/498806
+Merged into master as bdd995eaeebe55d99b068be3f66ef947abb39200.
