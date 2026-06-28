@@ -1,68 +1,15 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "damidoug" <damidoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regclient: 0.11.3 -> 0.11.5
-Date: Sun, 28 Jun 2026 16:10:50 +0000
-Message-ID: <536354.patch.29a5480f4889@nixpkgs.nixlore.dev>
-In-Reply-To: <536354@nixpkgs.nixlore.dev>
-References: <536354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: add nix-shell update script using nix-update
+Date: Sun, 28 Jun 2026 16:10:56 +0000
+Message-ID: <536312.c4826659745@nixpkgs.nixlore.dev>
+In-Reply-To: <536312@nixpkgs.nixlore.dev>
+References: <536312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536354/commits/29a5480f48891c42936aaca4e2aa78ae515044f9
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536312#issuecomment-4826659745
+X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/regclient/package.nix | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/re/regclient/package.nix b/pkgs/by-name/re/regclient/package.nix
-index a0ef20843e8a..cb5ad5dbda68 100644
---- a/pkgs/by-name/re/regclient/package.nix
-+++ b/pkgs/by-name/re/regclient/package.nix
-@@ -19,15 +19,15 @@ in
- 
- buildGoModule (finalAttrs: {
-   pname = "regclient";
--  version = "0.11.3";
-+  version = "0.11.5";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-/gKvjyFOzyTsgMuqCqZaWl2yun7f+eboQ0iLuXHh4lI=";
-+    sha256 = "sha256-tJBnNtuN9BIlGvHekrvziyBu5gFPzbID/09eAoM5VUc=";
-   };
--  vendorHash = "sha256-P9ayAWvQY4WgmFTWzk2ZLQ5uwMvIsSfL73C99ROmze8=";
-+  vendorHash = "sha256-jpXy3ZWj+JoDKU2r7FanKR8nQGIQPAL9GW4g//e5xZs=";
- 
-   outputs = [ "out" ] ++ bins;
- 
-@@ -66,10 +66,22 @@ buildGoModule (finalAttrs: {
-     ''
-   ) bins;
- 
--  checkFlags = [
--    # touches network
--    "-skip=^ExampleNew$"
--  ];
-+  checkFlags =
-+    let
-+      skip = [
-+        # touch network
-+        "^ExampleNew$"
-+        "^TestIsLocal/regclient\\.org$"
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isLinux [
-+        # The Nix sandbox does not have the /etc/nsswitch.conf file (`hosts: files dns`),
-+        # so Go defaults to a DNS lookup instead of using the /etc/hosts file.
-+        "^TestIsLocal/localhost\\.$"
-+      ];
-+    in
-+    [
-+      "-skip=${builtins.concatStringsSep "|" skip}"
-+    ];
- 
-   passthru.tests = lib.mergeAttrsList (
-     map (bin: {
+The bot is not auto updating zed package, that's the way I found to try make work.
