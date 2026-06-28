@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-auditable: clean up rebuild avoidance
-Date: Sun, 28 Jun 2026 16:56:54 +0000
-Message-ID: <536134.merged.1782665814@nixpkgs.nixlore.dev>
-In-Reply-To: <536134@nixpkgs.nixlore.dev>
-References: <536134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brutus: 1.5.1 -> 1.6.0
+Date: Sun, 28 Jun 2026 16:58:00 +0000
+Message-ID: <536154.merged.1782665880@nixpkgs.nixlore.dev>
+In-Reply-To: <536154@nixpkgs.nixlore.dev>
+References: <536154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536134
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c6983d7c79d720856bb29a0407c9e6ac2fd14dc3.
+Merged into master as 03158ee4ee41fd918dccae84b412d2f1a00c3f51.
