@@ -1,15 +1,15 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jack-client: init at 0.5.5
-Date: Sun, 28 Jun 2026 16:50:34 +0000
-Message-ID: <533115.c4826756929@nixpkgs.nixlore.dev>
-In-Reply-To: <533115@nixpkgs.nixlore.dev>
-References: <533115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 5.1.0 -> 5.2.1
+Date: Sun, 28 Jun 2026 16:59:34 +0000
+Message-ID: <533063.c4826778710@nixpkgs.nixlore.dev>
+In-Reply-To: <533063@nixpkgs.nixlore.dev>
+References: <533063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533115#issuecomment-4826756929
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533063#issuecomment-4826778710
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I will leave it waiting for @SuperSandro2000
+Working fine on my machine.
