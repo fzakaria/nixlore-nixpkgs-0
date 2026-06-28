@@ -1,82 +1,49 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "quinneden" <quinneden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: fix build with newer nodejs versions by bumping yauzl
-Date: Sun, 28 Jun 2026 22:16:38 +0000
-Message-ID: <536292.c4827565434@nixpkgs.nixlore.dev>
-In-Reply-To: <536292@nixpkgs.nixlore.dev>
-References: <536292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libkrun-efi: 1.19.0 -> 1.19.3
+Date: Sun, 28 Jun 2026 22:16:51 +0000
+Message-ID: <536465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536292#issuecomment-4827565434
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536465
+X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result for [#536292](https://github.com/NixOS/nixpkgs/pull/536292)
+## Things done
+- bump `libkrun-efi` to v1.19.3
+- fix `initBinary` to point to the new path for `init.c` (see https://github.com/libkrun/libkrun/commit/05c4eb74ac1a0dd08819f111e738980d37f33db0)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 536292`
-Commit: [`6308382b893ab84c7736904420b19c00802698cc`](https://github.com/NixOS/nixpkgs/commit/6308382b893ab84c7736904420b19c00802698cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6308382b893ab84c7736904420b19c00802698cc..pull/536292/head))
-Merge: [`6a5b07b819d704caff511b0b7388e50b25a71227`](https://github.com/NixOS/nixpkgs/commit/6a5b07b819d704caff511b0b7388e50b25a71227)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/28335671601/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- logseq
-
-  :white_check_mark: 10 packages built:
-
-- cheating-daddy
-- electron-fiddle
-- mailspring
-- ride
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- stoat-desktop
-- ytmdesktop
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- logseq
-
-  :white_check_mark: 10 packages built:
-
-- cheating-daddy
-- electron-fiddle
-- mailspring
-- ride
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- stoat-desktop
-- ytmdesktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- logseq
-
-  :x: 2 packages failed to build:
-
-- stoat-desktop
-- ytmdesktop
-
-  :white_check_mark: 4 packages built:
-
-- mailspring
-- ride
-- rstudio
-- rstudioWrapper
+GitHub: https://github.com/NixOS/nixpkgs/pull/536465
+base-commit: fc899397d6a9429fb728c75275670de9b7efdbd7
