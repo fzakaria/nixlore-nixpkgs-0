@@ -1,36 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] playwright.webkit: fix libjxl override
-Date: Sun, 28 Jun 2026 12:23:00 +0000
-Message-ID: <536281.patch.529a1fc31812@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.fontparts: unpin setuptools-scm
+Date: Sun, 28 Jun 2026 12:23:01 +0000
+Message-ID: <536281.patch.4f39574b549e@nixpkgs.nixlore.dev>
 In-Reply-To: <536281@nixpkgs.nixlore.dev>
 References: <536281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/529a1fc31812b1cd93236dc2e59bcd22ba889ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536281/commits/4f39574b549ef678d7b2318515746d82f087d587
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/playwright/webkit.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/fontparts/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
-index 55f20bdcd9eb..1a29cf31c1e5 100644
---- a/pkgs/development/web/playwright/webkit.nix
-+++ b/pkgs/development/web/playwright/webkit.nix
-@@ -79,6 +79,13 @@ let
-         hash = "sha256-I3PGgh0XqRkCFz7lUZ3Q4eU0+0GwaQcVb6t4Pru1kKo=";
-         fetchSubmodules = true;
-       };
-+
-+      # override split output shenanigans from the main package
-+      outputs = [
-+        "out"
-+        "dev"
-+      ];
-+
-       patches = [
-         # Add missing <atomic> content to fix gcc compilation for RISCV architecture
-         # https://github.com/libjxl/libjxl/pull/2211
+diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
+index bc6b8c1e797a..43bf78c3dd3b 100644
+--- a/pkgs/development/python-modules/fontparts/default.nix
++++ b/pkgs/development/python-modules/fontparts/default.nix
+@@ -31,7 +31,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail ', "vcs-versioning"' ""
++      --replace-fail ', "vcs-versioning"' "" \
++      --replace-fail "setuptools_scm[toml]>=3.4,<10" "setuptools_scm[toml]"
++    substituteInPlace setup.cfg \
++      --replace-fail "setuptools_scm==9.2.2" "setuptools_scm"
+   '';
+ 
+   build-system = [
