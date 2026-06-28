@@ -1,49 +1,50 @@
 From: "Mukul Agarwal" <vcs@agarmu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] desktopToDarwinBundle: add fallback icon lookup to share/icons/[name].[extension]
-Date: Sun, 28 Jun 2026 00:38:00 +0000
-Message-ID: <536162.patch.7649e91bc637@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] desktopToDarwinBundle: use new ImageMagick syntax for `magick` command
+Date: Sun, 28 Jun 2026 00:38:01 +0000
+Message-ID: <536162.patch.be31149f221b@nixpkgs.nixlore.dev>
 In-Reply-To: <536162@nixpkgs.nixlore.dev>
 References: <536162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536162/commits/7649e91bc63737a967f400fc3127311d94d34cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536162/commits/be31149f221bceb324318665c7887a2ea21299aa
 X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this change makes desktopToDarwinBundle compatible with the changes made in #510472 and #510521
+The current `magick convert` command yields a deprecation warning.
 ---
- .../setup-hooks/desktop-to-darwin-bundle.sh            | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-index 6790754f740a..a54baced2f03 100644
+index a54baced2f03..2bbf7cf97c46 100644
 --- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
 +++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
-@@ -136,11 +136,13 @@ convertIconTheme() {
-         local -r resultdir=$(mktemp -d)
+@@ -91,7 +91,7 @@ convertIconTheme() {
+         local dim=$((iconSize * scale))
  
-         local -ar candidateIcons=(
--            "${sharePath}/icons/${theme}/"*"/${iconname}.png"
--            "${sharePath}/icons/${theme}/"*"/${iconname}.xpm"
-+            "${sharePath}/icons/${theme}/"*"/apps/${iconname}.png"
-+            "${sharePath}/icons/${theme}/"*"/apps/${iconname}.xpm"
-+            "${sharePath}/icons/${iconname}.png"
-+            "${sharePath}/icons/${iconname}.xpm"
-         )
- 
--        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/${iconname}.svg"*)
-+        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/apps/${iconname}.svg"*)
-         if [[ ${#scalableIcon[@]} = 0 ]]; then
-             scalableIcon=('-')
-         fi
-@@ -206,7 +208,7 @@ convertIconTheme() {
-         echo "$resultdir"
+         echo "desktopToDarwinBundle: resizing icon $in to $out, size $dim" >&2
+-        magick convert -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$in" "$out"
++        magick "$in" -scale "${dim}x${dim}" -density "$density" -units PixelsPerInch "$out"
+         convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
      }
  
--    iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
-+    iconsdir=$(getIcons "$sharePath" "$iconName" "$theme")
-     if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
-         icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
-     else
+@@ -107,7 +107,7 @@ convertIconTheme() {
+ 
+             echo "desktopToDarwinBundle: rasterizing svg $in to $out, size $dim" >&2
+             rsvg-convert --keep-aspect-ratio --width "$dim" --height "$dim" "$in" --output "$out"
+-            magick convert -density "$density" -units PixelsPerInch "$out" "$out"
++            magick "$out" -density "$density" -units PixelsPerInch "$out"
+             convertIfUnsupportedIcon "$out" "$iconSize" "$scale"
+         else
+             return 1
+@@ -169,7 +169,7 @@ convertIconTheme() {
+                 case $type in
+                     fixed)
+                         local density=$((72 * scale))x$((72 * scale))
+-                        magick convert -density "$density" -units PixelsPerInch "$icon" "$result"
++                        magick "$icon" -density "$density" -units PixelsPerInch "$result"
+                         convertIfUnsupportedIcon "$result" "$iconSize" "$scale"
+                         foundIcon=OTHER
+                         ;;
