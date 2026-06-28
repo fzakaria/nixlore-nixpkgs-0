@@ -1,38 +1,22 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
-Date: Sat, 27 Jun 2026 22:06:57 +0000
-Message-ID: <535931.c4822256680@nixpkgs.nixlore.dev>
-In-Reply-To: <535931@nixpkgs.nixlore.dev>
-References: <535931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: respect cudaCapabilities
+Date: Sun, 28 Jun 2026 00:01:57 +0000
+Message-ID: <535873.rc3487032059@nixpkgs.nixlore.dev>
+In-Reply-To: <535873.patch.6944c7c7f7c8@nixpkgs.nixlore.dev>
+References: <535873@nixpkgs.nixlore.dev> <535873.patch.6944c7c7f7c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535931#issuecomment-4822256680
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535873#discussion_r3487032059
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bl/blender/package.nix b/pkgs/by-name/bl/blender/package.nix
+> @@ -203,6 +204,7 @@ stdenv'.mkDerivation (finalAttrs: {
+>    ++ lib.optionals cudaSupport [
+>      (lib.cmakeFeature "OPTIX_ROOT_DIR" "${optix}")
+>      (lib.cmakeBool "WITH_CYCLES_CUDA_BINARIES" true)
+> +    (lib.cmakeFeature "CYCLES_CUDA_BINARIES_ARCH" (lib.concatStringsSep ";" cudaArches))
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 535931 --additional-package glycin-thumbnailer.passthru.tests --additional-package nixosTests.gnome`
-Commit: `fc87daa1b6c95c89b740d24c30e2e65e437d0c1d`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.gnome
-
-  :white_check_mark: 3 packages built:
-
-- glycin-thumbnailer
-- glycin-thumbnailer.passthru.tests.all-loaders
-- glycin-thumbnailer.passthru.tests.thumbnailer
+Consider using `_cuda.lib.cmakeCudaArchitecturesString` instead since it's already formatted and correctly includes virtual architectures ( https://github.com/NixOS/nixpkgs/blob/5ed5db5124fddc76fd46f73344afdc7231c5081f/pkgs/development/cuda-modules/_cuda/lib/strings.nix#L196).
