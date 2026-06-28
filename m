@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] linux_xanmod, linux_xanmod_latest: 2026-06-27
-Date: Sun, 28 Jun 2026 08:48:56 +0000
-Message-ID: <536231.merged.1782636536@nixpkgs.nixlore.dev>
-In-Reply-To: <536231@nixpkgs.nixlore.dev>
-References: <536231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.1.5 -> 1.1.6
+Date: Sun, 28 Jun 2026 08:49:08 +0000
+Message-ID: <536220.r4587283278@nixpkgs.nixlore.dev>
+In-Reply-To: <536220@nixpkgs.nixlore.dev>
+References: <536220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536231
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536220#pullrequestreview-4587283278
+X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 27c5b97f944ababecc55efa9895e928c9df5cc47.
+Approved.
+
+Reviewed-by: psibi <psibi@users.noreply.github.com>
