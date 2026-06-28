@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] nodejs: require big-parallel system feature
-Date: Sun, 28 Jun 2026 11:08:05 +0000
-Message-ID: <536259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: require big-parallel system feature
+Date: Sun, 28 Jun 2026 11:08:06 +0000
+Message-ID: <536259.patch.93070f18ba6e@nixpkgs.nixlore.dev>
+In-Reply-To: <536259@nixpkgs.nixlore.dev>
+References: <536259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536259/commits/93070f18ba6ecef98a5eb44a3fd7e500e8dca4ac
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #536180.
+This helps schedule it onto a bigger build slot on hydra.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9714f07c1f6e4c7611533c6715eb899c63e08656)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536259
-base-commit: 6170dfc82b1fd9d4e7f9fa2fc32fc947850e13a4
+ pkgs/development/web/nodejs/nodejs.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index be1e5c15d26e..49dfe5d15d40 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -676,6 +676,9 @@ let
+         done
+       '';
+ 
++      # reduces build time from ~90 to ~15 minutes on hydra
++      requiredSystemFeatures = [ "big-parallel" ];
++
+       passthru.tests = {
+         version = testers.testVersion {
+           package = self;
