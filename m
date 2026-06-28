@@ -1,136 +1,145 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Brensom" <Brensom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pear-desktop: 3.11.0 -> 3.12.0
-Date: Sun, 28 Jun 2026 17:46:33 +0000
-Message-ID: <536379.patch.84347856e6e4@nixpkgs.nixlore.dev>
-In-Reply-To: <536379@nixpkgs.nixlore.dev>
-References: <536379@nixpkgs.nixlore.dev>
+Subject: proton-ge-bin: package is not self-contained, breaking non-Steam usage
+Date: Sun, 28 Jun 2026 17:47:01 +0000
+Message-ID: <536380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536379/commits/84347856e6e42525e5d5590cf8b5fa62fd6de084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536380
+X-GitHub-Login: Brensom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pear-devs/pear-desktop/compare/v3.11.0...v3.12.0
+### Nixpkgs version
 
-Changelog: https://github.com/pear-devs/pear-desktop/blob/master/changelog.md#v3120
+- Stable (26.05)
+
+### Describe the bug
+
+The `proton-ge-bin` package in nixpkgs is not a self-contained Proton distribution. It contains only symlinks to the source repository and lacks critical components required for standalone usage outside of Steam.
+
+Specifically:
+
+1. **No `dist/` directory** — The package symlinks to `files/`, but GE-Proton expects binaries in `dist/bin/wine64`, `dist/lib/wine/`, etc. This causes `No such file or directory` errors when trying to run `wine64` directly.
+2. **Empty `protonfixes/`** — The `protonfixes` directory is a symlink to the source, but the actual game-specific fixes are not populated. This breaks `umu-launcher`'s ability to apply game-specific patches (e.g. for `umu-heroesofnewerthreborn`).
+3. **Broken RUNPATH** — Even when `wine64` is found, it has an empty `RUNPATH` (related to NixOS/nixpkgs#461890), so it cannot find system libraries like `libfreetype.so.6`.
+
+The package only works when launched through Steam, which provides the FHS environment and library paths that the package itself lacks. This makes `proton-ge-bin` unusable with `umu-launcher`, `protontricks`, or direct Wine execution.
+
+### Steps to reproduce
+
+1. Install `proton-ge-bin`:
+   ```nix
+   environment.systemPackages = with pkgs; [ proton-ge-bin ];
+   ```
+
+2. Try to find `wine64`:
+   ```bash
+   find /nix/store/*-proton-ge-bin-*/ -name "wine64"
+   # Returns nothing
+   ```
+
+3. Try to run a game via `umu-launcher` with a `GAMEID` that has protonfixes:
+   ```bash
+   GAMEID=umu-heroesofnewerthreborn \
+   PROTONPATH=/nix/store/*-proton-ge-bin-GE-Proton11-1-steamcompattool \
+   nix-shell -p umu-launcher --run "umu-run ./game.exe"
+   ```
+   Result: `ProtonFixes` cannot apply fixes, `winetricks` fails, game crashes.
+
+4. Try to run wine directly:
+   ```bash
+   /nix/store/*-proton-ge-bin-*/files/bin/wine64 --version
+   # Error: Wine cannot find the FreeType font library
+   ```
+
+### Expected behaviour
+
+The `proton-ge-bin` package should be a complete, self-contained Proton distribution that works outside of Steam, similar to how it's distributed on the upstream GitHub releases. It should include:
+
+- All binaries in the expected directory structure (`dist/bin/wine64`, `dist/lib/wine/`, etc.)
+- Populated `protonfixes/` with game-specific fixes
+- Proper `RUNPATH` for finding system libraries
+- Version metadata
+
+Alternatively, if the package is intentionally designed only for Steam usage, the package description should clearly state this limitation and recommend `wineWowPackages.full` or manual Proton installation for standalone usage.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+$ ls -la /nix/store/*-proton-ge-bin-GE-Proton11-1-steamcompattool/
+lrwxrwxrwx ... filelock.py -> /nix/store/...-source/filelock.py
+lrwxrwxrwx ... files -> /nix/store/...-source/files
+lrwxrwxrwx ... proton -> /nix/store/...-source/proton
+lrwxrwxrwx ... protonfixes -> /nix/store/...-source/protonfixes
+...
+
+$ readelf -d /nix/store/*-proton-ge-bin-*/files/bin/wine64 | grep RUNPATH
+# (empty — no RUNPATH entries)
+
+$ find /nix/store/*-proton-ge-bin-*/ -name "wine64"
+# (no results)
+
+ProtonFixes[...] INFO: Installing winetricks gdiplus
+ProtonFixes[...] INFO: Using winetricks verb "gdiplus"
+mktemp: failed to create directory via template '/tmp/nix-shell-XXXXX-0/winetricks.XXXXXXXX': No such file or directory
+warning: temporary directory: '' ; does not exist
+ProtonFixes[...] WARN: Winetricks failed running verb "gdiplus" with status 1.
+```
+
+### Additional context
+
+This issue is related to NixOS/nixpkgs#461890 (Wine RUNPATH broken after staging-next merge), but is a separate package-quality issue. Even if #461890 is fixed, the package would still lack `dist/` and populated `protonfixes/`.
+
+The package name suggests it's a binary distribution of GE-Proton, but the actual contents are just symlinks to the source repository. This is misleading for users who expect a drop-in replacement for the upstream tarball.
+
+**Workaround:** Users can download the GE-Proton release manually from https://github.com/GloriousEggroll/proton-ge-custom/releases and extract it to `~/.local/share/Steam/compatibilitytools.d/` or use it directly with `umu-launcher`. This works correctly but defeats the purpose of having the package in nixpkgs.
+
+**Impact:** This breaks the entire non-Steam Proton workflow on NixOS. Users who want to run Windows games via `umu-launcher` (the recommended way for non-Steam games) cannot use the packaged `proton-ge-bin` and must resort to manual installation.
+
+## Disclosure
+
+This issue was drafted with assistance from an LLM (Qwen 3.7) based on manual debugging and log analysis performed by the author. All technical details, logs, reproduction steps, and conclusions were verified by the author before submission. The author takes full responsibility for the accuracy of this report.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.36, NixOS, 26.05 (Yarara), 26.05.3494.714a5f8c4ead`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `"home-manager-26.05.tar.gz, nixos-26.05"`
+ - nixpkgs: `/nix/store/crc4rhl4npa1x8fybw8dy8kdwdqj0m64-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@Gliczy
+@NotAShelf
+@Scrumplex
+@Shawn8901
+
 ---
- .../fix-mpris-desktop-entry.patch             | 10 ++++----
- pkgs/by-name/pe/pear-desktop/package.nix      | 24 +++++++++----------
- 2 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/by-name/pe/pear-desktop/fix-mpris-desktop-entry.patch b/pkgs/by-name/pe/pear-desktop/fix-mpris-desktop-entry.patch
-index acbd952069eb..0d3cf885a781 100644
---- a/pkgs/by-name/pe/pear-desktop/fix-mpris-desktop-entry.patch
-+++ b/pkgs/by-name/pe/pear-desktop/fix-mpris-desktop-entry.patch
-@@ -1,13 +1,13 @@
- diff --git a/src/plugins/shortcuts/mpris.ts b/src/plugins/shortcuts/mpris.ts
--index 93cb40f9..ad0bede3 100644
-+index 064a1187..6b9ef7d8 100644
- --- a/src/plugins/shortcuts/mpris.ts
- +++ b/src/plugins/shortcuts/mpris.ts
--@@ -79,7 +79,7 @@ function setupMPRIS() {
--   instance.canQuit = false;
-+@@ -74,7 +74,7 @@ function setupMPRIS() {
-    instance.canUsePlayerControls = true;
-    instance.supportedUriSchemes = ['http', 'https'];
---  instance.desktopEntry = 'youtube-music';
--+  instance.desktopEntry = 'com.github.th_ch.youtube_music';
-+   instance.desktopEntry =
-+-    '\u0079\u006f\u0075\u0074\u0075\u0062\u0065\u002d\u006d\u0075\u0073\u0069\u0063';
-++    'com.github.th-ch.\u0079\u006f\u0075\u0074\u0075\u0062\u0065\u002d\u006d\u0075\u0073\u0069\u0063';
-    return instance;
-  }
-  
-diff --git a/pkgs/by-name/pe/pear-desktop/package.nix b/pkgs/by-name/pe/pear-desktop/package.nix
-index 902c753439a0..06fa70cc0950 100644
---- a/pkgs/by-name/pe/pear-desktop/package.nix
-+++ b/pkgs/by-name/pe/pear-desktop/package.nix
-@@ -4,11 +4,11 @@
-   fetchFromGitHub,
-   makeWrapper,
-   actool,
--  electron,
-+  electron_42,
-   python3,
-   copyDesktopItems,
-   nodejs,
--  pnpm_10,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   makeDesktopItem,
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pear-desktop";
--  version = "3.11.0";
-+  version = "3.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "pear-devs";
-     repo = "pear-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-M8YFpeauM55fpNyHSGQm8iZieV0oWqOieVThhglKKPE=";
-+    hash = "sha256-RSQPwsED3YK5VScVAXH3f8Lz74v1b2448gro1Vo22hg=";
-   };
- 
-   patches = [
-@@ -32,9 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_10;
-+    pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-BNvAGM9ECtptDwxWsmJVq82Bky1AxslYt51FyvOBEvs=";
-+    hash = "sha256-y4eLjikf9X/682RdK0ZvW7+GR1Ei82UJ5SVop09B9wg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     nodejs
-     pnpmConfigHook
--    pnpm_10
-+    pnpm_11
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
-@@ -52,22 +52,22 @@ stdenv.mkDerivation (finalAttrs: {
-   postBuild = ''
-     pnpm build
- 
--    cp -r ${electron.dist} electron-dist
-+    cp -r ${electron_42.dist} electron-dist
-     chmod -R u+w electron-dist
- 
-     ./node_modules/.bin/electron-builder \
-       --dir \
-       -c.electronDist=electron-dist \
--      -c.electronVersion=${electron.version}
-+      -c.electronVersion=${electron_42.version}
-   '';
- 
-   desktopItems = [
-     (makeDesktopItem {
--      name = "com.github.th_ch.youtube_music";
-+      name = "com.github.th-ch.youtube-music";
-       exec = "pear-desktop %u";
-       icon = "pear-desktop";
-       desktopName = "Pear Desktop";
--      startupWMClass = "com.github.th_ch.youtube_music";
-+      startupWMClass = "com.github.th-ch.youtube-music";
-       categories = [ "AudioVideo" ];
-     })
-   ];
-@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
--    makeWrapper ${electron}/bin/electron $out/bin/pear-desktop \
-+    makeWrapper ${electron_42}/bin/electron $out/bin/pear-desktop \
-       --add-flags $out/share/pear-desktop/resources/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}" \
-       --set-default ELECTRON_FORCE_IS_PACKAGED 1 \
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536380
