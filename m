@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rs-lxmf: 1.0.0 -> 1.0.1
-Date: Sun, 28 Jun 2026 17:06:08 +0000
-Message-ID: <536351.merged.1782666368@nixpkgs.nixlore.dev>
-In-Reply-To: <536351@nixpkgs.nixlore.dev>
-References: <536351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: remove unused pcre dependency
+Date: Sun, 28 Jun 2026 17:06:48 +0000
+Message-ID: <536353.r4587853572@nixpkgs.nixlore.dev>
+In-Reply-To: <536353@nixpkgs.nixlore.dev>
+References: <536353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536351
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536353#pullrequestreview-4587853572
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9d13ba6926cc65f0070fd858454b4476bd6721e.
+I am somewhat surprised seeing `pcre2` here... Is that actually required? I can not see any references to pcre in code other than their installation script, and that installation script seems on the very conservative side in setting up an environment. Besides, shouldn't this have failed before if pcre2 were actually needed?
