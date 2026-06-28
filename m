@@ -1,51 +1,44 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome: don't restart gnome-session-monitor.service on switch
-Date: Sun, 28 Jun 2026 21:50:21 +0000
-Message-ID: <536457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: don't restart gnome-session-monitor.service on switch
+Date: Sun, 28 Jun 2026 21:50:22 +0000
+Message-ID: <536457.patch.27ed79c4e58b@nixpkgs.nixlore.dev>
+In-Reply-To: <536457@nixpkgs.nixlore.dev>
+References: <536457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536457/commits/27ed79c4e58bbf156598af7fcfb1eafc31015e32
 X-GitHub-Login: limwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sets `restartIfChanged = false;` for `gnome-session-monitor.service`.
+Uses `overrideStrategy = "asDropin";` to force the creation of a drop-in.
 
-The current behavior makes it so that if `gnome-session-monitor.service` changes for whatever reason, it is restarted by `nixos-rebuild switch`, which then causes the GNOME session to be stopped (easily verifiable with `systemctl --user restart gnome-session-monitor.service`).
+Without this, by default, NixOS would create `gnome-session-monitor.service`
+if not present. That could cause some issues as described in:
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/NixOS/nixpkgs/pull/519740#issuecomment-4457203746
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536457
-base-commit: 0c57333c942890a80cdf8520b93161979187e2e3
+ nixos/modules/services/desktop-managers/gnome.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index 1d850f1f26e5..6dd4ceec4370 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -400,6 +400,15 @@ in
+         pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
+       ];
+ 
++      # Restarting this unit terminates the active GNOME session.
++      systemd.user.services.gnome-session-monitor = {
++        restartIfChanged = false;
++        overrideStrategy = "asDropin";
++        # No need to add the NixOS default Environment="Path=coreutils:...",
++        # to the gnome-session-monitor service.
++        enableDefaultPath = false;
++      };
++
+       services.udev.packages = [
+         # Force enable KMS modifiers for devices that require them.
+         # https://gitlab.gnome.org/GNOME/pkgs.mutter/-/merge_requests/1443
