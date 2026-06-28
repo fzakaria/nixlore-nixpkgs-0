@@ -1,49 +1,51 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wezterm: 0-unstable-2026-06-22 -> 0-unstable-2026-07-05
-Date: Sun, 28 Jun 2026 14:48:57 +0000
-Message-ID: <536327.patch.17b3042d1b72@nixpkgs.nixlore.dev>
-In-Reply-To: <536327@nixpkgs.nixlore.dev>
-References: <536327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbping: 0.7.0 -> 0.7.1
+Date: Sun, 28 Jun 2026 14:50:02 +0000
+Message-ID: <536310.c4826452745@nixpkgs.nixlore.dev>
+In-Reply-To: <536310@nixpkgs.nixlore.dev>
+References: <536310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536327/commits/17b3042d1b72fab19dce0ee2c11de4392eed351f
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536310#issuecomment-4826452745
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wezterm/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#536310](https://github.com/NixOS/nixpkgs/pull/536310)
 
-diff --git a/pkgs/by-name/we/wezterm/package.nix b/pkgs/by-name/we/wezterm/package.nix
-index 6c409aeffef9..f064f1593cd5 100644
---- a/pkgs/by-name/we/wezterm/package.nix
-+++ b/pkgs/by-name/we/wezterm/package.nix
-@@ -28,14 +28,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wezterm";
--  version = "0-unstable-2026-06-22";
-+  version = "0-unstable-2026-07-05";
- 
-   src = fetchFromGitHub {
-     owner = "wezterm";
-     repo = "wezterm";
--    rev = "6ff5492866490be859f23db01541df0ec67dcc3b";
-+    rev = "5cc2d1ef0b7f2ac82f965fe6becd8657ccd0067b";
-     fetchSubmodules = true;
--    hash = "sha256-1QPLiudM2rmD3OYrc+LKvzE9VJS6Ut7QiS48pf0zU14=";
-+    hash = "sha256-HTzKidRDyf2d6ajuKbfbGlpwAjzfRgOzNHipOgkWWD4=";
-   };
- 
-   postPatch = ''
-@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # https://github.com/wezterm/wezterm/blob/main/nix/flake.nix#L134
-   auditable = false;
- 
--  cargoHash = "sha256-UDCTHu/BiAXXQOEJtZhVVJ9lYFyHSSxviLSqXuZismk=";
-+  cargoHash = "sha256-jY7lTOfbT74tAZ7he1xudCN7BUxZBzY+8+e1d2g2v4I=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536310`
+Commit: [`4cb2e00fc470dee0cc07ec68a51309c0b6c5c486`](https://github.com/NixOS/nixpkgs/commit/4cb2e00fc470dee0cc07ec68a51309c0b6c5c486) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cb2e00fc470dee0cc07ec68a51309c0b6c5c486..pull/536310/head))
+Merge: [`d6f4b7ee0b4e3e720df1ae1931c87e07f869fe19`](https://github.com/NixOS/nixpkgs/commit/d6f4b7ee0b4e3e720df1ae1931c87e07f869fe19)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28324836406/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nbping
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nbping
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nbping
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nbping
