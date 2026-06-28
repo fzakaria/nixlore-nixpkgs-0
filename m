@@ -1,35 +1,82 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopher64: fix build on aarch64-linux
-Date: Sun, 28 Jun 2026 22:14:43 +0000
-Message-ID: <536464.patch.8730cde5de8d@nixpkgs.nixlore.dev>
-In-Reply-To: <536464@nixpkgs.nixlore.dev>
-References: <536464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: fix build with newer nodejs versions by bumping yauzl
+Date: Sun, 28 Jun 2026 22:16:38 +0000
+Message-ID: <536292.c4827565434@nixpkgs.nixlore.dev>
+In-Reply-To: <536292@nixpkgs.nixlore.dev>
+References: <536292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536464/commits/8730cde5de8da7cbbec6deb7affe750f634a88ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536292#issuecomment-4827565434
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopher64/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## :x: `nixpkgs-review` result for [#536292](https://github.com/NixOS/nixpkgs/pull/536292)
 
-diff --git a/pkgs/by-name/go/gopher64/package.nix b/pkgs/by-name/go/gopher64/package.nix
-index 023bdd0b0f95..abb9740accc7 100644
---- a/pkgs/by-name/go/gopher64/package.nix
-+++ b/pkgs/by-name/go/gopher64/package.nix
-@@ -56,6 +56,12 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
- 
-   cargoHash = "sha256-rmt2b8lk/9ts8v33yguuSFcbFvUX00icg1onmhCbDTQ=";
- 
-+  # don't use lld on aarch64-linux
-+  postPatch = ''
-+    substituteInPlace .cargo/config.toml \
-+      --replace-fail 'rustflags = ["-C", "link-arg=-fuse-ld=lld"]' ""
-+  '';
-+
-   env = {
-     # See pkgs/by-name/ne/neovide/package.nix
-     SKIA_SOURCE_DIR =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536292`
+Commit: [`6308382b893ab84c7736904420b19c00802698cc`](https://github.com/NixOS/nixpkgs/commit/6308382b893ab84c7736904420b19c00802698cc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6308382b893ab84c7736904420b19c00802698cc..pull/536292/head))
+Merge: [`6a5b07b819d704caff511b0b7388e50b25a71227`](https://github.com/NixOS/nixpkgs/commit/6a5b07b819d704caff511b0b7388e50b25a71227)
+
+Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/28335671601/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- logseq
+
+  :white_check_mark: 10 packages built:
+
+- cheating-daddy
+- electron-fiddle
+- mailspring
+- ride
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- stoat-desktop
+- ytmdesktop
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- logseq
+
+  :white_check_mark: 10 packages built:
+
+- cheating-daddy
+- electron-fiddle
+- mailspring
+- ride
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- stoat-desktop
+- ytmdesktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- logseq
+
+  :x: 2 packages failed to build:
+
+- stoat-desktop
+- ytmdesktop
+
+  :white_check_mark: 4 packages built:
+
+- mailspring
+- ride
+- rstudio
+- rstudioWrapper
