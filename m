@@ -1,51 +1,57 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iio-oscilliscope: 0.17 -> 0.18 and add darwin support
-Date: Sun, 28 Jun 2026 22:40:45 +0000
-Message-ID: <536472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iio-oscilliscope: 0.17 -> 0.18
+Date: Sun, 28 Jun 2026 22:40:46 +0000
+Message-ID: <536472.patch.1b89d64fe653@nixpkgs.nixlore.dev>
+In-Reply-To: <536472@nixpkgs.nixlore.dev>
+References: <536472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536472/commits/1b89d64fe653c0921a19e3898dba4ee2ea537842
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FFIW I could not get version 0.17 working on my `aarch64-darwin` system, so the version bump is not an arbitrary extra change.
-
-Unfortunately there are some rather inelegant hacks in `preInstall` and `postInstall` to massage the output into something `desktopToDarwinBundle` will accept, although I believe these are technically issues in how the upstream project writes their .desktop file.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536472
-base-commit: 6058d18ccd5f9886242fdcce11d6adc739d09fcf
+ pkgs/by-name/ii/iio-oscilloscope/package.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ii/iio-oscilloscope/package.nix b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+index 85ffb4703a76..73ddd48ad30e 100644
+--- a/pkgs/by-name/ii/iio-oscilloscope/package.nix
++++ b/pkgs/by-name/ii/iio-oscilloscope/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   wrapGAppsHook3,
+@@ -23,23 +22,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "iio-oscilloscope";
+-  version = "0.17";
++  version = "0.18";
+ 
+   src = fetchFromGitHub {
+     owner = "analogdevicesinc";
+     repo = "iio-oscilloscope";
+-    rev = "v${finalAttrs.version}-master";
+-    hash = "sha256-wCeOLAkrytrBaXzUbNu8z2Ayz44M+b+mbyaRoWHpZYU=";
++    rev = "v${finalAttrs.version}-main";
++    hash = "sha256-lAP8rI1YnBMmwWBDxfQOV5W8NYscQbb7lh/ZhG893p0=";
+   };
+ 
+-  patches = [
+-    # make sure the sizeof argument to calloc is the second argument.
+-    (fetchpatch {
+-      url = "https://github.com/analogdevicesinc/iio-oscilloscope/commit/565cade20566d50adec7be191a6dd7b21217f878.patch";
+-      hash = "sha256-JeRve3xtWi+EcZR+qZlek+YwAbPB56OYxkFVd8MmIb0=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # error: 'idx' may be used uninitialized
+     substituteInPlace plugins/lidar.c --replace-fail "int i, j, idx;" "int i, j, idx = 0;"
