@@ -1,12 +1,12 @@
 From: "Cadair" <Cadair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orca-slicer: 2.3.2 -> 2.4.0
-Date: Sun, 28 Jun 2026 14:03:01 +0000
-Message-ID: <534163.rc3487993489@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 14:05:45 +0000
+Message-ID: <534163.rc3487996778@nixpkgs.nixlore.dev>
 In-Reply-To: <534163.rc3487865710@nixpkgs.nixlore.dev>
 References: <534163@nixpkgs.nixlore.dev> <534163.rc3487865710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163#discussion_r3487993489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163#discussion_r3487996778
 X-GitHub-Login: Cadair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        withWebKit = true;
 >        withEGL = false;
 
-I just enabled this option and it did work, I'll open a PR.
+https://github.com/NixOS/nixpkgs/pull/536314
