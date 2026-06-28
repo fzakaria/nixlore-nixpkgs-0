@@ -1,17 +1,24 @@
-From: "burmudar" <burmudar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 7.3.0 -> 7.4.0
-Date: Sun, 28 Jun 2026 16:37:33 +0000
-Message-ID: <536360.r4587810486@nixpkgs.nixlore.dev>
-In-Reply-To: <536360@nixpkgs.nixlore.dev>
-References: <536360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/chrony: restart service
+Date: Sun, 28 Jun 2026 16:41:10 +0000
+Message-ID: <536362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536360#pullrequestreview-4587810486
-X-GitHub-Login: burmudar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #535221.
 
-Reviewed-by: burmudar <burmudar@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536362
+base-commit: 661cd06e6565494b891929bce4c7f5d4e87edded
