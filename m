@@ -1,17 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] classads: drop
-Date: Sun, 28 Jun 2026 07:39:50 +0000
-Message-ID: <536076.r4587207548@nixpkgs.nixlore.dev>
-In-Reply-To: <536076@nixpkgs.nixlore.dev>
-References: <536076@nixpkgs.nixlore.dev>
+Subject: Re: bluez: A2DP sink profile occasionally not registered for audio output
+Date: Sun, 28 Jun 2026 07:41:29 +0000
+Message-ID: <536153.c4825277335@nixpkgs.nixlore.dev>
+In-Reply-To: <536153@nixpkgs.nixlore.dev>
+References: <536153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536076#pullrequestreview-4587207548
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536153#issuecomment-4825277335
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+PR seems appropriate, yeah! staging is for things that cause a bunch of rebuilds. which bluez will. (also there are bots in nixpkgs that will tell you if you happen to choose wrong, so it's not a huge deal)
