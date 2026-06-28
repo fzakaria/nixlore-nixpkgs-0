@@ -1,44 +1,42 @@
-From: =?utf-8?q?Andr=C3=A9_Lima?= <me@limwa.pt>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnome: don't restart gnome-session-monitor.service on switch
-Date: Sun, 28 Jun 2026 21:50:22 +0000
-Message-ID: <536457.patch.27ed79c4e58b@nixpkgs.nixlore.dev>
-In-Reply-To: <536457@nixpkgs.nixlore.dev>
-References: <536457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellar-core: 27.0.0 -> 27.1.0
+Date: Sun, 28 Jun 2026 21:50:39 +0000
+Message-ID: <536434.c4827500596@nixpkgs.nixlore.dev>
+In-Reply-To: <536434@nixpkgs.nixlore.dev>
+References: <536434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536457/commits/27ed79c4e58bbf156598af7fcfb1eafc31015e32
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536434#issuecomment-4827500596
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses `overrideStrategy = "asDropin";` to force the creation of a drop-in.
+## :white_check_mark: `nixpkgs-review` result
 
-Without this, by default, NixOS would create `gnome-session-monitor.service`
-if not present. That could cause some issues as described in:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-https://github.com/NixOS/nixpkgs/pull/519740#issuecomment-4457203746
+Command: `nixpkgs-review pr 536434`
+Commit: [`24d0b4cf9b549ca75146aec5d6e605746bebc5c3`](https://github.com/NixOS/nixpkgs/commit/24d0b4cf9b549ca75146aec5d6e605746bebc5c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24d0b4cf9b549ca75146aec5d6e605746bebc5c3..pull/536434/head))
+Merge: [`328f522e6833eca01a627298e502bf6eff680753`](https://github.com/NixOS/nixpkgs/commit/328f522e6833eca01a627298e502bf6eff680753)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/28334961450/attempts/1
+
 ---
- nixos/modules/services/desktop-managers/gnome.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-index 1d850f1f26e5..6dd4ceec4370 100644
---- a/nixos/modules/services/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/desktop-managers/gnome.nix
-@@ -400,6 +400,15 @@ in
-         pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
-       ];
- 
-+      # Restarting this unit terminates the active GNOME session.
-+      systemd.user.services.gnome-session-monitor = {
-+        restartIfChanged = false;
-+        overrideStrategy = "asDropin";
-+        # No need to add the NixOS default Environment="Path=coreutils:...",
-+        # to the gnome-session-monitor service.
-+        enableDefaultPath = false;
-+      };
-+
-       services.udev.packages = [
-         # Force enable KMS modifiers for devices that require them.
-         # https://gitlab.gnome.org/GNOME/pkgs.mutter/-/merge_requests/1443
+- stellar-core
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- stellar-core
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- stellar-core
