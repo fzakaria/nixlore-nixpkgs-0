@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ao3downloader: 2026.4.9 -> 2026.6.1
-Date: Sun, 28 Jun 2026 02:29:37 +0000
-Message-ID: <536081.c4824239152@nixpkgs.nixlore.dev>
-In-Reply-To: <536081@nixpkgs.nixlore.dev>
-References: <536081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] podman: 5.8.3 -> 5.8.4
+Date: Sun, 28 Jun 2026 02:32:47 +0000
+Message-ID: <536067.c4824255672@nixpkgs.nixlore.dev>
+In-Reply-To: <536067@nixpkgs.nixlore.dev>
+References: <536067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536081#issuecomment-4824239152
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536067#issuecomment-4824255672
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Samasaur1 wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Samasaur1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Samasaur1 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 536067 --additional-package podman.tests`
+Commit: `d7a368779abec248368e8c0129854b168ed1e68d`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- podman.tests.podman-tls-ghostunnel
+
+  :white_check_mark: 16 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- glances
+- out-of-tree
+- podman
+- podman-desktop
+- podman.tests.oci-containers-podman
+- podman.tests.oci-containers-podman-rootless-conmon
+- podman.tests.oci-containers-podman-rootless-healthy
+- podman.tests.podman
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
