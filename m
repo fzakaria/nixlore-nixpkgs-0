@@ -1,27 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eas-cli: 18.7.0 -> 20.4.0
-Date: Sun, 28 Jun 2026 12:58:44 +0000
-Message-ID: <536184.rc3487904684@nixpkgs.nixlore.dev>
-In-Reply-To: <536184.patch.0b2b6f19ca96@nixpkgs.nixlore.dev>
-References: <536184@nixpkgs.nixlore.dev> <536184.patch.0b2b6f19ca96@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: add cuda_nvrtc to buildInputs for CUDA
+Date: Sun, 28 Jun 2026 13:00:31 +0000
+Message-ID: <536242.r4587559395@nixpkgs.nixlore.dev>
+In-Reply-To: <536242@nixpkgs.nixlore.dev>
+References: <536242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536184#discussion_r3487904684
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536242#pullrequestreview-4587559395
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eas-cli/package.nix b/pkgs/by-name/ea/eas-cli/package.nix
-> @@ -64,6 +64,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> +  buildPhase = ''
-> +    runHook preBuild
-> +
-> +    yarn build
-> +
-> +    runHook postBuild
-> +  '';
+Approved.
 
-does yarnBuildHook work?
+LGTM
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
