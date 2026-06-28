@@ -1,34 +1,61 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "snoweuph" <snoweuph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yara-x: 1.18.0 -> 1.19.0
-Date: Sun, 28 Jun 2026 12:46:44 +0000
-Message-ID: <536258.r4587544033@nixpkgs.nixlore.dev>
-In-Reply-To: <536258@nixpkgs.nixlore.dev>
-References: <536258@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ndg_2.8.0_=E2=86=92_2.9.0?=
+Date: Sun, 28 Jun 2026 12:47:09 +0000
+Message-ID: <536288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536258#pullrequestreview-4587544033
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536288
+X-GitHub-Login: snoweuph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Looks good.
+- Unstable (26.11)
 
-## `nixpkgs-review` result
+### Package name
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+ndg
 
-Command: `nixpkgs-review pr 536258`
-Commit: `33882863bb7d5f722e946820d3ae8a28e9a5675c`
+### Upstream version
+
+2.9.0
+
+### Nixpkgs version
+
+2.8.0
+
+### Changelog
+
+https://github.com/feel-co/ndg/releases/tag/v2.9.0
+
+### Additional context
+
+It would be nice to also have this backported to stable for NVF.
+
+### Notify maintainers
+
+@feel-co
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python313Packages.yara-x
-- python314Packages.yara-x
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536288
