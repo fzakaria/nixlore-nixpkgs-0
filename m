@@ -1,73 +1,15 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ncdu: Unmaintained package
-Date: Sun, 28 Jun 2026 22:37:56 +0000
-Message-ID: <536471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] deskflow: 1.25.0 -> 1.26.0
+Date: Sun, 28 Jun 2026 22:39:21 +0000
+Message-ID: <536433.merged.1782686361@nixpkgs.nixlore.dev>
+In-Reply-To: <536433@nixpkgs.nixlore.dev>
+References: <536433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536471
-X-GitHub-Login: ntninja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Describe the bug
-
-It has just come to my attention that the `ncdu` project is unfortunately no longer maintained, since its previous maintainer and developer Yorhel [has passed away](https://vndb.org/t24787/1) (also https://vndb.org/s27823). I have stumbled on this fact, when trying the author due to their code hosting site https://code.blicky.net/ (the NixOS upstream also) having broken sign-ups. I’d expect that site to shut down in this or the upcoming year once its hosting contract expires. To my knowledge there are no other people with access to that code hosting instance or commit access to the ncdu upstream repository (and no way to ask).
-
-For the time being the package is probably fine as-is, but please consider looking for a new upstream that I think will likely emerge for the excellent package. Sorry to be the bringer of unfortunate news.
-
-### Steps to reproduce
-
-.
-
-### Expected behaviour
-
-.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-.
-
-### Notify maintainers
-
-@pSub @rodrgz @Defelo @ryan4yin 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/536471
+Merged into release-26.05 as 43cb518d84a731297d353850bdbe73387fff82dc.
