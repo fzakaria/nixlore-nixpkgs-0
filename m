@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_{17,18}: pnpm_10_29_2 -> pnpm_10
-Date: Sun, 28 Jun 2026 14:34:27 +0000
-Message-ID: <536294.merged.1782657267@nixpkgs.nixlore.dev>
-In-Reply-To: <536294@nixpkgs.nixlore.dev>
-References: <536294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] heroic-unwrapped: pnpm_10_29_2 -> pnpm_10
+Date: Sun, 28 Jun 2026 14:34:34 +0000
+Message-ID: <536322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536294
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd57ee8dd9b55711e91831aafc4aabed1bbf0eef.
+Bot-based backport to `release-26.05`, triggered by a label in #536279.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536322
+base-commit: 36b0e7ee7305a23959236492cb7e57189b53fdf1
