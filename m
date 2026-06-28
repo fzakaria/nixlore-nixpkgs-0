@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit-cli: 2.16.4 -> 2.16.6
-Date: Sun, 28 Jun 2026 00:25:23 +0000
-Message-ID: <535005.merged.1782606323@nixpkgs.nixlore.dev>
-In-Reply-To: <535005@nixpkgs.nixlore.dev>
-References: <535005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
+Date: Sun, 28 Jun 2026 03:15:02 +0000
+Message-ID: <534884.c4824507680@nixpkgs.nixlore.dev>
+In-Reply-To: <534884@nixpkgs.nixlore.dev>
+References: <534884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535005
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#issuecomment-4824507680
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ec95506cd9108db86a514fd61859c007b3e2b8b.
+I don't have a Mac with me right now, so I'll check tomorrow.
