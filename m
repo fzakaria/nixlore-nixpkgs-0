@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cutlass: 0.4.0 -> 0.5.0
-Date: Sun, 28 Jun 2026 14:14:32 +0000
-Message-ID: <535846.merged.1782656072@nixpkgs.nixlore.dev>
-In-Reply-To: <535846@nixpkgs.nixlore.dev>
-References: <535846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ggml-python: 0.0.42 -> 0.0.44-hip-radeon
+Date: Sun, 28 Jun 2026 14:25:52 +0000
+Message-ID: <535680.closed.1782656752@nixpkgs.nixlore.dev>
+In-Reply-To: <535680@nixpkgs.nixlore.dev>
+References: <535680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535680
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ab0474e250ec38a1793aab410b07e6df2910fe0.
+Closed without merging.
