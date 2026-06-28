@@ -1,15 +1,15 @@
-From: "huths0lo" <huths0lo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tonelib-zoom: Broken since removal of webkitgtk_4_0 and potential hint for fix
-Date: Fri, 26 Jun 2026 19:15:55 +0000
-Message-ID: <518899.c4812694020@nixpkgs.nixlore.dev>
-In-Reply-To: <518899@nixpkgs.nixlore.dev>
-References: <518899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: 3.12.4 -> 3.13.1
+Date: Sun, 28 Jun 2026 02:37:21 +0000
+Message-ID: <518799.c4824296191@nixpkgs.nixlore.dev>
+In-Reply-To: <518799@nixpkgs.nixlore.dev>
+References: <518799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518899#issuecomment-4812694020
-X-GitHub-Login: huths0lo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518799#issuecomment-4824296191
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on Ubuntu 26.04.  Now several versions past the end of support for libwebkit2gtk-4.  Would also love to see an update.  These pedals are still sold new.
+gdal is now broken on staging-next, see https://github.com/NixOS/nixpkgs/pull/521663
