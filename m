@@ -1,70 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman: 5.8.3 -> 5.8.4
-Date: Sun, 28 Jun 2026 02:23:58 +0000
-Message-ID: <536067.c4824214362@nixpkgs.nixlore.dev>
-In-Reply-To: <536067@nixpkgs.nixlore.dev>
-References: <536067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ao3downloader: 2026.4.9 -> 2026.6.1
+Date: Sun, 28 Jun 2026 02:29:37 +0000
+Message-ID: <536081.c4824239152@nixpkgs.nixlore.dev>
+In-Reply-To: <536081@nixpkgs.nixlore.dev>
+References: <536081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536067#issuecomment-4824214362
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536081#issuecomment-4824239152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Samasaur1 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Samasaur1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Samasaur1 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 536067 --additional-package podman.tests`
-Commit: `d7a368779abec248368e8c0129854b168ed1e68d`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- glances
-- podman.tests.podman-tls-ghostunnel
-
-  :white_check_mark: 15 packages built:
-
-- ansible-builder (python313Packages.ansible-builder)
-- ansible-navigator
-- apx
-- apx-gui
-- out-of-tree
-- podman
-- podman-desktop
-- podman.tests.oci-containers-podman
-- podman.tests.oci-containers-podman-rootless-conmon
-- podman.tests.oci-containers-podman-rootless-healthy
-- podman.tests.podman
-- python314Packages.ansible-builder
-- ramalama
-- sh4d0wup
-- snouty
-
----
-
-glances
-<pre>
-/nix/store/lkiz1ls5ivhi5dzw0nx0k0xsjcaklm4j-python3.13-requests-2.33.1/lib/python3.13/site-packages/requests/adapters.py:678: ConnectionError
------------------------------ Captured stdout call -----------------------------
-
-==============================================================================
-INFO: [TEST_001] Get all stats
-HTTP RESTful request: http://localhost:61234/api/4/all
---------------------------- Captured stderr teardown ---------------------------
-INFO:     Started server process [3509]
-INFO:     Waiting for application startup.
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://0.0.0.0:61234 (Press CTRL+C to quit)
-=========================== short test summary info ============================
-FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_returns_200 - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_returns_list - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_has_servers - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_server_has_required_fields - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-FAILED tests/test_browser_restful.py::TestServersListEndpoint::test_serverslist_server_types - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-FAILED tests/test_restful.py::TestGlances::test_001_all - requests.exceptions.ConnectionError: HTTPConnectionPool(host=&#x27;localhost&#x27;, p...
-===== 6 failed, 611 passed, 14 skipped, 16 deselected in 102.94s (0:01:42) =====</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
