@@ -1,41 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grav: 1.7.52 -> 1.7.53
-Date: Sun, 28 Jun 2026 20:52:40 +0000
-Message-ID: <536440.patch.10aea2ec974d@nixpkgs.nixlore.dev>
-In-Reply-To: <536440@nixpkgs.nixlore.dev>
-References: <536440@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nchat:_5.15.26_=E2=86=92_5.16.9?=
+Date: Sun, 28 Jun 2026 20:53:25 +0000
+Message-ID: <536430.c4827362290@nixpkgs.nixlore.dev>
+In-Reply-To: <536430@nixpkgs.nixlore.dev>
+References: <536430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536440/commits/10aea2ec974da8cf513bc197e640da4a1b886934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536430#issuecomment-4827362290
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53b206f898f3012be49422513dd8c2aefa349f36)
----
- pkgs/by-name/gr/grav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#536430](https://github.com/NixOS/nixpkgs/pull/536430)
 
-diff --git a/pkgs/by-name/gr/grav/package.nix b/pkgs/by-name/gr/grav/package.nix
-index 9249d435de55..284a3f8a09a9 100644
---- a/pkgs/by-name/gr/grav/package.nix
-+++ b/pkgs/by-name/gr/grav/package.nix
-@@ -6,7 +6,7 @@
- }:
- 
- let
--  version = "1.7.52";
-+  version = "1.7.53";
- in
- stdenvNoCC.mkDerivation {
-   pname = "grav";
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
- 
-   src = fetchzip {
-     url = "https://github.com/getgrav/grav/releases/download/${version}/grav-admin-v${version}.zip";
--    hash = "sha256-xAXUS4qGOSExniggPWwIooalHjHhpk4YK5tQvkRLp0g=";
-+    hash = "sha256-Ug8sIEMwIoCUyHpxk5NaGHaJA7lThgbUuu+8NpmI9YI=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536430`
+Commit: [`cae9bec96ce60c2ba4895f86b4b68729e1943c4f`](https://github.com/NixOS/nixpkgs/commit/cae9bec96ce60c2ba4895f86b4b68729e1943c4f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cae9bec96ce60c2ba4895f86b4b68729e1943c4f..pull/536430/head))
+Merge: [`e355cd55d714ea389ea2be0c33c4d70ef619cec6`](https://github.com/NixOS/nixpkgs/commit/e355cd55d714ea389ea2be0c33c4d70ef619cec6)
+
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/28334734356/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nchat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nchat
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nchat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nchat
