@@ -1,30 +1,44 @@
 From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] podman: Limit the platform to linux
-Date: Sun, 28 Jun 2026 17:01:23 +0000
-Message-ID: <536367.patch.5973dc7bc50a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/podman: replace deprecated os.system in tls-ghostunnel
+Date: Sun, 28 Jun 2026 17:01:24 +0000
+Message-ID: <536367.patch.4ac95bb731f3@nixpkgs.nixlore.dev>
 In-Reply-To: <536367@nixpkgs.nixlore.dev>
 References: <536367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/5973dc7bc50a23d20afd187d5914eddff577b075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/4ac95bb731f3e9308d388314d4d655e5f7b86a66
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebd782baf852fa9223ad5aabd04e9071edd7c9fd)
----
- pkgs/by-name/po/podman/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Seems the shell script ${gen-ca} doesn't have a prefix, and thus requires being
+run on a shell.
 
-diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 0f2c6f07607a..f8314ebeefcf 100644
---- a/pkgs/by-name/po/podman/package.nix
-+++ b/pkgs/by-name/po/podman/package.nix
-@@ -204,5 +204,6 @@ buildGoModule (finalAttrs: {
-     license = lib.licenses.asl20;
-     teams = [ lib.teams.podman ];
-     mainProgram = "podman";
-+    platforms = lib.platforms.linux;
-   };
- })
+(cherry picked from commit bc237fdc0acd50181a8c1d7fff897e2675a0d997)
+---
+ nixos/tests/podman/tls-ghostunnel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/podman/tls-ghostunnel.nix b/nixos/tests/podman/tls-ghostunnel.nix
+index 1fcfd08f0efc..027683df4b25 100644
+--- a/nixos/tests/podman/tls-ghostunnel.nix
++++ b/nixos/tests/podman/tls-ghostunnel.nix
+@@ -83,7 +83,7 @@ import ../make-test-python.nix (
+     };
+ 
+     testScript = ''
+-      import os
++      import subprocess
+       import shlex
+ 
+ 
+@@ -93,7 +93,7 @@ import ../make-test-python.nix (
+ 
+       def cmd(command):
+         print(f"+{command}")
+-        r = os.system(command)
++        r = subprocess.run(command, shell=True).returncode
+         if r != 0:
+           raise Exception(f"Command {command} failed with exit code {r}")
+ 
