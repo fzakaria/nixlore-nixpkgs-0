@@ -1,19 +1,30 @@
-From: "bmillwood" <bmillwood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/outline: fix crash at startup from "Failed to parse" on database URL
-Date: Sun, 28 Jun 2026 09:11:40 +0000
-Message-ID: <536063.c4825484069@nixpkgs.nixlore.dev>
-In-Reply-To: <536063@nixpkgs.nixlore.dev>
-References: <536063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-lighthouse: 13.3.0 -> 13.4.0
+Date: Sun, 28 Jun 2026 09:39:05 +0000
+Message-ID: <536108.c4825555233@nixpkgs.nixlore.dev>
+In-Reply-To: <536108@nixpkgs.nixlore.dev>
+References: <536108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536063#issuecomment-4825484069
-X-GitHub-Login: bmillwood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536108#issuecomment-4825555233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i am weirded out that we don't test it. outline is redistributable, and testing or building it doesn't fall under commercial use...
-> 
-> ig limitations of our current license framework
+@theCapypara wants to merge this PR.
 
-Yeah I think it's very possible that someone with sufficient familiarity with the hydra / ofborg setup and philosophy might be both willing and able to enable this, but I'm not that person :)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: theCapypara is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: theCapypara is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
