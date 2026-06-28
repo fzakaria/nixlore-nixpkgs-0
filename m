@@ -1,19 +1,37 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module System: making class more prevalent in submodule definitions
-Date: Sun, 28 Jun 2026 14:01:39 +0000
-Message-ID: <536086.c4826325919@nixpkgs.nixlore.dev>
-In-Reply-To: <536086@nixpkgs.nixlore.dev>
-References: <536086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 33.0.5 -> 33.0.6
+Date: Sun, 28 Jun 2026 14:41:59 +0000
+Message-ID: <536056.c4826432661@nixpkgs.nixlore.dev>
+In-Reply-To: <536056@nixpkgs.nixlore.dev>
+References: <536056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536086#issuecomment-4826325919
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536056#issuecomment-4826432661
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not necessarily see the need to change the most used classes which are already kind of established, because those could be designated as "officially acknowledged" classes. But I’m not against unifying them given a migration exists.
-  
-> 1. accepting multiple classes as equivalent, e.g. specify a _list of_ classes at `evalModules` and `submoduleWith`
+## :white_check_mark: `nixpkgs-review` result
 
-But while collecting examples, I stumbled across the systemd module system in nixpkgs ([systemd-lib.nix](https://github.com/NixOS/nixpkgs/blob/cb0e8bd5d3c00062a01ef24557152632a19596ce/nixos/lib/systemd-lib.nix) & [systemd-types.nix](https://github.com/NixOS/nixpkgs/blob/cb0e8bd5d3c00062a01ef24557152632a19596ce/nixos/lib/systemd-types.nix)), where it could make sense to make multiple classes `systemd-unit`, `systemd-service`, … and allow matching against multiple classes without wanting to migrate. So it could be useful to implement this either way.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+
+Command: `nixpkgs-review pr 536056`
+Commit: [`632446907f51e9376e71ac5b4a74f541bb9d1c98`](https://github.com/NixOS/nixpkgs/commit/632446907f51e9376e71ac5b4a74f541bb9d1c98) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/632446907f51e9376e71ac5b4a74f541bb9d1c98..pull/536056/head))
+Merge: [`b4de9c3aef9e359208675a7ddd377cdcfb463a3a`](https://github.com/NixOS/nixpkgs/commit/b4de9c3aef9e359208675a7ddd377cdcfb463a3a)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28325451812/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-client
