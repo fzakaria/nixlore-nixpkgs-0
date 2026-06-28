@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aln730" <aln730@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pnpm_10: 10.34.0 -> 10.34.4
-Date: Sat, 27 Jun 2026 15:02:59 +0000
-Message-ID: <525381.c4818589133@nixpkgs.nixlore.dev>
-In-Reply-To: <525381@nixpkgs.nixlore.dev>
-References: <525381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
+Date: Sun, 28 Jun 2026 01:00:38 +0000
+Message-ID: <525187.c4823624890@nixpkgs.nixlore.dev>
+In-Reply-To: <525187@nixpkgs.nixlore.dev>
+References: <525187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525381#issuecomment-4818589133
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187#issuecomment-4823624890
+X-GitHub-Login: aln730
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-525381-to-release-26.05 origin/release-26.05
-cd .worktree/backport-525381-to-release-26.05
-git switch --create backport-525381-to-release-26.05
-git cherry-pick -x e1d34cf7add373c352be43147f8e759d13fde764 893ae213cabc75762bfd953c0ecf67c0e1368340 d93350e0c21f22d4b0f97277714202f098326fd2
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 525187`
+Commit: `08d804e456ee200dc5e0abc42b508dc9b9154ff4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- early
