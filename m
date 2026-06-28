@@ -1,19 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] box-cli: init at 0.1.112
-Date: Sun, 28 Jun 2026 12:40:22 +0000
-Message-ID: <535650.r4587534862@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 12:47:37 +0000
+Message-ID: <535650.merged.1782650857@nixpkgs.nixlore.dev>
 In-Reply-To: <535650@nixpkgs.nixlore.dev>
 References: <535650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535650#pullrequestreview-4587534862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535650
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 7271c5eafcb3b88719282a7f1e5ee0eb2004af91.
