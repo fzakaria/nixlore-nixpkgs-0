@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers: remove afldcr
-Date: Sun, 28 Jun 2026 19:46:27 +0000
-Message-ID: <536422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove afldcr
+Date: Sun, 28 Jun 2026 19:46:28 +0000
+Message-ID: <536422.patch.faf3cd7aebaa@nixpkgs.nixlore.dev>
+In-Reply-To: <536422@nixpkgs.nixlore.dev>
+References: <536422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536422/commits/faf3cd7aebaa8081e6607586463c38e3e014d731
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #533712.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e5ebfc9291158dea9b09acf8e1d602b45098e7b7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536422
-base-commit: eadca9ae6157b377e3e4ce681338a5e1fa4d0209
+ maintainers/maintainer-list.nix     | 6 ------
+ pkgs/by-name/po/polybar/package.nix | 1 -
+ 2 files changed, 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 055ef818066f..0aa4b13688f1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -765,12 +765,6 @@
+     githubId = 168;
+     name = "Alexander Flatter";
+   };
+-  afldcr = {
+-    email = "alex@fldcr.com";
+-    github = "afldcr";
+-    githubId = 335271;
+-    name = "James Alexander Feldman-Crough";
+-  };
+   afontain = {
+     email = "afontain@posteo.net";
+     github = "necessarily-equal";
+diff --git a/pkgs/by-name/po/polybar/package.nix b/pkgs/by-name/po/polybar/package.nix
+index 1890481c389c..6dbc1090a714 100644
+--- a/pkgs/by-name/po/polybar/package.nix
++++ b/pkgs/by-name/po/polybar/package.nix
+@@ -132,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
+-      afldcr
+       moni
+     ];
+     mainProgram = "polybar";
