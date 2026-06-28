@@ -1,13 +1,13 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.12.0 -> 2.13.0
-Date: Sun, 28 Jun 2026 13:18:50 +0000
-Message-ID: <536257.c4826221548@nixpkgs.nixlore.dev>
-In-Reply-To: <536257@nixpkgs.nixlore.dev>
-References: <536257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.6 -> 1.5.8
+Date: Sun, 28 Jun 2026 13:23:17 +0000
+Message-ID: <536246.c4826231849@nixpkgs.nixlore.dev>
+In-Reply-To: <536246@nixpkgs.nixlore.dev>
+References: <536246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536257#issuecomment-4826221548
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536246#issuecomment-4826231849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 536257`
-Commit: `baa2cc5c61896ac96c85e8a44bdd209aaeaac036`
+Command: `nixpkgs-review pr 536246`
+Commit: `4fab42124c1459530d8283138ce5bf94d856d674`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- teams-for-linux
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python314Packages.oelint-data
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python314Packages.oelint-data
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- bitbake-language-server
+- oelint-adv
+- python313Packages.oelint-data
+- python314Packages.oelint-data
