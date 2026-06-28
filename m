@@ -1,56 +1,65 @@
-From: "damidoug" <damidoug@users.noreply.github.com>
+From: "damidoug" <contact@damidoug.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zed-editor: add nix-shell update script using nix-update
-Date: Sun, 28 Jun 2026 13:51:59 +0000
-Message-ID: <536312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zed-editor: add nix-shell update script using nix-update
+Date: Sun, 28 Jun 2026 13:52:00 +0000
+Message-ID: <536312.patch.64536b58a83d@nixpkgs.nixlore.dev>
+In-Reply-To: <536312@nixpkgs.nixlore.dev>
+References: <536312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536312/commits/64536b58a83dfd5067feec698354b51755fa5e9b
 X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces the nix-update-script derivation with an explicit update.sh using the standard #!/usr/bin/env nix-shell shebang recognised by the nixpkgs-update bot. Functionally identical — still calls nix-update with the same version-regex and
---use-github-releases flags — but the nix-shell format is more reliably picked up by automation.
-
-Tested: ran the script locally, correctly updated 1.7.2 → 1.8.2 including
-cargoHash.
-
-Tested: ran the script locally, correctly updated 1.7.2 → 1.8.2 including
-cargoHash.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536312
-base-commit: cb0e8bd5d3c00062a01ef24557152632a19596ce
+ pkgs/by-name/ze/zed-editor/package.nix | 13 +------------
+ pkgs/by-name/ze/zed-editor/update.sh   |  8 ++++++++
+ 2 files changed, 9 insertions(+), 12 deletions(-)
+ create mode 100755 pkgs/by-name/ze/zed-editor/update.sh
+
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 2eb7ee0ea3b2..c6ec884b5b12 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -19,7 +19,6 @@
+   stdenv,
+   vulkan-loader,
+   envsubst,
+-  nix-update-script,
+   cargo-about,
+   versionCheckHook,
+   buildFHSEnv,
+@@ -292,17 +291,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doInstallCheck = true;
+ 
+   passthru = {
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--version-regex"
+-        "^v(?!.*(?:-pre|0\\.999999\\.0|0\\.9999-temporary)$)(.+)$"
+-
+-        # use github releases instead of git tags
+-        # zed sometimes moves git tags, making them unreliable
+-        # see: https://github.com/NixOS/nixpkgs/pull/439893#issuecomment-3250497178
+-        "--use-github-releases"
+-      ];
+-    };
++    updateScript = ./update.sh;
+     fhs = fhs { zed-editor = finalAttrs.finalPackage; };
+     fhsWithPackages =
+       f:
+diff --git a/pkgs/by-name/ze/zed-editor/update.sh b/pkgs/by-name/ze/zed-editor/update.sh
+new file mode 100755
+index 000000000000..b38bbc34d305
+--- /dev/null
++++ b/pkgs/by-name/ze/zed-editor/update.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash nix-update
++
++set -euo pipefail
++
++exec nix-update zed-editor \
++  --version-regex '^v(?!.*(?:-pre|0\.999999\.0|0\.9999-temporary)$)(.+)$' \
++  --use-github-releases
