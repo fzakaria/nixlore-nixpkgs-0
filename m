@@ -1,12 +1,12 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blender: respect cudaCapabilities
-Date: Sun, 28 Jun 2026 17:15:02 +0000
-Message-ID: <535873.rc3488251126@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 17:16:34 +0000
+Message-ID: <535873.rc3488253200@nixpkgs.nixlore.dev>
 In-Reply-To: <535873.rc3487032059@nixpkgs.nixlore.dev>
 References: <535873@nixpkgs.nixlore.dev> <535873.rc3487032059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535873#discussion_r3488251126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535873#discussion_r3488253200
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >      (lib.cmakeBool "WITH_CYCLES_CUDA_BINARIES" true)
 > +    (lib.cmakeFeature "CYCLES_CUDA_BINARIES_ARCH" (lib.concatStringsSep ";" cudaArches))
 
-Agreed (and to clarify, this is accessed here as `cudaPackages.flags.cmakeCudaArchitecturesString`).
+However attempting to compile with this fails build with:
 
-I’m also skeptical that we need `cudaArches` as a fn param on the drv, as I would expect most folks would set the arches in global config.
+> nvcc fatal   : Unsupported gpu architecture '75'
