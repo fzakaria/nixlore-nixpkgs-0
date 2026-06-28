@@ -1,62 +1,67 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] backgroundremover: 0.3.4 -> 0.4.4
-Date: Sun, 28 Jun 2026 14:20:32 +0000
-Message-ID: <536318.patch.2c17860543b6@nixpkgs.nixlore.dev>
-In-Reply-To: <536318@nixpkgs.nixlore.dev>
-References: <536318@nixpkgs.nixlore.dev>
+Subject: Build failure: codex
+Date: Sun, 28 Jun 2026 14:22:53 +0000
+Message-ID: <536319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536318/commits/2c17860543b622696bafc6c73ed2d049048e4ddd
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536319
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nadermx/backgroundremover/releases/tag/v0.4.4
+### Nixpkgs version
 
-Add flask and pillow-heif to match upstream requirements.txt so
-pythonRuntimeDepsCheckHook succeeds (nixpkgs-update 2026-06-28 failure).
+- Unstable (26.11)
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
-Assisted-by: Grok Build / Grok 4.3 (xAI)
+### Steps to reproduce
+
+I don't think it's reproducible locally as this seems to be a Hydra issue.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/333451674
+
+### Relevant log output
+
+```console
+Failed: error: path '/nix/store/4w7fshi3jlwjxsij52q4yyl4sfxvfl92-ripgrep-15.1.0' is not valid
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+N/A
+
+### Notify maintainers
+
+@delafthi @jeafleohj @malob
+
 ---
- pkgs/by-name/ba/backgroundremover/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/backgroundremover/package.nix b/pkgs/by-name/ba/backgroundremover/package.nix
-index b46784154509..a43c97fcd594 100644
---- a/pkgs/by-name/ba/backgroundremover/package.nix
-+++ b/pkgs/by-name/ba/backgroundremover/package.nix
-@@ -12,7 +12,7 @@ let
-   p = python3.pkgs;
-   self = p.buildPythonApplication rec {
-     pname = "backgroundremover";
--    version = "0.3.4";
-+    version = "0.4.4";
-     pyproject = true;
- 
-     build-system = [
-@@ -23,7 +23,7 @@ let
-       owner = "nadermx";
-       repo = "backgroundremover";
-       tag = "v${version}";
--      hash = "sha256-7C31wlokX3M4csZ4ZbOqxowQvh8DMQJJcENKgQWNTa8=";
-+      hash = "sha256-S6irFkNw+5HHr3ziMRxaeg3QoXWe1qqf10CGTTHKpb4=";
-     };
- 
-     models = runCommand "background-remover-models" { } ''
-@@ -51,12 +51,14 @@ let
-       p.ffmpeg-python
-       p.filelock
-       p.filetype
-+      p.flask
-       p.hsh
-       p.idna
-       p.more-itertools
-       p.moviepy
-       p.numpy
-       p.pillow
-+      p.pillow-heif
-       p.pymatting
-       p.pysocks
-       p.requests
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536319
