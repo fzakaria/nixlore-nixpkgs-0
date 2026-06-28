@@ -1,37 +1,41 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] signal-desktop: fix darwin build
-Date: Sun, 28 Jun 2026 11:58:54 +0000
-Message-ID: <536273.patch.38c93258e37a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] signal-desktop: pnpm_10_29_2 -> pnpm_10
+Date: Sun, 28 Jun 2026 11:58:55 +0000
+Message-ID: <536273.patch.b2af5f2df701@nixpkgs.nixlore.dev>
 In-Reply-To: <536273@nixpkgs.nixlore.dev>
 References: <536273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536273/commits/38c93258e37ae65555f13375025f61d5c07b3bfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536273/commits/b2af5f2df701943a7f265aac4c0cff5235bddd37
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7bd21b94071b4a48e76c6b6fb0fca33bc09de3fd)
+(cherry picked from commit 0c3200c80e1c7604af593a82d6d9a9272f071024)
 ---
- pkgs/by-name/si/signal-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/si/signal-desktop/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 4a2b38b0be51..bb9fa6b38835 100644
+index bb9fa6b38835..003cf64b05bf 100644
 --- a/pkgs/by-name/si/signal-desktop/package.nix
 +++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -1,4 +1,5 @@
- {
-+  actool,
+@@ -3,7 +3,7 @@
    stdenv,
    lib,
    nodejs_24,
-@@ -93,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  pnpm_10_29_2,
++  pnpm_10,
+   node-gyp,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+@@ -32,7 +32,7 @@ assert lib.warnIf (commandLineArgs != "")
+   true;
+ let
+   nodejs = nodejs_24;
+-  pnpm = pnpm_10_29_2;
++  pnpm = pnpm_10;
+   electron = electron_42;
  
-   strictDeps = true;
-   nativeBuildInputs = [
-+    actool
-     node-gyp
-     nodejs
-     pnpmConfigHook
+   libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
