@@ -1,15 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.37.2 -> 1.40.8
-Date: Sun, 28 Jun 2026 00:39:20 +0000
-Message-ID: <513723.r4586654132@nixpkgs.nixlore.dev>
-In-Reply-To: <513723@nixpkgs.nixlore.dev>
-References: <513723@nixpkgs.nixlore.dev>
+Subject: Re: teamspeak6-client: Failed to load OpenH264
+Date: Sun, 28 Jun 2026 10:09:17 +0000
+Message-ID: <513719.c4825738679@nixpkgs.nixlore.dev>
+In-Reply-To: <513719@nixpkgs.nixlore.dev>
+References: <513719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513723#pullrequestreview-4586654132
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513719#issuecomment-4825738679
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong review, is there still interest in this PR and attempting to fix some of the regressions
+Thanks for the report and the second ping, I forgot about this when you opened it.
+
+This will be fixed by https://github.com/NixOS/nixpkgs/pull/536248.
