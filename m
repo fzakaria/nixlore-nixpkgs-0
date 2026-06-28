@@ -1,52 +1,44 @@
-From: "Emily" <vcs@emily.moe>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/49] Revert "stats: fix darwin build"
-Date: Sun, 28 Jun 2026 16:54:53 +0000
-Message-ID: <536365.patch.b5cd571e9226@nixpkgs.nixlore.dev>
-In-Reply-To: <536365@nixpkgs.nixlore.dev>
-References: <536365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
+Date: Sun, 28 Jun 2026 16:54:59 +0000
+Message-ID: <536304.c4826767743@nixpkgs.nixlore.dev>
+In-Reply-To: <536304@nixpkgs.nixlore.dev>
+References: <536304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/b5cd571e922633a37cbacd083308407b4d61d778
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536304#issuecomment-4826767743
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ld64 issue has been fixed.
+## :white_check_mark: `nixpkgs-review` result
 
-This reverts commit 490db099aa4330d875b6f6c0d02f57d3b7a29d98.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536304`
+Commit: [`30080ce0ec68de4949d1866ca7d367363ba7ed0b`](https://github.com/NixOS/nixpkgs/commit/30080ce0ec68de4949d1866ca7d367363ba7ed0b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/30080ce0ec68de4949d1866ca7d367363ba7ed0b..pull/536304/head))
+Merge: [`105da2e5d058cb7179c32aba2e324b2ebb9d76c0`](https://github.com/NixOS/nixpkgs/commit/105da2e5d058cb7179c32aba2e324b2ebb9d76c0)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/28324253565/attempts/1
+
 ---
- pkgs/by-name/st/stats/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 00ef020ed709..5168a4051808 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -3,8 +3,6 @@
-   swiftPackages,
-   fetchFromGitHub,
-   leveldb,
--  # TODO: Clean up on `staging`.
--  llvmPackages,
-   perl,
-   actool,
-   makeWrapper,
-@@ -90,8 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
-     actool
-     makeWrapper
-     rcodesign
--    # TODO: Clean up on `staging`.
--    llvmPackages.lld
-   ];
- 
-   buildInputs = [ leveldb ];
-@@ -130,8 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
-       # The Swift compiler in nixpkgs uses SDK 14 headers (which compile fine), but without
-       # this flag the linker records SDK 14 and macOS withholds it (Liquid Glass)
-       -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker 26.0
--      # TODO: Clean up on `staging`
--      -use-ld=lld
-     )
- 
-     buildFramework() {
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zed-editor
