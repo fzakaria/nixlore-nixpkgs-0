@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: require big-parallel system feature
-Date: Sun, 28 Jun 2026 04:24:05 +0000
-Message-ID: <536144.c4824770157@nixpkgs.nixlore.dev>
-In-Reply-To: <536144@nixpkgs.nixlore.dev>
-References: <536144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] github-mcp-server: 1.0.4 -> 1.1.2
+Date: Sun, 28 Jun 2026 05:39:45 +0000
+Message-ID: <536065.r4587097515@nixpkgs.nixlore.dev>
+In-Reply-To: <536065@nixpkgs.nixlore.dev>
+References: <536065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536144#issuecomment-4824770157
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536065#pullrequestreview-4587097515
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536195
+Please cherry-pick each commit (in particular the update to 1.0.5) separately.
