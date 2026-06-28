@@ -1,24 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] teleport_{17,18}: pnpm_10_29_2 -> pnpm_10
-Date: Sun, 28 Jun 2026 14:35:20 +0000
-Message-ID: <536323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teleport_{17,18}: pnpm_10_29_2 -> pnpm_10
+Date: Sun, 28 Jun 2026 14:35:21 +0000
+Message-ID: <536323.patch.bea80dafdbb3@nixpkgs.nixlore.dev>
+In-Reply-To: <536323@nixpkgs.nixlore.dev>
+References: <536323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536323/commits/bea80dafdbb3d113f41078d9255016f443083be9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536294.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ed3910e2c692c7c6a4ac2edca3f7a0b5238659b9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536323
-base-commit: 36b0e7ee7305a23959236492cb7e57189b53fdf1
+ pkgs/build-support/teleport/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/teleport/default.nix b/pkgs/build-support/teleport/default.nix
+index d696a6243627..8d51876e536a 100644
+--- a/pkgs/build-support/teleport/default.nix
++++ b/pkgs/build-support/teleport/default.nix
+@@ -10,7 +10,7 @@
+   nodejs,
+   openssl,
+   pkg-config,
+-  pnpm_10_29_2,
++  pnpm_10,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   rustc,
+@@ -81,7 +81,7 @@ let
+         pname
+         version
+         ;
+-      pnpm = pnpm_10_29_2;
++      pnpm = pnpm_10;
+       fetcherVersion = 3;
+       hash = pnpmHash;
+     };
+@@ -91,7 +91,7 @@ let
+       cargo
+       nodejs
+       pnpmConfigHook
+-      pnpm_10_29_2
++      pnpm_10
+       rustc
+       rustc.llvmPackages.lld
+       rustPlatform.cargoSetupHook
