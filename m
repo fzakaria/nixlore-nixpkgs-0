@@ -1,41 +1,30 @@
 From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] podman: 5.8.3 -> 5.8.4
-Date: Sun, 28 Jun 2026 17:01:22 +0000
-Message-ID: <536367.patch.a255d8215f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] podman: Limit the platform to linux
+Date: Sun, 28 Jun 2026 17:01:23 +0000
+Message-ID: <536367.patch.5973dc7bc50a@nixpkgs.nixlore.dev>
 In-Reply-To: <536367@nixpkgs.nixlore.dev>
 References: <536367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/a255d8215f993307a3301dcd43326680451349bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/5973dc7bc50a23d20afd187d5914eddff577b075
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-57231/GHSA-4hq8-gpf5-8p68 (#535959)
-
-(cherry picked from commit d7a368779abec248368e8c0129854b168ed1e68d)
+(cherry picked from commit ebd782baf852fa9223ad5aabd04e9071edd7c9fd)
 ---
- pkgs/by-name/po/podman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/podman/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-index 0b2ab61c9351..0f2c6f07607a 100644
+index 0f2c6f07607a..f8314ebeefcf 100644
 --- a/pkgs/by-name/po/podman/package.nix
 +++ b/pkgs/by-name/po/podman/package.nix
-@@ -42,13 +42,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "podman";
--  version = "5.8.3";
-+  version = "5.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MS5eaGTcCAtEvoQUhGlX8UfoOqNOv0VAoeFxfAvB3Zs=";
-+    hash = "sha256-zhEtMZVKiv1L72EMlwgz8sHpmvhejGp98oW63aPj+rQ=";
+@@ -204,5 +204,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.podman ];
+     mainProgram = "podman";
++    platforms = lib.platforms.linux;
    };
- 
-   patches = [
+ })
