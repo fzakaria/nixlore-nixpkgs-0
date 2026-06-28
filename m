@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pylette: 5.1.2 -> 5.3.0
-Date: Sun, 28 Jun 2026 13:58:59 +0000
-Message-ID: <536313.patch.346ce2376d78@nixpkgs.nixlore.dev>
-In-Reply-To: <536313@nixpkgs.nixlore.dev>
-References: <536313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stylelint-lsp: remove pnpm_9's knownVulnerabilities, refactor
+Date: Sun, 28 Jun 2026 14:02:10 +0000
+Message-ID: <536260.c4826327197@nixpkgs.nixlore.dev>
+In-Reply-To: <536260@nixpkgs.nixlore.dev>
+References: <536260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536313/commits/346ce2376d780edd3e8a9c6d3b40285cb85715bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260#issuecomment-4826327197
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylette/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pylette/default.nix b/pkgs/development/python-modules/pylette/default.nix
-index 6cf2063ea947..79568243021b 100644
---- a/pkgs/development/python-modules/pylette/default.nix
-+++ b/pkgs/development/python-modules/pylette/default.nix
-@@ -15,14 +15,14 @@
- }:
- buildPythonPackage rec {
-   pname = "pylette";
--  version = "5.1.2";
-+  version = "5.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "qTipTip";
-     repo = "Pylette";
-     tag = version;
--    hash = "sha256-5zQJrdXUr2J/si8YPNR/5FvhTOFZRMwXjpakt3vJWs0=";
-+    hash = "sha256-EpmMgbCVUJ86BlWq2LgPKLKjPsfwom7RhrlvqWq/rh8=";
-   };
- 
-   build-system = [
+Is it a good idea to use a 2 year old lock file? Who knows how many vulnerabilities are in those dependencies?
