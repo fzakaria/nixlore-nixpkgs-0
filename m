@@ -1,45 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oxitest: init at 1.0.0
-Date: Sun, 28 Jun 2026 20:43:24 +0000
-Message-ID: <536432.c4827338857@nixpkgs.nixlore.dev>
-In-Reply-To: <536432@nixpkgs.nixlore.dev>
-References: <536432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd-rs: skip more tests on darwin
+Date: Sun, 28 Jun 2026 20:43:39 +0000
+Message-ID: <536355.c4827339488@nixpkgs.nixlore.dev>
+In-Reply-To: <536355@nixpkgs.nixlore.dev>
+References: <536355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536432#issuecomment-4827338857
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536355#issuecomment-4827339488
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8edbb88`](https://github.com/Defelo/nixpkgs-review-gha/commit/8edbb886bee84e2771f1a6de42bcc059e058fdcb))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Command: `nixpkgs-review pr 536432`
-Commit: [`2ba4e79833325eaf61cdf2f4d1faf89857a2c1ac`](https://github.com/NixOS/nixpkgs/commit/2ba4e79833325eaf61cdf2f4d1faf89857a2c1ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2ba4e79833325eaf61cdf2f4d1faf89857a2c1ac..pull/536432/head))
-Merge: [`f9a799a297d7135006cb0d94aaecda494f35c443`](https://github.com/NixOS/nixpkgs/commit/f9a799a297d7135006cb0d94aaecda494f35c443)
+Command: `nixpkgs-review pr 536355`
+Commit: [`729aed726be7196ed697b5208c052b1e3e7e41ea`](https://github.com/NixOS/nixpkgs/commit/729aed726be7196ed697b5208c052b1e3e7e41ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/729aed726be7196ed697b5208c052b1e3e7e41ea..pull/536355/head))
+Merge: [`27259c58161cbff086e5db04f4a5412f92ab864c`](https://github.com/NixOS/nixpkgs/commit/27259c58161cbff086e5db04f4a5412f92ab864c)
 
-Triggered by @Br1ght0ne (12615679)
-Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/28335305912/attempts/1
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28334985711/attempts/1
 
 ---
 ### `x86_64-linux`
-:x: 2 packages failed to build:
 
-- python313Packages.oxitest
-- python314Packages.oxitest
+  :white_check_mark: 1 package built:
+
+- ntpd-rs
 
 ---
 ### `aarch64-linux`
-:x: 2 packages failed to build:
 
-- python313Packages.oxitest
-- python314Packages.oxitest
+  :white_check_mark: 1 package built:
+
+- ntpd-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
 
-- python313Packages.oxitest
-- python314Packages.oxitest
+  :white_check_mark: 1 package built:
+
+- ntpd-rs
