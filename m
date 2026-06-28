@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dpdk: 25.07 -> 26.03
-Date: Sun, 28 Jun 2026 22:17:08 +0000
-Message-ID: <534604.merged.1782685028@nixpkgs.nixlore.dev>
-In-Reply-To: <534604@nixpkgs.nixlore.dev>
-References: <534604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Sun, 28 Jun 2026 22:18:47 +0000
+Message-ID: <534657.c4827570476@nixpkgs.nixlore.dev>
+In-Reply-To: <534657@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4827570476
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29e617f710fb3dc5e2085955dddd1934e441e614.
+Nixpkgs review is always scrutinized into oblivion, whether it's written by human hands or not. I'm not sure what the issue is here, there is already LLM generated code in nixpkgs. This just adds claude specific files, which many people will find useful, myself included.
