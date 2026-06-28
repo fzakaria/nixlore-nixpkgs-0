@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sometreee" <sometreee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 24.1.5 -> 26.1.038
-Date: Sun, 28 Jun 2026 13:41:43 +0000
-Message-ID: <533558.c4826276028@nixpkgs.nixlore.dev>
-In-Reply-To: <533558@nixpkgs.nixlore.dev>
-References: <533558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxibooru: init at 0.9.0; nixos/oxibooru: init at 0.9.0
+Date: Sun, 28 Jun 2026 14:30:31 +0000
+Message-ID: <533760.rc3488030266@nixpkgs.nixlore.dev>
+In-Reply-To: <533760.patch.5b8cb83d56d4@nixpkgs.nixlore.dev>
+References: <533760@nixpkgs.nixlore.dev> <533760.patch.5b8cb83d56d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533558#issuecomment-4826276028
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533760#discussion_r3488030266
+X-GitHub-Login: sometreee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536309
+> diff --git a/nixos/modules/services/web-apps/oxibooru.md b/nixos/modules/services/web-apps/oxibooru.md
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +## Reverse proxy configuration {#module-services-oxibooru-reverse-proxy-configuration}
+> +
+> +The preferred method to run this service is behind a reverse proxy not to expose an open port. For example, here is a minimal Nginx configuration:
+> +
+> +```nix
+> +{
+> +  services.szurubooru = {
+
+is this supposed to still be szurubooru?
