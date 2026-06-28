@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: 2.20260207.0 -> 2.20260626.0
-Date: Sun, 28 Jun 2026 22:27:28 +0000
-Message-ID: <536359.r4588181032@nixpkgs.nixlore.dev>
-In-Reply-To: <536359@nixpkgs.nixlore.dev>
-References: <536359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gtree: 1.14.2 -> 1.14.5
+Date: Sun, 28 Jun 2026 22:27:32 +0000
+Message-ID: <536455.c4827591597@nixpkgs.nixlore.dev>
+In-Reply-To: <536455@nixpkgs.nixlore.dev>
+References: <536455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536359#pullrequestreview-4588181032
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536455#issuecomment-4827591597
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
