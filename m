@@ -1,32 +1,33 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "mehdi-sy-h" <mehdi-sy-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add Festival support with modules programs and service
-Date: Sun, 28 Jun 2026 13:00:52 +0000
-Message-ID: <536089.rc3487907322@nixpkgs.nixlore.dev>
-In-Reply-To: <536089.patch.a644352ec4db@nixpkgs.nixlore.dev>
-References: <536089@nixpkgs.nixlore.dev> <536089.patch.a644352ec4db@nixpkgs.nixlore.dev>
+Subject: Re: bluez: A2DP sink profile occasionally not registered for audio output
+Date: Sun, 28 Jun 2026 13:11:36 +0000
+Message-ID: <536153.c4826202708@nixpkgs.nixlore.dev>
+In-Reply-To: <536153@nixpkgs.nixlore.dev>
+References: <536153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536089#discussion_r3487907322
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536153#issuecomment-4826202708
+X-GitHub-Login: mehdi-sy-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/festival.nix b/nixos/modules/programs/festival.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +      speechdSupport = mkOption {
-> +        type = types.bool;
-> +        default = true;
-> +        description = ''
-> +          Enables support for interoperebilly on festivals side between festival and speech-dispathcer.
-> +          Note:
-> +           - Do not add to many voices to festival
-> +           - Festival still needs to be avaliable as a daemon (see {option}`sevices.festival`)
+Also, for anyone who needs a quick fix for their system, overriding just hardware.bluetooth.package with the patch works for me. Much smaller rebuild than using an overlay.
 
-```suggestion
-          Enables support for interoperability on Festival's side between Festival and speech-dispatcher.
-          Note:
-           - Do not add too many voices to Festival
-           - Festival still needs to be available as a daemon (see {option}`sevices.festival`)
+```nix
+hardware.bluetooth = {
+  # ...
+  package = pkgs.bluez.overrideAttrs (
+    finalAttrs: prevAttrs: {
+      patches = prevAttrs.patches ++ [
+        (pkgs.fetchpatch2 {
+          name = "fix-a2dp-sink-priority-regression";
+          url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=066a164a524e4983b850f5659b921cb42f84a0e0";
+          hash = "sha256-7n/1Dtoaz0Ll3JL6kDjJGAmu5t04vgYELNMeugHe0Vg=";
+        })
+      ];
+    }
+  );
+};
+
 ```
