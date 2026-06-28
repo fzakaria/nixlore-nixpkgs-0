@@ -1,30 +1,49 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] folo: 0.6.3 -> 1.10.0; add nix-update-script
-Date: Sun, 28 Jun 2026 18:13:27 +0000
-Message-ID: <442838.c4826967556@nixpkgs.nixlore.dev>
-In-Reply-To: <442838@nixpkgs.nixlore.dev>
-References: <442838@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 19:34:56 +0000
+Message-ID: <442838.rc3488425005@nixpkgs.nixlore.dev>
+In-Reply-To: <442838.patch.809e1fe00714@nixpkgs.nixlore.dev>
+References: <442838@nixpkgs.nixlore.dev> <442838.patch.809e1fe00714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#issuecomment-4826967556
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#discussion_r3488425005
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
+> @@ -109,24 +115,34 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "^desktop/v([0-9]+\\.[0-9]+\\.[0-9]+)$"
+> +    ];
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+The update script didn't work for me, I'm not sure why it doesn't include the desktop prefix. I used `nix-shell maintainers/scripts/update.nix --argstr package folo` and got this:
 
-Command: `nixpkgs-review pr 442838`
-Commit: [`0b1798feb1661073a49106872dd7e823ee50e31f`](https://github.com/NixOS/nixpkgs/commit/0b1798feb1661073a49106872dd7e823ee50e31f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0b1798feb1661073a49106872dd7e823ee50e31f..pull/442838/head))
-Merge: [`014abb4801194f69409020d74c8d691c844ba359`](https://github.com/NixOS/nixpkgs/commit/014abb4801194f69409020d74c8d691c844ba359)
-
-Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/28331239662/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- folo
+```console
+trying https://github.com/RSSNext/Folo/archive/refs/tags/v1.10.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0           00:01              0
+  0      0   0      0   0      0      0      0           00:15              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+curl: (22) The requested URL returned error: 404
+error: cannot download source from any mirror
+```
