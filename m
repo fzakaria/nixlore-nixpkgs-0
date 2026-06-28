@@ -1,80 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codebase-memory-mcp: build web ui
-Date: Sun, 28 Jun 2026 19:46:42 +0000
-Message-ID: <536423.patch.1a0fe662869e@nixpkgs.nixlore.dev>
-In-Reply-To: <536423@nixpkgs.nixlore.dev>
-References: <536423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] maintainers: remove f4814n
+Date: Sun, 28 Jun 2026 19:47:08 +0000
+Message-ID: <536424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536423/commits/1a0fe662869eb17d3438430b468b3d20dca6d200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536424
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not need gnumake in nativeBuildInputs as it is included in stdenv.
----
- .../co/codebase-memory-mcp/package.nix        | 35 ++++++++++++++++---
- 1 file changed, 30 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #533713.
 
-diff --git a/pkgs/by-name/co/codebase-memory-mcp/package.nix b/pkgs/by-name/co/codebase-memory-mcp/package.nix
-index 5ccfeb9d1b8a..e27c09b5cd86 100644
---- a/pkgs/by-name/co/codebase-memory-mcp/package.nix
-+++ b/pkgs/by-name/co/codebase-memory-mcp/package.nix
-@@ -1,8 +1,11 @@
- {
-   lib,
--  stdenv,
-+  bash,
-   fetchFromGitHub,
--  gnumake,
-+  fetchNpmDeps,
-+  nodejs,
-+  npmHooks,
-+  stdenv,
-   zlib,
- }:
- stdenv.mkDerivation (finalAttrs: {
-@@ -20,9 +23,31 @@ stdenv.mkDerivation (finalAttrs: {
-     ./remove-install-update.diff
-   ];
- 
--  nativeBuildInputs = [ gnumake ];
-+  postPatch = ''
-+    substituteInPlace Makefile.cbm \
-+      --replace-fail "npm ci &&" ""
-+
-+    substituteInPlace scripts/embed-frontend.sh \
-+      --replace-fail "/bin/bash" "${bash}/bin/bash"
-+  '';
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) src;
-+    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.npmRoot}";
-+    hash = "sha256-feoZNsZfrPgoLdjlnnh3w3vTxR6AwPdUkPubaR93TAk=";
-+  };
-+
-+  npmRoot = "graph-ui";
- 
--  buildInputs = [ zlib ];
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+  ];
-+
-+  buildInputs = [
-+    bash
-+    zlib
-+  ];
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -34,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # scripts/build.sh verifies CC via `file`, which fails on Nix's compiler wrapper.
-   # Call make directly — mirrors upstream flake.nix.
-   makeFlags = [
--    "cbm"
-+    "cbm-with-ui"
-     "CFLAGS_EXTRA='-DCBM_VERSION=\"${finalAttrs.version}\"'"
-   ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536424
+base-commit: eadca9ae6157b377e3e4ce681338a5e1fa4d0209
