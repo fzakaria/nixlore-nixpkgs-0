@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] orca-slicer: 2.3.2 -> 2.4.0
-Date: Sun, 28 Jun 2026 11:27:24 +0000
-Message-ID: <534163.merged.1782646044@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 11:28:14 +0000
+Message-ID: <534163.c4825945205@nixpkgs.nixlore.dev>
 In-Reply-To: <534163@nixpkgs.nixlore.dev>
 References: <534163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534163#issuecomment-4825945205
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7d0299aa14e2b2bd70ed2669d513b008217229.
+Successfully created backport PR for `release-26.05`:
+- #536263
