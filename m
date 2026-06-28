@@ -1,15 +1,61 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zammad: 7.1.0 -> 7.1.1
-Date: Sun, 28 Jun 2026 20:24:05 +0000
-Message-ID: <535814.merged.1782678245@nixpkgs.nixlore.dev>
-In-Reply-To: <535814@nixpkgs.nixlore.dev>
-References: <535814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffoscope: 321 -> 322
+Date: Sun, 28 Jun 2026 20:47:51 +0000
+Message-ID: <535774.c4827349376@nixpkgs.nixlore.dev>
+In-Reply-To: <535774@nixpkgs.nixlore.dev>
+References: <535774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535814
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535774#issuecomment-4827349376
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 38019a910fe178dfbfe9074fc0618cd8ec2f5781.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535774`
+Commit: `99f3b0d320df697890bc977705d24472211bfae5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 35 packages built:
+
+- diffoscope
+- diffoscopeMinimal
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
