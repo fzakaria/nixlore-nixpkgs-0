@@ -1,31 +1,24 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: fix download issue for new release
+Subject: [PATCH 0/1] [Backport staging-26.05] nodejs: call configure.py directly
 Date: Sun, 28 Jun 2026 08:03:02 +0000
-Message-ID: <536226.patch.75c4f9446e9c@nixpkgs.nixlore.dev>
-In-Reply-To: <536226@nixpkgs.nixlore.dev>
-References: <536226@nixpkgs.nixlore.dev>
+Message-ID: <536227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536226/commits/75c4f9446e9cdf5a96c8547c2eb6e986511917da
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536227
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchurl/mirrors.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `staging-26.05`, triggered by a label in #536002.
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 5d7ebc7cd87b..cf30c54fe8c3 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -54,6 +54,8 @@
- 
-   # GCC
-   gcc = [
-+    "https://gcc.gnu.org/pub/gcc/"
-+    "https://sourceware.org/pub/gcc/"
-     "https://mirror.koddos.net/gcc/"
-     "https://bigsearcher.com/mirrors/gcc/"
-     "ftp://ftp.nluug.nl/mirror/languages/gcc/"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536227
+base-commit: c4d17e336739c2a9863a6927185001f740a9f264
