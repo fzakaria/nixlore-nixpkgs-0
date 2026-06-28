@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/49] Revert "swiftPackages.swift{,NoSwiftDriver}: work around `ld64` hardening issue"
-Date: Sun, 28 Jun 2026 16:54:27 +0000
-Message-ID: <536365.patch.6d9191113982@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/49] Revert "gfxstream: work around `ld64` hardening issue"
+Date: Sun, 28 Jun 2026 16:54:28 +0000
+Message-ID: <536365.patch.ce07aaecd6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/6d9191113982f171b72743e34723143d2bce95e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/ce07aaecd6ae79098599699db471fcada6a7f12e
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit eb22b856d1d0d35f75ebf991f9163b8d1d314b13.
+This reverts commit ba224f14b0e34098f24c5e9fa2a3576d5632d1a3.
 ---
- .../development/compilers/swift/swiftpm/default.nix |  5 -----
- .../development/compilers/swift/wrapper/default.nix | 13 -------------
- 2 files changed, 18 deletions(-)
+ pkgs/by-name/gf/gfxstream/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
-index 2d5db28d68c7..9d8e414b72c9 100644
---- a/pkgs/development/compilers/swift/swiftpm/default.nix
-+++ b/pkgs/development/compilers/swift/swiftpm/default.nix
-@@ -135,11 +135,6 @@ let
-           # so we don't have to account for that scenario.
-           "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
-         ];
--
--        # TODO: Clean up on `staging`.
--        env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--          NIX_LDFLAGS = "-headerpad_max_install_names";
--        };
-       }
-     );
- 
-diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
-index 0bd4a818da6d..e446bec66868 100644
---- a/pkgs/development/compilers/swift/wrapper/default.nix
-+++ b/pkgs/development/compilers/swift/wrapper/default.nix
-@@ -5,10 +5,6 @@
-   useSwiftDriver ? true,
-   swift-driver,
-   clang,
--
+diff --git a/pkgs/by-name/gf/gfxstream/package.nix b/pkgs/by-name/gf/gfxstream/package.nix
+index 42f9ba41d58f..5ec352798319 100644
+--- a/pkgs/by-name/gf/gfxstream/package.nix
++++ b/pkgs/by-name/gf/gfxstream/package.nix
+@@ -13,8 +13,6 @@
+   vulkan-headers,
+   vulkan-loader,
+   libx11,
 -  # TODO: Clean up on `staging`.
 -  llvmPackages,
--  writeShellScriptBin,
  }:
  
- stdenv.mkDerivation (
-@@ -94,15 +90,6 @@ stdenv.mkDerivation (
-           cp "$input" "$out/nix-support/$(basename "$input")"
-         done
-       fi
--    ''
+ stdenv.mkDerivation (finalAttrs: {
+@@ -43,10 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     python3
+-  ]
+-  # TODO: Clean up on `staging`.
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    llvmPackages.lld
+   ];
+   buildInputs = [
+     aemu
+@@ -66,8 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "-framework QuartzCore"
+       "-needed-lvulkan"
+     ];
 -    # TODO: Clean up on `staging`.
--    + lib.optionalString stdenv.targetPlatform.isDarwin ''
--      printf "NIX_SWIFTFLAGS_COMPILE+=' -use-ld=lld -tools-directory %s'\n" \
--        ${writeShellScriptBin "ld" ''
--          exec ${lib.getExe' llvmPackages.lld "ld64.lld"} "$@"
--        ''}/bin \
--        >> $out/nix-support/setup-hook
--      printf '%s\n' ${lib.getBin llvmPackages.lld} >> $out/nix-support/propagated-build-inputs
-     '';
+-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
+   };
  
-     passthru = {
+   # dlopens libvulkan.
