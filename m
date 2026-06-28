@@ -1,22 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
-Date: Sun, 28 Jun 2026 20:25:09 +0000
-Message-ID: <536304.rc3488484882@nixpkgs.nixlore.dev>
-In-Reply-To: <536304.rc3488185168@nixpkgs.nixlore.dev>
-References: <536304@nixpkgs.nixlore.dev> <536304.rc3488185168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] deskflow: 1.25.0 -> 1.26.0
+Date: Sun, 28 Jun 2026 20:25:31 +0000
+Message-ID: <536433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536304#discussion_r3488484882
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -324,6 +324,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      changelog = "https://github.com/zed-industries/zed/releases/tag/v${finalAttrs.version}";
->      license = lib.licenses.gpl3Only;
->      maintainers = with lib.maintainers; [
-> +      damidoug
+Bot-based backport to `release-26.05`, triggered by a label in #503256.
 
-Please familiarize yourself with the contribution guidelines before adopting a frequently used package like zed-editor as maintainer, thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536433
+base-commit: 38019a910fe178dfbfe9074fc0618cd8ec2f5781
