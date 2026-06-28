@@ -1,19 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glib: fix build on Darwin
-Date: Sun, 28 Jun 2026 19:39:43 +0000
-Message-ID: <536363.r4588010669@nixpkgs.nixlore.dev>
-In-Reply-To: <536363@nixpkgs.nixlore.dev>
-References: <536363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] pdns-recursor: 5.4.1 -> 5.4.3
+Date: Sun, 28 Jun 2026 19:40:13 +0000
+Message-ID: <536417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536363#pullrequestreview-4588010669
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #536176.
 
-This workaround worked for me locally. LGTM.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536417
+base-commit: eadca9ae6157b377e3e4ce681338a5e1fa4d0209
