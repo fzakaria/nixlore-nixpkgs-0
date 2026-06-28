@@ -1,97 +1,62 @@
-From: "Martin Fischer" <martin@push-f.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printers: fix empty value handling in ensurePrinters
-Date: Sun, 28 Jun 2026 09:03:54 +0000
-Message-ID: <536237.patch.d0e302d6c7a0@nixpkgs.nixlore.dev>
-In-Reply-To: <536237@nixpkgs.nixlore.dev>
-References: <536237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_glitchtip_6.1.8_=E2=86=92_6.2?=
+Date: Sun, 28 Jun 2026 09:10:39 +0000
+Message-ID: <536238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536237/commits/d0e302d6c7a03b095b1c637dd6c1ed9c0a4b7ba7
-X-GitHub-Login: not-my-profile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536238
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-E.g. this configuration:
+### Nixpkgs version
 
-    hardware.printers.ensurePrinters = [
-      {
-        name = "test";
-        deviceUri = "ipp://somewhere";
-        location = "";
-        model = "everywhere";
-      }
-    ];
+- Unstable (26.11)
 
-Resulted in the following command being generated:
+### Package name
 
-    /nix/store/...-cups-2.4.19/bin/lpadmin -L -meverywhere -ptest -vipp://somewhere -E
+glitchtip
 
-Note the missing '' after -L which then caused /etc/cups/printers.conf to contain:
+### Upstream version
 
-    Info test
-    Location -meverywhere
-    DeviceURI ipp://somewhere
+6.2
 
-This bug was introduced in 1f4c50ab8116b151fb9a007b2dbf46decd7a1483 with the
-change from the (now deprecated) toGNUCommandLineShell to toCommandLineShellGNU.
+### Nixpkgs version
 
-Assisted-by: pi (OpenAI gpt-5.5)
+6.1.8
+
+### Changelog
+
+https://glitchtip.com/blog/2026-06-22-glitchtip-6-2-released
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@felbinger 
+@Defelo 
+
 ---
- nixos/modules/hardware/printers.nix | 12 +++++++++---
- nixos/tests/printing.nix            |  5 +++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-index f24ca2c358f4..ce63a9a98980 100644
---- a/nixos/modules/hardware/printers.nix
-+++ b/nixos/modules/hardware/printers.nix
-@@ -298,6 +298,14 @@ in
-           lpadmin =
-             args:
-             let
-+              toLpadminArgs =
-+                # Not using toCommandLineShellGNU since it omits empty strings for short options.
-+                lib.cli.toCommandLineShell (optionName: {
-+                  option = "-${optionName}";
-+                  sep = null;
-+                  explicitBool = false;
-+                });
-+
-               # -d, -p and -x are subcommands that must be specified at the start.
-               argsDpx = lib.intersectAttrs {
-                 d = true;
-@@ -310,9 +318,7 @@ in
-                 "x"
-               ];
-             in
--            "lpadmin ${lib.cli.toCommandLineShellGNU { } argsDpx} ${
--              lib.cli.toCommandLineShellGNU { } argsWoDpx
--            }";
-+            "lpadmin ${toLpadminArgs argsDpx} ${toLpadminArgs argsWoDpx}";
- 
-         in
-         ''
-diff --git a/nixos/tests/printing.nix b/nixos/tests/printing.nix
-index 1a66bc179773..b03982434fb1 100644
---- a/nixos/tests/printing.nix
-+++ b/nixos/tests/printing.nix
-@@ -55,6 +55,7 @@ in
-         {
-           name = "DeskjetRemote";
-           deviceUri = "ipp://server/printers/DeskjetLocal";
-+          location = "";
-           model = "drv:///sample.drv/deskjet.ppd";
-         }
-         {
-@@ -95,6 +96,10 @@ in
- 
-     client.wait_until_succeeds("journalctl -u cups.service --grep 'CUPS provisioning complete'")
- 
-+    with subtest("Empty printer options are handled correctly"):
-+        client.wait_for_file("/etc/cups/printers.conf")
-+        client.fail("grep -F 'Location -mdrv://' /etc/cups/printers.conf")
-+
-     with subtest("UNIX socket is used for connections"):
-         assert "/var/run/cups/cups.sock" in client.succeed("lpstat -H")
- 
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536238
