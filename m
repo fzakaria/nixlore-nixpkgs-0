@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/49] Revert "qtspeech: fix build on Darwin"
-Date: Sun, 28 Jun 2026 16:54:46 +0000
-Message-ID: <536365.patch.3bb4c65bd227@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/49] Revert "mactop: fix build on Darwin"
+Date: Sun, 28 Jun 2026 16:54:47 +0000
+Message-ID: <536365.patch.e25c85530fcc@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/3bb4c65bd227287564913eabf63dbe48a197691e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/e25c85530fccecf4ebbff23537a8c948615ed01c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 23c83f33eca0e330ce1304cc5d9fdfe8bad7b538.
+This reverts commit c0984aabedab91dd368f572dad3e7c6015abed3f.
 ---
- pkgs/development/libraries/qt-6/modules/qtspeech.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/by-name/ma/mactop/package.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtspeech.nix b/pkgs/development/libraries/qt-6/modules/qtspeech.nix
-index f87953f6fe81..4867bcaf7ee9 100644
---- a/pkgs/development/libraries/qt-6/modules/qtspeech.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtspeech.nix
+diff --git a/pkgs/by-name/ma/mactop/package.nix b/pkgs/by-name/ma/mactop/package.nix
+index 7b0a15ee20c7..e54d58aec534 100644
+--- a/pkgs/by-name/ma/mactop/package.nix
++++ b/pkgs/by-name/ma/mactop/package.nix
 @@ -2,7 +2,6 @@
-   qtModule,
    lib,
-   stdenv,
+   buildGoModule,
+   fetchFromGitHub,
 -  llvmPackages,
-   qtbase,
-   qtmultimedia,
-   pkg-config,
-@@ -13,10 +12,7 @@
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -22,14 +21,6 @@ buildGoModule rec {
  
- qtModule {
-   pname = "qtspeech";
--  nativeBuildInputs = [
--    pkg-config
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
-+  nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     flite
-     alsa-lib
-@@ -26,9 +22,4 @@ qtModule {
-     qtbase
-     qtmultimedia
-   ];
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+   proxyVendor = true;
+ 
+-  nativeBuildInputs = [ llvmPackages.lld ];
+-
+-  env = {
 -    # Work around ld64's libc++ hardening issue.
 -    # TODO: Remove once #536365 reaches this branch.
 -    NIX_CFLAGS_LINK = "-fuse-ld=lld";
 -  };
- }
+-
+   ldflags = [
+     "-s"
+     "-w"
