@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamtype: De-vendor libgit2
-Date: Sun, 28 Jun 2026 22:04:07 +0000
-Message-ID: <535671.r4588158200@nixpkgs.nixlore.dev>
-In-Reply-To: <535671@nixpkgs.nixlore.dev>
-References: <535671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.rust-rover: 2026.1.2 -> 2026.1.3
+Date: Sun, 28 Jun 2026 23:35:39 +0000
+Message-ID: <535709.c4827755281@nixpkgs.nixlore.dev>
+In-Reply-To: <535709@nixpkgs.nixlore.dev>
+References: <535709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535671#pullrequestreview-4588158200
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535709#issuecomment-4827755281
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@leona-ya the bot removed it from the queue for some reason?
