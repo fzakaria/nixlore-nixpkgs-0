@@ -1,43 +1,49 @@
-From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: call configure.py directly
-Date: Sun, 28 Jun 2026 08:03:03 +0000
-Message-ID: <536227.patch.75bf6c70e756@nixpkgs.nixlore.dev>
-In-Reply-To: <536227@nixpkgs.nixlore.dev>
-References: <536227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcc15: 15.2.0 -> 15.3.0
+Date: Sun, 28 Jun 2026 08:09:32 +0000
+Message-ID: <536228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536227/commits/75bf6c70e756a0e2e529cfb824797e6f026a50d8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536228
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nodejs.nix currently creates configureScript with writeScript. This produces an
-executable text file without a shebang, which configurePhase then runs as
-$configureScript.
+Changelog : https://gcc.gnu.org/bugzilla/buglist.cgi?bug_status=RESOLVED&resolution=FIXED&target_milestone=15.3
 
-The wrapper only invokes configure.py through Python, so call configure.py
-through python.interpreter directly instead. This avoids the shebang-less
-wrapper path and stops relying on python.executable being resolved through
-PATH.
+## Things done
 
-(cherry picked from commit b545bebf4294e5bf9b92b0419aa274b4a1ee71f4)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/web/nodejs/nodejs.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 13fc2416641a..d3fb30c505fa 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -348,9 +348,7 @@ let
- 
-       dontDisableStatic = true;
- 
--      configureScript = writeScript "nodejs-configure" ''
--        exec ${python.executable} configure.py "$@"
--      '';
-+      configureScript = "${python.interpreter} configure.py";
- 
-       # In order to support unsupported cross configurations, we copy some intermediate executables
-       # from a native build and replace all the build-system tools with a script which simply touches
+GitHub: https://github.com/NixOS/nixpkgs/pull/536228
+base-commit: 7ea4c90475d4a0133b0203a5e79faecb04d72206
