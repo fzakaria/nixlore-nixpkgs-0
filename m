@@ -1,38 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] invidious: fix update script
+Subject: [PATCH 1/1] src-cli: 7.3.0 -> 7.4.0
 Date: Sun, 28 Jun 2026 16:36:50 +0000
-Message-ID: <536359.patch.0b9cbdebbaad@nixpkgs.nixlore.dev>
-In-Reply-To: <536359@nixpkgs.nixlore.dev>
-References: <536359@nixpkgs.nixlore.dev>
+Message-ID: <536360.patch.db3762b770d0@nixpkgs.nixlore.dev>
+In-Reply-To: <536360@nixpkgs.nixlore.dev>
+References: <536360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536359/commits/0b9cbdebbaad1ebeda5710570e0b0cfd6a663161
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536360/commits/db3762b770d0b687eef15ac0726c1a0d6980b340
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/invidious/update.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sr/src-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/in/invidious/update.sh b/pkgs/by-name/in/invidious/update.sh
-index a23cc7de0cfe..a61a48286c7d 100755
---- a/pkgs/by-name/in/invidious/update.sh
-+++ b/pkgs/by-name/in/invidious/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl crystal crystal2nix jq git moreutils nix nix-prefetch pkg-config pcre gnugrep
-+#!nix-shell -i bash -p curl crystal crystal2nix jq git moreutils nix nurl pkg-config pcre gnugrep
- git_url='https://github.com/iv-org/invidious.git'
- git_branch='master'
- git_dir='/var/tmp/invidious.git'
-@@ -51,7 +51,7 @@ json_set '.invidious.date' "$date"
- json_set '.invidious.commit' "$commit"
- json_set '.invidious.version' "$new_version"
+diff --git a/pkgs/by-name/sr/src-cli/package.nix b/pkgs/by-name/sr/src-cli/package.nix
+index 8804e10fd66f..2c364c0921a2 100644
+--- a/pkgs/by-name/sr/src-cli/package.nix
++++ b/pkgs/by-name/sr/src-cli/package.nix
+@@ -9,16 +9,16 @@
  
--new_hash=$(nix-prefetch -I 'nixpkgs=../../../..' "$pkg")
-+new_hash=$(nurl --submodules --hash "$git_url" "$new_tag")
- json_set '.invidious.hash' "$new_hash"
+ buildGoModule rec {
+   pname = "src-cli";
+-  version = "7.3.0";
++  version = "7.4.0";
  
- # fetch video.js dependencies
+   src = fetchFromGitHub {
+     owner = "sourcegraph";
+     repo = "src-cli";
+     rev = version;
+-    hash = "sha256-xf6vG0qMqjjTguN0T+t45XnJksF1ZeclOBsis6siAI0=";
++    hash = "sha256-AJe/Xmc5HQ47voMBVjGLuxuugm5Y+yWDP9NwlzMg51s=";
+   };
+ 
+-  vendorHash = "sha256-5b3WDsPthoEhNDgNJ6YX3uS5kmQwGZoQFdDTXps2XyU=";
++  vendorHash = "sha256-cr5KUYuEDlahkz2DwTD2yw+Tl/QrTP2O6b1HzQqXnzE=";
+ 
+   subPackages = [
+     "cmd/src"
