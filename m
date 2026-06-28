@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kpbaks" <kpbaks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lispPackages: Update cl-gtk4 and add new systems
-Date: Sun, 28 Jun 2026 10:42:13 +0000
-Message-ID: <535571.merged.1782643333@nixpkgs.nixlore.dev>
-In-Reply-To: <535571@nixpkgs.nixlore.dev>
-References: <535571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffyml: init at 1.7.0
+Date: Sun, 28 Jun 2026 10:58:02 +0000
+Message-ID: <535583.r4587424545@nixpkgs.nixlore.dev>
+In-Reply-To: <535583@nixpkgs.nixlore.dev>
+References: <535583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535571
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535583#pullrequestreview-4587424545
+X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae02736a91b3ae5dd1b563da2ab0cd1a703d87e2.
+Changes requested.
+
+body
