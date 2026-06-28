@@ -1,49 +1,36 @@
-From: "mehdi-sy-h" <mehdi-sy-h@users.noreply.github.com>
+From: "Mehdi Hassan" <mehdi.h.business@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: fix a2dp sink priority regression
-Date: Sun, 28 Jun 2026 12:12:45 +0000
-Message-ID: <536278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: fix a2dp sink priority regression
+Date: Sun, 28 Jun 2026 12:12:46 +0000
+Message-ID: <536278.patch.c7983cb04707@nixpkgs.nixlore.dev>
+In-Reply-To: <536278@nixpkgs.nixlore.dev>
+References: <536278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536278/commits/c7983cb04707c48ecce55e3ea86f68f78b0cca08
 X-GitHub-Login: mehdi-sy-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/536153
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+bluez/bluez#1898
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536278
-base-commit: f2c880e5b1047e304da70ee933b74345cd498a91
+ pkgs/by-name/bl/bluez/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
+index 81ec00b045ca..91646deb2d99 100644
+--- a/pkgs/by-name/bl/bluez/package.nix
++++ b/pkgs/by-name/bl/bluez/package.nix
+@@ -49,6 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=e60d07255327db3fc4e3a28d7fcc792cd42c34d0";
+       hash = "sha256-1uw+5nTjh+t1/L++fRNIlQWblwDwTJifH0EvAn3dym8=";
+     })
++    # https://github.com/bluez/bluez/issues/1898
++    (fetchpatch2 {
++      name = "fix-a2dp-sink-priority-regression";
++      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git/patch/?id=066a164a524e4983b850f5659b921cb42f84a0e0";
++      hash = "sha256-7n/1Dtoaz0Ll3JL6kDjJGAmu5t04vgYELNMeugHe0Vg=";
++    })
+     ./lreadline.patch
+   ];
+ 
