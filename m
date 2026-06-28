@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Positrone311" <Positrone311@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh: Add optional support for gssapi
-Date: Sun, 28 Jun 2026 15:47:03 +0000
-Message-ID: <530010.merged.1782661623@nixpkgs.nixlore.dev>
-In-Reply-To: <530010@nixpkgs.nixlore.dev>
-References: <530010@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rpcs3
+Date: Sun, 28 Jun 2026 17:12:05 +0000
+Message-ID: <529700.c4826812589@nixpkgs.nixlore.dev>
+In-Reply-To: <529700@nixpkgs.nixlore.dev>
+References: <529700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530010
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529700#issuecomment-4826812589
+X-GitHub-Login: Positrone311
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 01eb57cba240c4820c66925ba3aa2f989cd63766.
+wanted to install this, same issue here
