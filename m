@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solaar: 1.1.19 -> 1.1.20
-Date: Sun, 28 Jun 2026 19:06:05 +0000
-Message-ID: <536409.patch.bec08ff32ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <536409@nixpkgs.nixlore.dev>
-References: <536409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-shear: 1.12.4 -> 1.13.1
+Date: Sun, 28 Jun 2026 19:06:22 +0000
+Message-ID: <536405.c4827101337@nixpkgs.nixlore.dev>
+In-Reply-To: <536405@nixpkgs.nixlore.dev>
+References: <536405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536409/commits/bec08ff32ea284caea70776e9f505056b7a2507b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536405#issuecomment-4827101337
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solaar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/so/solaar/package.nix b/pkgs/by-name/so/solaar/package.nix
-index ddef3ae472b0..ce1f36ac5eeb 100644
---- a/pkgs/by-name/so/solaar/package.nix
-+++ b/pkgs/by-name/so/solaar/package.nix
-@@ -18,14 +18,14 @@
- # instead of adding this to `services.udev.packages` on NixOS,
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "solaar";
--  version = "1.1.19";
-+  version = "1.1.20";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "pwr-Solaar";
-     repo = "Solaar";
-     tag = finalAttrs.version;
--    hash = "sha256-Z3rWGmFQmfJvsWiPgxQmfXMPHXAAiFneBaoSVIXnAV8=";
-+    hash = "sha256-h/uiy0TtMicKch2cdXHur5DkvQun2sAw2HpFI7Qstqg=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536405`
+Commit: [`009e6986c83cfa1f3b22f2bb3708d57e36d4c6ed`](https://github.com/NixOS/nixpkgs/commit/009e6986c83cfa1f3b22f2bb3708d57e36d4c6ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/009e6986c83cfa1f3b22f2bb3708d57e36d4c6ed..pull/536405/head))
+Merge: [`f411f3ab221fa3ec0241d2bc99789ad0762b5e1b`](https://github.com/NixOS/nixpkgs/commit/f411f3ab221fa3ec0241d2bc99789ad0762b5e1b)
+
+Triggered by @CathalMullan (37139470)
+Logs: https://github.com/CathalMullan/nixpkgs-review-gha/actions/runs/28332544371/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `x86_64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- cargo-shear
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- cargo-shear
