@@ -1,27 +1,15 @@
 From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fedistar: 1.13.0 -> 1.13.1
-Date: Sun, 28 Jun 2026 02:56:32 +0000
-Message-ID: <528231.c4824414021@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 02:56:51 +0000
+Message-ID: <528231.c4824415071@nixpkgs.nixlore.dev>
 In-Reply-To: <528231@nixpkgs.nixlore.dev>
 References: <528231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528231#issuecomment-4824414021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528231#issuecomment-4824415071
 X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 528231`
-Commit: `48524bb89dedeecd83ff9afb59894d10be997dac`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fedistar
+@NixOS/nixpkgs-merge-bot merge
