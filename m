@@ -1,44 +1,34 @@
-From: "klea" <klea@iwnp.org>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/podman: replace deprecated os.system in tls-ghostunnel
-Date: Sun, 28 Jun 2026 17:01:24 +0000
-Message-ID: <536367.patch.4ac95bb731f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] podman: enable on all Unix platforms
+Date: Sun, 28 Jun 2026 17:01:25 +0000
+Message-ID: <536367.patch.081b0ae6ff23@nixpkgs.nixlore.dev>
 In-Reply-To: <536367@nixpkgs.nixlore.dev>
 References: <536367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/4ac95bb731f3e9308d388314d4d655e5f7b86a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367/commits/081b0ae6ff23ba4033cd6c9392128c710c9201cd
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems the shell script ${gen-ca} doesn't have a prefix, and thus requires being
-run on a shell.
+According to https://podman.io/docs/installation it works at least on
+FreeBSD, Linux, and macOS.
 
-(cherry picked from commit bc237fdc0acd50181a8c1d7fff897e2675a0d997)
+(cherry picked from commit e288608304d1f6a42d84c4b821555130db046ef0)
 ---
- nixos/tests/podman/tls-ghostunnel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/podman/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/podman/tls-ghostunnel.nix b/nixos/tests/podman/tls-ghostunnel.nix
-index 1fcfd08f0efc..027683df4b25 100644
---- a/nixos/tests/podman/tls-ghostunnel.nix
-+++ b/nixos/tests/podman/tls-ghostunnel.nix
-@@ -83,7 +83,7 @@ import ../make-test-python.nix (
-     };
- 
-     testScript = ''
--      import os
-+      import subprocess
-       import shlex
- 
- 
-@@ -93,7 +93,7 @@ import ../make-test-python.nix (
- 
-       def cmd(command):
-         print(f"+{command}")
--        r = os.system(command)
-+        r = subprocess.run(command, shell=True).returncode
-         if r != 0:
-           raise Exception(f"Command {command} failed with exit code {r}")
- 
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index f8314ebeefcf..b660bb611ae8 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -204,6 +204,6 @@ buildGoModule (finalAttrs: {
+     license = lib.licenses.asl20;
+     teams = [ lib.teams.podman ];
+     mainProgram = "podman";
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })
