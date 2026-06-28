@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] trivy: 0.69.3 -> 0.71.2
-Date: Sun, 28 Jun 2026 12:21:41 +0000
-Message-ID: <530772.merged.1782649301@nixpkgs.nixlore.dev>
-In-Reply-To: <530772@nixpkgs.nixlore.dev>
-References: <530772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit-zfs: fix build by pinning nodejs to 22
+Date: Sun, 28 Jun 2026 15:34:01 +0000
+Message-ID: <530771.rc3488112041@nixpkgs.nixlore.dev>
+In-Reply-To: <530771.patch.df78d4903871@nixpkgs.nixlore.dev>
+References: <530771@nixpkgs.nixlore.dev> <530771.patch.df78d4903871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530772
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530771#discussion_r3488112041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 36b0e7ee7305a23959236492cb7e57189b53fdf1.
+> diff --git a/pkgs/by-name/co/cockpit-zfs/package.nix b/pkgs/by-name/co/cockpit-zfs/package.nix
+> @@ -132,6 +136,18 @@ stdenv.mkDerivation (finalAttrs: {
+>    buildPhase = ''
+>      runHook preBuild
+>  
+> +    # Fix tailwindcss require.cache bug (Node 22 + Vite 6 + Yarn PnP issue)
+
+From just reading this comment I do not have any idea what this is about. Can we link some issue with context or expand the comment?
