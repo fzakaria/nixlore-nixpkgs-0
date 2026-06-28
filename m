@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "airRnot1106" <airRnot1106@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.niquests: 3.19.1 -> 3.20.0
-Date: Sun, 28 Jun 2026 00:41:03 +0000
-Message-ID: <536147.merged.1782607263@nixpkgs.nixlore.dev>
-In-Reply-To: <536147@nixpkgs.nixlore.dev>
-References: <536147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghqr: 0.4.3 -> 0.5.0
+Date: Sun, 28 Jun 2026 00:42:19 +0000
+Message-ID: <536143.c4823436838@nixpkgs.nixlore.dev>
+In-Reply-To: <536143@nixpkgs.nixlore.dev>
+References: <536143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536147
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536143#issuecomment-4823436838
+X-GitHub-Login: airRnot1106
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdd995eaeebe55d99b068be3f66ef947abb39200.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536143`
+Commit: `c6522861dcf88ba98b71810bbce4797bc8f9bedf`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ghqr
