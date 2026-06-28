@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: respect cudaCapabilities
-Date: Sun, 28 Jun 2026 00:02:02 +0000
-Message-ID: <535873.r4586568169@nixpkgs.nixlore.dev>
-In-Reply-To: <535873@nixpkgs.nixlore.dev>
-References: <535873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 2.2.4 -> 2.3.1
+Date: Sun, 28 Jun 2026 00:18:18 +0000
+Message-ID: <536048.merged.1782605898@nixpkgs.nixlore.dev>
+In-Reply-To: <536048@nixpkgs.nixlore.dev>
+References: <536048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535873#pullrequestreview-4586568169
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536048
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Merged into master as 985b6b7b2f4d6681e079151857b959fa49f1ac2f.
