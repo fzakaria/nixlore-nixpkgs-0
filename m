@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oathkeeper: run upstream test suite
-Date: Sat, 27 Jun 2026 19:04:28 +0000
-Message-ID: <502030.c4820456836@nixpkgs.nixlore.dev>
-In-Reply-To: <502030@nixpkgs.nixlore.dev>
-References: <502030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ory-hydra: run upstream test suite
+Date: Sun, 28 Jun 2026 16:19:14 +0000
+Message-ID: <502029.rc3488171305@nixpkgs.nixlore.dev>
+In-Reply-To: <502029.patch.4e1d75500f5e@nixpkgs.nixlore.dev>
+References: <502029@nixpkgs.nixlore.dev> <502029.patch.4e1d75500f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502030#issuecomment-4820456836
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502029#discussion_r3488171305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/or/ory-hydra/package.nix b/pkgs/by-name/or/ory-hydra/package.nix
+> @@ -25,23 +28,55 @@ buildGoModule (finalAttrs: {
+> [...]
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  # tests use dynamic port assignment via port `0`
+> +  __darwinAllowLocalNetworking = true;
+> +
+> +  preCheck = ''
+> +    export version="${finalAttrs.src.tag}"
+> +    export GOFLAGS=''${GOFLAGS//-trimpath/}
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7142
+Please set allowGoReference = true; instead
