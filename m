@@ -1,27 +1,21 @@
-From: "sometreee" <sometreee@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxibooru: init at 0.9.0; nixos/oxibooru: init at 0.9.0
-Date: Sun, 28 Jun 2026 14:30:31 +0000
-Message-ID: <533760.rc3488030266@nixpkgs.nixlore.dev>
-In-Reply-To: <533760.patch.5b8cb83d56d4@nixpkgs.nixlore.dev>
-References: <533760@nixpkgs.nixlore.dev> <533760.patch.5b8cb83d56d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bottom: 0.12.3 -> 0.13.0
+Date: Sun, 28 Jun 2026 15:11:00 +0000
+Message-ID: <533634.r4587714756@nixpkgs.nixlore.dev>
+In-Reply-To: <533634@nixpkgs.nixlore.dev>
+References: <533634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533760#discussion_r3488030266
-X-GitHub-Login: sometreee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533634#pullrequestreview-4587714756
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/oxibooru.md b/nixos/modules/services/web-apps/oxibooru.md
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +## Reverse proxy configuration {#module-services-oxibooru-reverse-proxy-configuration}
-> +
-> +The preferred method to run this service is behind a reverse proxy not to expose an open port. For example, here is a minimal Nginx configuration:
-> +
-> +```nix
-> +{
-> +  services.szurubooru = {
+Approved.
 
-is this supposed to still be szurubooru?
+Some configuration options got renamed that only emit a warning, it's safe to backport.
+
+I tested the binary.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
