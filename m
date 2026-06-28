@@ -1,15 +1,22 @@
 From: "damidoug" <damidoug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
-Date: Sun, 28 Jun 2026 20:28:33 +0000
-Message-ID: <536304.closed.1782678513@nixpkgs.nixlore.dev>
-In-Reply-To: <536304@nixpkgs.nixlore.dev>
-References: <536304@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 20:28:55 +0000
+Message-ID: <536304.rc3488489143@nixpkgs.nixlore.dev>
+In-Reply-To: <536304.rc3488185168@nixpkgs.nixlore.dev>
+References: <536304@nixpkgs.nixlore.dev> <536304.rc3488185168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536304#discussion_r3488489143
 X-GitHub-Login: damidoug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -324,6 +324,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      changelog = "https://github.com/zed-industries/zed/releases/tag/v${finalAttrs.version}";
+>      license = lib.licenses.gpl3Only;
+>      maintainers = with lib.maintainers; [
+> +      damidoug
+
+I don't have time for it, leave it. thanks
