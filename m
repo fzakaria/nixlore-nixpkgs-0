@@ -1,41 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.vcrpy: 8.1.1 -> 8.2.1
-Date: Sun, 28 Jun 2026 16:02:24 +0000
-Message-ID: <536350.patch.22931e085456@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.librosa: disable failing tests
+Date: Sun, 28 Jun 2026 16:02:25 +0000
+Message-ID: <536350.patch.43bfa3ff3b24@nixpkgs.nixlore.dev>
 In-Reply-To: <536350@nixpkgs.nixlore.dev>
 References: <536350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350/commits/22931e0854568241165ab93ec3fbdb04820ffeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350/commits/43bfa3ff3b249dc519578e322ffa7e8446cc9d1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kevin1024/vcrpy/releases/tag/v8.2.0
-https://github.com/kevin1024/vcrpy/releases/tag/v8.2.1
+The display tests compare images rendered and expect them to be within
+a certain tolerance. With matplotlib 3.11.0 this tolerance gets exceeded.
 ---
- pkgs/development/python-modules/vcrpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/librosa/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
-index 78e41447623a..5556125736ee 100644
---- a/pkgs/development/python-modules/vcrpy/default.nix
-+++ b/pkgs/development/python-modules/vcrpy/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
+index 33f4e1c5c56a..7b8a5cf6a795 100644
+--- a/pkgs/development/python-modules/librosa/default.nix
++++ b/pkgs/development/python-modules/librosa/default.nix
+@@ -143,6 +143,11 @@ buildPythonPackage (finalAttrs: {
+     "test_resample_stereo"
+   ];
  
- buildPythonPackage rec {
-   pname = "vcrpy";
--  version = "8.1.1";
-+  version = "8.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kevin1024";
-     repo = "vcrpy";
-     tag = "v${version}";
--    hash = "sha256-X6cOoj+XP0lVvf78FTb7FkNqrq5RfXtQlQ3lcOzr3D8=";
-+    hash = "sha256-PlpbBzAj9a4bAfORGozAAsbrzngJt2Pnnp3bI96wYfI=";
-   };
- 
-   build-system = [ setuptools ];
++  disabledTestPaths = [
++    # matplotlib 3.11 exceeds tolerances for image comparison
++    "tests/test_display.py"
++  ];
++
+   meta = {
+     description = "Python library for audio and music analysis";
+     homepage = "https://github.com/librosa/librosa";
