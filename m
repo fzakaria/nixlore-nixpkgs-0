@@ -1,53 +1,58 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] stylelint-lsp: use pnpmBuildHook
-Date: Sun, 28 Jun 2026 11:08:14 +0000
-Message-ID: <536260.patch.b3a0a0db677d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] stylelint-lsp: add smoke test
+Date: Sun, 28 Jun 2026 11:08:15 +0000
+Message-ID: <536260.patch.87590c743f89@nixpkgs.nixlore.dev>
 In-Reply-To: <536260@nixpkgs.nixlore.dev>
 References: <536260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260/commits/b3a0a0db677db15a74137a5ac6995c2c5ae6822c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260/commits/87590c743f8957bac55e7d23ab92d18d9af160ec
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This was taken from vtsls.
 ---
- pkgs/by-name/st/stylelint-lsp/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/by-name/st/stylelint-lsp/package.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/st/stylelint-lsp/package.nix b/pkgs/by-name/st/stylelint-lsp/package.nix
-index b78025195b8d..91f8f1144de2 100644
+index 91f8f1144de2..65b509e96387 100644
 --- a/pkgs/by-name/st/stylelint-lsp/package.nix
 +++ b/pkgs/by-name/st/stylelint-lsp/package.nix
-@@ -5,6 +5,7 @@
-   pnpm_9,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-+  pnpmBuildHook,
+@@ -8,6 +8,8 @@
+   pnpmBuildHook,
    stdenvNoCC,
    nix-update-script,
++  runCommand,
++  stylelint-lsp,
  }:
-@@ -25,6 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stylelint-lsp";
+@@ -57,7 +59,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   nativeBuildInputs = [
-     pnpmConfigHook
-+    pnpmBuildHook
-     pnpm_9
-   ];
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++
++    tests.smoke = runCommand "stylelint-lsp-smoke-test" { } ''
++      INIT_REQUEST='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"rootUri":"file:///tmp","workspaceFolders":[{"uri":"file:///tmp","name":"test"}],"capabilities":{}}}'
++      CONTENT_LENGTH=''${#INIT_REQUEST}
++
++      RESPONSE=$(
++        {
++          printf "Content-Length: %d\r\n\r\n%s" "$CONTENT_LENGTH" "$INIT_REQUEST"
++          sleep 1
++        } | timeout 3  ${lib.getExe stylelint-lsp} --stdio 2>&1 | head -c 1000
++      ) || true
++
++      echo "$RESPONSE" | grep -q '"capabilities"'
++      touch $out
++    '';
++  };
  
-@@ -35,14 +37,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-qzUvA00ujnIibQAONOPlp5BsXcwQb/gQvOPp83hMT5A=";
-   };
- 
--  buildPhase = ''
--    runHook preBuild
--
--    pnpm build
--
--    runHook postBuild
--  '';
--
-   preInstall = ''
-     # remove unnecessary files
-     CI=true pnpm --ignore-scripts prune --prod
+   meta = {
+     description = "Stylelint Language Server";
