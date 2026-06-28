@@ -1,50 +1,50 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] nickel: switch optional nix-experimental input to nix_2_31
-Date: Sun, 28 Jun 2026 17:21:14 +0000
-Message-ID: <536372.patch.e0da1020fd25@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] haskellPackages.nix-serve-ng: build against lix
+Date: Sun, 28 Jun 2026 17:21:15 +0000
+Message-ID: <536372.patch.dc05c0d446d4@nixpkgs.nixlore.dev>
 In-Reply-To: <536372@nixpkgs.nixlore.dev>
 References: <536372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536372/commits/e0da1020fd259aabcabdf1c0f1dc904190127119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536372/commits/dc05c0d446d4c9cc24de6d632b10293fbd98614d
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix-experimental feature compiles against the Nix 2.31 headers, but
-libnixmain now tries to create /nix/var/nix/profiles during
-initialisation, which the build sandbox rejects. Skip the affected
-integration test when enableNixImport is set.
-
-The default build (enableNixImport = false) is bit-identical.
+Upstream nix-serve-ng has switched to Lix as its supported Nix
+implementation, so follow upstream and build the Lix-backed variant
+by default. Add a release-notes entry since this changes pkgs.nix-serve-ng.
 ---
- pkgs/by-name/ni/nickel/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ doc/release-notes/rl-2611.section.md                   | 2 ++
+ pkgs/development/haskell-modules/configuration-nix.nix | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
-index becfec74d3fd..e0f52def68a3 100644
---- a/pkgs/by-name/ni/nickel/package.nix
-+++ b/pkgs/by-name/ni/nickel/package.nix
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ];
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index d7206ba99e2a..79a5a1c865de 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -25,6 +25,8 @@
  
-   buildInputs = lib.optionals enableNixImport [
--    nixVersions.nix_2_28
-+    nixVersions.nix_2_31
-     boost
-   ];
+ - `uhttpmock` providing 0.0 ABI was removed. `uhttpmock_1_0` providing 1.0 ABI was renamed to `uhttpmock` and `uhttpmock_1_0` was kept as an alias.
  
-@@ -70,6 +70,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--exclude=py-nickel"
-   ];
- 
-+  checkFlags = lib.optionals enableNixImport [
-+    # libnixmain from Nix >= 2.31 tries to create /nix/var/nix/profiles on
-+    # initialisation, which is rejected by the build sandbox.
-+    "--skip=stdin_format::evaluates_nix_from_stdin"
-+  ];
++- `nix-serve-ng` (and `haskellPackages.nix-serve-ng`) is now built against Lix instead of CppNix, following upstream which has switched to Lix as its supported Nix implementation.
 +
-   postInstall = ''
-     mkdir -p $nls/bin
-     mv $out/bin/nls $nls/bin/nls
+ - Linux kernel configuration has been moved out of the `linux-kernel` field of the platform structure into the kernel builders:
+   - `linux-kernel.name` has been removed.
+   - `linux-kernel.target` is available as the `target` parameter and passthru attribute on the kernel builders.
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 601a7048781a..a7a440c32513 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -529,7 +529,9 @@ builtins.intersectAttrs super {
+   # Add necessary reference to gtk3 package
+   gi-dbusmenugtk3 = addPkgconfigDepend pkgs.gtk3 super.gi-dbusmenugtk3;
+ 
+-  nix-serve-ng = lib.pipe (super.nix-serve-ng.override { nix = pkgs.nixVersions.nix_2_28; }) [
++  # Upstream has switched to Lix as its supported Nix implementation.
++  nix-serve-ng = lib.pipe (super.nix-serve-ng.override { nix = pkgs.lix; }) [
++    (enableCabalFlag "lix")
+     # nix-serve-ng isn't regularly released to Hackage
+     (overrideSrc {
+       src = pkgs.fetchFromGitHub {
