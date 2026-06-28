@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] podman: 5.8.3 -> 5.8.4
-Date: Sun, 28 Jun 2026 16:42:36 +0000
-Message-ID: <536067.c4826737926@nixpkgs.nixlore.dev>
-In-Reply-To: <536067@nixpkgs.nixlore.dev>
-References: <536067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-auditable: clean up rebuild avoidance
+Date: Sun, 28 Jun 2026 16:45:35 +0000
+Message-ID: <536134.closed.1782665135@nixpkgs.nixlore.dev>
+In-Reply-To: <536134@nixpkgs.nixlore.dev>
+References: <536134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536067#issuecomment-4826737926
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536134
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-536067-to-release-26.05 origin/release-26.05
-cd .worktree/backport-536067-to-release-26.05
-git switch --create backport-536067-to-release-26.05
-git cherry-pick -x d7a368779abec248368e8c0129854b168ed1e68d ebd782baf852fa9223ad5aabd04e9071edd7c9fd bc237fdc0acd50181a8c1d7fff897e2675a0d997
-```
+Closed without merging.
