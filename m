@@ -1,49 +1,49 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "Mukul Agarwal" <vcs@agarmu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] desktopToDarwinBundle: add fallback icon
-Date: Sun, 28 Jun 2026 00:37:59 +0000
-Message-ID: <536162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] desktopToDarwinBundle: add fallback icon lookup to share/icons/[name].[extension]
+Date: Sun, 28 Jun 2026 00:38:00 +0000
+Message-ID: <536162.patch.7649e91bc637@nixpkgs.nixlore.dev>
+In-Reply-To: <536162@nixpkgs.nixlore.dev>
+References: <536162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536162/commits/7649e91bc63737a967f400fc3127311d94d34cb9
 X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a fallback icon location to `desktopToDarwinBundle`, which aligns `desktopToDarwinBundle` with the changes made in #510472.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+this change makes desktopToDarwinBundle compatible with the changes made in #510472 and #510521
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536162
-base-commit: 426aab169683971ef3fa4c65d356a0de985d48bb
+ .../setup-hooks/desktop-to-darwin-bundle.sh            | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+index 6790754f740a..a54baced2f03 100644
+--- a/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
++++ b/pkgs/build-support/setup-hooks/desktop-to-darwin-bundle.sh
+@@ -136,11 +136,13 @@ convertIconTheme() {
+         local -r resultdir=$(mktemp -d)
+ 
+         local -ar candidateIcons=(
+-            "${sharePath}/icons/${theme}/"*"/${iconname}.png"
+-            "${sharePath}/icons/${theme}/"*"/${iconname}.xpm"
++            "${sharePath}/icons/${theme}/"*"/apps/${iconname}.png"
++            "${sharePath}/icons/${theme}/"*"/apps/${iconname}.xpm"
++            "${sharePath}/icons/${iconname}.png"
++            "${sharePath}/icons/${iconname}.xpm"
+         )
+ 
+-        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/${iconname}.svg"*)
++        local -a scalableIcon=("${sharePath}/icons/${theme}/scalable/apps/${iconname}.svg"*)
+         if [[ ${#scalableIcon[@]} = 0 ]]; then
+             scalableIcon=('-')
+         fi
+@@ -206,7 +208,7 @@ convertIconTheme() {
+         echo "$resultdir"
+     }
+ 
+-    iconsdir=$(getIcons "$sharePath" "apps/${iconName}" "$theme")
++    iconsdir=$(getIcons "$sharePath" "$iconName" "$theme")
+     if [[ -n "$(ls -A1 "$iconsdir")" ]]; then
+         icnsutil compose --toc "$out/${iconName}.icns" "$iconsdir/"*
+     else
