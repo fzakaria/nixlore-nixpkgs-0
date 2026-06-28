@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bento: 1.18.0 -> 1.18.1
-Date: Sun, 28 Jun 2026 19:36:31 +0000
-Message-ID: <536414.patch.0a8961d101a2@nixpkgs.nixlore.dev>
-In-Reply-To: <536414@nixpkgs.nixlore.dev>
-References: <536414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 149.0.7827.196 -> 149.0.7827.200
+Date: Sun, 28 Jun 2026 19:37:39 +0000
+Message-ID: <536251.merged.1782675459@nixpkgs.nixlore.dev>
+In-Reply-To: <536251@nixpkgs.nixlore.dev>
+References: <536251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536414/commits/0a8961d101a2f9d523c8ae81bce06d9321a0c585
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536251
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/bento/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/be/bento/package.nix b/pkgs/by-name/be/bento/package.nix
-index 40edff2db2fa..430416e810ea 100644
---- a/pkgs/by-name/be/bento/package.nix
-+++ b/pkgs/by-name/be/bento/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bento";
--  version = "1.18.0";
-+  version = "1.18.1";
- 
-   src = fetchFromGitHub {
-     owner = "warpstreamlabs";
-     repo = "bento";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-fCRy9iTK34nqEWnsl1amdxYaCgaVmvqaPDS6Z7MuFbk=";
-+    hash = "sha256-KIlCHOAHShOwrxO9F414PQ07+SzCWhpo8auhyjkuNZA=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-jJI2MGKqGkZjuyRcwUupajBq9Vf5a/Cf5V6A/pT4XDs=";
-+  vendorHash = "sha256-uzB98AiJKw9TCbKSdQDiztfw7nIT0mVt80JALAPp2Aw=";
- 
-   subPackages = [
-     "cmd/bento"
+Merged into master as 6c7ef072161fda663f91e2c93ba6e3f994c4bd60.
