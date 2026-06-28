@@ -1,15 +1,17 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gdm+gnome: settings global XDG_CONFIG_HOME breaks gnome-login
-Date: Sat, 27 Jun 2026 16:17:28 +0000
-Message-ID: <529995.c4819049892@nixpkgs.nixlore.dev>
-In-Reply-To: <529995@nixpkgs.nixlore.dev>
-References: <529995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh: Add optional support for gssapi
+Date: Sun, 28 Jun 2026 15:41:24 +0000
+Message-ID: <530010.r4587750196@nixpkgs.nixlore.dev>
+In-Reply-To: <530010@nixpkgs.nixlore.dev>
+References: <530010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529995#issuecomment-4819049892
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530010#pullrequestreview-4587750196
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah should've checked the upstream bug tracker, somehow I completely forgot to do that (and of course search engines are terrible at indexing these)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
