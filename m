@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtk: 0.42.4 -> 0.43.0
-Date: Sun, 28 Jun 2026 13:43:36 +0000
-Message-ID: <536299.r4587610911@nixpkgs.nixlore.dev>
-In-Reply-To: <536299@nixpkgs.nixlore.dev>
-References: <536299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] signal-desktop: 8.13.0 -> 8.15.0
+Date: Sun, 28 Jun 2026 13:43:45 +0000
+Message-ID: <536273.c4826280996@nixpkgs.nixlore.dev>
+In-Reply-To: <536273@nixpkgs.nixlore.dev>
+References: <536273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536299#pullrequestreview-4587610911
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536273#issuecomment-4826280996
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536273`
+Commit: `b2af5f2df701943a7f265aac4c0cff5235bddd37`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop
