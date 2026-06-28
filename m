@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wgpu-py: 0.31.0 -> 0.31.1
-Date: Sun, 28 Jun 2026 11:41:19 +0000
-Message-ID: <536268.patch.aa0c6476969c@nixpkgs.nixlore.dev>
-In-Reply-To: <536268@nixpkgs.nixlore.dev>
-References: <536268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreboot-toolchain: 26.03 -> 26.06
+Date: Sun, 28 Jun 2026 11:47:23 +0000
+Message-ID: <536269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536268/commits/aa0c6476969c99ae3bddf06ae6892cd355351d48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536269
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+What I did was run `pkgs/development/tools/misc/coreboot-toolchain/update.sh` and then remove the LLVM additions (see https://github.com/NixOS/nixpkgs/pull/521765).
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index 2592f6a765bb..dcbd98aaaffa 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -39,14 +39,14 @@
- }:
- buildPythonPackage (finalAttrs: {
-   pname = "wgpu-py";
--  version = "0.31.0";
-+  version = "0.31.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qy5tBlmA9mwEkk87WhIa5UxbXYNVFct6CrUWKm3Fy5s=";
-+    hash = "sha256-K3GOsAOJ5tGaX/e3Ze/GA0991pFluYuGC2OgTKL64zE=";
-   };
- 
-   postPatch =
+I was able to build Framework marigold platform with the new toolchain on the coreboot 26.06 tag.
+I built all the other toolchains but did not use them, only i386.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536269
+base-commit: ce7d0299aa14e2b2bd70ed2669d513b008217229
