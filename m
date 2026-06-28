@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] r2modman: rip out update banner component from build
-Date: Sun, 28 Jun 2026 15:11:44 +0000
-Message-ID: <536333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r2modman: rip out update banner component from build
+Date: Sun, 28 Jun 2026 15:11:45 +0000
+Message-ID: <536333.patch.a48d5816de64@nixpkgs.nixlore.dev>
+In-Reply-To: <536333@nixpkgs.nixlore.dev>
+References: <536333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536333/commits/a48d5816de643915978c47d573dc78a884bb86c4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #505459.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e99b9048117a335b51fe152cb709a44bfbe5d139)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536333
-base-commit: 408fad001f6236c3ecf0643f7a4ce13bf0e94c1c
+ pkgs/by-name/r2/r2modman/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
+index 5abe5d613f8e..cb9a46cc2057 100644
+--- a/pkgs/by-name/r2/r2modman/package.nix
++++ b/pkgs/by-name/r2/r2modman/package.nix
+@@ -56,6 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+   };
+ 
++  postPatch = ''
++    # Hide update banner
++    echo "<template></template>" > src/components/banner/ManagerUpdateBanner.vue
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
