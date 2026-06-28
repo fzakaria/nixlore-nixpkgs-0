@@ -1,94 +1,51 @@
-From: "Daniel Schaefer" <dhs@frame.work>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreboot-toolchain: 26.03 -> 26.06
-Date: Sun, 28 Jun 2026 11:47:24 +0000
-Message-ID: <536269.patch.e12059e66d88@nixpkgs.nixlore.dev>
-In-Reply-To: <536269@nixpkgs.nixlore.dev>
-References: <536269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-06-11 -> 1.0.0-alpha.1-unstable-2026-06-25
+Date: Sun, 28 Jun 2026 11:48:15 +0000
+Message-ID: <536178.c4825992890@nixpkgs.nixlore.dev>
+In-Reply-To: <536178@nixpkgs.nixlore.dev>
+References: <536178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536269/commits/e12059e66d886d3559b22af9a5bb8dbc94320bd3
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536178#issuecomment-4825992890
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Daniel Schaefer <dhs@frame.work>
----
- .../tools/misc/coreboot-toolchain/default.nix |  4 +--
- .../tools/misc/coreboot-toolchain/stable.nix  | 31 ++++++++++++-------
- 2 files changed, 21 insertions(+), 14 deletions(-)
+## `nixpkgs-review` result for [#536178](https://github.com/NixOS/nixpkgs/pull/536178)
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index 2279ff8e5d4f..64359f53bd22 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -26,12 +26,12 @@ let
- 
-       stdenvNoCC.mkDerivation (finalAttrs: {
-         pname = "coreboot-toolchain-${arch}";
--        version = "26.03";
-+        version = "26.06";
- 
-         src = fetchgit {
-           url = "https://review.coreboot.org/coreboot";
-           rev = finalAttrs.version;
--          hash = "sha256-9ollzu6vtU+uHibvV/B5N70ZVl701kuI/orWlFZLjIU=";
-+          hash = "sha256-MESai+UGo/Ref5t1VcgCrgQk+2ZeZW4Vh0xk3Z5v8ZE=";
-           fetchSubmodules = false;
-           leaveDotGit = true;
-           postFetch = ''
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-index 192c1e3fe3e0..008cf2d4e1ed 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-@@ -22,31 +22,38 @@
-     };
-   }
-   {
--    name = "gcc-14.2.0.tar.xz";
-+    name = "gcc-15.2.0.tar.xz";
-     archive = fetchurl {
--      sha256 = "1j9wdznsp772q15w1kl5ip0gf0bh8wkanq2sdj12b7mzkk39pcx7";
--      url = "mirror://gnu/gcc/gcc-14.2.0/gcc-14.2.0.tar.xz";
-+      sha256 = "0knj4ph6y7r7yhnp1v4339af7mki5nkh7ni9b948433bhabdk3s3";
-+      url = "mirror://gnu/gcc/gcc-15.2.0/gcc-15.2.0.tar.xz";
-     };
-   }
-   {
--    name = "binutils-2.45.tar.xz";
-+    name = "binutils-2.45.1.tar.xz";
-     archive = fetchurl {
--      sha256 = "1lpmpszs3lk9mcg7yn0m312745kbc8vlazn95h79i25ikizhw365";
--      url = "mirror://gnu/binutils/binutils-2.45.tar.xz";
-+      sha256 = "199sa5igipbvz2zg0j1zgvrybphgcznq2bcnjpngs64xzvk03qaz";
-+      url = "mirror://gnu/binutils/binutils-2.45.1.tar.xz";
-     };
-   }
-   {
--    name = "acpica-unix-20250807.tar.gz";
-+    name = "acpica-unix-20251212.tar.gz";
-     archive = fetchurl {
--      sha256 = "0cwfm7i5a2fqq35hznnal38pgxgmnkm0v2xkb82jm1yv9014rjpa";
--      url = "https://downloadmirror.intel.com/864114/acpica-unix-20250807.tar.gz";
-+      sha256 = "06azmpymppycmri6wf64pgf100k7gl2sxaddnl5xsm41bwj26r28";
-+      url = "https://github.com/acpica/acpica/releases/download/20251212/acpica-unix-20251212.tar.gz";
-     };
-   }
-   {
--    name = "nasm-2.16.03.tar.bz2";
-+    name = "cmake-4.0.3.tar.gz";
-     archive = fetchurl {
--      sha256 = "0mwynbnn7c4ay4rpcsyp99j49sa6j3p8gk5pigwssqfdkcaxxwxy";
--      url = "https://www.nasm.us/pub/nasm/releasebuilds/2.16.03/nasm-2.16.03.tar.bz2";
-+      sha256 = "1yrzkwkr2nxl8hcjkk333l9ycbw9prkg363k4km609kknyvkfdcd";
-+      url = "https://cmake.org/files/v4.0/cmake-4.0.3.tar.gz";
-+    };
-+  }
-+  {
-+    name = "nasm-3.01.tar.bz2";
-+    archive = fetchurl {
-+      sha256 = "1cf08p8ak15sksbzfyjxaiqggkjwc35f9yzjc9w29wzfn3riyyvs";
-+      url = "https://www.nasm.us/pub/nasm/releasebuilds/3.01/nasm-3.01.tar.bz2";
-     };
-   }
- ]
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 536178`
+Commit: [`a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e`](https://github.com/NixOS/nixpkgs/commit/a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a263c5bc1d103e5d34af98eee5a23c85e5eb3e5e..pull/536178/head))
+Merge: [`560620851ddb95ab9378d19b5bc9bd6bb354491a`](https://github.com/NixOS/nixpkgs/commit/560620851ddb95ab9378d19b5bc9bd6bb354491a)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28319094225
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dutctl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- dutctl
