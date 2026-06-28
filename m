@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/49] Revert "noti: fix build on Darwin"
-Date: Sun, 28 Jun 2026 16:54:49 +0000
-Message-ID: <536365.patch.cd3be32b01db@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/49] Revert "lima: fix build on Darwin by linking with lld"
+Date: Sun, 28 Jun 2026 16:54:50 +0000
+Message-ID: <536365.patch.1b1b7273ebba@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/cd3be32b01dbe24563d85040f3822315ef1bc230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/1b1b7273ebba49ee0d1c7364a0bdda7293cce22b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit f2722a7fade8fdda3a0ee2d682c9009f543d2b06.
+This reverts commit 5ce128c4d99036a72c5c4c2044a954ebcd8e0801.
 ---
- pkgs/by-name/no/noti/package.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ pkgs/by-name/li/lima/package.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
-index a51018ab362d..264e5e34fbfe 100644
---- a/pkgs/by-name/no/noti/package.nix
-+++ b/pkgs/by-name/no/noti/package.nix
-@@ -1,9 +1,7 @@
- {
-   lib,
--  stdenv,
-   buildGoModule,
-   fetchFromCodeberg,
+diff --git a/pkgs/by-name/li/lima/package.nix b/pkgs/by-name/li/lima/package.nix
+index 8d4d63925e30..c998ae4731b6 100644
+--- a/pkgs/by-name/li/lima/package.nix
++++ b/pkgs/by-name/li/lima/package.nix
+@@ -11,7 +11,6 @@
+   apple-sdk_15,
+   withAdditionalGuestAgents ? false,
+   lima-additional-guestagents,
 -  llvmPackages,
-   installShellFiles,
- }:
- 
-@@ -20,19 +18,10 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = null;
- 
--  nativeBuildInputs = [
--    installShellFiles
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
-+  nativeBuildInputs = [ installShellFiles ];
- 
-   subPackages = [ "cmd/noti" ];
- 
--  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    # Work around ld64's libc++ hardening issue.
--    # TODO: Remove once #536365 reaches this branch.
--    NIX_CFLAGS_LINK = "-fuse-ld=lld";
--  };
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
+   testers,
+@@ -36,16 +35,7 @@ buildGoModule (finalAttrs: {
+     # For checkPhase, and installPhase(required to build completion)
+     writableTmpDirAsHomeHook
+   ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.sigtool
+-    # TODO: Remove when NixOS/nixpkgs#536365 reaches master.
+-    llvmPackages.lld
+-  ];
 -
-   ldflags = [
-     "-s"
-     "-w"
+-  # TODO: Remove when NixOS/nixpkgs#536365 reaches master.
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_CFLAGS_LINK = "-fuse-ld=${lib.getExe' llvmPackages.lld "ld64.lld"}";
+-  };
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.sigtool ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+ 
