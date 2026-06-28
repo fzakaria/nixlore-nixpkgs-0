@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.servant-{auth-client,auth-docs,auth-server,swagger}: jailbreak
-Date: Sun, 28 Jun 2026 22:21:24 +0000
-Message-ID: <536456.c4827576708@nixpkgs.nixlore.dev>
-In-Reply-To: <536456@nixpkgs.nixlore.dev>
-References: <536456@nixpkgs.nixlore.dev>
+Subject: Re: wl-clipboard: fails to build on aarch64-darwin
+Date: Sun, 28 Jun 2026 22:23:01 +0000
+Message-ID: <536453.c4827580499@nixpkgs.nixlore.dev>
+In-Reply-To: <536453@nixpkgs.nixlore.dev>
+References: <536453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536456#issuecomment-4827576708
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536453#issuecomment-4827580499
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the hci stuff is due to https://github.com/biocad/servant-openapi3/issues/65 right now.
+> Is `wl-clipboard` supported on any platforms other than linux? I could be wrong, I thought wayland was only supported on `platforms.linux`.
+
+I could also be wrong, but I assume there is some level of support for FreeBSD. In fact, even Sway is supported there: https://github.com/NixOS/nixpkgs/pull/492582
