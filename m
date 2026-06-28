@@ -1,28 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hekazu" <hekazu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.mlflow: 3.12.0 -> 3.14.0
-Date: Sun, 28 Jun 2026 20:39:30 +0000
-Message-ID: <536132.c4827328648@nixpkgs.nixlore.dev>
-In-Reply-To: <536132@nixpkgs.nixlore.dev>
-References: <536132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archon-lite: add desktop entry
+Date: Sun, 28 Jun 2026 21:33:26 +0000
+Message-ID: <536137.r4588126697@nixpkgs.nixlore.dev>
+In-Reply-To: <536137@nixpkgs.nixlore.dev>
+References: <536137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536132#issuecomment-4827328648
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536137#pullrequestreview-4588126697
+X-GitHub-Login: hekazu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Confirming that current iteration lacks a desktop entry, and that this version will create one. Per my understanding of the code there are no unrelated entries in the `extraInstallCommands` so LGTM!
 
-Command: `nixpkgs-review pr 536132 --package python3Packages.mlflow --package python314Packages.mlflow`
-Commit: `ff40a6f952a0e9d20498bf71391d6fcece807586`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python314Packages.mlflow
-- python3Packages.mlflow
+Reviewed-by: hekazu <hekazu@users.noreply.github.com>
