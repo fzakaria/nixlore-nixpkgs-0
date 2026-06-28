@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] everforest-gtk-theme: patch out invalid property in gtk3 theme
-Date: Sun, 28 Jun 2026 13:49:48 +0000
-Message-ID: <531724.merged.1782654588@nixpkgs.nixlore.dev>
-In-Reply-To: <531724@nixpkgs.nixlore.dev>
-References: <531724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: add olefile deps to fix office2john.py
+Date: Sun, 28 Jun 2026 15:16:35 +0000
+Message-ID: <531939.merged.1782659795@nixpkgs.nixlore.dev>
+In-Reply-To: <531939@nixpkgs.nixlore.dev>
+References: <531939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531724
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531939
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb0e8bd5d3c00062a01ef24557152632a19596ce.
+Merged into master as ad6d6a8aeef696e65c023bb61d365472aa1e87cc.
