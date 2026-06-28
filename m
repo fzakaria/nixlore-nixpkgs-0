@@ -1,51 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 149.0.7827.196 -> 149.0.7827.200
-Date: Sun, 28 Jun 2026 10:16:37 +0000
-Message-ID: <536251.patch.422a255dd364@nixpkgs.nixlore.dev>
-In-Reply-To: <536251@nixpkgs.nixlore.dev>
-References: <536251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sampo: 0.18.0 -> 0.18.1
+Date: Sun, 28 Jun 2026 10:18:47 +0000
+Message-ID: <536216.c4825774449@nixpkgs.nixlore.dev>
+In-Reply-To: <536216@nixpkgs.nixlore.dev>
+References: <536216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536251/commits/422a255dd364ff481be7cc4ade5596afbdd088fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536216#issuecomment-4825774449
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-chrome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#536216](https://github.com/NixOS/nixpkgs/pull/536216)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index b9a1210b604f..a0b030218353 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -179,11 +179,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "149.0.7827.196";
-+    version = "149.0.7827.200";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-B4XIuL7q/kGRd/w2vPmfkvsvFtvHevhL5IfC5u14IuY=";
-+      hash = "sha256-HDCPrhH44nKTr6Fzm9SqAV/Vdmtyx1znIZXsPkGmEqg=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
-@@ -289,11 +289,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "149.0.7827.197";
-+    version = "149.0.7827.201";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/fs52wiq74uymls47lfo23m5l2q_149.0.7827.197/GoogleChrome-149.0.7827.197.dmg";
--      hash = "sha256-kXN4dPtx0MkTKO3VJnoyTqT8uS4JDXJ16DmojZ3zT+o=";
-+      url = "http://dl.google.com/release2/chrome/ph3mj7mqtvbfhr67ckmjvjj5a4_149.0.7827.201/GoogleChrome-149.0.7827.201.dmg";
-+      hash = "sha256-AI5oBE0uB2/YacF9LB4d6rXlAqEuZtlPYNQwLbs1K7E=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536216`
+Commit: [`1de497842773ba6d9665a7c2ef014ab01429f270`](https://github.com/NixOS/nixpkgs/commit/1de497842773ba6d9665a7c2ef014ab01429f270) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1de497842773ba6d9665a7c2ef014ab01429f270..pull/536216/head))
+Merge: [`ec45f55bfc33c4a653f475b03ad26f0ce618fa3b`](https://github.com/NixOS/nixpkgs/commit/ec45f55bfc33c4a653f475b03ad26f0ce618fa3b)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28318194255/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sampo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sampo
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sampo
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- sampo
