@@ -1,21 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bottom: 0.12.3 -> 0.13.0
-Date: Sun, 28 Jun 2026 15:11:00 +0000
-Message-ID: <533634.r4587714756@nixpkgs.nixlore.dev>
-In-Reply-To: <533634@nixpkgs.nixlore.dev>
-References: <533634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintaines: remove trepetti
+Date: Sun, 28 Jun 2026 15:13:59 +0000
+Message-ID: <533708.rc3488086784@nixpkgs.nixlore.dev>
+In-Reply-To: <533708.patch.d86f222ad02a@nixpkgs.nixlore.dev>
+References: <533708@nixpkgs.nixlore.dev> <533708.patch.d86f222ad02a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533634#pullrequestreview-4587714756
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533708#discussion_r3488086784
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/le/lemon-graph/package.nix b/pkgs/by-name/le/lemon-graph/package.nix
+> @@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://lemon.cs.elte.hu/trac/lemon";
+>      description = "Efficient library for combinatorial optimization tasks on graphs and networks";
+>      license = lib.licenses.boost;
+> -    maintainers = with lib.maintainers; [ trepetti ];
+> +    maintainers = [ ];
 
-Some configuration options got renamed that only emit a warning, it's safe to backport.
-
-I tested the binary.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+You can add me as a maintainer here.
