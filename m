@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.60.0 -> 2.61.0
-Date: Sun, 28 Jun 2026 07:30:39 +0000
-Message-ID: <536221.patch.21ae749caec2@nixpkgs.nixlore.dev>
-In-Reply-To: <536221@nixpkgs.nixlore.dev>
-References: <536221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.1.5 -> 1.1.6
+Date: Sun, 28 Jun 2026 07:35:57 +0000
+Message-ID: <536220.c4825264828@nixpkgs.nixlore.dev>
+In-Reply-To: <536220@nixpkgs.nixlore.dev>
+References: <536220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536221/commits/21ae749caec2b4e5edeab35fd8d74323f9daecbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536220#issuecomment-4825264828
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index a35072984522..2766a5417924 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.60.0";
-+  version = "2.61.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-TdeoFbgLXbLsBeMK8YUKimRyx+nJ4QMigY9YxicmPDA=";
-+    hash = "sha256-T/eHJeEosRRWPSxvDpBkeGEx8zwqFz/v2CflhjLqpO4=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-0byb0lsi9nU1qKksU6BeBB/JCXoHSaliLyErz6Z14QQ=";
-+  vendorHash = "sha256-rwCLPLJwVaykWimmuZ7wM2KLZqDE1YIhMbD7q86w0OE=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536220`
+Commit: [`ab0140932d51702f1074ce6952be07a9412dcb44`](https://github.com/NixOS/nixpkgs/commit/ab0140932d51702f1074ce6952be07a9412dcb44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab0140932d51702f1074ce6952be07a9412dcb44..pull/536220/head))
+Merge: [`624fc85443d41505b9515194f2d5585ddce3492e`](https://github.com/NixOS/nixpkgs/commit/624fc85443d41505b9515194f2d5585ddce3492e)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28315130607/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tombi
