@@ -1,92 +1,55 @@
-From: "magnostherobot" <magnostherobot@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vips: cannot include vips/vips.h in C project
-Date: Sun, 28 Jun 2026 15:55:09 +0000
-Message-ID: <536346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teleport_{17,18}: pnpm_10_29_2 -> pnpm_10
+Date: Sun, 28 Jun 2026 15:56:14 +0000
+Message-ID: <536323.c4826621813@nixpkgs.nixlore.dev>
+In-Reply-To: <536323@nixpkgs.nixlore.dev>
+References: <536323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536346
-X-GitHub-Login: magnostherobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536323#issuecomment-4826621813
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`620301f`](https://github.com/Defelo/nixpkgs-review-gha/commit/620301f0c7cab80fc75b3bd4ac8e05d5c8e1d561))
 
-### Describe the bug
+Command: `nixpkgs-review pr 536323`
+Commit: [`bea80dafdbb3d113f41078d9255016f443083be9`](https://github.com/NixOS/nixpkgs/commit/bea80dafdbb3d113f41078d9255016f443083be9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bea80dafdbb3d113f41078d9255016f443083be9..pull/536323/head))
+Merge: [`482a23150ece2308658940724ab255a1d5df090e`](https://github.com/NixOS/nixpkgs/commit/482a23150ece2308658940724ab255a1d5df090e)
 
-When attempting to compile a C project that includes `<vips/vips.h>`, compilation fails with a fatal error: `vips/vips.h` tries to include `<glib.h>`, which cannot be found.
-
-### Steps to reproduce
-
-1. Clone this repo I made to showcase the problem: https://github.com/magnostherobot/nixpkgs-vips-bug
-2. Enter the dev shell with `nix shell`
-3. Run `make main` to compile main.c
-
-The output I get is:
-```console
-gcc     main.c   -o main
-In file included from main.c:1:
-/nix/store/93rh4451ylcpadchfi6vsvckcrrkrm6n-vips-8.18.3-dev/include/vips/vips.h:83:10: fatal error: glib.h: No such file or directory
-   83 | #include <glib.h>
-      |          ^~~~~~~~
-compilation terminated.
-make: *** [<builtin>: main] Error 1
-```
-### Expected behaviour
-
-Project should compile, no errors reported.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-gcc     main.c   -o main
-In file included from main.c:1:
-/nix/store/93rh4451ylcpadchfi6vsvckcrrkrm6n-vips-8.18.3-dev/include/vips/vips.h:83:10: fatal error: glib.h: No such file or directory
-   83 | #include <glib.h>
-      |          ^~~~~~~~
-compilation terminated.
-make: *** [<builtin>: main] Error 1
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.93, NixOS, 25.11 (Xantusia), 25.11.20260615.d6df351`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.31.5`
- - nixpkgs: `/nix/store/v20zws3a93kdngwc3fgd9c8p3jvnar6j-source`
-
-### Notify maintainers
-
-@KoviRobi
-@anthonyroussel
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/28325618966/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 2 packages built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- teleport (teleport_18)
+- teleport_17
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/536346
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport_17
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport_17
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- teleport (teleport_18)
+- teleport_17
