@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/49] Revert "godot: fix build on darwin by linking with lld"
-Date: Sun, 28 Jun 2026 16:54:52 +0000
-Message-ID: <536365.patch.03741d43de97@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/49] Revert "stats: fix darwin build"
+Date: Sun, 28 Jun 2026 16:54:53 +0000
+Message-ID: <536365.patch.b5cd571e9226@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/03741d43de97bfa594fab5ca8e29ffebe3f4e3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/b5cd571e922633a37cbacd083308407b4d61d778
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 0a930dd847a2a0d3e25ea733537138fbd64687db.
+This reverts commit 490db099aa4330d875b6f6c0d02f57d3b7a29d98.
 ---
- pkgs/development/tools/godot/common.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/st/stats/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-index ac25ea3cfde6..1ff39286d4bf 100644
---- a/pkgs/development/tools/godot/common.nix
-+++ b/pkgs/development/tools/godot/common.nix
-@@ -38,7 +38,6 @@
-   libxkbcommon,
-   libxrandr,
-   libxrender,
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index 00ef020ed709..5168a4051808 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -3,8 +3,6 @@
+   swiftPackages,
+   fetchFromGitHub,
+   leveldb,
+-  # TODO: Clean up on `staging`.
 -  llvmPackages,
+   perl,
+   actool,
    makeWrapper,
-   mbedtls,
-   miniupnpc,
-@@ -399,8 +398,6 @@ let
-             "-I${lib.getDev harfbuzz-icu}/include/harfbuzz"
-             "-I${lib.getDev recastnavigation}/include/recastnavigation"
-           ];
--          # TODO: Remove when NixOS/nixpkgs#536365 reaches master.
--          NIX_CFLAGS_LINK = "--ld-path=${lib.getExe' llvmPackages.lld "ld64.lld"}";
-         };
+@@ -90,8 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
+     actool
+     makeWrapper
+     rcodesign
+-    # TODO: Clean up on `staging`.
+-    llvmPackages.lld
+   ];
  
-         preConfigure = lib.optionalString (editor && withMono) ''
-@@ -646,8 +643,6 @@ let
-         ++ lib.optionals stdenv.hostPlatform.isDarwin (
-           [
-             darwin.sigtool
--            # TODO: Remove when NixOS/nixpkgs#536365 reaches master.
--            llvmPackages.lld
-           ]
-           ++ lib.optionals (!editor) [
-             strip-nondeterminism
+   buildInputs = [ leveldb ];
+@@ -130,8 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # The Swift compiler in nixpkgs uses SDK 14 headers (which compile fine), but without
+       # this flag the linker records SDK 14 and macOS withholds it (Liquid Glass)
+       -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker 26.0
+-      # TODO: Clean up on `staging`
+-      -use-ld=lld
+     )
+ 
+     buildFramework() {
