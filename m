@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/49] Revert "ffmpeg: work around `ld64` hardening issue"
-Date: Sun, 28 Jun 2026 16:54:18 +0000
-Message-ID: <536365.patch.c336281d85a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/49] Revert "sdl3: work around `ld64` hardening issue"
+Date: Sun, 28 Jun 2026 16:54:19 +0000
+Message-ID: <536365.patch.a63bd182681f@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/c336281d85a8d0c956316f2927d0c88453941bbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/a63bd182681f6ad1c55763321884e5b01a2098e7
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,57 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 05e5a4e27941717c399a477ffa1d44ac9f412e15.
+This reverts commit 984fe3dd058506862bce440677cfaf2e1749e320.
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 24 ++++++-------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+ pkgs/by-name/sd/sdl3/package.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index d036b01bb5c9..96166235a309 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -366,9 +366,6 @@
-   libnpp,
-   # Testing
-   testers,
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index 691b8edf7a8f..9345096f3fa7 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -61,9 +61,6 @@
+   vulkanSupport ? true,
+   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
 -
 -  # TODO: Clean up on `staging`.
 -  llvmPackages,
  }:
  
- /*
-@@ -837,9 +834,7 @@ stdenv.mkDerivation (
-     ++ optionals stdenv.hostPlatform.isx86 [ nasm ]
-     # Texinfo version 7.1 introduced breaking changes, which older versions of ffmpeg do not handle.
-     ++ optionals (lib.versionAtLeast version "6") [ texinfo ]
--    ++ optionals withCudaNVCC [ cuda_nvcc ]
--    # TODO: Clean up on `staging`.
--    ++ optionals stdenv.hostPlatform.isDarwin [ llvmPackages.lld ];
-+    ++ optionals withCudaNVCC [ cuda_nvcc ];
+ assert lib.assertMsg (
+@@ -130,8 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     validatePkgConfig
+   ]
+-  ++ lib.optional waylandSupport wayland-scanner
+-  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
++  ++ lib.optional waylandSupport wayland-scanner;
  
-     buildInputs =
-       [ ]
-@@ -983,17 +978,12 @@ stdenv.mkDerivation (
+   buildInputs =
+     lib.optionals libusbSupport [
+@@ -211,10 +207,6 @@ stdenv.mkDerivation (finalAttrs: {
+       && !(stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAndroid)
+       && !(x11Support || waylandSupport)
+     ))
+-  ]
+-  # TODO: Clean up on `staging`
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    (lib.cmakeFeature "CMAKE_LINKER_TYPE" "LLD")
+   ];
  
-     buildFlags = [ "all" ] ++ optional buildQtFaststart "tools/qt-faststart"; # Build qt-faststart executable
- 
--    env =
--      lib.optionalAttrs stdenv.cc.isGNU {
--        NIX_CFLAGS_COMPILE = toString [
--          "-Wno-error=incompatible-pointer-types"
--          "-Wno-error=int-conversion"
--        ];
--      }
--      # TODO: Clean up on `staging`.
--      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--        NIX_CFLAGS_LINK = "-fuse-ld=lld";
--      };
-+    env = lib.optionalAttrs stdenv.cc.isGNU {
-+      NIX_CFLAGS_COMPILE = toString [
-+        "-Wno-error=incompatible-pointer-types"
-+        "-Wno-error=int-conversion"
-+      ];
-+    };
- 
-     # tests linking broken with shaderc after https://github.com/NixOS/nixpkgs/pull/477464/changes/5a47b12dfcd1b909ba35778a866394430054319a
-     doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform && !withShaderc;
+   doCheck = true;
