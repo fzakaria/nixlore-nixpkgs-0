@@ -1,42 +1,47 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] codebase-memory-mcp: use makeFlags and makefile
-Date: Sun, 28 Jun 2026 16:02:03 +0000
-Message-ID: <536349.patch.bee17a8c3098@nixpkgs.nixlore.dev>
-In-Reply-To: <536349@nixpkgs.nixlore.dev>
-References: <536349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [staging-next] python3Packages: various fixes
+Date: Sun, 28 Jun 2026 16:02:17 +0000
+Message-ID: <536350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536349/commits/bee17a8c30986ada0d3640875f730106ef900f1f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codebase-memory-mcp/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/co/codebase-memory-mcp/package.nix b/pkgs/by-name/co/codebase-memory-mcp/package.nix
-index 84f8362ced0d..702932bfc286 100644
---- a/pkgs/by-name/co/codebase-memory-mcp/package.nix
-+++ b/pkgs/by-name/co/codebase-memory-mcp/package.nix
-@@ -22,13 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
- 
-+  makefile = "Makefile.cbm";
-+
-   # scripts/build.sh verifies CC via `file`, which fails on Nix's compiler wrapper.
-   # Call make directly — mirrors upstream flake.nix.
--  buildPhase = ''
--    runHook preBuild
--    make -j$NIX_BUILD_CORES -f Makefile.cbm cbm CFLAGS_EXTRA='-DCBM_VERSION=\"${finalAttrs.version}\"'
--    runHook postBuild
--  '';
-+  makeFlags = [
-+    "cbm"
-+    "CFLAGS_EXTRA='-DCBM_VERSION=\"${finalAttrs.version}\"'"
-+  ];
- 
-   installPhase = ''
-     runHook preInstall
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536350
+base-commit: ced89c7b321344e1eea7a1967247bc0c3e6e4df2
