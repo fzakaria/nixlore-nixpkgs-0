@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dnsdist: 2.0.5 -> 2.0.7
-Date: Sun, 28 Jun 2026 01:44:57 +0000
-Message-ID: <535902.c4823950540@nixpkgs.nixlore.dev>
-In-Reply-To: <535902@nixpkgs.nixlore.dev>
-References: <535902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: use non-EGL GLEW
+Date: Sun, 28 Jun 2026 01:49:52 +0000
+Message-ID: <535974.c4823975282@nixpkgs.nixlore.dev>
+In-Reply-To: <535974@nixpkgs.nixlore.dev>
+References: <535974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535902#issuecomment-4823950540
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535974#issuecomment-4823975282
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536172
+@nagisa thanks I hadn't spotted that update. Also realised that my PR is the same solution as #531346 which is also superseded. I just have started working on this just before that was submitted and missed it after.
