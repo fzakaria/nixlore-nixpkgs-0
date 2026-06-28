@@ -1,33 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.91.175 -> 1.91.180
-Date: Sun, 28 Jun 2026 11:45:08 +0000
-Message-ID: <535103.r4587475789@nixpkgs.nixlore.dev>
-In-Reply-To: <535103@nixpkgs.nixlore.dev>
-References: <535103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.keras: 3.14.1 -> 3.15.0
+Date: Sun, 28 Jun 2026 11:45:53 +0000
+Message-ID: <535171.c4825987207@nixpkgs.nixlore.dev>
+In-Reply-To: <535171@nixpkgs.nixlore.dev>
+References: <535171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535103#pullrequestreview-4587475789
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535171#issuecomment-4825987207
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> New dep on litert-torch for the LiteRT torch converter.
 
-Few pages browsed, seems fine.
+It's unpackaged and depends on `ai-edge-litert` which is currently broken. I'd prefer to not included if it can be omitted.
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 535103`
-Commit: `32d449e60d2a1c287bc553718f0ff56fff3de542`
+> @GaetanLepage I genuinely don't feel like it's worth requiring an ACK for changes like this one? CI-that-we-can-afford being green and all
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brave
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+I agree, but this is the common rule enforced for all committers and PRs. Also, sometimes I can make mistakes, even on these "trivial" bumps. Hence it's always good to have a second pair of eyes going through the PR.
+Having said that, I think that it would make sense for me to solo-merge PRs I'm sure are valid.
