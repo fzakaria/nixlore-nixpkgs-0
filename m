@@ -1,51 +1,39 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.42.1 -> 0.44.3
-Date: Sun, 28 Jun 2026 09:34:36 +0000
-Message-ID: <536219.r4587331622@nixpkgs.nixlore.dev>
-In-Reply-To: <536219@nixpkgs.nixlore.dev>
-References: <536219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] calamares-nixos-extensions: clean up config generation
+Date: Sun, 28 Jun 2026 09:35:30 +0000
+Message-ID: <536241.c4825536510@nixpkgs.nixlore.dev>
+In-Reply-To: <536241@nixpkgs.nixlore.dev>
+References: <536241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536219#pullrequestreview-4587331622
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536241#issuecomment-4825536510
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#536219](https://github.com/NixOS/nixpkgs/pull/536219)
+## `nixpkgs-review` result for [#536241](https://github.com/NixOS/nixpkgs/pull/536241)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 536219`
-Commit: [`0a5a85293d9362dde7d145909f859a5231722640`](https://github.com/NixOS/nixpkgs/commit/0a5a85293d9362dde7d145909f859a5231722640) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a5a85293d9362dde7d145909f859a5231722640..pull/536219/head))
-Merge: [`fd02c38569dc8f61907bfeeaa78e3e670eb9397a`](https://github.com/NixOS/nixpkgs/commit/fd02c38569dc8f61907bfeeaa78e3e670eb9397a)
+Command: `nixpkgs-review pr 536241`
+Commit: [`6c1d4e5d2746eff58d643ffa601ff3df946ad5fa`](https://github.com/NixOS/nixpkgs/commit/6c1d4e5d2746eff58d643ffa601ff3df946ad5fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6c1d4e5d2746eff58d643ffa601ff3df946ad5fa..pull/536241/head))
+Merge: [`506b3eec071737764cd887ab71b987455bbc472c`](https://github.com/NixOS/nixpkgs/commit/506b3eec071737764cd887ab71b987455bbc472c)
 
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28317729477/attempts/1
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/28317822443
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- resterm
+- calamares-nixos
+- calamares-nixos-extensions
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- resterm
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- resterm
+- calamares-nixos
+- calamares-nixos-extensions
