@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] nodejs_24: fix fs tracking warnings on Darwin
-Date: Sun, 28 Jun 2026 08:02:46 +0000
-Message-ID: <536225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_24: fix fs tracking warnings on Darwin
+Date: Sun, 28 Jun 2026 08:02:47 +0000
+Message-ID: <536225.patch.e4ef061e5aab@nixpkgs.nixlore.dev>
+In-Reply-To: <536225@nixpkgs.nixlore.dev>
+References: <536225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536225/commits/e4ef061e5aab67c347d3784fdc6e4241516dffd9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #536043.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 504f6c930735259be2440a797e4318352840f6a4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536225
-base-commit: c4d17e336739c2a9863a6927185001f740a9f264
+ pkgs/development/web/nodejs/nodejs.nix | 6 ------
+ pkgs/development/web/nodejs/v24.nix    | 1 +
+ 2 files changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 13fc2416641a..eca6a7368e45 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -519,12 +519,6 @@ let
+               "test-tick-processor-arguments"
+               "test-set-raw-mode-reset-signal"
+             ]
+-            # Apple SDK update broke something related to those tests, so skipping them for now
+-            ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isDarwin) [
+-              "test-worker-track-unmanaged-fds"
+-              "test-esm-import-meta-main-eval"
+-              "test-worker-debug"
+-            ]
+             # These network/fetch/inspector tests fail on riscv64
+             ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isRiscV64) [
+               "test-fetch"
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 359e20891269..ca6a16ddf1ba 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -12,6 +12,7 @@ let
+   buildNodejs = callPackage ./nodejs.nix {
+     inherit openssl;
+     python = python3;
++    stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
+   };
+ 
+   gypPatches =
