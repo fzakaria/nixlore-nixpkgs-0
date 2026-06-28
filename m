@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmux: 3.6a -> 3.7
-Date: Sun, 28 Jun 2026 08:51:39 +0000
-Message-ID: <522296.c4825435517@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 09:49:14 +0000
+Message-ID: <522296.c4825612262@nixpkgs.nixlore.dev>
 In-Reply-To: <522296@nixpkgs.nixlore.dev>
 References: <522296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#issuecomment-4825435517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522296#issuecomment-4825612262
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +21,11 @@ Commit: [`e8ce07dc1c2a4fa5fd508db35c005554bb9bf3ae`](https://github.com/NixOS/ni
 Merge: [`ae08de3e3b9376ef5482910f4a139f7f83f52cee`](https://github.com/NixOS/nixpkgs/commit/ae08de3e3b9376ef5482910f4a139f7f83f52cee)
 
 Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28266420447/attempts/2
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28266420447/attempts/3
 
 ---
 ### `x86_64-linux`
-:x: 23 packages failed to build:
+:white_check_mark: 23 packages built:
 
 - airgeddon
 - arsenal
@@ -81,7 +81,11 @@ Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28266420447/attempt
 
 ---
 ### `x86_64-darwin` (sandbox = true)
-:white_check_mark: 19 packages built:
+:x: 2 packages failed to build:
+
+- skim
+- vimPlugins.skim
+:white_check_mark: 17 packages built:
 
 - arsenal
 - byobu
@@ -92,7 +96,6 @@ Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28266420447/attempt
 - python313Packages.presenterm-export
 - python314Packages.libtmux
 - python314Packages.presenterm-export
-- skim
 - tmux
 - tmux-cssh
 - tmuxPlugins.lazy-restore
@@ -100,7 +103,6 @@ Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28266420447/attempt
 - tmuxPlugins.search-panes
 - tmuxPlugins.tmux-window-name
 - tmuxp
-- vimPlugins.skim
 - wemux
 
 ---
