@@ -1,39 +1,48 @@
 From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.wgpu-py: 0.31.0 -> 0.31.1
-Date: Sun, 28 Jun 2026 17:43:35 +0000
-Message-ID: <536378.patch.ef970e9a8117@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rendercanvas: 2.5.2 -> 2.6.3
+Date: Sun, 28 Jun 2026 17:43:36 +0000
+Message-ID: <536378.patch.403c2bcec5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <536378@nixpkgs.nixlore.dev>
 References: <536378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378/commits/ef970e9a8117b7d08ae4f658fdeb7e492e71f02d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378/commits/403c2bcec5ee70ffeb20361725a83a6618f3cdf0
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wgpu-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rendercanvas/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wgpu-py/default.nix b/pkgs/development/python-modules/wgpu-py/default.nix
-index 2592f6a765bb..dcbd98aaaffa 100644
---- a/pkgs/development/python-modules/wgpu-py/default.nix
-+++ b/pkgs/development/python-modules/wgpu-py/default.nix
-@@ -39,14 +39,14 @@
+diff --git a/pkgs/development/python-modules/rendercanvas/default.nix b/pkgs/development/python-modules/rendercanvas/default.nix
+index 07eef09a597b..b6849b111c43 100644
+--- a/pkgs/development/python-modules/rendercanvas/default.nix
++++ b/pkgs/development/python-modules/rendercanvas/default.nix
+@@ -16,14 +16,14 @@
  }:
- buildPythonPackage (finalAttrs: {
-   pname = "wgpu-py";
--  version = "0.31.0";
-+  version = "0.31.1";
+ buildPythonPackage rec {
+   pname = "rendercanvas";
+-  version = "2.5.2";
++  version = "2.6.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pygfx";
-     repo = "wgpu-py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qy5tBlmA9mwEkk87WhIa5UxbXYNVFct6CrUWKm3Fy5s=";
-+    hash = "sha256-K3GOsAOJ5tGaX/e3Ze/GA0991pFluYuGC2OgTKL64zE=";
+     repo = "rendercanvas";
+     tag = "v${version}";
+-    hash = "sha256-fOjiGNxEUVI+jddrwqrlBYT+CAMDQCIPNHwGonBH4Hk=";
++    hash = "sha256-gJyNj/FYT0NVyGiTnG++9uKZ/66n9mjNLBicvhazPqg=";
    };
  
-   postPatch =
+   postPatch = ''
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+ 
+   build-system = [ flit-core ];
+ 
++  dependencies = [ numpy ];
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     glfw
