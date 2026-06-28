@@ -1,27 +1,17 @@
 From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] claude-monitor: 3.1.0 -> 4.0.0
-Date: Sun, 28 Jun 2026 21:12:22 +0000
-Message-ID: <536393.c4827409187@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jun 2026 21:12:23 +0000
+Message-ID: <536393.r4588105735@nixpkgs.nixlore.dev>
 In-Reply-To: <536393@nixpkgs.nixlore.dev>
 References: <536393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536393#issuecomment-4827409187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536393#pullrequestreview-4588105735
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536393`
-Commit: `cfd5429d2119e051625f27317f9dc01b2856c9e2`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-monitor
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
