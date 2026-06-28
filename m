@@ -1,15 +1,20 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] firewalld-gui: fix firewall-{applet,config}
-Date: Sun, 28 Jun 2026 01:08:06 +0000
-Message-ID: <534534.merged.1782608886@nixpkgs.nixlore.dev>
-In-Reply-To: <534534@nixpkgs.nixlore.dev>
-References: <534534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage-webui: drop
+Date: Sun, 28 Jun 2026 10:50:54 +0000
+Message-ID: <534446.r4587417214@nixpkgs.nixlore.dev>
+In-Reply-To: <534446@nixpkgs.nixlore.dev>
+References: <534446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534534
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534446#pullrequestreview-4587417214
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1653fb962e09d5a61013cd34c61d5c933baf9124.
+Approved.
+
+There's also a maintained project here: https://git.deuxfleurs.fr/Deuxfleurs/garage-webadmin. I haven't done much research on how these projects are connected to each other, but the first difference I spot with the maintained one is it uses npm instead of pnpm.
+If we want to package that, it should be a new package rather than a modification to this package, dropping this sounds reasonable.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
