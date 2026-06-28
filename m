@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cargo-shear: 1.12.4 -> 1.13.1
-Date: Sun, 28 Jun 2026 18:54:21 +0000
-Message-ID: <536405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-shear: 1.12.4 -> 1.13.1
+Date: Sun, 28 Jun 2026 18:54:22 +0000
+Message-ID: <536405.patch.009e6986c83c@nixpkgs.nixlore.dev>
+In-Reply-To: <536405@nixpkgs.nixlore.dev>
+References: <536405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536405/commits/009e6986c83cfa1f3b22f2bb3708d57e36d4c6ed
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536385.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f212032b09cf2d2d6be511ceb3e949bc2bf00eb3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536405
-base-commit: 00e83d8c84f7c3f20e2818c4cd67325c6681483d
+ pkgs/by-name/ca/cargo-shear/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-shear/package.nix b/pkgs/by-name/ca/cargo-shear/package.nix
+index 08e8f65954c8..09de9e544fe2 100644
+--- a/pkgs/by-name/ca/cargo-shear/package.nix
++++ b/pkgs/by-name/ca/cargo-shear/package.nix
+@@ -8,15 +8,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-shear";
+-  version = "1.12.4";
++  version = "1.13.1";
+ 
+   src = fetchCrate {
+     pname = "cargo-shear";
+     version = finalAttrs.version;
+-    hash = "sha256-nYAZfUh0ZMU0H+Eb5DOHvENCtDWiCLhzuEB3MFAKWpc=";
++    hash = "sha256-Luf6/kG0MgnBDyMLZGUSadPI60DOx5Jra3I3ezOGM4w=";
+   };
+ 
+-  cargoHash = "sha256-xJGITXhC02nOky5P5gzUHAmVyiolchcVofDiaHEX14o=";
++  cargoHash = "sha256-d+3ZfygD4CzHLgT45KcCw2rr313eVO7PhGZpgJpbxW8=";
+ 
+   env = {
+     # https://github.com/Boshen/cargo-shear/blob/v1.6.2/src/lib.rs#L51-L54
