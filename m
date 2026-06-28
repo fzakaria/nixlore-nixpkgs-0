@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] mobilizon: 5.2.2 -> 5.2.3
-Date: Sun, 28 Jun 2026 12:21:27 +0000
-Message-ID: <534573.merged.1782649287@nixpkgs.nixlore.dev>
-In-Reply-To: <534573@nixpkgs.nixlore.dev>
-References: <534573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: apply patches for CVE-2026-55203 and CVE-2026-55204
+Date: Sun, 28 Jun 2026 12:28:54 +0000
+Message-ID: <534926.c4826093307@nixpkgs.nixlore.dev>
+In-Reply-To: <534926@nixpkgs.nixlore.dev>
+References: <534926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534573
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534926#issuecomment-4826093307
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as 108b7649004442316a1d9647bb00d94bd7cb5bd4.
+first there was a aarch64-linux vm test failure, now the patches don't apply
