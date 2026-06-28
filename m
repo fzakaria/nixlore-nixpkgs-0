@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/49] Revert "sdl3: work around `ld64` hardening issue"
-Date: Sun, 28 Jun 2026 16:54:19 +0000
-Message-ID: <536365.patch.a63bd182681f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/49] Revert "qemu: work around `ld64` hardening issue"
+Date: Sun, 28 Jun 2026 16:54:20 +0000
+Message-ID: <536365.patch.4e60e200cc74@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/a63bd182681f6ad1c55763321884e5b01a2098e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/4e60e200cc748c67a79ae546ab2a3674ec43e855
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit 984fe3dd058506862bce440677cfaf2e1749e320.
+This reverts commit 7a83e820ddc2dd54a2ff6038ffe5a2f7a4005fb8.
 ---
- pkgs/by-name/sd/sdl3/package.nix | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ pkgs/by-name/qe/qemu/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 691b8edf7a8f..9345096f3fa7 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -61,9 +61,6 @@
-   vulkanSupport ? true,
-   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 57796c752243..978d4e21cecc 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -123,9 +123,6 @@
+   minimal ? toolsOnly || userOnly,
+   gitUpdater,
+   qemu-utils, # for tests attribute
 -
 -  # TODO: Clean up on `staging`.
 -  llvmPackages,
  }:
  
  assert lib.assertMsg (
-@@ -130,8 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     validatePkgConfig
+@@ -183,9 +180,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals hexagonSupport [ glib ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.sigtool
+-
+-    # TODO: Clean up on `staging`.
+-    llvmPackages.lld
    ]
--  ++ lib.optional waylandSupport wayland-scanner
--  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.lld;
-+  ++ lib.optional waylandSupport wayland-scanner;
+   ++ lib.optionals (!userOnly) [ dtc ];
  
-   buildInputs =
-     lib.optionals libusbSupport [
-@@ -211,10 +207,6 @@ stdenv.mkDerivation (finalAttrs: {
-       && !(stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isAndroid)
-       && !(x11Support || waylandSupport)
-     ))
--  ]
--  # TODO: Clean up on `staging`
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    (lib.cmakeFeature "CMAKE_LINKER_TYPE" "LLD")
-   ];
+@@ -431,10 +425,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
+   '';
  
-   doCheck = true;
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-  };
+-
+   passthru = {
+     qemu-system-i386 = "bin/qemu-system-i386";
+     tests = lib.optionalAttrs (!toolsOnly) {
