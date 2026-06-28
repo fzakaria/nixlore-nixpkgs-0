@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.opentelemetry-resourcedetector-gcp: 1.11.0a0 -> 1.12.0a0
-Date: Sun, 28 Jun 2026 16:02:21 +0000
-Message-ID: <536350.patch.3ac7d3d7852d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.opentelemetry-semantic-conventions-ai: 0.4.15 -> 0.5.1
+Date: Sun, 28 Jun 2026 16:02:22 +0000
+Message-ID: <536350.patch.6438670b44d3@nixpkgs.nixlore.dev>
 In-Reply-To: <536350@nixpkgs.nixlore.dev>
 References: <536350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350/commits/3ac7d3d7852d7db6de137e43cca81e650af4a452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350/commits/6438670b44d366fadc1192d9c88668bfa3ae9e62
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opentelemetry-resourcedetector-gcp/default.nix            | 4 ++--
+ .../opentelemetry-semantic-conventions-ai/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-resourcedetector-gcp/default.nix b/pkgs/development/python-modules/opentelemetry-resourcedetector-gcp/default.nix
-index 02b3917a0cfa..88a8a3c99de4 100644
---- a/pkgs/development/python-modules/opentelemetry-resourcedetector-gcp/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-resourcedetector-gcp/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "opentelemetry-resourcedetector-gcp";
--  version = "1.11.0a0";
-+  version = "1.12.0a0";
-   pyproject = true;
- 
-   # Use PyPi instead of GitHub because the GitHub tags are inaccurate
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/opentelemetry-semantic-conventions-ai/default.nix b/pkgs/development/python-modules/opentelemetry-semantic-conventions-ai/default.nix
+index b282e160d6ea..4022a30b5622 100644
+--- a/pkgs/development/python-modules/opentelemetry-semantic-conventions-ai/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-semantic-conventions-ai/default.nix
+@@ -8,7 +8,7 @@
+   pytestCheckHook,
+ }:
+ let
+-  version = "0.4.15";
++  version = "0.5.1";
+ in
+ buildPythonPackage {
+   pname = "opentelemetry-semantic-conventions-ai";
+@@ -18,7 +18,7 @@ buildPythonPackage {
    src = fetchPypi {
-     pname = "opentelemetry_resourcedetector_gcp";
-     inherit (finalAttrs) version;
--    hash = "sha256-kVodb9FdrKnu3T/FKw9wU3UFTy7xQOLnprTMqVpHzbE=";
-+    hash = "sha256-1eP3goOicuuSVH4Au+/0W3Myo0rnkacKtOuoGvm8O68=";
+     pname = "opentelemetry_semantic_conventions_ai";
+     inherit version;
+-    hash = "sha256-Et4XLR4R0hxugrv1eMfopxNYmn/adq+e14VjJWSii4E=";
++    hash = "sha256-FTkGIA2MHS+OCb142+9SaRYCPehaw9qzWRK/r7af8Ew=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];
