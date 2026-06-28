@@ -1,117 +1,283 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] cheating-daddy: fix build with newer nodejs versions by bumping yauzl
-Date: Sun, 28 Jun 2026 12:55:13 +0000
-Message-ID: <536292.patch.c7386cb78434@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] mailspring: fix build with newer nodejs versions by bumping yauzl
+Date: Sun, 28 Jun 2026 12:55:14 +0000
+Message-ID: <536292.patch.1c251ef4b8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <536292@nixpkgs.nixlore.dev>
 References: <536292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536292/commits/c7386cb78434dc08ab4c83c662be0b484fd89f4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536292/commits/1c251ef4b8a26438852ebd55bfb5b080926f7e69
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ch/cheating-daddy/bump-yauzl.patch        | 73 +++++++++++++++++++
- pkgs/by-name/ch/cheating-daddy/package.nix    |  7 +-
- 2 files changed, 79 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
+ pkgs/by-name/ma/mailspring/bump-yauzl.patch | 217 ++++++++++++++++++++
+ pkgs/by-name/ma/mailspring/package.nix      |  15 +-
+ 2 files changed, 227 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mailspring/bump-yauzl.patch
 
-diff --git a/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch b/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
+diff --git a/pkgs/by-name/ma/mailspring/bump-yauzl.patch b/pkgs/by-name/ma/mailspring/bump-yauzl.patch
 new file mode 100644
-index 000000000000..e9f951489e86
+index 000000000000..1a3fc9ab0489
 --- /dev/null
-+++ b/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
-@@ -0,0 +1,73 @@
++++ b/pkgs/by-name/ma/mailspring/bump-yauzl.patch
+@@ -0,0 +1,217 @@
++diff --git a/app/package-lock.json b/app/package-lock.json
++index 9b5b874..bc446b7 100644
++--- a/app/package-lock.json
+++++ b/app/package-lock.json
++@@ -570,16 +570,6 @@
++         "ieee754": "^1.1.13"
++       }
++     },
++-    "node_modules/buffer-crc32": {
++-      "version": "0.2.13",
++-      "resolved": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz",
++-      "integrity": "sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==",
++-      "license": "MIT",
++-      "peer": true,
++-      "engines": {
++-        "node": "*"
++-      }
++-    },
++     "node_modules/buffer-from": {
++       "version": "1.1.2",
++       "resolved": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
++@@ -1581,16 +1571,6 @@
++       "license": "MIT",
++       "peer": true
++     },
++-    "node_modules/fd-slicer": {
++-      "version": "1.1.0",
++-      "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
++-      "integrity": "sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==",
++-      "license": "MIT",
++-      "peer": true,
++-      "dependencies": {
++-        "pend": "~1.2.0"
++-      }
++-    },
++     "node_modules/file-uri-to-path": {
++       "version": "1.0.0",
++       "resolved": "https://registry.npmjs.org/file-uri-to-path/-/file-uri-to-path-1.0.0.tgz",
++@@ -4575,14 +4555,16 @@
++       }
++     },
++     "node_modules/yauzl": {
++-      "version": "2.10.0",
++-      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
++-      "integrity": "sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==",
+++      "version": "3.4.0",
+++      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
+++      "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
++       "license": "MIT",
++       "peer": true,
++       "dependencies": {
++-        "buffer-crc32": "~0.2.3",
++-        "fd-slicer": "~1.1.0"
+++        "pend": "~1.2.0"
+++      },
+++      "engines": {
+++        "node": ">=12"
++       }
++     }
++   }
++diff --git a/app/package.json b/app/package.json
++index 115cf61..436527d 100644
++--- a/app/package.json
+++++ b/app/package.json
++@@ -77,7 +77,9 @@
++     "@types/react": "^17.0.0",
++     "@types/react-dom": "^17.0.0"
++   },
++-  "overrides": {},
+++  "overrides": {
+++    "yauzl": "^3.3.1"
+++  },
++   "optionalDependencies": {
++     "windows-focus-assist": "^1.4.0"
++   }
 +diff --git a/package-lock.json b/package-lock.json
-+index 044aa5b..45ebc08 100644
++index fdc0d9d..31a4b5f 100644
 +--- a/package-lock.json
 ++++ b/package-lock.json
-+@@ -2390,16 +2390,6 @@
-+                 "ieee754": "^1.1.13"
-+             }
-+         },
-+-        "node_modules/buffer-crc32": {
-+-            "version": "0.2.13",
-+-            "resolved": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz",
-+-            "integrity": "sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==",
-+-            "dev": true,
-+-            "license": "MIT",
-+-            "engines": {
-+-                "node": "*"
-+-            }
-+-        },
-+         "node_modules/buffer-equal-constant-time": {
-+             "version": "1.0.1",
-+             "resolved": "https://registry.npmjs.org/buffer-equal-constant-time/-/buffer-equal-constant-time-1.0.1.tgz",
-+@@ -4372,16 +4362,6 @@
-+                 "reusify": "^1.0.4"
-+             }
-+         },
-+-        "node_modules/fd-slicer": {
-+-            "version": "1.1.0",
-+-            "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
-+-            "integrity": "sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==",
-+-            "dev": true,
-+-            "license": "MIT",
-+-            "dependencies": {
-+-                "pend": "~1.2.0"
-+-            }
-+-        },
-+         "node_modules/filename-reserved-regex": {
-+             "version": "2.0.0",
-+             "resolved": "https://registry.npmjs.org/filename-reserved-regex/-/filename-reserved-regex-2.0.0.tgz",
-+@@ -8633,14 +8613,16 @@
-+             }
-+         },
-+         "node_modules/yauzl": {
-+-            "version": "2.10.0",
-+-            "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
-+-            "integrity": "sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==",
-++            "version": "3.4.0",
-++            "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
-++            "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
-+             "dev": true,
-+             "license": "MIT",
-+             "dependencies": {
-+-                "buffer-crc32": "~0.2.3",
-+-                "fd-slicer": "~1.1.0"
-++                "pend": "~1.2.0"
-++            },
-++            "engines": {
-++                "node": ">=12"
-+             }
-+         },
-+         "node_modules/yocto-queue": {
++@@ -1893,14 +1893,6 @@
++       "integrity": "sha512-TEM2iMIEQdJ2yjPJoSIsldnleVaAk1oW3DBVUykyOLsEsFmEc9kn+SFFPz+gl54KQNxlDnAwCXosOS9Okx2xAg==",
++       "license": "MIT"
++     },
++-    "node_modules/buffer-crc32": {
++-      "version": "0.2.13",
++-      "resolved": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz",
++-      "integrity": "sha1-DTM+PwDqxQqhRUq9MO+MKl2ackI=",
++-      "engines": {
++-        "node": "*"
++-      }
++-    },
++     "node_modules/buffer-fill": {
++       "version": "1.0.0",
++       "resolved": "https://registry.npmjs.org/buffer-fill/-/buffer-fill-1.0.0.tgz",
++@@ -3446,14 +3438,6 @@
++         "reusify": "^1.0.4"
++       }
++     },
++-    "node_modules/fd-slicer": {
++-      "version": "1.1.0",
++-      "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
++-      "integrity": "sha1-JcfInLH5B3+IkbvmHY85Dq4lbx4=",
++-      "dependencies": {
++-        "pend": "~1.2.0"
++-      }
++-    },
++     "node_modules/file-entry-cache": {
++       "version": "6.0.1",
++       "resolved": "https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-6.0.1.tgz",
++@@ -5582,7 +5566,8 @@
++     "node_modules/pend": {
++       "version": "1.2.0",
++       "resolved": "https://registry.npmjs.org/pend/-/pend-1.2.0.tgz",
++-      "integrity": "sha1-elfrVQpng/kRUzH89GY9XI4AelA="
+++      "integrity": "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg==",
+++      "license": "MIT"
++     },
++     "node_modules/picomatch": {
++       "version": "2.3.2",
++@@ -7403,12 +7388,15 @@
++       }
++     },
++     "node_modules/yauzl": {
++-      "version": "2.10.0",
++-      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
++-      "integrity": "sha1-x+sXyT4RLLEIb6bY5R+wZnt5pfk=",
+++      "version": "3.4.0",
+++      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
+++      "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
+++      "license": "MIT",
++       "dependencies": {
++-        "buffer-crc32": "~0.2.3",
++-        "fd-slicer": "~1.1.0"
+++        "pend": "~1.2.0"
+++      },
+++      "engines": {
+++        "node": ">=12"
++       }
++     },
++     "node_modules/yocto-queue": {
++@@ -8663,11 +8651,6 @@
++       "resolved": "https://registry.npmjs.org/buffer-alloc-unsafe/-/buffer-alloc-unsafe-1.1.0.tgz",
++       "integrity": "sha512-TEM2iMIEQdJ2yjPJoSIsldnleVaAk1oW3DBVUykyOLsEsFmEc9kn+SFFPz+gl54KQNxlDnAwCXosOS9Okx2xAg=="
++     },
++-    "buffer-crc32": {
++-      "version": "0.2.13",
++-      "resolved": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz",
++-      "integrity": "sha1-DTM+PwDqxQqhRUq9MO+MKl2ackI="
++-    },
++     "buffer-fill": {
++       "version": "1.0.0",
++       "resolved": "https://registry.npmjs.org/buffer-fill/-/buffer-fill-1.0.0.tgz",
++@@ -9692,7 +9675,7 @@
++         "@types/yauzl": "^2.9.1",
++         "debug": "^4.1.1",
++         "get-stream": "^5.1.0",
++-        "yauzl": "^2.10.0"
+++        "yauzl": "^3.3.1"
++       },
++       "dependencies": {
++         "get-stream": {
++@@ -9745,14 +9728,6 @@
++         "reusify": "^1.0.4"
++       }
++     },
++-    "fd-slicer": {
++-      "version": "1.1.0",
++-      "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
++-      "integrity": "sha1-JcfInLH5B3+IkbvmHY85Dq4lbx4=",
++-      "requires": {
++-        "pend": "~1.2.0"
++-      }
++-    },
++     "file-entry-cache": {
++       "version": "6.0.1",
++       "resolved": "https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-6.0.1.tgz",
++@@ -11158,7 +11133,7 @@
++     "pend": {
++       "version": "1.2.0",
++       "resolved": "https://registry.npmjs.org/pend/-/pend-1.2.0.tgz",
++-      "integrity": "sha1-elfrVQpng/kRUzH89GY9XI4AelA="
+++      "integrity": "sha512-F3asv42UuXchdzt+xXqfW1OGlVBe+mxa2mqI0pg5yAHZPvFmY3Y6drSf/GQ1A86WgWEN9Kzh/WrgKa6iGcHXLg=="
++     },
++     "picomatch": {
++       "version": "2.3.2",
++@@ -12389,12 +12364,11 @@
++       "integrity": "sha512-tVpsJW7DdjecAiFpbIB1e3qxIQsE6NoPc5/eTdrbbIC4h0LVsWhnoa3g+m2HclBIujHzsxZ4VJVA+GUuc2/LBw=="
++     },
++     "yauzl": {
++-      "version": "2.10.0",
++-      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
++-      "integrity": "sha1-x+sXyT4RLLEIb6bY5R+wZnt5pfk=",
+++      "version": "3.4.0",
+++      "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
+++      "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
++       "requires": {
++-        "buffer-crc32": "~0.2.3",
++-        "fd-slicer": "~1.1.0"
+++        "pend": "~1.2.0"
++       }
++     },
++     "yocto-queue": {
 +diff --git a/package.json b/package.json
-+index 369f312..51b8563 100644
++index 58a4e93..f065078 100644
 +--- a/package.json
 ++++ b/package.json
-+@@ -42,5 +42,8 @@
-+         "@electron/fuses": "^1.8.0",
-+         "@reforged/maker-appimage": "^5.0.0",
-+         "electron": "^30.0.5"
-++    },
-++    "overrides": {
-++        "yauzl": "^3.3.1"
-+     }
-+ }
-diff --git a/pkgs/by-name/ch/cheating-daddy/package.nix b/pkgs/by-name/ch/cheating-daddy/package.nix
-index 0cbace76118f..eaebe9439954 100644
---- a/pkgs/by-name/ch/cheating-daddy/package.nix
-+++ b/pkgs/by-name/ch/cheating-daddy/package.nix
-@@ -22,7 +22,12 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-/xH3tBnZAnDr/EbewtJc0WpBirW1Obn6tka7NP0ovAc=";
++@@ -82,5 +82,8 @@
++     "test:e2e": "npx playwright test --config playwright/playwright.config.ts",
++     "tsc-watch": "tsc -w -p ./app --noEmit",
++     "build": "node app/build/build.js"
+++  },
+++  "overrides": {
+++    "yauzl": "^3.3.1"
++   }
++-}
++\ No newline at end of file
+++}
+diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
+index d1e320d9d25b..fecb9bd4c470 100644
+--- a/pkgs/by-name/ma/mailspring/package.nix
++++ b/pkgs/by-name/ma/mailspring/package.nix
+@@ -26,15 +26,20 @@ let
+     fetchSubmodules = true;
    };
  
--  npmDepsHash = "sha256-xoZ/qz7fGw858GsITkx/ag0FeeL4zcXh32qwb+OTLbg=";
 +  patches = [
 +    # zip extraction fails on newer nodejs versions without this fix
 +    ./bump-yauzl.patch
 +  ];
 +
-+  npmDepsHash = "sha256-p26yEuIiK7baeAxf06E+cmuzl45NS2WOmWNeFfTplQA=";
+   electron = electron_41;
+ 
+   mailspring-sync = callPackage ./mailsync.nix { inherit src version; };
+ 
+   mailspring-app = buildNpmPackage {
+     pname = "mailspring-app";
+-    inherit version src;
+-    sourceRoot = "${src.name}/app";
+-    npmDepsHash = "sha256-b8CscOVVIbjkdf977LVVzFkWxOwn8XOemYpud5yK6vU=";
++    inherit version src patches;
++    postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
++    npmDepsHash = "sha256-/caWmbN4Sl3DVPLXSaXrCHEyRsk/p3FwDqSZ7lfNgUk=";
+     dontNpmBuild = true;
+     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+@@ -59,9 +64,9 @@ let
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "mailspring";
+-  inherit version src;
++  inherit version src patches;
+ 
+-  npmDepsHash = "sha256-3uidHfxgGONdtwAnoVytIbRqRjwtz3Yu8tNQ0qT8mJQ=";
++  npmDepsHash = "sha256-nHKFuTdk3qbAiSHksSo++mc8TMasspuym7MYxjuTTHI=";
  
    nativeBuildInputs = [
-     copyDesktopItems
+     makeBinaryWrapper
