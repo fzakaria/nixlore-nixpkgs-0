@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/49] Revert "caffeine: fix darwin build (fixes #540657)"
-Date: Sun, 28 Jun 2026 16:54:32 +0000
-Message-ID: <536365.patch.12301d74a0ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/49] Revert "qbittorrent: fix darwin build"
+Date: Sun, 28 Jun 2026 16:54:33 +0000
+Message-ID: <536365.patch.d14250c1b0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <536365@nixpkgs.nixlore.dev>
 References: <536365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/12301d74a0ed899e0cea420cf716319317310978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365/commits/d14250c1b0bc9a583a2597a27679d73bbf970882
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 The ld64 issue has been fixed.
 
-This reverts commit de1fd69eb30dee555e9bbaec2837c5055710e61b.
+This reverts commit fac56b935339f50c6582b5fccf0bcf33d69b9741.
 ---
- pkgs/by-name/ca/caffeine/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/qb/qbittorrent/package.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/by-name/ca/caffeine/package.nix b/pkgs/by-name/ca/caffeine/package.nix
-index 36a4aaa70e15..881d85276502 100644
---- a/pkgs/by-name/ca/caffeine/package.nix
-+++ b/pkgs/by-name/ca/caffeine/package.nix
-@@ -5,7 +5,6 @@
-   apple-sdk,
-   darwin,
-   xcbuildHook,
+diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
+index 07f1fe49193e..671e1d0e3d2b 100644
+--- a/pkgs/by-name/qb/qbittorrent/package.nix
++++ b/pkgs/by-name/qb/qbittorrent/package.nix
+@@ -17,7 +17,6 @@
+   wrapGAppsHook3,
+   zlib,
+   nixosTests,
 -  llvmPackages,
  }:
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -32,8 +31,6 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     xcbuildHook
-     darwin.autoSignDarwinBinariesHook
+@@ -36,10 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     wrapGAppsHook3
+     qt6.wrapQtAppsHook
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
 -    # TODO: Remove once #536365 reaches this branch
 -    llvmPackages.lld
    ];
  
    buildInputs = [
-@@ -45,9 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-configuration Release"
-   ];
+@@ -65,11 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals (!webuiSupport) [ "-DWEBUI=OFF" ];
  
--  # TODO: Remove once #536365 reaches this branch
--  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    # TODO: Remove once #536365 reaches this branch
+-    NIX_CFLAGS_LINK = "-fuse-ld=lld";
+-  };
 -
-   installPhase = ''
-     runHook preInstall
+   qtWrapperArgs = lib.optionals trackerSearch [ "--prefix PATH : ${lib.makeBinPath [ python3 ]}" ];
  
+   dontWrapGApps = true;
