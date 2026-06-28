@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 20.3.3 -> 21.0.1
-Date: Sun, 28 Jun 2026 17:44:30 +0000
-Message-ID: <536285.c4826892653@nixpkgs.nixlore.dev>
-In-Reply-To: <536285@nixpkgs.nixlore.dev>
-References: <536285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/49] ld64: disable hardening again
+Date: Sun, 28 Jun 2026 17:46:00 +0000
+Message-ID: <536365.rc3488291776@nixpkgs.nixlore.dev>
+In-Reply-To: <536365.patch.dd5346915923@nixpkgs.nixlore.dev>
+References: <536365@nixpkgs.nixlore.dev> <536365.patch.dd5346915923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536285#issuecomment-4826892653
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536365#discussion_r3488291776
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall wants to merge this PR.
+> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+> @@ -138,6 +138,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      xar
+>    ];
+>  
+> +  # ld built with this fails to link glib's gio
+> +  hardeningDisable = [ "libcxxhardeningfast" ];
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amarshall is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I can confirm this allows ld to link Glib and my Swift work again.
