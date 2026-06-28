@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.xstatic-asciinema-player: migrate to pyproject
-Date: Sun, 28 Jun 2026 22:25:07 +0000
-Message-ID: <536019.merged.1782685507@nixpkgs.nixlore.dev>
-In-Reply-To: <536019@nixpkgs.nixlore.dev>
-References: <536019@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffoscope
+Date: Sun, 28 Jun 2026 23:47:24 +0000
+Message-ID: <535901.c4827782603@nixpkgs.nixlore.dev>
+In-Reply-To: <535901@nixpkgs.nixlore.dev>
+References: <535901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536019
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535901#issuecomment-4827782603
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 424988c67539109ef96af1b8b2f704c11e0c5f90.
+@mdaniels5757 the fix for the tests also needs backporting to 26.05.
