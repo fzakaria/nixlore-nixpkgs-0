@@ -1,43 +1,15 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_24: limit pinning of LLVM to darwin
-Date: Sun, 28 Jun 2026 15:20:45 +0000
-Message-ID: <536336.patch.22eda77d98d8@nixpkgs.nixlore.dev>
-In-Reply-To: <536336@nixpkgs.nixlore.dev>
-References: <536336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.13.0 -> 0.14.2
+Date: Sun, 28 Jun 2026 15:23:57 +0000
+Message-ID: <536316.merged.1782660237@nixpkgs.nixlore.dev>
+In-Reply-To: <536316@nixpkgs.nixlore.dev>
+References: <536316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536336/commits/22eda77d98d8ce851be280be2310a53405e136f2
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536316
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v24.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
-index ca6a16ddf1ba..823cd488c5b8 100644
---- a/pkgs/development/web/nodejs/v24.nix
-+++ b/pkgs/development/web/nodejs/v24.nix
-@@ -9,11 +9,15 @@
- }:
- 
- let
--  buildNodejs = callPackage ./nodejs.nix {
--    inherit openssl;
--    python = python3;
--    stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
--  };
-+  buildNodejs =
-+    callPackage ./nodejs.nix {
-+      inherit openssl;
-+      python = python3;
-+    }
-+    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+      # libcxx21 makes FD tracking unreliable on Darwin. Pinning to libcxx20:
-+      stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
-+    };
- 
-   gypPatches =
-     if stdenv.buildPlatform.isDarwin then
+Merged into master as 397509d3ce90fe618425cab48a0cbdb33d1cdfad.
