@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tempergate" <tempergate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlequalizer: 1.2.1 -> 1.2.2
-Date: Sun, 28 Jun 2026 23:50:52 +0000
-Message-ID: <536482.patch.ccde9ed96695@nixpkgs.nixlore.dev>
-In-Reply-To: <536482@nixpkgs.nixlore.dev>
-References: <536482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] far2l: Enable plugins
+Date: Sun, 28 Jun 2026 23:53:37 +0000
+Message-ID: <536419.rc3488738829@nixpkgs.nixlore.dev>
+In-Reply-To: <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
+References: <536419@nixpkgs.nixlore.dev> <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536482/commits/ccde9ed9669549fcf105b31acfba47416693c12f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536419#discussion_r3488738829
+X-GitHub-Login: tempergate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zl/zlequalizer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
+> @@ -53,57 +87,104 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ++ lib.optional (withNetRocks && !stdenv.hostPlatform.isDarwin) samba
+> +    # ImageViewer plugin
+> +    ++ lib.optionals withImageViewer [
+> +      imagemagick
+> +      ffmpeg
+> +    ]
+> +    # ADB plugin
+> +    ++ lib.optional withADB android-tools
 
-diff --git a/pkgs/by-name/zl/zlequalizer/package.nix b/pkgs/by-name/zl/zlequalizer/package.nix
-index e08b5ce58bcb..147a0e1f5634 100644
---- a/pkgs/by-name/zl/zlequalizer/package.nix
-+++ b/pkgs/by-name/zl/zlequalizer/package.nix
-@@ -44,7 +44,7 @@ assert lib.assertOneOf "simdTarget" simdTarget [
- ];
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "zlequalizer";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -53,7 +53,7 @@ clangStdenv.mkDerivation (finalAttrs: {
-     owner = "ZL-Audio";
-     repo = "ZLEqualizer";
-     tag = finalAttrs.version;
--    hash = "sha256-IFfJTd0jfTDbXqyqr34BQoflj3nyB4k/0BqeC6V2j4E=";
-+    hash = "sha256-fIcplXdRKtCqWBm2Vw/Nm8dVDOpKnsejo2irv1xehvk=";
-     fetchSubmodules = true;
-   };
- 
+MTP support also here
+
+```
+# MTP plugin
+++ lib.optional withMTP [
+  libmtp
+  libusb1
+]
+```
