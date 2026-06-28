@@ -1,47 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [staging-next] python3Packages: various fixes
-Date: Sun, 28 Jun 2026 16:02:17 +0000
-Message-ID: <536350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.opentelemetry-api: 1.40.0 -> 1.43.0
+Date: Sun, 28 Jun 2026 16:02:18 +0000
+Message-ID: <536350.patch.7cf24f3f5226@nixpkgs.nixlore.dev>
+In-Reply-To: <536350@nixpkgs.nixlore.dev>
+References: <536350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536350/commits/7cf24f3f52260c0a493a1af856e735e754dc5dba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.43.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536350
-base-commit: ced89c7b321344e1eea7a1967247bc0c3e6e4df2
+ pkgs/development/python-modules/opentelemetry-api/default.nix | 4 ++--
+ .../python-modules/opentelemetry-test-utils/default.nix       | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
+index f5a482ee5155..c3af4ad016e0 100644
+--- a/pkgs/development/python-modules/opentelemetry-api/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
+@@ -14,7 +14,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "opentelemetry-api";
+-    version = "1.40.0";
++    version = "1.43.0";
+     pyproject = true;
+ 
+     # to avoid breakage, every package in opentelemetry-python must inherit this version, src, and meta
+@@ -22,7 +22,7 @@ let
+       owner = "open-telemetry";
+       repo = "opentelemetry-python";
+       tag = "v${version}";
+-      hash = "sha256-1KVy9s+zjlB4w7E45PMCWRxPus24bgBmmM3k2R9d+Jg=";
++      hash = "sha256-NnRx0sMVlht2CVXeKjP7mZlzhyOqU/YyveDMWRbmAD8=";
+     };
+ 
+     sourceRoot = "${src.name}/opentelemetry-api";
+diff --git a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+index 99769b3ffec4..8c415e19b559 100644
+--- a/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-test-utils/default.nix
+@@ -5,6 +5,7 @@
+   opentelemetry-api,
+   opentelemetry-instrumentation,
+   opentelemetry-sdk,
++  requests,
+ }:
+ 
+ buildPythonPackage {
+@@ -23,6 +24,7 @@ buildPythonPackage {
+     asgiref
+     opentelemetry-api
+     opentelemetry-sdk
++    requests
+   ];
+ 
+   pythonImportsCheck = [ "opentelemetry.test" ];
