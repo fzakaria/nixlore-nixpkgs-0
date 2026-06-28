@@ -1,39 +1,30 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-bisect-rustc: meta: more precise license
-Date: Sun, 28 Jun 2026 21:33:13 +0000
-Message-ID: <536451.patch.4dbaa3b666e8@nixpkgs.nixlore.dev>
-In-Reply-To: <536451@nixpkgs.nixlore.dev>
-References: <536451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtree: 1.14.2 -> 1.14.5
+Date: Sun, 28 Jun 2026 21:33:19 +0000
+Message-ID: <536439.c4827460042@nixpkgs.nixlore.dev>
+In-Reply-To: <536439@nixpkgs.nixlore.dev>
+References: <536439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536451/commits/4dbaa3b666e856df5c3e75eff8297c2dd1210a6e
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536439#issuecomment-4827460042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-bisect-rustc/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-index b0af91dd96d8..01e38d1d5c27 100644
---- a/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-+++ b/pkgs/by-name/ca/cargo-bisect-rustc/package.nix
-@@ -62,10 +62,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Bisects rustc, either nightlies or CI artifacts";
-     mainProgram = "cargo-bisect-rustc";
-     homepage = "https://github.com/rust-lang/cargo-bisect-rustc";
--    license = with lib.licenses; [
--      asl20
--      mit
--    ];
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-     maintainers = with lib.maintainers; [ sandarukasa ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
