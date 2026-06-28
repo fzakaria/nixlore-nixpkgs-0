@@ -1,54 +1,51 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] stylelint-lsp: switch to nodejs-slim and move to nativeBuildInputs
-Date: Sun, 28 Jun 2026 11:08:16 +0000
-Message-ID: <536260.patch.4efc204a7d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] stylelint-lsp: remove pnpm_9's knownVulnerabilities
+Date: Sun, 28 Jun 2026 11:08:17 +0000
+Message-ID: <536260.patch.ca2ffe0fd0cf@nixpkgs.nixlore.dev>
 In-Reply-To: <536260@nixpkgs.nixlore.dev>
 References: <536260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260/commits/4efc204a7d137394b2f8765558a941d28bcd17b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260/commits/ca2ffe0fd0cfb96b61c37330c0b54d93c4d64731
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stylelint-lsp/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/st/stylelint-lsp/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/stylelint-lsp/package.nix b/pkgs/by-name/st/stylelint-lsp/package.nix
-index 65b509e96387..8e6a2c95a77e 100644
+index 8e6a2c95a77e..886bd75c9988 100644
 --- a/pkgs/by-name/st/stylelint-lsp/package.nix
 +++ b/pkgs/by-name/st/stylelint-lsp/package.nix
-@@ -1,7 +1,7 @@
- {
-   fetchFromGitHub,
-   lib,
--  nodejs,
-+  nodejs-slim,
-   pnpm_9,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-@@ -22,11 +22,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-LUX/H7yY8Dl44vgpf7vOgtMdY7h//m5BAfrK5RRH9DM=";
-   };
- 
--  buildInputs = [
--    nodejs
--  ];
--
-   nativeBuildInputs = [
-+    nodejs-slim
+@@ -11,6 +11,13 @@
+   runCommand,
+   stylelint-lsp,
+ }:
++let
++  pnpm = pnpm_9.overrideAttrs (old: {
++    meta = old.meta // {
++      knownVulnerabilities = [ ];
++    };
++  });
++in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stylelint-lsp";
+   version = "2.0.1";
+@@ -26,12 +33,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     nodejs-slim
      pnpmConfigHook
      pnpmBuildHook
-     pnpm_9
-@@ -53,7 +50,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+-    pnpm_9
++    pnpm
+   ];
  
-     mkdir -p $out/{bin,lib/stylelint-lsp}
-     mv {dist,node_modules} $out/lib/stylelint-lsp
-+
-     chmod a+x $out/lib/stylelint-lsp/dist/index.js
-+    patchShebangs $out/lib/stylelint-lsp/dist/index.js
-     ln -s $out/lib/stylelint-lsp/dist/index.js $out/bin/stylelint-lsp
- 
-     runHook postInstall
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+-    pnpm = pnpm_9;
++    inherit pnpm;
+     fetcherVersion = 3;
+     hash = "sha256-qzUvA00ujnIibQAONOPlp5BsXcwQb/gQvOPp83hMT5A=";
+   };
