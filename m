@@ -1,27 +1,17 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
-Date: Mon, 29 Jun 2026 14:43:59 +0000
-Message-ID: <536604.rc3492542266@nixpkgs.nixlore.dev>
-In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
-References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 1.13.6 -> 1.13.8
+Date: Mon, 29 Jun 2026 14:47:40 +0000
+Message-ID: <536659.r4592844307@nixpkgs.nixlore.dev>
+In-Reply-To: <536659@nixpkgs.nixlore.dev>
+References: <536659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3492542266
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536659#pullrequestreview-4592844307
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-> @@ -3,84 +3,69 @@
-> [...]
->  
-> -      runHook postInstall
-> -    '';
-> +        runHook postInstall
-> +      '';
->  
-> -    inherit doCheck;
-> +      doCheck = checkPhase != "";
+Approved.
 
-Question: is that standard?
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
