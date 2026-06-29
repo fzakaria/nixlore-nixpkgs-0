@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ChanningHe" <ChanningHe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/komodo-periphery: v2.0.0+ support
-Date: Sun, 28 Jun 2026 17:53:24 +0000
-Message-ID: <482922.rc3488301238@nixpkgs.nixlore.dev>
-In-Reply-To: <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
-References: <482922@nixpkgs.nixlore.dev> <482922.patch.ba380a05c9bb@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 03:31:02 +0000
+Message-ID: <482922.rc3489155511@nixpkgs.nixlore.dev>
+In-Reply-To: <482922.rc3488301238@nixpkgs.nixlore.dev>
+References: <482922@nixpkgs.nixlore.dev> <482922.rc3488301238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#discussion_r3488301238
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482922#discussion_r3489155511
+X-GitHub-Login: ChanningHe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    with subtest("Periphery creates managed directories"):
 
-Can we test something functional instead of dirs being created?
+Thanks for the review! Added a `/version` curl on the inbound node, and a basic `systemctl is-active` check to make sure it doesn't crash on the onbound node.
