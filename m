@@ -1,49 +1,59 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "axunes" <axunes@axunes.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcv-rack: vendor 404'd fix-segfault-on-linux.patch
-Date: Mon, 29 Jun 2026 13:22:10 +0000
-Message-ID: <536656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcv-rack: vendor 404'd fix-segfault-on-linux.patch
+Date: Mon, 29 Jun 2026 13:22:11 +0000
+Message-ID: <536656.patch.59d20a630d74@nixpkgs.nixlore.dev>
+In-Reply-To: <536656@nixpkgs.nixlore.dev>
+References: <536656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536656/commits/59d20a630d7448400f150342edcca8afd58c1257
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseeds and closes https://github.com/NixOS/nixpkgs/pull/526617
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536656
-base-commit: 05331dea04b1ae4850d1de3e1f4b698cafc293ce
+ .../by-name/vc/vcv-rack/fix-segfault-on-linux.patch | 13 +++++++++++++
+ pkgs/by-name/vc/vcv-rack/package.nix                |  8 +++-----
+ 2 files changed, 16 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/vc/vcv-rack/fix-segfault-on-linux.patch
+
+diff --git a/pkgs/by-name/vc/vcv-rack/fix-segfault-on-linux.patch b/pkgs/by-name/vc/vcv-rack/fix-segfault-on-linux.patch
+new file mode 100644
+index 000000000000..09dbe3b94ff4
+--- /dev/null
++++ b/pkgs/by-name/vc/vcv-rack/fix-segfault-on-linux.patch
+@@ -0,0 +1,13 @@
++--- a/src/window/Window.cpp
+++++ b/src/window/Window.cpp
++@@ -819,6 +819,10 @@
++ 	glfwInitHint(GLFW_COCOA_MENUBAR, GLFW_FALSE);
++ #endif
++ 
+++#if defined ARCH_LIN
+++	glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
+++#endif
+++
++ 	glfwSetErrorCallback(errorCallback);
++ 	err = glfwInit();
++ 	if (err != GLFW_TRUE) {
+diff --git a/pkgs/by-name/vc/vcv-rack/package.nix b/pkgs/by-name/vc/vcv-rack/package.nix
+index d7dcbe4c22ca..814274392800 100644
+--- a/pkgs/by-name/vc/vcv-rack/package.nix
++++ b/pkgs/by-name/vc/vcv-rack/package.nix
+@@ -169,11 +169,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ./rack-minimize-vendoring.patch
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    (fetchpatch {
+-      name = "fix-segfault-on-linux.patch";
+-      url = "https://github.com/VCVRack/Rack/pull/1944.patch";
+-      hash = "sha256-dlndyCfCznGDzlWNWrQTgh+FtmsrrL2DVuRE0xCxUck=";
+-    })
++    # https://github.com/VCVRack/Rack/pull/1944
++    # https://github.com/VCVRack/Rack/commit/9f0eb9a0da8e9d6f1729f823555fdac2135214f0
++    ./fix-segfault-on-linux.patch
+   ];
+ 
+   prePatch = ''
