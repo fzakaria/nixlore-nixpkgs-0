@@ -1,15 +1,15 @@
-From: "Positrone311" <Positrone311@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rpcs3: error loading libwolfssl
-Date: Mon, 29 Jun 2026 12:51:13 +0000
-Message-ID: <518208.c4832798067@nixpkgs.nixlore.dev>
-In-Reply-To: <518208@nixpkgs.nixlore.dev>
-References: <518208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink1-tool: 2.4.0 -> 2.5.0
+Date: Mon, 29 Jun 2026 18:49:46 +0000
+Message-ID: <518132.merged.1782758986@nixpkgs.nixlore.dev>
+In-Reply-To: <518132@nixpkgs.nixlore.dev>
+References: <518132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518208#issuecomment-4832798067
-X-GitHub-Login: Positrone311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518132
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same issue is now present in stable 26.05
+Merged into master as 556bd36e36dad56f06e7c58210f1d6f528fdecf3.
