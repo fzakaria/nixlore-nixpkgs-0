@@ -1,15 +1,29 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wezterm: 0-unstable-2026-06-22 -> 0-unstable-2026-07-05
-Date: Mon, 29 Jun 2026 15:32:01 +0000
-Message-ID: <536327.r4593182083@nixpkgs.nixlore.dev>
-In-Reply-To: <536327@nixpkgs.nixlore.dev>
-References: <536327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
+Date: Mon, 29 Jun 2026 15:34:17 +0000
+Message-ID: <536489.rc3492876280@nixpkgs.nixlore.dev>
+In-Reply-To: <536489.rc3492010272@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev> <536489.rc3492010272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536327#pullrequestreview-4593182083
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3492876280
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does that update script do that `nix-update-script { extraArgs = [ "--version=branch" ]; };` doesn't?
+> diff --git a/pkgs/by-name/op/openscad/wrapper.nix b/pkgs/by-name/op/openscad/wrapper.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    # Add the OPENSCADPATH environment variable
+> +    makeWrapper ${openscad}/bin/openscad $out/bin/openscad \
+> +      --set OPENSCADPATH ${lib.makeSearchPath "share/openscad/libraries" selectedPackages}
+> +  '';
+> +
+> +  passthru = {
+> +    unwrapped = openscad;
+> +    withPackages = openscad.withPackages;
+
+I had thought there were some more sophisticated logic in `python3-with-packages.withPackages` (composing the two package selections or something), but it turns out that they just inherit from `python3`'s `passthru`.
+
+Let's keep it as is.
