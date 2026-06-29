@@ -1,30 +1,30 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: load the early-default library after early-init.el
-Date: Mon, 29 Jun 2026 06:59:02 +0000
-Message-ID: <536492.rc3489829404@nixpkgs.nixlore.dev>
-In-Reply-To: <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
-References: <536492@nixpkgs.nixlore.dev> <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gefyra: 2.5.1 -> 2.5.2
+Date: Mon, 29 Jun 2026 07:00:49 +0000
+Message-ID: <536369.c4829811955@nixpkgs.nixlore.dev>
+In-Reply-To: <536369@nixpkgs.nixlore.dev>
+References: <536369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536492#discussion_r3489829404
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536369#issuecomment-4829811955
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch b/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch
-> @@ -0,0 +1,140 @@
-> [...]
-> + optional Emacs Lisp package that has been installed.  @xref{Packaging
-> +@@ -358,7 +365,8 @@ Do not initialize any display; just start a server.
-> +
-> + @item --no-init-file
-> + @itemx -q
-> +-Do not load either the init file, or the @file{default} library.
-> ++Do not load either the init file, or the @file{default} and
-> ++@file{early-default} library.
+@tobifroe wants to merge this PR.
 
-```suggestion
-+@file{early-default} libraries.
-```
-Matching the fact that two libraries are mentioned.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tobifroe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tobifroe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
