@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herdr: 0.7.0 -> 0.7.1
-Date: Mon, 29 Jun 2026 05:58:09 +0000
-Message-ID: <536547.patch.8ef16b532652@nixpkgs.nixlore.dev>
-In-Reply-To: <536547@nixpkgs.nixlore.dev>
-References: <536547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wgpu-py: 0.31.0 -> 0.31.1, python3Packages.rendercanvas: 2.5.2 -> 2.6.3
+Date: Mon, 29 Jun 2026 05:59:23 +0000
+Message-ID: <536378.rc3489582601@nixpkgs.nixlore.dev>
+In-Reply-To: <536378@nixpkgs.nixlore.dev>
+References: <536378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536547/commits/8ef16b532652f44eb4973b099ccfb96761bc454f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378#discussion_r3489582601
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/herdr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/wgpu-py/triangle.nix b/pkgs/development/python-modules/wgpu-py/triangle.nix
+> @@ -0,0 +1,13 @@
+> [...]
+> +  python3,
+> +  python3Packages,
+> +  writeShellApplication,
+> +}:
+> +writeShellApplication {
+> +  name = "wgpu-py-triangle";
+> +  runtimeInputs = [
+> +    (python3.withPackages (ps: [ ps.wgpu-py ] ++ ps.wgpu-py.optional-dependencies.glfw))
 
-diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
-index 8b6971264498..324b3b3f2f58 100644
---- a/pkgs/by-name/he/herdr/package.nix
-+++ b/pkgs/by-name/he/herdr/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "herdr";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "ogulcancelik";
-     repo = "herdr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DjCSwhRMBRE9lSvjpX6m8IpoEgUbOP1jcmeXMlQlSQY=";
-+    hash = "sha256-/WnsUO1DuSmBfVo8LCFaDJEZvSrYnJZPyRNqASbPzV8=";
-   };
- 
--  cargoHash = "sha256-NHVSdXlGsqhI/Mij28TvdW0f6IKOglNgpBNb2sFXocI=";
-+  cargoHash = "sha256-enVFwIGTM7oBg3teWC6MO/bdT/jDIKbaxKq4jE9E0aw=";
- 
-   zigDeps = zig_0_15.fetchDeps {
-     inherit (finalAttrs) pname version;
+Just as a thought, wouldn't it be better if this used the python version the calling package was built for? That way we can more easily test the example on all supported python versions.
