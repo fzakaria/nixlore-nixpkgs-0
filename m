@@ -1,61 +1,50 @@
-From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
+From: "WiredMic" <WiredMic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wsjtz: 2.7.0-rc7-1.48 -> 2.0.16
-Date: Mon, 29 Jun 2026 13:16:23 +0000
-Message-ID: <536652.patch.54b83152fd5b@nixpkgs.nixlore.dev>
-In-Reply-To: <536652@nixpkgs.nixlore.dev>
-References: <536652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enforce alphabetical order in `pkgs/top-level/octave-packages.nix`
+Date: Mon, 29 Jun 2026 13:16:40 +0000
+Message-ID: <536653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536652/commits/54b83152fd5b3b4f1fc4ba9dfebc70553d369961
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536653
+X-GitHub-Login: WiredMic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ws/wsjtz/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+I have added `keep-sorted` comments to  `pkgs/top-level/octave-packages.nix` to help `nix fmt` to sort the octave packages in alphabetical order.
+This was almost the case, but now it is a requirement.
 
-diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
-index 715b1b60f03b..a18366c48128 100644
---- a/pkgs/by-name/ws/wsjtz/package.nix
-+++ b/pkgs/by-name/ws/wsjtz/package.nix
-@@ -1,17 +1,19 @@
- {
-   lib,
--  fetchzip,
-+  fetchFromGitHub,
-   wsjtx,
- }:
- 
- wsjtx.overrideAttrs (
-   finalAttrs: old: {
-     pname = "wsjtz";
--    version = "2.7.0-rc7-1.48";
-+    version = "2.0.16";
- 
--    src = fetchzip {
--      url = "mirror://sourceforge/wsjt-z/Source/wsjtz-${finalAttrs.version}.zip";
--      hash = "sha256-8PHbBlF0MtIgLn4HCFkbGivy8vBwg7NbvjMLaRj+4nI=";
-+    src = fetchFromGitHub {
-+      owner = "sq9fve";
-+      repo = "wsjt-z";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-O7HHAr3am4bH4b/RldoaB9LWWhciUbDc+u+lPO60UUY=";
-     };
- 
-     postInstall = ''
-@@ -19,12 +21,9 @@ wsjtx.overrideAttrs (
-       mv $out/bin/wsjtx_app_version $out/bin/wsjtz_app_version
-     '';
- 
--    # Source isn't available in Git.
--    passthru = lib.removeAttrs old.passthru [ "updateScript" ];
--
-     meta = {
-       description = "WSJT-X fork, primarily focused on automation and enhanced functionality";
--      homepage = "https://sourceforge.net/projects/wsjt-z/";
-+      homepage = "https://github.com/sq9fve/wsjt-z";
-       license = lib.licenses.gpl3Only;
-       platforms = lib.platforms.linux;
-       maintainers = with lib.maintainers; [
+Is this a good change @ravenjoad?
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536653
+base-commit: b24fdd263c8d83c3076a2243f27beea48bee4bc9
