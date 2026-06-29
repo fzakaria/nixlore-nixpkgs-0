@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: use nixos-render-docs from tree
-Date: Mon, 29 Jun 2026 14:04:05 +0000
-Message-ID: <535702.rc3492275539@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 14:22:32 +0000
+Message-ID: <535702.rc3492399243@nixpkgs.nixlore.dev>
 In-Reply-To: <535702.rc3491928333@nixpkgs.nixlore.dev>
 References: <535702@nixpkgs.nixlore.dev> <535702.rc3491928333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535702#discussion_r3492275539
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535702#discussion_r3492399243
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    }
 > +  );
 
-This addresses the "rebuild the world" issue without needing to filter for "primary" branches. Nice!
+> That's probably a non-issue in practice, but worth considering as (theoretically) it could lead to unexpected and confusing CI errors in PRs that affect nixos-render-docs itself.
 
-However, one downside is that master's `nixos-render-docs` package would need to maintain compatibility with _both_ master's inputs and the ci-pinned inputs.
+I would like trying. If we ever run into such a case where that happens we can still solve it then. This PR would already improve our (docs) workflows.
 
-That's probably a non-issue in practice, but worth considering as (theoretically) it could lead to unexpected and confusing CI errors in PRs that affect `nixos-render-docs` itself.
+I'd like to get the docs work rolling this summer. Once we are done, or no frequent changes need to be made to the renderer, we can remove this change again.
