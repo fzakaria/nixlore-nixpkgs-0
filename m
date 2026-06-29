@@ -1,15 +1,15 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: use nix-shell shebang and npm registry in update script
-Date: Mon, 29 Jun 2026 07:58:56 +0000
-Message-ID: <536298.c4830221362@nixpkgs.nixlore.dev>
-In-Reply-To: <536298@nixpkgs.nixlore.dev>
-References: <536298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
+Date: Mon, 29 Jun 2026 07:59:58 +0000
+Message-ID: <536553.merged.1782719998@nixpkgs.nixlore.dev>
+In-Reply-To: <536553@nixpkgs.nixlore.dev>
+References: <536553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536298#issuecomment-4830221362
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536553
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it's normal that the bot is taking some time. It doesn't operate push-based (i.e., generate a pr as soon as a new release has been tagged) but instead runs a package's update script periodically, so it can sometime take a few days.
+Merged into master as 426aab169683971ef3fa4c65d356a0de985d48bb.
