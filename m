@@ -1,13 +1,13 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildFHSEnv, appimageTools: support finalAttrs
-Date: Sun, 28 Jun 2026 17:16:17 +0000
-Message-ID: <498806.rc3488252746@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 17:04:32 +0000
+Message-ID: <498806.rc3493436340@nixpkgs.nixlore.dev>
 In-Reply-To: <498806.rc3487601658@nixpkgs.nixlore.dev>
 References: <498806@nixpkgs.nixlore.dev> <498806.rc3487601658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3488252746
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498806#discussion_r3493436340
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  constructDrv = stdenv.mkDerivation;
 > +  excludeDrvArgNames = [
 
-Okay, took me a bit to wrap my head around but add lib.makeOverridable makes sense for buildFhsEnv; though maybe another option would be for the derivation to inherit all the arguments, prefix all of them with finalAttrs and not use makeOverridable? I'm not sure which one would be the most idiomatic.
+> maybe another option would be for the derivation to inherit all the arguments, prefix all of them with finalAttrs and not use makeOverridable
 
-As for extraInstallCommands, if i understand well we have to prefix is with finalAttrs, which is fine by me; however, should we do this with every single argument?
+I think most would prefer wrapping it with makeOverridable. Passing those args to mkdrv would cause args to be passed as envvars causing unnecessary rebuilds (and might cause side effects)
+
+> if i understand well we have to prefix is with finalAttrs
+
+you need to read what's passed into the call. `bin` is a local let-in so there's no `finalAttrs.bin` to pass. for `executableNames`, yes
