@@ -1,49 +1,74 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] playwright: 1.60.0 -> 1.61.1
-Date: Mon, 29 Jun 2026 11:08:19 +0000
-Message-ID: <536618@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_movim:_0.34_=E2=86=92_0.34.1?=
+Date: Mon, 29 Jun 2026 11:08:20 +0000
+Message-ID: <536617.patch.04a362192968@nixpkgs.nixlore.dev>
+In-Reply-To: <536617@nixpkgs.nixlore.dev>
+References: <536617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536618
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536617/commits/04a362192968a52dec31c8169614bee3bc1f5dc1
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-closes https://github.com/NixOS/nixpkgs/issues/535844
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536618
-base-commit: 3d0066863cdbc16c8b51997df043ef9d1fc1f8dd
+ pkgs/by-name/mo/movim/package.nix | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/movim/package.nix b/pkgs/by-name/mo/movim/package.nix
+index e7af069352ad..4784439df727 100644
+--- a/pkgs/by-name/mo/movim/package.nix
++++ b/pkgs/by-name/mo/movim/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   writeShellScript,
+   dash,
++  gitMinimal,
+   php,
+   phpCfg ? null,
+   withPostgreSQL ? true, # “strongly recommended” according to docs
+@@ -44,13 +45,13 @@ let
+ in
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "movim";
+-  version = "0.34";
++  version = "0.34.1";
+ 
+   src = fetchFromGitHub {
+     owner = "movim";
+     repo = "movim";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-E2n0YxNCaNEseGjLLhFDBdvrGg/XfzxU+T/rw/6Y/qY=";
++    hash = "sha256-2RWTx/mhMAi13v7BUfJmGvkPc4iqKdVR0B5rCbD5YaQ=";
+   };
+ 
+   php = php.buildEnv (
+@@ -88,7 +89,26 @@ php.buildComposerProject2 (finalAttrs: {
+     ++ lib.optional minify.style.enable lightningcss
+     ++ lib.optional minify.svg.enable scour;
+ 
+-  vendorHash = "sha256-Vs98gZAthDuYCdZiKSwmh+en4admfXSbDeoZXdbt8hQ=";
++  # Composer ≥2.8 defaults preferred-install to
++  # dist only (not auto), which prevents fallback
++  # to git clone when dist downloads fail (such as
++  # MS GitHub’s codeload.* in the build sandbox).
++  composerVendor = php.mkComposerVendor {
++    inherit (finalAttrs)
++      pname
++      src
++      version
++      vendorHash
++      php
++      ;
++
++    postPatch = ''
++      composer config preferred-install auto
++    '';
++    nativeBuildInputs = [ gitMinimal ];
++  };
++
++  vendorHash = "sha256-hSXi1jKilsfhe5P7ElGydxu6uxOpYNeRhHlZGzgkUXw=";
+ 
+   postPatch = ''
+     # Our modules are already wrapped, removes missing *.so warnings;
