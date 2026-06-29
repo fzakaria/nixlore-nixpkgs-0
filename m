@@ -1,27 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archon-lite: add desktop entry
-Date: Mon, 29 Jun 2026 13:34:44 +0000
-Message-ID: <536137.rc3492083323@nixpkgs.nixlore.dev>
-In-Reply-To: <536137.patch.47eed53c8723@nixpkgs.nixlore.dev>
-References: <536137@nixpkgs.nixlore.dev> <536137.patch.47eed53c8723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.0 -> 1.23.1
+Date: Mon, 29 Jun 2026 13:49:58 +0000
+Message-ID: <536111.c4833318042@nixpkgs.nixlore.dev>
+In-Reply-To: <536111@nixpkgs.nixlore.dev>
+References: <536111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536137#discussion_r3492083323
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536111#issuecomment-4833318042
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/archon-lite/package.nix b/pkgs/by-name/ar/archon-lite/package.nix
-> @@ -11,10 +11,23 @@ let
-> [...]
-> +    mkdir -p $out/share/applications
-> +    mkdir -p $out/share/icons/hicolor/512x512/apps
-> +    cp -r ${extracted}/usr/share/icons/hicolor/512x512/apps/'Archon App Lite.png' $out/share/icons/hicolor/512x512/apps/archon-lite.png
-> +    chmod -R +w $out/share/
-> +    test ! -e $out/share/icons/hicolor/0x0 # check for regression of https://github.com/electron-userland/electron-builder/issues/5294
-> +    cp ${extracted}/'Archon App Lite.desktop' $out/share/applications/archon-lite.desktop
-> +    sed -i 's@^Exec=AppRun --no-sandbox@Exec=archon-lite@g' $out/share/applications/archon-lite.desktop
-> +    sed -i 's@^Icon=Archon App Lite@Icon=archon-lite@g' $out/share/applications/archon-lite.desktop
+@kuflierl wants to merge this PR.
 
-please use substituteInPlace instead of sed
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kuflierl is a maintainer of all touched packages on the staging-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/staging-26.05) for merge (#306934)
