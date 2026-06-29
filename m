@@ -1,82 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lubelogger: 1.6.7 -> 1.6.8
-Date: Mon, 29 Jun 2026 11:19:18 +0000
-Message-ID: <536621.patch.4424086b5666@nixpkgs.nixlore.dev>
-In-Reply-To: <536621@nixpkgs.nixlore.dev>
-References: <536621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pgrok: 1.5.0 -> 1.7.0, use pnpm 11
+Date: Mon, 29 Jun 2026 11:20:07 +0000
+Message-ID: <536615.c4831887638@nixpkgs.nixlore.dev>
+In-Reply-To: <536615@nixpkgs.nixlore.dev>
+References: <536615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536621/commits/4424086b5666f5da7e4967c8e4ad0bbe861247d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536615#issuecomment-4831887638
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lubelogger/deps.json   | 21 +++++++++++++--------
- pkgs/by-name/lu/lubelogger/package.nix |  4 ++--
- 2 files changed, 15 insertions(+), 10 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/lubelogger/deps.json b/pkgs/by-name/lu/lubelogger/deps.json
-index 20ecb61e9364..c14ba5ba99f4 100644
---- a/pkgs/by-name/lu/lubelogger/deps.json
-+++ b/pkgs/by-name/lu/lubelogger/deps.json
-@@ -19,25 +19,30 @@
-     "version": "4.17.0",
-     "hash": "sha256-LGruedMrHrI0AXHcXOFxsYP2awwPbrC9Q41AeQk4+9U="
-   },
-+  {
-+    "pname": "Microsoft.Bcl.Cryptography",
-+    "version": "10.0.2",
-+    "hash": "sha256-+OYtcWsd1qZcEXadYeA4t6+pyADg1APQCxpKUtP002M="
-+  },
-   {
-     "pname": "Microsoft.IdentityModel.Abstractions",
--    "version": "8.18.0",
--    "hash": "sha256-mkguJA4aXIVVQvSJ9Duq9mivbGXAIkLQp3a8PKy223A="
-+    "version": "8.19.1",
-+    "hash": "sha256-7Y4j3WTI5fIXnt5h7WNygm8jCWHTK4JbREumCc3SfnM="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.JsonWebTokens",
--    "version": "8.18.0",
--    "hash": "sha256-MdqY9CGRs+fTLb3HYYcSfuzqDFo4Dpho4McFWWferjA="
-+    "version": "8.19.1",
-+    "hash": "sha256-HQYkEF4YAqSxOBBXzSB++frSxvjwLUgpI4AuQsbFY4g="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.Logging",
--    "version": "8.18.0",
--    "hash": "sha256-09WyYskyL8gjjVDzoZBQAGXgsPmyagWftALSBCdt4gg="
-+    "version": "8.19.1",
-+    "hash": "sha256-zp+JxFS4feqSum93vDuckx/2P8ZhxWjtSryTGWudRc8="
-   },
-   {
-     "pname": "Microsoft.IdentityModel.Tokens",
--    "version": "8.18.0",
--    "hash": "sha256-sFhonZW9G6H4ooQ6N/78fkZvADZ2Hf5WAS3FKd/ue1E="
-+    "version": "8.19.1",
-+    "hash": "sha256-kzZPJ0XvHCnKvxgxqhy5O4iJd2SbZPTXdA1czY/LNBc="
-   },
-   {
-     "pname": "MimeKit",
-diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index bd6410c6d828..9acfee56e99d 100644
---- a/pkgs/by-name/lu/lubelogger/package.nix
-+++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "lubelogger";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchFromGitHub {
-     owner = "hargata";
-     repo = "lubelog";
-     rev = "v${version}";
--    hash = "sha256-goj9xGHZaX6XMYqlvOpabTXTT3/GcuvcRjr6GwVTFA4=";
-+    hash = "sha256-ePzR6TmByUBWGuOEg8WKMpvQT7qHGkZuBF8CkTwMtuY=";
-   };
- 
-   projectFile = "CarCareTracker.sln";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536615`
+Commit: [`fae3e931b58bb907e9cb57113b09656e5cfb1b7c`](https://github.com/NixOS/nixpkgs/commit/fae3e931b58bb907e9cb57113b09656e5cfb1b7c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fae3e931b58bb907e9cb57113b09656e5cfb1b7c..pull/536615/head))
+Merge: [`64833f9b84b2313505f21fcbbe47dc647be6786c`](https://github.com/NixOS/nixpkgs/commit/64833f9b84b2313505f21fcbbe47dc647be6786c)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28367953536/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/yk3sxc2zfmzd14p3iawr0p1skkxjn0x6-pgrok-1.7.0-server \
+  /nix/store/h75p6vg33b2szqa1a4xb7v6h2rm4p042-pgrok-1.7.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/50w6zm92jcwc7syhrwb9wfg7hnx7j745-pgrok-1.7.0-server \
+  /nix/store/4hjn5lrknkrydmhhg246z4f32vqdwckc-pgrok-1.7.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pgrok
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pgrok
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pgrok
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pgrok
