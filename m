@@ -1,46 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scanpy: 1.12.1 -> 1.12.2
-Date: Mon, 29 Jun 2026 15:23:06 +0000
-Message-ID: <536694.c4834183966@nixpkgs.nixlore.dev>
-In-Reply-To: <536694@nixpkgs.nixlore.dev>
-References: <536694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pulumi: 3.192.0 -> 3.253.0
+Date: Mon, 29 Jun 2026 15:24:05 +0000
+Message-ID: <536699.rc3492810508@nixpkgs.nixlore.dev>
+In-Reply-To: <536699.patch.00b024aca8b2@nixpkgs.nixlore.dev>
+References: <536699@nixpkgs.nixlore.dev> <536699.patch.00b024aca8b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536694#issuecomment-4834183966
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536699#discussion_r3492810508
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-nodejs/package.nix
+> @@ -23,8 +23,10 @@ buildGoModule (finalAttrs: {
+>    checkFlags = [
+>      "-skip=^${
+>        lib.concatStringsSep "$|^" [
+> -        "TestLanguage"
+>          "TestGetProgramDependencies"
+> +        "TestLanguageTSC"
+> +        "TestLanguageTSNode"
+> +        "TestLanguageBun"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536694`
-Commit: `fd64a8182e55e78ab6d301540e48e5a388ef4474`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.scanpy
-- python313Packages.scverse-misc
-- python314Packages.scanpy
-- python314Packages.scverse-misc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.scverse-misc
-- python314Packages.scverse-misc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.scverse-misc
-- python314Packages.scverse-misc
+Similar situation here: 
+- https://github.com/pulumi/pulumi/pull/21705
+- https://github.com/pulumi/pulumi/pull/22049/changes#diff-bf111ae26b96b69c4c1cba8a7617f91eedf531040b2fae5e4e5c3e1bfcd003f5
