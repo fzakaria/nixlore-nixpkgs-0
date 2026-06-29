@@ -1,43 +1,30 @@
 From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] folo: 0.6.3 -> 1.10.0; add nix-update-script
-Date: Mon, 29 Jun 2026 15:53:49 +0000
-Message-ID: <442838.rc3493001752@nixpkgs.nixlore.dev>
-In-Reply-To: <442838.rc3488425005@nixpkgs.nixlore.dev>
-References: <442838@nixpkgs.nixlore.dev> <442838.rc3488425005@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 16:07:31 +0000
+Message-ID: <442838.c4834586350@nixpkgs.nixlore.dev>
+In-Reply-To: <442838@nixpkgs.nixlore.dev>
+References: <442838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#discussion_r3493001752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#issuecomment-4834586350
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
-> @@ -109,24 +115,34 @@ stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [
-> +      "--version-regex"
-> +      "^desktop/v([0-9]+\\.[0-9]+\\.[0-9]+)$"
-> +    ];
-> +  };
+## :white_check_mark: `nixpkgs-review` result
 
-The update script works for me:
-```
-nixpkgs on  folo-bump:master [≡⇡] via  impure (nix-shell-env) took 3s 
-› nix-shell maintainers/scripts/update.nix --argstr package folo
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Going to be running update for following packages:
- - folo-1.10.0
+Command: `nixpkgs-review pr 442838`
+Commit: [`809e1fe00714eb4a03cda9e8362ec6029b43a372`](https://github.com/NixOS/nixpkgs/commit/809e1fe00714eb4a03cda9e8362ec6029b43a372) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/809e1fe00714eb4a03cda9e8362ec6029b43a372..pull/442838/head))
+Merge: [`22fdd4753858b9765fc4d6673c9377a58bee1c89`](https://github.com/NixOS/nixpkgs/commit/22fdd4753858b9765fc4d6673c9377a58bee1c89)
 
-Press Enter key to continue...
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/28385205516/attempts/1
 
-Running update for:
-Enqueuing group of 1 packages
- - folo-1.10.0: UPDATING ...
- - folo-1.10.0: DONE.
+---
+### `x86_64-linux`
 
-Packages updated!
-```
+  :white_check_mark: 1 package built:
+
+- folo
