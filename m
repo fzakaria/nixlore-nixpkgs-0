@@ -1,15 +1,27 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-ofi-nccl: 1.19.2 -> 1.20.0
-Date: Mon, 29 Jun 2026 13:38:07 +0000
-Message-ID: <536031.c4833214606@nixpkgs.nixlore.dev>
-In-Reply-To: <536031@nixpkgs.nixlore.dev>
-References: <536031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.16-2 -> 0.4.18-1
+Date: Mon, 29 Jun 2026 13:38:37 +0000
+Message-ID: <535969.c4833218832@nixpkgs.nixlore.dev>
+In-Reply-To: <535969@nixpkgs.nixlore.dev>
+References: <535969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536031#issuecomment-4833214606
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535969#issuecomment-4833218832
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535969`
+Commit: `88f70efe32705828a0c83c3decbc530821ce225c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
