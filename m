@@ -1,34 +1,24 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/OWNERS: update nginx maintainers
-Date: Mon, 29 Jun 2026 08:56:02 +0000
-Message-ID: <536585.patch.15a598bb64f4@nixpkgs.nixlore.dev>
-In-Reply-To: <536585@nixpkgs.nixlore.dev>
-References: <536585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gogup: 1.3.0 -> 1.7.1
+Date: Mon, 29 Jun 2026 08:57:13 +0000
+Message-ID: <536586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536585/commits/15a598bb64f41f4a418a647fdf037a2f2a25b144
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/OWNERS | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #536481.
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 2583a7bd71e4..113a379af0aa 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -327,6 +327,11 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /nixos/tests/kea.nix @mweinelt
- /nixos/tests/knot.nix @mweinelt
- 
-+# Web servers
-+/doc/packages/nginx.section.md @leona-ya @Ma27
-+/pkgs/servers/http/nginx/ @helsinki-Jo @leona-ya @Ma27
-+/nixos/modules/services/web-servers/nginx/ @leona-ya @Ma27
-+
- # D
- /pkgs/build-support/dlang @jtbx @TomaSajt
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536586
+base-commit: 09a37fd13790e3090f747ff716ac87068381fd34
