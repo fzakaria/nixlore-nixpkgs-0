@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sigima: 1.1.4 -> 1.1.5
-Date: Mon, 29 Jun 2026 07:21:26 +0000
-Message-ID: <536545.c4829955980@nixpkgs.nixlore.dev>
-In-Reply-To: <536545@nixpkgs.nixlore.dev>
-References: <536545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monkeys-audio: 13.06 -> 13.13
+Date: Mon, 29 Jun 2026 07:23:03 +0000
+Message-ID: <536449.merged.1782717783@nixpkgs.nixlore.dev>
+In-Reply-To: <536449@nixpkgs.nixlore.dev>
+References: <536449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536545#issuecomment-4829955980
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536449
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 0ab066ffc79fae423ca5ffb17e8abb7ddfef27cb.
