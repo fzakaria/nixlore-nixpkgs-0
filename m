@@ -1,17 +1,16 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdecl: 18.5 -> 18.7.2
-Date: Sun, 28 Jun 2026 12:54:22 +0000
-Message-ID: <526104.r4587546945@nixpkgs.nixlore.dev>
-In-Reply-To: <526104@nixpkgs.nixlore.dev>
-References: <526104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libr3: migrate to pcre2 and modernize
+Date: Mon, 29 Jun 2026 06:01:54 +0000
+Message-ID: <526145.c4829431637@nixpkgs.nixlore.dev>
+In-Reply-To: <526145@nixpkgs.nixlore.dev>
+References: <526145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526104#pullrequestreview-4587546945
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526145#issuecomment-4829431637
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't looked at the update itself. Built on `x86_64-linux`, `aach64-linux` and `x86_64-darwin` with my suggestions applied.
-
-https://github.com/user-attachments/assets/a45e7d61-3251-473d-8428-0821c93140cc
+I have seen something like this before... This is a shot on the dark, but does it work if you add `-ffat-lto-objects` C flag?
+Some builds first create a static library object and then build against that, and our LTO can interfere with that. Maybe worth a try, though i'd need more logs to say confidently whether this is the same thing.
