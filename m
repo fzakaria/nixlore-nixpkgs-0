@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.dbt-protos: 1.0.455 -> 1.0.644
-Date: Sun, 21 Jun 2026 12:13:29 +0000
-Message-ID: <509417.c4761912300@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 18:53:41 +0000
+Message-ID: <509417.c4835937391@nixpkgs.nixlore.dev>
 In-Reply-To: <509417@nixpkgs.nixlore.dev>
 References: <509417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509417#issuecomment-4761912300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509417#issuecomment-4835937391
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,14 +31,14 @@ meta.homepage for python3Packages.dbt-protos is: https://github.com/dbt-labs/pro
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.0.533 with grep in /nix/store/78s9r992bgwv896nvp0010sw2rpb7k3r-python3.13-dbt-protos-1.0.533
-- found 1.0.533 in filename of file in /nix/store/78s9r992bgwv896nvp0010sw2rpb7k3r-python3.13-dbt-protos-1.0.533
+- found 1.0.534 with grep in /nix/store/0s8jngfi2w3q88k8s9q36ksgg2fha6is-python3.13-dbt-protos-1.0.534
+- found 1.0.534 in filename of file in /nix/store/0s8jngfi2w3q88k8s9q36ksgg2fha6is-python3.13-dbt-protos-1.0.534
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-13 total rebuild path(s)
+15 total rebuild path(s)
 
 13 package rebuild(s)
 
@@ -62,7 +62,7 @@ python314Packages.dbt-protos
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/78s9r992bgwv896nvp0010sw2rpb7k3r-python3.13-dbt-protos-1.0.533 \
+nix-store -r /nix/store/0s8jngfi2w3q88k8s9q36ksgg2fha6is-python3.13-dbt-protos-1.0.534 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -74,16 +74,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.dbt-protos https://github.com/r-ryantm/nixpkgs/archive/0f7689bc03b76400152b1642b774d8c90dfd764a.tar.gz
+nix-build -A python3Packages.dbt-protos https://github.com/r-ryantm/nixpkgs/archive/e69e2eac91d6b26bb175eadbe2e1011684d32dc6.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/0f7689bc03b76400152b1642b774d8c90dfd764a#python3Packages.dbt-protos
+nix build github:r-ryantm/nixpkgs/e69e2eac91d6b26bb175eadbe2e1011684d32dc6#python3Packages.dbt-protos
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/78s9r992bgwv896nvp0010sw2rpb7k3r-python3.13-dbt-protos-1.0.533
-ls -la /nix/store/78s9r992bgwv896nvp0010sw2rpb7k3r-python3.13-dbt-protos-1.0.533/bin
+ls -la /nix/store/0s8jngfi2w3q88k8s9q36ksgg2fha6is-python3.13-dbt-protos-1.0.534
+ls -la /nix/store/0s8jngfi2w3q88k8s9q36ksgg2fha6is-python3.13-dbt-protos-1.0.534/bin
 ```
 ---
 
@@ -101,7 +101,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `0f7689bc03b76400152b1642b774d8c90dfd764a`
+Commit: `e69e2eac91d6b26bb175eadbe2e1011684d32dc6`
 
 ---
 ### `x86_64-linux`
@@ -113,8 +113,8 @@ Commit: `0f7689bc03b76400152b1642b774d8c90dfd764a`
 
   :white_check_mark: 9 packages built:
 
-- python313Packages.dbt-adapters
 - dbt (python313Packages.dbt-core)
+- python313Packages.dbt-adapters
 - python313Packages.dbt-common
 - python313Packages.dbt-postgres
 - python313Packages.dbt-protos
