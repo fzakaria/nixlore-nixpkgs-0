@@ -1,51 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/containers: fix IPv4-mapped addresses
-Date: Mon, 29 Jun 2026 12:26:19 +0000
-Message-ID: <536638.patch.0d665774b30b@nixpkgs.nixlore.dev>
-In-Reply-To: <536638@nixpkgs.nixlore.dev>
-References: <536638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] teamtype: De-vendor libgit2
+Date: Mon, 29 Jun 2026 12:26:59 +0000
+Message-ID: <536634.c4832523674@nixpkgs.nixlore.dev>
+In-Reply-To: <536634@nixpkgs.nixlore.dev>
+References: <536634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536638/commits/0d665774b30baedfbc11a785cd4eee25e556aae8
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536634#issuecomment-4832523674
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lib.network.ipv6.fromString tries to parse the address and fails with
-IPv4-mapped addresses, but we actually just want to extract the prefix,
-so do this using string operations, as for IPv4.
+## `nixpkgs-review` result
 
-Fixes issue #530543.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 536634`
+Commit: [`6cb2bcce232115a651de6bd2232e313cffa174ed`](https://github.com/NixOS/nixpkgs/commit/6cb2bcce232115a651de6bd2232e313cffa174ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6cb2bcce232115a651de6bd2232e313cffa174ed..pull/536634/head))
+Merge: [`3f54b7ceaedfce43e3077a6161808e3ee766e2ec`](https://github.com/NixOS/nixpkgs/commit/3f54b7ceaedfce43e3077a6161808e3ee766e2ec)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28371255733/attempts/1
+
 ---
- nixos/modules/virtualisation/nixos-containers.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index dd9177a5bd21..a34b5075465a 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -524,8 +524,8 @@ let
-     tmpfs = null;
-   };
- 
--  # Parses an IPv4 address with an optional prefix
--  ipv4FromString =
-+  # Parses an IP address with an optional prefix
-+  ipFromString =
-     str:
-     let
-       segments = lib.splitString "/" str;
-@@ -610,10 +610,10 @@ in
-                                 networking.interfaces = lib.mkIf config.privateNetwork (
-                                   lib.mkMerge [
-                                     (lib.mkIf (config.localAddress != null) {
--                                      eth0.ipv4.addresses = [ (ipv4FromString config.localAddress) ];
-+                                      eth0.ipv4.addresses = [ (ipFromString config.localAddress) ];
-                                     })
-                                     (lib.mkIf (config.localAddress6 != null) {
--                                      eth0.ipv6.addresses = [ (lib.network.ipv6.fromString config.localAddress6) ];
-+                                      eth0.ipv6.addresses = [ (ipFromString config.localAddress6) ];
-                                     })
-                                   ]
-                                 );
+  :white_check_mark: 1 package built:
+
+- teamtype
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teamtype
