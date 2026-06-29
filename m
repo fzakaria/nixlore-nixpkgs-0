@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 50.4.0 -> 50.8.0
-Date: Mon, 29 Jun 2026 22:36:11 +0000
-Message-ID: <527522.c4837847746@nixpkgs.nixlore.dev>
-In-Reply-To: <527522@nixpkgs.nixlore.dev>
-References: <527522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypaper-engine: init at 3.0.0
+Date: Mon, 29 Jun 2026 22:58:38 +0000
+Message-ID: <527401.rc3495165792@nixpkgs.nixlore.dev>
+In-Reply-To: <527401.rc3408578208@nixpkgs.nixlore.dev>
+References: <527401@nixpkgs.nixlore.dev> <527401.rc3408578208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527522#issuecomment-4837847746
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527401#discussion_r3495165792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536825
+> diff --git a/pkgs/by-name/wa/waypaper-engine/package.nix b/pkgs/by-name/wa/waypaper-engine/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  postInstall = ''
+> +    makeWrapper ${electron}/bin/electron $out/bin/waypaper-engine \
+> +      --add-flags $out/libexec/waypaper-engine/apps/desktop/dist-electron/main.js
+> +
+> +    makeWrapper ${finalAttrs.passthru.backend}/bin/daemon $out/bin/waypaper-daemon \
+
+Now that I thought again about this, it probably does not matter
