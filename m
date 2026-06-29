@@ -1,68 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: 0.9.6 -> 0.10.1
-Date: Mon, 29 Jun 2026 20:50:34 +0000
-Message-ID: <536796.patch.01c36952b2fb@nixpkgs.nixlore.dev>
-In-Reply-To: <536796@nixpkgs.nixlore.dev>
-References: <536796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-25.11] maintainers/github-teams.json: Automated sync
+Date: Mon, 29 Jun 2026 20:51:03 +0000
+Message-ID: <536797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536796/commits/01c36952b2fb01091e5d645e4caff3753760427a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/open-webui/open-webui/compare/v0.9.6...v0.10.1
+Bot-based backport to `release-25.11`, triggered by a label in #536788.
 
-Changelog: https://github.com/open-webui/open-webui/blob/v0.10.0/CHANGELOG.md
-Changelog: https://github.com/open-webui/open-webui/blob/v0.10.1/CHANGELOG.md
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/op/open-webui/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index f5366a570a6e..225007c43a2c 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -9,13 +9,13 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.9.6";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     tag = "v${version}";
--    hash = "sha256-0d9GfBQY6YtsUbHeO6NTFPFHV6WE51D4fq+NfsM7J5g=";
-+    hash = "sha256-ec/pmmjuFDYsL4MwHbTiw8PxG9iMHM/ntGfJIm3OpH8=";
-   };
- 
-   frontend = buildNpmPackage rec {
-@@ -23,14 +23,14 @@ let
-     inherit version src;
- 
-     # the backend for run-on-client-browser python execution
--    # must match lock file in open-webui
-+    # must match the version that is locked in package-lock.json
-     pyodideVersion = "0.28.3";
-     pyodide = fetchurl {
-       hash = "sha256-fcqubT8VmGoJ8PnmxHE6DA8kv/DJDHToWoFyPxvGCUA=";
-       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
-     };
- 
--    npmDepsHash = "sha256-NhDsqfP95RAbSarM07OSII8vbPYWScRMxtWt+gRQ/4c=";
-+    npmDepsHash = "sha256-hHBTbiEaZsyfZWpwiNNbGOJTt6Bor0FKClYrCY5mjzE=";
- 
-     npmFlags = [ "--force" ];
- 
-@@ -150,8 +150,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-       openpyxl
-       opensearch-py
-       pandas
--      peewee
--      peewee-migrate
-       pillow
-       psutil
-       psycopg
+GitHub: https://github.com/NixOS/nixpkgs/pull/536797
+base-commit: 9c9ad9ab3b63b45f3f8e8c712f4d3a64ace99351
