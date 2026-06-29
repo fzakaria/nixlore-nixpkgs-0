@@ -1,15 +1,15 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: add cuda_nvrtc to buildInputs for CUDA
-Date: Mon, 29 Jun 2026 00:53:08 +0000
-Message-ID: <536242.closed.1782694388@nixpkgs.nixlore.dev>
-In-Reply-To: <536242@nixpkgs.nixlore.dev>
-References: <536242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.35.4-unstable-2026-06-19 -> 0.39.0-unstable-2026-06-26
+Date: Mon, 29 Jun 2026 00:53:57 +0000
+Message-ID: <536374.merged.1782694437@nixpkgs.nixlore.dev>
+In-Reply-To: <536374@nixpkgs.nixlore.dev>
+References: <536374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536242
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536374
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as eccb63bfada7210fad65561487acfcf09db42cb0.
