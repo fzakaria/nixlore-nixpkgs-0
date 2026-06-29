@@ -1,17 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha-theme-nazhua: 0.8.0 -> 1.2.0
-Date: Mon, 29 Jun 2026 14:50:35 +0000
-Message-ID: <536624.r4592866500@nixpkgs.nixlore.dev>
-In-Reply-To: <536624@nixpkgs.nixlore.dev>
-References: <536624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcore: 1.13.6 -> 1.13.8
+Date: Mon, 29 Jun 2026 14:53:27 +0000
+Message-ID: <536659.merged.1782744807@nixpkgs.nixlore.dev>
+In-Reply-To: <536659@nixpkgs.nixlore.dev>
+References: <536659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536624#pullrequestreview-4592866500
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536659
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Merged into master as 7d1158d432d3d94b95d982671f3e8ede67506535.
