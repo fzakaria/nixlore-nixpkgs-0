@@ -1,74 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] python314Packages.py-opensonic: 9.1.0 -> 10.0.0, enable tests
-Date: Mon, 29 Jun 2026 15:38:32 +0000
-Message-ID: <536704.patch.897cdc782188@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] python314Packages.pyblu: 2.0.6 -> 2.0.8
+Date: Mon, 29 Jun 2026 15:38:33 +0000
+Message-ID: <536704.patch.e19d11fbc238@nixpkgs.nixlore.dev>
 In-Reply-To: <536704@nixpkgs.nixlore.dev>
 References: <536704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/897cdc7821880ee12ad72f2ba4c576e15c11895a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/e19d11fbc238cd47980bc5376f452e29a5922f9c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/khers/py-opensonic/compare/v9.1.0...v10.0.0
+Diff: https://github.com/LouisChrist/pyblu/compare/v2.0.6...v2.0.8
 
-Changelog: https://github.com/khers/py-opensonic/blob/refs/tags/v10.0.0/CHANGELOG.md
+Changelog: https://github.com/LouisChrist/pyblu/releases/tag/v2.0.7
+Changelog: https://github.com/LouisChrist/pyblu/releases/tag/v2.0.8
 ---
- .../python-modules/py-opensonic/default.nix   | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pyblu/default.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-opensonic/default.nix b/pkgs/development/python-modules/py-opensonic/default.nix
-index 831ae47316b9..1df9023f1d9f 100644
---- a/pkgs/development/python-modules/py-opensonic/default.nix
-+++ b/pkgs/development/python-modules/py-opensonic/default.nix
-@@ -1,23 +1,24 @@
+diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
+index baa7ff79bd63..6c2cea7a524f 100644
+--- a/pkgs/development/python-modules/pyblu/default.nix
++++ b/pkgs/development/python-modules/pyblu/default.nix
+@@ -1,25 +1,25 @@
  {
-   lib,
-+  aiohttp,
+   aiohttp,
+-  aioresponses,
    buildPythonPackage,
    fetchFromGitHub,
--  setuptools,
--  aiohttp,
-   mashumaro,
--  requests,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  setuptools,
+   hatchling,
+   lib,
+   lxml,
++  mocket,
+   pytest-asyncio,
+   pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "py-opensonic";
--  version = "9.1.0";
-+  version = "10.0.0";
+   pname = "pyblu";
+-  version = "2.0.6";
++  version = "2.0.8";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "khers";
-     repo = "py-opensonic";
+     owner = "LouisChrist";
+     repo = "pyblu";
      tag = "v${version}";
--    hash = "sha256-xZHlI62QoKkR4sZf0GUEzUGMpG2urHooPs8GvVyqpIQ=";
-+    hash = "sha256-LT6pTtXCUMhk6uV9Y2inlAuP8osWUwsWOH7/yOW2OXI=";
+-    hash = "sha256-qLB9o40tRYgmbYJEEx8r3SodH1hB8MM4yLXbdKIs/xA=";
++    hash = "sha256-uYYiu0V491eHg47Rc9HGEiddONnFqGuPj34Mkfk5Gnk=";
    };
  
-   build-system = [ setuptools ];
-@@ -25,10 +26,16 @@ buildPythonPackage rec {
-   dependencies = [
-     aiohttp
-     mashumaro
--    requests
+   pythonRelaxDeps = [ "aiohttp" ];
+@@ -34,11 +34,17 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "pyblu" ];
+ 
+   nativeCheckInputs = [
+-    aioresponses
++    mocket
+     pytest-asyncio
+     pytestCheckHook
    ];
  
--  doCheck = false; # no tests
-+  pythonRelaxDeps = [
-+    "mashumaro"
++  disabledTestPaths = [
++    # all tests fail with:
++    #  aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host node:11000 ssl:default [Could not contact DNS servers]
++    "tests/test_player.py"
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "libopensonic"
+   meta = {
+     changelog = "https://github.com/LouisChrist/pyblu/releases/tag/${src.tag}";
+     description = "BluOS API client";
