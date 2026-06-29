@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/fuse: disable by default
-Date: Mon, 29 Jun 2026 18:51:16 +0000
-Message-ID: <528369.c4835913474@nixpkgs.nixlore.dev>
-In-Reply-To: <528369@nixpkgs.nixlore.dev>
-References: <528369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: 5.3p9 -> 5.3p15
+Date: Mon, 29 Jun 2026 21:45:57 +0000
+Message-ID: <528131.c4837392428@nixpkgs.nixlore.dev>
+In-Reply-To: <528131@nixpkgs.nixlore.dev>
+References: <528131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528369#issuecomment-4835913474
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528131#issuecomment-4837392428
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be good to add the reasons why to the release notes. Maybe I missed it, but after reading the PR description, diff, and commit messages, I don't see the reasons mentioned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7153
