@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croaring: 4.7.1 -> 4.7.2
-Date: Mon, 29 Jun 2026 16:55:23 +0000
-Message-ID: <536726.patch.16c7445acf47@nixpkgs.nixlore.dev>
-In-Reply-To: <536726@nixpkgs.nixlore.dev>
-References: <536726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splayer: fix runtime packaging with pnpm 10
+Date: Mon, 29 Jun 2026 16:56:15 +0000
+Message-ID: <536722.c4835019845@nixpkgs.nixlore.dev>
+In-Reply-To: <536722@nixpkgs.nixlore.dev>
+References: <536722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536726/commits/16c7445acf47692b2003268efae673850c7a4d74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536722#issuecomment-4835019845
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croaring/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cr/croaring/package.nix b/pkgs/by-name/cr/croaring/package.nix
-index 61b744870831..54e1a5c51436 100644
---- a/pkgs/by-name/cr/croaring/package.nix
-+++ b/pkgs/by-name/cr/croaring/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "croaring";
--  version = "4.7.1";
-+  version = "4.7.2";
- 
-   src = fetchFromGitHub {
-     owner = "RoaringBitmap";
-     repo = "CRoaring";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FZP+RTV4pcj9pzDq3G2+sWeJnkh9WnW3Atd0CC9zDCk=";
-+    hash = "sha256-WSEMkXkR6diE5CV3gQ3tUAodLqNsWmBmrGyXOKg4CJA=";
-   };
- 
-   # roaring.pc.in cannot handle absolute CMAKE_INSTALL_*DIRs, nor
+Maintenance of this package has been discontinued; new development is taking place in [SPlayer-Dev/SPlayer-Next](https://github.com/SPlayer-Dev/SPlayer-Next). Once a release is published from that repository, this package will be deprecated.
