@@ -1,18 +1,16 @@
-From: "misumisumi" <misumisumi@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
-Date: Mon, 29 Jun 2026 05:29:30 +0000
-Message-ID: <534884.c4829272929@nixpkgs.nixlore.dev>
-In-Reply-To: <534884@nixpkgs.nixlore.dev>
-References: <534884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rufin: init at 0.7.8
+Date: Mon, 29 Jun 2026 05:32:29 +0000
+Message-ID: <534739.c4829285373@nixpkgs.nixlore.dev>
+In-Reply-To: <534739@nixpkgs.nixlore.dev>
+References: <534739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#issuecomment-4829272929
-X-GitHub-Login: misumisumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534739#issuecomment-4829285373
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce the same issue locally.
-I suspected it was caused by https://github.com/misumisumi/nixpkgs/blob/85aceebe3dea9d185f381f816eede7f6978b232b/pkgs/by-name/gi/github-copilot-cli/package.nix#L44
-so I tried enabling it on macOS, but it failed to build with an error.
-Since the build derivation hasn't been modified, this issue may have existed all along. If there are no functional problems, it might be fine to leave it as-is for now.
+Hi! Thank you for your first contribution :)
+Could you please rebase your PR (or fix the merge conflict)? https://emojis.tornaxo7.de/peepoBucket.png
