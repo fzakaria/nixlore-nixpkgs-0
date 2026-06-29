@@ -1,81 +1,95 @@
-From: "Thomas Butter" <tbutter@gmail.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pgrok: 1.5.0 -> 1.7.0
-Date: Mon, 29 Jun 2026 11:04:15 +0000
-Message-ID: <536615.patch.413f56e2738e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pgrok: update to pnpm 11
+Date: Mon, 29 Jun 2026 11:04:16 +0000
+Message-ID: <536615.patch.fae3e931b58b@nixpkgs.nixlore.dev>
 In-Reply-To: <536615@nixpkgs.nixlore.dev>
 References: <536615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536615/commits/413f56e2738e1918e28b93120c3d004be440eaf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536615/commits/fae3e931b58bb907e9cb57113b09656e5cfb1b7c
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad97c22f57c97a9e86f9ce608e0dac25e0ed7dc2)
+(cherry picked from commit 9db30afab530488312db89e648687299103dcdb8)
 ---
- pkgs/by-name/pg/pgrok/package.nix | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ pkgs/by-name/pg/pgrok/package.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/by-name/pg/pgrok/package.nix b/pkgs/by-name/pg/pgrok/package.nix
-index f651f430a818..861c52fa589b 100644
+index 861c52fa589b..96c89aaf93bd 100644
 --- a/pkgs/by-name/pg/pgrok/package.nix
 +++ b/pkgs/by-name/pg/pgrok/package.nix
-@@ -11,12 +11,12 @@
+@@ -4,24 +4,21 @@
+   fetchFromGitHub,
+   nix-update-script,
+   nodejs,
+-  pnpm_9,
++  pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+ }:
  
- let
+-let
++buildGoModule (finalAttrs: {
    pname = "pgrok";
--  version = "1.5.0";
-+  version = "1.7.0";
+   version = "1.7.0";
++
    src = fetchFromGitHub {
      owner = "pgrok";
      repo = "pgrok";
-     tag = "v${version}";
--    hash = "sha256-arPFccclBie3XOBt0q6UC96fPaPc7NmgQDMsd2H2bhI=";
-+    hash = "sha256-uMHeVxAGmAEIOfCK9SEFsL7GZZIUNMYdoV8XeHjXmWc=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-uMHeVxAGmAEIOfCK9SEFsL7GZZIUNMYdoV8XeHjXmWc=";
    };
- in
+-in
+-
+-buildGoModule {
+-  inherit pname version src;
  
-@@ -34,6 +34,18 @@ buildGoModule {
-     pnpm_9
+   outputs = [
+     "out"
+@@ -31,7 +28,7 @@ buildGoModule {
+   nativeBuildInputs = [
+     nodejs
+     pnpmConfigHook
+-    pnpm_9
++    pnpm_11
    ];
  
-+  postPatch = ''
-+    # Rename directories to avoid binary naming conflicts (both would be named "cli")
-+    mv pgrok/cli pgrok/pgrok
-+    mv pgrokd/cli pgrokd/pgrokd
-+
-+    # Update references in Go code and web app package.json to match renamed directory
-+    substituteInPlace pgrokd/pgrokd/main.go \
-+      --replace-fail "github.com/pgrok/pgrok/pgrokd/cli/internal/web" "github.com/pgrok/pgrok/pgrokd/pgrokd/internal/web"
-+    substituteInPlace pgrokd/web/package.json \
-+      --replace-fail "../cli/internal/web/dist" "../pgrokd/internal/web/dist"
-+  '';
-+
-   env.pnpmDeps = fetchPnpmDeps {
-     inherit
-       pname
-@@ -42,10 +54,10 @@ buildGoModule {
-       ;
-     pnpm = pnpm_9;
-     fetcherVersion = 3;
--    hash = "sha256-D8UZoN0ZnjB8CXQiHmBZwBEt57XGb5SDLg61xxSqNus=";
-+    hash = "sha256-O3bDxnxeRO20FsRNpgXfz4UweYJmeU6zgrrPJ05fgWo=";
-   };
- 
--  vendorHash = "sha256-ob8s1jYL2+JGaqjCsM10jgirPiEyTY4U3IVVlHVdoGQ=";
-+  vendorHash = "sha256-fhyyyXHUJsIWiCZbqtLZZRuIG9hb0LAkSo7lKW0i8Sk";
- 
-   ldflags = [
-     "-s"
-@@ -66,10 +78,6 @@ buildGoModule {
-     pnpm run build
- 
-     popd
--
--    # rename packages due to naming conflict
--    mv pgrok/cli/ pgrok/pgrok/
--    mv pgrokd/cli/ pgrokd/pgrokd/
+   postPatch = ''
+@@ -47,14 +44,14 @@ buildGoModule {
    '';
  
-   postInstall = ''
+   env.pnpmDeps = fetchPnpmDeps {
+-    inherit
++    inherit (finalAttrs)
+       pname
+       version
+       src
+       ;
+-    pnpm = pnpm_9;
+-    fetcherVersion = 3;
+-    hash = "sha256-O3bDxnxeRO20FsRNpgXfz4UweYJmeU6zgrrPJ05fgWo=";
++    pnpm = pnpm_11;
++    fetcherVersion = 4;
++    hash = "sha256-8CLAtxqNgcVIUw4RKAy6jKlErmkgZYyVYFdrD+jyfAA=";
+   };
+ 
+   vendorHash = "sha256-fhyyyXHUJsIWiCZbqtLZZRuIG9hb0LAkSo7lKW0i8Sk";
+@@ -62,7 +59,7 @@ buildGoModule {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.version=${version}"
++    "-X main.version=${finalAttrs.version}"
+     "-X main.commit=unknown"
+     "-X main.date=unknown"
+   ];
+@@ -93,4 +90,4 @@ buildGoModule {
+     maintainers = with lib.maintainers; [ marie ];
+     mainProgram = "pgrok";
+   };
+-}
++})
