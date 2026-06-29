@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] *: update maintenanceship
-Date: Mon, 29 Jun 2026 11:42:38 +0000
-Message-ID: <535024.c4832076968@nixpkgs.nixlore.dev>
-In-Reply-To: <535024@nixpkgs.nixlore.dev>
-References: <535024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xadrian: init at 1.5.1
+Date: Mon, 29 Jun 2026 11:43:54 +0000
+Message-ID: <534558.r4591489255@nixpkgs.nixlore.dev>
+In-Reply-To: <534558@nixpkgs.nixlore.dev>
+References: <534558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535024#issuecomment-4832076968
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534558#pullrequestreview-4591489255
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536627
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
