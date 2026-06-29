@@ -1,49 +1,48 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] various: remove x86_64-darwin support
-Date: Mon, 29 Jun 2026 02:56:00 +0000
-Message-ID: <536516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] devin-cli: remove x86_64-darwin
+Date: Mon, 29 Jun 2026 02:56:01 +0000
+Message-ID: <536516.patch.97ce2b3225a1@nixpkgs.nixlore.dev>
+In-Reply-To: <536516@nixpkgs.nixlore.dev>
+References: <536516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536516/commits/97ce2b3225a1d6d2c3103971b444c75d19a6864e
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Various meaning packages maintained by me
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536516
-base-commit: d61e20866f3c1ec3cdedaf34be0f3ab76e4bba71
+ pkgs/by-name/de/devin-cli/package.nix | 5 -----
+ pkgs/by-name/de/devin-cli/update.sh   | 1 -
+ 2 files changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/de/devin-cli/package.nix b/pkgs/by-name/de/devin-cli/package.nix
+index a0599a264759..a84ae6c956b3 100644
+--- a/pkgs/by-name/de/devin-cli/package.nix
++++ b/pkgs/by-name/de/devin-cli/package.nix
+@@ -26,11 +26,6 @@ let
+       url = "https://static.devin.ai/cli/${version}/devin-${version}-aarch64-apple-darwin.tar.gz";
+       hash = "sha256-x+g7kILZuWG2JX4tc+GdIE7XqpHIzWt6+xPQU/gzyeA=";
+     };
+-
+-    x86_64-darwin = fetchurl {
+-      url = "https://static.devin.ai/cli/${version}/devin-${version}-x86_64-apple-darwin.tar.gz";
+-      hash = "sha256-LF1Mk53ds28Avvq+TtyvIu/BPYSHm9tBVjAlUXAyJVU=";
+-    };
+   };
+ in
+ 
+diff --git a/pkgs/by-name/de/devin-cli/update.sh b/pkgs/by-name/de/devin-cli/update.sh
+index 8b1773684578..33955c67802e 100755
+--- a/pkgs/by-name/de/devin-cli/update.sh
++++ b/pkgs/by-name/de/devin-cli/update.sh
+@@ -16,7 +16,6 @@ update-source-version devin-cli $latestVersion || true
+ for system in \
+     x86_64-linux \
+     aarch64-linux \
+-    x86_64-darwin \
+     aarch64-darwin; do
+     hash=$(nix store prefetch-file --json --hash-type sha256 \
+       $(nix-instantiate --eval --raw -E "with import ./. {}; devin-cli.src.url" --system "$system") | jq -r '.hash')
