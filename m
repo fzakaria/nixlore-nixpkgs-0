@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gocron: init at 0.9.14
-Date: Mon, 29 Jun 2026 10:40:16 +0000
-Message-ID: <519182.r4591009631@nixpkgs.nixlore.dev>
-In-Reply-To: <519182@nixpkgs.nixlore.dev>
-References: <519182@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-desktop: video no longer plays
+Date: Mon, 29 Jun 2026 18:58:34 +0000
+Message-ID: <519073.c4835978397@nixpkgs.nixlore.dev>
+In-Reply-To: <519073@nixpkgs.nixlore.dev>
+References: <519073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519182#pullrequestreview-4591009631
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519073#issuecomment-4835978397
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package LGTM, would prefer an approval from someone with more module experience
+Thanks writing this issue and showing a workaround! I made a PR with it: https://github.com/NixOS/nixpkgs/pull/536760. Please review!
