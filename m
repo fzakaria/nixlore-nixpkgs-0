@@ -1,44 +1,48 @@
-From: "Caleb Maclennan" <caleb@alerque.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] decasify: 0.10.1 -> 0.11.3
-Date: Mon, 29 Jun 2026 13:55:10 +0000
-Message-ID: <536667.patch.99e1dc381ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <536667@nixpkgs.nixlore.dev>
-References: <536667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: pnpm_10_29_2 -> pnpm_10
+Date: Mon, 29 Jun 2026 13:55:18 +0000
+Message-ID: <536660.c4833365047@nixpkgs.nixlore.dev>
+In-Reply-To: <536660@nixpkgs.nixlore.dev>
+References: <536660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536667/commits/99e1dc381ce5cd5eec8546ed6763868e0a7b805e
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536660#issuecomment-4833365047
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/decasify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/decasify/package.nix b/pkgs/by-name/de/decasify/package.nix
-index 23a8fe5f0883..acbb0ded69a9 100644
---- a/pkgs/by-name/de/decasify/package.nix
-+++ b/pkgs/by-name/de/decasify/package.nix
-@@ -14,18 +14,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "decasify";
--  version = "0.10.1";
-+  version = "0.11.3";
- 
-   src = fetchurl {
-     url = "https://github.com/alerque/decasify/releases/download/v${finalAttrs.version}/decasify-${finalAttrs.version}.tar.zst";
--    hash = "sha256-XPl4HfhkwhHRkfc64BTafeHgLK1lB4UHKP6loLn5Ruc=";
-+    hash = "sha256-JATJ8cFjtCkK65NpTTrUkYHAo4nDrqftarqyJInRTpM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
-     dontConfigure = true;
-     nativeBuildInputs = [ zstd ];
--    hash = "sha256-rbFacCK/HU2D7QbVfMgKr9VevfutBJJtbXbKodTmkrc=";
-+    hash = "sha256-hXU9Yw9rGQDkNnwy63LYPIrreOO2P/f8jVaPnVOhrWI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536660`
+Commit: [`11b8503aaae90b2b304c298fff5311dfbce1eccd`](https://github.com/NixOS/nixpkgs/commit/11b8503aaae90b2b304c298fff5311dfbce1eccd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11b8503aaae90b2b304c298fff5311dfbce1eccd..pull/536660/head))
+Merge: [`ab0f2c153d0d28ec6798535c87c6cbd3a448c986`](https://github.com/NixOS/nixpkgs/commit/ab0f2c153d0d28ec6798535c87c6cbd3a448c986)
+
+Triggered by @Diffumist (32810399)
+Logs: https://github.com/Diffumist/nixpkgs-review-gha/actions/runs/28376887994/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vesktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vesktop
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vesktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vesktop
