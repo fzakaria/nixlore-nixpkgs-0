@@ -1,57 +1,147 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs/readme: clarify future scope of source files in doc folder
-Date: Mon, 29 Jun 2026 12:00:58 +0000
-Message-ID: <536632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs/readme: clarify future scope of source files in doc folder
+Date: Mon, 29 Jun 2026 12:00:59 +0000
+Message-ID: <536632.patch.6b81af202361@nixpkgs.nixlore.dev>
+In-Reply-To: <536632@nixpkgs.nixlore.dev>
+References: <536632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536632/commits/6b81af202361de12d52f56ba6ba5e6f22c9beb48
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going forward with the NixOS documentation portal vision.
-
-Some decisions we discussed in the last @NixOS/documentation-team meeting:
-
-- All nixpkgs related documentation should live in nixpkgs. Maintained by the nixpkgs.
-  - Moving python guides into nix.dev risks getting out-of-sync very soon.
-  - A guide showing examples how to package a python application should be maintained by the same people who also maintain the source code.
-  - A lot of guides in nix.dev are already outdated.
-- Restructuring the existing nixpkgs manual in place can already ease onboarding without content migrations.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536632
-base-commit: 2eaa6e4954be183409f6f73051d79d0ed4091fef
+ doc/README.md | 101 +++++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 88 insertions(+), 13 deletions(-)
+
+diff --git a/doc/README.md b/doc/README.md
+index 4fafb9f575b8..adfa7233e1fb 100644
+--- a/doc/README.md
++++ b/doc/README.md
+@@ -1,21 +1,32 @@
+-# Contributing to the Nixpkgs reference manual
++# Contributing to the Nixpkgs manual
+ 
+-This directory houses the source files for the Nixpkgs reference manual.
++This directory houses the source files for the Nixpkgs manual.
+ 
+-> [!IMPORTANT]
+-> We are actively restructuring our documentation to follow the [Diátaxis framework](https://diataxis.fr/)
++> [!NOTE]
+ >
+-> Going forward, this directory should **only** contain [reference documentation](https://nix.dev/contributing/documentation/diataxis#reference).
+-> For tutorials, guides and explanations, contribute to <https://nix.dev/> instead.
++> We are actively restructuring our documentation to be more beginner friendly.
+ >
+-> We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
+-> This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
+ 
+-For documentation only relevant for contributors, use Markdown files next to the source and regular code comments.
++When writing new docs use **Progressive Disclosure**
+ 
+-> [!TIP]
+-> Feedback for improving support for parsing and rendering doc-comments is highly appreciated.
+-> [Open an issue](https://github.com/NixOS/nixpkgs/issues/new?labels=6.topic%3A+documentation&title=Doc%3A+) to request bugfixes or new features.
++Start simple, pick up beginners.
++Use **examples** first to show how to get something done. Keep **Explanation** lean.
++
++Use our [styleguide](./styleguide.md) for more in depth guidance on writing good documentation.
++
++This directory contains **guides** and **reference** documentation for Nixpkgs.
++
++Borrowing from [Diátaxis framework](https://diataxis.fr/) what suits our needs:
++
++**Guides** are task-oriented. They can be tutorial-style walkthroughs or how-to sections.
++Explanations appear as prose after examples.
++
++**Reference** documentation is the specification of functions and attributes.
++
++We are actively working to generate **all** reference documentation from the [doc-comments](https://github.com/NixOS/rfcs/blob/master/rfcs/0145-doc-strings.md) present in code.
++This also provides the benefit of using `:doc` in the `nix repl` to view reference documentation locally on the fly.
++
++See [Document structure](#document-structure) for a structural template.
+ 
+ Rendered documentation:
+ - [Unstable (from master)](https://nixos.org/manual/nixpkgs/unstable/)
+@@ -209,6 +220,62 @@ You, as the writer of documentation, are still in charge of its content.
+ 
+ **For prose style, see the [documentation styleguide](./styleguide.md).**
+ 
++### Document structure
++
++Organize each chapter as guide sections first, then a single `## Reference` section.
++
++A well-structured chapter looks like this:
++
++````markdown
++# Foo {#foo}
++
++`foo` builds Foo projects from a `foo.toml`.
++
++## Package a Foo application {#foo-packaging}
++
++:::{.example #ex-foo-packaging}
++
++# Package the hello app
++
++```nix
++{ foo }:
++buildFooPackage {
++  pname = "hello";
++  version = "1.0";
++}
++```
++
++:::
++
++`buildFooPackage` needs `pname` and `version`.
++Keep explanation short, and place it after the example.
++
++## Reference {#foo-reference}
++
++### `buildFooPackage` {#foo-buildFooPackage}
++
++Builds a Foo application from source.
++
++#### Inputs {#foo-buildFooPackage-inputs}
++
++`pname` (String)
++: The program name.
++
++#### Examples {#foo-buildFooPackage-examples}
++
++See [](#ex-foo-packaging).
++````
++
++Examples live in one place: the guide owns them and the reference links to them.
++
++Guides introduce minimal working examples that are goal-oriented (typical usage).
++
++Reference may introduce additional examples that are unit-oriented. (minimal usage, edge-cases).
++If the guide example is already sufficient, just link to it from the reference.
++
++Follow this structure strictly; to deviate, ping @NixOS/documentation-team.
++
++
+ ### One sentence per line
+ 
+ Put each sentence in its own line.
+@@ -284,7 +351,15 @@ Use the [admonition syntax](#admonitions) for callouts and examples.
+ 
+ ### `callPackage`-compatible examples
+ 
+-Provide at least one example per function.
++Provide at least one example per function, in its doc-comment.
++
++Keep each example at the level it documents:
++
++- A **reference example** might sometimes live in a doc-comment and show function call shape.
++- A **guide example** lives in a guide section and shows a complete task that may compose several functions.
++
++When the task is nothing more than the call itself, the guide example is enough.
++The reference example links to the guide example.
+ 
+ Example code should be such that it can be passed to `pkgs.callPackage`.
+ Instead of something like:
