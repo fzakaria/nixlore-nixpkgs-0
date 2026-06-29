@@ -1,15 +1,17 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.6.11 -> 2026.6.13
-Date: Mon, 29 Jun 2026 14:37:00 +0000
-Message-ID: <534965.c4833756551@nixpkgs.nixlore.dev>
-In-Reply-To: <534965@nixpkgs.nixlore.dev>
-References: <534965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modctl: init at 0.2.2
+Date: Mon, 29 Jun 2026 14:40:17 +0000
+Message-ID: <534946.r4592787647@nixpkgs.nixlore.dev>
+In-Reply-To: <534946@nixpkgs.nixlore.dev>
+References: <534946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534965#issuecomment-4833756551
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534946#pullrequestreview-4592787647
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whoops. ok resolved conflicts! Or I can close this PR. Either way
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
