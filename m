@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgrok: update to pnpm 11
-Date: Mon, 29 Jun 2026 08:55:17 +0000
-Message-ID: <535933.c4830661386@nixpkgs.nixlore.dev>
-In-Reply-To: <535933@nixpkgs.nixlore.dev>
-References: <535933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.rocqnavi: init at 0.5.0
+Date: Mon, 29 Jun 2026 09:17:53 +0000
+Message-ID: <535921.c4830849840@nixpkgs.nixlore.dev>
+In-Reply-To: <535921@nixpkgs.nixlore.dev>
+References: <535921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535933#issuecomment-4830661386
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535921#issuecomment-4830849840
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-535933-to-release-26.05 origin/release-26.05
-cd .worktree/backport-535933-to-release-26.05
-git switch --create backport-535933-to-release-26.05
-git cherry-pick -x 9db30afab530488312db89e648687299103dcdb8
-```
+Thanks
