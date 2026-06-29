@@ -1,33 +1,54 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.graphviz: allow QuickCheck 2.16
-Date: Mon, 29 Jun 2026 17:29:50 +0000
-Message-ID: <536737.patch.26066e1e2b25@nixpkgs.nixlore.dev>
-In-Reply-To: <536737@nixpkgs.nixlore.dev>
-References: <536737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [26.05] curl: cross fixes
+Date: Mon, 29 Jun 2026 17:33:46 +0000
+Message-ID: <536738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536737/commits/26066e1e2b251be50cc75126d996fff22cec71a9
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536738
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+- **curl{,Minimal}: patch shebang of wcurl script with host runtimeShell**
+- **curl: allow runtimeShellPackage to be referenced by curl.dev**
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 84632478b7d4..55dd33846de7 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1529,6 +1529,10 @@ with haskellLib;
-   # https://github.com/haskell/fgl/issues/119
-   fgl = doJailbreak super.fgl;
- 
-+  # 2026-06-28: allow QuickCheck 2.16
-+  # https://codeberg.org/daniel-casanueva/graphviz/issues/7
-+  graphviz = doJailbreak super.graphviz;
-+
-   # 2026-05-17: allow QuickCheck 2.16
-   # https://github.com/haskell-hvr/lzma/issues/45
-   lzma = doJailbreak super.lzma;
+Backports of https://github.com/NixOS/nixpkgs/pull/493004 and https://github.com/NixOS/nixpkgs/pull/536570
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/535878
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536738
+base-commit: 2b2dc190ba2735d751240c72f2768b22d155cd67
