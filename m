@@ -1,29 +1,29 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
-Date: Mon, 29 Jun 2026 12:10:27 +0000
-Message-ID: <536604.rc3491570547@nixpkgs.nixlore.dev>
-In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
-References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nextcloudPackages: update
+Date: Mon, 29 Jun 2026 12:11:25 +0000
+Message-ID: <536608.c4832389263@nixpkgs.nixlore.dev>
+In-Reply-To: <536608@nixpkgs.nixlore.dev>
+References: <536608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3491570547
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536608#issuecomment-4832389263
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-> @@ -4,83 +4,78 @@
-> [...]
-> -in
-> +  extendDrvArgs =
-> +    finalAttrs:
-> +    attrs@{
-> +      pname,
-> +      version,
-> +
-> +      name ? "fishplugin-${pname}-${version}",
+@hatch01 wants to merge this PR.
 
-```suggestion
-      name ? "fishplugin-${finalAttrs.pname}-${finalAttrs.version}",
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
