@@ -1,58 +1,52 @@
-From: "MatthieuGomes" <matthieu.gomes@ensea.fr>
+From: "Arjan Schrijver" <github@anymore.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vscode-extensions.prateekmahendrakar.prettyxml: init 6.8.0
+Subject: [PATCH 1/1] ntfy-sh: 2.24.0 -> 2.25.0
 Date: Mon, 29 Jun 2026 14:48:44 +0000
-Message-ID: <536690.patch.f127a637f447@nixpkgs.nixlore.dev>
-In-Reply-To: <536690@nixpkgs.nixlore.dev>
-References: <536690@nixpkgs.nixlore.dev>
+Message-ID: <536691.patch.3e66820bbea8@nixpkgs.nixlore.dev>
+In-Reply-To: <536691@nixpkgs.nixlore.dev>
+References: <536691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536690/commits/f127a637f4478bfa8ec4c062f6bee2659df6f654
-X-GitHub-Login: MatthieuGomes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536691/commits/3e66820bbea8cc78f3a4c552f196f5d36e38ac28
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/binwiederhier/ntfy/releases/tag/v2.25.0
 ---
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../prateekmahendrakar.prettyxml/default.nix  | 19 +++++++++++++++++++
- 2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/prateekmahendrakar.prettyxml/default.nix
+ pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4ec3a230386a..0eb23dcf58a0 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3840,6 +3840,8 @@ let
-         };
-       };
+diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
+index bb26ca2f89d2..822dc79b6e3d 100644
+--- a/pkgs/by-name/nt/ntfy-sh/package.nix
++++ b/pkgs/by-name/nt/ntfy-sh/package.nix
+@@ -18,7 +18,7 @@ buildGoModule (
+     ui = buildNpmPackage {
+       inherit (finalAttrs) src version;
+       pname = "ntfy-sh-ui";
+-      npmDepsHash = "sha256-ASh88vfDrR+uf4IFOjj/SK2Hb+gwSNuKQwTGYBTogXo=";
++      npmDepsHash = "sha256-d+/p9ytSqZyYDBBFgnK7skM17GJbHesJsVk4sZxTcBA=";
  
-+      prateekmahendrakar.prettyxml = callPackage ./prateekmahendrakar.prettyxml { };
-+
-       pylyzer.pylyzer = callPackage ./pylyzer.pylyzer { };
+       prePatch = ''
+         cd web/
+@@ -38,16 +38,16 @@ buildGoModule (
+   in
+   {
+     pname = "ntfy-sh";
+-    version = "2.24.0";
++    version = "2.25.0";
  
-       pythagoratechnologies.gpt-pilot-vs-code = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/prateekmahendrakar.prettyxml/default.nix b/pkgs/applications/editors/vscode/extensions/prateekmahendrakar.prettyxml/default.nix
-new file mode 100644
-index 000000000000..fca03b0b333c
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/prateekmahendrakar.prettyxml/default.nix
-@@ -0,0 +1,19 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "prettyxml";
-+    publisher = "prateekmahendrakar";
-+    version = "6.8.0";
-+    hash = "sha256-QfFrWxuHPVmIHgTEdiWPG7J5j3G/Fw1mvV8RY27VpQk=";
-+  };
-+  meta = {
-+    description = "Formats XML documents just like Visual Studio.";
-+    homepage = "https://github.com/pmahend1/prettyxml#readme";
-+    changelog = "https://github.com/pmahend1/prettyxml/blob/master/CHANGELOG.md";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=prateekmahendrakar.prettyxml";
-+    license = lib.licenses.mit;
-+  };
-+}
+     src = fetchFromGitHub {
+       owner = "binwiederhier";
+       repo = "ntfy";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-ca04r8kMSAqWiEN6F36n75hy46Alb21UUtQ1/mwpQcY=";
++      hash = "sha256-R0trtATgI+AWXlN2UWEeChMhgX9pLdcNuRLkF4P4opM=";
+     };
+ 
+-    vendorHash = "sha256-9xrqa/eDpyzeLBMM31Q8CsRhdATB2DYkOoE/CxycgzY=";
++    vendorHash = "sha256-sfMKr5IprwjVo7GwIYojcaixlRlkHOhoqec2PcK8UUU=";
+ 
+     doCheck = false;
+ 
