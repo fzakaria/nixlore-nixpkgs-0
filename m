@@ -1,15 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.3.0 -> 1.7.1
-Date: Mon, 29 Jun 2026 12:10:01 +0000
-Message-ID: <536586.c4832376670@nixpkgs.nixlore.dev>
-In-Reply-To: <536586@nixpkgs.nixlore.dev>
-References: <536586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
+Date: Mon, 29 Jun 2026 12:10:08 +0000
+Message-ID: <536604.rc3491568745@nixpkgs.nixlore.dev>
+In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536586#issuecomment-4832376670
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3491568745
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite the huge bump it is not a major breaking version update.
+> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+> @@ -4,83 +4,78 @@
+> [...]
+> -  drvAttrs
+> -  // {
+> -    inherit name;
+> -    inherit unpackPhase configurePhase buildPhase;
+> +      ...
+> +    }:
+> +    attrs
+> +    // {
+
+This is done for you internally to `extendMkDerivation`
+```suggestion
+    {
+```
