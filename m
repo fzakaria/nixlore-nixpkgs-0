@@ -1,12 +1,12 @@
 From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] folo: 0.6.3 -> 1.10.0; add nix-update-script
-Date: Mon, 29 Jun 2026 14:55:32 +0000
-Message-ID: <442838.rc3492619781@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 15:52:30 +0000
+Message-ID: <442838.rc3492993505@nixpkgs.nixlore.dev>
 In-Reply-To: <442838.rc3488429388@nixpkgs.nixlore.dev>
 References: <442838@nixpkgs.nixlore.dev> <442838.rc3488429388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#discussion_r3492619781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442838#discussion_r3492993505
 X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,10 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  pnpmInstallFlags = [ "--shamefully-hoist" ];
 
-Seems like I was hitting a knows race condition https://github.com/pnpm/pnpm/issues/10179
-
-```
-ERR_PNPM_ENOENT  ENOENT: no such file or directory, rename 'node_modules/@tsslint/core/node_modules/_tmp_105_7ffb228c520fb89fec1d5ed6e315ba15' -> 'node_modules/@tsslint/core/node_modules/esbuild'
-```
-
-Seems like pnpm v11 fixes this, will try using it here.
+Bumped pnpm to v11, had to add this back since the code is importing transitive deps.
