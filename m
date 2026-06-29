@@ -1,15 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AGENTS.md: init
-Date: Mon, 29 Jun 2026 20:13:36 +0000
-Message-ID: <536668.c4836627706@nixpkgs.nixlore.dev>
-In-Reply-To: <536668@nixpkgs.nixlore.dev>
-References: <536668@nixpkgs.nixlore.dev>
+Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
+Date: Mon, 29 Jun 2026 20:17:02 +0000
+Message-ID: <536623.c4836653322@nixpkgs.nixlore.dev>
+In-Reply-To: <536623@nixpkgs.nixlore.dev>
+References: <536623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536668#issuecomment-4836627706
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4836653322
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest to only use it as an entrypoint. If a guideline changes we change the guideline file instead.
+alternatively, you can override `pnpm_10_29_2` to be `pnpm_10`.
+
+```nix
+(final: _prev: {
+    pnpm_10_29_2 = final.pnpm_10;
+})
+```
