@@ -1,50 +1,17 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.7.2 -> 1.8.2
-Date: Mon, 29 Jun 2026 06:31:36 +0000
-Message-ID: <536553.patch.863a97812cbf@nixpkgs.nixlore.dev>
-In-Reply-To: <536553@nixpkgs.nixlore.dev>
-References: <536553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update
+Date: Mon, 29 Jun 2026 06:35:56 +0000
+Message-ID: <536235.r4589428788@nixpkgs.nixlore.dev>
+In-Reply-To: <536235@nixpkgs.nixlore.dev>
+References: <536235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536553/commits/863a97812cbf74a10b6d0ab77c66c870423e3bee
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536235#pullrequestreview-4589428788
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zed-industries/zed/releases/tag/v1.8.2
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 2eb7ee0ea3b2..b75d09f0f2c6 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -98,7 +98,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.7.2";
-+  version = "1.8.2";
- 
-   outputs = [
-     "out"
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f4CxfUsOEZQIIf0+v+3nXH4zlM3mPy/eZyzXG1ayiVc=";
-+    hash = "sha256-j8CwQnVBHvc//4O2N55+4AAAhcARNHGEcccUoSHK8d4=";
-   };
- 
-   postPatch = ''
-@@ -134,7 +134,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-   '';
- 
--  cargoHash = "sha256-QTnDiNFrBl8E6BgFL1HjoJhGfMBUzOoMimkyKdwUcks=";
-+  cargoHash = "sha256-zTAIGL5cmswjRqaBgEN+aiyAXMMY9OYZ2bfd6sd1c4Y=";
- 
-   __structuredAttrs = true;
- 
+Reviewed-by: britter <britter@users.noreply.github.com>
