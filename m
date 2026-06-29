@@ -1,101 +1,69 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for zlib
-Date: Tue, 23 Jun 2026 22:02:13 +0000
-Message-ID: <490999.c4783864072@nixpkgs.nixlore.dev>
-In-Reply-To: <490999@nixpkgs.nixlore.dev>
-References: <490999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Mon, 29 Jun 2026 19:29:30 +0000
+Message-ID: <490985.c4836231741@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/490999#issuecomment-4783864072
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4836231741
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might cmakeMinimal be sufficient to build zlib-ng maybe?
+### The following changes have been implemented:
 
-Yes, that will be needed for switching to zlib-ng, but also see why zlib to cmake switch was blocked: https://github.com/NixOS/nixpkgs/pull/491862
-Darwin is the one that requires attention in particular, you can test that eval is broken there with
-`nix-instantiate . -A hello --argstr system "aarch64-darwin"`
+- [X] Options directly under `routing` or `install` could be considered "vendored" options - they add extra glue to make the module feel better to use
+- [X] Wherever reasonable, internal logic ("glue") should be exposed through `defaultText` or `readOnly` options
+  - `install.settings` now houses most of the `mkIf` logic that affects the install configuration (localPlugins, dynamic provider etc)
+  - In order to make this work, `install.settings` is a submodule with `freeformtype`.
+    - `install.file` now contains the logic to generate the install configuration from `install.settings`
+    - empty lists (`[]`), attribute sets (`{}`), or null values (`null`) are now filtered out in the generation logic to allow definition of typed options with default values
+- [X] Extra care should be taken to ensure that options which look similar (e.g. `routing.{file, files}`) are made distinctly separate
+  - `routing.files` -> `routing.extraFiles`
+  - `localPlugins` -> `localPluginPackages`
+  - `routing.finalSettings` -> `routing.settingsDrv`
+- [X] if services.traefik.routing.extraFiles are declared, routing.dir is **not** set, and routing.settings **is**, automatically merge contents of files.settings into routing.settings. Modules can declare enableTraefik options as routing.files, and it will work with either routing.files or routing.settings
+  - Done. A new `readOnly` option, `routing.finalSettings`, is used to merge everything together. 
+- [X] Make sure that the option description formatting will apply correctly on https://search.nixos.org (the `{.note}` syntax)
+  - It will not. Formatting only applies to the nixos manual, but the `::: {.note}` portion is still omitted from s.n.o 
+- [X] Increase UDP buffer sizes to the recommended modern value, ~7.5MB
+  - Done, also changed to use `mkDefault` to match the `kubo` and `caddy` modules
+- [X] Change `fetchTraefikPlugin` docs example to fetch the [traefik demo plugin](https://github.com/traefik/plugindemo)
+- [X] Rebase on master
+  - ~~I wasn't able to get this to work via rebase on [@TheRealGramdalf]s local copy~~
+- [X] Resolve merge conflicts
+- [X] Fix nixos manual build failures due to `{pkgs, config}` references
 
-...Maybe can just do something stupid like just using using a bootstrap version of zlib,
-adding it here: https://github.com/NixOS/nixpkgs/blob/632ab50a1ab16ae71f4fd131759f23566dcf6dec/pkgs/stdenv/darwin/default.nix
-That seems to pass eval if I add an autoconf based zlib build in stage1, but not sure what is the correct way of doing it, and zlib exists in bootstrapTools, so maybe somehow it can be reused?
 
-Patch, maybe something like this
-```diff
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index d7e0dbf2c..0dfd2cc9d 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -238,6 +238,7 @@ let
-       pcre2
-       xar
-       xz
-+      zlib
-       ;
-   };
- 
-@@ -280,7 +281,6 @@ let
-       ncurses
-       openpam
-       xcbuild
--      zlib
-       ;
-   };
-   sdkDarwinPackages = prevStage: {
-@@ -363,6 +363,10 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-         file = null;
-         gnugrep = bootstrapTools;
-         pbzx = bootstrapTools;
-+        zlib = bootstrapTools // {
-+          # perl wants .dev output of zlib for some reason...
-+          dev = "/null";
-+        };
- 
-         # Build expand-response-params with an unwrapped clang. This works because the SDK has headers and stubs,
-         # which is all that’s needed.
-@@ -529,6 +533,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           gnugrep
-           ld64
-           pbzx
-+          zlib
-           ;
-         inherit (prevStage.darwin) binutils-unwrapped sigtool;
-       }
-@@ -546,7 +551,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-       name = "bootstrap-stage1";
- 
-       overrides = self: super: {
--        inherit (prevStage) ccWrapperStdenv cctools ld64;
-+        inherit (prevStage) ccWrapperStdenv cctools ld64 zlib;
- 
-         binutils-unwrapped = throw "nothing in the Darwin bootstrap should depend on GNU binutils";
-         curl = throw "nothing in the Darwin bootstrap can depend on curl";
-@@ -657,7 +662,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-     assert allDeps isFromBootstrapFiles [
-       (llvmLibrariesPackages prevStage)
-       (llvmToolsPackages prevStage)
--      { inherit (prevStage) ld64; }
-+      { inherit (prevStage) ld64 zlib; }
-     ];
- 
-     assert allDeps isBuiltByBootstrapFilesCompiler [
-@@ -686,6 +691,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-           (lib.removeAttrs (bintoolsPackages prevStage) [
-             "ld64"
-             "cctools"
-+            "zlib"
-           ])
-           (llvmToolsDeps prevStage)
-           (sdkPackages prevStage)
-@@ -696,6 +702,8 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
-             # Disable ld64’s install check phase because the required LTO libraries are not built yet.
-             ld64 = super.ld64.overrideAttrs { doInstallCheck = false; };
- 
-+            zlib = super.zlib-ng.override { withZlibCompat = true; };
-+
-             darwin = super.darwin.overrideScope (
-               selfDarwin: superDarwin:
-               darwinPackages prevStage
-```
+### What remains to be done:
+
+- [ ] Move the module refactor note to notable changes (the refactor doesn't actually break configs with one exception)
+  - Add removal of `useEnvSubst` as a breaking change
+  - [X] Place redirect in doc/redirects.json correctly
+- [ ] Fix option descriptions as applicable, mainly figuring out how to make use of `::: {.note}`
+  - [X] This syntax will in fact render in the NixOS manual, under Appendix A. The fences are also omitted from search.nixos.org, so in theory they could be left in - though I'm not sure how to make sure the warning stands out on s.n.o only, without affecting the manual
+  - To locally preview the manual, see https://nixos.org/manual/nixos/stable/#sec-writing-docs-building-the-manual 
+- [ ] `# TODO` notes have been left in the traefik module, traefik test, and traefik documentation. If any of them need clarifying please let me know.
+- [ ] The section of the traefik docs uses the non-existent `example-author/example` plugin - should this be changed to `traefik/plugindemo` as well?
+- [ ] Optional: In addition to the nixosTests, traefik provides unit tests (see: https://doc.traefik.io/traefik/contributing/building-testing/#testing). These could be added to the package directly (as part of the check phase)
+
+### Final Checks - just before merge
+- [ ] Ensure that options referenced in documentation (option descriptions, manuals) accurately reflect the final option trees
+- [ ] Squash commits/fix git history
+- [ ] Probably a good idea: Manually test migration from a config with the old system to the new module
+- [ ] Probably a good idea: test the new system with an actual config (I can do this since I'm already using the option interface from the original PR, which is largely unchanged). This should hopefully catch any issues with a more complex system that the tests may not have
+- [ ] Possibly a good idea: write a brief history of this and previous PRs for historical purposes
+- [ ] Thorough review by a third party (not previously involved with this PR) as a sanity check (once everything is ready to merge)
+
+
+### Future PRs
+- [ ] `localPluginPackages` do not currently have any tests associated with them. I believe it's up to @jackrosenberg as the creator of the plugins interface
+  - The `pangolin` module acts as the de facto test for the purposes of this already large PR. Direct tests could be implemented in a further PR
+- [ ] Probably a good idea: Update the caddy module to use 7.5MB UDP buffer size as well (it is still set to 2.5MB)
+  - Source: https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes/_history 
+- [ ] creation and auto-updating of a `traefikPlugins` package set, see https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-4037987602
+
+
+Let me know what you think!
