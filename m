@@ -1,8 +1,8 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] comlsldd: init at 0-unstable-2026-06-27
-Date: Mon, 29 Jun 2026 16:38:40 +0000
-Message-ID: <536218.closed.1782751120@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 16:38:42 +0000
+Message-ID: <536218.reopened.1782751122@nixpkgs.nixlore.dev>
 In-Reply-To: <536218@nixpkgs.nixlore.dev>
 References: <536218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
