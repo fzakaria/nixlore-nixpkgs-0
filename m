@@ -1,51 +1,53 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pwlf: use finalAttrs pattern
-Date: Mon, 29 Jun 2026 07:37:48 +0000
-Message-ID: <536564.patch.2bee88c4fb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pwlf: modernize buildPythonPackage arguments
+Date: Mon, 29 Jun 2026 07:37:49 +0000
+Message-ID: <536564.patch.9196e24949eb@nixpkgs.nixlore.dev>
 In-Reply-To: <536564@nixpkgs.nixlore.dev>
 References: <536564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536564/commits/2bee88c4fb362e88cfb61048b9c54014250c9534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536564/commits/9196e24949eb0cb3b7df5f9f2324aab0de07e0ca
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pwlf/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pwlf/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pwlf/default.nix b/pkgs/development/python-modules/pwlf/default.nix
-index 71f7648401f3..af32fa29c70b 100644
+index af32fa29c70b..36c4e5c86336 100644
 --- a/pkgs/development/python-modules/pwlf/default.nix
 +++ b/pkgs/development/python-modules/pwlf/default.nix
-@@ -9,7 +9,7 @@
+@@ -2,10 +2,16 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
++
++  # dependencies
+   scipy,
+   numpy,
+   pydoe,
++
++  # tests
    unittestCheckHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pwlf";
-   version = "2.5.2";
-   pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "cjekel";
-     repo = "piecewise_linear_fit_py";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
+@@ -21,11 +27,11 @@ buildPythonPackage (finalAttrs: {
      hash = "sha256-gN4AOmtezJ1310TVcKLsJ6rOtv0rGkQ6LjVluIeYEGQ=";
    };
  
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fit piecewise linear data for a specified number of line segments";
-     homepage = "https://jekel.me/piecewise_linear_fit_py/";
--    changelog = "https://github.com/cjekel/piecewise_linear_fit_py/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/cjekel/piecewise_linear_fit_py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ doronbehar ];
-   };
--}
-+})
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     scipy
+     numpy
+     pydoe
