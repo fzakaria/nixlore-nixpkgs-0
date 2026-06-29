@@ -1,15 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "lunw1024" <lunw1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deskflow: 1.25.0 -> 1.26.0
-Date: Sun, 28 Jun 2026 20:23:14 +0000
-Message-ID: <518292.closed.1782678194@nixpkgs.nixlore.dev>
-In-Reply-To: <518292@nixpkgs.nixlore.dev>
-References: <518292@nixpkgs.nixlore.dev>
+Subject: Re: niri: black screen/no output when started from display manager
+Date: Mon, 29 Jun 2026 03:58:56 +0000
+Message-ID: <518280.c4828859053@nixpkgs.nixlore.dev>
+In-Reply-To: <518280@nixpkgs.nixlore.dev>
+References: <518280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518292
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518280#issuecomment-4828859053
+X-GitHub-Login: lunw1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> In my case the issue was installing Niri 25.11 instead of 26.04
+
+This worked for me as well. Check if you have a stale `~/.config/systemd/user/niri.service`!
