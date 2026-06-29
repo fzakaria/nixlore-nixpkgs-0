@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.4.10 -> 1.4.11
-Date: Mon, 29 Jun 2026 19:11:23 +0000
-Message-ID: <536756.c4836068498@nixpkgs.nixlore.dev>
-In-Reply-To: <536756@nixpkgs.nixlore.dev>
-References: <536756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] acl: 2.3.2 -> 2.4.0
+Date: Mon, 29 Jun 2026 19:12:09 +0000
+Message-ID: <536757.c4836073600@nixpkgs.nixlore.dev>
+In-Reply-To: <536757@nixpkgs.nixlore.dev>
+References: <536757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536756#issuecomment-4836068498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536757#issuecomment-4836073600
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega wants to merge this PR.
+breaks `gnutar`, investigating
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shymega is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+EDIT: ah fun. gnutar [defines some functions](https://cgit.git.savannah.gnu.org/cgit/tar.git/tree/src/xattrs.c#n135) with names that conflict with new ones from acl. different signatures, too. no idea what to do here. there is an available patch on the tar mailing list: https://lists.gnu.org/archive/html/bug-tar/2026-06/msg00013.html, but it doesn't apply cleanly and i don't think i feel comfortable resolving conflicts ad-hoc in C.
