@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvramtool: 26.03 -> 26.06
-Date: Mon, 29 Jun 2026 09:07:29 +0000
-Message-ID: <535628.merged.1782724049@nixpkgs.nixlore.dev>
-In-Reply-To: <535628@nixpkgs.nixlore.dev>
-References: <535628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jetbrains.rust-rover: 2026.1.2 -> 2026.1.3
+Date: Mon, 29 Jun 2026 09:13:32 +0000
+Message-ID: <535709.c4830808807@nixpkgs.nixlore.dev>
+In-Reply-To: <535709@nixpkgs.nixlore.dev>
+References: <535709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535628
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535709#issuecomment-4830808807
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5aa0fbd538984f6e3d201be0005b4463d8b09f8.
+let's try it again. Likely a GHA issue
