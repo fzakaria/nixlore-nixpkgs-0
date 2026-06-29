@@ -1,24 +1,52 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
-Date: Mon, 29 Jun 2026 20:51:28 +0000
-Message-ID: <536798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 29 Jun 2026 20:51:29 +0000
+Message-ID: <536798.patch.a441240177c7@nixpkgs.nixlore.dev>
+In-Reply-To: <536798@nixpkgs.nixlore.dev>
+References: <536798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536798/commits/a441240177c77547f042ee56900008fdb48ea554
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536788.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 134af3cef3a288e6d9849cd3aa8f26cf75cf7032)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536798
-base-commit: 767de6d388a6be7b7d2409bbc551f34dd0b3ca99
+ maintainers/github-teams.json | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
+index b1901f4c40ec..8668d1a02ecd 100644
+--- a/maintainers/github-teams.json
++++ b/maintainers/github-teams.json
+@@ -410,6 +410,18 @@
+     },
+     "name": "GNOME"
+   },
++  "gnome-circle": {
++    "description": "Maintain GNOME Circle applications.",
++    "id": 18234720,
++    "maintainers": {
++      "Aleksanaa": 42209822,
++      "Hythera": 87016780,
++      "getchoo": 48872998,
++      "michaelgrahamevans": 5932424
++    },
++    "members": {},
++    "name": "GNOME Circle"
++  },
+   "golang": {
+     "description": "Maintain Golang compilers",
+     "id": 4020424,
+@@ -937,8 +949,7 @@
+     "description": "Reviews changes to core packages for Nixpkgs security vulnerabilities: https://github.com/NixOS/nixpkgs/issues/494349",
+     "id": 16430758,
+     "maintainers": {
+-      "balsoft": 18467667,
+-      "infinisil": 20525370
++      "balsoft": 18467667
+     },
+     "members": {
+       "andir": 638836,
