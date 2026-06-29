@@ -1,49 +1,36 @@
-From: "anned20" <anned20@users.noreply.github.com>
+From: "Anne Douwe Bouma" <ad.bouma@247kooi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tmuxPlugins.tmux-tpad: init at v0.3.0
-Date: Mon, 29 Jun 2026 10:27:38 +0000
-Message-ID: <536605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add anned20
+Date: Mon, 29 Jun 2026 10:27:39 +0000
+Message-ID: <536605.patch.b423a24cc458@nixpkgs.nixlore.dev>
+In-Reply-To: <536605@nixpkgs.nixlore.dev>
+References: <536605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536605/commits/b423a24cc45811e99b34e52bf4d9e77623388689
 X-GitHub-Login: anned20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added `tmux-tpad` plugin as a plugin for tmux.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anne Douwe Bouma <ad.bouma@247kooi.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536605
-base-commit: cb8fcb6056b6e21f2508400b3a6b87bd30183596
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 46b81388b25a..5d95c9e43e5e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1907,6 +1907,12 @@
+     githubId = 81317317;
+     name = "Anna Aurora";
+   };
++  anned20 = {
++    email = "annedouwe@bouma.tech";
++    github = "anned20";
++    githubId = 6921250;
++    name = "Anne Douwe Bouma";
++  };
+   anninzy = {
+     github = "anninzy";
+     githubId = 143312793;
