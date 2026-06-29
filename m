@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Isso: No module named 'pkg_resources'
-Date: Mon, 29 Jun 2026 15:30:19 +0000
-Message-ID: <504730.c4834251356@nixpkgs.nixlore.dev>
-In-Reply-To: <504730@nixpkgs.nixlore.dev>
-References: <504730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kermit: fix build
+Date: Mon, 29 Jun 2026 16:48:42 +0000
+Message-ID: <504607.closed.1782751722@nixpkgs.nixlore.dev>
+In-Reply-To: <504607@nixpkgs.nixlore.dev>
+References: <504607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504730#issuecomment-4834251356
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still an issue now that https://github.com/NixOS/nixpkgs/pull/515781 was merged?
+Closed without merging.
