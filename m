@@ -1,35 +1,24 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lepton: fix build with cmake 4
+Subject: [PATCH 0/1] [Backport release-26.05] vesktop: pnpm_10_29_2 -> pnpm_10
 Date: Mon, 29 Jun 2026 17:00:10 +0000
-Message-ID: <536728.patch.b5d5c09dc6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <536728@nixpkgs.nixlore.dev>
-References: <536728@nixpkgs.nixlore.dev>
+Message-ID: <536729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536728/commits/b5d5c09dc6d618fc4b956b2973189c1126d29c7d
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake 4 rejects cmake_minimum_required < 3.5; upstream still uses 2.8.
+Bot-based backport to `release-26.05`, triggered by a label in #536660.
 
-Assisted-by: Grok 4.3 (xAI)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/le/lepton/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/le/lepton/package.nix b/pkgs/by-name/le/lepton/package.nix
-index 336afe9a1b16..50d823e0eae7 100644
---- a/pkgs/by-name/le/lepton/package.nix
-+++ b/pkgs/by-name/le/lepton/package.nix
-@@ -24,6 +24,9 @@ stdenv.mkDerivation {
-   ];
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ glibc.static ];
- 
-+  # CMake 4 rejects cmake_minimum_required < 3.5 (upstream uses 2.8).
-+  cmakeFlags = [ (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5") ];
-+
-   meta = {
-     homepage = "https://github.com/dropbox/lepton";
-     description = "Tool to losslessly compress JPEGs";
+GitHub: https://github.com/NixOS/nixpkgs/pull/536729
+base-commit: 0f935f66620bd83a5267df0abb7e40c601fee9b0
