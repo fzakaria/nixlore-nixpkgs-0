@@ -1,8 +1,8 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.caldav: fix build on darwin
-Date: Mon, 29 Jun 2026 21:52:17 +0000
-Message-ID: <497559.closed.1782769937@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 21:52:22 +0000
+Message-ID: <497559.reopened.1782769942@nixpkgs.nixlore.dev>
 In-Reply-To: <497559@nixpkgs.nixlore.dev>
 References: <497559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
