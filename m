@@ -1,99 +1,42 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mossyguy" <mossyguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.hex: 2.4.2 -> 2.5.0
-Date: Mon, 29 Jun 2026 16:22:34 +0000
-Message-ID: <536672.c4834726738@nixpkgs.nixlore.dev>
-In-Reply-To: <536672@nixpkgs.nixlore.dev>
-References: <536672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fancy-cat: 0.4.0 -> 0.6.0
+Date: Mon, 29 Jun 2026 16:23:16 +0000
+Message-ID: <536716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536672#issuecomment-4834726738
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536716
+X-GitHub-Login: mossyguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumped `fancy-cat` from version 0.4.0 to 0.6.0 and removed the broken flag.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Bumped zig version to 0.15.2 to follow upstream.
+- Removed the build.zig.zon.nix in favor of a custom fetcher
+- **Note:** This implementation uses a manual FOD instead of the standard build.zig.zon.nix ([ziglang/zig#20976](https://github.com/ziglang/zig/issues/20976))
 
-Command: `nixpkgs-review pr 536672`
-Commit: `eaf01929d4e4b560767ae82603b67f848dfdf4fc`
+## Things done
 
----
-### `aarch64-linux`
+- Built on platform:
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  :fast_forward: 4 packages marked as broken and skipped:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- firezone-server
-- firezone-server-api
-- firezone-server-domain
-- firezone-server-web
-
-  :white_check_mark: 30 packages built:
-
-- akkoma
-- beam27Packages.ex_doc
-- beam27Packages.expert
-- beam27Packages.hex
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 30 packages built:
-
-- akkoma
-- beam27Packages.ex_doc
-- beam27Packages.expert
-- beam27Packages.hex
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+GitHub: https://github.com/NixOS/nixpkgs/pull/536716
+base-commit: 7c191cfee4f4a84589cf1a72ccb2f24a7b743214
