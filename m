@@ -1,49 +1,48 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <camerone@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.distutils: use standard zlib
-Date: Mon, 29 Jun 2026 22:20:27 +0000
-Message-ID: <536823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.distutils: use standard zlib
+Date: Mon, 29 Jun 2026 22:20:28 +0000
+Message-ID: <536823.patch.afd722eb9e93@nixpkgs.nixlore.dev>
+In-Reply-To: <536823@nixpkgs.nixlore.dev>
+References: <536823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536823/commits/afd722eb9e93b274147125233d2634f5470a196e
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use standard zlib instead instead of sortix libz. Python itself depends on zlib so this dependency added a *different* version of the "z" library to the closures of all Python packages dependeng on distutils.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use standard zlib instead instead of sortix libz. Python itself depends
+on zlib so this dependency added a *different* version of the "z"
+library to the closures of all Python packages dependeng on distutils.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536823
-base-commit: 8c3cd1a2c2b58afa72d0bcb3b4b6ee5b25811923
+ pkgs/development/python-modules/distutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/distutils/default.nix b/pkgs/development/python-modules/distutils/default.nix
+index 292cf61b2fb9..1ab15b79418e 100644
+--- a/pkgs/development/python-modules/distutils/default.nix
++++ b/pkgs/development/python-modules/distutils/default.nix
+@@ -12,12 +12,12 @@
+   jaraco-envs,
+   jaraco-path,
+   jaraco-text,
+-  libz,
+   more-itertools,
+   packaging,
+   path,
+   pyfakefs,
+   pytestCheckHook,
++  zlib,
+   stdenv,
+ }:
+ 
+@@ -66,7 +66,7 @@ buildPythonPackage {
+ 
+   checkInputs = [
+     # https://github.com/pypa/distutils/blob/5ad8291ff2ad3e43583bc72a4c09299ca6134f09/distutils/tests/test_build_ext.py#L107
+-    libz
++    zlib
+   ];
+ 
+   # jaraco-path depends ob pyobjc
