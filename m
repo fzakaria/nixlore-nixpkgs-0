@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpc: 3.1.0 -> 4.0.0
-Date: Mon, 29 Jun 2026 19:59:05 +0000
-Message-ID: <536243.c4836518786@nixpkgs.nixlore.dev>
-In-Reply-To: <536243@nixpkgs.nixlore.dev>
-References: <536243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.9.1 -> 1.9.2
+Date: Mon, 29 Jun 2026 20:02:29 +0000
+Message-ID: <536519.r4595002869@nixpkgs.nixlore.dev>
+In-Reply-To: <536519@nixpkgs.nixlore.dev>
+References: <536519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536243#issuecomment-4836518786
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536519#pullrequestreview-4595002869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s0me1newithhand7s wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: s0me1newithhand7s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: s0me1newithhand7s is a maintainer of all touched packages on the master branch.
+LGTM
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
