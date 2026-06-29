@@ -1,21 +1,15 @@
-From: "evysgarden" <evysgarden@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Mon, 29 Jun 2026 20:17:02 +0000
-Message-ID: <536623.c4836653322@nixpkgs.nixlore.dev>
-In-Reply-To: <536623@nixpkgs.nixlore.dev>
-References: <536623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scanpy: 1.12.1 -> 1.12.2
+Date: Mon, 29 Jun 2026 20:17:32 +0000
+Message-ID: <536694.merged.1782764252@nixpkgs.nixlore.dev>
+In-Reply-To: <536694@nixpkgs.nixlore.dev>
+References: <536694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4836653322
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536694
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternatively, you can override `pnpm_10_29_2` to be `pnpm_10`.
-
-```nix
-(final: _prev: {
-    pnpm_10_29_2 = final.pnpm_10;
-})
-```
+Merged into master as a424c88887ce2d4bf8d2252512201a6d9e0cb7aa.
