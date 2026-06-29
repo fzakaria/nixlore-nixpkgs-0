@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcon-cli: 1.7.5 -> 1.7.6
-Date: Mon, 29 Jun 2026 23:59:03 +0000
-Message-ID: <536836.c4838631046@nixpkgs.nixlore.dev>
-In-Reply-To: <536836@nixpkgs.nixlore.dev>
-References: <536836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.9.6 -> 0.10.1
+Date: Mon, 29 Jun 2026 23:59:40 +0000
+Message-ID: <536796.c4838633673@nixpkgs.nixlore.dev>
+In-Reply-To: <536796@nixpkgs.nixlore.dev>
+References: <536796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536836#issuecomment-4838631046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536796#issuecomment-4838633673
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@link00000000 wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: link00000000 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: link00000000 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 536796`
+Commit: [`01c36952b2fb01091e5d645e4caff3753760427a`](https://github.com/NixOS/nixpkgs/commit/01c36952b2fb01091e5d645e4caff3753760427a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01c36952b2fb01091e5d645e4caff3753760427a..pull/536796/head))
+Merge: [`dd221f5727ee38f1951fc69d977b2c23edc7c011`](https://github.com/NixOS/nixpkgs/commit/dd221f5727ee38f1951fc69d977b2c23edc7c011)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28409301503/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- open-webui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- open-webui
