@@ -1,52 +1,58 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "MatthieuGomes" <matthieu.gomes@ensea.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy-sh: 2.24.0 -> 2.25.0
-Date: Mon, 29 Jun 2026 14:48:44 +0000
-Message-ID: <536691.patch.3e66820bbea8@nixpkgs.nixlore.dev>
-In-Reply-To: <536691@nixpkgs.nixlore.dev>
-References: <536691@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vscode-extensions.zhiyuan-lin.simple-perl: init 0.0.4
+Date: Mon, 29 Jun 2026 14:48:45 +0000
+Message-ID: <536690.patch.1b2cedbfd061@nixpkgs.nixlore.dev>
+In-Reply-To: <536690@nixpkgs.nixlore.dev>
+References: <536690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536691/commits/3e66820bbea8cc78f3a4c552f196f5d36e38ac28
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536690/commits/1b2cedbfd061451029a8ec9d4ada5d6c607d8d8d
+X-GitHub-Login: MatthieuGomes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/binwiederhier/ntfy/releases/tag/v2.25.0
 ---
- pkgs/by-name/nt/ntfy-sh/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../zhiyuan-lin.simple-perl/default.nix       | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/zhiyuan-lin.simple-perl/default.nix
 
-diff --git a/pkgs/by-name/nt/ntfy-sh/package.nix b/pkgs/by-name/nt/ntfy-sh/package.nix
-index bb26ca2f89d2..822dc79b6e3d 100644
---- a/pkgs/by-name/nt/ntfy-sh/package.nix
-+++ b/pkgs/by-name/nt/ntfy-sh/package.nix
-@@ -18,7 +18,7 @@ buildGoModule (
-     ui = buildNpmPackage {
-       inherit (finalAttrs) src version;
-       pname = "ntfy-sh-ui";
--      npmDepsHash = "sha256-ASh88vfDrR+uf4IFOjj/SK2Hb+gwSNuKQwTGYBTogXo=";
-+      npmDepsHash = "sha256-d+/p9ytSqZyYDBBFgnK7skM17GJbHesJsVk4sZxTcBA=";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 0eb23dcf58a0..2c09434df72f 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -5530,6 +5530,8 @@ let
+         };
+       };
  
-       prePatch = ''
-         cd web/
-@@ -38,16 +38,16 @@ buildGoModule (
-   in
-   {
-     pname = "ntfy-sh";
--    version = "2.24.0";
-+    version = "2.25.0";
- 
-     src = fetchFromGitHub {
-       owner = "binwiederhier";
-       repo = "ntfy";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-ca04r8kMSAqWiEN6F36n75hy46Alb21UUtQ1/mwpQcY=";
-+      hash = "sha256-R0trtATgI+AWXlN2UWEeChMhgX9pLdcNuRLkF4P4opM=";
-     };
- 
--    vendorHash = "sha256-9xrqa/eDpyzeLBMM31Q8CsRhdATB2DYkOoE/CxycgzY=";
-+    vendorHash = "sha256-sfMKr5IprwjVo7GwIYojcaixlRlkHOhoqec2PcK8UUU=";
- 
-     doCheck = false;
- 
++      zhiyuan-lin.simple-perl = callPackage ./zhiyuan-lin.simple-perl { };
++
+       zhuangtongfa.material-theme = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "material-theme";
+diff --git a/pkgs/applications/editors/vscode/extensions/zhiyuan-lin.simple-perl/default.nix b/pkgs/applications/editors/vscode/extensions/zhiyuan-lin.simple-perl/default.nix
+new file mode 100644
+index 000000000000..b85ee7d7e565
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/zhiyuan-lin.simple-perl/default.nix
+@@ -0,0 +1,19 @@
++{
++  lib,
++  vscode-utils,
++}:
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "simple-perl";
++    publisher = "zhiyuan-lin";
++    version = "0.0.4";
++    hash = "sha256-rXpAWnB6NNLfYqkxPe9TF3uog7+thnt7O7vphH4dtmA=";
++  };
++  meta = {
++    description = "Supports perltidy and perlcritic.";
++    homepage = "https://github.com/itsuki-hayashi/vscode-perl#readme";
++    changelog = "https://github.com/itsuki-hayashi/vscode-perl/blob/master/CHANGELOG.md";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=zhiyuan-lin.simple-perl";
++    license = lib.licenses.mit;
++  };
++}
