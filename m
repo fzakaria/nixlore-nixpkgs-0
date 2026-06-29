@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] sensu-go: remove myself from maintainers
-Date: Mon, 29 Jun 2026 21:10:40 +0000
-Message-ID: <536804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sensu-go: remove myself from maintainers
+Date: Mon, 29 Jun 2026 21:10:41 +0000
+Message-ID: <536804.patch.6ac6e6b99c99@nixpkgs.nixlore.dev>
+In-Reply-To: <536804@nixpkgs.nixlore.dev>
+References: <536804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536804/commits/6ac6e6b99c9952f4b5b64b8bbb3bc2c2a7055967
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536684.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bbadd97bb750e6664f665efda41e38baff070d2c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536804
-base-commit: 6e0e2ea11b954a10399930c11fc2acffbc2e8479
+ pkgs/servers/monitoring/sensu-go/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
+index 8975d692ac0f..4d22d70744d6 100644
+--- a/pkgs/servers/monitoring/sensu-go/default.nix
++++ b/pkgs/servers/monitoring/sensu-go/default.nix
+@@ -46,7 +46,6 @@ let
+         license = lib.licenses.mit;
+         maintainers = with lib.maintainers; [
+           thefloweringash
+-          teutat3s
+         ];
+       };
+     };
