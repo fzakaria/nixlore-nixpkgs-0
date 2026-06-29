@@ -1,15 +1,22 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "danilobuerger" <danilobuerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigdoc: init at 0.5.1
-Date: Mon, 29 Jun 2026 09:39:39 +0000
-Message-ID: <530151.merged.1782725979@nixpkgs.nixlore.dev>
-In-Reply-To: <530151@nixpkgs.nixlore.dev>
-References: <530151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blink1-tool: support darwin
+Date: Mon, 29 Jun 2026 09:40:21 +0000
+Message-ID: <530303.rc3490713144@nixpkgs.nixlore.dev>
+In-Reply-To: <530303.rc3490502976@nixpkgs.nixlore.dev>
+References: <530303@nixpkgs.nixlore.dev> <530303.rc3490502976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530151
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530303#discussion_r3490713144
+X-GitHub-Login: danilobuerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 374226b9f593dbffb3c5823e3761f7f1dc1b1fe7.
+> diff --git a/pkgs/by-name/bl/blink1-tool/package.nix b/pkgs/by-name/bl/blink1-tool/package.nix
+> @@ -35,14 +39,18 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    hardeningDisable = [ "format" ];
+>  
+> +  preInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+
+macOS `-D` is different to linux though or is gnu install inject during the build process?
