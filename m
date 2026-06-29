@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcv-rack: fix 404 on fix-segfault-on-linux.patch
-Date: Mon, 29 Jun 2026 13:22:21 +0000
-Message-ID: <526617.c4833077146@nixpkgs.nixlore.dev>
-In-Reply-To: <526617@nixpkgs.nixlore.dev>
-References: <526617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xandikos: 0.4.0 -> 0.4.3
+Date: Mon, 29 Jun 2026 21:53:30 +0000
+Message-ID: <526629.closed.1782770010@nixpkgs.nixlore.dev>
+In-Reply-To: <526629@nixpkgs.nixlore.dev>
+References: <526629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526617#issuecomment-4833077146
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526629
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/NixOS/nixpkgs/pull/536656
+Closed without merging.
