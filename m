@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vesktop: pnpm_10_29_2 -> pnpm_10
-Date: Mon, 29 Jun 2026 20:46:53 +0000
-Message-ID: <536729.r4595261883@nixpkgs.nixlore.dev>
-In-Reply-To: <536729@nixpkgs.nixlore.dev>
-References: <536729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 29 Jun 2026 20:48:37 +0000
+Message-ID: <536788.merged.1782766117@nixpkgs.nixlore.dev>
+In-Reply-To: <536788@nixpkgs.nixlore.dev>
+References: <536788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536729#pullrequestreview-4595261883
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536788
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-GUI opens, looks good.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 0de08a531a8b74febbf35f40cd59bd14f2c5b644.
