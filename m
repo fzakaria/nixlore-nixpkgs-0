@@ -1,54 +1,92 @@
-From: "agarmu" <agarmu@users.noreply.github.com>
+From: "Mukul Agarwal" <vcs@agarmu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] thorium-reader: add `.app` bundle on macOS
-Date: Mon, 29 Jun 2026 09:05:00 +0000
-Message-ID: <536588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] thorium-reader: add .app bundle on Darwin
+Date: Mon, 29 Jun 2026 09:05:01 +0000
+Message-ID: <536588.patch.076474254a07@nixpkgs.nixlore.dev>
+In-Reply-To: <536588@nixpkgs.nixlore.dev>
+References: <536588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536588/commits/076474254a07f564601495498d10ff6f14038565
 X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this commit, I:
-- added a `Thorium.app` bundle for macOS.  The bundle is auto-generated from the existing desktop entry by an existing nixpkgs helper, `desktopToDarwinBundle`
-- changed the `makeWrapper` to a `makeBinaryWrapper` in the thorium-reader derivation, to help compatibility on Darwin. I tested without changing the makeWrapper to makeBinaryWrapper and did indeed run into the issue i describe in the comment.
-- added myself (agarmu) as a maintainer; I can remove myself if the existing maintainers would prefer.
-
-There is one minor issue regarding the generated macOS bundle not containing a proper icon, which is fixed in a separate PR (#536162).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+this makes it easier for those using thorium on macOS to use
+the application
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536588
-base-commit: 2c56c580ad33d686177101f52a4286c64898dcf1
+ pkgs/by-name/th/thorium-reader/package.nix | 42 ++++++++++++++++------
+ 1 file changed, 31 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/th/thorium-reader/package.nix b/pkgs/by-name/th/thorium-reader/package.nix
+index 13ae3960b747..80bd319bd2b8 100644
+--- a/pkgs/by-name/th/thorium-reader/package.nix
++++ b/pkgs/by-name/th/thorium-reader/package.nix
+@@ -1,12 +1,15 @@
+ {
+   lib,
++  stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+   nodejs_24,
+-  makeWrapper,
++  makeShellWrapper,
++  makeBinaryWrapper,
+   electron,
+   copyDesktopItems,
+   makeDesktopItem,
++  desktopToDarwinBundle,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -24,23 +27,40 @@ buildNpmPackage (finalAttrs: {
+   };
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  # makeBinaryWrapper is preferred on Darwin since the OS may confuse itself
++  # into thinking it needs Rosetta 2 if it encounters a non-MachO executable
++  # in a .app bundle
+ 
++  # Simultaneously, we need makeShellWrapper on linux platforms to pass
++  # electron-specific flags.
+   nativeBuildInputs = [
+-    makeWrapper
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    makeShellWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    makeBinaryWrapper
++    desktopToDarwinBundle
+   ];
+ 
+-  postInstall = ''
+-    install -Dpm644 resources/icon.png $out/share/icons/thorium-reader.png
++  postInstall =
++    let
++      ozoneFlags = lib.optionalString stdenv.hostPlatform.isLinux ''--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"'';
++    in
++    ''
++      install -Dpm644 resources/icon.png $out/share/icons/thorium-reader.png
+ 
+-    cp -r dist/* $out/lib/node_modules/EDRLab.ThoriumReader/
++      cp -r dist/* $out/lib/node_modules/EDRLab.ThoriumReader/
+ 
+-    makeWrapper '${lib.getExe electron}' "$out/bin/thorium-reader" \
+-      --add-flags $out/lib/node_modules/EDRLab.ThoriumReader \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+-      --set-default ELECTRON_IS_DEV 0 \
+-      --inherit-argv0
+-  '';
++      ${
++        if stdenv.hostPlatform.isDarwin then "makeBinaryWrapper" else "makeWrapper"
++      } '${lib.getExe electron}' "$out/bin/thorium-reader" \
++        --add-flags $out/lib/node_modules/EDRLab.ThoriumReader \
++        ${ozoneFlags} \
++        --set-default ELECTRON_IS_DEV 0 \
++        --inherit-argv0
++    '';
+ 
+   desktopItems = [
+     (makeDesktopItem {
