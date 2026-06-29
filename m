@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xandikos: 0.4.0 -> 0.4.3
-Date: Mon, 29 Jun 2026 21:54:06 +0000
-Message-ID: <526629.c4837491425@nixpkgs.nixlore.dev>
-In-Reply-To: <526629@nixpkgs.nixlore.dev>
-References: <526629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xnatpy: 0.7.2 -> 0.8.1
+Date: Mon, 29 Jun 2026 22:39:57 +0000
+Message-ID: <526889.merged.1782772797@nixpkgs.nixlore.dev>
+In-Reply-To: <526889@nixpkgs.nixlore.dev>
+References: <526889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526629#issuecomment-4837491425
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526889
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F master is on 0.4.2 and this PR needs to be recreated
+Merged into master as 9e2dfd3d90f109030592dae76d2fdb99016d5872.
