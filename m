@@ -1,21 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libssh2: apply security patches
-Date: Mon, 29 Jun 2026 18:40:20 +0000
-Message-ID: <533237.c4835813498@nixpkgs.nixlore.dev>
-In-Reply-To: <533237@nixpkgs.nixlore.dev>
-References: <533237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodsecurity: migrate to pcre2
+Date: Mon, 29 Jun 2026 19:14:34 +0000
+Message-ID: <533064.merged.1782760474@nixpkgs.nixlore.dev>
+In-Reply-To: <533064@nixpkgs.nixlore.dev>
+References: <533064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533237#issuecomment-4835813498
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533064
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Closing as it's probably better to wait for an upstream release.
-> 
-> Should we really wait for an upstream release? There are multiple CVEs in version 1.11.1 that have commits already. For [CVE-2026-55200](https://github.com/advisories/GHSA-r8mh-x5qv-7gg2) there is an publicly available PoC that puts an unpatched system at risk.
-> 
-> Also good to know if we have a process for such cases to minimize the risk as a workaround until a new release is published. ;)
-
-FYI @NixOS/security. I based the decision to close on a quick discussion in https://matrix.to/#/#security-discuss:nixos.org.
+Merged into master as 6e8db80bfdbdc4896312733f4a262294b7f45926.
