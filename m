@@ -1,23 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink1-tool: support darwin
-Date: Mon, 29 Jun 2026 09:06:42 +0000
-Message-ID: <530303.rc3490502976@nixpkgs.nixlore.dev>
-In-Reply-To: <530303.patch.8bb89f4fad6e@nixpkgs.nixlore.dev>
-References: <530303@nixpkgs.nixlore.dev> <530303.patch.8bb89f4fad6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigdoc: init at 0.5.1
+Date: Mon, 29 Jun 2026 09:33:33 +0000
+Message-ID: <530151.c4830982206@nixpkgs.nixlore.dev>
+In-Reply-To: <530151@nixpkgs.nixlore.dev>
+References: <530151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530303#discussion_r3490502976
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530151#issuecomment-4830982206
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blink1-tool/package.nix b/pkgs/by-name/bl/blink1-tool/package.nix
-> @@ -35,14 +39,18 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    hardeningDisable = [ "format" ];
->  
-> +  preInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+## `nixpkgs-review` result
 
-I think it is better to patch Makefile:205:
-`INSTALL = install -D`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530151`
+Commit: `321aef519b46b1a4400a5c670a1c026596379ad8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zigdoc
