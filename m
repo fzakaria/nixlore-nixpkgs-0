@@ -1,56 +1,90 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.afdko: fix otfautohint variable-font hinting regression
-Date: Mon, 29 Jun 2026 14:14:28 +0000
-Message-ID: <536673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.afdko: fix otfautohint variable-font hinting regression
+Date: Mon, 29 Jun 2026 14:14:29 +0000
+Message-ID: <536673.patch.aade3eba23a7@nixpkgs.nixlore.dev>
+In-Reply-To: <536673@nixpkgs.nixlore.dev>
+References: <536673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536673/commits/aade3eba23a78324c162f395a169c5e99d93cf87
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[afdko 5.0.1](https://github.com/NixOS/nixpkgs/pull/533118) regressed variable-font hinting through an assertion that was too right.
-`otfautohint` aborts with an `AssertionError` in `calcInstanceStems()` when a high ghost stem is a glyph's first stem (e.g. small diagonal accents), which broke cantarell-fonts on about 50 glyphs.
+afdko 5.0.1 regressed variable-font hinting: otfautohint aborts with an
+AssertionError in calcInstanceStems() when a high ghost stem is a glyph's
+first stem (e.g. small diagonal accents), which broke cantarell-fonts.
 
 Backport the upstream fix as a patch to afdko.
-
-- https://github.com/adobe-type-tools/afdko/pull/1844
+https://github.com/adobe-type-tools/afdko/pull/1844
 
 Closes #535887
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-4-8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536673
-base-commit: b051529a7681b482a0fa166de932ed9fb54f7520
+ ...-fix-assertion-high-ghost-first-stem.patch | 38 +++++++++++++++++++
+ .../python-modules/afdko/default.nix          |  5 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/afdko/0002-otfautohint-fix-assertion-high-ghost-first-stem.patch
+
+diff --git a/pkgs/development/python-modules/afdko/0002-otfautohint-fix-assertion-high-ghost-first-stem.patch b/pkgs/development/python-modules/afdko/0002-otfautohint-fix-assertion-high-ghost-first-stem.patch
+new file mode 100644
+index 000000000000..e35f2865833c
+--- /dev/null
++++ b/pkgs/development/python-modules/afdko/0002-otfautohint-fix-assertion-high-ghost-first-stem.patch
+@@ -0,0 +1,38 @@
++From dc35a26c5b38bad40dd44d67609b6a89ee0d7774 Mon Sep 17 00:00:00 2001
++From: Philip Taron <philip.taron@gmail.com>
++Date: Mon, 29 Jun 2026 13:48:41 +0000
++Subject: [PATCH] Fix spurious assertion when a high ghost stem is a glyph's
++ first stem
++
++In calcInstanceStems() the per-stem loop initializes lo = None and
++hi = None, then computes one or both locations per stem. For a 'high'
++ghost stem (a hint anchored only at the top edge) only hi is computed;
++lo is then unconditionally overwritten by hi on the next line, so its
++incoming value is dead.
++
++The 'high' branch nonetheless asserted lo is not None. When a high ghost
++is the glyph's first stem -- exactly the case for small diagonal accents
++-- lo is still None from its initialization, so the assertion fired and
++aborted hinting of the whole font.
++
++Drop the dead lo operand from the assertion, because hi is the only
++value actually read.
++---
++ python/afdko/otfautohint/hinter.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/python/afdko/otfautohint/hinter.py b/python/afdko/otfautohint/hinter.py
++index 354d92f2f..1cea13a88 100644
++--- a/python/afdko/otfautohint/hinter.py
+++++ b/python/afdko/otfautohint/hinter.py
++@@ -2007,7 +2007,7 @@ def calcInstanceStems(self, glidx) -> None:
++                 lo = lo + 21
++                 hi = lo - 21
++             elif isG == 'high':
++-                assert lo is not None and hi is not None
+++                assert hi is not None
++                 lo = hi
++                 hi = lo - 20
++             else:
++--
++2.49.0
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 70eb28a87de0..1ba4f92f864e 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -73,6 +73,11 @@ buildPythonPackage (finalAttrs: {
+     # integer underflow causes incorrect behavior
+     # patch submitted upstream as https://github.com/adobe-type-tools/afdko/pull/1843
+     ./0001-addfeatures-hmtx-avoid-unsigned-integer-underflow.patch
++
++    # spurious assertion when a high ghost stem is a glyph's first stem aborts
++    # variable-font hinting (e.g. cantarell-fonts, NixOS/nixpkgs#535887)
++    # patch submitted upstream as https://github.com/adobe-type-tools/afdko/pull/1844
++    ./0002-otfautohint-fix-assertion-high-ghost-first-stem.patch
+   ];
+ 
+   env = {
