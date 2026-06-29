@@ -1,19 +1,19 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.7.2 -> 1.8.2
-Date: Mon, 29 Jun 2026 07:30:22 +0000
-Message-ID: <536553.r4589720719@nixpkgs.nixlore.dev>
-In-Reply-To: <536553@nixpkgs.nixlore.dev>
-References: <536553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arping: 2.28 -> 2.29
+Date: Mon, 29 Jun 2026 07:30:38 +0000
+Message-ID: <536490.r4589722848@nixpkgs.nixlore.dev>
+In-Reply-To: <536490@nixpkgs.nixlore.dev>
+References: <536490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536553#pullrequestreview-4589720719
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536490#pullrequestreview-4589722848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM :)
+Change looks good to me.
 
-Reviewed-by: schembriaiden <schembriaiden@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
