@@ -1,21 +1,30 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release: drop x86_64-darwin from supported systems
-Date: Mon, 29 Jun 2026 15:01:22 +0000
-Message-ID: <536674.c4833976206@nixpkgs.nixlore.dev>
-In-Reply-To: <536674@nixpkgs.nixlore.dev>
-References: <536674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha-theme-nazhua: 0.8.0 -> 1.2.0
+Date: Mon, 29 Jun 2026 15:07:58 +0000
+Message-ID: <536624.c4834039452@nixpkgs.nixlore.dev>
+In-Reply-To: <536624@nixpkgs.nixlore.dev>
+References: <536624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536674#issuecomment-4833976206
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536624#issuecomment-4834039452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries :) For reference, the drop sequence was https://github.com/NixOS/nixpkgs/pull/493997 → https://github.com/NixOS/nixpkgs/pull/492160 → https://github.com/NixOS/nixpkgs/pull/493096 → https://github.com/NixOS/nixpkgs/pull/492189 → https://github.com/NixOS/nixpkgs/pull/535508, with more clean‐ups and minor fixes pending. The first four had to be split up as each one unblocked CI for the next. There’s still the issue of https://github.com/NixOS/nixpkgs/pull/535855 failing CI, but we can probably just bypass that, or otherwise cherry‐pick https://github.com/NixOS/nixpkgs/pull/493096 right before landing it.
+@Moraxyc wants to merge this PR.
 
-The reason it’d break things to do this on `master` now is that Hydra uses the default `supportedSystems` that reads from this file, so the next `nixpkgs-unstable` bump would stop building for `x86_64-darwin`. That would result in uncached packages (and potential breakage from CI not catching eval issues) without the accompanying error message from https://github.com/NixOS/nixpkgs/pull/492189, which would be bad UX for users. Landing it all with a `staging-next` cycle that rebuilds the world means that we sync up all of CI no longer checking the platform + an error message for users + everything being uncached. (We could temporarily override `supportedSystems` in Hydra, as we did for the `stdenv`‐only `staging` jobset while waiting for the drop to land, but there doesn’t seem to be any point in this case.)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-(We need an error before we stop caching packages, and can no longer easily cache packages with an error, but it’s not strictly required to line that up with a `staging-next` cycle; we could have done it on `master` as well. However, it felt natural to me to line the two up: one, because `staging-next` rebuilding the world is obviously a good time to start saving the work of building for the platform, whereas incremental channel updates between cycles are less expensive; and two, because if a user happened to try overriding the error and saw that most things still seemed to be cached and working, they might be in for a rude surprise once the next `staging-next` lands and they begin bootstrapping everything from scratch – which would then fail, because of the clean‐ups in https://github.com/NixOS/nixpkgs/pull/535508.
-
-The latter is admittedly not a huge UX concern because we deliberately don’t advertise the override in the error message, but it felt cleaner overall to me to do it like this.)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
