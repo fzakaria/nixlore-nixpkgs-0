@@ -1,38 +1,39 @@
-From: "mihem" <mihem@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: quarto: exception when building with syntax highlighting
-Date: Sun, 28 Jun 2026 08:45:23 +0000
-Message-ID: <519484.c4825420112@nixpkgs.nixlore.dev>
-In-Reply-To: <519484@nixpkgs.nixlore.dev>
-References: <519484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonpath-python: 1.1.5 -> 1.1.6
+Date: Mon, 29 Jun 2026 04:31:35 +0000
+Message-ID: <519523.c4829020181@nixpkgs.nixlore.dev>
+In-Reply-To: <519523@nixpkgs.nixlore.dev>
+References: <519523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519484#issuecomment-4825420112
-X-GitHub-Login: mihem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519523#issuecomment-4829020181
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch fixed the syntax-highligh error, but I encounted another error
-```
-jog.lua: Don't know how to traverse TableBody
-```
+## `nixpkgs-review` result
 
-This patch worked for me
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-   quarto_patched = pkgs.quarto.overrideAttrs (old: {
-     postFixup = (old.postFixup or "") + ''
-       substituteInPlace $out/bin/quarto.js \
-         --replace-fail 'kSyntaxHighlighting = "syntax-highlighting"' 'kSyntaxHighlighting = "highlight-style"' \
-         --replace-fail '"--syntax-highlighting"' '"--highlight-style"'
-       substituteInPlace $out/share/filters/modules/jog.lua \
-         --replace-fail "elseif tp == 'pandoc TableHead' or tp == 'pandoc TableFoot' or" "elseif tp == 'pandoc TableBody' or tp == 'TableBody' then
-    element.head = jogger(element.head)
-    element.body = jogger(element.body)
-  elseif tp == 'pandoc TableHead' or tp == 'pandoc TableFoot' or"
-     '';
-   });
+Command: `nixpkgs-review pr 519523`
+Commit: `c75130cf85a46b04ca233e682412cb280e558f53`
 
-```
+---
+### `x86_64-linux`
 
-Thanks to LLM, So not sure this is the most elegan version but at least worked.
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- vllm
+
+  :white_check_mark: 6 packages built:
+
+- mistral-vibe
+- python313Packages.jsonpath-python
+- python313Packages.mistralai
+- python313Packages.outlines
+- python314Packages.jsonpath-python
+- python314Packages.mistralai
