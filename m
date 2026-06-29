@@ -1,25 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: typstPackages.meander: Does not have hy-dro-gen dependency
-Date: Mon, 29 Jun 2026 12:05:16 +0000
-Message-ID: <507682.c4832335544@nixpkgs.nixlore.dev>
-In-Reply-To: <507682@nixpkgs.nixlore.dev>
-References: <507682@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ocenaudio_3.15.3_=E2=86=92_3.18.2?=
+Date: Mon, 29 Jun 2026 13:52:10 +0000
+Message-ID: <507683.closed.1782741130@nixpkgs.nixlore.dev>
+In-Reply-To: <507683@nixpkgs.nixlore.dev>
+References: <507683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507682#issuecomment-4832335544
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507683
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cherrypiejam if you ever want to update the Typst update script, I was playing with Typst this weekend and rather than using a regex to discover dependencies, you can do something like this (in fish syntax):
-
-```fish
-set dir $(mktemp -d)
-
-set lib $(fq .package.entrypoint /path/to//typst.toml)
-
-set dep_json $(typst c --package-cache-path $dir -f pdf --deps - --deps-format json $lib /dev/null 2> /dev/null)
-
-echo $deps_json | jq --arg dir $dir '.inputs | map(select(startswith($dir) and endswith("typst.toml"))) | map(ltrimstr($dir))'
-```
+Closed.
