@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] workflows/test: test release-supported-systems changes
-Date: Mon, 29 Jun 2026 15:11:18 +0000
-Message-ID: <536697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/test: test release-supported-systems changes
+Date: Mon, 29 Jun 2026 15:11:19 +0000
+Message-ID: <536697.patch.80b3ac7a2b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <536697@nixpkgs.nixlore.dev>
+References: <536697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536697/commits/80b3ac7a2b1b49909175ceecb57e389464e5d924
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536677.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 62d2c2fb9de8bd4f2a91bae032c4b6b5424ce519)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536697
-base-commit: 6252f026d13d42b5b9767d82bd76151c3bcd4345
+ .github/workflows/test.yml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index 2aeebf59968e..46a399cb7752 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -64,6 +64,7 @@ jobs:
+               'ci/github-script/supportedSystems.js',
+               'ci/pinned.json',
+               'ci/supportedBranches.js',
++              'pkgs/top-level/release-supported-systems.json',
+             ].includes(file))) core.setOutput('merge-group', true)
+ 
+             if (files.some(file => [
+@@ -88,6 +89,7 @@ jobs:
+               'ci/github-script/withRateLimit.js',
+               'ci/pinned.json',
+               'ci/supportedBranches.js',
++              'pkgs/top-level/release-supported-systems.json',
+             ].includes(file))) core.setOutput('pr', true)
+ 
+   merge-group:
