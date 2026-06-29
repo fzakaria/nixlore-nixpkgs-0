@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lepton: fix build with cmake 4
-Date: Mon, 29 Jun 2026 17:12:29 +0000
-Message-ID: <536728.c4835153621@nixpkgs.nixlore.dev>
-In-Reply-To: <536728@nixpkgs.nixlore.dev>
-References: <536728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix malformed input hashes
+Date: Mon, 29 Jun 2026 17:12:41 +0000
+Message-ID: <536649.r4593903472@nixpkgs.nixlore.dev>
+In-Reply-To: <536649@nixpkgs.nixlore.dev>
+References: <536649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536728#issuecomment-4835153621
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536649#pullrequestreview-4593903472
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The run refused to build it though:  https://github.com/lucasew/nixcfg/actions/runs/28389102757
+Approved.
+
+Reviewed-by: liamthexpl0rer <liamthexpl0rer@users.noreply.github.com>
