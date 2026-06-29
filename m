@@ -1,32 +1,30 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] helium: init at 0.13.6.1
-Date: Mon, 29 Jun 2026 20:46:10 +0000
-Message-ID: <536771.r4595256586@nixpkgs.nixlore.dev>
-In-Reply-To: <536771@nixpkgs.nixlore.dev>
-References: <536771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rapidraw: 1.5.6 -> 1.5.8
+Date: Mon, 29 Jun 2026 20:46:16 +0000
+Message-ID: <536783.c4836866021@nixpkgs.nixlore.dev>
+In-Reply-To: <536783@nixpkgs.nixlore.dev>
+References: <536783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536771#pullrequestreview-4595256586
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536783#issuecomment-4836866021
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@taciturnaxolotl wants to merge this PR.
 
-Nixpkgs policy around browsers is pretty strict as they are very security sensitive. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: taciturnaxolotl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taciturnaxolotl is a maintainer of all touched packages on the release-26.05 branch.
 
-1. Does upstream keep up with its upstream?
-
-Does the Helium upstream keep up with chromium? If chromium has a breaking/major change, can the Helium browser developers have a patch ready quickly (within a day?)?
-
-2. Can Nixpkgs maintainer have patches merged in a timely manner?
-
-This means that there must be AT LEAST one committer as maintainer. The bot is not reliable for security patches. But even that is not enough, as time has shown several times. As it stands this PR cannot be merged as you are not a committer.  
-
-
-Merging new browsers to Nixpkgs has a very high standard, and even well known forks (LibreWolf) have struggled to meet the demands. 
-
-As this stands, this PR cannot be merged.  I will not close this PR yet, but the burden of proof is on upstream and an active maintainer signing up as a package maintainer. 
-
-But also note that building from source is extremely preferable to an appimage package, so the fact that is is possible to build from source, and there is a PR that does it, makes this PR not very likely to be used compared to it. I know it is frustrating for PRs to take a while, but as I said, browser packages have a high hurdle, and merging every fork of FireFox and Chromium is unsustainable.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
