@@ -1,15 +1,27 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] minimal-bootstrap: Add supporting packages for gcc-ng refactor
-Date: Mon, 29 Jun 2026 18:14:48 +0000
-Message-ID: <532616.c4835621327@nixpkgs.nixlore.dev>
-In-Reply-To: <532616@nixpkgs.nixlore.dev>
-References: <532616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mist-cli: 2.2 -> 2.3
+Date: Mon, 29 Jun 2026 21:43:01 +0000
+Message-ID: <532942.c4837352438@nixpkgs.nixlore.dev>
+In-Reply-To: <532942@nixpkgs.nixlore.dev>
+References: <532942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532616#issuecomment-4835621327
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532942#issuecomment-4837352438
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... Technically this could be done in 0 rebuilds if we change the `disallowedInFinalStdenv` attribute in `pkgs/stdenv/linux/stage0.nix` to exclude the newly added packages. But that's kind of messy in terms of Git diffs, so I'm not sure if that would be better
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 532942`
+Commit: `39d213b95668b88b1326f4c4c256ee6aae517f2f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mist-cli
