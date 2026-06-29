@@ -1,17 +1,24 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylint-odoo: 10.0.2 -> 10.0.4
-Date: Mon, 29 Jun 2026 08:55:09 +0000
-Message-ID: <535992.r4590286737@nixpkgs.nixlore.dev>
-In-Reply-To: <535992@nixpkgs.nixlore.dev>
-References: <535992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgrok: update to pnpm 11
+Date: Mon, 29 Jun 2026 08:55:17 +0000
+Message-ID: <535933.c4830661386@nixpkgs.nixlore.dev>
+In-Reply-To: <535933@nixpkgs.nixlore.dev>
+References: <535933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535992#pullrequestreview-4590286737
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535933#issuecomment-4830661386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-535933-to-release-26.05 origin/release-26.05
+cd .worktree/backport-535933-to-release-26.05
+git switch --create backport-535933-to-release-26.05
+git cherry-pick -x 9db30afab530488312db89e648687299103dcdb8
+```
