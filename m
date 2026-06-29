@@ -1,56 +1,29 @@
-From: "Bart Oostveen" <bart@bartoostveen.nl>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: 0.20.2 -> 0.20.3
-Date: Mon, 29 Jun 2026 14:04:30 +0000
-Message-ID: <536671.patch.c2fe321d5463@nixpkgs.nixlore.dev>
-In-Reply-To: <536671@nixpkgs.nixlore.dev>
-References: <536671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
+Date: Mon, 29 Jun 2026 14:04:37 +0000
+Message-ID: <536604.rc3492279076@nixpkgs.nixlore.dev>
+In-Reply-To: <536604.rc3491639694@nixpkgs.nixlore.dev>
+References: <536604@nixpkgs.nixlore.dev> <536604.rc3491639694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536671/commits/c2fe321d546376cc7fbbe8a66add37a1be9e1c5d
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3492279076
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/element-hq/element-call/releases/tag/v0.20.3
-Diff: https://github.com/element-hq/element-call/compare/v0.20.2...v0.20.3
----
- pkgs/by-name/el/element-call/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+> @@ -4,83 +4,78 @@
+> [...]
+>      "checkFunctionDirs"
+>    ];
+> -in
+> +  extendDrvArgs =
+> +    finalAttrs:
+> +    attrs@{
+> +      pname,
+> +      version,
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 8ae64d5d77ac..f37b775dd5b7 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -16,13 +16,13 @@ let
-   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
-   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
-     pname = "matrix-js-sdk";
--    version = "41.8.0-rc.0";
-+    version = "41.8.0";
- 
-     src = fetchFromGitHub {
-       owner = "matrix-org";
-       repo = "matrix-js-sdk";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-1e6nWeHNAhVynxv2R7GY5NRCBN0BriRjA3zLK0D5O9g=";
-+      hash = "sha256-9OWB3Hz8EoDIu27jvA6Am4l1dH53IZGE9TStB2Viw6E=";
-     };
- 
-     pnpmDeps = fetchPnpmDeps {
-@@ -58,13 +58,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-paUcZhjcLbJOpQOR8gRpGe0LzSaKtWsTzE1svzQaVZY=";
-+    hash = "sha256-H+In5fsX82eMDGk5kaS5ulqU1U5S67auEPc24rtCkuA=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+> The question is, do you want to require a `src` attribute or not?
+
+I think leaving it non-required should be just fine, the install script should have enough safeguard mechanism. Plus, I dont see any issue in letting people build a plugin without a `src` if they want.
