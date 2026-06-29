@@ -1,42 +1,51 @@
-From: "Zhaith Izaliel" <zhaith.izaliel@ethereal-edelweiss.cloud>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iio-niri: 2.2.0 -> 2.3.1
-Date: Mon, 29 Jun 2026 12:53:23 +0000
-Message-ID: <536648.patch.f1abb347c9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <536648@nixpkgs.nixlore.dev>
-References: <536648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: fix darwin build
+Date: Mon, 29 Jun 2026 12:57:14 +0000
+Message-ID: <536592.c4832850189@nixpkgs.nixlore.dev>
+In-Reply-To: <536592@nixpkgs.nixlore.dev>
+References: <536592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536648/commits/f1abb347c9ccf83ebb26f110946374b92e4f1bf5
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536592#issuecomment-4832850189
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ii/iio-niri/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#536592](https://github.com/NixOS/nixpkgs/pull/536592)
 
-diff --git a/pkgs/by-name/ii/iio-niri/package.nix b/pkgs/by-name/ii/iio-niri/package.nix
-index 46f7f26c112d..e06602a378fa 100644
---- a/pkgs/by-name/ii/iio-niri/package.nix
-+++ b/pkgs/by-name/ii/iio-niri/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "iio-niri";
--  version = "2.2.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "Zhaith-Izaliel";
-     repo = "iio-niri";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2DWNq6qZmC4hNjgu1W6LBHkcDOSwRT0/8MnbJjyPHQM=";
-+    hash = "sha256-6kIHZuHZYDsjY0q8V99jdDkNHwNtvrq77sxGI5SLzSs=";
-   };
- 
--  cargoHash = "sha256-f/pFWlLxQebzawDdHj3UtpT5Kq9a6fm+tAssqg8ibdo=";
-+  cargoHash = "sha256-gXqAUvZ0FjU7SrCmw0CpNtELPwmI0fFpJpe3wrBuqsY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536592`
+Commit: [`52e3f27b51a84488e2f62f92f694101e613703cb`](https://github.com/NixOS/nixpkgs/commit/52e3f27b51a84488e2f62f92f694101e613703cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/52e3f27b51a84488e2f62f92f694101e613703cb..pull/536592/head))
+Merge: [`800714ec8847808e95a7906eedb9d23054a493e8`](https://github.com/NixOS/nixpkgs/commit/800714ec8847808e95a7906eedb9d23054a493e8)
+
+Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/28372518119/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koodo-reader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koodo-reader
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koodo-reader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- koodo-reader
