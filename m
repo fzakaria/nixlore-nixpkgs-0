@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "metakunt" <metakunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syngery: migrate to pcre2
-Date: Mon, 29 Jun 2026 06:52:54 +0000
-Message-ID: <532627.r4589503827@nixpkgs.nixlore.dev>
-In-Reply-To: <532627@nixpkgs.nixlore.dev>
-References: <532627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lore, nixos/loreserver, nixosTests.loreserver: init at 0.8.4
+Date: Mon, 29 Jun 2026 07:12:24 +0000
+Message-ID: <532842.c4829891756@nixpkgs.nixlore.dev>
+In-Reply-To: <532842@nixpkgs.nixlore.dev>
+References: <532842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532627#pullrequestreview-4589503827
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532842#issuecomment-4829891756
+X-GitHub-Login: metakunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as in #532594, i can't see a pcre mention in upstream source code, and the build output with or without pcre is the exact same (excluding a changed nix store path of synergy itself)
+Ah do I understand that I should do the symlinkJoin myself locally instead of it being part of nixpkgs?
