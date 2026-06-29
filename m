@@ -1,40 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 3.7.2 -> 3.7.3
+Subject: [PATCH 0/9] electron_{40,41,42}: updates
 Date: Mon, 29 Jun 2026 15:40:11 +0000
-Message-ID: <536705.patch.7f44066d6432@nixpkgs.nixlore.dev>
-In-Reply-To: <536705@nixpkgs.nixlore.dev>
-References: <536705@nixpkgs.nixlore.dev>
+Message-ID: <536706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536705/commits/7f44066d6432b5404bb42fa35954ed6d658cdd79
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536706
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a1cf0002f26ed023cc44c5f216050bfc7308ce5)
----
- pkgs/by-name/gr/grafana-loki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grafana-loki/package.nix b/pkgs/by-name/gr/grafana-loki/package.nix
-index c712c39e49eb..f8cb2576672d 100644
---- a/pkgs/by-name/gr/grafana-loki/package.nix
-+++ b/pkgs/by-name/gr/grafana-loki/package.nix
-@@ -9,14 +9,14 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "3.7.2";
-+  version = "3.7.3";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2VM5/SMgjxHraP+7H+AmDor9g4r+xglhqd/cVL7mCgQ=";
-+    hash = "sha256-2dqwnM2+9+P/ZIiz5Z9JPN9WicHLRzq9xn6jG1OBqLs=";
-   };
- 
-   vendorHash = null;
+Changelogs:
+https://github.com/electron/electron/releases/tag/v40.10.4
+https://github.com/electron/electron/releases/tag/v40.10.5
+
+https://github.com/electron/electron/releases/tag/v41.8.0
+https://github.com/electron/electron/releases/tag/v41.9.0
+https://github.com/electron/electron/releases/tag/v41.9.1
+
+https://github.com/electron/electron/releases/tag/v42.4.1
+https://github.com/electron/electron/releases/tag/v42.5.0
+https://github.com/electron/electron/releases/tag/v42.5.1
+
+Diffs:
+https://github.com/electron/electron/compare/refs/tags/v40.10.3...v40.10.5
+https://github.com/electron/electron/compare/refs/tags/v41.7.2...v41.9.1
+https://github.com/electron/electron/compare/refs/tags/v42.4.0...v42.5.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536706
+base-commit: 509dc0aacf95238f76e2931ae7bd5ba7bfe95b39
