@@ -1,87 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attr: 2.5.2 -> 2.6.0
-Date: Mon, 29 Jun 2026 18:26:23 +0000
-Message-ID: <536755.patch.eb58007af76c@nixpkgs.nixlore.dev>
-In-Reply-To: <536755@nixpkgs.nixlore.dev>
-References: <536755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.11 -> 2026.12
+Date: Mon, 29 Jun 2026 18:27:44 +0000
+Message-ID: <536725.c4835716964@nixpkgs.nixlore.dev>
+In-Reply-To: <536725@nixpkgs.nixlore.dev>
+References: <536725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536755/commits/eb58007af76c976a03436887b5325d18c492ddb0
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536725#issuecomment-4835716964
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://cgit.git.savannah.nongnu.org/cgit/attr.git/tree/doc/CHANGES?h=v2.6.0
-advisory: https://lists.nongnu.org/archive/html/acl-devel/2026-06/msg00000.html
+## :white_check_mark: `nixpkgs-review` result
 
-Fixes: CVE-2026-54371
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 536725 -a shader-slang.tests.hello`
+Commit: [`438a37064066e61deb14a50614dceff32f05db68`](https://github.com/NixOS/nixpkgs/commit/438a37064066e61deb14a50614dceff32f05db68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/438a37064066e61deb14a50614dceff32f05db68..pull/536725/head))
+Merge: [`fb6580e3354a3ac062e241d9f336522a5fa52913`](https://github.com/NixOS/nixpkgs/commit/fb6580e3354a3ac062e241d9f336522a5fa52913)
+
+Triggered by @samestep (8246041)
+Logs: https://github.com/samestep/nixpkgs-review-gha/actions/runs/28392989999/attempts/1
+
 ---
- pkgs/development/libraries/attr/default.nix |  9 ++-----
- pkgs/development/libraries/attr/musl.patch  | 27 ---------------------
- 2 files changed, 2 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/development/libraries/attr/musl.patch
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index f2e057a33058..10891ece56a8 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "attr";
--  version = "2.5.2";
-+  version = "2.6.0";
- 
-   src = fetchurl {
-     url = "mirror://savannah/attr/attr-${version}.tar.gz";
--    sha256 = "sha256-Ob9nRS+kHQlIwhl2AQU/SLPXigKTiXNDMqYwmmgMbIc=";
-+    hash = "sha256-1C+jdFExgLtIyxGkZpb0iCQOUST/HmrYiwq/9waYVhI=";
-   };
- 
-   outputs = [
-@@ -29,11 +29,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ gettext ];
- 
--  # tools/attr.c: Add missing libgen.h include for basename(3)
--  # Fixes compilation issue with musl and modern C99 compilers.
--  # See: https://bugs.gentoo.org/926294
--  patches = [ ./musl.patch ];
--
-   postPatch = ''
-     for script in install-sh include/install-sh; do
-       patchShebangs $script
-diff --git a/pkgs/development/libraries/attr/musl.patch b/pkgs/development/libraries/attr/musl.patch
-deleted file mode 100644
-index 818161f15243..000000000000
---- a/pkgs/development/libraries/attr/musl.patch
-+++ /dev/null
-@@ -1,27 +0,0 @@
--From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001
--From: "Haelwenn (lanodan) Monnier" <contact@hacktivis.me>
--Date: Sat, 30 Mar 2024 10:17:10 +0100
--Subject: tools/attr.c: Add missing libgen.h include for basename(3)
--
--Fixes compilation issue with musl and modern C99 compilers.
--
--See: https://bugs.gentoo.org/926294
-----
-- tools/attr.c | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/tools/attr.c b/tools/attr.c
--index f12e4af..6a3c1e9 100644
----- a/tools/attr.c
--+++ b/tools/attr.c
--@@ -28,6 +28,7 @@
-- #include <errno.h>
-- #include <string.h>
-- #include <locale.h>
--+#include <libgen.h>
-- 
-- #include <attr/attributes.h>
-- 
---- 
--cgit v1.1
--
+- shader-slang
+- shader-slang.tests.hello
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- shader-slang
+- shader-slang.tests.hello
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 2 packages built:
+
+- shader-slang
+- shader-slang.tests.hello
