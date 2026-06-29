@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.auto-entities: 2.5.0 -> 2.6.0
-Date: Mon, 29 Jun 2026 14:35:35 +0000
-Message-ID: <536687.patch.9b7fad19e395@nixpkgs.nixlore.dev>
-In-Reply-To: <536687@nixpkgs.nixlore.dev>
-References: <536687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
+Date: Mon, 29 Jun 2026 14:37:02 +0000
+Message-ID: <536604.rc3492496867@nixpkgs.nixlore.dev>
+In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536687/commits/9b7fad19e395d3de87e51e5a70997b418ddfb2fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3492496867
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+> @@ -3,84 +3,69 @@
+>    lib,
+>    writeScript,
+>    wrapFish,
+> +  writableTmpDirAsHomeHook,
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-index fe7d1471398d..be780fcdfe2b 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "auto-entities";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "Lint-Free-Technology";
-     repo = "lovelace-auto-entities";
-     tag = "v${version}";
--    hash = "sha256-qKhxVLD4NbkCzpUNX5UkjEjLOMQ7ZvHHLVLTrcunTPQ=";
-+    hash = "sha256-2lIeFtskvUq1ZrHinCXrv/VBtI06tZn7YwRAMvBm/uk=";
-   };
- 
--  npmDepsHash = "sha256-Z+9Lp1AzrY2I+unpBxdbr9rkfcIe/dDblB3MDSd2D8w=";
-+  npmDepsHash = "sha256-XZcb5gFRGiC4Xj97ExDtRFXWRHbyWEOIp7spUzoS9EA=";
- 
-   installPhase = ''
-     runHook preInstall
+Nit: switching to this hook is unrelated to `finalAttrs` and should have been in a separate commit, to ease reverting should the need arise.
