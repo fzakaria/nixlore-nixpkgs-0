@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] teamtype: De-vendor libgit2
-Date: Mon, 29 Jun 2026 12:11:46 +0000
-Message-ID: <536634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teamtype: Add alerque to maintainers
+Date: Mon, 29 Jun 2026 12:11:47 +0000
+Message-ID: <536634.patch.97a81042913a@nixpkgs.nixlore.dev>
+In-Reply-To: <536634@nixpkgs.nixlore.dev>
+References: <536634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536634/commits/97a81042913adf2063de57a323e340f6df987e1c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535671.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c66d7813b812bd3f0dc890c52c274b1ad6dfcc51)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536634
-base-commit: fad15a0c9ebf6432dcba932743decbf8905cb024
+ pkgs/by-name/te/teamtype/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
+index e3cc9c0df571..b3b62a3b892a 100644
+--- a/pkgs/by-name/te/teamtype/package.nix
++++ b/pkgs/by-name/te/teamtype/package.nix
+@@ -50,8 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     mainProgram = "teamtype";
+     teams = [ lib.teams.ngi ];
+     maintainers = with lib.maintainers; [
+-      prince213
++      alerque
+       ethancedwards8
++      prince213
+     ];
+   };
+ })
