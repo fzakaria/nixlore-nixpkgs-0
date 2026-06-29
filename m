@@ -1,49 +1,141 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] diffoscope: fix tests
-Date: Mon, 29 Jun 2026 04:23:25 +0000
-Message-ID: <536528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: fix tests
+Date: Mon, 29 Jun 2026 04:23:26 +0000
+Message-ID: <536528.patch.35a514afd85d@nixpkgs.nixlore.dev>
+In-Reply-To: <536528@nixpkgs.nixlore.dev>
+References: <536528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536528/commits/35a514afd85d33b56edb7660a38a4425c2b9568a
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #535901
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 99f3b0d320df697890bc977705d24472211bfae5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536528
-base-commit: c471d3dbc89d809ec61c947d1f9370055a76a3a1
+ .../fix-tests-with-zipdetails-4.006.patch     | 97 +++++++++++++++++++
+ pkgs/by-name/di/diffoscope/package.nix        |  6 +-
+ 2 files changed, 102 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
+
+diff --git a/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch b/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
+new file mode 100644
+index 000000000000..04593b366e76
+--- /dev/null
++++ b/pkgs/by-name/di/diffoscope/fix-tests-with-zipdetails-4.006.patch
+@@ -0,0 +1,97 @@
++From fade8d04bfdbf473f3930feba7183957372e7fa7 Mon Sep 17 00:00:00 2001
++From: Michael Daniels <mdaniels5757@gmail.com>
++Date: Sun, 28 Jun 2026 16:20:43 -0400
++Subject: [PATCH] fix tests with zipdetails 4.006
++
++---
++ tests/comparators/test_zip.py            |  3 ++-
++ tests/data/zip2_zipdetails_expected_diff |  2 +-
++ tests/data/zip_zipdetails_expected_diff  | 10 +++++-----
++ 3 files changed, 8 insertions(+), 7 deletions(-)
++
++diff --git a/tests/comparators/test_zip.py b/tests/comparators/test_zip.py
++index 75ec38be..ecff1930 100644
++--- a/tests/comparators/test_zip.py
+++++ b/tests/comparators/test_zip.py
++@@ -81,7 +81,7 @@ def differences2(zip1, zip3):
++ 
++ 
++ @skip_unless_tools_exist("zipinfo", "zipdetails")
++-@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.004")
+++@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.006")
++ @skip_unless_tool_is_at_least("perl", io_compress_zip_version, "2.212")
++ def test_metadata(differences):
++     assert_diff(differences[0], "zip_zipinfo_expected_diff")
++@@ -96,6 +96,7 @@ def test_compressed_files(differences):
++ 
++ 
++ @skip_unless_tools_exist("zipinfo", "bsdtar", "zipdetails")
+++@skip_unless_tool_is_at_least("zipdetails", zipdetails_version, "4.006")
++ @skip_unless_tool_is_at_least("perl", io_compress_zip_version, "2.212")
++ def test_extra_fields(differences2):
++     assert_diff(differences2[0], "zip_bsdtar_expected_diff")
++diff --git a/tests/data/zip2_zipdetails_expected_diff b/tests/data/zip2_zipdetails_expected_diff
++index 291dca88..281cf6c5 100644
++--- a/tests/data/zip2_zipdetails_expected_diff
+++++ b/tests/data/zip2_zipdetails_expected_diff
++@@ -5,7 +5,7 @@
++  #
++  0064 Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++  0066   Length              0009 (9)
++- 0068   Flags               03 (3) 'Modification Access'
+++ 0068   Flags               03 (3) 'Modification & Access'
++ -0069   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -006D   Access Time         558AB45F (1435153503) 'Wed Jun 24 13:45:03 2015'
++ +0069   Modification Time   41414141 (1094795585) 'Fri Sep 10 05:53:05 2004'
++diff --git a/tests/data/zip_zipdetails_expected_diff b/tests/data/zip_zipdetails_expected_diff
++index 978c2583..50df2696 100644
++--- a/tests/data/zip_zipdetails_expected_diff
+++++ b/tests/data/zip_zipdetails_expected_diff
++@@ -23,7 +23,7 @@
++  #
++  0064 Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++  0066   Length              0009 (9)
++- 0068   Flags               03 (3) 'Modification Access'
+++ 0068   Flags               03 (3) 'Modification & Access'
++ -0069   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ +0069   Modification Time   558AB474 (1435153524) 'Wed Jun 24 13:45:24 2015'
++  006D   Access Time         558AB45F (1435153503) 'Wed Jun 24 13:45:03 2015'
++@@ -85,7 +85,7 @@
++  #
++ -01BF Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ -01C1   Length              0005 (5)
++--01C3   Flags               03 (3) 'Modification Access'
+++-01C3   Flags               03 (3) 'Modification & Access'
++ -01C4   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -01C8 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ -01CA   Length              000B (11)
++@@ -96,7 +96,7 @@
++ -01D3   GID                 000003E8 (1000)
++ +024E Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ +0250   Length              0005 (5)
++-+0252   Flags               03 (3) 'Modification Access'
++++0252   Flags               03 (3) 'Modification & Access'
++ +0253   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ +0257 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ +0259   Length              000B (11)
++@@ -163,7 +163,7 @@
++  #
++ -020D Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ -020F   Length              0005 (5)
++--0211   Flags               03 (3) 'Modification Access'
+++-0211   Flags               03 (3) 'Modification & Access'
++ -0212   Modification Time   558AB455 (1435153493) 'Wed Jun 24 13:44:53 2015'
++ -0216 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ -0218   Length              000B (11)
++@@ -174,7 +174,7 @@
++ -0221   GID                 000003E8 (1000)
++ +029C Extra ID #1           5455 (21589) 'Extended Timestamp [UT]'
++ +029E   Length              0005 (5)
++-+02A0   Flags               03 (3) 'Modification Access'
++++02A0   Flags               03 (3) 'Modification & Access'
++ +02A1   Modification Time   558AB474 (1435153524) 'Wed Jun 24 13:45:24 2015'
++ +02A5 Extra ID #2           7875 (30837) 'Unix Extra type 3 [ux]'
++ +02A7   Length              000B (11)
++-- 
++2.54.0
++
+diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
+index 5f9bf21466e3..83cf4ec29c2f 100644
+--- a/pkgs/by-name/di/diffoscope/package.nix
++++ b/pkgs/by-name/di/diffoscope/package.nix
+@@ -121,7 +121,11 @@ python.pkgs.buildPythonApplication rec {
+     "man"
+   ];
+ 
+-  patches = [ ./ignore_links.patch ];
++  patches = [
++    ./ignore_links.patch
++    # https://salsa.debian.org/reproducible-builds/diffoscope/-/merge_requests/166
++    ./fix-tests-with-zipdetails-4.006.patch
++  ];
+ 
+   postPatch = ''
+     # When generating manpage, use the installed version
