@@ -1,53 +1,50 @@
-From: "gbhu753" <gbhu753@aucklanduni.ac.nz>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kitops: enable tests
-Date: Mon, 29 Jun 2026 23:23:19 +0000
-Message-ID: <536838.patch.d7524656d6ff@nixpkgs.nixlore.dev>
-In-Reply-To: <536838@nixpkgs.nixlore.dev>
-References: <536838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.dashy: use systemd-nspawn instead of qemu
+Date: Mon, 29 Jun 2026 23:24:26 +0000
+Message-ID: <536839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536838/commits/d7524656d6ff8c58878c8549f943b3b9256a59b3
-X-GitHub-Login: GBHU753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536839
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kitops/package.nix | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ki/kitops/package.nix b/pkgs/by-name/ki/kitops/package.nix
-index bb32cd1d4966..b278e420f683 100644
---- a/pkgs/by-name/ki/kitops/package.nix
-+++ b/pkgs/by-name/ki/kitops/package.nix
-@@ -30,8 +30,28 @@ buildGoModule (finalAttrs: {
-     mv $out/bin/kitops $out/bin/kit
-   '';
- 
--  # The testing/ integration suite requires network access.
--  doCheck = false;
-+  # These tests start the `kit dev` server or otherwise exercise code paths
-+  # that contact a registry, which requires network access unavailable in
-+  # the build sandbox.
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        "TestDevCommand"
-+        "TestDevDirectory"
-+        "TestDevReferenceExtraction"
-+        "TestListFormatVariants"
-+      ];
-+    in
-+    [ "-skip=^(${builtins.concatStringsSep "|" skippedTests})$" ];
-+
-+  # `subPackages` limits the default `getGoDirs` to the root package, which has
-+  # no tests, so run the whole module's test suite explicitly.
-+  checkPhase = ''
-+    runHook preCheck
-+    export GOFLAGS=''${GOFLAGS//-trimpath/}
-+    go test ./... "$checkFlags"
-+    runHook postCheck
-+  '';
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Switch the tests for `dashy-ui` (which covers `services.dashy`) from `nodes` to `containers`. Reduces test script time from 189.47s -> 6.99s (96% less) as tested locally.
+Machine name was changed from `machine-custom` to `custom` to remain within the 15 character limit for network interfaces.
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536839
+base-commit: c3db893991ef9cf1902c661c2d61249bcfb051dc
