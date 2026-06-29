@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftlint: 0.63.3 -> 0.65.0
-Date: Mon, 29 Jun 2026 13:50:13 +0000
-Message-ID: <536463.c4833320209@nixpkgs.nixlore.dev>
-In-Reply-To: <536463@nixpkgs.nixlore.dev>
-References: <536463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
+Date: Mon, 29 Jun 2026 13:52:06 +0000
+Message-ID: <536489.rc3492195588@nixpkgs.nixlore.dev>
+In-Reply-To: <536489.rc3490661700@nixpkgs.nixlore.dev>
+References: <536489@nixpkgs.nixlore.dev> <536489.rc3490661700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536463#issuecomment-4833320209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3492195588
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DimitarNestorov wants to merge this PR.
+> diff --git a/pkgs/build-support/build-openscad-package/default.nix b/pkgs/build-support/build-openscad-package/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    dontBuild = args.dontBuild or true;
+> +
+> +    installPhase =
+> +      args.installPhase or ''
+> +        runHook preInstall
+> +
+> +        mkdir -p "$out/share/openscad/libraries/${libName}"
+> +        cp -r . "$out/share/openscad/libraries/${libName}/"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DimitarNestorov is a maintainer of all touched packages on the master branch.
+> This also solves some issues with libs like dotSCAD, which's entrypoint lives under the `src/` dir instead of the root.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+You may want to take an `openscadRoot` in this case. `openscadRoot = "src"` suits this use case.
+
+We already have `sourceRoot`, but you also need files at the project root (to place the LICENSE file in the output or to run tests) so `sourceRoot` is not an option.
