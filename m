@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "quickdudley" <quickdudley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.53.1 -> 3.53.3
-Date: Mon, 29 Jun 2026 21:45:57 +0000
-Message-ID: <528137.c4837392649@nixpkgs.nixlore.dev>
-In-Reply-To: <528137@nixpkgs.nixlore.dev>
-References: <528137@nixpkgs.nixlore.dev>
+Subject: Re: Logseq: Refusing to evaluate with Electron version 39.8.10 is EOL
+Date: Mon, 29 Jun 2026 22:00:35 +0000
+Message-ID: <528213.c4837566629@nixpkgs.nixlore.dev>
+In-Reply-To: <528213@nixpkgs.nixlore.dev>
+References: <528213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528137#issuecomment-4837392649
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/528213#issuecomment-4837566629
+X-GitHub-Login: quickdudley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7153
+I have changed the `logseq` in my `home.packages` to `(logseq.override { electron_39 = electron; })` and haven't noticed any problems with it, though I wasn't using any plugins.
