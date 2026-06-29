@@ -1,36 +1,42 @@
-From: "Mukul Agarwal" <agarmukul23@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] thorium-reader: format comment
-Date: Mon, 29 Jun 2026 09:05:04 +0000
-Message-ID: <536588.patch.640e8731f3d3@nixpkgs.nixlore.dev>
-In-Reply-To: <536588@nixpkgs.nixlore.dev>
-References: <536588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik: fix webui deps hash
+Date: Mon, 29 Jun 2026 09:06:33 +0000
+Message-ID: <536579.c4830747221@nixpkgs.nixlore.dev>
+In-Reply-To: <536579@nixpkgs.nixlore.dev>
+References: <536579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536588/commits/640e8731f3d36d44b58e166cf32ac8a4ce71948a
-X-GitHub-Login: agarmu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536579#issuecomment-4830747221
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/th/thorium-reader/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/thorium-reader/package.nix b/pkgs/by-name/th/thorium-reader/package.nix
-index 5fe5efed4472..e345900043fa 100644
---- a/pkgs/by-name/th/thorium-reader/package.nix
-+++ b/pkgs/by-name/th/thorium-reader/package.nix
-@@ -27,10 +27,9 @@ buildNpmPackage (finalAttrs: {
-   };
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
--  # makeBinaryWrapper is preferred on Darwin since the OS may confuse itself
-+  # makeBinaryWrapper is required on Darwin since MacOS is confuses itself
-   # into thinking it needs Rosetta 2 if it encounters a non-MachO executable
--  # in a .app bundle
--
-+  # in a .app bundle.
-   # Simultaneously, we need makeShellWrapper on linux platforms to pass
-   # electron-specific flags.
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536579`
+Commit: [`b27de91a89e2e06c8aa145f6b03268afca71c994`](https://github.com/NixOS/nixpkgs/commit/b27de91a89e2e06c8aa145f6b03268afca71c994) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b27de91a89e2e06c8aa145f6b03268afca71c994..pull/536579/head))
+Merge: [`e682cf7b8a383f3dd4f88395e8e433be2bc4a187`](https://github.com/NixOS/nixpkgs/commit/e682cf7b8a383f3dd4f88395e8e433be2bc4a187)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/28360048113/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- authentik
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
