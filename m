@@ -1,59 +1,65 @@
-From: "MatthieuGomes" <matthieu.gomes@ensea.fr>
+From: "mkdir700" <mkdir700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vscode-extensions.joelkoz.nodeuml: init 2.1.1
-Date: Mon, 29 Jun 2026 14:48:46 +0000
-Message-ID: <536690.patch.7f1a6772a86d@nixpkgs.nixlore.dev>
-In-Reply-To: <536690@nixpkgs.nixlore.dev>
-References: <536690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uniclipboard: init at 0.16.0
+Date: Mon, 29 Jun 2026 14:49:06 +0000
+Message-ID: <536692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536690/commits/7f1a6772a86d85515cf5dcd0b9b9ccddaa7b9124
-X-GitHub-Login: MatthieuGomes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536692
+X-GitHub-Login: mkdir700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../extensions/joelkoz.nodeuml/default.nix    | 20 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
+Adds UniClipboard, an encrypted peer-to-peer clipboard sync desktop app. Homepage: https://uniclipboard.app
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2c09434df72f..1363bd6b5a78 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2577,6 +2577,8 @@ let
- 
-       jjk.jjk = callPackage ./jjk.jjk { };
- 
-+      joelkoz.nodeuml = callPackage ./joelkoz.nodeuml { };
-+
-       jkillian.custom-local-formatters = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "jkillian";
-diff --git a/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix b/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
-new file mode 100644
-index 000000000000..4306aa607b67
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/joelkoz.nodeuml/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "nodeuml";
-+    publisher = "joelkoz";
-+    version = "2.1.1";
-+    hash = "sha256-sYVqldGk+eSqm/6gMAdEvWcN6GGn4G8xjkOUxs9fw0c=";
-+  };
-+  meta = {
-+    description = "Create UML class diagrams and generate code with NodeMDA.";
-+    homepage = "https://github.com/joelkoz/NodeUML#readme";
-+    changelog = "https://github.com/joelkoz/NodeUML/blob/master/CHANGELOG.md";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=joelkoz.nodeuml";
-+    license = lib.licenses.mit;
-+  };
-+}
+This packages the upstream x86_64 Linux AppImage using `appimageTools.wrapType2`.
+
+AI/tooling disclosure: this PR was prepared with assistance from OpenAI Codex (GPT-5); the commits include `Assisted-by:` trailers.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Local checks completed before opening this draft:
+- Confirmed no existing `pkgs/by-name/un/uniclipboard/package.nix` in Nixpkgs.
+- Confirmed no existing open/closed UniClipboard PR in Nixpkgs search.
+- Confirmed v0.16.0 is the latest stable UniClipboard release.
+- Downloaded the upstream AppImage and verified the SHA256 hash used in the package.
+- Inspected the AppImage payload for the desktop entry and icon paths used by the package.
+- Ran `git diff --check`.
+
+Still needed before marking ready for review:
+- `nix-build -A uniclipboard` on x86_64-linux.
+- Run `./result/bin/uniclipboard` and confirm the app starts.
+- Run `nixpkgs-review rev HEAD` or equivalent.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536692
+base-commit: 64362435546190aecbd584a96038b3f4477886e9
