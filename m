@@ -1,44 +1,74 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "PandapipBot" <PandapipBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Mon, 29 Jun 2026 16:41:00 +0000
-Message-ID: <536489.rc3493299205@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] comlsldd: init at 0-unstable-2026-06-27
+Date: Mon, 29 Jun 2026 16:41:26 +0000
+Message-ID: <536218.c4834885380@nixpkgs.nixlore.dev>
+In-Reply-To: <536218@nixpkgs.nixlore.dev>
+References: <536218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3493299205
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536218#issuecomment-4834885380
+X-GitHub-Login: PandapipBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-openscad-package/default.nix b/pkgs/build-support/build-openscad-package/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +          for target in ${lib.escapeShellArgs installTargets}; do
-> +            # Support globs by letting Bash evaluate them if the target exists
-> +            if [ -e $target ]; then
-> +              cp -r $target "$targetDir/"
-> +            else
-> +              echo "Warning: target $target not found."
-> +            fi
-> +          done
+## :x: `nixpkgs-review` result
 
-Have you tested the glob expansion?
-By eyeball, the implementation doesn't seem to expand the globs.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-If you would like to have the Bash-style expansion, [a StackOverflow answer suggests recommends `compgen -G`](https://unix.stackexchange.com/questions/34011/the-best-way-to-expand-glob-pattern/604085#604085):
+Command: `nixpkgs-review pr 536218`
+Commit: [`416c4a5fda2383ecfa9c68439b95f9d37445b5f6`](https://github.com/NixOS/nixpkgs/commit/416c4a5fda2383ecfa9c68439b95f9d37445b5f6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/416c4a5fda2383ecfa9c68439b95f9d37445b5f6..pull/536218/head))
+Merge: [`35fc2965f5a03be749b0d6d0daaace83b4360380`](https://github.com/NixOS/nixpkgs/commit/35fc2965f5a03be749b0d6d0daaace83b4360380)
 
+Logs: https://github.com/PandapipBot/nixpkgs-review-gha/actions/runs/28387408338/attempts/1
 
-```suggestion
-          for _target in "${installTargets[@]}"; do
-            {
-              # Support globs using Bash's compgen built-in.
-              compgen -G "$_target" \
-                || echo "WARNING: $name: Target glob $_target does not match any files or directories." >&2
-              # Keep the number of input files per batch under Bash's command length limitation.
-            } | xargs cp -r -t "$targetDir"
-          done
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://pandapipbot.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    pandapipbot.cachix.org-1:KoP8jkkE4Imi5PWXZMCqLgbp++61etXQItI4bcZVBNo=
+  ' \
+  /nix/store/2jc586kapz133sw412gwzjca134ax7pc-comlsldd-0-unstable-2026-06-29-debug \
+  /nix/store/9mxvpzpldj67ai0k73435gkhfncx24wi-comlsldd-0-unstable-2026-06-29
 ```
+---
+### `x86_64-linux`
 
-I'm fine with any implementation that do expand the globs.
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- comlsldd
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- comlsldd
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- comlsldd
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- comlsldd
