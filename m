@@ -1,19 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rufin: init at 0.7.8
-Date: Mon, 29 Jun 2026 15:09:07 +0000
-Message-ID: <534739.r4593006969@nixpkgs.nixlore.dev>
-In-Reply-To: <534739@nixpkgs.nixlore.dev>
-References: <534739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Mon, 29 Jun 2026 16:33:52 +0000
+Message-ID: <534657.c4834820341@nixpkgs.nixlore.dev>
+In-Reply-To: <534657@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534739#pullrequestreview-4593006969
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4834820341
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+https://discourse.nixos.org/t/lets-create-skills-for-nixpkgs-development/78627/21
