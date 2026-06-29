@@ -1,46 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.disposable-email-domains: 0.0.207 -> 0.0.212
-Date: Mon, 29 Jun 2026 22:02:58 +0000
-Message-ID: <536815.c4837598565@nixpkgs.nixlore.dev>
-In-Reply-To: <536815@nixpkgs.nixlore.dev>
-References: <536815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enforce alphabetical order in `pkgs/top-level/octave-packages.nix`
+Date: Mon, 29 Jun 2026 22:03:12 +0000
+Message-ID: <536653.c4837602038@nixpkgs.nixlore.dev>
+In-Reply-To: <536653@nixpkgs.nixlore.dev>
+References: <536653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536815#issuecomment-4837598565
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536653#issuecomment-4837602038
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536815`
-Commit: `e41e4cbb7af6a2a92353d00114a6cf14df5cfca4`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
-- weblate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
-- weblate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.disposable-email-domains
-- python314Packages.disposable-email-domains
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7154
