@@ -1,19 +1,27 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zennotes: init at 2.2.0
-Date: Mon, 29 Jun 2026 04:56:36 +0000
-Message-ID: <530901.r4589008135@nixpkgs.nixlore.dev>
-In-Reply-To: <530901@nixpkgs.nixlore.dev>
-References: <530901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: override glew to disable EGL fixing build failure
+Date: Mon, 29 Jun 2026 14:40:47 +0000
+Message-ID: <530692.c4833790920@nixpkgs.nixlore.dev>
+In-Reply-To: <530692@nixpkgs.nixlore.dev>
+References: <530692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530901#pullrequestreview-4589008135
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530692#issuecomment-4833790920
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Command: `nixpkgs-review pr 530692`
+Commit: `3817d2eb24080c7ff09c852442fe451b453b55ec`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rpcs3
