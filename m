@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2479 -> 2.0.2487
-Date: Mon, 29 Jun 2026 20:22:50 +0000
-Message-ID: <536085.r4595119549@nixpkgs.nixlore.dev>
-In-Reply-To: <536085@nixpkgs.nixlore.dev>
-References: <536085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.beets-audible: 1.5.0 -> 1.6.0
+Date: Mon, 29 Jun 2026 20:24:26 +0000
+Message-ID: <536092.r4595128100@nixpkgs.nixlore.dev>
+In-Reply-To: <536092@nixpkgs.nixlore.dev>
+References: <536092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536085#pullrequestreview-4595119549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536092#pullrequestreview-4595128100
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
