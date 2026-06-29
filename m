@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmodsecurity: 3.0.15 -> 3.0.16
-Date: Mon, 29 Jun 2026 19:58:55 +0000
-Message-ID: <536778.patch.e0f7caf31406@nixpkgs.nixlore.dev>
-In-Reply-To: <536778@nixpkgs.nixlore.dev>
-References: <536778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croaring: 4.7.1 -> 4.7.2
+Date: Mon, 29 Jun 2026 19:59:08 +0000
+Message-ID: <536726.c4836519099@nixpkgs.nixlore.dev>
+In-Reply-To: <536726@nixpkgs.nixlore.dev>
+References: <536726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536778/commits/e0f7caf31406b583389a53dc95e070ca348a5316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536726#issuecomment-4836519099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmodsecurity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Hythera wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libmodsecurity/package.nix b/pkgs/by-name/li/libmodsecurity/package.nix
-index 0725a6a29569..b4d20d979353 100644
---- a/pkgs/by-name/li/libmodsecurity/package.nix
-+++ b/pkgs/by-name/li/libmodsecurity/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmodsecurity";
--  version = "3.0.15";
-+  version = "3.0.16";
- 
-   src = fetchFromGitHub {
-     owner = "owasp-modsecurity";
-     repo = "ModSecurity";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gI874wkqy8VuwxUmIgb8d7fULJUQ+rKBBF492NtuRMY=";
-+    hash = "sha256-KkUZ52IQ8kZPP4znvNX2kDCbYFBesmvV5i1tVgHFct8=";
-     fetchSubmodules = true;
-   };
- 
-@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace modsecurity.conf-recommended \
-       --replace "SecUnicodeMapFile unicode.mapping 20127" "SecUnicodeMapFile $out/share/modsecurity/unicode.mapping 20127"
- 
--    # https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.15/build.sh#L6-L25
-+    # https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.16/build.sh#L6-L25
-     cd src
-     echo "noinst_HEADERS = \\" > headers.mk
-     ls -1 \
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
