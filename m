@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nats-server: 2.14.2 -> 2.14.3
+Subject: [PATCH 1/1] xandikos: install manpages
 Date: Mon, 29 Jun 2026 17:42:41 +0000
-Message-ID: <536740.patch.60f9d957a3d1@nixpkgs.nixlore.dev>
-In-Reply-To: <536740@nixpkgs.nixlore.dev>
-References: <536740@nixpkgs.nixlore.dev>
+Message-ID: <536741.patch.af2d1b47d387@nixpkgs.nixlore.dev>
+In-Reply-To: <536741@nixpkgs.nixlore.dev>
+References: <536741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536740/commits/60f9d957a3d1cbe546ad58e08393c5ee04f8fe76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536741/commits/af2d1b47d387b04d1eccd8109afd9c9c6cf80498
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nats-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xa/xandikos/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/na/nats-server/package.nix b/pkgs/by-name/na/nats-server/package.nix
-index 8b1b47de2a4a..c35933178c98 100644
---- a/pkgs/by-name/na/nats-server/package.nix
-+++ b/pkgs/by-name/na/nats-server/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/xa/xandikos/package.nix b/pkgs/by-name/xa/xandikos/package.nix
+index d323f80d70a7..58b217a4d34a 100644
+--- a/pkgs/by-name/xa/xandikos/package.nix
++++ b/pkgs/by-name/xa/xandikos/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   nixosTests,
+   python3Packages,
++  installShellFiles,
+ }:
  
- buildGoModule (finalAttrs: {
-   pname = "nats-server";
--  version = "2.14.2";
-+  version = "2.14.3";
+ python3Packages.buildPythonApplication rec {
+@@ -33,6 +34,12 @@ python3Packages.buildPythonApplication rec {
+     vobject
+   ];
  
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = "nats-server";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-XK+Yu1DGmS8F0Sbi3Y6KrGtOw63JzJ1ax5LjoZWCkcY=";
-+    hash = "sha256-139eSr6ECC1vThHbdnDPg8wJS0FJuwDKpm4BupRdjSk=";
-   };
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage man/xandikos{,-milter}.8
++  '';
++
+   passthru.tests.xandikos = nixosTests.xandikos;
  
--  vendorHash = "sha256-q52NL8I/7xkLb6qeDyv8vTuW0C3CRFuyc6UIPw92uD4=";
-+  vendorHash = "sha256-F7XKN/MMX8FOiRY8gugrKU2j+RQE/vY3eTV7ORVRc2U=";
- 
-   doCheck = false;
- 
+   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
