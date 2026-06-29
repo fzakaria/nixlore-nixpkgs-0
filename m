@@ -1,17 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stylelint-lsp: remove pnpm_9's knownVulnerabilities, refactor
-Date: Mon, 29 Jun 2026 23:03:22 +0000
-Message-ID: <536260.c4838106991@nixpkgs.nixlore.dev>
-In-Reply-To: <536260@nixpkgs.nixlore.dev>
-References: <536260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbit-manage: 4.8.1 -> 4.9.1
+Date: Mon, 29 Jun 2026 23:07:03 +0000
+Message-ID: <536205.c4838152284@nixpkgs.nixlore.dev>
+In-Reply-To: <536205@nixpkgs.nixlore.dev>
+References: <536205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536260#issuecomment-4838106991
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536205#issuecomment-4838152284
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what's the worst that could happen? someone runs it on a malicious css file and it crashes?
+## `nixpkgs-review` result
 
-GHSA-w7jw-789q-3m8p and GHSA-4x5r-pxfx-6jf8 sound like they could cause more than a crash, but of course I don't know if stylelint-lsp is affected.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536205`
+Commit: `bb724dd153142874d1e7dfbbaf7ffb8c61845b69`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- qbit-manage
+- qbit-manage.dist
