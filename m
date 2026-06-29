@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
-Date: Sun, 28 Jun 2026 23:05:47 +0000
-Message-ID: <535046.c4827682281@nixpkgs.nixlore.dev>
-In-Reply-To: <535046@nixpkgs.nixlore.dev>
-References: <535046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cattrs: 25.3.0 -> 26.1.0
+Date: Mon, 29 Jun 2026 03:27:04 +0000
+Message-ID: <534685.c4828693357@nixpkgs.nixlore.dev>
+In-Reply-To: <534685@nixpkgs.nixlore.dev>
+References: <534685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#issuecomment-4827682281
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534685#issuecomment-4828693357
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @sarahec ! I applied your changes.
+Please link to the diff/changelog in the commit message and PR description, `nix-update` does this automatically.
