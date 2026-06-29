@@ -1,38 +1,36 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] curl: allow runtimeShellPackage to be referenced by curl.dev
-Date: Mon, 29 Jun 2026 17:33:48 +0000
-Message-ID: <536738.patch.75aff326a9f3@nixpkgs.nixlore.dev>
-In-Reply-To: <536738@nixpkgs.nixlore.dev>
-References: <536738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.{yaya*}: allow doctest 0.25
+Date: Mon, 29 Jun 2026 17:37:34 +0000
+Message-ID: <536739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536738/commits/75aff326a9f3e4f9eaaa22656cf2e2b5373e8895
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536739
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/pull/535878#issuecomment-4815172957
 
-`patchShebangsAuto` uses `--build` by default for dev outputs, which
-includes `$dev/bin/curl-config` in this package.
+## Things done
 
-(cherry picked from commit 135034ac717fd02a478c869bd355f41cb36e5adf)
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 5873126fd9d5..13376cdab89a 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -264,7 +264,8 @@ stdenv.mkDerivation (finalAttrs: {
-   + lib.optionalString isCross ''
-     patchShebangs --update --host "''${!outputBin}/bin"
-   '';
--  disallowedReferences = lib.optional isCross buildPackages.runtimeShellPackage;
-+  outputChecks.bin.disallowedReferences = lib.optional isCross buildPackages.runtimeShellPackage;
-+  outputChecks.out.disallowedReferences = lib.optional isCross buildPackages.runtimeShellPackage;
-   buildInputs = lib.optional isCross runtimeShellPackage;
- 
-   passthru =
+GitHub: https://github.com/NixOS/nixpkgs/pull/536739
+base-commit: 60f1d070463f8f4bdb80dbfc10f7f03721bf50af
