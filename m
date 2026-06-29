@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sharpchen" <sharpchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsharplint: init at 0.27.0
-Date: Fri, 26 Jun 2026 21:49:39 +0000
-Message-ID: <433932.c4813668204@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 10:52:34 +0000
+Message-ID: <433932.c4831650511@nixpkgs.nixlore.dev>
 In-Reply-To: <433932@nixpkgs.nixlore.dev>
 References: <433932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433932#issuecomment-4813668204
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433932#issuecomment-4831650511
+X-GitHub-Login: sharpchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you update to the latest release?
+Thanks for the review, updated to latest stable.
