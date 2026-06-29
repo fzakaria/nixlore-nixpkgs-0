@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] statix: 0.5.8-unstable-2026-06-22 -> 0.5.8-unstable-2026-06-28
-Date: Mon, 29 Jun 2026 08:50:52 +0000
-Message-ID: <536572.merged.1782723052@nixpkgs.nixlore.dev>
-In-Reply-To: <536572@nixpkgs.nixlore.dev>
-References: <536572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] talosctl: 1.13.4 -> 1.13.5
+Date: Mon, 29 Jun 2026 08:52:51 +0000
+Message-ID: <536583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536572
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec45b1aadb84b0369730622db53b411c524e0c26.
+Bot-based backport to `release-26.05`, triggered by a label in #534438.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536583
+base-commit: 47f292346fd10370cbf2a92768282291d173d4aa
