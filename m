@@ -1,17 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.copy-toolkit: 2021-12-20 -> 1.1
-Date: Mon, 29 Jun 2026 12:28:26 +0000
-Message-ID: <535654.r4591801466@nixpkgs.nixlore.dev>
-In-Reply-To: <535654@nixpkgs.nixlore.dev>
-References: <535654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: add bpmct, developmentcats, phorcys420 to maintainers
+Date: Mon, 29 Jun 2026 12:36:22 +0000
+Message-ID: <535719.merged.1782736582@nixpkgs.nixlore.dev>
+In-Reply-To: <535719@nixpkgs.nixlore.dev>
+References: <535719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535654#pullrequestreview-4591801466
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535719
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Merged into master as d6d701f49a99849744b1a3ea68e76c5312582ae2.
