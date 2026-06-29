@@ -1,83 +1,68 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jetring: init at 0.32
-Date: Mon, 29 Jun 2026 15:44:21 +0000
-Message-ID: <536708.patch.40a1358515ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] debian-archive-keyring: init at 2025.1
+Date: Mon, 29 Jun 2026 15:44:22 +0000
+Message-ID: <536708.patch.3b0117961db2@nixpkgs.nixlore.dev>
 In-Reply-To: <536708@nixpkgs.nixlore.dev>
 References: <536708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536708/commits/40a1358515eedb03e7e02203706408c9cd3f1272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536708/commits/3b0117961db2b0df48172d71a1bcc61fe91b6bee
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jetring/package.nix | 59 +++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/je/jetring/package.nix
+ .../de/debian-archive-keyring/package.nix     | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/de/debian-archive-keyring/package.nix
 
-diff --git a/pkgs/by-name/je/jetring/package.nix b/pkgs/by-name/je/jetring/package.nix
+diff --git a/pkgs/by-name/de/debian-archive-keyring/package.nix b/pkgs/by-name/de/debian-archive-keyring/package.nix
 new file mode 100644
-index 000000000000..ebc77c893c40
+index 000000000000..6aacf70c37c6
 --- /dev/null
-+++ b/pkgs/by-name/je/jetring/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/de/debian-archive-keyring/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  fetchFromGitLab,
 +  stdenvNoCC,
 +  nix-update-script,
-+  installShellFiles,
-+  makeWrapper,
-+  perl,
++  jetring,
 +  gnupg,
 +}:
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "jetring";
-+  version = "0.32";
++  pname = "debian-archive-keyring";
++  version = "2025.1";
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitLab {
 +    domain = "salsa.debian.org";
-+    owner = "debian";
-+    repo = "jetring";
-+    tag = "debian/${finalAttrs.version}";
-+    hash = "sha256-oaZXy/BO0mDYvDPW0OP38fXZTZSrcUCW7uYuwCMBPDc=";
++    owner = "release-team";
++    repo = "debian-archive-keyring";
++    tag = finalAttrs.version;
++    hash = "sha256-NaVbca1mx0j4hfSncX8hh8PbtB92yGeZUUdp4Nx9JoY=";
 +  };
 +
 +  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
++    jetring
++    gnupg
 +  ];
 +
-+  buildInputs = [
-+    perl
-+  ];
++  makeFlags = [ "DESTDIR=$(out)" ];
 +
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installBin jetring-{accept,apply,build,diff,explode,gen,review,signindex,checksum}
-+
-+    for f in $out/bin/*; do
-+      wrapProgram "$f" --prefix PATH : ${lib.makeBinPath [ gnupg ]}
-+    done
-+
-+    installManPage *.{1,7}
-+
-+    runHook postInstall
++  postInstall = ''
++    mv $out/usr/share $out/share
++    rm -d $out/usr
 +  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Maintenance of gpg keyrings using changesets";
-+    homepage = "https://salsa.debian.org/debian/jetring";
-+    license = lib.licenses.gpl2Plus;
++    description = "GnuPG archive keys of the Debian archive";
++    homepage = "https://salsa.debian.org/release-team/debian-archive-keyring";
++    license = lib.licenses.publicDomain;
 +    platforms = lib.platforms.all;
 +    maintainers = [ lib.maintainers.skyesoss ];
 +  };
