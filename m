@@ -1,45 +1,30 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "tempergate" <tempergate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: modernize
-Date: Mon, 29 Jun 2026 00:05:34 +0000
-Message-ID: <536477.c4827846266@nixpkgs.nixlore.dev>
-In-Reply-To: <536477@nixpkgs.nixlore.dev>
-References: <536477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] far2l: Enable plugins
+Date: Mon, 29 Jun 2026 00:06:01 +0000
+Message-ID: <536419.rc3488757662@nixpkgs.nixlore.dev>
+In-Reply-To: <536419.rc3488697800@nixpkgs.nixlore.dev>
+References: <536419@nixpkgs.nixlore.dev> <536419.rc3488697800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536477#issuecomment-4827846266
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536419#discussion_r3488757662
+X-GitHub-Login: tempergate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
+> @@ -16,28 +15,63 @@
+> [...]
+> +  withIncsrch ? true, # Incremental search plugin
+> +  withInside ? true, # Inside plugin
+> +  withSimpleindent ? true, # Simple indent plugin
+> +  withTmppanel ? true, # Temporary panel plugin
+> +  withHexitor ? true, # Hex editor plugin
+> +  withOpenwith ? true, # Open with plugin
+> +  withEdsort ? true, # Editor sort plugin
+> +  withMemo ? true, # Memo plugin
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> I can't help but wonder if these should be disabled by default
 
-Command: `nixpkgs-review pr 536477`
-Commit: `a75b60ea7d39026bf182e38a1ffddbeeec37e9f6`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pixinsight
-
-  :white_check_mark: 15 packages built:
-
-- apkg
-- apptainer
-- apptainer-overriden-nixos
-- autofs5
-- fakeroot
-- freeipa
-- hylafaxplus
-- python313Packages.sss
-- python314Packages.sss
-- singularity
-- singularity-overriden-nixos
-- sssd
-- udocker
-- virtualboxWithExtpack
-- waydroid-helper
+they were included, but previous version just wasn't allowed to make that configurations. 
+far2l plugins are all enabled by default, if there are no parameter options in cmake
