@@ -1,39 +1,139 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] postgresql: return wrapper from `withoutJIT` passthru
-Date: Mon, 29 Jun 2026 18:36:22 +0000
-Message-ID: <536758.patch.5cf857ed8278@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Reapply "`postgresql`: fix overrides being forgotten on `withPackages`"
+Date: Mon, 29 Jun 2026 18:36:23 +0000
+Message-ID: <536758.patch.6fcd01ff0e73@nixpkgs.nixlore.dev>
 In-Reply-To: <536758@nixpkgs.nixlore.dev>
 References: <536758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536758/commits/5cf857ed827857ee6ade47a759985fd8dbc83ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536758/commits/6fcd01ff0e7307df770a3d3478ab4fffef504d84
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this change, we would return:
-- The postgresql derivation itself from `postgresql.withoutJIT`,
-- A wrapper without any extensions at all, from
-`postgresql_jit.withoutJIT`.
-
-This changes makes it that every call to `.withJIT` and `.withoutJIT`
-returns a wrapper and never the base derivation. More consistent and
-easier to reason about.
+This reverts commit 6681cb540ea4cb364f520b9d707e906f75934614.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/generic.nix | 102 ++++++++++++------------
+ 1 file changed, 51 insertions(+), 51 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 05ad32140cf3..4041a1803cc3 100644
+index 4041a1803cc3..f860cf950df6 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -563,7 +563,7 @@ let
-           psqlSchema = lib.versions.major version;
+@@ -553,64 +553,64 @@ let
+           (withBlocksize == null && withWalBlocksize == null);
+       installCheckTarget = "check-world";
  
-           withJIT = if jitSupport then this.withPackages (_: [ this.jit ]) else null;
--          withoutJIT = this;
-+          withoutJIT = this.withPackages (_: [ ]);
+-      passthru =
+-        let
+-          this = self.callPackage generic args;
+-        in
+-        {
+-          inherit dlSuffix;
++      passthru = {
++        inherit dlSuffix;
  
-           pkgs =
-             let
+-          psqlSchema = lib.versions.major version;
++        psqlSchema = lib.versions.major version;
+ 
+-          withJIT = if jitSupport then this.withPackages (_: [ this.jit ]) else null;
+-          withoutJIT = this.withPackages (_: [ ]);
+-
+-          pkgs =
+-            let
+-              scope = {
+-                inherit
+-                  jitSupport
+-                  pythonSupport
+-                  perlSupport
+-                  tclSupport
+-                  ;
+-                inherit (llvmPackages) llvm;
+-                postgresql = this;
+-                stdenv = stdenv';
+-                postgresqlTestExtension = newSuper.callPackage ./postgresqlTestExtension.nix { };
+-                postgresqlBuildExtension = newSuper.callPackage ./postgresqlBuildExtension.nix { };
+-              };
+-              newSelf = self // scope;
+-              newSuper = {
+-                callPackage = newScope (scope // this.pkgs);
+-              };
+-            in
+-            import ./ext.nix newSelf newSuper;
++        withJIT =
++          if jitSupport then
++            finalAttrs.finalPackage.withPackages (_: [ finalAttrs.finalPackage.jit ])
++          else
++            null;
++        withoutJIT = finalAttrs.finalPackage.withPackages (_: [ ]);
++
++        pkgs =
++          let
++            scope = {
++              inherit
++                jitSupport
++                pythonSupport
++                perlSupport
++                tclSupport
++                ;
++              inherit (llvmPackages) llvm;
++              postgresql = finalAttrs.finalPackage;
++              stdenv = stdenv';
++              postgresqlTestExtension = newSuper.callPackage ./postgresqlTestExtension.nix { };
++              postgresqlBuildExtension = newSuper.callPackage ./postgresqlBuildExtension.nix { };
++            };
++            newSelf = self // scope;
++            newSuper = {
++              callPackage = newScope (scope // finalAttrs.finalPackage.pkgs);
++            };
++          in
++          import ./ext.nix newSelf newSuper;
+ 
+-          withPackages = postgresqlWithPackages {
+-            inherit buildEnv lib makeBinaryWrapper;
+-            postgresql = this;
+-          };
++        withPackages = postgresqlWithPackages {
++          inherit buildEnv lib makeBinaryWrapper;
++          postgresql = finalAttrs.finalPackage;
++        };
+ 
+-          pg_config = buildPackages.callPackage ./pg_config.nix {
+-            inherit (finalAttrs) finalPackage;
+-            outputs = {
+-              out = lib.getOutput "out" finalAttrs.finalPackage;
+-              man = lib.getOutput "man" finalAttrs.finalPackage;
+-            };
++        pg_config = buildPackages.callPackage ./pg_config.nix {
++          inherit (finalAttrs) finalPackage;
++          outputs = {
++            out = lib.getOutput "out" finalAttrs.finalPackage;
++            man = lib.getOutput "man" finalAttrs.finalPackage;
+           };
++        };
+ 
+-          tests = {
+-            postgresql = nixosTests.postgresql.postgresql.passthru.override finalAttrs.finalPackage;
+-            postgresql-replication = nixosTests.postgresql.postgresql-replication.passthru.override finalAttrs.finalPackage;
+-            postgresql-tls-client-cert = nixosTests.postgresql.postgresql-tls-client-cert.passthru.override finalAttrs.finalPackage;
+-            postgresql-wal-receiver = nixosTests.postgresql.postgresql-wal-receiver.passthru.override finalAttrs.finalPackage;
+-            pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-          }
+-          // lib.optionalAttrs jitSupport {
+-            postgresql-jit = nixosTests.postgresql.postgresql-jit.passthru.override finalAttrs.finalPackage;
+-          };
++        tests = {
++          postgresql = nixosTests.postgresql.postgresql.passthru.override finalAttrs.finalPackage;
++          postgresql-replication = nixosTests.postgresql.postgresql-replication.passthru.override finalAttrs.finalPackage;
++          postgresql-tls-client-cert = nixosTests.postgresql.postgresql-tls-client-cert.passthru.override finalAttrs.finalPackage;
++          postgresql-wal-receiver = nixosTests.postgresql.postgresql-wal-receiver.passthru.override finalAttrs.finalPackage;
++          pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++        }
++        // lib.optionalAttrs jitSupport {
++          postgresql-jit = nixosTests.postgresql.postgresql-jit.passthru.override finalAttrs.finalPackage;
+         };
++      };
+ 
+       meta = {
+         homepage = "https://www.postgresql.org";
