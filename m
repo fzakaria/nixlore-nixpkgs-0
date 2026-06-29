@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: 0-unstable-2026-06-20 -> 0-unstable-2026-06-29
-Date: Mon, 29 Jun 2026 07:00:59 +0000
-Message-ID: <536550.c4829813021@nixpkgs.nixlore.dev>
-In-Reply-To: <536550@nixpkgs.nixlore.dev>
-References: <536550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: load the early-default library after early-init.el
+Date: Mon, 29 Jun 2026 07:03:03 +0000
+Message-ID: <536492.rc3489846602@nixpkgs.nixlore.dev>
+In-Reply-To: <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
+References: <536492@nixpkgs.nixlore.dev> <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536550#issuecomment-4829813021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536492#discussion_r3489846602
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@delafthi wants to merge this PR.
+> diff --git a/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch b/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch
+> @@ -0,0 +1,140 @@
+> [...]
+> +@@ -101,6 +101,12 @@ startup message unless he personally acts to inhibit it."
+> +   :type '(choice (const :tag "Don't inhibit")
+> + 		 (string :tag "Enter your user name, to inhibit")))
+> +
+> ++(defcustom inhibit-early-default-init nil
+> ++  "Non-nil inhibits loading the `early-default' library.
+> ++
+> ++This behivor is Nixpkgs-specific."
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: delafthi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: delafthi is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
++This behavior is Nixpkgs-specific."
+```
+Small typo.
