@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GBHU753" <GBHU753@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: fix loading
-Date: Mon, 29 Jun 2026 14:03:12 +0000
-Message-ID: <534997.merged.1782741792@nixpkgs.nixlore.dev>
-In-Reply-To: <534997@nixpkgs.nixlore.dev>
-References: <534997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] modctl: init at 0.2.2
+Date: Mon, 29 Jun 2026 14:04:14 +0000
+Message-ID: <534946.c4833447993@nixpkgs.nixlore.dev>
+In-Reply-To: <534946@nixpkgs.nixlore.dev>
+References: <534946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534997
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534946#issuecomment-4833447993
+X-GitHub-Login: GBHU753
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef40a9ca97057ba0f08bc15313e91fdea6927151.
+Hi @ethancedwards8 and @Br1ght0ne, thank you for your patience. I've gotten my hands on a `aarch64-darwin` machine and made the requested changes. Please let me know if you see anything else :) .
