@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] metal-cli: remove myself from maintainers
-Date: Mon, 29 Jun 2026 21:15:18 +0000
-Message-ID: <536810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metal-cli: remove myself from maintainers
+Date: Mon, 29 Jun 2026 21:15:19 +0000
+Message-ID: <536810.patch.e9ba6ae7f22c@nixpkgs.nixlore.dev>
+In-Reply-To: <536810@nixpkgs.nixlore.dev>
+References: <536810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536810/commits/e9ba6ae7f22ce6bacb224deaa6bf33dae0e1c148
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536682.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2eba2d2bf077a676a8efc71502044e5b5bed084c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536810
-base-commit: 7b143856751727adc738bfd9ec3c5c2405ccbc67
+ pkgs/by-name/me/metal-cli/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/me/metal-cli/package.nix b/pkgs/by-name/me/metal-cli/package.nix
+index 81d1daf470b3..159e413645af 100644
+--- a/pkgs/by-name/me/metal-cli/package.nix
++++ b/pkgs/by-name/me/metal-cli/package.nix
+@@ -48,9 +48,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/equinix/metal-cli/";
+     changelog = "https://github.com/equinix/metal-cli/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [
+-      teutat3s
+-    ];
++    maintainers = [ ];
+     mainProgram = "metal";
+   };
+ })
