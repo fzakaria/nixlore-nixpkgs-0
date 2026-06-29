@@ -1,51 +1,71 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Anton Tetov Johansson" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libdjinterop: 0.26.1 -> 0.27.1
-Date: Mon, 29 Jun 2026 14:49:39 +0000
-Message-ID: <536693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libdjinterop: 0.26.1 -> 0.27.1
+Date: Mon, 29 Jun 2026 14:49:40 +0000
+Message-ID: <536693.patch.51d13e959ce4@nixpkgs.nixlore.dev>
+In-Reply-To: <536693@nixpkgs.nixlore.dev>
+References: <536693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536693/commits/51d13e959ce4ab9082db71d555860f10bd313201
 X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/xsco/libdjinterop/compare/0.26.1...0.27.1
-
-Tested with Mixxx, including an engine export (which uses libdjinterop).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536693
-base-commit: e99a37e7f7185371e2bde3f55c226ec132851212
+ pkgs/by-name/li/libdjinterop/package.nix | 13 ++-----------
+ pkgs/by-name/mi/mixxx/package.nix        |  2 +-
+ 2 files changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdjinterop/package.nix b/pkgs/by-name/li/libdjinterop/package.nix
+index 39a567f33569..306d05487111 100644
+--- a/pkgs/by-name/li/libdjinterop/package.nix
++++ b/pkgs/by-name/li/libdjinterop/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch2,
+   boost,
+   cmake,
+   ninja,
+@@ -14,23 +13,15 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libdjinterop";
+ 
+-  version = "0.26.1";
++  version = "0.27.1";
+ 
+   src = fetchFromGitHub {
+     owner = "xsco";
+     repo = "libdjinterop";
+     rev = finalAttrs.version;
+-    hash = "sha256-HwNhCemqVR1xNSbcht0AuwTfpRhVi70ZH5ksSTSRFoc=";
++    hash = "sha256-Uiz2VZef0+H9NfPgOPT1XVBKCiTXC/n8VKVveXEy40c=";
+   };
+ 
+-  patches = [
+-    # https://github.com/xsco/libdjinterop/pull/161
+-    (fetchpatch2 {
+-      url = "https://github.com/xsco/libdjinterop/commit/94ce315cd5155bd031eeccfec12fbeb8e399dd14.patch";
+-      hash = "sha256-WahMsFeetSlHHiIyaC04YxTiXDxD1ooASqoIP2TK9R0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+diff --git a/pkgs/by-name/mi/mixxx/package.nix b/pkgs/by-name/mi/mixxx/package.nix
+index 56fe90569eef..aae7c95038a2 100644
+--- a/pkgs/by-name/mi/mixxx/package.nix
++++ b/pkgs/by-name/mi/mixxx/package.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Should be removed when bumping to 2.6.x
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+-      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
++      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.27.1"
+   '';
+ 
+   nativeBuildInputs = [
