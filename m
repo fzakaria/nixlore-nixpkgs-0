@@ -1,21 +1,80 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Anton Tetov Johansson" <anton@tetov.se>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AGENTS.md: init
+Subject: [PATCH 3/4] libdjinterop: enable tests and validation for pkg-config and cmake-config
 Date: Mon, 29 Jun 2026 14:49:42 +0000
-Message-ID: <536668.c4833871982@nixpkgs.nixlore.dev>
-In-Reply-To: <536668@nixpkgs.nixlore.dev>
-References: <536668@nixpkgs.nixlore.dev>
+Message-ID: <536693.patch.d308b9017aca@nixpkgs.nixlore.dev>
+In-Reply-To: <536693@nixpkgs.nixlore.dev>
+References: <536693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536668#issuecomment-4833871982
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536693/commits/d308b9017aca443ace9f4e04ac8e0e2be6c31420
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was actually following some informal standards on how to do a effective AGENTS.
+---
+ pkgs/by-name/li/libdjinterop/package.nix | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-It's a v1. I may not be the best person to do that but I am trying. 
-
-The main thing is that the repo has rules and the model is supposed to follow all them and issues would be essentially gaps on docs because LLMs start from scratch, like a new contributor, every contribution.
-
-I wanted to, for example, give it a build failure issue, it could confirm that the problem is there, do the research on where it was already addressed and if not work on the solution.
+diff --git a/pkgs/by-name/li/libdjinterop/package.nix b/pkgs/by-name/li/libdjinterop/package.nix
+index 6821840baa19..e2d5d40a7850 100644
+--- a/pkgs/by-name/li/libdjinterop/package.nix
++++ b/pkgs/by-name/li/libdjinterop/package.nix
+@@ -3,11 +3,12 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch2,
++  testers,
++  validatePkgConfig,
+   boost,
+   cmake,
+   howard-hinnant-date,
+   ninja,
+-  pkg-config,
+   sqlite,
+   zlib,
+ }:
+@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     ninja
+-    pkg-config
++    validatePkgConfig
+   ];
+ 
+   outputs = [
+@@ -57,15 +58,34 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+   ];
+ 
++  propagatedBuildInputs = [
++    howard-hinnant-date
++    sqlite
++    zlib
++  ];
++
++  strictDeps = true;
++
+   cmakeFlags = [
+     (lib.cmakeBool "SYSTEM_DATE_H" true)
+   ];
+ 
++  doCheck = true;
++
++  passthru.tests = {
++    cmake-config = testers.hasCmakeConfigModules {
++      package = finalAttrs.finalPackage;
++      moduleNames = [ "DjInterop" ];
++    };
++    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
++  };
++
+   meta = {
+     homepage = "https://github.com/xsco/libdjinterop";
+     description = "C++ library for access to DJ record libraries";
+     license = lib.licenses.lgpl3;
+     maintainers = with lib.maintainers; [ benley ];
+     platforms = lib.platforms.unix;
++    pkgConfigModules = [ "djinterop" ];
+   };
+ })
