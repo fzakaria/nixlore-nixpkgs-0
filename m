@@ -1,18 +1,31 @@
-From: "clarktsiory" <clarktsiory@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.tailscale.serve: cannot configure HTTPS (TLS termination), only plain HTTP/TCP
-Date: Sun, 28 Jun 2026 18:42:56 +0000
-Message-ID: <530174.c4827041149@nixpkgs.nixlore.dev>
-In-Reply-To: <530174@nixpkgs.nixlore.dev>
-References: <530174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: 27.0.4.0 -> 29.0.0.0
+Date: Mon, 29 Jun 2026 04:59:45 +0000
+Message-ID: <530500.c4829132394@nixpkgs.nixlore.dev>
+In-Reply-To: <530500@nixpkgs.nixlore.dev>
+References: <530500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/530174#issuecomment-4827041149
-X-GitHub-Login: clarktsiory
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530500#issuecomment-4829132394
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, there is a draft PR in the tailscale repo for a new nixos module: https://github.com/tailscale/tailscale/pull/19207.
-I don't know where it is heading, how the `serve` API will be evolving (I didn't have a look yet).
+## `nixpkgs-review` result
 
-@bouk may be interested, to have a look at that, as the author of the serve module
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 530500`
+Commit: `9cf5ce4afebc1f05e64993662dc86773706721e9`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.rendercanvas
+- python313Packages.wgpu-py
+- python314Packages.rendercanvas
+- python314Packages.wgpu-py
+- wgpu-native
