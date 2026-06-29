@@ -1,55 +1,78 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkroot-utils: init at 0.5.3
-Date: Mon, 29 Jun 2026 16:24:09 +0000
-Message-ID: <536717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkroot-utils: init at 0.5.3
+Date: Mon, 29 Jun 2026 16:24:10 +0000
+Message-ID: <536717.patch.2974b4a36587@nixpkgs.nixlore.dev>
+In-Reply-To: <536717@nixpkgs.nixlore.dev>
+References: <536717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536717/commits/2974b4a36587e74ca22afa5c5ad16b7e0bb924d9
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vanrein, a couple things holding back packaging:
+Version 0.5.3 uses separate FIFOs for tests so they can no longer
+interleave during concurrent execution and should be consistent now.
 
-1. <del>There's no license in the repo.</del> Added BSD 2-clause :white_check_mark:
-2. <del>No tests, the commands output usage info but I haven't done more thorough manual testing. Maybe you could do some manual testing? (Easiest way to test without cloning Nixpkgs is probably to [download the branch](https://github.com/toonn/nixpkgs/archive/refs/heads/package-mkroot-utils.zip), then running `nix-build -A mkroot-utils` in the `nixpkgs` directory will create a `result` symlink pointing at the binaries.)</del> Rick added tests and they're passing. :white_check_mark:
-3. <del>I've patched the uses of `/bin/ash` with Dash, spiritually the closest successor available in Nixpkgs. We could also use Bash instead but Ash is not packaged.</del> Switched to Busybox Ash. :white_check_mark:
-
-@ngi, checking in that the team is fine with picking up maintenance for this package?
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536717
-base-commit: d2a593c96be0766fdae873c5bbb9e5aa528b64c2
+ pkgs/by-name/mk/mkroot-utils/package.nix | 49 ++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/mk/mkroot-utils/package.nix
+
+diff --git a/pkgs/by-name/mk/mkroot-utils/package.nix b/pkgs/by-name/mk/mkroot-utils/package.nix
+new file mode 100644
+index 000000000000..dcc13d4285a5
+--- /dev/null
++++ b/pkgs/by-name/mk/mkroot-utils/package.nix
+@@ -0,0 +1,49 @@
++{
++  busybox,
++  cmake,
++  fakeroot,
++  fetchFromGitLab,
++  gitUpdater,
++  lib,
++  python3,
++  stdenv,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mkroot-utils";
++  version = "0.5.3";
++
++  src = fetchFromGitLab {
++    owner = "arpa2";
++    repo = "mkroot-utils";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BT0OSK6QzxCegj8cXQcBbdfxoj+GxfGfDkyry0JN4Jo=";
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    python3
++  ];
++
++  prePatch = ''
++    substituteInPlace CMakeLists.txt flash/flash.c pico/picoget.c --replace-fail '/bin/ash' '${lib.getExe' busybox "ash"}'
++    patchShebangs test
++  '';
++
++  nativeCheckInputs = [ fakeroot ];
++
++  doCheck = true;
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = {
++    description = "Simple utilities to extend RunC and \"mkroot\"";
++    homepage = "https://gitlab.com/arpa2/mkroot-utils";
++    license = lib.licenses.bsd2;
++    teams = with lib.teams; [ ngi ];
++  };
++})
