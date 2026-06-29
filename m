@@ -1,17 +1,21 @@
-From: "trixmoe" <trixmoe@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox-unwrapped: Doesn't build on aarch64-darwin since June 22nd
-Date: Mon, 29 Jun 2026 14:11:14 +0000
-Message-ID: <535545.c4833514256@nixpkgs.nixlore.dev>
-In-Reply-To: <535545@nixpkgs.nixlore.dev>
-References: <535545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bhash: init at 1.0.4
+Date: Mon, 29 Jun 2026 14:14:24 +0000
+Message-ID: <535490.r4592551518@nixpkgs.nixlore.dev>
+In-Reply-To: <535490@nixpkgs.nixlore.dev>
+References: <535490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535545#issuecomment-4833514256
-X-GitHub-Login: trixmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535490#pullrequestreview-4592551518
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the time of writing this, there is a successful build for [`firefox-unwrapped-152.0.3` for `x86_64-darwin`](https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/firefox-unwrapped.x86_64-darwin) at [2026-06-28 03:58:30 UTC](https://hydra.nixos.org/build/333217910), while [`aarch64-darwin` is has yet to have a new run](https://hydra.nixos.org/job/nixpkgs/nixpkgs-26.05-darwin/firefox-unwrapped.aarch64-darwin) since [the last failed one](https://hydra.nixos.org/build/333217908) at 2026-06-26 22:19:14 UTC.
+Changes requested.
 
-My random guess it's all just GC stuff? They both broke around the same time.
+Hey @aluoty,
+
+Welcome to Nixpkgs! Your code looks mostly good to me, with just one small comment. But like Uzlkav said, [our guidelines](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) require packages to have a certain level of maturity to be added. Specifically, they say that the project should be likely to be long-lasting, and have a realistic chance at being used by other people. At this point I'm not sure that can be confidently said.
+
+However,  the beauty of Nix is that it's incredibly easy to make and use your own packages. Because you control the upstream, you could add a `flake.nix` file to the repo, which anyone can easily incorporate into their config.   Not everything needs to be in Nixpkgs :)
