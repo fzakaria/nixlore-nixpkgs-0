@@ -1,34 +1,21 @@
-From: "Robin Kneepkens" <robin@skunk.team>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] maintainers: add untio11
-Date: Mon, 29 Jun 2026 15:13:01 +0000
-Message-ID: <536699.patch.e6c219c3d788@nixpkgs.nixlore.dev>
-In-Reply-To: <536699@nixpkgs.nixlore.dev>
-References: <536699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: 1.9.4-20260522 -> 1.9.4-20260621
+Date: Mon, 29 Jun 2026 15:13:02 +0000
+Message-ID: <536663.r4593036219@nixpkgs.nixlore.dev>
+In-Reply-To: <536663@nixpkgs.nixlore.dev>
+References: <536663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536699/commits/e6c219c3d7886e6d28493c792b44ac48cf7dbe9b
-X-GitHub-Login: untio11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536663#pullrequestreview-4593036219
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 468483a76188..4dded6f3cc19 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -28864,6 +28864,11 @@
-     github = "UnsolvedCypher";
-     githubId = 3170853;
-   };
-+  untio11 = {
-+    name = "Robin Kneepkens";
-+    github = "untio11";
-+    githubId = 14060658;
-+  };
-   uralbash = {
-     email = "root@uralbash.ru";
-     github = "uralbash";
+And here we are again ... 😄 
+
+https://github.com/NixOS/nixpkgs/pull/522180#issuecomment-4557338457
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
