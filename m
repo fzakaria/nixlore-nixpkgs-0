@@ -1,119 +1,74 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python314Packages.nnaudio: init at 0.3.4
-Date: Mon, 29 Jun 2026 15:38:31 +0000
-Message-ID: <536704.patch.fa2a788af855@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python314Packages.py-opensonic: 9.1.0 -> 10.0.0, enable tests
+Date: Mon, 29 Jun 2026 15:38:32 +0000
+Message-ID: <536704.patch.897cdc782188@nixpkgs.nixlore.dev>
 In-Reply-To: <536704@nixpkgs.nixlore.dev>
 References: <536704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/fa2a788af85583544407ed69911051cc158d60dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/897cdc7821880ee12ad72f2ba4c576e15c11895a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nnaudio/default.nix        | 80 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/nnaudio/default.nix
+Diff: https://github.com/khers/py-opensonic/compare/v9.1.0...v10.0.0
 
-diff --git a/pkgs/development/python-modules/nnaudio/default.nix b/pkgs/development/python-modules/nnaudio/default.nix
-new file mode 100644
-index 000000000000..3d54bcdf3d40
---- /dev/null
-+++ b/pkgs/development/python-modules/nnaudio/default.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchurl,
-+  librosa,
-+  numpy,
+Changelog: https://github.com/khers/py-opensonic/blob/refs/tags/v10.0.0/CHANGELOG.md
+---
+ .../python-modules/py-opensonic/default.nix   | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/py-opensonic/default.nix b/pkgs/development/python-modules/py-opensonic/default.nix
+index 831ae47316b9..1df9023f1d9f 100644
+--- a/pkgs/development/python-modules/py-opensonic/default.nix
++++ b/pkgs/development/python-modules/py-opensonic/default.nix
+@@ -1,23 +1,24 @@
+ {
+   lib,
++  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
+-  aiohttp,
+   mashumaro,
+-  requests,
++  pytest-asyncio,
 +  pytestCheckHook,
 +  setuptools,
-+  scipy,
-+  stdenv,
-+  torch,
-+  writableTmpDirAsHomeHook,
-+}:
-+let
-+  choice = fetchurl {
-+    url = "https://librosa.org/data/audio/admiralbob77_-_Choice_-_Drum-bass.ogg";
-+    hash = "sha256-rGRPlkXnwVF05KT4Vh5NFEjX9uWf9rBVazEOu87Yebw=";
-+  };
-+  vibeace = fetchurl {
-+    url = "https://librosa.org/data/audio/Kevin_MacLeod_-_Vibe_Ace.ogg";
-+    hash = "sha256-bCOu091apX8rFlLsq2jRXZuCrSV/VOY56yiAygm8EYo=";
-+  };
-+in
-+buildPythonPackage (finalAttrs: {
-+  pname = "nnaudio";
-+  version = "0.3.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "KinWaiCheuk";
-+    repo = "nnAudio";
-+    rev = "e77d9f874cf37b273f44f68aefbd32fb0b979912";
-+    hash = "sha256-uJySa2A7IbuY/9Wq/w9gRkBk1NhMrhipyclOWO5koHE=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/Installation";
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    numpy
-+    scipy
-+    torch
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "py-opensonic";
+-  version = "9.1.0";
++  version = "10.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "khers";
+     repo = "py-opensonic";
+     tag = "v${version}";
+-    hash = "sha256-xZHlI62QoKkR4sZf0GUEzUGMpG2urHooPs8GvVyqpIQ=";
++    hash = "sha256-LT6pTtXCUMhk6uV9Y2inlAuP8osWUwsWOH7/yOW2OXI=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -25,10 +26,16 @@ buildPythonPackage rec {
+   dependencies = [
+     aiohttp
+     mashumaro
+-    requests
+   ];
+ 
+-  doCheck = false; # no tests
++  pythonRelaxDeps = [
++    "mashumaro"
 +  ];
 +
 +  nativeCheckInputs = [
-+    librosa
++    pytest-asyncio
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
 +  ];
-+
-+  preCheck = ''
-+    mkdir -p $HOME/.cache/librosa/
-+    cp ${choice} $HOME/.cache/librosa/admiralbob77_-_Choice_-_Drum-bass.ogg
-+    cp ${vibeace} $HOME/.cache/librosa/Kevin_MacLeod_-_Vibe_Ace.ogg
-+    export NUMBA_CACHE_DIR=$(mktemp -d)
-+  '';
-+
-+  disabledTests = [
-+    # AttributeError: module 'scipy.signal' has no attribute 'blackmanharris'
-+    "test_cfp_original[cpu]"
-+    "test_cfp_new[cpu]"
-+    # Test fixture matrix has other values
-+    "test_vqt_gamma_zero[cpu]"
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # Test fixture matrix has other values
-+    "test_cqt_1992_v2_log[cpu]"
-+  ];
-+
-+  pythonImportsCheck = [ "nnAudio" ];
-+
-+  meta = {
-+    description = "Fast GPU audio processing toolbox with 1D convolutional neural network";
-+    homepage = "https://github.com/KinWaiCheuk/nnAudio";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2522ca5f542..858c3ad155e8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11467,6 +11467,8 @@ self: super: with self; {
  
-   nmcli = callPackage ../development/python-modules/nmcli { };
- 
-+  nnaudio = callPackage ../development/python-modules/nnaudio { };
-+
-   nnpdf = toPythonModule (pkgs.nnpdf.override { python3 = python; });
- 
-   noaa-coops = callPackage ../development/python-modules/noaa-coops { };
+   pythonImportsCheck = [
+     "libopensonic"
