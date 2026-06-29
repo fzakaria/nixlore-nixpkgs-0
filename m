@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: 5.3p9 -> 5.3p15
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.53.1 -> 3.53.3
 Date: Mon, 29 Jun 2026 21:45:57 +0000
-Message-ID: <528131.c4837392428@nixpkgs.nixlore.dev>
-In-Reply-To: <528131@nixpkgs.nixlore.dev>
-References: <528131@nixpkgs.nixlore.dev>
+Message-ID: <528137.c4837392649@nixpkgs.nixlore.dev>
+In-Reply-To: <528137@nixpkgs.nixlore.dev>
+References: <528137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528131#issuecomment-4837392428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528137#issuecomment-4837392649
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
