@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] slack: remove myself from maintainers
-Date: Mon, 29 Jun 2026 21:21:38 +0000
-Message-ID: <536814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellarium: 26.1 -> 26.2
+Date: Mon, 29 Jun 2026 21:21:39 +0000
+Message-ID: <536567.c4837166004@nixpkgs.nixlore.dev>
+In-Reply-To: <536567@nixpkgs.nixlore.dev>
+References: <536567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536814
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536567#issuecomment-4837166004
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536685.
+## `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Command: `nixpkgs-review pr 536567`
+Commit: `f1af57aaf2c8bb27157a62c83139be763838d5eb`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536814
-base-commit: 7b143856751727adc738bfd9ec3c5c2405ccbc67
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stellarium
