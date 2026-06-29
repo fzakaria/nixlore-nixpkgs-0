@@ -1,15 +1,17 @@
-From: "jhollowe" <jhollowe@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: remove x86_64-darwin support
-Date: Mon, 29 Jun 2026 13:26:15 +0000
-Message-ID: <536516.c4833111197@nixpkgs.nixlore.dev>
-In-Reply-To: <536516@nixpkgs.nixlore.dev>
-References: <536516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL2_image, SDL2_ttf: split `dev` output
+Date: Mon, 29 Jun 2026 13:29:31 +0000
+Message-ID: <536473.c4833139562@nixpkgs.nixlore.dev>
+In-Reply-To: <536473@nixpkgs.nixlore.dev>
+References: <536473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536516#issuecomment-4833111197
-X-GitHub-Login: jhollowe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536473#issuecomment-4833139562
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is the Darwin/Mac build being removed from HAMRS? Does it no longer work?
+cutting it short
+
+https://github.com/user-attachments/assets/c0b657df-677b-4d1c-b07f-d627e0d8d91c
