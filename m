@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyogrio: 0.12.1 -> 0.13.0
-Date: Mon, 29 Jun 2026 20:28:30 +0000
-Message-ID: <536793.patch.7499bc8861a8@nixpkgs.nixlore.dev>
-In-Reply-To: <536793@nixpkgs.nixlore.dev>
-References: <536793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AGENTS.md: init
+Date: Mon, 29 Jun 2026 20:28:35 +0000
+Message-ID: <536668.c4836737549@nixpkgs.nixlore.dev>
+In-Reply-To: <536668@nixpkgs.nixlore.dev>
+References: <536668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536793/commits/7499bc8861a8ac347005a80dd4e5b7e5877c0993
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536668#issuecomment-4836737549
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyogrio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If taking this approach instead of something minimal like #534657, at a minimum, I think we need to know who will maintain this. I fear that this file will become an append-only log of things people felt they needed to add
 
-diff --git a/pkgs/development/python-modules/pyogrio/default.nix b/pkgs/development/python-modules/pyogrio/default.nix
-index fe5268a592a6..8e76e65f7153 100644
---- a/pkgs/development/python-modules/pyogrio/default.nix
-+++ b/pkgs/development/python-modules/pyogrio/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyogrio";
--  version = "0.12.1";
-+  version = "0.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "geopandas";
-     repo = "pyogrio";
-     tag = "v${version}";
--    hash = "sha256-c3bd8gxsHCzLKmy8baiIUbTXzZWms/NlDg7Az6TWrfM=";
-+    hash = "sha256-9WaJMrh3FN4hWpdGNq2TynoLqT91tLQ7iTTl/NWYQTI=";
-   };
- 
-   postPatch = ''
+I agree (see also [above](https://github.com/NixOS/nixpkgs/pull/536668#pullrequestreview-4592733147)).
+
+The more minimal this is, the better (both given controversy of using LLMs among some nixpkgs contributors, human review effort, and, in my experience, for the LLM).
+
+I didn't know that
+
+* #534657
+
+existed. I think that's a much better starting point than the contents currently proposed in this PR.
