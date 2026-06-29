@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pythonMetadataCheckHook: init
-Date: Mon, 29 Jun 2026 01:15:27 +0000
-Message-ID: <532778.c4828169417@nixpkgs.nixlore.dev>
-In-Reply-To: <532778@nixpkgs.nixlore.dev>
-References: <532778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kermit-terminal: migrate to pcre2
+Date: Mon, 29 Jun 2026 05:56:37 +0000
+Message-ID: <532565.rc3489572331@nixpkgs.nixlore.dev>
+In-Reply-To: <532565.patch.eaa2469ee185@nixpkgs.nixlore.dev>
+References: <532565@nixpkgs.nixlore.dev> <532565.patch.eaa2469ee185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532778#issuecomment-4828169417
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532565#discussion_r3489572331
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know a few packages are still failing this check but I'm confident nothing major is. I'll wait for your Hydra job to finish and will see what else there is to fix before merging.
+> diff --git a/pkgs/by-name/ke/kermit-terminal/package.nix b/pkgs/by-name/ke/kermit-terminal/package.nix
+> @@ -4,7 +4,7 @@
+>    fetchFromGitHub,
+>    cmake,
+>    gtk3,
+> -  pcre,
+> +  pcre2,
+
+Is this actually necessary? Upstream does not mention pcre at all, and it builds/runs perfectly fine without any pcre.
+```suggestion
+```
