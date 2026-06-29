@@ -1,34 +1,31 @@
 From: "highghlow" <highghlow@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] maintainers: add highghlow
-Date: Mon, 29 Jun 2026 17:17:39 +0000
-Message-ID: <536731.patch.158ff32b0164@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] pidginPackages.tdlib-purple: add myself as the maintainer
+Date: Mon, 29 Jun 2026 17:17:40 +0000
+Message-ID: <536731.patch.32f168aa22d2@nixpkgs.nixlore.dev>
 In-Reply-To: <536731@nixpkgs.nixlore.dev>
 References: <536731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536731/commits/158ff32b016458aa381089ba373c154b771cc5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536731/commits/32f168aa22d2a062aad0a83ab6564892461d1429
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../pidgin/pidgin-plugins/tdlib-purple/default.nix              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2ed390c0edb..54b7ab4c3069 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11234,6 +11234,11 @@
-     github = "HigherOrderLogic";
-     githubId = 73709188;
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
+index c823ff93c875..3a231cb3861b 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/adrighem/tdlib-purple";
+     description = "libpurple Telegram plugin using tdlib";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ sikmir ];
++    maintainers = with lib.maintainers; [ highghlow ];
+     platforms = lib.platforms.unix;
    };
-+  highghlow = {
-+    name = "Alex Kravchenko";
-+    github = "unhighghlow";
-+    githubId = 132668972;
-+  };
-   hirenashah = {
-     email = "hiren@hiren.io";
-     github = "hirenashah";
+ }
