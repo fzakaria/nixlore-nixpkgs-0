@@ -1,27 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] smartgit: 24.1.5 -> 26.1.038
-Date: Mon, 29 Jun 2026 11:33:42 +0000
-Message-ID: <536309.c4831992882@nixpkgs.nixlore.dev>
-In-Reply-To: <536309@nixpkgs.nixlore.dev>
-References: <536309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2025-06-24 -> 3.35-unstable-2026-04-21
+Date: Mon, 29 Jun 2026 11:35:31 +0000
+Message-ID: <536392.rc3491366305@nixpkgs.nixlore.dev>
+In-Reply-To: <536392.rc3490310589@nixpkgs.nixlore.dev>
+References: <536392@nixpkgs.nixlore.dev> <536392.rc3490310589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536309#issuecomment-4831992882
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536392#discussion_r3491366305
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
+> @@ -44,10 +44,18 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +  disabledTests = [
+> +    "test_active_output"
+> +    "test_empty_output"
+> +    "test_error_output"
+> +    "test_format_includes_room_alias"
+> +  ];
+>  
+>    propagatedBuildInputs =
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536309`
-Commit: `8a3446693ae50227105801a3daf92b0cc5b5210b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smartgit
+Are those old to new patterns documented somewhere?
