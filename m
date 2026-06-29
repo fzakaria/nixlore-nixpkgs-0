@@ -1,17 +1,77 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Quackification" <Quackification@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1127.0 -> 2.1128.1
-Date: Mon, 29 Jun 2026 02:02:52 +0000
-Message-ID: <536502.c4828332953@nixpkgs.nixlore.dev>
-In-Reply-To: <536502@nixpkgs.nixlore.dev>
-References: <536502@nixpkgs.nixlore.dev>
+Subject: vscodium: Unable to find pkexec or kdesudo
+Date: Mon, 29 Jun 2026 02:03:05 +0000
+Message-ID: <536508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536502#issuecomment-4828332953
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536508
+X-GitHub-Login: Quackification
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+### Nixpkgs version
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7150
+- Unstable (26.11)
+
+### Describe the bug
+
+Trying to save a file that requires root permissions results in the error message `Failed to save: Unable to find pkexec or kdesudo.` 
+
+### Steps to reproduce
+
+I installed vscodium using vscode-with-extensions in my flake.nix. I tried saving a file in /etc/nixos and was presented with the above error. The same thing happens when I use vscodium-fhs.
+
+### Expected behaviour
+
+vscodium contacts my polkit agent, and I am able to input my password to grant permission.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+My polkit agent works, since when I try to save files that require root permissions in kate, it works.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.1, NixOS, 26.11 (Zokor), 26.11.20260626.e73de5b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/kfs4nfy1705ksbn0gv15ls921cc90h2z-source`
+
+### Notify maintainers
+
+
+@bobby285271
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536508
