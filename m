@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxlint: 1.70.0 -> 1.71.0
-Date: Mon, 29 Jun 2026 05:14:58 +0000
-Message-ID: <536521.c4829205491@nixpkgs.nixlore.dev>
-In-Reply-To: <536521@nixpkgs.nixlore.dev>
-References: <536521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylandar: init at 1.5.0
+Date: Mon, 29 Jun 2026 05:17:17 +0000
+Message-ID: <536376.rc3489451892@nixpkgs.nixlore.dev>
+In-Reply-To: <536376.patch.68ad5d240031@nixpkgs.nixlore.dev>
+References: <536376@nixpkgs.nixlore.dev> <536376.patch.68ad5d240031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536521#issuecomment-4829205491
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536376#discussion_r3489451892
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+> diff --git a/pkgs/by-name/wa/waylandar/package.nix b/pkgs/by-name/wa/waylandar/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +    rm -f $out/share/waylandar/frontend/qmldir
+> +
+> +    # Python backend CLI entry point
+> +    cat > $out/bin/waylandar <<SCRIPT
+> +    #!${bash}/bin/bash
+> +    exec ${pythonEnv}/bin/python $out/share/waylandar/backend/sync.py "\$@"
+> +    SCRIPT
+> +    chmod +x $out/bin/waylandar
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+hm... I think there's a better way than creating a script within bash for example by using [`writeShellScript`](https://nixos.org/manual/nixpkgs/stable/#trivial-builder-writeShellScript).
