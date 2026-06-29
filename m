@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "michaelglass" <michaelglass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam2json: 0.4 -> 0.5
-Date: Mon, 29 Jun 2026 14:04:51 +0000
-Message-ID: <534817.merged.1782741891@nixpkgs.nixlore.dev>
-In-Reply-To: <534817@nixpkgs.nixlore.dev>
-References: <534817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.6.11 -> 2026.6.13
+Date: Mon, 29 Jun 2026 14:37:00 +0000
+Message-ID: <534965.c4833756551@nixpkgs.nixlore.dev>
+In-Reply-To: <534965@nixpkgs.nixlore.dev>
+References: <534965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534817
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534965#issuecomment-4833756551
+X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deb77f958845950384bd27bbe888bc7bf084bd65.
+whoops. ok resolved conflicts! Or I can close this PR. Either way
