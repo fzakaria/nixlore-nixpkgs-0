@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Diffumist" <Diffumist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lepton: fix build with cmake 4
-Date: Mon, 29 Jun 2026 17:10:10 +0000
-Message-ID: <536728.c4835136602@nixpkgs.nixlore.dev>
-In-Reply-To: <536728@nixpkgs.nixlore.dev>
-References: <536728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vesktop: pnpm_10_29_2 -> pnpm_10
+Date: Mon, 29 Jun 2026 17:11:32 +0000
+Message-ID: <536729.r4593894639@nixpkgs.nixlore.dev>
+In-Reply-To: <536729@nixpkgs.nixlore.dev>
+References: <536729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536728#issuecomment-4835136602
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536729#pullrequestreview-4593894639
+X-GitHub-Login: Diffumist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gb-backup uses that
+Approved.
+
+Reviewed-by: Diffumist <Diffumist@users.noreply.github.com>
