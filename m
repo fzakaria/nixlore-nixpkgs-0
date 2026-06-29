@@ -1,34 +1,35 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.nnaudio: disable tests on darwin as they fail in the sanbdox
-Date: Mon, 29 Jun 2026 15:28:18 +0000
-Message-ID: <536703.patch.54ff79438034@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.usearch: skip failing tests on aarch64-linux
+Date: Mon, 29 Jun 2026 15:28:19 +0000
+Message-ID: <536703.patch.dd024c2c1211@nixpkgs.nixlore.dev>
 In-Reply-To: <536703@nixpkgs.nixlore.dev>
 References: <536703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536703/commits/54ff794380349039b03ca881925aca4b7521a6c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536703/commits/dd024c2c12118a568e96d5028ed35a3b1d891c67
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nnaudio/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/usearch/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nnaudio/default.nix b/pkgs/development/python-modules/nnaudio/default.nix
-index ae88cd63096b..4440c896b106 100644
---- a/pkgs/development/python-modules/nnaudio/default.nix
-+++ b/pkgs/development/python-modules/nnaudio/default.nix
-@@ -64,6 +64,11 @@ buildPythonPackage (finalAttrs: {
-     export NUMBA_CACHE_DIR=$(mktemp -d)
-   '';
+diff --git a/pkgs/development/python-modules/usearch/default.nix b/pkgs/development/python-modules/usearch/default.nix
+index c04ce651f768..46691817f450 100644
+--- a/pkgs/development/python-modules/usearch/default.nix
++++ b/pkgs/development/python-modules/usearch/default.nix
+@@ -59,6 +59,12 @@ buildPythonPackage {
+     writableTmpDirAsHomeHook
+   ];
  
-+  # urllib3.exceptions.MaxRetryError
-+  # On darwin the tests fail to locate the audio files and fallback to downloading them from the
-+  # internet
-+  doCheck = !stdenv.hostPlatform.isDarwin;
++  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # Numerical precision error (AssertionError)
++    "test_index_clustering"
++    "test_index_retrieval"
++  ];
 +
-   disabledTests = [
-     # AttributeError: module 'scipy.signal' has no attribute 'blackmanharris'
-     "test_cfp_original[cpu]"
+   meta = {
+     inherit (pkgs.usearch.meta)
+       description
