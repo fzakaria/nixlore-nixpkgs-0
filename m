@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.14.2 -> 2.14.3
-Date: Mon, 29 Jun 2026 18:24:01 +0000
-Message-ID: <536740.c4835690304@nixpkgs.nixlore.dev>
-In-Reply-To: <536740@nixpkgs.nixlore.dev>
-References: <536740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jan: 0.8.2 -> 0.8.3
+Date: Mon, 29 Jun 2026 18:24:16 +0000
+Message-ID: <536752.c4835692072@nixpkgs.nixlore.dev>
+In-Reply-To: <536752@nixpkgs.nixlore.dev>
+References: <536752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536740#issuecomment-4835690304
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536752#issuecomment-4835692072
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@derekcollison wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: derekcollison is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: derekcollison is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 536752`
+Commit: [`3f169e649bbc6d09209366a40c890ecae26e61ed`](https://github.com/NixOS/nixpkgs/commit/3f169e649bbc6d09209366a40c890ecae26e61ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f169e649bbc6d09209366a40c890ecae26e61ed..pull/536752/head))
+Merge: [`75b4acc1d06b9d43666f8922a6ad483388245405`](https://github.com/NixOS/nixpkgs/commit/75b4acc1d06b9d43666f8922a6ad483388245405)
+
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/28393501968/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jan
