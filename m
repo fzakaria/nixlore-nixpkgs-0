@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go: remove myself from maintainers
-Date: Mon, 29 Jun 2026 21:10:42 +0000
-Message-ID: <536684.c4837068467@nixpkgs.nixlore.dev>
-In-Reply-To: <536684@nixpkgs.nixlore.dev>
-References: <536684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] triton: remove myself from maintainers
+Date: Mon, 29 Jun 2026 21:10:51 +0000
+Message-ID: <536686.merged.1782767451@nixpkgs.nixlore.dev>
+In-Reply-To: <536686@nixpkgs.nixlore.dev>
+References: <536686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536684#issuecomment-4837068467
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536686
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536804
+Merged into master as 131eb4de8193c4dec1f50e02d63c1931a412ff55.
