@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kermit-terminal: migrate to pcre2
-Date: Mon, 29 Jun 2026 05:56:58 +0000
-Message-ID: <532565.r4589214071@nixpkgs.nixlore.dev>
-In-Reply-To: <532565@nixpkgs.nixlore.dev>
-References: <532565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.3.10 -> 0.4.1
+Date: Mon, 29 Jun 2026 06:18:25 +0000
+Message-ID: <532786.c4829559464@nixpkgs.nixlore.dev>
+In-Reply-To: <532786@nixpkgs.nixlore.dev>
+References: <532786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532565#pullrequestreview-4589214071
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532786#issuecomment-4829559464
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3134
