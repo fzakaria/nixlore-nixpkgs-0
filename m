@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "dstengele" <dstengele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.18.4 -> 1.19.4
-Date: Mon, 29 Jun 2026 15:50:21 +0000
-Message-ID: <533877.rc3492979933@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 16:02:58 +0000
+Message-ID: <533877.rc3493063044@nixpkgs.nixlore.dev>
 In-Reply-To: <533877.patch.bde45f4b4979@nixpkgs.nixlore.dev>
 References: <533877@nixpkgs.nixlore.dev> <533877.patch.bde45f4b4979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533877#discussion_r3492979933
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533877#discussion_r3493063044
+X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # remove the proprietary code
 > +    rm -rf server/private
 
-It's best to have this in `postUnpack`.
+There is currently work happening on allowing users to override the edition to enable enterprise features with a license (#526560). I think, it would be good to align this change by allowing an easy override.
