@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rapidraw: 1.5.6 -> 1.5.8
-Date: Mon, 29 Jun 2026 20:07:02 +0000
-Message-ID: <535357.merged.1782763622@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 20:07:57 +0000
+Message-ID: <535357.c4836587240@nixpkgs.nixlore.dev>
 In-Reply-To: <535357@nixpkgs.nixlore.dev>
 References: <535357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535357#issuecomment-4836587240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3389bdd451783586af734d0bef21fac5009efdf1.
+Successfully created backport PR for `release-26.05`:
+- #536783
