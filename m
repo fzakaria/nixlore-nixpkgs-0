@@ -1,28 +1,52 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc: Add lib.strings.toShellVar' and lib.strings.toShellVars' to release notes
-Date: Mon, 29 Jun 2026 14:03:26 +0000
-Message-ID: <536670.patch.6e0e0f082254@nixpkgs.nixlore.dev>
-In-Reply-To: <536670@nixpkgs.nixlore.dev>
-References: <536670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-call: 0.20.2 -> 0.20.3
+Date: Mon, 29 Jun 2026 14:04:29 +0000
+Message-ID: <536671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536670/commits/6e0e0f0822547b120f7a6949e46d29ca6a1c0296
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536671
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changelog: https://github.com/element-hq/element-call/releases/tag/v0.20.3
+Diff: https://github.com/element-hq/element-call/compare/v0.20.2...v0.20.3
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 0de5d13ed18a..e4a7bbc76079 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -283,4 +283,4 @@
- 
- ### Additions and Improvements {#sec-nixpkgs-release-26.11-lib-additions-improvements}
- 
--- Create the first release note entry in this section!
-+- `lib.strings.toShellVar'` and `lib.strings.toShellVars'` have been added. They are similar to `lib.strings.toShellVar` and `lib.strings.toShellVars`, but with an additional feature: they allow you to easily make all of the variables that you create exported variables, read-only variables or both.
+This is a security release, backporting.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536671
+base-commit: 166fb098f14daf02b92d7aa6e1c51593a25f224b
