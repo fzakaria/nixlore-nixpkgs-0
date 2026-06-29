@@ -1,17 +1,27 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amule: 3.0.0 -> 3.0.1
-Date: Mon, 29 Jun 2026 09:23:44 +0000
-Message-ID: <535190.c4830900766@nixpkgs.nixlore.dev>
-In-Reply-To: <535190@nixpkgs.nixlore.dev>
-References: <535190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kotlin-cli: init at 0.11.1
+Date: Mon, 29 Jun 2026 09:54:59 +0000
+Message-ID: <535157.c4831176806@nixpkgs.nixlore.dev>
+In-Reply-To: <535157@nixpkgs.nixlore.dev>
+References: <535157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535190#issuecomment-4830900766
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535157#issuecomment-4831176806
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@no-ej I must confess the backporting policy is vague to me and I can see both reason in favour and against backporting: https://github.com/NixOS/nixpkgs/pull/530259#issuecomment-4759455295
+## `nixpkgs-review` result
 
-(when I opened the PR bumping to `3.0.0` I've also fixed the build on `darwin`, but technically that was unrelated to the bump)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535157`
+Commit: `7d6332d596f46a7de555fb97ec81bd7feb17a2f2`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kotlin-cli
