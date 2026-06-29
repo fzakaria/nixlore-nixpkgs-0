@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ray: 2.55.1 -> 2.56.0
-Date: Mon, 29 Jun 2026 22:24:06 +0000
-Message-ID: <536801.merged.1782771846@nixpkgs.nixlore.dev>
-In-Reply-To: <536801@nixpkgs.nixlore.dev>
-References: <536801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
+Date: Mon, 29 Jun 2026 22:24:26 +0000
+Message-ID: <536654.c4837781131@nixpkgs.nixlore.dev>
+In-Reply-To: <536654@nixpkgs.nixlore.dev>
+References: <536654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536801
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654#issuecomment-4837781131
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4fa16ba1df1b0a2eb4258ee8f0fbbc26f92fe2e.
+> WTF, this unblocks many things 😅
+
+I think it just changes the test inputs for `python3Packages.aiohttp`:
+```nix
+    # broken on aarch64-darwin
+    (if lib.meta.availableOn stdenv.hostPlatform isa-l then isal else null)
+```
+
+might make sense to get rid of this line too then.
