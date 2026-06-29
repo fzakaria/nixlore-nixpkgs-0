@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xnatpy: 0.7.2 -> 0.8.1
-Date: Mon, 29 Jun 2026 22:39:57 +0000
-Message-ID: <526889.merged.1782772797@nixpkgs.nixlore.dev>
-In-Reply-To: <526889@nixpkgs.nixlore.dev>
-References: <526889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
+Date: Mon, 29 Jun 2026 23:05:22 +0000
+Message-ID: <527041.c4838131107@nixpkgs.nixlore.dev>
+In-Reply-To: <527041@nixpkgs.nixlore.dev>
+References: <527041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526889
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527041#issuecomment-4838131107
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e2dfd3d90f109030592dae76d2fdb99016d5872.
+Successfully created backport PR for `release-26.05`:
+- #536832
