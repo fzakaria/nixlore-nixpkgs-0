@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-ofi-nccl: 1.19.2 -> 1.20.0
-Date: Mon, 29 Jun 2026 13:57:56 +0000
-Message-ID: <536031.merged.1782741476@nixpkgs.nixlore.dev>
-In-Reply-To: <536031@nixpkgs.nixlore.dev>
-References: <536031@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cantarell-fonts
+Date: Mon, 29 Jun 2026 13:59:20 +0000
+Message-ID: <535887.c4833401768@nixpkgs.nixlore.dev>
+In-Reply-To: <535887@nixpkgs.nixlore.dev>
+References: <535887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536031
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535887#issuecomment-4833401768
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed33d43906c4be1ef1ee33f057cbeb0825bad332.
+It's an afdko regression with a simple fix.
+
+- https://github.com/adobe-type-tools/afdko/pull/1844
