@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
-Date: Mon, 29 Jun 2026 14:16:04 +0000
-Message-ID: <536654.closed.1782742564@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 14:16:05 +0000
+Message-ID: <536654.reopened.1782742565@nixpkgs.nixlore.dev>
 In-Reply-To: <536654@nixpkgs.nixlore.dev>
 References: <536654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
