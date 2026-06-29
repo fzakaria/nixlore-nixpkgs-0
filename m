@@ -1,12 +1,12 @@
 From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jan: add update script
-Date: Mon, 29 Jun 2026 18:15:12 +0000
-Message-ID: <536752.patch.83891d702c23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jan: refactor
+Date: Mon, 29 Jun 2026 18:15:13 +0000
+Message-ID: <536752.patch.a8b1a80a6af6@nixpkgs.nixlore.dev>
 In-Reply-To: <536752@nixpkgs.nixlore.dev>
 References: <536752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536752/commits/83891d702c23085f35b15c93de8bb36453c12a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536752/commits/a8b1a80a6af6a775db6e00423749b510904040d1
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,57 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Opus 4.8)
 ---
- pkgs/by-name/ja/jan/package.nix |  5 ++++-
- pkgs/by-name/ja/jan/update.sh   | 24 ++++++++++++++++++++++++
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100755 pkgs/by-name/ja/jan/update.sh
+ pkgs/by-name/ja/jan/package.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/ja/jan/package.nix b/pkgs/by-name/ja/jan/package.nix
-index 80c0c89f5688..932c973d6547 100644
+index 932c973d6547..ac966ff0ab6c 100644
 --- a/pkgs/by-name/ja/jan/package.nix
 +++ b/pkgs/by-name/ja/jan/package.nix
-@@ -29,6 +29,8 @@ let
-     src = linux-src;
-   };
+@@ -33,9 +33,10 @@ let
  
-+  passthru.updateScript = ./update.sh;
-+
    meta = {
      changelog = "https://github.com/janhq/jan/releases/tag/v${version}";
-     description = "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer";
-@@ -56,13 +58,14 @@ let
-         cudaPackages.cudatoolkit
-       ];
- 
--    inherit meta;
-+    inherit passthru meta;
+-    description = "Jan is an open source alternative to ChatGPT that runs 100% offline on your computer";
++    description = "Open source alternative to ChatGPT that runs 100% offline on your computer";
+     homepage = "https://github.com/janhq/jan";
+     license = lib.licenses.asl20;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     mainProgram = "Jan";
+     maintainers = with lib.maintainers; [ dfjay ];
+     platforms =
+@@ -62,22 +63,16 @@ let
    };
  
    darwin = stdenv.mkDerivation {
-     inherit
-       pname
-       version
-+      passthru
-       meta
-       ;
+-    inherit
+-      pname
+-      version
+-      passthru
+-      meta
+-      ;
++    inherit pname version;
  
-diff --git a/pkgs/by-name/ja/jan/update.sh b/pkgs/by-name/ja/jan/update.sh
-new file mode 100755
-index 000000000000..453ad670202c
---- /dev/null
-+++ b/pkgs/by-name/ja/jan/update.sh
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p bash nixVersions.latest curl coreutils jq common-updater-scripts
+     src = darwin-src;
+ 
+-    dontUnpack = true;
+-
+-    sourceRoot = "${pname}.app";
+     nativeBuildInputs = [
+       makeWrapper
+     ];
+ 
++    dontUnpack = true;
 +
-+set -euo pipefail
+     installPhase = ''
+       runHook preInstall
+ 
+@@ -90,6 +85,8 @@ let
+ 
+       runHook postInstall
+     '';
 +
-+latestTag=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} -sL https://api.github.com/repos/janhq/jan/releases/latest | jq -r ".tag_name")
-+latestVersion="${latestTag#v}"
-+currentVersion=$(nix-instantiate --eval -E "with import ./. {}; jan.version" | tr -d '"')
-+
-+echo "latest  version: $latestVersion"
-+echo "current version: $currentVersion"
-+
-+if [[ "$latestVersion" == "$currentVersion" ]]; then
-+    echo "package is up-to-date"
-+    exit 0
-+fi
-+
-+linuxUrl="https://github.com/janhq/jan/releases/download/v$latestVersion/Jan_${latestVersion}_amd64.AppImage"
-+linuxHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url "$linuxUrl")")
-+update-source-version jan "$latestVersion" "$linuxHash" --system=x86_64-linux --ignore-same-version
-+
-+darwinUrl="https://github.com/janhq/jan/releases/download/v$latestVersion/jan-mac-universal-${latestVersion}.zip"
-+darwinHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --unpack "$darwinUrl")")
-+update-source-version jan "$latestVersion" "$darwinHash" --system=aarch64-darwin --ignore-same-version
++    inherit passthru meta;
+   };
+ in
+ if stdenv.hostPlatform.isDarwin then darwin else linux
