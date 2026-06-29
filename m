@@ -1,42 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dbus-fast: 5.0.17 -> 5.0.22
-Date: Mon, 29 Jun 2026 07:43:00 +0000
-Message-ID: <536565.patch.84dd23414dde@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.inkbird-ble: 1.5.2 -> 1.7.0
+Date: Mon, 29 Jun 2026 07:43:01 +0000
+Message-ID: <536565.patch.92c4275e8060@nixpkgs.nixlore.dev>
 In-Reply-To: <536565@nixpkgs.nixlore.dev>
 References: <536565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536565/commits/84dd23414dde1247624b1833ad2eaac296f0bca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536565/commits/92c4275e8060eaca2df2084cff08ea96b065c9c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/v5.0.17...v5.0.22
-
-Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v5.0.22
+Changelog: https://github.com/Bluetooth-Devices/inkbird-ble/blob/v1.7.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
+ pkgs/development/python-modules/inkbird-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 3c2836d28232..6a4ed61a01d9 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/inkbird-ble/default.nix b/pkgs/development/python-modules/inkbird-ble/default.nix
+index 94b2d814951c..da1a15893b84 100644
+--- a/pkgs/development/python-modules/inkbird-ble/default.nix
++++ b/pkgs/development/python-modules/inkbird-ble/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "dbus-fast";
--  version = "5.0.17";
-+  version = "5.0.22";
+   pname = "inkbird-ble";
+-  version = "1.5.2";
++  version = "1.7.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = "dbus-fast";
+     repo = "inkbird-ble";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-wZ4ufGua56weOuaOkyjBIzDex/gjmLeAczYzeLQRFwo=";
-+    hash = "sha256-tYgsaXOo1zYjWebcWZyGIIbYHCJApwhRnuYcHOP+ZUs=";
+-    hash = "sha256-I07HIbrYXTlaP4TSfyZmEhj1HAjus05JEiPD9UxRatc=";
++    hash = "sha256-KANJSycM2YXBbfFsbCiq+3uaW5zWif/6e6XF9dg0F5E=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];
