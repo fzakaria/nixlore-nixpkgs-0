@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] attr: 2.5.2 -> 2.6.0
-Date: Mon, 29 Jun 2026 18:26:22 +0000
-Message-ID: <536755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] attr: 2.5.2 -> 2.6.0
+Date: Mon, 29 Jun 2026 18:26:23 +0000
+Message-ID: <536755.patch.eb58007af76c@nixpkgs.nixlore.dev>
+In-Reply-To: <536755@nixpkgs.nixlore.dev>
+References: <536755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536755/commits/eb58007af76c976a03436887b5325d18c492ddb0
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,72 @@ changelog: https://cgit.git.savannah.nongnu.org/cgit/attr.git/tree/doc/CHANGES?h
 advisory: https://lists.nongnu.org/archive/html/acl-devel/2026-06/msg00000.html
 
 Fixes: CVE-2026-54371
-
-`acl` update: #536757
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536755
-base-commit: 977b9e527148f8d0a2482bf8149347c40c9598c1
+ pkgs/development/libraries/attr/default.nix |  9 ++-----
+ pkgs/development/libraries/attr/musl.patch  | 27 ---------------------
+ 2 files changed, 2 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/libraries/attr/musl.patch
+
+diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
+index f2e057a33058..10891ece56a8 100644
+--- a/pkgs/development/libraries/attr/default.nix
++++ b/pkgs/development/libraries/attr/default.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "attr";
+-  version = "2.5.2";
++  version = "2.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/attr/attr-${version}.tar.gz";
+-    sha256 = "sha256-Ob9nRS+kHQlIwhl2AQU/SLPXigKTiXNDMqYwmmgMbIc=";
++    hash = "sha256-1C+jdFExgLtIyxGkZpb0iCQOUST/HmrYiwq/9waYVhI=";
+   };
+ 
+   outputs = [
+@@ -29,11 +29,6 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ gettext ];
+ 
+-  # tools/attr.c: Add missing libgen.h include for basename(3)
+-  # Fixes compilation issue with musl and modern C99 compilers.
+-  # See: https://bugs.gentoo.org/926294
+-  patches = [ ./musl.patch ];
+-
+   postPatch = ''
+     for script in install-sh include/install-sh; do
+       patchShebangs $script
+diff --git a/pkgs/development/libraries/attr/musl.patch b/pkgs/development/libraries/attr/musl.patch
+deleted file mode 100644
+index 818161f15243..000000000000
+--- a/pkgs/development/libraries/attr/musl.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-From 8a80d895dfd779373363c3a4b62ecce5a549efb2 Mon Sep 17 00:00:00 2001
+-From: "Haelwenn (lanodan) Monnier" <contact@hacktivis.me>
+-Date: Sat, 30 Mar 2024 10:17:10 +0100
+-Subject: tools/attr.c: Add missing libgen.h include for basename(3)
+-
+-Fixes compilation issue with musl and modern C99 compilers.
+-
+-See: https://bugs.gentoo.org/926294
+----
+- tools/attr.c | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/tools/attr.c b/tools/attr.c
+-index f12e4af..6a3c1e9 100644
+---- a/tools/attr.c
+-+++ b/tools/attr.c
+-@@ -28,6 +28,7 @@
+- #include <errno.h>
+- #include <string.h>
+- #include <locale.h>
+-+#include <libgen.h>
+- 
+- #include <attr/attributes.h>
+- 
+--- 
+-cgit v1.1
+-
