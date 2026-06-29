@@ -1,19 +1,15 @@
-From: "JoePricey" <JoePricey@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
-Date: Mon, 29 Jun 2026 17:24:19 +0000
-Message-ID: <536719.c4835239250@nixpkgs.nixlore.dev>
-In-Reply-To: <536719@nixpkgs.nixlore.dev>
-References: <536719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcenter: 0.10.1 -> 0.11.0
+Date: Mon, 29 Jun 2026 17:25:09 +0000
+Message-ID: <536676.merged.1782753909@nixpkgs.nixlore.dev>
+In-Reply-To: <536676@nixpkgs.nixlore.dev>
+References: <536676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#issuecomment-4835239250
-X-GitHub-Login: JoePricey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536676
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: https://github.com/NixOS/nixpkgs/pull/536719/changes/00d31a0f62493efd2e73819fd2fdbd7d9a708267 the changes get rid of the errors in CI, but I don't fully appreciate:
-1. Whether this is definitely the right way to solve the problem.
-2. That the way I have set these options also applies to nextcloud32 & nextcloud33, not just nextcloud34, which may not be desired?
-
-Reading around the options I _think_ it's fine? (e.g. no use of `passAsFile`) Beyond ci & tests, I've built locally and clicked around, all seems fine?
+Merged into master as 2df19ad6887ef4a406f7f914e01cb82a6482c862.
