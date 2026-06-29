@@ -1,35 +1,101 @@
 From: "Niklas Ravnsborg" <niklasravnsborg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] maintainers: add niklasravnsborg
-Date: Mon, 29 Jun 2026 15:13:06 +0000
-Message-ID: <536699.patch.46714b055058@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pulumiPackages.pulumi-bun: init at 3.248.0
+Date: Mon, 29 Jun 2026 15:13:07 +0000
+Message-ID: <536699.patch.fabe4a9ad0e2@nixpkgs.nixlore.dev>
 In-Reply-To: <536699@nixpkgs.nixlore.dev>
 References: <536699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536699/commits/46714b0550580902eb85e41abac4b4be8edb25d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536699/commits/fabe4a9ad0e26295f32a42a99a79ac0784d29b73
 X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pu/pulumi/package.nix            | 11 ++++-
+ .../pu/pulumi/plugins/pulumi-bun/package.nix  | 46 +++++++++++++++++++
+ 2 files changed, 56 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4dded6f3cc19..b52d47ffbcb4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19889,6 +19889,12 @@
-     github = "niklaskorz";
-     githubId = 590517;
-   };
-+  niklasravnsborg = {
-+    name = "Niklas Ravnsborg";
-+    github = "niklasravnsborg";
-+    githubId = 6717303;
-+    keys = [ { fingerprint = "0C90 DD8A 0EE9 93DF 8D58  7AF9 8360 E6C5 8AE8 F3ED"; } ];
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index 115df75a1eff..35039e36b66d 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -182,6 +182,10 @@ buildGoModule (finalAttrs: {
+     withPackages = callPackage ./with-packages.nix { };
+     updateScript = _experimental-update-script-combinators.sequence [
+       (nix-update-script { })
++      (nix-update-script {
++        attrPath = "pulumiPackages.pulumi-bun";
++        extraArgs = [ "--version=skip" ];
++      })
+       (nix-update-script {
+         attrPath = "pulumiPackages.pulumi-go";
+         extraArgs = [ "--version=skip" ];
+@@ -203,7 +207,12 @@ buildGoModule (finalAttrs: {
+       };
+ 
+       # Test building packages that reuse our version and src.
+-      inherit (pulumiPackages) pulumi-go pulumi-nodejs pulumi-python;
++      inherit (pulumiPackages)
++        pulumi-bun
++        pulumi-go
++        pulumi-nodejs
++        pulumi-python
++        ;
+       pythonPackage = python3Packages.pulumi;
+       pythonPackageProtobuf5 =
+         (python3Packages.overrideScope (
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
+new file mode 100644
+index 000000000000..413b478a78cb
+--- /dev/null
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-bun/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  symlinkJoin,
++  pulumi,
++  pulumi-nodejs,
++}:
++let
++  unwrapped = buildGoModule (finalAttrs: {
++    pname = "pulumi-bun-unwrapped";
++    inherit (pulumi) version src;
++
++    sourceRoot = "${finalAttrs.src.name}/sdk/nodejs/cmd/pulumi-language-bun";
++
++    vendorHash = null;
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X=github.com/pulumi/pulumi/sdk/v3/go/common/version.Version=${finalAttrs.version}"
++    ];
++  });
++in
++symlinkJoin (finalAttrs: {
++  pname = "pulumi-bun";
++  inherit (pulumi) version;
++
++  paths = [
++    unwrapped
++    pulumi-nodejs
++  ];
++
++  passthru = {
++    inherit unwrapped;
 +  };
-   niklasthorild = {
-     name = "Niklas Thorild";
-     email = "niklas@thorild.se";
++
++  meta = {
++    homepage = "https://www.pulumi.com/docs/iac/languages-sdks/javascript/";
++    description = "Language host for Pulumi programs written in TypeScript & JavaScript (Bun)";
++    license = lib.licenses.asl20;
++    mainProgram = "pulumi-language-bun";
++    maintainers = with lib.maintainers; [
++      niklasravnsborg
++    ];
++  };
++})
