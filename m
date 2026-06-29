@@ -1,17 +1,25 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-extensions: respect macos package bundle's CFBundleExecutable value when generating the wrapper
-Date: Mon, 29 Jun 2026 09:44:12 +0000
-Message-ID: <507766.r4590670547@nixpkgs.nixlore.dev>
-In-Reply-To: <507766@nixpkgs.nixlore.dev>
-References: <507766@nixpkgs.nixlore.dev>
+Subject: Re: typstPackages.meander: Does not have hy-dro-gen dependency
+Date: Mon, 29 Jun 2026 12:05:16 +0000
+Message-ID: <507682.c4832335544@nixpkgs.nixlore.dev>
+In-Reply-To: <507682@nixpkgs.nixlore.dev>
+References: <507682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507766#pullrequestreview-4590670547
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/507682#issuecomment-4832335544
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@cherrypiejam if you ever want to update the Typst update script, I was playing with Typst this weekend and rather than using a regex to discover dependencies, you can do something like this (in fish syntax):
 
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+```fish
+set dir $(mktemp -d)
+
+set lib $(fq .package.entrypoint /path/to//typst.toml)
+
+set dep_json $(typst c --package-cache-path $dir -f pdf --deps - --deps-format json $lib /dev/null 2> /dev/null)
+
+echo $deps_json | jq --arg dir $dir '.inputs | map(select(startswith($dir) and endswith("typst.toml"))) | map(ltrimstr($dir))'
+```
