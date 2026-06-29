@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calendar-cli: 1.0.2 -> 1.0.3
-Date: Mon, 29 Jun 2026 22:34:51 +0000
-Message-ID: <536529.c4837839064@nixpkgs.nixlore.dev>
-In-Reply-To: <536529@nixpkgs.nixlore.dev>
-References: <536529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.nltk: 3.9.2 -> 3.9.4
+Date: Mon, 29 Jun 2026 22:35:46 +0000
+Message-ID: <536474.merged.1782772546@nixpkgs.nixlore.dev>
+In-Reply-To: <536474@nixpkgs.nixlore.dev>
+References: <536474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536529#issuecomment-4837839064
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536474
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why python3Packages.caldav's tests fail on Darwin but we'll try to deal with it in https://github.com/NixOS/nixpkgs/pull/497560.
+Merged into release-26.05 as a36f996d7022233c72f44a530911cc2a17867a99.
