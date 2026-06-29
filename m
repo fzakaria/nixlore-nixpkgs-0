@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.bluetooth-adapters: 2.3.0 -> 2.4.0
-Date: Mon, 29 Jun 2026 07:42:59 +0000
-Message-ID: <536565.patch.752720436625@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.dbus-fast: 5.0.17 -> 5.0.22
+Date: Mon, 29 Jun 2026 07:43:00 +0000
+Message-ID: <536565.patch.84dd23414dde@nixpkgs.nixlore.dev>
 In-Reply-To: <536565@nixpkgs.nixlore.dev>
 References: <536565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536565/commits/752720436625d794716e38136adb783bcd1cabee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536565/commits/84dd23414dde1247624b1833ad2eaac296f0bca2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bluetooth-adapters/compare/v2.3.0...v2.4.0
+Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/v5.0.17...v5.0.22
 
-Changelog: https://github.com/Bluetooth-Devices/bluetooth-adapters/releases/tag/v2.4.0
+Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v5.0.22
 ---
- .../development/python-modules/bluetooth-adapters/default.nix | 4 ++--
+ pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-index 2dc949d75601..7810ccf8b764 100644
---- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+index 3c2836d28232..6a4ed61a01d9 100644
+--- a/pkgs/development/python-modules/dbus-fast/default.nix
++++ b/pkgs/development/python-modules/dbus-fast/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "bluetooth-adapters";
--  version = "2.3.0";
-+  version = "2.4.0";
+   pname = "dbus-fast";
+-  version = "5.0.17";
++  version = "5.0.22";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "Bluetooth-Devices";
-     repo = "bluetooth-adapters";
+     repo = "dbus-fast";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-r/qDwlIVa7VBkhepmuFqwtlJ7WYUTiYRKikhURTgLH8=";
-+    hash = "sha256-d1vHb1WvsumlvilwuV6yfTwMXViLqeosSSM3LijIGYY=";
+-    hash = "sha256-wZ4ufGua56weOuaOkyjBIzDex/gjmLeAczYzeLQRFwo=";
++    hash = "sha256-tYgsaXOo1zYjWebcWZyGIIbYHCJApwhRnuYcHOP+ZUs=";
    };
  
-   outputs = [
+   postPatch = ''
