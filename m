@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: 0-unstable-2026-01-29 -> 0-unstable-2026-06-16
-Date: Mon, 29 Jun 2026 22:32:06 +0000
-Message-ID: <532574.merged.1782772326@nixpkgs.nixlore.dev>
-In-Reply-To: <532574@nixpkgs.nixlore.dev>
-References: <532574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.3.10 -> 0.4.1
+Date: Mon, 29 Jun 2026 22:57:32 +0000
+Message-ID: <532786.r4595971324@nixpkgs.nixlore.dev>
+In-Reply-To: <532786@nixpkgs.nixlore.dev>
+References: <532786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532786#pullrequestreview-4595971324
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as addd73f677d9beeea13b595e9af89651db232a16.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
