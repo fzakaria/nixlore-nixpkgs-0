@@ -1,19 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Mon, 29 Jun 2026 23:47:41 +0000
-Message-ID: <534657.r4596205836@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.torch: fix inductor on darwin
+Date: Mon, 29 Jun 2026 23:50:25 +0000
+Message-ID: <535046.c4838588235@nixpkgs.nixlore.dev>
+In-Reply-To: <535046@nixpkgs.nixlore.dev>
+References: <535046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#pullrequestreview-4596205836
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535046#issuecomment-4838588235
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+* `nltk` has a failing test: `test_chartparser_app_uses_pickle_load_not_pickle_load_standard`
+* `gradio` needs a relaxed dependency on `starlette`
+* `torchmd-net` has additional failures for `test_dummy_train` (I would just disable the test)
 
-This is completely fine.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+These block a large number of packages on Darwin.
