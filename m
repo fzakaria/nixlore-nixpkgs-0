@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fresh-editor: 0.3.10 -> 0.4.1
-Date: Mon, 29 Jun 2026 06:18:25 +0000
-Message-ID: <532786.c4829559464@nixpkgs.nixlore.dev>
-In-Reply-To: <532786@nixpkgs.nixlore.dev>
-References: <532786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiscamera: migrate to pcre2
+Date: Mon, 29 Jun 2026 06:28:04 +0000
+Message-ID: <532594.rc3489703572@nixpkgs.nixlore.dev>
+In-Reply-To: <532594.patch.243cc645a24a@nixpkgs.nixlore.dev>
+References: <532594@nixpkgs.nixlore.dev> <532594.patch.243cc645a24a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532786#issuecomment-4829559464
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532594#discussion_r3489703572
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ti/tiscamera/package.nix b/pkgs/by-name/ti/tiscamera/package.nix
+> @@ -14,7 +14,7 @@
+>    libuuid,
+>    libzip,
+>    orc,
+> -  pcre,
+> +  pcre2,
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3134
+```suggestion
+```
