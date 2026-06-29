@@ -1,19 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] attest: init at 0.5.4
-Date: Mon, 29 Jun 2026 04:59:31 +0000
-Message-ID: <514299.r4589015640@nixpkgs.nixlore.dev>
-In-Reply-To: <514299@nixpkgs.nixlore.dev>
-References: <514299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop-bin: init at 3.6.2
+Date: Mon, 29 Jun 2026 15:45:35 +0000
+Message-ID: <514489.c4834390299@nixpkgs.nixlore.dev>
+In-Reply-To: <514489@nixpkgs.nixlore.dev>
+References: <514489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514299#pullrequestreview-4589015640
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514489#issuecomment-4834390299
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Untested but diff LGTM
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Note to self: bump it
