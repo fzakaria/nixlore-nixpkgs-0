@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] music-assistant: 2.8.7 -> 2.9.4
-Date: Mon, 29 Jun 2026 15:56:39 +0000
-Message-ID: <536704.c4834486512@nixpkgs.nixlore.dev>
-In-Reply-To: <536704@nixpkgs.nixlore.dev>
-References: <536704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trayscale: add macOS application bundle
+Date: Mon, 29 Jun 2026 15:58:22 +0000
+Message-ID: <536595.rc3493031916@nixpkgs.nixlore.dev>
+In-Reply-To: <536595.patch.e4f64d8fb514@nixpkgs.nixlore.dev>
+References: <536595@nixpkgs.nixlore.dev> <536595.patch.e4f64d8fb514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704#issuecomment-4834486512
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536595#discussion_r3493031916
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on https://github.com/NixOS/nixpkgs/pull/523179#pullrequestreview-4593151065 I am going to merge this. I only resolved the merge conflict in pkgs/top-level/python-aliases.nix, otherwise the PR is the same.
+> diff --git a/pkgs/by-name/tr/trayscale/package.nix b/pkgs/by-name/tr/trayscale/package.nix
+> @@ -47,6 +50,13 @@ buildGoModule (finalAttrs: {
+>    postInstall = ''
+>      sh ./dist.sh install $out
+>      glib-compile-schemas $out/share/glib-2.0/schemas
+> +  ''
+> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+
+Try to use `desktopToDarwinBundle` instead.
