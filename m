@@ -1,19 +1,17 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Mon, 29 Jun 2026 21:35:01 +0000
-Message-ID: <534657.c4837274965@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stremio-linux-shell: 1.0.0-beta.13 -> 1.0.2
+Date: Mon, 29 Jun 2026 21:36:58 +0000
+Message-ID: <534711.c4837288876@nixpkgs.nixlore.dev>
+In-Reply-To: <534711@nixpkgs.nixlore.dev>
+References: <534711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4837274965
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534711#issuecomment-4837288876
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs review is always scrutinized into oblivion, whether it's written by human hands or not.
+> Is this ok to backport? 
 
-This used to be the case but is no longer true. Sometimes the original PR (authored by a person? An LLM? Who can prove it.) and a single bot that ran nixpgs-review is all it takes to get merged.
-
-I'm opposed to this change. If you need this level of hand holding to run your agent, you probably aren't using it in a way we'd want to encourage anyway. Giving a robot a template to fill out to game the system that was supposed to verify that a human was in the loop is counterproductive.
+For leaf packages i generally defer to the maintainer on this question. If you think backporting this is beneficial to users on stable, then go ahead. This is an interactive user application as opposed to som some scripted/unattended CI/CLI tool, so the threshold for change in behavior is a lot more lenient
