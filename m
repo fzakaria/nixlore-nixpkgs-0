@@ -1,59 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.blinkpy: 0.25.6 -> 0.25.7
-Date: Mon, 29 Jun 2026 15:40:27 +0000
-Message-ID: <536707.patch.126a01503e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.blinkpy: use finalAttrs
+Date: Mon, 29 Jun 2026 15:40:28 +0000
+Message-ID: <536707.patch.0e47ab4a2432@nixpkgs.nixlore.dev>
 In-Reply-To: <536707@nixpkgs.nixlore.dev>
 References: <536707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536707/commits/126a01503e35b1d7ed779a8d49ea5a47524c836b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536707/commits/0e47ab4a243224ec0591e867cf46b8b250a9a1e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fronzbot/blinkpy/compare/v0.25.6...v0.25.7
-
-Changelog: https://github.com/fronzbot/blinkpy/releases/tag/v0.25.7
 ---
- pkgs/development/python-modules/blinkpy/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/blinkpy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 0f9a6383ac50..84823bd41ee5 100644
+index 84823bd41ee5..428053437f7d 100644
 --- a/pkgs/development/python-modules/blinkpy/default.nix
 +++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -15,24 +15,29 @@
+@@ -13,7 +13,7 @@
+   sortedcontainers,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "blinkpy";
--  version = "0.25.6";
-+  version = "0.25.7";
+   version = "0.25.7";
    pyproject = true;
- 
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "fronzbot";
      repo = "blinkpy";
-     tag = "v${version}";
--    hash = "sha256-OAa5sYuFGsxiS5r+v69dnXCQs7rmAFAHbmNXm3S6cgY=";
-+    hash = "sha256-/GaSnovF6IwIKdbQ4bTqXI/lZERa2DhbLalOO+ZYXEY=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-/GaSnovF6IwIKdbQ4bTqXI/lZERa2DhbLalOO+ZYXEY=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "wheel>=0.40,<0.47" wheel \
--      --replace-fail "setuptools>=68,<81" setuptools
-+      --replace-fail "wheel>=0.40,<0.48" wheel \
-+      --replace-fail "setuptools>=68,<83" setuptools
-   '';
- 
-   build-system = [ setuptools ];
- 
-+  pythonRelaxDeps = [
-+    "aiohttp"
-+    "requests"
-+  ];
-+
-   dependencies = [
-     aiofiles
-     aiohttp
+@@ -65,8 +65,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for the Blink Camera system";
+     homepage = "https://github.com/fronzbot/blinkpy";
+-    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/${src.tag}";
++    changelog = "https://github.com/fronzbot/blinkpy/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };
+-}
++})
