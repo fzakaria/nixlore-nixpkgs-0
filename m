@@ -1,90 +1,117 @@
 From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.strings: init toShellVar'
-Date: Mon, 29 Jun 2026 14:03:24 +0000
-Message-ID: <536670.patch.ac886339ba76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.strings: init toShellVars'
+Date: Mon, 29 Jun 2026 14:03:25 +0000
+Message-ID: <536670.patch.16bc8c5f82e1@nixpkgs.nixlore.dev>
 In-Reply-To: <536670@nixpkgs.nixlore.dev>
 References: <536670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536670/commits/ac886339ba767d8792cf70783adde25b9f27c214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536670/commits/16bc8c5f82e10bfb1db2beb083ec3d346c82b6e7
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main motivation behind this change is to prepare for a future
-commit. That future commit will add a toShellVars' function. The
-toShellVars' function will be similar to the toShellVars function, but
-it will repeatedly call toShellVar' instead of toShellVar.
+I’m currently working on contributing to the Linux man-pages project
+[1]. In order to build some of the targets from that project’s make
+file, you need to run a #!/usr/bin/perl script. I’m currently working on
+a FHS environment that will allow me to (at least attempt to) build all
+of the targets from the Linux man-pages project’s make file.
 
-At the moment, the only shell variable attributes that toShellVar'
-supports are the export and readonly attributes. I chose those two
-attributes for two reasons:
+While working on creating an FHS environment that allows me to do that,
+I wrote some code that looks like this [2]:
 
-1. As far as I know, those are the only two attributes that a
-   POSIX-compliant shell is guaranteed to support. POSIX-compliant
-   shells may support other attributes, but support is not guaranteed by
-   the POSIX standard.
+> pkgsForTargetPkgs.resholve.writeScriptBin "set-env-vars-then-run-bash"
+>   {
+>     interpreter = pkgsForTargetPkgs.lib.meta.getExe pkgsForTargetPkgs.bash;
+>     inputs = [ pkgsForTargetPkgs.bash ];
+>   }
+>   ''
+>     set -o errexit -o nounset -o pipefail
+>
+>     ${pkgsForTargetPkgs.lib.strings.toShellVars {
+>       TINOS_PFB = "${pkgsForTargetPkgs.texlivePackages.tinos}/fonts/type1/google/tinos/Tinos.pfb";
+>       TINOSR_TTF = "${pkgsForTargetPkgs.texlivePackages.tinos}/fonts/truetype/google/tinos/Tinos-Regular.ttf";
+>       PDF_TEXT_ENC = "${pkgsForTargetPkgs.groff}/share/groff/current/font/devpdf/enc/text.enc";
+>       PDF_TEXT_MAP = "${pkgsForTargetPkgs.groff}/share/groff/current/font/devpdf/map/text.map";
+>     }}
+>     # TODO: Make sure that this matches the above list of names.
+>     export TINOS_PFB TINOSR_TTF PDF_TEXT_ENC PDF_TEXT_MAP
+>
+>     exec bash
+>   ''
 
-2. On multiple different occasions, I have personally run into
-   situations where I want to turn a value in the Nix expression
-   language into an exported or read-only shell variable. I don’t think
-   that I have ever run into a situation where I’ve wanted to turn a Nix
-   value into, say, a local shell variable.
+The problem with that chunk of code is that I have to manually write all
+of the variable names twice: once for the toShellVars call and once for
+the export command. Writing all of the variable names twice feels like
+busy work and is likely to result in mistakes.
+
+This is not the first situation where I’ve wanted to call toShellVars
+and then do something with all of the results. I sometimes find myself
+writing a Bash script and thinking “you know, if I wasn’t using
+toShellVars, then I would make all of these variables readonly, but
+there’s no easy way of doing that with toShellVars so I guess that I
+won’t.” Additionally, there have been a few other times where I have
+wanted to use toShellVars to create a bunch of exported variables.
+
+The new toShellVars' function is designed to be a great fit for all of
+those scenarios that I just described. Instead of having to call
+toShellVars and write all of the variable names twice, you can now call
+toShellVars' and simply write “export = true;” or “readonly = true;”.
+
+[1]: <https://www.kernel.org/doc/man-pages/>
+[2]: <https://codeberg.org/JasonYundt/flake-for-working-on-man-pages/commit/10b6f0af3507013e4e4fb6efee633ab0c205bcb8>
 ---
  lib/default.nix    |   1 +
- lib/strings.nix    |  66 +++++++++++++++++++++++
- lib/tests/misc.nix | 130 +++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 197 insertions(+)
+ lib/strings.nix    |  80 +++++++++++++++++++++++++++++++++++
+ lib/tests/misc.nix | 102 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 183 insertions(+)
 
 diff --git a/lib/default.nix b/lib/default.nix
-index 56baba8708c5..ef32dc66e40d 100644
+index ef32dc66e40d..fb7cb231de99 100644
 --- a/lib/default.nix
 +++ b/lib/default.nix
-@@ -361,6 +361,7 @@ let
-         isStringLike
-         isValidPosixName
+@@ -363,6 +363,7 @@ let
          toShellVar
-+        toShellVar'
+         toShellVar'
          toShellVars
++        toShellVars'
          trim
          trimWith
+         escapeRegex
 diff --git a/lib/strings.nix b/lib/strings.nix
-index ccd8457289b5..24c0cd836d2b 100644
+index 24c0cd836d2b..07d8837ce1c8 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -1343,6 +1343,72 @@ rec {
-       else
-         "${name}=${escapeShellArg value}";
+@@ -1444,6 +1444,86 @@ rec {
+   */
+   toShellVars = vars: concatStringsSep "\n" (lib.mapAttrsToList toShellVar vars);
  
 +  /**
-+    Translate a Nix value into a shell variable declaration, with proper escaping.
++    Translate an attribute set `vars` into corresponding shell variable
++    declarations using `toShellVar'`.
 +
-+    This function is the same as `toShellVar`, but it takes an attribute set as
-+    its argument and has additional options.
++    This function is similar to `lib.strings.toShellVars` but it has additional
++    options.
 +
 +    # Inputs
 +
-+    `name` (String)
++    `vars` (Attribute set where each value is a string, a list of strings or an attribute set where every value is a string)
 +
-+    : The name of the resulting shell variable.
-+
-+    `value` (String, list of strings or attribute set where every value is a string)
-+
-+    : The value of the resulting shell variable. See the description for
-+    `lib.strings.toShellVar` for more information about the different types of
-+    values that can be used.
++    : The names and values of the resulting shell variables. See the
++    description for `lib.strings.toShellVar` for more information about the
++    different types of values that can be used.
 +
 +    `export` (Boolean; _optional_)
 +
-+    : If `true`, then the generated shell variable will be exported using [the
-+    POSIX {command}`export` command](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23).
++    : If `true`, then all of the generated shell variables will be exported using
++    [the POSIX {command}`export` command](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_23).
 +
 +      _Default:_ `false`
 +
 +    `readonly` (Boolean; _optional_)
 +
-+    : If `true`, then the generated shell variable will be made read-only using
++    : If `true`, then all of the generated shell variables will be made read-only using
 +    [the POSIX {command}`readonly` command](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html#tag_19_24).
 +
 +      _Default:_ `false`
@@ -92,185 +119,174 @@ index ccd8457289b5..24c0cd836d2b 100644
 +    # Type
 +
 +    ```
-+    toShellVar' :: AttrSet -> String
++    toShellVars' :: AttrSet -> String
 +    ```
 +
 +    # Examples
 +    :::{.example}
-+    ## `lib.strings.toShellVar'` usage example
++    ## `lib.strings.toShellVars'` usage example
 +
 +    ```nix
 +    ''
-+      ${toShellVar' {
-+        name = "DOOMWADDIR";
-+        value = "${pkgs.freedoom}/share/games/doom";
++      # Set a bunch of variables that will get used by the Linux man-pages
++      # project’s make file.
++      ${toShellVars' {
++        vars = {
++          TINOS_PFB = "${pkgs.texlivePackages.tinos}/fonts/type1/google/tinos/Tinos.pfb";
++          TINOSR_TTF = "${pkgs.texlivePackages.tinos}/fonts/truetype/google/tinos/Tinos-Regular.ttf";
++          PDF_TEXT_ENC = "${pkgs.groff}/share/groff/current/font/devpdf/enc/text.enc";
++          PDF_TEXT_MAP = "${pkgs.groff}/share/groff/current/font/devpdf/map/text.map";
++        };
++        # Export the variables so that they can be seen by commands that the
++        # user runs.
 +        export = true;
 +      }}
-+      crispy-doom -iwad freedoom2.wad
++      # Drop the user into an interactive shell so that they can start
++      # contributing to the Linux man-pages project.
++      bash
 +    ''
 +    ```
 +
 +    :::
 +  */
-+  toShellVar' =
++  toShellVars' =
 +    {
-+      name,
-+      value,
++      vars,
 +      export ? false,
 +      readonly ? false,
 +    }:
-+    (toShellVar name value)
-+    + (optionalString export "\nexport ${escapeShellArg name}")
-+    + (optionalString readonly "\nreadonly ${escapeShellArg name}");
++    concatMapAttrsStringSep "\n" (
++      name: value:
++      lib.toShellVar' {
++        inherit
++          name
++          value
++          export
++          readonly
++          ;
++      }
++    ) vars;
 +
    /**
-     Translate an attribute set `vars` into corresponding shell variable declarations
-     using `toShellVar`.
+     Turn a string `s` into a Nix expression representing that string
+ 
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index cfbf0d93b2e4..6108149ffd0b 100644
+index 6108149ffd0b..d981862f2d3a 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -115,6 +115,7 @@ let
-     fromHexString
-     toInt
+@@ -117,6 +117,7 @@ let
      toIntBase10
-+    toShellVar'
+     toShellVar'
      toShellVars
++    toShellVars'
      types
      uniqueStrings
-@@ -1032,6 +1033,135 @@ runTests {
-     expected = "&quot;test&quot; &apos;test&apos; &lt; &amp; &gt;";
+     updateManyAttrsByPath
+@@ -1197,6 +1198,107 @@ runTests {
+     '';
    };
  
-+  testToShellVar' = {
++  testToShellVars' = {
 +    expr = ''
-+      ${toShellVar' {
-+        name = "string";
-+        value = "Example value";
-+      }}
-+      ${toShellVar' {
-+        name = "list";
-+        value = [
-+          "List item 1"
-+          "List item 2"
-+          "List item 3"
-+        ];
-+      }}
-+      ${toShellVar' {
-+        name = "attrs";
-+        value = {
-+          "First attr" = "First value";
-+          "Second attr" = "Second value";
-+          "Third attr" = "Third value";
++      ${toShellVars' {
++        vars = {
++          string = "Example value";
++          list = [
++            "List item 1"
++            "List item 2"
++            "List item 3"
++          ];
++          attrs = {
++            "First attr" = "First value";
++            "Second attr" = "Second value";
++            "Third attr" = "Third value";
++          };
 +        };
 +      }}
 +
-+      ${toShellVar' {
-+        name = "exportedString";
-+        value = "Example exported value";
-+        export = true;
-+      }}
-+      ${toShellVar' {
-+        name = "exportedList";
-+        value = [
-+          "Exported list item 1"
-+          "Exported list item 2"
-+          "Exported list item 3"
-+        ];
-+        export = true;
-+      }}
-+      ${toShellVar' {
-+        name = "exportedAttrs";
-+        value = {
-+          "First exported attr" = "First exported value";
-+          "Second exported attr" = "Second exported value";
-+          "Third exported attr" = "Third exported value";
++      ${toShellVars' {
++        vars = {
++          exportedString = "Example exported value";
++          exportedList = [
++            "Exported list item 1"
++            "Exported list item 2"
++            "Exported list item 3"
++          ];
++          exportedAttrs = {
++            "First exported attr" = "First exported value";
++            "Second exported attr" = "Second exported value";
++            "Third exported attr" = "Third exported value";
++          };
 +        };
 +        export = true;
 +      }}
 +
-+      ${toShellVar' {
-+        name = "readonlyString";
-+        value = "Example read-only value";
-+        readonly = true;
-+      }}
-+      ${toShellVar' {
-+        name = "readonlyList";
-+        value = [
-+          "Read-only list item 1"
-+          "Read-only list item 2"
-+          "Read-only list item 3"
-+        ];
-+        readonly = true;
-+      }}
-+      ${toShellVar' {
-+        name = "readonlyAttrs";
-+        value = {
-+          "First read-only attr" = "First read-only value";
-+          "Second read-only attr" = "Second read-only value";
-+          "Third read-only attr" = "Third read-only value";
++      ${toShellVars' {
++        vars = {
++          readonlyString = "Example read-only value";
++          readonlyList = [
++            "Exported read-only list item 1"
++            "Exported read-only list item 2"
++            "Exported read-only list item 3"
++          ];
++          readonlyAttrs = {
++            "First read-only attr" = "First read-only value";
++            "Second read-only attr" = "Second read-only value";
++            "Third read-only attr" = "Third read-only value";
++          };
 +        };
 +        readonly = true;
 +      }}
 +
-+      ${toShellVar' {
-+        name = "exportedReadonlyString";
-+        value = "Example exported read-only value";
-+        export = true;
-+        readonly = true;
-+      }}
-+      ${toShellVar' {
-+        name = "exportedReadonlyList";
-+        value = [
-+          "Exported read-only list item 1"
-+          "Exported read-only list item 2"
-+          "Exported read-only list item 3"
-+        ];
-+        export = true;
-+        readonly = true;
-+      }}
-+      ${toShellVar' {
-+        name = "exportedReadonlyAttrs";
-+        value = {
-+          "First exported read-only attr" = "First exported read-only value";
-+          "Second exported read-only attr" = "Second exported read-only value";
-+          "Third exported read-only attr" = "Third exported read-only value";
++      ${toShellVars' {
++        vars = {
++          exportedReadonlyString = "Example exported read-only value";
++          exportedReadonlyList = [
++            "Read-only list item 1"
++            "Read-only list item 2"
++            "Read-only list item 3"
++          ];
++          exportedReadonlyAttrs = {
++            "First exported read-only attr" = "First exported read-only value";
++            "Second exported read-only attr" = "Second exported read-only value";
++            "Third exported read-only attr" = "Third exported read-only value";
++          };
 +        };
 +        export = true;
 +        readonly = true;
 +      }}
 +    '';
 +    expected = ''
-+      string='Example value'
-+      declare -a list=('List item 1' 'List item 2' 'List item 3')
 +      declare -A attrs=(['First attr']='First value' ['Second attr']='Second value' ['Third attr']='Third value')
++      declare -a list=('List item 1' 'List item 2' 'List item 3')
++      string='Example value'
 +
-+      exportedString='Example exported value'
-+      export exportedString
-+      declare -a exportedList=('Exported list item 1' 'Exported list item 2' 'Exported list item 3')
-+      export exportedList
 +      declare -A exportedAttrs=(['First exported attr']='First exported value' ['Second exported attr']='Second exported value' ['Third exported attr']='Third exported value')
 +      export exportedAttrs
++      declare -a exportedList=('Exported list item 1' 'Exported list item 2' 'Exported list item 3')
++      export exportedList
++      exportedString='Example exported value'
++      export exportedString
 +
-+      readonlyString='Example read-only value'
-+      readonly readonlyString
-+      declare -a readonlyList=('Read-only list item 1' 'Read-only list item 2' 'Read-only list item 3')
-+      readonly readonlyList
 +      declare -A readonlyAttrs=(['First read-only attr']='First read-only value' ['Second read-only attr']='Second read-only value' ['Third read-only attr']='Third read-only value')
 +      readonly readonlyAttrs
++      declare -a readonlyList=('Exported read-only list item 1' 'Exported read-only list item 2' 'Exported read-only list item 3')
++      readonly readonlyList
++      readonlyString='Example read-only value'
++      readonly readonlyString
 +
-+      exportedReadonlyString='Example exported read-only value'
-+      export exportedReadonlyString
-+      readonly exportedReadonlyString
-+      declare -a exportedReadonlyList=('Exported read-only list item 1' 'Exported read-only list item 2' 'Exported read-only list item 3')
-+      export exportedReadonlyList
-+      readonly exportedReadonlyList
 +      declare -A exportedReadonlyAttrs=(['First exported read-only attr']='First exported read-only value' ['Second exported read-only attr']='Second exported read-only value' ['Third exported read-only attr']='Third exported read-only value')
 +      export exportedReadonlyAttrs
 +      readonly exportedReadonlyAttrs
++      declare -a exportedReadonlyList=('Read-only list item 1' 'Read-only list item 2' 'Read-only list item 3')
++      export exportedReadonlyList
++      readonly exportedReadonlyList
++      exportedReadonlyString='Example exported read-only value'
++      export exportedReadonlyString
++      readonly exportedReadonlyString
 +    '';
 +  };
 +
-   testToShellVars = {
-     expr = ''
-       ${toShellVars {
+   testHasInfixFalse = {
+     expr = hasInfix "c" "abde";
+     expected = false;
