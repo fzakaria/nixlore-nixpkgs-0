@@ -1,33 +1,30 @@
-From: "tempergate" <tempergate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] far2l: Enable plugins
-Date: Mon, 29 Jun 2026 00:00:22 +0000
-Message-ID: <536419.rc3488749481@nixpkgs.nixlore.dev>
-In-Reply-To: <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
-References: <536419@nixpkgs.nixlore.dev> <536419.patch.ba75a043c26d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.4.5 -> 4.5.0
+Date: Mon, 29 Jun 2026 00:02:31 +0000
+Message-ID: <536339.c4827819946@nixpkgs.nixlore.dev>
+In-Reply-To: <536339@nixpkgs.nixlore.dev>
+References: <536339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536419#discussion_r3488749481
-X-GitHub-Login: tempergate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536339#issuecomment-4827819946
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/far2l/package.nix b/pkgs/by-name/fa/far2l/package.nix
-> @@ -53,57 +87,104 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (lib.cmakeBool "ADB" withADB)
->      (lib.cmakeBool "PYTHON" withPython)
-> +    (lib.cmakeBool "ARCLITE" withArclite)
-> +
-> +    # Backend setup
-> +    (lib.cmakeBool "USESDL" withSDL)
-> +    (lib.cmakeBool "TTYX" withTTYX)
-> +    (lib.cmakeBool "USEWX" withGUI)
+@Zebradil wants to merge this PR.
 
-Libraries switches to use system package instead of internal . Shouldn't interrupt build with MTP disabled  
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Zebradil is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Zebradil is a maintainer of all touched packages on the master branch.
 
-```
-# Libraries setup
-(lib.cmakeBool "MTP_SYSTEM_LIBUSB" true)
-(lib.cmakeBool "MTP_SYSTEM_LIBMTP" true)
-```
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
