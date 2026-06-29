@@ -1,15 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kellnr6: init at 6.0.3
-Date: Mon, 29 Jun 2026 13:38:34 +0000
-Message-ID: <494291.c4833218402@nixpkgs.nixlore.dev>
-In-Reply-To: <494291@nixpkgs.nixlore.dev>
-References: <494291@nixpkgs.nixlore.dev>
+Subject: Re: Security review team
+Date: Mon, 29 Jun 2026 13:41:22 +0000
+Message-ID: <494349.c4833242562@nixpkgs.nixlore.dev>
+In-Reply-To: <494349@nixpkgs.nixlore.dev>
+References: <494349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494291#issuecomment-4833218402
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494349#issuecomment-4833242562
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Br1ght0ne, next time consider giving the author some time to respond and update the PR themselves before closing. Especially for first time contributors, we want to give them a good experience :)
+Will be leaving the team now, as my employment at Tweag is ending in 2 days, and I won't be able to guarantee timely review times after that.
+
+I've finished reviewing the PRs assigned to me, can you offboard me from the team @balsoft? :)
