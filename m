@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.emborg: 1.42 -> 1.43
-Date: Mon, 29 Jun 2026 12:46:07 +0000
-Message-ID: <536642.patch.ccdc34c653fa@nixpkgs.nixlore.dev>
-In-Reply-To: <536642@nixpkgs.nixlore.dev>
-References: <536642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-warp-time: 0.8.5 -> 1.0.0
+Date: Mon, 29 Jun 2026 12:46:51 +0000
+Message-ID: <536643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536642/commits/ccdc34c653fa460520c31cfa0c00cfca9faba6f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536643
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/emborg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Rather trivial upstream release, mostly just abandons the zerover never-never land.
 
-diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
-index 223613f55988..5ed8fe4e521f 100644
---- a/pkgs/development/python-modules/emborg/default.nix
-+++ b/pkgs/development/python-modules/emborg/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "emborg";
--  version = "1.42";
-+  version = "1.43";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "KenKundert";
-     repo = "emborg";
-     tag = "v${version}";
--    hash = "sha256-/xinm/Jz4JVmm0jioLAhkbBueZCM0ehgt4gsgE7hX6I=";
-+    hash = "sha256-b/nzAkWFOGPqr/cMX38WIQaOz7n+9d6gtMIgtFAd+yY=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+https://github.com/alerque/git-warp-time/releases/tag/v1.0.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [-] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [-] Module addition: when adding a new NixOS module.
+  - [-] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536643
+base-commit: 83ae2457b95ecb0168adc7564bc8bf3f2276188d
