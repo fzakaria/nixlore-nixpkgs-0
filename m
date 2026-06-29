@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "garnicag" <garnicag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nltk: skip failing test on darwin
-Date: Mon, 29 Jun 2026 19:56:19 +0000
-Message-ID: <536713.c4836499707@nixpkgs.nixlore.dev>
-In-Reply-To: <536713@nixpkgs.nixlore.dev>
-References: <536713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] helium: init at 0.13.6.1
+Date: Mon, 29 Jun 2026 19:57:08 +0000
+Message-ID: <536771.c4836505242@nixpkgs.nixlore.dev>
+In-Reply-To: <536771@nixpkgs.nixlore.dev>
+References: <536771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536713#issuecomment-4836499707
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536771#issuecomment-4836505242
+X-GitHub-Login: garnicag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536777
+> Hello and welcome. I just want to point out that there is already a PR for bringing helium (the from-source build) into nixpkgs (#498572).
+
+This PR is taking so much time to be approved, I want to do another attempt with a different approach from the official AppImage dist package
