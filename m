@@ -1,15 +1,15 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "eccgecko" <eccgecko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
-Date: Mon, 29 Jun 2026 15:57:00 +0000
-Message-ID: <535285.c4834489656@nixpkgs.nixlore.dev>
-In-Reply-To: <535285@nixpkgs.nixlore.dev>
-References: <535285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Mon, 29 Jun 2026 15:59:22 +0000
+Message-ID: <535319.c4834509991@nixpkgs.nixlore.dev>
+In-Reply-To: <535319@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#issuecomment-4834489656
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-4834509991
+X-GitHub-Login: eccgecko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further digging, it appears that the affected boards are all LibreTiny boards. If I understand correctly, ESPHome fetches the LibreTiny framework directly from GitHub (via platformio) at runtime, which would obviously fail in the sandbox. This theory sounds quite likely, but it doesn't explain why the test failures appeared only now and not earlier and on other platforms.
+Potentially you could also use lowercase d on just `data_dir` and `hub_dir` while keeping `value.D` for declaratively-regenerated config directories under config_dir (whose every entry is a tmpfiles `f`/`L+`/`C+` rule, so removing + recreating them is safe and intentional)?
