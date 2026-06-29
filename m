@@ -1,12 +1,12 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix{d,f,t}: migrate to by-name
-Date: Mon, 29 Jun 2026 21:44:30 +0000
-Message-ID: <534012.rc3494878681@nixpkgs.nixlore.dev>
-In-Reply-To: <534012.rc3494874998@nixpkgs.nixlore.dev>
-References: <534012@nixpkgs.nixlore.dev> <534012.rc3494874998@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 21:44:52 +0000
+Message-ID: <534012.rc3494880394@nixpkgs.nixlore.dev>
+In-Reply-To: <534012.patch.0a536cc4bc24@nixpkgs.nixlore.dev>
+References: <534012@nixpkgs.nixlore.dev> <534012.patch.0a536cc4bc24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534012#discussion_r3494878681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534012#discussion_r3494880394
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ni/nixd/package.nix b/pkgs/by-name/ni/nixd/package.nix
 > @@ -0,0 +1,83 @@
 > [...]
-> +    repo = "nixd";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-S/E16Yf3Qh098qXxl0pimSy/5gkkd1n/Os6B9REWleg=";
-> +  };
+> +    nixf
+> +    nixt
+> +    llvmPackages.llvm
+> +    gtest
+> +    boost
+> +  ];
 > +
-> +  sourceRoot = "${finalAttrs.src.name}/nixd";
-> +
-> +  strictDeps = true;
+> +  mesonBuildType = "release";
 
-Same for other packages
+This isn't the default?
