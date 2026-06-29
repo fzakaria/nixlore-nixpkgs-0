@@ -1,15 +1,15 @@
-From: "David-Moody" <David-Moody@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextflow: 25.10.2 -> 26.04.4
-Date: Mon, 29 Jun 2026 13:30:33 +0000
-Message-ID: <535746.c4833148235@nixpkgs.nixlore.dev>
-In-Reply-To: <535746@nixpkgs.nixlore.dev>
-References: <535746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfpm: 2.46.3 -> 2.47.0
+Date: Mon, 29 Jun 2026 13:39:16 +0000
+Message-ID: <535677.merged.1782740356@nixpkgs.nixlore.dev>
+In-Reply-To: <535677@nixpkgs.nixlore.dev>
+References: <535677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746#issuecomment-4833148235
-X-GitHub-Login: David-Moody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535677
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a couple custom workflows at hand. These were for molecular dynamics using GROMACS installed in a Docker container. I ran these to verify 1) they ran without error, 2) gave same output as expected from being run on a non-NixOS system and 3) these actually used the GPUs.
+Merged into master as fa1386879a0a4c0190e88ce0e37956b49abacd5d.
