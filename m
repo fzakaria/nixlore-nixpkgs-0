@@ -1,31 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Mon, 29 Jun 2026 16:54:59 +0000
-Message-ID: <536489.rc3493376932@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.patch.5906cd4bb06d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctranslate2: don't set default nvcc arch flags
+Date: Mon, 29 Jun 2026 16:55:26 +0000
+Message-ID: <536525.c4835012695@nixpkgs.nixlore.dev>
+In-Reply-To: <536525@nixpkgs.nixlore.dev>
+References: <536525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3493376932
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536525#issuecomment-4835012695
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscad/wrapper.nix b/pkgs/by-name/op/openscad/wrapper.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  buildEnv,
-> +  openscad,
-> +  openscadPackages,
-> +}:
-> +
-> +f:
-> +
-> +assert lib.assertMsg (builtins.isFunction f)
+How are the desired set of CUDA capabilities passed to CMake?
 
-```suggestion
-assert lib.assertMsg (lib.isFunction f)
-```
-
-`f` only needs to be callable (behave like a function). Aside from being a Nix Language function, it can also be [an attribute set with the `__functor` attribute](https://nix.dev/manual/nix/2.34/language/syntax#attr-__functor).
+I would have expected setting CUDA_ARCH_LIST in cmakeFlagsArray (contains whitespace, cmakeFlags if structured attributes are enabled) using some of the values from cudaPackages.flags.
