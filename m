@@ -1,30 +1,27 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.fabric: use __structuredAttrs = true
-Date: Mon, 29 Jun 2026 14:43:48 +0000
-Message-ID: <536689.patch.c668b28d2173@nixpkgs.nixlore.dev>
-In-Reply-To: <536689@nixpkgs.nixlore.dev>
-References: <536689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
+Date: Mon, 29 Jun 2026 14:43:59 +0000
+Message-ID: <536604.rc3492542266@nixpkgs.nixlore.dev>
+In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536689/commits/c668b28d217334cf68ebf274f647652ff480e410
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3492542266
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fabric/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+> @@ -3,84 +3,69 @@
+> [...]
+>  
+> -      runHook postInstall
+> -    '';
+> +        runHook postInstall
+> +      '';
+>  
+> -    inherit doCheck;
+> +      doCheck = checkPhase != "";
 
-diff --git a/pkgs/development/python-modules/fabric/default.nix b/pkgs/development/python-modules/fabric/default.nix
-index b2f7013432be..33330393af63 100644
---- a/pkgs/development/python-modules/fabric/default.nix
-+++ b/pkgs/development/python-modules/fabric/default.nix
-@@ -17,6 +17,7 @@ buildPythonPackage rec {
-   pname = "fabric";
-   version = "3.2.3";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabric";
+Question: is that standard?
