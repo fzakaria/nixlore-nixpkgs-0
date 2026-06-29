@@ -1,118 +1,118 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] cheating-daddy: fix build with newer nodejs versions by bumping yauzl
-Date: Mon, 29 Jun 2026 15:11:59 +0000
-Message-ID: <536698.patch.248458fa2464@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] electron-fiddle: fix build with newer nodejs versions by bumping yauzl
+Date: Mon, 29 Jun 2026 15:12:00 +0000
+Message-ID: <536698.patch.0d8e5d0b58ac@nixpkgs.nixlore.dev>
 In-Reply-To: <536698@nixpkgs.nixlore.dev>
 References: <536698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536698/commits/248458fa246474eb10bcc2f200386f68ac5412d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536698/commits/0d8e5d0b58ac545480c59217786335dc775839ba
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c7386cb78434dc08ab4c83c662be0b484fd89f4c)
+(cherry picked from commit 6308382b893ab84c7736904420b19c00802698cc)
 ---
- .../ch/cheating-daddy/bump-yauzl.patch        | 73 +++++++++++++++++++
- pkgs/by-name/ch/cheating-daddy/package.nix    |  7 +-
- 2 files changed, 79 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
+ .../el/electron-fiddle/bump-yauzl.patch       | 61 +++++++++++++++++++
+ pkgs/by-name/el/electron-fiddle/package.nix   | 15 +++--
+ 2 files changed, 71 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
 
-diff --git a/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch b/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
+diff --git a/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch b/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
 new file mode 100644
-index 000000000000..e9f951489e86
+index 000000000000..d1bdf7b757c2
 --- /dev/null
-+++ b/pkgs/by-name/ch/cheating-daddy/bump-yauzl.patch
-@@ -0,0 +1,73 @@
-+diff --git a/package-lock.json b/package-lock.json
-+index 044aa5b..45ebc08 100644
-+--- a/package-lock.json
-++++ b/package-lock.json
-+@@ -2390,16 +2390,6 @@
-+                 "ieee754": "^1.1.13"
-+             }
-+         },
-+-        "node_modules/buffer-crc32": {
-+-            "version": "0.2.13",
-+-            "resolved": "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz",
-+-            "integrity": "sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==",
-+-            "dev": true,
-+-            "license": "MIT",
-+-            "engines": {
-+-                "node": "*"
-+-            }
-+-        },
-+         "node_modules/buffer-equal-constant-time": {
-+             "version": "1.0.1",
-+             "resolved": "https://registry.npmjs.org/buffer-equal-constant-time/-/buffer-equal-constant-time-1.0.1.tgz",
-+@@ -4372,16 +4362,6 @@
-+                 "reusify": "^1.0.4"
-+             }
-+         },
-+-        "node_modules/fd-slicer": {
-+-            "version": "1.1.0",
-+-            "resolved": "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz",
-+-            "integrity": "sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==",
-+-            "dev": true,
-+-            "license": "MIT",
-+-            "dependencies": {
-+-                "pend": "~1.2.0"
-+-            }
-+-        },
-+         "node_modules/filename-reserved-regex": {
-+             "version": "2.0.0",
-+             "resolved": "https://registry.npmjs.org/filename-reserved-regex/-/filename-reserved-regex-2.0.0.tgz",
-+@@ -8633,14 +8613,16 @@
-+             }
-+         },
-+         "node_modules/yauzl": {
-+-            "version": "2.10.0",
-+-            "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz",
-+-            "integrity": "sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==",
-++            "version": "3.4.0",
-++            "resolved": "https://registry.npmjs.org/yauzl/-/yauzl-3.4.0.tgz",
-++            "integrity": "sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==",
-+             "dev": true,
-+             "license": "MIT",
-+             "dependencies": {
-+-                "buffer-crc32": "~0.2.3",
-+-                "fd-slicer": "~1.1.0"
-++                "pend": "~1.2.0"
-++            },
-++            "engines": {
-++                "node": ">=12"
-+             }
-+         },
-+         "node_modules/yocto-queue": {
++++ b/pkgs/by-name/el/electron-fiddle/bump-yauzl.patch
+@@ -0,0 +1,61 @@
 +diff --git a/package.json b/package.json
-+index 369f312..51b8563 100644
++index 7e49e7a..ab5c306 100644
 +--- a/package.json
 ++++ b/package.json
-+@@ -42,5 +42,8 @@
-+         "@electron/fuses": "^1.8.0",
-+         "@reforged/maker-appimage": "^5.0.0",
-+         "electron": "^30.0.5"
-++    },
-++    "overrides": {
-++        "yauzl": "^3.3.1"
-+     }
-+ }
-diff --git a/pkgs/by-name/ch/cheating-daddy/package.nix b/pkgs/by-name/ch/cheating-daddy/package.nix
-index 0cbace76118f..eaebe9439954 100644
---- a/pkgs/by-name/ch/cheating-daddy/package.nix
-+++ b/pkgs/by-name/ch/cheating-daddy/package.nix
-@@ -22,7 +22,12 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-/xH3tBnZAnDr/EbewtJc0WpBirW1Obn6tka7NP0ovAc=";
++@@ -166,6 +166,7 @@
++     ]
++   },
++   "resolutions": {
+++    "yauzl": "^3.3.1",
++     "@electron-forge/maker-base": "7.8.1",
++     "@electron-forge/shared-types": "7.8.1"
++   }
++diff --git a/yarn.lock b/yarn.lock
++index a4d91bb..8ae6ff9 100644
++--- a/yarn.lock
+++++ b/yarn.lock
++@@ -3653,11 +3653,6 @@ browserslist@^4.21.10:
++     node-releases "^2.0.18"
++     update-browserslist-db "^1.1.0"
++ 
++-buffer-crc32@~0.2.3:
++-  version "0.2.13"
++-  resolved "https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz"
++-  integrity sha512-VO9Ht/+p3SN7SKWqcrgEzjGbRSJYTx+Q1pTQC0wrWqHx0vpJraQ6GtHx8tvcg1rlK1byhU5gccxgOgj7B0TDkQ==
++-
++ buffer-from@^1.0.0:
++   version "1.1.2"
++   resolved "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz"
++@@ -5746,13 +5741,6 @@ faye-websocket@^0.11.3:
++   dependencies:
++     websocket-driver ">=0.5.1"
++ 
++-fd-slicer@~1.1.0:
++-  version "1.1.0"
++-  resolved "https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz"
++-  integrity sha512-cE1qsB/VwyQozZ+q1dGxR8LBYNZeofhEdUNGSMbQD3Gw2lAzX9Zb3uIU6Ebc/Fmyjo9AWWfnn0AUCHqtevs/8g==
++-  dependencies:
++-    pend "~1.2.0"
++-
++ fdir@^6.4.4, fdir@^6.4.6:
++   version "6.4.6"
++   resolved "https://registry.yarnpkg.com/fdir/-/fdir-6.4.6.tgz#2b268c0232697063111bbf3f64810a2a741ba281"
++@@ -12352,13 +12340,12 @@ yargs@^17.0.1:
++     y18n "^5.0.5"
++     yargs-parser "^21.1.1"
++ 
++-yauzl@^2.10.0:
++-  version "2.10.0"
++-  resolved "https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz"
++-  integrity sha512-p4a9I6X6nu6IhoGmBqAcbJy1mlC4j27vEPZX9F4L4/vZT3Lyq1VkFHw/V/PUcB9Buo+DG3iHkT0x3Qya58zc3g==
+++yauzl@^2.10.0, yauzl@^3.3.1:
+++  version "3.4.0"
+++  resolved "https://registry.yarnpkg.com/yauzl/-/yauzl-3.4.0.tgz#88b2a21455f37ca7dccf2eeb33bacb4392322719"
+++  integrity sha512-jIH9yLR9wqr0wOS0TpBvo/g/2UgZH5qePVbjgRliiF0BYvOZyaBknKsF+x9Iht0O6sqgnB93rCICdOZFecJuDw==
++   dependencies:
++-    buffer-crc32 "~0.2.3"
++-    fd-slicer "~1.1.0"
+++    pend "~1.2.0"
++ 
++ yocto-queue@^0.1.0:
++   version "0.1.0"
+diff --git a/pkgs/by-name/el/electron-fiddle/package.nix b/pkgs/by-name/el/electron-fiddle/package.nix
+index 0c51aa9310ad..c716e86d7fcb 100644
+--- a/pkgs/by-name/el/electron-fiddle/package.nix
++++ b/pkgs/by-name/el/electron-fiddle/package.nix
+@@ -25,15 +25,20 @@ let
+     hash = "sha256-e9PLgkqWBNLBw7uuNpPluOQ6+aGLYQLyTzcLa+LMOzs=";
    };
  
--  npmDepsHash = "sha256-xoZ/qz7fGw858GsITkx/ag0FeeL4zcXh32qwb+OTLbg=";
 +  patches = [
++    ./dont-use-initial-releases-json.patch
++
 +    # zip extraction fails on newer nodejs versions without this fix
 +    ./bump-yauzl.patch
 +  ];
 +
-+  npmDepsHash = "sha256-p26yEuIiK7baeAxf06E+cmuzl45NS2WOmWNeFfTplQA=";
+   unwrapped = stdenvNoCC.mkDerivation {
+     pname = "${pname}-unwrapped";
+-    inherit version src;
+-
+-    patches = [ ./dont-use-initial-releases-json.patch ];
++    inherit version src patches;
  
-   nativeBuildInputs = [
-     copyDesktopItems
+     offlineCache = fetchYarnDeps {
+-      inherit src;
+-      hash = "sha256-mB8WG6tX204u6AJ8qLbWrA+pSN3oDihHqj0t3bWcuAI=";
++      inherit src patches;
++      hash = "sha256-5yUsjXQ3OHwEGFgMTUJAXAuTdAl4zkb8zxTs5OT6sw4=";
+     };
+ 
+     nativeBuildInputs = [
