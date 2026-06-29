@@ -1,51 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/github-teams.json: Automated sync
-Date: Mon, 29 Jun 2026 20:22:01 +0000
-Message-ID: <536788.patch.134af3cef3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <536788@nixpkgs.nixlore.dev>
-References: <536788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vikunja: unpin vulnerable pnpm 10.29.2
+Date: Mon, 29 Jun 2026 20:22:47 +0000
+Message-ID: <536781.c4836693480@nixpkgs.nixlore.dev>
+In-Reply-To: <536781@nixpkgs.nixlore.dev>
+References: <536781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536788/commits/134af3cef3a288e6d9849cd3aa8f26cf75cf7032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536781#issuecomment-4836693480
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/github-teams.json | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/maintainers/github-teams.json b/maintainers/github-teams.json
-index b1901f4c40ec..8668d1a02ecd 100644
---- a/maintainers/github-teams.json
-+++ b/maintainers/github-teams.json
-@@ -410,6 +410,18 @@
-     },
-     "name": "GNOME"
-   },
-+  "gnome-circle": {
-+    "description": "Maintain GNOME Circle applications.",
-+    "id": 18234720,
-+    "maintainers": {
-+      "Aleksanaa": 42209822,
-+      "Hythera": 87016780,
-+      "getchoo": 48872998,
-+      "michaelgrahamevans": 5932424
-+    },
-+    "members": {},
-+    "name": "GNOME Circle"
-+  },
-   "golang": {
-     "description": "Maintain Golang compilers",
-     "id": 4020424,
-@@ -937,8 +949,7 @@
-     "description": "Reviews changes to core packages for Nixpkgs security vulnerabilities: https://github.com/NixOS/nixpkgs/issues/494349",
-     "id": 16430758,
-     "maintainers": {
--      "balsoft": 18467667,
--      "infinisil": 20525370
-+      "balsoft": 18467667
-     },
-     "members": {
-       "andir": 638836,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536781 --additional-package vikunja.tests`
+Commit: `f9e460f5e59ebb41d9ac18e83d4b9661d3eb85b0`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- vikunja-desktop
+
+  :white_check_mark: 2 packages built:
+
+- vikunja
+- vikunja.tests.vikunja
