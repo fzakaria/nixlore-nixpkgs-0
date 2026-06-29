@@ -1,31 +1,24 @@
-From: "Vinnl" <Vinnl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Mon, 29 Jun 2026 11:23:36 +0000
-Message-ID: <536623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nezha-theme-nazhua: 0.8.0 -> 1.2.0
+Date: Mon, 29 Jun 2026 11:28:01 +0000
+Message-ID: <536624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623
-X-GitHub-Login: Vinnl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After an update, I'm currently getting the following on a `nixos-rebuild switch`:
+Bot-based backport to `release-26.05`, triggered by a label in #535927.
 
-```
-       error: Refusing to evaluate package 'pnpm-10.29.2' in /nix/store/agyg2m8bkbcr2d5p57my3bla8794arlp-source/pkgs/development/tools/pnpm/generic.nix:164 because it is marked as insecure
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-       Known issues:
-        - CVE-2026-48995
-        - CVE-2026-50014
-        - CVE-2026-50015
-        - CVE-2026-50016
-        - CVE-2026-50017
-        - CVE-2026-50573
-        - CVE-2026-55699
-```
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Apparently that comes from my having `signal-desktop` installed, which was pinned to this version of pnpm alongside a whole host of other packages in https://github.com/NixOS/nixpkgs/pull/497702.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/536623
+GitHub: https://github.com/NixOS/nixpkgs/pull/536624
+base-commit: 6aa9d233a5c4dfa8d69d5d68e522bdbb82516617
