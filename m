@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-fireworks: 1.4.2 -> 1.4.3
-Date: Mon, 29 Jun 2026 16:27:52 +0000
-Message-ID: <536539.r4593589311@nixpkgs.nixlore.dev>
-In-Reply-To: <536539@nixpkgs.nixlore.dev>
-References: <536539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] comlsldd: init at 0-unstable-2026-06-27
+Date: Mon, 29 Jun 2026 16:38:40 +0000
+Message-ID: <536218.c4834861414@nixpkgs.nixlore.dev>
+In-Reply-To: <536218@nixpkgs.nixlore.dev>
+References: <536218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536539#pullrequestreview-4593589311
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536218#issuecomment-4834861414
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Test / prepare flaked out; retrying
