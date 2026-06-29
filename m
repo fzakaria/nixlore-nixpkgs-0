@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "snifexx" <snifexx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixbit: 0.9.0 -> 0.10.0
-Date: Mon, 29 Jun 2026 13:50:43 +0000
-Message-ID: <536665.patch.ac05081525bb@nixpkgs.nixlore.dev>
-In-Reply-To: <536665@nixpkgs.nixlore.dev>
-References: <536665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] hare: modified hook: added support for tools; hare-update: init at 0.26.0.0
+Date: Mon, 29 Jun 2026 13:51:34 +0000
+Message-ID: <536666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536665/commits/ac05081525bb21a9f037fb7f0c70a919edb4f020
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536666
+X-GitHub-Login: snifexx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixbit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Added hareToolsHook, a hook for packages distributing [hare-tools] executables.
 
-diff --git a/pkgs/by-name/ni/nixbit/package.nix b/pkgs/by-name/ni/nixbit/package.nix
-index d3a8517f7c2b..b2fdf1f561c9 100644
---- a/pkgs/by-name/ni/nixbit/package.nix
-+++ b/pkgs/by-name/ni/nixbit/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nixbit";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "pbek";
-     repo = "nixbit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7SM6GvNqg7vdoYjE7bpWrIQwyBrpOaez8IQeDDGw/qA=";
-+    hash = "sha256-ft+R5+j2QXo9rYMDGMKGXbA7aBRTLnRCuDh8vFswKSI=";
-   };
- 
-   nativeBuildInputs = [
+Added hareTools.[hare-update] an [Hare] tool for aiding in refactoring hare source code from old version to newer, when breaking changes in the [harec] compiler happen.
+
+Added myself (snifexx <snifex@phnxdev.eu>) as maintainer
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+[hare-tools]: https://man.archlinux.org/man/hare-tool.1.en
+[hare-update]: https://git.sr.ht/~sircmpwn/hare-update/
+[Hare]: https://harelang.org/
+[harec]: https://git.sr.ht/~sircmpwn/harec/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536666
+base-commit: 4b066fcf71c7b22baff5913f9b806d3cc08d101b
