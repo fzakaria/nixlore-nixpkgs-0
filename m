@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] searxng: 0-unstable-2026-06-20 -> 0-unstable-2026-07-08
-Date: Mon, 29 Jun 2026 23:55:59 +0000
-Message-ID: <536842.patch.bbc1b6531a07@nixpkgs.nixlore.dev>
-In-Reply-To: <536842@nixpkgs.nixlore.dev>
-References: <536842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazysql: 0.5.4 -> 0.5.5
+Date: Mon, 29 Jun 2026 23:56:27 +0000
+Message-ID: <536840.c4838617353@nixpkgs.nixlore.dev>
+In-Reply-To: <536840@nixpkgs.nixlore.dev>
+References: <536840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536842/commits/bbc1b6531a0721d750685f165be3076941bb7c7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536840#issuecomment-4838617353
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index f46146869948..1ffdb81ee103 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -13,14 +13,14 @@ in
- python.pkgs.toPythonModule (
-   python.pkgs.buildPythonApplication rec {
-     pname = "searxng";
--    version = "0-unstable-2026-06-20";
-+    version = "0-unstable-2026-07-08";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "searxng";
-       repo = "searxng";
--      rev = "fd42d4fda142901416038f4748ca8222d2ff7822";
--      hash = "sha256-x88O+TuPi/BjZug0NAHLbD5jaVK4/NDoxhVkSvRXkA4=";
-+      rev = "1412926f5c80ffabc90719450578eb98fda9e161";
-+      hash = "sha256-w3nXXI2qVFqIsnaYgzsyjDdvQ0nQmQdVMClw2fG2Zmg=";
-     };
- 
-     nativeBuildInputs = with python.pkgs; [ pythonRelaxDepsHook ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536840`
+Commit: [`70f9698033525f1d2a210bae7c9c89bd802f8c40`](https://github.com/NixOS/nixpkgs/commit/70f9698033525f1d2a210bae7c9c89bd802f8c40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70f9698033525f1d2a210bae7c9c89bd802f8c40..pull/536840/head))
+Merge: [`1ad32d18f1ca0e1d74f1e9a2151e2afdadfb2e75`](https://github.com/NixOS/nixpkgs/commit/1ad32d18f1ca0e1d74f1e9a2151e2afdadfb2e75)
+
+Triggered by @applePrincess (17154507)
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28410249955/attempts/1
+
+Download packages from cache:
+
+- `x86_64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/jk3wph6xzfxxm5kdv2gfsmryzq1wjzbk-lazysql-0.5.5
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
+  ' \
+  /nix/store/nxbbr7d5ppw8xyil9nggdv1f31p243v0-lazysql-0.5.5
+```
+---
+### `x86_64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- lazysql
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- lazysql
