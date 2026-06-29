@@ -1,31 +1,19 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rustPlatform.cargoAuditHook: init, run by default
-Date: Mon, 01 Jun 2026 02:01:19 +0000
-Message-ID: <458881.rc3331330375@nixpkgs.nixlore.dev>
-In-Reply-To: <458881.rc3329880517@nixpkgs.nixlore.dev>
-References: <458881@nixpkgs.nixlore.dev> <458881.rc3329880517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python{2,3}Packages.pythonImportChecksHook: use a "clean" $PYTHONPATH
+Date: Mon, 29 Jun 2026 23:24:59 +0000
+Message-ID: <458558.c4838379589@nixpkgs.nixlore.dev>
+In-Reply-To: <458558@nixpkgs.nixlore.dev>
+References: <458558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458881#discussion_r3331330375
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458558#issuecomment-4838379589
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-> @@ -16,21 +18,49 @@
-> [...]
-> +    name = "cargo-audit-hook.sh";
->      substitutions = {
-> -      inherit (stdenv.targetPlatform.rust) rustcTargetSpec;
-> -      inherit (rust.envVars) setEnv;
-> -
-> +      inherit (stdenv.targetPlatform.rust.platform) arch os;
-> +      auditDatabase = rust-advisory-db;
-> +      failOnAuditFail = builtins.toString config.failRustAudit;
+prior art
 
-No, what is written is the intended solution. 
+* https://github.com/NixOS/nixpkgs/pull/257527
 
-The check is: 
-`if [[ -n "@failOnAuditFail@" ] then`
-and `-n` evaluates true then the string is non-empty, and false when empty.
+There are simply too many packages that break if the default behavior is changed to not include the check inputs. I think it makes sense to add a new e.g. `pythonImportsRuntimeCheck` that can be migrated to instead
