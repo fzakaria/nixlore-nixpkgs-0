@@ -1,15 +1,27 @@
-From: "hekazu" <hekazu@users.noreply.github.com>
+From: "PharosFox" <PharosFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archon-lite: add desktop entry
-Date: Mon, 29 Jun 2026 14:03:09 +0000
-Message-ID: <536137.r4592484479@nixpkgs.nixlore.dev>
-In-Reply-To: <536137@nixpkgs.nixlore.dev>
-References: <536137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Youtubedr: init at 2.10.6
+Date: Mon, 29 Jun 2026 14:22:25 +0000
+Message-ID: <536072.rc3492398452@nixpkgs.nixlore.dev>
+In-Reply-To: <536072.rc3488729492@nixpkgs.nixlore.dev>
+References: <536072@nixpkgs.nixlore.dev> <536072.rc3488729492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536137#pullrequestreview-4592484479
-X-GitHub-Login: hekazu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536072#discussion_r3492398452
+X-GitHub-Login: PharosFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/yo/youtubedr/package.nix b/pkgs/by-name/yo/youtubedr/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +buildGoModule (finalAttrs: {
+> +  pname = "youtubedr";
+> +  version = "2.10.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kkdai";
+> +    repo = "youtube";
+> +    rev = "08c2f7c74295b4deb2778e2af5492f0bf4143adc";
+
+Tag is now used
