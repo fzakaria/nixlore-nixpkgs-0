@@ -1,19 +1,30 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vlc: __structuredAttrs, split outputs, and a bit more
-Date: Mon, 29 Jun 2026 02:12:41 +0000
-Message-ID: <536460.r4588547954@nixpkgs.nixlore.dev>
-In-Reply-To: <536460@nixpkgs.nixlore.dev>
-References: <536460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlequalizer: 1.2.1 -> 1.2.2
+Date: Mon, 29 Jun 2026 02:14:51 +0000
+Message-ID: <536482.c4828382636@nixpkgs.nixlore.dev>
+In-Reply-To: <536482@nixpkgs.nixlore.dev>
+References: <536482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536460#pullrequestreview-4588547954
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536482#issuecomment-4828382636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@magnetophon wants to merge this PR.
 
-Well it built for me on the newest GCC so hopefully nobody hits any old pointer type warnings but only one way to find out.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: nick-linux8 <nick-linux8@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
