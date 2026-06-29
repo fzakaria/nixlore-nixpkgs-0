@@ -1,30 +1,30 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] k3s: update all packages
-Date: Mon, 29 Jun 2026 06:58:51 +0000
-Message-ID: <536549.c4829800067@nixpkgs.nixlore.dev>
-In-Reply-To: <536549@nixpkgs.nixlore.dev>
-References: <536549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: load the early-default library after early-init.el
+Date: Mon, 29 Jun 2026 06:59:02 +0000
+Message-ID: <536492.rc3489829404@nixpkgs.nixlore.dev>
+In-Reply-To: <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
+References: <536492@nixpkgs.nixlore.dev> <536492.patch.48dfaae2acc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536549#issuecomment-4829800067
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536492#discussion_r3489829404
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch b/pkgs/applications/editors/emacs/load-the-early-default-library-after-early-init.el.patch
+> @@ -0,0 +1,140 @@
+> [...]
+> + optional Emacs Lisp package that has been installed.  @xref{Packaging
+> +@@ -358,7 +365,8 @@ Do not initialize any display; just start a server.
+> +
+> + @item --no-init-file
+> + @itemx -q
+> +-Do not load either the init file, or the @file{default} library.
+> ++Do not load either the init file, or the @file{default} and
+> ++@file{early-default} library.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536549`
-Commit: `3100b619aba498c70612cb95d2f94e7a360bea0a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- k3s (k3s_1_35)
-- k3s_1_33
-- k3s_1_34
-- k3s_1_36
+```suggestion
++@file{early-default} libraries.
+```
+Matching the fact that two libraries are mentioned.
