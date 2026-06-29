@@ -1,17 +1,28 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] canboat: init at 6.2.2
-Date: Mon, 29 Jun 2026 01:48:29 +0000
-Message-ID: <535847.r4588489666@nixpkgs.nixlore.dev>
-In-Reply-To: <535847@nixpkgs.nixlore.dev>
-References: <535847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextflow: 25.10.2 -> 26.04.4
+Date: Mon, 29 Jun 2026 04:39:16 +0000
+Message-ID: <535746.c4829051742@nixpkgs.nixlore.dev>
+In-Reply-To: <535746@nixpkgs.nixlore.dev>
+References: <535746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535847#pullrequestreview-4588489666
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535746#issuecomment-4829051742
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535746`
+Commit: `90eccc1b0142991f5fba90c88463731dc129e63d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nextflow
+- nf-test
