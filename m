@@ -1,65 +1,55 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] electron_{40,41,42}: updates
-Date: Mon, 29 Jun 2026 15:40:11 +0000
-Message-ID: <536706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] electron-source.electron_40: 40.10.3 -> 40.10.5
+Date: Mon, 29 Jun 2026 15:40:12 +0000
+Message-ID: <536706.patch.adf90c573bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <536706@nixpkgs.nixlore.dev>
+References: <536706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536706/commits/adf90c573bc67e9c8904c62467fcbd52a706ea9d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Changelogs:
-https://github.com/electron/electron/releases/tag/v40.10.4
-https://github.com/electron/electron/releases/tag/v40.10.5
-
-https://github.com/electron/electron/releases/tag/v41.8.0
-https://github.com/electron/electron/releases/tag/v41.9.0
-https://github.com/electron/electron/releases/tag/v41.9.1
-
-https://github.com/electron/electron/releases/tag/v42.4.1
-https://github.com/electron/electron/releases/tag/v42.5.0
-https://github.com/electron/electron/releases/tag/v42.5.1
-
-Diffs:
-https://github.com/electron/electron/compare/refs/tags/v40.10.3...v40.10.5
-https://github.com/electron/electron/compare/refs/tags/v41.7.2...v41.9.1
-https://github.com/electron/electron/compare/refs/tags/v42.4.0...v42.5.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Changelog: https://github.com/electron/electron/releases/tag/v40.10.5
+- Diff: https://github.com/electron/electron/compare/refs/tags/v40.10.3...v40.10.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536706
-base-commit: 509dc0aacf95238f76e2931ae7bd5ba7bfe95b39
+ pkgs/development/tools/electron/info.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 1d3ef8120563..38d24090d1dd 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -56,10 +56,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-fLk+Vs7u/mZFb4mLmytRPez4Fur5e0QugmuD58fulIs=",
++                    "hash": "sha256-egb/uS76XrADbEtnzEVzym47qrNYwIOby1/3J537Vuw=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v40.10.3"
++                    "tag": "v40.10.5"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1343,7 +1343,7 @@
+             }
+         },
+         "electron_yarn_data": {
+-            "hash": "sha256-GPTl9cT6CLfwQx5u7egDiSCGG6hikRDinPuijp97dHE=",
++            "hash": "sha256-JYMafgdlxleQS+kvWs6CGo8y+yGGPBtxw1AK5jklejU=",
+             "missing_hashes": {
+                 "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
+                 "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
+@@ -1387,7 +1387,7 @@
+         },
+         "modules": "143",
+         "node": "24.15.0",
+-        "version": "40.10.3"
++        "version": "40.10.5"
+     },
+     "41": {
+         "chrome": "146.0.7680.216",
