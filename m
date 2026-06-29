@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.2 -> 3.7.3
-Date: Mon, 29 Jun 2026 16:07:10 +0000
-Message-ID: <536705.merged.1782749230@nixpkgs.nixlore.dev>
-In-Reply-To: <536705@nixpkgs.nixlore.dev>
-References: <536705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: pnpm_10_29_2 -> pnpm_10
+Date: Mon, 29 Jun 2026 16:14:12 +0000
+Message-ID: <536660.c4834655253@nixpkgs.nixlore.dev>
+In-Reply-To: <536660@nixpkgs.nixlore.dev>
+References: <536660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536705
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536660#issuecomment-4834655253
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as aadd8d088bd07aecbcd99a0135761e76ee8ac678.
+Confirmed that it builds and works on x86_64-linux
