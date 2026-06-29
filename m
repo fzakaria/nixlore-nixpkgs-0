@@ -1,29 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
-Date: Mon, 29 Jun 2026 12:12:01 +0000
-Message-ID: <536604.rc3491579759@nixpkgs.nixlore.dev>
-In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
-References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] texlyre: init at 0.9.0
+Date: Mon, 29 Jun 2026 12:13:25 +0000
+Message-ID: <536635.c4832406198@nixpkgs.nixlore.dev>
+In-Reply-To: <536635@nixpkgs.nixlore.dev>
+References: <536635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3491579759
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536635#issuecomment-4832406198
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-> @@ -4,83 +4,78 @@
-> [...]
-> -      (wrapFish {
-> -        pluginPkgs = checkPlugins;
-> -        functionDirs = checkFunctionDirs;
-> -      })
-> -    ]
-> -    ++ nativeCheckInputs;
-> +      nativeCheckInputs =
-> +        (lib.optional doCheck (wrapFish {
-
-```suggestion
-        (lib.optional finalAttrs.doCheck (wrapFish {
-```
+Started https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28371164991
