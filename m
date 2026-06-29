@@ -1,27 +1,19 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paper-mono: init at 0.300
-Date: Mon, 29 Jun 2026 01:35:50 +0000
-Message-ID: <535804.c4828237817@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 01:35:51 +0000
+Message-ID: <535804.r4588464072@nixpkgs.nixlore.dev>
 In-Reply-To: <535804@nixpkgs.nixlore.dev>
 References: <535804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535804#issuecomment-4828237817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535804#pullrequestreview-4588464072
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 535804`
-Commit: `0fd81c6cf37b8e5fd673edb6bfb5b5eb4bc5440b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- paper-mono
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
