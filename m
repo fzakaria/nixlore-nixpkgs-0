@@ -1,19 +1,17 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: 26.9.9 -> 26.10.29
-Date: Fri, 26 Jun 2026 05:33:22 +0000
-Message-ID: <491310.c4806656736@nixpkgs.nixlore.dev>
-In-Reply-To: <491310@nixpkgs.nixlore.dev>
-References: <491310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.12.2 -> 1.13.3
+Date: Mon, 29 Jun 2026 22:30:52 +0000
+Message-ID: <491499.c4837816953@nixpkgs.nixlore.dev>
+In-Reply-To: <491499@nixpkgs.nixlore.dev>
+References: <491499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491310#issuecomment-4806656736
-X-GitHub-Login: nix-julia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/491499#issuecomment-4837816953
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but what are the changes in the pre-release versions? There's no change log
+> @qjoly for a PR approved 2m back, any idea why this is taking so long to merge?
 
-You’re right—I couldn’t find the changelog.
-
-By the way, could you please review this PR: https://github.com/NixOS/nixpkgs/pull/531601?
+it could have been ZHF, or most likely it fell through the cracks... :(
