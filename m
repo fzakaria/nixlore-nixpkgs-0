@@ -1,27 +1,30 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "eccgecko" <eccgecko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Mon, 29 Jun 2026 15:17:50 +0000
-Message-ID: <535319.rc3492767335@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.rc3491141468@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.rc3491141468@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 15:43:05 +0000
+Message-ID: <535319.c4834367869@nixpkgs.nixlore.dev>
+In-Reply-To: <535319@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3492767335
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-4834367869
+X-GitHub-Login: eccgecko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -496,489 +656,315 @@ in
-> [...]
-> +        config_paths.config_dir
-> +        config_paths.data_dir
-> +        config_paths.hub_dir
-> +        config_paths.notification_dir
-> +        config_paths.plugin_dir
-> +        cfg.settings.config.crowdsec_service.acquisition_dir
-> +        "${config_paths.config_dir}/console"
-> +        "${config_paths.config_dir}/scenarios"
+Is there a regression on state permanence since switching to this new #535319 from #446307 ?
 
-hm... are those entries really necessary because they are already symlinked
+This refactor now seems to route _every_ managed directory through the systemd.tmpfiles rule ([**uppercase**] D type), **including** the runtime data directory `data_dir (/var/lib/crowdsec/data)`.
+
+Seems that `D` directories have their contents removed whenever `systemd-tmpfiles` is run with the `--remove` option, which NixOS does on every boot and every new activation/switch.
+
+So because the LAPI sqlite database (`${data_dir}/crowdsec.db`) is in that directory (and is not itself a declarative tmpfile entry), it seems that on this PR it ends up getting deleted.
+
+If I understand correctly, this means bouncer registration, registered machines, CAPI engine identity, and local decisions all get destroyed on every reboot/nixos switch, whioch appears to be a regression from the previous PR #446307, which persisted
+state via `StateDirectory=` and therefore survived reboots.
+
+`nixos/tests/crowdsec/simple.nix` and `full.nix` only `wait_for_unit("multi-user.target")` and
+assert `cscli bouncers list` is non-empty on the **first** boot. Neither tests reboots and re-checks, so
+the data loss is outside current test coverage.
+
+I think switching to using tmpfiles `d` [**lowercase**] is the fix for this, but I am not certain so this needs checking. For e.g., with d, changing the `data_dir` later leaves the old path behind (no automatic cleanup), but to me this seems preferable to deleting a live database.
