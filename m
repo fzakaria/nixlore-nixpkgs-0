@@ -1,31 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] senv: unmark broken on darwin
-Date: Mon, 29 Jun 2026 12:21:55 +0000
-Message-ID: <536637.patch.f012cc4b6840@nixpkgs.nixlore.dev>
-In-Reply-To: <536637@nixpkgs.nixlore.dev>
-References: <536637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
+Date: Mon, 29 Jun 2026 12:22:21 +0000
+Message-ID: <536604.rc3491637970@nixpkgs.nixlore.dev>
+In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536637/commits/f012cc4b6840f0338ce15532157591faa874179e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3491637970
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and works on aarch64-darwin now.
----
- pkgs/by-name/se/senv/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
+> @@ -4,83 +4,78 @@
+> [...]
+> +
+> +      name ? "fishplugin-${pname}-${version}",
+> +      unpackPhase ? "",
+> +      configurePhase ? ":",
+> +      buildPhase ? ":",
+> +      preInstall ? "",
+> +      postInstall ? "",
+> +
 
-diff --git a/pkgs/by-name/se/senv/package.nix b/pkgs/by-name/se/senv/package.nix
-index a930f35ca51f..0ab9db48c73a 100644
---- a/pkgs/by-name/se/senv/package.nix
-+++ b/pkgs/by-name/se/senv/package.nix
-@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/SpectralOps/senv";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ SuperSandro2000 ];
--    broken = stdenv.hostPlatform.isDarwin; # needs golang.org/x/sys bump
-     mainProgram = "senv";
-   };
- })
+These defaults don't do anything. I'd recommend removing them.
