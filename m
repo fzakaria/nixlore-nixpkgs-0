@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.316.0 -> 0.319.0
-Date: Sun, 28 Jun 2026 15:42:34 +0000
-Message-ID: <494246.r4587751465@nixpkgs.nixlore.dev>
-In-Reply-To: <494246@nixpkgs.nixlore.dev>
-References: <494246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kellnr6: init at 6.0.3
+Date: Mon, 29 Jun 2026 12:16:38 +0000
+Message-ID: <494291.c4832432624@nixpkgs.nixlore.dev>
+In-Reply-To: <494291@nixpkgs.nixlore.dev>
+References: <494291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494246#pullrequestreview-4587751465
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494291#issuecomment-4832432624
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 494291`
+Commit: `d479c0e458b7af9eae249c48667392be109a3080`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kellnr6
