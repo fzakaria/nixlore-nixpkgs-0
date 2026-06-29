@@ -1,19 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2_image, SDL2_ttf: split `dev` output
-Date: Mon, 29 Jun 2026 10:52:18 +0000
-Message-ID: <536473.r4591141703@nixpkgs.nixlore.dev>
-In-Reply-To: <536473@nixpkgs.nixlore.dev>
-References: <536473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] comaps: 2026.03.23-5 -> 2026.06.05-11
+Date: Mon, 29 Jun 2026 11:01:52 +0000
+Message-ID: <536462.r4591203461@nixpkgs.nixlore.dev>
+In-Reply-To: <536462@nixpkgs.nixlore.dev>
+References: <536462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536473#pullrequestreview-4591141703
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536462#pullrequestreview-4591203461
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I took the liberty of pointing this back to master. Other than that, i did confirm the outputs are split properly, with $out not pulling $dev back in
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
