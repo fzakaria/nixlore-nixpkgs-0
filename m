@@ -1,24 +1,15 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syngery: migrate to pcre2
-Date: Mon, 29 Jun 2026 06:52:13 +0000
-Message-ID: <532627.rc3489799811@nixpkgs.nixlore.dev>
-In-Reply-To: <532627.patch.323817356da0@nixpkgs.nixlore.dev>
-References: <532627@nixpkgs.nixlore.dev> <532627.patch.323817356da0@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jun 2026 06:52:54 +0000
+Message-ID: <532627.r4589503827@nixpkgs.nixlore.dev>
+In-Reply-To: <532627@nixpkgs.nixlore.dev>
+References: <532627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532627#discussion_r3489799811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532627#pullrequestreview-4589503827
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/synergy/package.nix b/pkgs/by-name/sy/synergy/package.nix
-> @@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      libsForQt5.qttools # Used for translations even when not building the GUI
->      openssl
-> -    pcre
-> +    pcre2
-
-```suggestion
-```
+Same as in #532594, i can't see a pcre mention in upstream source code, and the build output with or without pcre is the exact same (excluding a changed nix store path of synergy itself)
