@@ -1,15 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lepton: fix build with cmake 4
-Date: Mon, 29 Jun 2026 21:10:36 +0000
-Message-ID: <536728.c4837067656@nixpkgs.nixlore.dev>
-In-Reply-To: <536728@nixpkgs.nixlore.dev>
-References: <536728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sensu-go: remove myself from maintainers
+Date: Mon, 29 Jun 2026 21:10:40 +0000
+Message-ID: <536804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536728#issuecomment-4837067656
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is lepton-jpeg-util a drop-in replacement? It suggested that.
+Bot-based backport to `release-26.05`, triggered by a label in #536684.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536804
+base-commit: 6e0e2ea11b954a10399930c11fc2acffbc2e8479
