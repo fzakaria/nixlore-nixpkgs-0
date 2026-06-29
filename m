@@ -1,77 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] music-assistant: 2.8.7 -> 2.9.4
-Date: Mon, 29 Jun 2026 15:38:24 +0000
-Message-ID: <536704@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] cliairplay: 1.1-unstable-2026-03-16 -> 1.5-unstable-2026-05-03
+Date: Mon, 29 Jun 2026 15:38:25 +0000
+Message-ID: <536704.patch.aa6a7306cf20@nixpkgs.nixlore.dev>
+In-Reply-To: <536704@nixpkgs.nixlore.dev>
+References: <536704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/aa6a7306cf203805f1fdb50081408da2bcb5a27f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a bad rebase in #523179, so here we go again ...
-
-# TODO
-
-- [x] decide how to handle providers that enable themselves which are shown in the UI as "require attention, reconfigure" and that log many errors https://github.com/music-assistant/server/blob/2.9.0b13/music_assistant/constants.py#L1028-L1035
-	- They also seem to ignore our patch that prints ``RuntimeError: Configure smart_fades in `services.music-assistant.providers` to install the required dependencies.``
-	- List of them that would cause issues as they require extra deps:
-		- airplay
-		- chromecast
-		- dlna
-		- sonos (only when found via mdns)
-		- bluesound (only when found via mdns)
-		- heos (only when found via mdns)
-		- party (no deps)
-		- smart_fades
-	- We probably need to patch this
-- [x] How to handle default enabled providers that cannot be disabled?
-	- Should the update_provider.py script generate those? Probably, but I have no idea how to do that.
-		- it seems like we must enable all providers unconfigurable that set allow_disable: false and builtin: true
-	- Alternatively: write them into the package.nix passthru
-	- list of them:
-		- builtin (no deps)
-		- sendspin (aiosendspin, av, aiosendspin.optional-dependencies.server)
-		- sync_group (no deps)
-		- universal_player (no deps)
-		- musicbrainz (no deps)
-		- loudness_analysis (no deps)
-	- My suggested solution is the new builtins list of providers.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536704
-base-commit: 38cabf027ce07b5854a95059c5ab23e888f0085d
+ pkgs/by-name/cl/cliairplay/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cl/cliairplay/package.nix b/pkgs/by-name/cl/cliairplay/package.nix
+index 389e973e6cb6..c357c16d8284 100644
+--- a/pkgs/by-name/cl/cliairplay/package.nix
++++ b/pkgs/by-name/cl/cliairplay/package.nix
+@@ -25,16 +25,16 @@
+ stdenv.mkDerivation {
+   pname = "cliairplay";
+   # see the beginning of configure.ac for the upstream version number
+-  version = "1.1-unstable-2026-03-16";
++  version = "1.5-unstable-2026-05-03";
+ 
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "cliairplay";
+     # we try to closely match the commit used in the last music-assistant release from
+     # https://github.com/music-assistant/server/tree/stable/music_assistant/providers/airplay/bin
+-    rev = "991c65acc2afa17ffe32e279dbc585b0b7f530f8";
++    rev = "6aeceb49e4e37d044f09be9369b082fc26bcfa19";
+     fetchSubmodules = true;
+-    hash = "sha256-m1O4l6gFEGNAyskYcRHcA15cubZnNgkaYjdVThRRX7w=";
++    hash = "sha256-Z2LzRhtQpuXPK6KibnxCqP0V6CulzkwNVHX1V7AFnDA=";
+   };
+ 
+   nativeBuildInputs = [
