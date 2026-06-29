@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worldpainter: 2.26.2 -> 2.27.0
-Date: Mon, 29 Jun 2026 05:45:07 +0000
-Message-ID: <536541.patch.88f91a9c0356@nixpkgs.nixlore.dev>
-In-Reply-To: <536541@nixpkgs.nixlore.dev>
-References: <536541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agents/nixpkgs: add nixpkgs agent skill
+Date: Mon, 29 Jun 2026 05:46:06 +0000
+Message-ID: <536518.r4589173512@nixpkgs.nixlore.dev>
+In-Reply-To: <536518@nixpkgs.nixlore.dev>
+References: <536518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536541/commits/88f91a9c03568d8eeb40f68bed797f906492facf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536518#pullrequestreview-4589173512
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/worldpainter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/wo/worldpainter/package.nix b/pkgs/by-name/wo/worldpainter/package.nix
-index 8211981cb1bf..eb800c8405bd 100644
---- a/pkgs/by-name/wo/worldpainter/package.nix
-+++ b/pkgs/by-name/wo/worldpainter/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "worldpainter";
--  version = "2.26.2";
-+  version = "2.27.0";
- 
-   src = fetchurl {
-     url = "https://www.worldpainter.net/files/worldpainter_${version}.tar.gz";
--    hash = "sha256-vYsIDzzt6VeeXXDDHDduH8jb/sGgviqVRMilk5dl0tU=";
-+    hash = "sha256-UY2KB6IUlv35wEG9PNU5gWvV5L6KsEiUvJEpqWXSBSA=";
-   };
- 
-   nativeBuildInputs = [
+The downvotes on the PR will already tell you: We are *far* from agreement on the underlying assumption here, which seems to be that "AI contributions are welcome in Nixpkgs".
+
+I'll clarify it for you: For a large part of contributors, the automation policy is not written to *welcome* AI contributions. It has just given up on any alternative and forces us to at least *tolerate* them. However, there is a large part of contributors who is very much opposed to *inviting* AI contributions.
+
+TLDR: No.
