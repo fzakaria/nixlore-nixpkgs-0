@@ -1,33 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] thorium-reader: add `.app` bundle on macOS
-Date: Mon, 29 Jun 2026 09:39:38 +0000
-Message-ID: <536588.rc3490708814@nixpkgs.nixlore.dev>
-In-Reply-To: <536588.patch.640e8731f3d3@nixpkgs.nixlore.dev>
-References: <536588@nixpkgs.nixlore.dev> <536588.patch.640e8731f3d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nvramtool: 26.03 -> 26.06
+Date: Mon, 29 Jun 2026 09:41:11 +0000
+Message-ID: <536593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536588#discussion_r3490708814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thorium-reader/package.nix b/pkgs/by-name/th/thorium-reader/package.nix
-> @@ -24,23 +27,40 @@ buildNpmPackage (finalAttrs: {
-> [...]
->  
->    env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-> +  # makeBinaryWrapper is preferred on Darwin since the OS may confuse itself
-> +  # into thinking it needs Rosetta 2 if it encounters a non-MachO executable
-> +  # in a .app bundle
->  
-> +  # Simultaneously, we need makeShellWrapper on linux platforms to pass
-> +  # electron-specific flags.
+Bot-based backport to `release-26.05`, triggered by a label in #535628.
 
-```suggestion
-  # makeBinaryWrapper is required on Darwin since MacOS is confuses itself
-  # into thinking it needs Rosetta 2 if it encounters a non-MachO executable
-  # in a .app bundle.
-  # Simultaneously, we need makeShellWrapper on linux platforms to pass
-  # electron-specific flags.
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536593
+base-commit: 3e31216a7cc53ced33d003f8f794476c659bb2b8
