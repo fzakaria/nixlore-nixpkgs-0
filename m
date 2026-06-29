@@ -1,64 +1,46 @@
-From: "unhighghlow" <132668972+unhighghlow@users.noreply.github.com>
+From: "highghlow" <highghlow@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] pidginPackages.tdlib-purple: apply suggestions from code review
-Date: Mon, 29 Jun 2026 17:17:41 +0000
-Message-ID: <536731.patch.238f6d2fcd88@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] pidginPackages.tdlib-purple: fixed build
+Date: Mon, 29 Jun 2026 17:17:42 +0000
+Message-ID: <536731.patch.460db8e19174@nixpkgs.nixlore.dev>
 In-Reply-To: <536731@nixpkgs.nixlore.dev>
 References: <536731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536731/commits/238f6d2fcd88a7672b2cb6fbff843543616946a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536731/commits/460db8e19174a53dbc9d1d1c7057f8fd00840cc3
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: chocoblocko9 <91826251+chocoblocko9@users.noreply.github.com>
 ---
- .../pidgin/pidgin-plugins/tdlib-purple/default.nix  | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../pidgin/pidgin-plugins/tdlib-purple/default.nix     | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
-index 3a231cb3861b..2c82d1852148 100644
+index 2c82d1852148..f35e3c4e1065 100644
 --- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/tdlib-purple/default.nix
-@@ -9,15 +9,17 @@
+@@ -7,6 +7,8 @@
+   pidgin,
+   tdlib,
    openssl,
++  pkg-config,
++  gettext,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tdlib-purple";
-   version = "1.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +31,13 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  __structuredAttrs = true;
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    pkg-config
++    cmake
++    libwebp
++    gettext
++  ];
 +
-   src = fetchFromGitHub {
-     owner = "adrighem";
-     repo = "tdlib-purple";
--    rev = "tdlib-purple-v${version}";
--    sha256 = "sha256-H7fb/kYSjplrazwMbqQD9uLVUadIsn+O810G4Qhx6Rk=";
-+    tag = "tdlib-purple-v${finalAttrs.version}";
-+    hash = "sha256-H7fb/kYSjplrazwMbqQD9uLVUadIsn+O810G4Qhx6Rk=";
-   };
- 
-   preConfigure = ''
-@@ -25,6 +27,8 @@ stdenv.mkDerivation rec {
-     sed -i -e 's|DESTINATION.*PURPLE_DATA_DIR}|DESTINATION "share|' CMakeLists.txt
-   '';
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ cmake ];
    buildInputs = [
      libwebp
-@@ -42,8 +46,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://github.com/adrighem/tdlib-purple";
-     description = "libpurple Telegram plugin using tdlib";
-+    changelog = "https://github.com/adrighem/tdlib-purple/blob/v${finalAttrs.version}/CHANGELOG.md";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ highghlow ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+     pidgin
