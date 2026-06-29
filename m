@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phel: 0.34.1 -> 0.45.1
-Date: Sun, 28 Jun 2026 10:09:20 +0000
-Message-ID: <519063.merged.1782641360@nixpkgs.nixlore.dev>
-In-Reply-To: <519063@nixpkgs.nixlore.dev>
-References: <519063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gocron: init at 0.9.14
+Date: Mon, 29 Jun 2026 10:32:23 +0000
+Message-ID: <519182.rc3491019641@nixpkgs.nixlore.dev>
+In-Reply-To: <519182.patch.1ffdcbbe20c8@nixpkgs.nixlore.dev>
+References: <519182@nixpkgs.nixlore.dev> <519182.patch.1ffdcbbe20c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519063
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519182#discussion_r3491019641
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 790051afb3efcd0fa79f19855c9ad2c2d4be253b.
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -21,6 +21,8 @@
+>  - [FlapAlerted](https://github.com/Kioubit/FlapAlerted), detects BGP flapping events and provides statistics based on BGP update messages. Available as [services.flap-alerted](#opt-services.flap-alerted.enable).
+>  
+>  - [Unpackerr](https://unpackerr.zip), extracts downloads for Radarr, Sonarr, Lidarr, Readarr, and/or a Watch folder. Available as [services.unpackerr](#opt-services.unpackerr.enable).
+> +=======
+
+Is this line necessary?
