@@ -1,34 +1,49 @@
-From: "telometto" <telometto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Mon, 29 Jun 2026 13:19:59 +0000
-Message-ID: <536623.c4833056236@nixpkgs.nixlore.dev>
-In-Reply-To: <536623@nixpkgs.nixlore.dev>
-References: <536623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
+Date: Mon, 29 Jun 2026 13:20:28 +0000
+Message-ID: <536654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4833056236
-X-GitHub-Login: telometto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is wondering, this can be overridden on a per-package basis. I have had to do this as a temporary fix myself:
+Tested with a gzip encoded test file and works without errors.
 
-```nix
-(final: prev: {
-    podman-desktop = prev.podman-desktop.override {
-        # pnpm 10.29.2 is marked insecure; these packages only need a pnpm 10 builder.
-        pnpm_10_29_2 = final.pnpm_10;
-    };
+## Things done
 
-    signal-desktop = prev.signal-desktop.override {
-        pnpm_10_29_2 = final.pnpm_10;
-    };
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-    vesktop = prev.vesktop.override {
-        pnpm_10_29_2 = final.pnpm_10;
-    };
-})
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-This will work as long as the package expression is structured so that it accepts substitutions.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536654
+base-commit: 0c20c79236e50470867d121a94ddd51fbb32e467
