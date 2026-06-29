@@ -1,90 +1,97 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] python314Packages.aiovban: 0.7.0 -> 1.1.0
-Date: Mon, 29 Jun 2026 15:38:27 +0000
-Message-ID: <536704.patch.4f1def1558f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] python314Packages.aiovban-pyaudio: init at 1.1.0
+Date: Mon, 29 Jun 2026 15:38:28 +0000
+Message-ID: <536704.patch.d155d8ea719f@nixpkgs.nixlore.dev>
 In-Reply-To: <536704@nixpkgs.nixlore.dev>
 References: <536704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/4f1def1558f94029e0723c7539451a1a0dfa0036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536704/commits/d155d8ea719f2023d4efd072f3286a7457ba4b1f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wmbest2/aiovban/compare/v0.7.0...v1.1.0
-
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v0.8.0
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.2
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.3
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.4
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.5
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.6
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.0.7
-Changelog: https://github.com/wmbest2/aiovban/releases/tag/v1.1.0
 ---
- .../python-modules/aiovban/default.nix        | 30 +++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ .../aiovban-pyaudio/default.nix               | 44 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiovban-pyaudio/default.nix
 
-diff --git a/pkgs/development/python-modules/aiovban/default.nix b/pkgs/development/python-modules/aiovban/default.nix
-index 67440599968d..5f56f697b3e9 100644
---- a/pkgs/development/python-modules/aiovban/default.nix
-+++ b/pkgs/development/python-modules/aiovban/default.nix
-@@ -1,32 +1,52 @@
- {
-   lib,
-+  aiovban-pyaudio,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-   pytestCheckHook,
-+  textual,
-+  uv-build,
-   music-assistant,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiovban";
--  version = "0.7.0";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wmbest2";
-     repo = "aiovban";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0mhpmpsV0zSOWbhrPF9bfR9xAtJe6X57guWDZWMH6f0=";
-+    hash = "sha256-yPp4+aQGJISTIFI/OoO7+mAR8daEytxrQn21SsFWEyc=";
-   };
- 
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.10.0,<0.11.0" "uv_build"
-+  '';
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  build-system = [ uv-build ];
+diff --git a/pkgs/development/python-modules/aiovban-pyaudio/default.nix b/pkgs/development/python-modules/aiovban-pyaudio/default.nix
+new file mode 100644
+index 000000000000..d4d74d872661
+--- /dev/null
++++ b/pkgs/development/python-modules/aiovban-pyaudio/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  setproctitle,
++  uvloop,
++  aiovban,
++  buildPythonPackage,
++  pyaudio,
++  setuptools,
++}:
 +
-+  dependencies = [ textual ];
++buildPythonPackage (finalAttrs: {
++  pname = "aiovban-pyaudio";
++  inherit (aiovban) version pyproject src;
 +
-+  # avoid infinite recursion with aiovban-pyaudio
-+  doCheck = false;
++  sourceRoot = "${aiovban.src.name}/aiovban_pyaudio";
 +
-+  nativeCheckInputs = [
-+    aiovban-pyaudio
-+    pytestCheckHook
-+  ]
-+  ++ aiovban-pyaudio.optional-dependencies.cli;
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiovban
++    pyaudio
++  ];
++
++  pythonImportsCheck = [
++    "aiovban_pyaudio"
++  ];
++
++  optional-dependencies = {
++    cli = [
++      setproctitle
++      uvloop
++    ];
++  };
++
++  __structuredAttrs = true;
++
++  meta = {
++    changelog = "https://github.com/wmbest2/aiovban/releases/tag/${finalAttrs.src.tag}";
++    description = "PyAudio wrapper for aiovban";
++    homepage = "https://github.com/wmbest2/aiovban/tree/main/aiovban_pyaudio";
++    license = lib.licenses.mit;
++    inherit (aiovban.meta) maintainers;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cdbd50d537e5..5be68bdc26a1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1855,6 +1855,8 @@ with pkgs;
  
-   pythonImportsCheck = [
-     "aiovban"
-   ];
+   cffconvert = python3Packages.toPythonApplication python3Packages.cffconvert;
  
-+  passthru.tests = finalAttrs.finalPackage.overrideAttrs (_: {
-+    doInstallCheck = true;
-+  });
++  aiovban-pyaudio = python3Packages.toPythonApplication python3Packages.aiovban-pyaudio;
 +
-   meta = {
-     changelog = "https://github.com/wmbest2/aiovban/releases/tag/${finalAttrs.src.tag}";
-     description = "Asyncio VBAN Protocol Wrapper";
+   clickhouse-lts = callPackage ../by-name/cl/clickhouse/lts.nix { };
+ 
+   cmdpack = callPackages ../tools/misc/cmdpack { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 30560967024b..d03e71bd3826 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -578,6 +578,8 @@ self: super: with self; {
+ 
+   aiovban = callPackage ../development/python-modules/aiovban { };
+ 
++  aiovban-pyaudio = callPackage ../development/python-modules/aiovban-pyaudio { };
++
+   aiovlc = callPackage ../development/python-modules/aiovlc { };
+ 
+   aiovodafone = callPackage ../development/python-modules/aiovodafone { };
