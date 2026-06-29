@@ -1,43 +1,25 @@
-From: "Kieran Klukas" <kieran@dunkirk.sh>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapidraw: 1.5.6 -> 1.5.8
-Date: Mon, 29 Jun 2026 20:07:55 +0000
-Message-ID: <536783.patch.7325a81b9ccb@nixpkgs.nixlore.dev>
-In-Reply-To: <536783@nixpkgs.nixlore.dev>
-References: <536783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-desktop: fix video playback
+Date: Mon, 29 Jun 2026 20:09:11 +0000
+Message-ID: <536760.rc3494426097@nixpkgs.nixlore.dev>
+In-Reply-To: <536760.patch.52d502602a07@nixpkgs.nixlore.dev>
+References: <536760@nixpkgs.nixlore.dev> <536760.patch.52d502602a07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536783/commits/7325a81b9ccbe86305625246edda3b01ec88242d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536760#discussion_r3494426097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c97810402d392ffc9cc2efea710430fe89a3eecb)
----
- pkgs/by-name/ra/rapidraw/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
+> @@ -63,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    qtWrapperArgs = [
+>      "--set QT_STYLE_OVERRIDE Fusion"
+>      "--set NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
+> +    # Workaround for https://github.com/nixos/nixpkgs/issues/519073
+> +    # ("jellyfin-desktop: video no longer plays")
 
-diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
-index 70ac078a2616..b5028b7c7a56 100644
---- a/pkgs/by-name/ra/rapidraw/package.nix
-+++ b/pkgs/by-name/ra/rapidraw/package.nix
-@@ -42,16 +42,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rapidraw";
--  version = "1.5.6";
-+  version = "1.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "CyberTimon";
-     repo = "RapidRAW";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pfOdq2Q7GLGbzcgFkrRiczMWnS5TImbayYE1VWenYuo=";
-+    hash = "sha256-LbAEQwZeFeiKV6lVt8vh+mZpqlJ02RSHs0rZEMeMRc4=";
-   };
- 
--  cargoHash = "sha256-liWOY+Jq8Yqo0QsntKjq2ntMAacfFyHCm6yhQM+KwRA=";
-+  cargoHash = "sha256-vx4+5aMxML5Cp1s7HKHSOYS4d4HaAGO2l6jMZuFPUsQ=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
+```suggestion
+    # Disable hardware acceleration to fix severe flickering in video playback
+```
