@@ -1,49 +1,31 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ntfy-sh: add RuntimeDirectory to systemd unit
-Date: Mon, 29 Jun 2026 04:40:26 +0000
-Message-ID: <536534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ntfy-sh: add RuntimeDirectory to systemd unit
+Date: Mon, 29 Jun 2026 04:40:27 +0000
+Message-ID: <536534.patch.48d7cf98bd29@nixpkgs.nixlore.dev>
+In-Reply-To: <536534@nixpkgs.nixlore.dev>
+References: <536534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536534/commits/48d7cf98bd299f112bdd6fae0025bf4ec14a33cc
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this is useful for the listen-unix option, since it creates a unix socket and sockets go into the runtime directory
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536534
-base-commit: b496cd5eb3a1ccb5ed73c8fced84e089c0ed3452
+ nixos/modules/services/misc/ntfy-sh.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+index 8e10576f54e4..69919c83e779 100644
+--- a/nixos/modules/services/misc/ntfy-sh.nix
++++ b/nixos/modules/services/misc/ntfy-sh.nix
+@@ -103,6 +103,7 @@ in
+           ExecStart = "${cfg.package}/bin/ntfy serve -c ${configuration}";
+           User = cfg.user;
+           StateDirectory = "ntfy-sh";
++          RuntimeDirectory = "ntfy-sh";
+ 
+           DynamicUser = true;
+           AmbientCapabilities = "CAP_NET_BIND_SERVICE";
