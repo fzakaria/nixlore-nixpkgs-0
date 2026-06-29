@@ -1,15 +1,17 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.6.7 -> 1.6.8
-Date: Mon, 29 Jun 2026 18:42:57 +0000
-Message-ID: <536621.c4835836260@nixpkgs.nixlore.dev>
-In-Reply-To: <536621@nixpkgs.nixlore.dev>
-References: <536621@nixpkgs.nixlore.dev>
+Subject: Re: sage: requireSageTests defaults to true, forcing sage-tests builds
+Date: Mon, 29 Jun 2026 18:45:03 +0000
+Message-ID: <536700.c4835855451@nixpkgs.nixlore.dev>
+In-Reply-To: <536700@nixpkgs.nixlore.dev>
+References: <536700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536621#issuecomment-4835836260
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536700#issuecomment-4835855451
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> However I haven't encountered another package in nixpkgs that unconditionally builds its test derivation as part of the package itself, which is why this behavior stood out to me.
+
+Typical behaviour is to build tests by default inside the same derivation.
