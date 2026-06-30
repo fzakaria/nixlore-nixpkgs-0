@@ -1,49 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_veloren:_fix_build_with_rust_=E2=89=A5_1.95?=
-Date: Tue, 30 Jun 2026 08:37:50 +0000
-Message-ID: <536955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_veloren:_fix_build_with_rust_=E2=89=A5_1.95?=
+Date: Tue, 30 Jun 2026 08:37:51 +0000
+Message-ID: <536955.patch.076581a3c6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <536955@nixpkgs.nixlore.dev>
+References: <536955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536955/commits/076581a3c6bfba3338c8df0c0a2ee9bada7ac675
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/536020
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536955
-base-commit: 59c226f60e549ea55be2bd78c7859f017f31bbc0
+ pkgs/by-name/ve/veloren/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index 43b515447dd7..209cd7ff9ab2 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -50,6 +50,13 @@ rustPlatform.buildRustPackage {
+   cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
+ 
+   postPatch = ''
++    # Fix hashbrown on rust ≥1.95
++    # (https://github.com/rust-lang/hashbrown/pull/662)
++    substituteInPlace "$cargoDepsCopy"/*/hashbrown-0.16.0/src/lib.rs \
++      --replace-fail 'strict_provenance_lints' 'strict_provenance_lints,trivial_clone'
++    substituteInPlace "$cargoDepsCopy"/*/hashbrown-0.16.0/src/raw/mod.rs \
++      --replace-fail 'T: Copy,' 'T: core::clone::TrivialClone,'
++
+     # Force vek to build in unstable mode
+     tee "$cargoDepsCopy"/*/vek-*/build.rs > /dev/null <<'EOF'
+     fn main() {
