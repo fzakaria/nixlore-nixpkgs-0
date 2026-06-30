@@ -1,16 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onlyoffice-documentserver
-Date: Tue, 30 Jun 2026 07:43:13 +0000
-Message-ID: <536824.c4841047795@nixpkgs.nixlore.dev>
-In-Reply-To: <536824@nixpkgs.nixlore.dev>
-References: <536824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gitlab-triage: 1.50.0 -> 1.51.0
+Date: Tue, 30 Jun 2026 07:44:07 +0000
+Message-ID: <536917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536824#issuecomment-4841047795
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: while it's a bit unintentional (and weird that stable 26.05 will be ahead for weeks), unstable/master will get fixed by not bumping the default icu in time, so it will succeed again soon:
-https://hydra.nixos.org/build/333482432
+Bot-based backport to `release-26.05`, triggered by a label in #536610.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536917
+base-commit: 790d9a81737306d9d42271bac64cd7cb7d56e8b9
