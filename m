@@ -1,43 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batman-adv: 2026.1 -> 2026.2
-Date: Tue, 30 Jun 2026 22:52:40 +0000
-Message-ID: <537210.patch.eb9d0efb6ed3@nixpkgs.nixlore.dev>
-In-Reply-To: <537210@nixpkgs.nixlore.dev>
-References: <537210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: 3.7.0 -> 3.7.1
+Date: Tue, 30 Jun 2026 22:52:53 +0000
+Message-ID: <537199.merged.1782859973@nixpkgs.nixlore.dev>
+In-Reply-To: <537199@nixpkgs.nixlore.dev>
+References: <537199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537210/commits/eb9d0efb6ed3e67ff1fc8e8284fb8cbeb9e00aeb
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537199
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/128
----
- pkgs/os-specific/linux/batman-adv/version.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index e12da2673ae4..8f05cf345198 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,14 +1,14 @@
- {
--  version = "2026.1";
-+  version = "2026.2";
- 
-   # To get these, run:
-   #
-   # ```
--  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.1/$tool-2026.1.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-+  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.2/$tool-2026.2.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-   # ```
-   sha256 = {
--    alfred = "sha256-Rd+8uKfLuq7j4SYHpGYB3YbOUiUHJTXptJ2kC78CtIk=";
--    batctl = "sha256-hEQWhsHUTtV6Vg8qC+n4brksMQ8iqqSgCTPrbIk2CHo=";
--    batman-adv = "sha256-ZIfdO0rQ+FUQ3tu6M1/nexuHfQ53OTxR3coHp0Ubj0U=";
-+    alfred = "sha256-2ZV0i+X2KkIJFSXMwQLfWsZCGG6bkBRpipVaRGm2m5Y=";
-+    batctl = "sha256-wdWAr7Bm0xZcI5tnQwuUxpkyYZwGqQsSlegoy1CBsSI=";
-+    batman-adv = "sha256-Thf87SyAlF4iYJvodTRIFzP/G10XBQ3k5PMjwXFBgTU=";
-   };
- }
+Merged into master as ff9b3e4897e70d45e55e3e2060380feb104f717b.
