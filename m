@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datadog: 0.52.1 -> 0.52.2
-Date: Tue, 30 Jun 2026 18:35:00 +0000
-Message-ID: <537143.patch.ef0eaf6c3f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <537143@nixpkgs.nixlore.dev>
-References: <537143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: patch CVE-2026-13482
+Date: Tue, 30 Jun 2026 18:35:13 +0000
+Message-ID: <537116.c4846807082@nixpkgs.nixlore.dev>
+In-Reply-To: <537116@nixpkgs.nixlore.dev>
+References: <537116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537143/commits/ef0eaf6c3f9b8bfc68a8ea626153534122e82f69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537116#issuecomment-4846807082
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datadog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/datadog/default.nix b/pkgs/development/python-modules/datadog/default.nix
-index 5b2d43fc3bcd..003ff707af55 100644
---- a/pkgs/development/python-modules/datadog/default.nix
-+++ b/pkgs/development/python-modules/datadog/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "datadog";
--  version = "0.52.1";
-+  version = "0.52.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "DataDog";
-     repo = "datadogpy";
-     tag = "v${version}";
--    hash = "sha256-WhfCREEuFT4b75C62KWnAyYGt4/j5tuuP8hZOHGNo10=";
-+    hash = "sha256-ykZb6wm/hwYyQu6+cdtA33J82SLle5iJlmV5mNHTkv0=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d7cf78c`](https://github.com/Defelo/nixpkgs-review-gha/commit/d7cf78ce912f8037e2de9b00f33f2a18b8253e7a))
+
+Command: `nixpkgs-review pr 537116`
+Commit: [`e967e9b44110ad3cc0a3a475cb29c0cefca23449`](https://github.com/NixOS/nixpkgs/commit/e967e9b44110ad3cc0a3a475cb29c0cefca23449) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e967e9b44110ad3cc0a3a475cb29c0cefca23449..pull/537116/head))
+Merge: [`b5795dcd4823f4bf59091d2fe5a94db20d2f4c93`](https://github.com/NixOS/nixpkgs/commit/b5795dcd4823f4bf59091d2fe5a94db20d2f4c93)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/28459769873/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypilot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypilot
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- skypilot
