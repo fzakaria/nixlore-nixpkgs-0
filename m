@@ -1,61 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 322 -> 323
-Date: Tue, 30 Jun 2026 21:31:52 +0000
-Message-ID: <537186.c4848085421@nixpkgs.nixlore.dev>
-In-Reply-To: <537186@nixpkgs.nixlore.dev>
-References: <537186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
+Date: Tue, 30 Jun 2026 21:36:12 +0000
+Message-ID: <537057.rc3501973181@nixpkgs.nixlore.dev>
+In-Reply-To: <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
+References: <537057@nixpkgs.nixlore.dev> <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537186#issuecomment-4848085421
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#discussion_r3501973181
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -106,6 +111,9 @@ let
+>        outputHashAlgo = if hash == "" then "sha256" else null;
+>        outputHashMode = "recursive";
+>      }
+> +    // lib.optionalAttrs (cratesMirrorUrl != null) {
+> +      env.CARGO_VENDOR_CRATES_MIRROR_URL = cratesMirrorUrl;
+> +    }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537186`
-Commit: `317071b55326320d38859db8ee8fa25f2e9c5d68`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- diffoscope
-- diffoscopeMinimal
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
+I think this will be broken if `(args ? env) == true`
