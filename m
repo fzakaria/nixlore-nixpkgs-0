@@ -1,27 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-sitter: make tree-sitter-grammars an overridable scope
-Date: Tue, 30 Jun 2026 16:12:32 +0000
-Message-ID: <537058.rc3500219829@nixpkgs.nixlore.dev>
-In-Reply-To: <537058.patch.f88c48642903@nixpkgs.nixlore.dev>
-References: <537058@nixpkgs.nixlore.dev> <537058.patch.f88c48642903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
+Date: Tue, 30 Jun 2026 16:13:36 +0000
+Message-ID: <537075.c4845622014@nixpkgs.nixlore.dev>
+In-Reply-To: <537075@nixpkgs.nixlore.dev>
+References: <537075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058#discussion_r3500219829
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#issuecomment-4845622014
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-> @@ -112,7 +98,46 @@ let
-> [...]
-> +    #   `.allGrammars`  list of non-broken grammar derivations
-> +    #   `.withPlugins`  build a grammar link farm
-> +  */
-> +  grammarsScope = lib.makeScope newScope (
-> +    self:
-> +    builtGrammars
-> +    // {
-> +      recurseForDerivations = true;
+> Is it reasonable to cherry pick the CVE fixing commits, instead of pulling a whole new untagged version with everything that comes with it, like the patch that already was in the package before this update? @l0b0 if you have looked into this?
 
-It seems customary to use `lib.recurseIntoAttrs` at the point of assignment. So in `all-package` essentially.
+Yes, that was the goal of [the original PR](https://github.com/NixOS/nixpkgs/pull/533237).
