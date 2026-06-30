@@ -1,131 +1,21 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "mm1995tk" <mm1995tk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian-headless: init at 0.0.14
-Date: Tue, 30 Jun 2026 14:17:38 +0000
-Message-ID: <537074.patch.39f82096d8d8@nixpkgs.nixlore.dev>
-In-Reply-To: <537074@nixpkgs.nixlore.dev>
-References: <537074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dalfox: build with rustPlatform
+Date: Tue, 30 Jun 2026 14:17:51 +0000
+Message-ID: <537065.c4844462644@nixpkgs.nixlore.dev>
+In-Reply-To: <537065@nixpkgs.nixlore.dev>
+References: <537065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537074/commits/39f82096d8d8dd504daa48311015f4664bd38418
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065#issuecomment-4844462644
+X-GitHub-Login: mm1995tk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-based on https://github.com/NixOS/nixpkgs/pull/508487
----
- pkgs/by-name/ob/obsidian-headless/package.nix | 105 ++++++++++++++++++
- 1 file changed, 105 insertions(+)
- create mode 100644 pkgs/by-name/ob/obsidian-headless/package.nix
+Thanks for the pointer. Done:
 
-diff --git a/pkgs/by-name/ob/obsidian-headless/package.nix b/pkgs/by-name/ob/obsidian-headless/package.nix
-new file mode 100644
-index 000000000000..192bb8089b20
---- /dev/null
-+++ b/pkgs/by-name/ob/obsidian-headless/package.nix
-@@ -0,0 +1,105 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  srcOnly,
-+  node-gyp,
-+  pnpm_11,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  makeWrapper,
-+  python3,
-+  cctools,
-+  versionCheckHook,
-+}:
-+
-+let
-+  nodeSources = srcOnly nodejs;
-+  pnpm = pnpm_11;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "obsidian-headless";
-+  version = "0.0.14";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "obsidianmd";
-+    repo = "obsidian-headless";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ue2M9maFyvabGH9qTDOpAJS4OPwCikpAMYm/M/XRGKo=";
-+  };
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs)
-+      pname
-+      version
-+      src
-+      ;
-+    inherit pnpm;
-+    fetcherVersion = 4;
-+    hash = "sha256-xkQHk86msMBs7FXqJNoKdSzB0IxyqfFf6rBnPom4YxU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    node-gyp
-+    pnpmConfigHook
-+    pnpm
-+    makeWrapper
-+    python3
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    cctools.libtool
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pushd node_modules/better-sqlite3
-+    npm run build-release --offline "--nodedir=${nodeSources}"
-+    mv build/Release/better_sqlite3.node .
-+    rm -rf build
-+    mkdir -p build/Release
-+    mv better_sqlite3.node build/Release/
-+    rm -rf deps src # build-only dependencies
-+    popd
-+
-+    rm -rf btime/win32-* # never needed
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/obsidian-headless
-+    cp -r cli.js btime node_modules package.json $out/lib/obsidian-headless/
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${lib.getExe nodejs} $out/bin/ob \
-+      --add-flags $out/lib/obsidian-headless/cli.js
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "Headless client for Obsidian Sync and Obsidian Publish";
-+    homepage = "https://github.com/obsidianmd/obsidian-headless";
-+    changelog = "https://github.com/obsidianmd/obsidian-headless/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.obsidian;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [
-+      nadir-ishiguro
-+    ];
-+    mainProgram = "ob";
-+  };
-+})
+- Replaced the `Co-authored-by:` trailer with an `Assisted-by: Claude Code (Claude Opus 4.8)` trailer (force-pushed).
+- Added the `Follows the automation/AI policy` checkbox and a disclosure note to the PR description.
+- Restored the standard "Things done" template, leaving items I didn't do unchecked.
+
+I prepared this with AI assistance but verified the build and ran `result/bin/dalfox` on x86_64-linux before submitting, and take responsibility for the change.
