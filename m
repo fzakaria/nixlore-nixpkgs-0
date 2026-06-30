@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtransmission_4: 4.1.2 -> 4.1.3
-Date: Tue, 30 Jun 2026 09:33:51 +0000
-Message-ID: <536970.patch.8d88320c7b26@nixpkgs.nixlore.dev>
-In-Reply-To: <536970@nixpkgs.nixlore.dev>
-References: <536970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tesla-wall-connector: 1.1.0 -> 1.2.0
+Date: Tue, 30 Jun 2026 09:34:04 +0000
+Message-ID: <536943.c4841909950@nixpkgs.nixlore.dev>
+In-Reply-To: <536943@nixpkgs.nixlore.dev>
+References: <536943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536970/commits/8d88320c7b262d26674abdf7c0331a579c5ed8e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536943#issuecomment-4841909950
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/transmission_4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/transmission_4/package.nix b/pkgs/by-name/tr/transmission_4/package.nix
-index 96a9b6da8a43..09da3aeeb134 100644
---- a/pkgs/by-name/tr/transmission_4/package.nix
-+++ b/pkgs/by-name/tr/transmission_4/package.nix
-@@ -65,13 +65,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "transmission";
--  version = "4.1.2";
-+  version = "4.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "transmission";
-     repo = "transmission";
-     tag = finalAttrs.version;
--    hash = "sha256-FI/qH0VqhEjiN+31UCOiDLWkyucMKfH4i0bYW7lceQk=";
-+    hash = "sha256-4349gc7+1k0y5CwHTQe8bLQsuNW5w7pckR0MCeulIEE=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536943`
+Commit: `afc140a246ede2572657d3e35758308be6e49e32`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.tesla-wall-connector
+- python314Packages.tesla-wall-connector
+- tests.home-assistant-components.tesla_wall_connector
