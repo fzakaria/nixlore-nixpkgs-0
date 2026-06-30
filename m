@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
-Date: Tue, 30 Jun 2026 17:29:19 +0000
-Message-ID: <525356.c4846220564@nixpkgs.nixlore.dev>
-In-Reply-To: <525356@nixpkgs.nixlore.dev>
-References: <525356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nginx: make nginx more configurable with new options
+Date: Tue, 30 Jun 2026 21:42:26 +0000
+Message-ID: <525211.rc3501998642@nixpkgs.nixlore.dev>
+In-Reply-To: <525211.patch.7768c6141dac@nixpkgs.nixlore.dev>
+References: <525211@nixpkgs.nixlore.dev> <525211.patch.7768c6141dac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#issuecomment-4846220564
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525211#discussion_r3501998642
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -163,9 +164,9 @@ let
+>        ''
+>          ${cfg.prependConfig}
+>  
+> -        pid /run/nginx/nginx.pid;
+> +        pid ${cfg.pidFile};
+>          error_log ${cfg.logError};
+> -        daemon off;
+> +        daemon ${if cfg.daemon then "on" else "off"};
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7159
+I don't think this makes much sense given the systemd unit doesn't do `Type=forking`, no?
