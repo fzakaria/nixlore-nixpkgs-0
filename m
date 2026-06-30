@@ -1,26 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
-Date: Tue, 30 Jun 2026 16:02:32 +0000
-Message-ID: <537075.rc3500155278@nixpkgs.nixlore.dev>
-In-Reply-To: <537075.patch.0a7001f10724@nixpkgs.nixlore.dev>
-References: <537075@nixpkgs.nixlore.dev> <537075.patch.0a7001f10724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: make tree-sitter-grammars an overridable scope
+Date: Tue, 30 Jun 2026 16:08:15 +0000
+Message-ID: <537058.rc3500191699@nixpkgs.nixlore.dev>
+In-Reply-To: <537058.patch.f88c48642903@nixpkgs.nixlore.dev>
+References: <537058@nixpkgs.nixlore.dev> <537058.patch.f88c48642903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#discussion_r3500155278
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058#discussion_r3500191699
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -598,8 +598,11 @@ with pkgs;
->              inherit perl;
->            };
->            libssh2 = buildPackages.libssh2.override {
-> +            autoconf = autoconf.override { fetchurl = stdenv.fetchurlBoot; };
-> +            automake = automake.override { fetchurl = stdenv.fetchurlBoot; };
-> +            curl = curl.override { fetchurl = stdenv.fetchurlBoot; };
+> diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+> @@ -112,7 +98,46 @@ let
+> [...]
+> +    #
+> +    # The set carries package-set helpers (`callPackage`, `overrideScope`, …)
+> +    # alongside the grammars, so prefer a grammar-only view when iterating:
+> +    #   `.derivations`  attrset of every grammar derivation
+> +    #   `.allGrammars`  list of non-broken grammar derivations
+> +    #   `.withPlugins`  build a grammar link farm
+> +  */
+> +  grammarsScope = lib.makeScope newScope (
 
-This shouldn't be required, as the curl here isn't used in the build of libssh2, only as a test to see whether something that depends on libssh2 correctly builds.
-
-Edit: specifically only the curl override, in case it wasn't clear with the UI
+Should probably just be called `grammars`, no need to make people wonder "what is a scope" if they have no need to be aware.
