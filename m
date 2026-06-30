@@ -1,41 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jdt-language-server: 1.58.0 -> 1.60.0
-Date: Tue, 30 Jun 2026 23:25:43 +0000
-Message-ID: <537222.patch.29188201f4ec@nixpkgs.nixlore.dev>
-In-Reply-To: <537222@nixpkgs.nixlore.dev>
-References: <537222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libretro.m2000: init at 0-unstable-2026-03-31
+Date: Tue, 30 Jun 2026 23:25:57 +0000
+Message-ID: <537223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537222/commits/29188201f4eca45510fdb651684e4e5ebf63f251
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537223
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jd/jdt-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/jd/jdt-language-server/package.nix b/pkgs/by-name/jd/jdt-language-server/package.nix
-index dbfa2cd31415..12d8628926d6 100644
---- a/pkgs/by-name/jd/jdt-language-server/package.nix
-+++ b/pkgs/by-name/jd/jdt-language-server/package.nix
-@@ -7,15 +7,15 @@
- }:
- 
- let
--  timestamp = "202604151538";
-+  timestamp = "202606262232";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jdt-language-server";
--  version = "1.58.0";
-+  version = "1.60.0";
- 
-   src = fetchurl {
-     url = "https://download.eclipse.org/jdtls/milestones/${finalAttrs.version}/jdt-language-server-${finalAttrs.version}-${timestamp}.tar.gz";
--    hash = "sha256-Klu+VeyRtDJTkgUNxCLOrTIgokWbN2a+NeH/9FtKUNk=";
-+    hash = "sha256-6UwwPYGY+XeTCANYJzh3H9GMUsVJKHhBC/IisaqB7x0=";
-   };
- 
-   sourceRoot = ".";
+Adds the `m2000` libretro core.
+
+## Things done
+
+- Built on x86_64-linux with `nix build --no-link -f . libretro.m2000`.
+
+Disclosure: AI was used to assist with this PR body, disclosed separately from commits as required by [CONTRIBUTING.md line 932](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L932). I am responsible for this contribution under [CONTRIBUTING.md line 908](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L908).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537223
+base-commit: bac0e633198f0a59364cf28efb1f6debd1c21ac0
