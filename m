@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Tue, 30 Jun 2026 06:15:21 +0000
-Message-ID: <498415.c4840444135@nixpkgs.nixlore.dev>
-In-Reply-To: <498415@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: add mysql-config dependency
+Date: Tue, 30 Jun 2026 21:44:54 +0000
+Message-ID: <498421.merged.1782855894@nixpkgs.nixlore.dev>
+In-Reply-To: <498421@nixpkgs.nixlore.dev>
+References: <498421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#issuecomment-4840444135
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498421
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow the nixpkgs commit guidelines, namely that review commits must be squashed into the respective commits, here the init commit.
+Merged into master as 91e4120d6710611d0420a807fb15f93a26c5e6d4.
