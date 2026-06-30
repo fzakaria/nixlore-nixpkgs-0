@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "duckunix" <duckunix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: 14.13 -> 14.14
-Date: Tue, 30 Jun 2026 19:40:28 +0000
-Message-ID: <537153.merged.1782848428@nixpkgs.nixlore.dev>
-In-Reply-To: <537153@nixpkgs.nixlore.dev>
-References: <537153@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace: version 26.04.0.73 is not on Citrix's website anymore, only 26.04.0.105
+Date: Tue, 30 Jun 2026 19:40:39 +0000
+Message-ID: <537147.c4847308796@nixpkgs.nixlore.dev>
+In-Reply-To: <537147@nixpkgs.nixlore.dev>
+References: <537147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537153
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537147#issuecomment-4847308796
+X-GitHub-Login: duckunix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f761eb2cedd7ed2c401006980c6b07fe7456b10.
+Thanks for the quick response and for keeping the package up to date.
