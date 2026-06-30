@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bsdiff4: migrate to pyproject
-Date: Tue, 30 Jun 2026 21:37:29 +0000
-Message-ID: <528842.merged.1782855449@nixpkgs.nixlore.dev>
-In-Reply-To: <528842@nixpkgs.nixlore.dev>
-References: <528842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bleach-allowlist: migrate to pyproject
+Date: Tue, 30 Jun 2026 21:37:47 +0000
+Message-ID: <528780.merged.1782855467@nixpkgs.nixlore.dev>
+In-Reply-To: <528780@nixpkgs.nixlore.dev>
+References: <528780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528780
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3e89e94df0e199c4fd6877bf1fe0d71ad9d7412.
+Merged into master as bdf6f148e19a40a0e85550eae23d7a82c137dcd9.
