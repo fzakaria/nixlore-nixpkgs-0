@@ -1,12 +1,12 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] matrix-conduit: update rocksdb dependency
-Date: Tue, 30 Jun 2026 15:41:15 +0000
-Message-ID: <537105.patch.e4e6f97ee888@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] solana-cli: update rocksdb dependency
+Date: Tue, 30 Jun 2026 15:41:16 +0000
+Message-ID: <537105.patch.5b44692fdfd0@nixpkgs.nixlore.dev>
 In-Reply-To: <537105@nixpkgs.nixlore.dev>
 References: <537105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537105/commits/e4e6f97ee888baca1a51654a188704d4b4e805c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537105/commits/5b44692fdfd01407f2803ce606fffc5e6cd85fea
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Related to: #536878
 ---
- pkgs/by-name/ma/matrix-conduit/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/so/solana-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
-index c108a821edec..5b79de8ff978 100644
---- a/pkgs/by-name/ma/matrix-conduit/package.nix
-+++ b/pkgs/by-name/ma/matrix-conduit/package.nix
-@@ -6,7 +6,7 @@
-   sqlite,
-   stdenv,
-   nixosTests,
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index 7a76280783b9..2a70eb684091 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -14,7 +14,7 @@
+   clang,
+   libclang,
+   libusb1,
 -  rocksdb,
 +  rocksdb_10_10,
-   rust-jemalloc-sys,
- }:
+   # Taken from https://github.com/anza-xyz/agave/blob/master/scripts/agave-build-lists.sh
+   solanaPkgs ? [
+     "solana"
+@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage rec {
  
-@@ -37,12 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     sqlite
-     rust-jemalloc-sys
--    rocksdb
-+    rocksdb_10_10
-   ];
- 
-   env = {
--    ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
+     # Used by build.rs in the rocksdb-sys crate. If we don't set these, it would
+     # try to build RocksDB from source.
 -    ROCKSDB_LIB_DIR = "${rocksdb}/lib";
-+    ROCKSDB_INCLUDE_DIR = "${rocksdb_10_10}/include";
 +    ROCKSDB_LIB_DIR = "${rocksdb_10_10}/lib";
-   };
  
-   # tests failed on x86_64-darwin with SIGILL: illegal instruction
+     # Require this on darwin otherwise the compiler starts rambling about missing
+     # cmath functions
