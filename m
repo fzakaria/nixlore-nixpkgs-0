@@ -1,33 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] buildFishPlugin: allow `finalAttrs` pattern
-Date: Tue, 30 Jun 2026 18:39:34 +0000
-Message-ID: <536604.rc3501073859@nixpkgs.nixlore.dev>
-In-Reply-To: <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
-References: <536604@nixpkgs.nixlore.dev> <536604.patch.f9ca6dfff1da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openttd-nml: 0.8.1 -> 0.9.0, adopt, modernise, enable upstream tests
+Date: Tue, 30 Jun 2026 18:41:01 +0000
+Message-ID: <536900.c4846848424@nixpkgs.nixlore.dev>
+In-Reply-To: <536900@nixpkgs.nixlore.dev>
+References: <536900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536604#discussion_r3501073859
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536900#issuecomment-4846848424
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/build-fish-plugin.nix b/pkgs/shells/fish/plugins/build-fish-plugin.nix
-> @@ -3,84 +3,69 @@
-> [...]
->  
-> -      runHook postInstall
-> -    '';
-> +        runHook postInstall
-> +      '';
->  
-> -    inherit doCheck;
-> +      doCheck = checkPhase != "";
+## `nixpkgs-review` result
 
-issue (blocking): keep `doCheck` overridable
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-`doCheck = checkPhase != ""` ignores a caller's `doCheck = false`. The previous helper preserved that escape hatch.
+Command: `nixpkgs-review pr 536900`
+Commit: `f6baf3bc9a5c881def3d472b3449d3a656202356`
 
-```suggestion
-      inherit doCheck;
-```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openttd-nml
