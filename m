@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-cli: 3.6.2 -> 3.6.3
-Date: Tue, 30 Jun 2026 19:59:04 +0000
-Message-ID: <532435.merged.1782849544@nixpkgs.nixlore.dev>
-In-Reply-To: <532435@nixpkgs.nixlore.dev>
-References: <532435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stable-diffusion-cpp: master-652-92dc726 -> master-707-5a34bc7
+Date: Tue, 30 Jun 2026 21:29:26 +0000
+Message-ID: <532387.c4848070358@nixpkgs.nixlore.dev>
+In-Reply-To: <532387@nixpkgs.nixlore.dev>
+References: <532387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532435
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532387#issuecomment-4848070358
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff5862574bceefa192f57f027621d19f6195c517.
+* https://github.com/NixOS/nixpkgs/pull/510227
+* https://github.com/NixOS/nixpkgs/pull/531786
