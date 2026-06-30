@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 20:46:02 +0000
-Message-ID: <537167.rc3501738273@nixpkgs.nixlore.dev>
-In-Reply-To: <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev> <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
+Date: Tue, 30 Jun 2026 20:46:58 +0000
+Message-ID: <537075.c4847780773@nixpkgs.nixlore.dev>
+In-Reply-To: <537075@nixpkgs.nixlore.dev>
+References: <537075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3501738273
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#issuecomment-4847780773
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -1,38 +1,85 @@
-> [...]
-> +#
-> +# /home/runner/work/_temp/nixos-rebuild.aw8hzmq7/ssh-ea7c10de83787b1dec3f06ef20ee26b38c6bb0a5.x9MDykk4gmASsl3R
-> +# |-------------- TMPDIR ----------------------|^|----------------- ssh-%C -----------------||---------------|
-> +#                                               |                                                   |
-> +#                                  Don't forget about this path                         SSH_CONTROL_PATH_SUFFIX_LENGTH
-> +#                                     separator character!
-> +#
-> +MAX_TMPDIR_LENGTH = (
+> I didn't see this one at a glance, as it wasn't mentioned explicitly.
 
-Unless `mypy` complains, this should be `Final`.
+It is mentioned in https://github.com/NixOS/nixpkgs/issues/532920 (will be closed by this PR).
