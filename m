@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] rust-cbindgen: 0.29.3 -> 0.29.4
-Date: Tue, 30 Jun 2026 02:16:44 +0000
-Message-ID: <536867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rust-cbindgen: 0.29.3 -> 0.29.4
+Date: Tue, 30 Jun 2026 02:16:45 +0000
+Message-ID: <536867.patch.26dd56549d91@nixpkgs.nixlore.dev>
+In-Reply-To: <536867@nixpkgs.nixlore.dev>
+References: <536867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536867/commits/26dd56549d918a7460b53d4582addb1088bde50d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #531195.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/mozilla/cbindgen/blob/v0.29.4/CHANGES
+(cherry picked from commit 0042d4e701714331a5c714b5675a9b10ae888bbb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536867
-base-commit: 7a26e17e583332b556295a9d753a49d6fe7fb8c4
+ pkgs/by-name/ru/rust-cbindgen/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rust-cbindgen/package.nix b/pkgs/by-name/ru/rust-cbindgen/package.nix
+index 88bb855e800b..c6e5427f80c2 100644
+--- a/pkgs/by-name/ru/rust-cbindgen/package.nix
++++ b/pkgs/by-name/ru/rust-cbindgen/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-cbindgen";
+-  version = "0.29.3";
++  version = "0.29.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "cbindgen";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-d0rY7Sk37s8HEZlQq9Sbjj1P+DgygD0Yjx8cXlFKEIA=";
++    hash = "sha256-leeHOwpzXuzg2cTjXehBnCsS+dvU4eIIFtWKeCee20U=";
+   };
+ 
+-  cargoHash = "sha256-UeierkQpfCiB5ES9ZW9hO+0AcI9Ip8qSJ/Nd+I1xrmQ=";
++  cargoHash = "sha256-f6YoDoiVoh0BVPYHFO1FsdI4OCsF+LY72QaD57StdIQ=";
+ 
+   nativeCheckInputs = [
+     cmake
