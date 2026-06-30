@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flix: 0.69.1 -> 0.73.0
-Date: Mon, 29 Jun 2026 23:03:12 +0000
-Message-ID: <501283.merged.1782774192@nixpkgs.nixlore.dev>
-In-Reply-To: <501283@nixpkgs.nixlore.dev>
-References: <501283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iperf2: fix iperf2 cross compilation
+Date: Tue, 30 Jun 2026 18:42:44 +0000
+Message-ID: <501406.c4846862282@nixpkgs.nixlore.dev>
+In-Reply-To: <501406@nixpkgs.nixlore.dev>
+References: <501406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501283
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501406#issuecomment-4846862282
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00de42cebf70c7012b8299d8401aac1c6412caef.
+Thanks for the thorough review @randomizedcoder, that makes my job as a merger much easier :)
+
+Looks like we've missed the 25.11 window, so I'll trigger the equivalent backport for 26.05 once this is in.
