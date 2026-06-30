@@ -1,53 +1,72 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.x1: init at 0-unstable-2026-04-20
-Date: Tue, 30 Jun 2026 23:46:15 +0000
-Message-ID: <537229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.x1: init at 0-unstable-2026-04-20
+Date: Tue, 30 Jun 2026 23:46:16 +0000
+Message-ID: <537229.patch.ebb994f322eb@nixpkgs.nixlore.dev>
+In-Reply-To: <537229@nixpkgs.nixlore.dev>
+References: <537229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537229/commits/ebb994f322ebff702865b46514f1e945e5185ba3
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `x1` libretro core.
-
-Built on x86_64-linux with `nix build --no-link -f . libretro.x1`.
-
-Disclosure: AI was used to assist with this PR body, disclosed separately from commits as required by [CONTRIBUTING.md line 932](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L932). I am responsible for this contribution under [CONTRIBUTING.md line 908](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L908).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537229
-base-commit: cd0a087a1c68e5f83be528048c09ee157c534891
+ pkgs/by-name/li/libretroPackages/cores/x1.nix | 33 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/x1.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/x1.nix b/pkgs/by-name/li/libretroPackages/cores/x1.nix
+new file mode 100644
+index 000000000000..fc2b0d82c955
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/x1.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "x1";
++  version = "0-unstable-2026-04-20";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "xmil-libretro";
++    rev = "3e7960a433c3bca820f8b8f5511a2b92bd666829";
++    hash = "sha256-a7Od60evOUk+PierbNRUeRXi0LFDhCSuW9izJ0wmzMY=";
++  };
++
++  sourceRoot = "source";
++  makefile = "libretro/Makefile.libretro";
++
++  postPatch = ''
++    substituteInPlace libretro/Makefile.libretro \
++      --replace-fail 'XMIL_PATH := ..' 'XMIL_PATH := .' \
++      --replace-fail 'CORE_DIR := .' 'CORE_DIR := libretro' \
++      --replace-fail '--version-script=link.T' '--version-script=libretro/link.T'
++  '';
++
++  meta = {
++    description = "Sharp X1 emulator core for libretro";
++    homepage = "https://github.com/libretro/xmil-libretro";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ kaistarkk ];
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 0a8296d5d411..c33072360c47 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -231,5 +231,7 @@ lib.makeScope newScope (self: {
+ 
+   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix { };
+ 
++  x1 = self.callPackage ./cores/x1.nix { };
++
+   yabause = self.callPackage ./cores/yabause.nix { };
+ })
