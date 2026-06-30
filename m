@@ -1,102 +1,31 @@
-From: "kxyang" <kx.yang.apply@outlook.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebased: init at 1.1.5
-Date: Tue, 30 Jun 2026 17:29:04 +0000
-Message-ID: <537132.patch.1b0698f3e7aa@nixpkgs.nixlore.dev>
-In-Reply-To: <537132@nixpkgs.nixlore.dev>
-References: <537132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.vectorchord: fix build with rustc 1.96
+Date: Tue, 30 Jun 2026 17:31:44 +0000
+Message-ID: <537113.c4846239887@nixpkgs.nixlore.dev>
+In-Reply-To: <537113@nixpkgs.nixlore.dev>
+References: <537113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537132/commits/1b0698f3e7aaad8d0ba168349cf77ba35b7a371c
-X-GitHub-Login: Oops418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537113#issuecomment-4846239887
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rebased/package.nix | 77 +++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/re/rebased/package.nix
+Ok, this was hard, but seems like I found the source of the problem :D
+Described this in #staging:nixos.org matrix:
 
-diff --git a/pkgs/by-name/re/rebased/package.nix b/pkgs/by-name/re/rebased/package.nix
-new file mode 100644
-index 000000000000..f5daf16c64ea
---- /dev/null
-+++ b/pkgs/by-name/re/rebased/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+  makeDesktopItem,
-+  git,
-+}:
-+
-+let
-+  pname = "rebased";
-+  version = "1.1.5";
-+
-+  src = fetchurl {
-+    url =
-+      {
-+        x86_64-linux = "https://github.com/DetachHead/rebased/releases/download/${version}/Rebased-x86_64.AppImage";
-+        aarch64-linux = "https://github.com/DetachHead/rebased/releases/download/${version}/Rebased-aarch64.AppImage";
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+    hash =
-+      {
-+        x86_64-linux = "sha256-AJumwyhrt0kD+TrG5uFFSymJt+YupXhoEtjIRNlYzuc=";
-+        aarch64-linux = "sha256-G4YT1SCzRM5cjuT2RH4o1UL1Jv4AMT0iqqjyHrSuknA=";
-+      }
-+      .${stdenv.hostPlatform.system};
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit pname version src;
-+  };
-+
-+  desktopItem = makeDesktopItem {
-+    name = "rebased";
-+    exec = "rebased %U";
-+    icon = "rebased";
-+    desktopName = "Rebased";
-+    comment = "A git client based on the IntelliJ platform";
-+    categories = [
-+      "Development"
-+      "IDE"
-+    ];
-+    startupWMClass = "jetbrains-rebased";
-+    startupNotify = true;
-+  };
-+in
-+(appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraPkgs = pkgs: [
-+    git
-+  ];
-+
-+  extraInstallCommands = ''
-+    install -Dm444 ${appimageContents}/usr/bin/idea.svg \
-+      $out/share/icons/hicolor/scalable/apps/rebased.svg
-+    install -Dm444 ${desktopItem}/share/applications/*.desktop \
-+      -t $out/share/applications
-+  '';
-+
-+  meta = {
-+    description = "Git client based on the IntelliJ platform";
-+    homepage = "https://github.com/DetachHead/rebased";
-+    license = lib.licenses.asl20;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = "rebased";
-+    maintainers = with lib.maintainers; [ Oops418 ];
-+  };
-+}).overrideAttrs
-+  (_: {
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+  })
+There is a mismatch in versions of llvm we bundle with rustc in nixpkgs, and upstream rustc (e.g oxalica rust-overlay) expects
+
+rustc packaged at staging-next expects llvm to be built with this fix: https://github.com/rust-lang/llvm-project/commit/94e2c19f86a699d7a19ff0f4130b696699189c8d
+It is included in official release of rustc 1.96, but is missing from nixpkgs rustc 1.96 as it is using system llvm without this fix
+
+Simple reproducer I found is:
+
+```
+use std::arch::x86_64::{_mm512_dpbusd_epi32,__m512i};
+#[target_feature(enable = "avx512vnni")]
+pub unsafe fn dp(a:__m512i,b:__m512i,c:__m512i)->__m512i{_mm512_dpbusd_epi32(a, b, c)}
+```
+
+You can build this code on godbolt's rustc 1.96/with oxalica's rust-overlay, but nixpkgs rustc fails to build it with "rustc-LLVM ERROR: Cannot select: intrinsic %llvm.x86.avx512.vpdpbusd.512" error"
