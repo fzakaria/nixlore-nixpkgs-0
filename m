@@ -1,45 +1,37 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-authentication-service: add matrix team to maintainers
-Date: Tue, 30 Jun 2026 07:25:50 +0000
-Message-ID: <536915.patch.0e8889de25fa@nixpkgs.nixlore.dev>
-In-Reply-To: <536915@nixpkgs.nixlore.dev>
-References: <536915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 33.0.6 -> 33.0.7
+Date: Tue, 30 Jun 2026 07:26:32 +0000
+Message-ID: <536784.c4840927950@nixpkgs.nixlore.dev>
+In-Reply-To: <536784@nixpkgs.nixlore.dev>
+References: <536784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536915/commits/0e8889de25fafc1e376be3787e4d1b67e9ae3263
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536784#issuecomment-4840927950
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/matrix/matrix-authentication-service.nix      | 2 +-
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/tests/matrix/matrix-authentication-service.nix b/nixos/tests/matrix/matrix-authentication-service.nix
-index 7fac403e8421..2e93652b495e 100644
---- a/nixos/tests/matrix/matrix-authentication-service.nix
-+++ b/nixos/tests/matrix/matrix-authentication-service.nix
-@@ -67,7 +67,7 @@ in
- 
-   name = "matrix-authentication-service-upstream";
-   meta = {
--    maintainers = pkgs.matrix-authentication-service.meta.maintainers ++ lib.teams.matrix.members;
-+    teams = [ lib.teams.matrix ];
-   };
- 
-   nodes = {
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 9d063b4fa960..38b359752e54 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -113,7 +113,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/element-hq/matrix-authentication-service";
-     changelog = "https://github.com/element-hq/matrix-authentication-service/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ teutat3s ];
-+    teams = [ lib.teams.matrix ];
-     mainProgram = "mas-cli";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536784`
+Commit: [`1087827a1086a18f4e477159f4788ddc07918060`](https://github.com/NixOS/nixpkgs/commit/1087827a1086a18f4e477159f4788ddc07918060) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1087827a1086a18f4e477159f4788ddc07918060..pull/536784/head))
+Merge: [`bc09e7fd1086b5827adbf031fecde773812cd7a3`](https://github.com/NixOS/nixpkgs/commit/bc09e7fd1086b5827adbf031fecde773812cd7a3)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28427052689/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-client
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nextcloud-client
