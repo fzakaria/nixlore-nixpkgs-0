@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-06-13 -> 0-unstable-2026-06-28
-Date: Tue, 30 Jun 2026 12:41:51 +0000
-Message-ID: <534057.merged.1782823311@nixpkgs.nixlore.dev>
-In-Reply-To: <534057@nixpkgs.nixlore.dev>
-References: <534057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neard: 0.19-unstable-2024-07-02 -> 0.20
+Date: Tue, 30 Jun 2026 12:47:55 +0000
+Message-ID: <534392.r4600422474@nixpkgs.nixlore.dev>
+In-Reply-To: <534392@nixpkgs.nixlore.dev>
+References: <534392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534057
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392#pullrequestreview-4600422474
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 373ffc1d5a66f14dbb9c3eac1d092ea21ae1c179.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
