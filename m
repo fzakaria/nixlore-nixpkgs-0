@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nugget-doom: 5.0.0 -> 5.1.0
+Subject: Re: [PATCH 0/1] openmeters: 1.7.0 -> 1.9.1
 Date: Tue, 30 Jun 2026 17:42:04 +0000
-Message-ID: <536890.merged.1782841324@nixpkgs.nixlore.dev>
-In-Reply-To: <536890@nixpkgs.nixlore.dev>
-References: <536890@nixpkgs.nixlore.dev>
+Message-ID: <536896.merged.1782841324@nixpkgs.nixlore.dev>
+In-Reply-To: <536896@nixpkgs.nixlore.dev>
+References: <536896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536896
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df2532f29502a4973e6900434a0721a957b4250.
+Merged into master as 7bf9f40e75a23648607e618c280e558af2554fc4.
