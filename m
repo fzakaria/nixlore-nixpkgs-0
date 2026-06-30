@@ -1,72 +1,51 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.sameduck: init at 0-unstable-2026-04-20
-Date: Tue, 30 Jun 2026 23:36:07 +0000
-Message-ID: <537226.patch.3dcd84250833@nixpkgs.nixlore.dev>
-In-Reply-To: <537226@nixpkgs.nixlore.dev>
-References: <537226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: fix pnpm vulnerable version
+Date: Tue, 30 Jun 2026 23:38:39 +0000
+Message-ID: <537227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537226/commits/3dcd8425083356085bd46723344808ac2157a33e
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537227
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- .../li/libretroPackages/cores/sameduck.nix    | 32 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/sameduck.nix
+Fix vulnerable pnpm version.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/sameduck.nix b/pkgs/by-name/li/libretroPackages/cores/sameduck.nix
-new file mode 100644
-index 000000000000..11d1a822afed
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/sameduck.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  mkLibretroCore,
-+  which,
-+}:
-+mkLibretroCore {
-+  core = "sameduck";
-+  version = "0-unstable-2026-04-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "libretro";
-+    repo = "sameduck";
-+    rev = "f0286ee9d6c44950d9a442463ffdb1ff014a5d5b";
-+    hash = "sha256-R7nay5yuxTlxbVbI0UYnzpQvPXwMJt+8hCnC90/dkR0=";
-+  };
-+
-+  extraNativeBuildInputs = [
-+    gitMinimal
-+    which
-+  ];
-+  preBuild = "cd libretro";
-+  makefile = "Makefile";
-+
-+  meta = {
-+    description = "Mega Duck emulator core for libretro";
-+    homepage = "https://github.com/libretro/sameduck";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kaistarkk ];
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 0a8296d5d411..37e1520994db 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -169,6 +169,8 @@ lib.makeScope newScope (self: {
- 
-   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
- 
-+  sameduck = self.callPackage ./cores/sameduck.nix { };
-+
-   sameboy = self.callPackage ./cores/sameboy.nix { };
- 
-   scummvm = self.callPackage ./cores/scummvm.nix { };
+refs #536623
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [z] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537227
+base-commit: 39b92caca76274e7673f27b09d6c3734df0ed931
