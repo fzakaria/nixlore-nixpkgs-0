@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libssh2: apply security patches
-Date: Tue, 30 Jun 2026 14:24:36 +0000
-Message-ID: <533237.c4844528798@nixpkgs.nixlore.dev>
-In-Reply-To: <533237@nixpkgs.nixlore.dev>
-References: <533237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mock: switch to pyproject
+Date: Tue, 30 Jun 2026 18:45:23 +0000
+Message-ID: <533542.r4603174588@nixpkgs.nixlore.dev>
+In-Reply-To: <533542@nixpkgs.nixlore.dev>
+References: <533542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533237#issuecomment-4844528798
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533542#pullrequestreview-4603174588
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Replacement PR](https://github.com/NixOS/nixpkgs/pull/537075), currently broken.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
