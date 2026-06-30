@@ -1,29 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkrun-efi: 1.19.0 -> 1.19.3
-Date: Tue, 30 Jun 2026 19:23:14 +0000
-Message-ID: <536465.c4847177353@nixpkgs.nixlore.dev>
-In-Reply-To: <536465@nixpkgs.nixlore.dev>
-References: <536465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] longcat: 0.0.17 -> 0.0.18
+Date: Tue, 30 Jun 2026 19:23:20 +0000
+Message-ID: <536412.r4603449051@nixpkgs.nixlore.dev>
+In-Reply-To: <536412@nixpkgs.nixlore.dev>
+References: <536412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536465#issuecomment-4847177353
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536412#pullrequestreview-4603449051
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536465`
-Commit: `ecfa0cc4f75b00d0f63e66460241f18f24acb929`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- colima
-- libkrun-efi
-- krunkit
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
