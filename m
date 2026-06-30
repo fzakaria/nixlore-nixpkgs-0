@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] komikku: 50.4.0 -> 50.8.0
-Date: Tue, 30 Jun 2026 10:25:59 +0000
-Message-ID: <536825.merged.1782815159@nixpkgs.nixlore.dev>
-In-Reply-To: <536825@nixpkgs.nixlore.dev>
-References: <536825@nixpkgs.nixlore.dev>
+Subject: lean4 is not automatically updated by the nixpkgs bot
+Date: Tue, 30 Jun 2026 10:26:18 +0000
+Message-ID: <536990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536990
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4428b8ef968f67c60c0838cdda59ba985fb7fb0c.
+The lean4 package has a relatively simple update procedure (when it works), which is just changing the version and hash of the source.  For other packages, the bot is capable of automatically making these updates, which in turn means that maintainers of lean4 can commit the update.  This is especially important as the lean4 maintainer team has no commiter in it.
+
+However, for lean4, there doesn't seem to be automatically written updates, even though there seems to be some code for it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/536990
