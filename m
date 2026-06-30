@@ -1,17 +1,17 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgreen: 1.6.4 -> 1.6.5
-Date: Tue, 30 Jun 2026 03:00:24 +0000
-Message-ID: <536445.r4596891210@nixpkgs.nixlore.dev>
-In-Reply-To: <536445@nixpkgs.nixlore.dev>
-References: <536445@nixpkgs.nixlore.dev>
+Subject: Re: ncdu: Unmaintained package
+Date: Tue, 30 Jun 2026 03:21:55 +0000
+Message-ID: <536471.c4839567477@nixpkgs.nixlore.dev>
+In-Reply-To: <536471@nixpkgs.nixlore.dev>
+References: <536471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536445#pullrequestreview-4596891210
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536471#issuecomment-4839567477
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
+Unfortunate that this has happened.
+I see no other package of his in nixpkgs other than ncdu.
+I will create the pr, but a suitable replacement would be `gdu` command which is packaged.
