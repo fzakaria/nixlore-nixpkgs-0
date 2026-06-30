@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresty: fix lib.optional misuse in configureFlags
-Date: Sat, 27 Jun 2026 23:49:35 +0000
-Message-ID: <519561.c4823053395@nixpkgs.nixlore.dev>
-In-Reply-To: <519561@nixpkgs.nixlore.dev>
-References: <519561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jalv: 1.6.8 -> 1.10.0
+Date: Tue, 30 Jun 2026 19:00:36 +0000
+Message-ID: <519669.c4847005596@nixpkgs.nixlore.dev>
+In-Reply-To: <519669@nixpkgs.nixlore.dev>
+References: <519669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519561#issuecomment-4823053395
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519669#issuecomment-4847005596
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #536146
+Zix update in staging
