@@ -1,27 +1,30 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datacatalog: 3.29.0 -> 3.31.0
-Date: Tue, 30 Jun 2026 02:05:05 +0000
-Message-ID: <536864.c4839221464@nixpkgs.nixlore.dev>
-In-Reply-To: <536864@nixpkgs.nixlore.dev>
-References: <536864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: 7.8.2 -> 8.0.0
+Date: Tue, 30 Jun 2026 02:05:42 +0000
+Message-ID: <536765.c4839224694@nixpkgs.nixlore.dev>
+In-Reply-To: <536765@nixpkgs.nixlore.dev>
+References: <536765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536864#issuecomment-4839221464
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536765#issuecomment-4839224694
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@hatch01 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hatch01 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hatch01 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 536864 --checkout commit --package python3Packages.google-cloud-datacatalog`
-Commit: `9a8a028e8c8fd81ae37965ad5ea47282ee951bc9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.google-cloud-datacatalog
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
