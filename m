@@ -1,123 +1,115 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] tree-sitter: make tree-sitter-grammars an overridable scope
-Date: Tue, 30 Jun 2026 13:06:39 +0000
-Message-ID: <537058.patch.f88c48642903@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tree-sitter-grammars: consume scoped package set
+Date: Tue, 30 Jun 2026 13:06:40 +0000
+Message-ID: <537058.patch.f8a16a306851@nixpkgs.nixlore.dev>
 In-Reply-To: <537058@nixpkgs.nixlore.dev>
 References: <537058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058/commits/f88c48642903be5a959de1584c13ba49cf3cf3e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058/commits/f8a16a306851039b0623d3354681e5ea51f17814
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs.tree-sitter-grammars was a flat recurseIntoAttrs of builtGrammars. Point it at the existing grammarsScope so it carries .overrideScope, and add grammar-only views to that scope — derivations (attrset), allGrammars (non-broken list), and withPlugins — so it stays iterable alongside the package-set helpers. builtGrammars remains the stock, non-overridden set.
+Read grammars from the public tree-sitter-grammars scope, via its derivations and allGrammars views, in emacs treesit-grammars, diffsitter, the python bindings, and nvim-treesitter, instead of tree-sitter.builtGrammars. An overrideScope override of the set now propagates to these packages.
 ---
- pkgs/by-name/tr/tree-sitter/package.nix | 60 +++++++++++++++----------
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 37 insertions(+), 25 deletions(-)
+ .../treesit-grammars/package.nix              |  4 +--
+ .../vim/plugins/nvim-treesitter/overrides.nix |  3 ++-
+ pkgs/by-name/di/diffsitter/package.nix        | 25 +++++--------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 11 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-index cc4522b35f21..7ed95889f5d2 100644
---- a/pkgs/by-name/tr/tree-sitter/package.nix
-+++ b/pkgs/by-name/tr/tree-sitter/package.nix
-@@ -75,26 +75,12 @@ let
-   */
-   builtGrammars = lib.mapAttrs (_: lib.makeOverridable buildGrammar) grammars;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
+index aa1931869d6b..ed8e4eaa3521 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
+@@ -15,9 +15,9 @@ let
  
--  /**
--    # Extensible package set for tree-sitter grammars.
--    # Provides .override and .extend for customization.
--    # Note: Use builtGrammars (not this) when iterating over grammars,
--    # as this includes package set functions alongside derivations
--  */
--  grammarsScope = lib.makeScope newScope (self: builtGrammars);
--
--  # Usage:
--  # pkgs.tree-sitter.withPlugins (p: [ p.tree-sitter-c p.tree-sitter-java ... ])
--  #
--  # or for all grammars:
--  # pkgs.tree-sitter.withPlugins (_: pkgs.tree-sitter.allGrammars)
--  # which is equivalent to
--  # pkgs.tree-sitter.withPlugins (p: builtins.attrValues p)
+   # Usage:
+   # treesit-grammars.with-grammars (p: [ p.tree-sitter-bash p.tree-sitter-c ... ])
+-  with-grammars = fn: grammarPackage (fn pkgs.tree-sitter.builtGrammars);
++  with-grammars = fn: grammarPackage (fn pkgs.tree-sitter-grammars.derivations);
+ 
+-  with-all-grammars = grammarPackage pkgs.tree-sitter.allGrammars;
++  with-all-grammars = grammarPackage pkgs.tree-sitter-grammars.allGrammars;
+ in
+ {
+   inherit with-grammars with-all-grammars;
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+index 84051feecadc..9eb050654f91 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+@@ -4,6 +4,7 @@
+   symlinkJoin,
+   vimUtils,
+   tree-sitter,
++  tree-sitter-grammars,
+   neovim,
+   neovimUtils,
+   runCommand,
+@@ -127,7 +128,7 @@ let
+   withPlugins =
+     f:
+     let
+-      selectedGrammars = f (tree-sitter.builtGrammars // builtGrammars);
++      selectedGrammars = f (tree-sitter-grammars.derivations // builtGrammars);
+ 
+       grammarPlugins = map grammarToPlugin selectedGrammars;
+ 
+diff --git a/pkgs/by-name/di/diffsitter/package.nix b/pkgs/by-name/di/diffsitter/package.nix
+index 5397cd711ed1..30b802e3149f 100644
+--- a/pkgs/by-name/di/diffsitter/package.nix
++++ b/pkgs/by-name/di/diffsitter/package.nix
+@@ -4,32 +4,19 @@
+   linkFarm,
+   makeWrapper,
+   rustPlatform,
+-  tree-sitter,
++  tree-sitter-grammars,
+   gitUpdater,
+   versionCheckHook,
+ }:
+ 
+ let
+   # based on https://github.com/NixOS/nixpkgs/blob/aa07b78b9606daf1145a37f6299c6066939df075/pkgs/development/tools/parsing/tree-sitter/default.nix#L85-L104
 -  withPlugins =
 -    grammarFn:
 -    let
--      grammars = grammarFn builtGrammars;
+-      grammars = grammarFn tree-sitter.builtGrammars;
 -    in
-+  grammarDerivationsFrom = lib.filterAttrs (
-+    name: value: lib.hasPrefix "tree-sitter-" name && lib.isDerivation value
-+  );
-+
-+  mkGrammarLinkFarm =
-+    grammars:
-     linkFarm "grammars" (
-       map (
-         drv:
-@@ -112,7 +98,32 @@ let
-       ) grammars
-     );
+-    linkFarm "grammars" (
+-      map (
+-        drv:
+-        let
+-          name = lib.strings.getName drv;
+-        in
+-        {
+-          name = "lib" + (lib.strings.removeSuffix "-grammar" name) + ".so";
+-          path = "${drv}/parser";
+-        }
+-      ) grammars
+-    );
++  grammarToAttrSet = drv: {
++    name = "lib" + (lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)) + ".so";
++    path = "${drv}/parser";
++  };
  
--  allGrammars = lib.filter (p: !(p.meta.broken or false)) (lib.attrValues builtGrammars);
-+  /**
-+    Extensible package set of compiled tree-sitter grammars.
-+
-+    Exposed as `pkgs.tree-sitter-grammars` and `pkgs.tree-sitter.grammarsScope`.
-+    Customize with `.overrideScope`; overrides propagate to every consumer that
-+    reads the scope, including the grammar-only views below (which the
-+    `pkgs.tree-sitter` passthru re-exports so there is a single source of truth):
-+
-+      `.derivations`  attrset of every grammar derivation
-+      `.allGrammars`  list of non-broken grammar derivations
-+      `.withPlugins`  build a grammar link farm
-+
-+    The scope also carries package-set helpers (`callPackage`, `overrideScope`,
-+    …) alongside the grammars, so prefer one of the views above when iterating.
-+  */
-+  grammarsScope = lib.makeScope newScope (
-+    self:
-+    builtGrammars
-+    // {
-+      derivations = grammarDerivationsFrom self;
-+      allGrammars = lib.filter (p: !(p.meta.broken or false)) (
-+        lib.attrValues (grammarDerivationsFrom self)
-+      );
-+      withPlugins = grammarFn: mkGrammarLinkFarm (grammarFn (grammarDerivationsFrom self));
-+    }
-+  );
+-  libPath = withPlugins (_: tree-sitter.allGrammars);
++  libPath = linkFarm "grammars" (map grammarToAttrSet tree-sitter-grammars.allGrammars);
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "diffsitter";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 81b1bd4dac5a..ee00178ee9c7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20302,7 +20302,7 @@ self: super: with self; {
+             "tree-sitter-sshclientconfig"
+             "tree-sitter-templ"
+           ])
+-        ) pkgs.tree-sitter.builtGrammars
++        ) pkgs.tree-sitter-grammars.derivations
+       )
+   );
  
-   isWasi = stdenv.hostPlatform.isWasi;
- 
-@@ -237,14 +248,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru = {
-     inherit
--      grammars
-       buildGrammar
-       builtGrammars
-+      grammars
-       grammarsScope
--      withPlugins
--      allGrammars
-       ;
- 
-+    # Keep legacy `pkgs.tree-sitter` views wired to the overridable scope.
-+    inherit (grammarsScope) allGrammars withPlugins;
-+
-     updateScript = nix-update-script { };
- 
-     tests = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86aaa2256976..c945dd809bbe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5450,7 +5450,7 @@ with pkgs;
- 
-   tflint-plugins = recurseIntoAttrs (callPackage ../development/tools/analysis/tflint-plugins { });
- 
--  tree-sitter-grammars = recurseIntoAttrs tree-sitter.builtGrammars;
-+  tree-sitter-grammars = recurseIntoAttrs tree-sitter.grammarsScope;
- 
-   uhdMinimal = uhd.override {
-     enableUtils = false;
