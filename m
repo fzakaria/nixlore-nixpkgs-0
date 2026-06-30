@@ -1,23 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
-Date: Tue, 30 Jun 2026 08:05:36 +0000
-Message-ID: <536888.rc3497135347@nixpkgs.nixlore.dev>
-In-Reply-To: <536888.patch.88cd12125a8d@nixpkgs.nixlore.dev>
-References: <536888@nixpkgs.nixlore.dev> <536888.patch.88cd12125a8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmemcached: fix build on darwin
+Date: Tue, 30 Jun 2026 08:05:39 +0000
+Message-ID: <536918.r4598478596@nixpkgs.nixlore.dev>
+In-Reply-To: <536918@nixpkgs.nixlore.dev>
+References: <536918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888#discussion_r3497135347
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536918#pullrequestreview-4598478596
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pd/pdfcpu/package.nix b/pkgs/by-name/pd/pdfcpu/package.nix
-> @@ -33,12 +33,12 @@ buildGoModule (finalAttrs: {
->      postFetch = ''
->        cd "$out"
->        git rev-parse HEAD > $out/COMMIT
-> -      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
-> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%d %H:%M:%S %Z' > $out/SOURCE_DATE
+Approved.
 
-Why is this & subsequent changes are needed?
+Pulling a simple upstream patch, looks great to me.  (and checked the build)
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
