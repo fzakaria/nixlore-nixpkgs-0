@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-os-config: 1.24.0 -> 1.25.0
-Date: Tue, 30 Jun 2026 05:49:27 +0000
-Message-ID: <536901.patch.c75fa2e381bf@nixpkgs.nixlore.dev>
-In-Reply-To: <536901@nixpkgs.nixlore.dev>
-References: <536901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] openttd-nml: 0.8.1 -> 0.9.0, adopt, modernise, enable upstream tests
+Date: Tue, 30 Jun 2026 05:54:10 +0000
+Message-ID: <536900.c4840328669@nixpkgs.nixlore.dev>
+In-Reply-To: <536900@nixpkgs.nixlore.dev>
+References: <536900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536901/commits/c75fa2e381bf095cd17f40e8e04fd42d7a4569b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536900#issuecomment-4840328669
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 1981e59db386..fa5d7857a313 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-os-config";
--  version = "1.24.0";
-+  version = "1.25.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_os_config";
-     inherit version;
--    hash = "sha256-3fZOrEfA2pSD1XO33pq+1IpabL4nkxrpQ5aJn1mOAZI=";
-+    hash = "sha256-LgJxfWoNq+j26/e5s36yi19w4zWL18rwzdvPhDswPaE=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 536900`
+Commit: [`f6baf3bc9a5c881def3d472b3449d3a656202356`](https://github.com/NixOS/nixpkgs/commit/f6baf3bc9a5c881def3d472b3449d3a656202356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6baf3bc9a5c881def3d472b3449d3a656202356..pull/536900/head))
+Merge: [`8e8854e31a5545c6ef569cd590c651c3d412b553`](https://github.com/NixOS/nixpkgs/commit/8e8854e31a5545c6ef569cd590c651c3d412b553)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/28423336167/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openttd-nml
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openttd-nml
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- openttd-nml
