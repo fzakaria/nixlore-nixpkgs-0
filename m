@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.11 -> 0.4.12
-Date: Tue, 30 Jun 2026 09:49:22 +0000
-Message-ID: <536942.merged.1782812962@nixpkgs.nixlore.dev>
-In-Reply-To: <536942@nixpkgs.nixlore.dev>
-References: <536942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtransmission_4: 4.1.2 -> 4.1.3
+Date: Tue, 30 Jun 2026 09:50:34 +0000
+Message-ID: <536970.c4842040488@nixpkgs.nixlore.dev>
+In-Reply-To: <536970@nixpkgs.nixlore.dev>
+References: <536970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536942
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536970#issuecomment-4842040488
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17468b62e0814cc3066adcdbddde325b5c8949a4.
+@NixOS/nixpkgs-merge-bot merge
