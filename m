@@ -1,19 +1,15 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mealie: 3.19.2 -> 3.20.0
-Date: Tue, 30 Jun 2026 17:04:48 +0000
-Message-ID: <534972.r4602497727@nixpkgs.nixlore.dev>
-In-Reply-To: <534972@nixpkgs.nixlore.dev>
-References: <534972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.x509: 1.0.6 -> 1.1.0
+Date: Tue, 30 Jun 2026 17:12:07 +0000
+Message-ID: <535055.merged.1782839527@nixpkgs.nixlore.dev>
+In-Reply-To: <535055@nixpkgs.nixlore.dev>
+References: <535055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534972#pullrequestreview-4602497727
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535055
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Eschguy <Eschguy@users.noreply.github.com>
+Merged into master as c31aedc11fd11ba385baf775c3e527948fa8f065.
