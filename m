@@ -1,51 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] music-assistant-desktop: 0.4.2 -> 0.4.4
+Subject: [PATCH 0/1] [Backport release-26.05] nitter: 0-unstable-2026-01-29 -> 0-unstable-2026-06-16
 Date: Tue, 30 Jun 2026 07:23:26 +0000
-Message-ID: <536912.patch.ed9a503b474d@nixpkgs.nixlore.dev>
-In-Reply-To: <536912@nixpkgs.nixlore.dev>
-References: <536912@nixpkgs.nixlore.dev>
+Message-ID: <536913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536912/commits/ed9a503b474d17954bcfb9d0edb26c791005022e
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/desktop-app/compare/0.4.2...0.4.4
+Bot-based backport to `release-26.05`, triggered by a label in #532574.
 
-Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.4.3
-Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.4.4
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/mu/music-assistant-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mu/music-assistant-desktop/package.nix b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-index 54179caddd17..24342160219b 100644
---- a/pkgs/by-name/mu/music-assistant-desktop/package.nix
-+++ b/pkgs/by-name/mu/music-assistant-desktop/package.nix
-@@ -30,13 +30,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "music-assistant-desktop";
--  version = "0.4.2";
-+  version = "0.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "desktop-app";
-     tag = finalAttrs.version;
--    hash = "sha256-AzKUv0lEpxM4lVEmgDV89RCD78YKcGNj1FTBs8spdyI=";
-+    hash = "sha256-t63DUejUyNnOD7gIPow/xsCo2TcmDaK3C5R+TkoBZo8=";
-   };
- 
-   patches = [
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-PevHpvDIlah0jQw/mZkDxQ5xY3t6KicGLlDYbtPco5A=";
-+  cargoHash = "sha256-Z7iyPEEPvUhVLma4n20faoz47CK+PHAIB6epNDF5sUo=";
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
+GitHub: https://github.com/NixOS/nixpkgs/pull/536913
+base-commit: 5a7eed04a6a485a4e1cdc4c9226cc33a97f3c3e3
