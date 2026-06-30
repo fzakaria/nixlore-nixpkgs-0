@@ -1,27 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
-Date: Tue, 30 Jun 2026 15:15:05 +0000
-Message-ID: <537075.r4601598417@nixpkgs.nixlore.dev>
-In-Reply-To: <537075@nixpkgs.nixlore.dev>
-References: <537075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.2 -> 4.6.3
+Date: Tue, 30 Jun 2026 15:20:56 +0000
+Message-ID: <537085.merged.1782832856@nixpkgs.nixlore.dev>
+In-Reply-To: <537085@nixpkgs.nixlore.dev>
+References: <537085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#pullrequestreview-4601598417
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537085
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The infinite recursion you are having with automake is because automake uses fetchurl, which in nixpkgs uses curl by default, which in turn takes this, which then calls automake again, and we have the infinite loop. A quick look, replacing fetchurl with fetchurlBoot in automake should fix this problem, as this doesn't use curl, instead using the underlying nix builtin fetchurl. Maybe you could even just override this in the header of the file, as the fetchurl we have here is likely the boot one, something like this should work:
-
-```nix
-{
-  ...,
-  fetchurl,
-  ...,
-  automake,
-  automake' ? automake.override { inherit fetchurl; },
-  autoconf,
-  autoconf' ? autoconf.override { inherit fetchurl; },
-}:
-```
+Merged into release-26.05 as ee324729a94c7e41e77fd81f88736659fb53cdd4.
