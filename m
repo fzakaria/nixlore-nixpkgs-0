@@ -1,47 +1,35 @@
-From: "minegameYTB" <minegameYTB@users.noreply.github.com>
+From: "Minegame YTB" <53137994+minegameYTB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] claude-desktop: init at 4.4212.0
-Date: Tue, 30 Jun 2026 23:08:03 +0000
-Message-ID: <537215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add diwangs
+Date: Tue, 30 Jun 2026 23:08:04 +0000
+Message-ID: <537215.patch.621f51a05134@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215/commits/621f51a05134eabb7fb7ab1af0f233d2b1408b06
 X-GitHub-Login: minegameYTB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537215
-base-commit: 2093806e018c1047ae37ee0c4fa965c381508a24
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d68e7635a6e7..fb68a050c2c2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7453,6 +7453,12 @@
+     githubId = 72784348;
+     keys = [ { fingerprint = "8FD2 153F 4889 541A 54F1  E09E 71B6 C31C 8A5A 9D21"; } ];
+   };
++  diwangs = {
++    name = "S. Diwangkara";
++    github = "diwangs";
++    githubId = 27280516;
++    email = "git+nixpkgs@diwangs.is";
++  };
+   dixslyf = {
+     name = "Dixon Sean Low Yan Feng";
+     email = "dixonseanlow@protonmail.com";
