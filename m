@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servarr-ffmpeg: align config flags on upstream
-Date: Mon, 29 Jun 2026 21:36:02 +0000
-Message-ID: <535570.merged.1782768962@nixpkgs.nixlore.dev>
-In-Reply-To: <535570@nixpkgs.nixlore.dev>
-References: <535570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nub: init at 0.2.3
+Date: Tue, 30 Jun 2026 00:11:10 +0000
+Message-ID: <535802.rc3495399667@nixpkgs.nixlore.dev>
+In-Reply-To: <535802.rc3483986465@nixpkgs.nixlore.dev>
+References: <535802@nixpkgs.nixlore.dev> <535802.rc3483986465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535570
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535802#discussion_r3495399667
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe8b897e7b8b278f62b87c248fe9a46150d6d6dc.
+> diff --git a/pkgs/by-name/nu/nub/package.nix b/pkgs/by-name/nu/nub/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    installShellFiles
+> +    makeWrapper
+> +  ]
+> +  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [ autoPatchelfHook ];
+> +
+> +  # The prebuilt Linux binary and nub-native.node link glibc (libc, libm, libgcc_s)
+> +  # and hard-code a /lib64 interpreter — autoPatchelfHook rewrites both for the Nix store.
+> +  buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [ stdenvNoCC.cc.cc.lib ];
+
+If the first part is true, it's also true that `autoPatchelfHook` should fix it, so it's not worrying.
