@@ -1,15 +1,15 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgop: 0.2.2 -> 0.2.3
-Date: Tue, 30 Jun 2026 17:16:45 +0000
-Message-ID: <536957.c4846124238@nixpkgs.nixlore.dev>
-In-Reply-To: <536957@nixpkgs.nixlore.dev>
-References: <536957@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_wine-staging_11.9_=E2=86=92_11.12?=
+Date: Tue, 30 Jun 2026 17:17:56 +0000
+Message-ID: <536920.closed.1782839876@nixpkgs.nixlore.dev>
+In-Reply-To: <536920@nixpkgs.nixlore.dev>
+References: <536920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536957#issuecomment-4846124238
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536920
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed.
