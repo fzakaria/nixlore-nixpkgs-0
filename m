@@ -1,17 +1,27 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
-Date: Tue, 30 Jun 2026 09:01:03 +0000
-Message-ID: <534663.rc3497475907@nixpkgs.nixlore.dev>
-In-Reply-To: <534663.rc3496454158@nixpkgs.nixlore.dev>
-References: <534663@nixpkgs.nixlore.dev> <534663.rc3496454158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keymapper: add darwin support
+Date: Tue, 30 Jun 2026 11:13:58 +0000
+Message-ID: <534688.c4842764026@nixpkgs.nixlore.dev>
+In-Reply-To: <534688@nixpkgs.nixlore.dev>
+References: <534688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#discussion_r3497475907
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534688#issuecomment-4842764026
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/briefcase/default.nix b/pkgs/development/python-modules/briefcase/default.nix
+## `nixpkgs-review` result
 
-done, thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534688`
+Commit: `deef03db8584e9bd3185ef8d39aecb31d065c8b7`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- keymapper
