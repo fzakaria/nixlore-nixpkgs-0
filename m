@@ -1,55 +1,96 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] picolibc: use stdenvNoLibc + depsBuildBuild; top-level: picolibc as a libc; lib/systems: add picolibc
-Date: Tue, 30 Jun 2026 12:16:30 +0000
-Message-ID: <537028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] picolibc: use stdenvNoLibc for no circular dep
+Date: Tue, 30 Jun 2026 12:16:31 +0000
+Message-ID: <537028.patch.eecf102874fc@nixpkgs.nixlore.dev>
+In-Reply-To: <537028@nixpkgs.nixlore.dev>
+References: <537028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537028/commits/eecf102874fcffe34c63ff3d6954c30dd2cb3fa4
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copied `pkgs.newlib`’s use of stdenvNoLibc + depsBuildBuild to fix the issue of a circular reference if libc is set to Picolibc <https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ne/newlib/package.nix>. Hopefully resolves part of the on/off/closed WIP @ #509186
+copies from newlib’s package.nix
 
-closes #545713 closes #546709 (if it isn’t merged)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
+Picolibc is a C lib, & in order to prepare picolibc as a valid Nixpkgs
+libc, we must switch from stdenv → stdenvNoLibc so it’s not dependent on
+a C lib.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537028
-base-commit: 9bc02893134c733dd85de46ee4fb2fac696b5529
+ pkgs/by-name/pi/picolibc/package.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/pi/picolibc/package.nix b/pkgs/by-name/pi/picolibc/package.nix
+index aa5aaf9c170d..f239707d3ede 100644
+--- a/pkgs/by-name/pi/picolibc/package.nix
++++ b/pkgs/by-name/pi/picolibc/package.nix
+@@ -1,5 +1,5 @@
+ {
+-  stdenv,
++  stdenvNoLibc,
+   fetchFromGitHub,
+   lib,
+   meson,
+@@ -19,8 +19,8 @@
+ 
+   # Testing options
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L75
+-  picolib ? stdenv.hostPlatform.isNone,
+-  semihost ? stdenv.hostPlatform.isNone,
++  picolib ? stdenvNoLibc.hostPlatform.isNone,
++  semihost ? stdenvNoLibc.hostPlatform.isNone,
+ 
+   # Stdio Options
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L114
+@@ -34,7 +34,7 @@
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L129
+   io-float-exact ? true,
+   atomic-ungetc ? true,
+-  posix-console ? !stdenv.hostPlatform.isNone,
++  posix-console ? !stdenvNoLibc.hostPlatform.isNone,
+   format-default ? "double",
+   printf-aliases ? true,
+   io-percent-b ? false,
+@@ -55,7 +55,7 @@
+ 
+   # Startup/shutdown options
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L198
+-  picocrt ? stdenv.hostPlatform.isNone,
++  picocrt ? stdenvNoLibc.hostPlatform.isNone,
+   picocrt-enable-mmu ? true,
+   picocrt-lib ? true,
+   picoexit ? true,
+@@ -65,7 +65,7 @@
+   # Legacy (non-picoexit) startup/shutdown options
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L217
+   newlib-atexit-dynamic-alloc ? false,
+-  newlib-global-atexit ? !stdenv.hostPlatform.isNone,
++  newlib-global-atexit ? !stdenvNoLibc.hostPlatform.isNone,
+   newlib-register-fini ? false,
+ 
+   # Malloc options
+@@ -80,9 +80,9 @@
+   # TLS storage options
+   # https://github.com/picolibc/picolibc/blob/e57b766cb5d80f23c20d05ab067001d85910f927/meson_options.txt#L244
+   thread-local-storage ? "picolibc",
+-  tls-model ? if stdenv.hostPlatform.isNone then "local-exec" else "global-dynamic",
++  tls-model ? if stdenvNoLibc.hostPlatform.isNone then "local-exec" else "global-dynamic",
+   newlib-global-errno ? false,
+-  errno-function ? if stdenv.hostPlatform.isNone then "false" else "auto",
++  errno-function ? if stdenvNoLibc.hostPlatform.isNone then "false" else "auto",
+   tls-rp2040 ? false,
+ 
+   # Math options
+@@ -92,9 +92,9 @@
+ let
+   inherit (lib.strings) mesonBool mesonOption;
+ 
+-  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  canExecute = stdenvNoLibc.buildPlatform.canExecute stdenvNoLibc.hostPlatform;
+ in
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoLibc.mkDerivation (finalAttrs: {
+   pname = "picolibc";
+   version = "1.8.9-2";
+   strictDeps = true;
