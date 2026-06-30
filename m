@@ -1,48 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 5.3 -> 6.0
-Date: Tue, 30 Jun 2026 21:54:04 +0000
-Message-ID: <537163.c4848213454@nixpkgs.nixlore.dev>
-In-Reply-To: <537163@nixpkgs.nixlore.dev>
-References: <537163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocketchat-desktop: 4.14.1 -> 4.15.0
+Date: Tue, 30 Jun 2026 21:55:03 +0000
+Message-ID: <537189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537163#issuecomment-4848213454
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537189
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://github.com/RocketChat/Rocket.Chat.Electron/releases/tag/4.15.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+This also updates the used electron version from 40 to 42, just like upstream.
 
-Command: `nixpkgs-review pr 537163`
-Commit: [`1574c73498b2de56a96d729d53dedec883361ded`](https://github.com/NixOS/nixpkgs/commit/1574c73498b2de56a96d729d53dedec883361ded) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1574c73498b2de56a96d729d53dedec883361ded..pull/537163/head))
-Merge: [`444fc7611475582787e6e1c23fee77937f60619d`](https://github.com/NixOS/nixpkgs/commit/444fc7611475582787e6e1c23fee77937f60619d)
+Furthermore, r-ryantm somehow confused an unrelated PR: https://nixpkgs-update-logs.nix-community.org/rocketchat-desktop/2026-06-29.log
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/28478043463/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- nextvi
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nextvi
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- nextvi
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- nextvi
+GitHub: https://github.com/NixOS/nixpkgs/pull/537189
+base-commit: 797826ddac6488f26ef799be1fe979fd85eb2654
