@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: remove
-Date: Tue, 30 Jun 2026 08:49:22 +0000
-Message-ID: <536889.rc3497407098@nixpkgs.nixlore.dev>
-In-Reply-To: <536889.patch.9b7d254c3d20@nixpkgs.nixlore.dev>
-References: <536889@nixpkgs.nixlore.dev> <536889.patch.9b7d254c3d20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.roman: fix build with older setuptools_80
+Date: Tue, 30 Jun 2026 08:49:37 +0000
+Message-ID: <536935.c4841558219@nixpkgs.nixlore.dev>
+In-Reply-To: <536935@nixpkgs.nixlore.dev>
+References: <536935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536889#discussion_r3497407098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536935#issuecomment-4841558219
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nc/ncdu/package.nix b/pkgs/by-name/nc/ncdu/package.nix
-
-Should we not keep ncdu_2?
+See https://hydra.nixos.org/build/333390652 for the failed staging-next build
