@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyunpan: 0.3.9 -> 0.4.0
-Date: Tue, 30 Jun 2026 18:02:54 +0000
-Message-ID: <536552.merged.1782842574@nixpkgs.nixlore.dev>
-In-Reply-To: <536552@nixpkgs.nixlore.dev>
-References: <536552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix CUDAExecutionProvider loading error
+Date: Tue, 30 Jun 2026 18:25:03 +0000
+Message-ID: <536479.rc3501007423@nixpkgs.nixlore.dev>
+In-Reply-To: <536479.rc3493466008@nixpkgs.nixlore.dev>
+References: <536479@nixpkgs.nixlore.dev> <536479.rc3493466008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536552
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536479#discussion_r3501007423
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da3d20673418f1d4562a8e4394c6108ee96722e0.
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -132,7 +132,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # Patch adapted from https://gitlab.alpinelinux.org/alpine/aports/-/raw/462dfe0eb4b66948fe48de44545cc22bb64fdf9f/community/onnxruntime/0001-Remove-MATH_NO_EXCEPT-macro.patch
+>      ./remove-MATH_NO_EXCEPT-macro.patch
+> -  ];
+> +  ]
+> +  # Include additional target_link_libraries needed for cudnn-frontend >= 2.19
+> +  # See: https://github.com/microsoft/onnxruntime/pull/28849
+> +  # These changes are included in 548ab6e and fc7a9f0 upstream
+> +  ++ lib.optional cudaSupport ./nvrtc-link.patch;
+
+Done
