@@ -1,19 +1,27 @@
-From: "snifexx" <snifexx@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hare: modified hook: added support for tools; hare-update: init at 0.26.0.0
-Date: Tue, 30 Jun 2026 12:55:19 +0000
-Message-ID: <536666.rc3498864226@nixpkgs.nixlore.dev>
-In-Reply-To: <536666.rc3494682701@nixpkgs.nixlore.dev>
-References: <536666@nixpkgs.nixlore.dev> <536666.rc3494682701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
+Date: Tue, 30 Jun 2026 12:56:41 +0000
+Message-ID: <537035.rc3498872800@nixpkgs.nixlore.dev>
+In-Reply-To: <537035.rc3498775853@nixpkgs.nixlore.dev>
+References: <537035@nixpkgs.nixlore.dev> <537035.rc3498775853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536666#discussion_r3498864226
-X-GitHub-Login: snifexx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#discussion_r3498872800
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/hare-tools.nix b/pkgs/top-level/hare-tools.nix
+> diff --git a/pkgs/development/ocaml-modules/alcobar/default.nix b/pkgs/development/ocaml-modules/alcobar/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    fpath
+> +    pprint
+> +    uucp
+> +    uunf
+> +  ];
+> +  doCheck = true;
+> +
+> +  minimalOCamlVersion = "4.08";
 
-Ok, will put it in top-scope. Just for clarification, the reason I created a package set is:
-- Because hare-third-party does
-- Because I had plans to add other packages in the future, like [hare-template](https://sr.ht/~stacyharper/hare-template/) and though mimicking hare-third-party's structure was ideal
+Ok :+1:
