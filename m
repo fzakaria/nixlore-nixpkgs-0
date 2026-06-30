@@ -1,102 +1,49 @@
-From: "erop" <177581171+Kalkaro@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vapor: init at 0.1.0
-Date: Tue, 30 Jun 2026 04:04:10 +0000
-Message-ID: <536886.patch.6852a8e50e03@nixpkgs.nixlore.dev>
-In-Reply-To: <536886@nixpkgs.nixlore.dev>
-References: <536886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openwith: remove x86_64-darwin platform
+Date: Tue, 30 Jun 2026 04:05:15 +0000
+Message-ID: <536887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536886/commits/6852a8e50e03ce1fcbf6a22d3b364ffec47ab6fc
-X-GitHub-Login: Kalkaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536887
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   |  5 +++
- pkgs/by-name/va/vapor/package.nix | 60 +++++++++++++++++++++++++++++++
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/va/vapor/package.nix
+nixpkgs removed support for x86_64-darwin in https://github.com/NixOS/nixpkgs/commit/90796a20f3161359ee63f4bd17b9d0b2f95285b7
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 409fddccce10..add838f12a54 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14980,6 +14980,11 @@
-     github = "Kalitsune";
-     githubId = 74075397;
-   };
-+  kalkaro = {
-+    name = "Kalkaro";
-+    github = "Kalkaro";
-+    githubId = 177581171;
-+  };
-   kallisti-dev = {
-     email = "kallisti.dev@gmail.com";
-     github = "kallisti-dev";
-diff --git a/pkgs/by-name/va/vapor/package.nix b/pkgs/by-name/va/vapor/package.nix
-new file mode 100644
-index 000000000000..76b9f3e30134
---- /dev/null
-+++ b/pkgs/by-name/va/vapor/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gobject-introspection,
-+  gtk4,
-+  libadwaita,
-+  python3Packages,
-+  wrapGAppsHook4,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "vapor";
-+  version = "0.1.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Kalkaro";
-+    repo = "vapor";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r+FiD7QND8gZLMDnE+dggBx2g9jcuDG/heZGbC4MAJU";
-+  };
-+
-+  build-system = [
-+    python3Packages.setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  dependencies = [
-+    python3Packages.pygobject3
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  pythonImportsCheck = [
-+    "vapor_shortcuts"
-+  ];
-+
-+  meta = {
-+    description = "Create Linux desktop launchers for Steam games with a GTK UI";
-+    homepage = "https://github.com/Kalkaro/vapor";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ kalkaro ];
-+    mainProgram = "vapor";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536887
+base-commit: ff10f93605998ac9d8f14d92817188cf68b5bf4f
