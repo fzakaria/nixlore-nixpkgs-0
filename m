@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neard: 0.19-unstable-2024-07-02 -> 0.20
-Date: Tue, 30 Jun 2026 10:49:12 +0000
-Message-ID: <534392.rc3498126263@nixpkgs.nixlore.dev>
-In-Reply-To: <534392.patch.978ebe0ff8f8@nixpkgs.nixlore.dev>
-References: <534392@nixpkgs.nixlore.dev> <534392.patch.978ebe0ff8f8@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 10:55:02 +0000
+Message-ID: <534392.rc3498162719@nixpkgs.nixlore.dev>
+In-Reply-To: <534392.rc3498126263@nixpkgs.nixlore.dev>
+References: <534392@nixpkgs.nixlore.dev> <534392.rc3498126263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392#discussion_r3498126263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392#discussion_r3498162719
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-6BgX7cJwxX+1RX3wU+HY/PIBgzomzOKemnl0SDLJNro=";
 > +    tag = "v0.20";
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Now the `v` prefix went missing. It does look important per https://github.com/linux-nfc/neard/tags.
