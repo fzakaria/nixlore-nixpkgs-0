@@ -1,34 +1,46 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: Allow disallowed attrs to depend on other disallowed attrs
-Date: Tue, 30 Jun 2026 13:55:37 +0000
-Message-ID: <537051.rc3499271106@nixpkgs.nixlore.dev>
-In-Reply-To: <537051.patch.bf80cf0f2e8d@nixpkgs.nixlore.dev>
-References: <537051@nixpkgs.nixlore.dev> <537051.patch.bf80cf0f2e8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qman: a few minor improvements
+Date: Tue, 30 Jun 2026 13:57:02 +0000
+Message-ID: <537030.c4844256912@nixpkgs.nixlore.dev>
+In-Reply-To: <537030@nixpkgs.nixlore.dev>
+References: <537030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537051#discussion_r3499271106
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537030#issuecomment-4844256912
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-> @@ -216,27 +216,37 @@ let
-> [...]
-> -          update =
-> -            _:
-> -            lib.getAttrFromPath attrs.attrPath fixedPoint.__internalBeforeInternallyDisallowedAttrPathsOverlay;
-> -        }) config.attrPathsDisallowedForInternalUse)
-> -        (removeAttrs fixedPoint [ "__internalBeforeInternallyDisallowedAttrPathsOverlay" ]);
-> +      # To prevent these attributes from causing CI failures we remove them entirely.
-> +      # These attrs are still evaluated but in a different way, see ci/eval/default.nix
-> +      removeInternallyDisallowedAttrPaths fixedPoint;
+## :white_check_mark: `nixpkgs-review` result
 
-I'm slightly confused why we're going from "re-add the original attrs" to "remove the abort-stub attrs".
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-```diff
-- # See also ./default.nix, where these attributes are added back again so they're still checked by CI
-+ # See also ./default.nix, which removes these attributes entirely from the end result
-```
+Command: `nixpkgs-review pr 537030`
+Commit: [`82bd6b023698863e489c7fe1f7897ec1037abe20`](https://github.com/NixOS/nixpkgs/commit/82bd6b023698863e489c7fe1f7897ec1037abe20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/82bd6b023698863e489c7fe1f7897ec1037abe20..pull/537030/head))
+Merge: [`dba0e002faef9f11a73172ca7b7067d69dcb44c5`](https://github.com/NixOS/nixpkgs/commit/dba0e002faef9f11a73172ca7b7067d69dcb44c5)
 
-Won't that mean that CI does not eval the original attrs?
+Triggered by @pborzenkov (434254)
+Logs: https://github.com/pborzenkov/nixpkgs-review-gha/actions/runs/28449544950/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- qman
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- qman
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- qman
