@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ast-grep: 0.43.0 -> 0.44.0
-Date: Tue, 30 Jun 2026 20:02:36 +0000
-Message-ID: <536869.merged.1782849756@nixpkgs.nixlore.dev>
-In-Reply-To: <536869@nixpkgs.nixlore.dev>
-References: <536869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit: 1.13.1 -> 1.13.2
+Date: Tue, 30 Jun 2026 20:04:07 +0000
+Message-ID: <536622.r4603711238@nixpkgs.nixlore.dev>
+In-Reply-To: <536622@nixpkgs.nixlore.dev>
+References: <536622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536869
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536622#pullrequestreview-4603711238
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3c25b784f6b6cf3e867f7a6e4d9097db02027b1.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
