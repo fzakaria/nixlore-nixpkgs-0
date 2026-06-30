@@ -1,43 +1,31 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] python3Packages.uv-build: fix forced system deps
-Date: Tue, 30 Jun 2026 15:52:24 +0000
-Message-ID: <537108.patch.7edec0360f61@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] doc/release-notes: Add release note for forcing system libraries
+Date: Tue, 30 Jun 2026 15:52:25 +0000
+Message-ID: <537108.patch.1cc5245cc2e1@nixpkgs.nixlore.dev>
 In-Reply-To: <537108@nixpkgs.nixlore.dev>
 References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/7edec0360f61c784ed7e596f6ee74ccb2c94e837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/1cc5245cc2e17302229316be18d6c1c10bbd7d8b
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uv-build/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ doc/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/uv-build/default.nix b/pkgs/development/python-modules/uv-build/default.nix
-index ef304a61afe8..a635a9efc301 100644
---- a/pkgs/development/python-modules/uv-build/default.nix
-+++ b/pkgs/development/python-modules/uv-build/default.nix
-@@ -7,6 +7,8 @@
-   buildPythonPackage,
-   rustPlatform,
-   callPackage,
-+  pkg-config,
-+  pkgsHostTarget,
- }:
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index c2c476de8ec5..ee27d02a0a37 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -166,6 +166,8 @@
  
- buildPythonPackage (finalAttrs: {
-@@ -34,6 +36,11 @@ buildPythonPackage (finalAttrs: {
-   nativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-     rustPlatform.maturinBuildHook
-+    pkg-config
-+  ];
+ - `tcl.mkTclDerivation` now enables `strictDeps` and `__structuredAttrs`.
+ 
++- `rustPlatform.cargoSetupHook` now forces several common C libraries to be linked to the Nixpkgs library rather than the vendored library. These include: aws-lc, openssl, libz, libsqlite3, zstd, libgit2, sodium, rustonig, libssh2, nginx, duckdb, and jemalloc. Set `dontCargoUseSystemLibs = true;` to opt out.
 +
-+  buildInputs = [
-+    pkgsHostTarget.zstd
-   ];
+ - `pdns` has been updated from `5.0.x` to `5.1.x`. Please be sure to review the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-5-1-0) before upgrading. Namely LUA record updates are no longer allowed by default, and the embedded webserver no longer includes a `access-control-allow-origin: *` header by default.
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
+ - LibreOffice upstream switched from Fresh/Still stable branches to a single Stable branch; `libreoffice` and `libreoffice-qt` work as before, but more specific aliases like `libreoffice-fresh` should be replaced.
