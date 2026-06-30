@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotowall: 1.1.0 -> 1.1.1
-Date: Tue, 30 Jun 2026 20:34:18 +0000
-Message-ID: <537087.r4603907054@nixpkgs.nixlore.dev>
-In-Reply-To: <537087@nixpkgs.nixlore.dev>
-References: <537087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harbor-cli: 0.0.22 -> 0.0.23
+Date: Tue, 30 Jun 2026 20:34:49 +0000
+Message-ID: <537084.r4603910723@nixpkgs.nixlore.dev>
+In-Reply-To: <537084@nixpkgs.nixlore.dev>
+References: <537084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537087#pullrequestreview-4603907054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537084#pullrequestreview-4603910723
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
