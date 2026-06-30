@@ -1,17 +1,30 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: Allow disallowed attrs to depend on other disallowed attrs
-Date: Tue, 30 Jun 2026 14:00:04 +0000
-Message-ID: <537051.r4600737442@nixpkgs.nixlore.dev>
-In-Reply-To: <537051@nixpkgs.nixlore.dev>
-References: <537051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.6.0 -> 2.7.0
+Date: Tue, 30 Jun 2026 14:00:50 +0000
+Message-ID: <536879.c4844291820@nixpkgs.nixlore.dev>
+In-Reply-To: <536879@nixpkgs.nixlore.dev>
+References: <536879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537051#pullrequestreview-4600737442
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536879#issuecomment-4844291820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea that packages that depend on problematic packages should themselves be marked with a corresponding problem.
+@akotro wants to merge this PR.
 
-I wonder if it's better to have a dedicated "transitive problem" problem class, so that we don't need slightly contrived "`a` is broken because its dependency `b` is also broken" messages to be manually maintained?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: akotro is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
