@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixinsight: 1.9.4-20260522 -> 1.9.4-20260621
-Date: Tue, 30 Jun 2026 06:46:25 +0000
-Message-ID: <536663.merged.1782801985@nixpkgs.nixlore.dev>
-In-Reply-To: <536663@nixpkgs.nixlore.dev>
-References: <536663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalingo: 1.46.0 -> 1.47.0
+Date: Tue, 30 Jun 2026 06:49:21 +0000
+Message-ID: <536826.r4597920505@nixpkgs.nixlore.dev>
+In-Reply-To: <536826@nixpkgs.nixlore.dev>
+References: <536826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536663
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536826#pullrequestreview-4597920505
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c51b55beb3ff7fa587cc94342f10ff80cd57c5b.
+Approved.
+
+LGTM.
+
+Built locally and seems to work.
+
+```sh
+$ ./result/bin/scalingo --version
+scalingo version 1.47.0
+$  ./result/bin/scalingo --help
+NAME:
+   scalingo - Manage your apps and containers
+
+USAGE:
+   scalingo [global options] command [command options] [arguments...]
+
+VERSION:
+   1.47.0
+...
+```
+
+Reviewed-by: cimm <cimm@users.noreply.github.com>
