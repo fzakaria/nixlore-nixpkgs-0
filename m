@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Tue, 30 Jun 2026 16:00:22 +0000
-Message-ID: <537108.closed.1782835222@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 16:00:24 +0000
+Message-ID: <537108.reopened.1782835224@nixpkgs.nixlore.dev>
 In-Reply-To: <537108@nixpkgs.nixlore.dev>
 References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
