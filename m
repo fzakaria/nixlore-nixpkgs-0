@@ -1,59 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readest: 0.11.12 -> 0.11.17
-Date: Tue, 30 Jun 2026 06:20:37 +0000
-Message-ID: <536891.c4840475428@nixpkgs.nixlore.dev>
-In-Reply-To: <536891@nixpkgs.nixlore.dev>
-References: <536891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: 10.5.5 -> 10.6.1
+Date: Tue, 30 Jun 2026 06:24:18 +0000
+Message-ID: <536868.c4840494902@nixpkgs.nixlore.dev>
+In-Reply-To: <536868@nixpkgs.nixlore.dev>
+References: <536868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536891#issuecomment-4840475428
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536868#issuecomment-4840494902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#536891](https://github.com/NixOS/nixpkgs/pull/536891)
+@raylas wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: raylas is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: raylas is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 536891`
-Commit: [`416ad80f7520cfbe37eab2ac67366d2c5c14d833`](https://github.com/NixOS/nixpkgs/commit/416ad80f7520cfbe37eab2ac67366d2c5c14d833) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/416ad80f7520cfbe37eab2ac67366d2c5c14d833..pull/536891/head))
-Merge: [`b1ef316d5314df0b01428ba2dfdae08dd704be36`](https://github.com/NixOS/nixpkgs/commit/b1ef316d5314df0b01428ba2dfdae08dd704be36)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28422783749
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-536891-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://eljamm-untrusted.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  eljamm-untrusted.cachix.org-1:SwaioIF3bHK/3aboi29Xe7hAIVuJZsLEd5AGEXSqbLM=
-  ' \
-  /nix/store/cydghp0nzjhqnq2xln10jcxa305b5g4w-readest-0.11.17
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-536891-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://eljamm-untrusted.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  eljamm-untrusted.cachix.org-1:SwaioIF3bHK/3aboi29Xe7hAIVuJZsLEd5AGEXSqbLM=
-  ' \
-  /nix/store/s8bmyixfm87h9m61rkw4cpln9lvcwh7s-readest-0.11.17
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- readest
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- readest
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
