@@ -1,47 +1,17 @@
-From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
+From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-desktop: 2026.6.0 -> 2026.6.1
-Date: Tue, 30 Jun 2026 17:12:56 +0000
-Message-ID: <537130.patch.052273355837@nixpkgs.nixlore.dev>
-In-Reply-To: <537130@nixpkgs.nixlore.dev>
-References: <537130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
+Date: Tue, 30 Jun 2026 17:19:51 +0000
+Message-ID: <537075.c4846147366@nixpkgs.nixlore.dev>
+In-Reply-To: <537075@nixpkgs.nixlore.dev>
+References: <537075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537130/commits/05227335583798f745eadbe76ab932d29867cc43
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#issuecomment-4846147366
+X-GitHub-Login: liamthexpl0rer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Also in my eyes the urgency is betrayed by the two linked patches above being apparently public since October and April.
 
-diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-index a53954076a30..305fcc575591 100644
---- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-@@ -26,13 +26,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-desktop";
--  version = "2026.6.0";
-+  version = "2026.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "desktop-v${finalAttrs.version}";
--    hash = "sha256-JIIis3wW0cU33ovRQfJi3HlB2YdLZ5IPvueq1dGFbas=";
-+    hash = "sha256-ee+C58Y5pZWEmqbRO/w7rdY+e6gy4EL7Sn0S1AxGMXI=";
-   };
- 
-   patches = [
-@@ -74,7 +74,7 @@ buildNpmPackage (finalAttrs: {
- 
-   npmWorkspace = "apps/desktop";
-   npmDepsFetcherVersion = 3;
--  npmDepsHash = "sha256-mvFLZwWwIv4PbUwfTWvwZ9JyRoHJSwAA0cT4RXD0/YU=";
-+  npmDepsHash = "sha256-C5GLei/WWetd4qLv7obBJWbQR9LBy+Sqdbjko3/W7VY=";
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs)
+CVE-2026-55200 (CVSS 9.8) is 2 weeks ago and since 2026-06-25 there is a published PoC. I think this should go in staging-next as described in https://github.com/NixOS/nixpkgs?tab=contributing-ov-file#staging
