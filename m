@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_azuread: 3.8.0 -> 3.9.0
-Date: Tue, 30 Jun 2026 02:26:21 +0000
-Message-ID: <536871.patch.0f60c3f7ecc7@nixpkgs.nixlore.dev>
-In-Reply-To: <536871@nixpkgs.nixlore.dev>
-References: <536871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kulala-fmt: 3.1.0 -> 4.3.4
+Date: Tue, 30 Jun 2026 02:26:31 +0000
+Message-ID: <536774.c4839323400@nixpkgs.nixlore.dev>
+In-Reply-To: <536774@nixpkgs.nixlore.dev>
+References: <536774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536871/commits/0f60c3f7ecc7f35c8f40be411532b167d9c74586
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536774#issuecomment-4839323400
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e8e205c8c5ce..1e29d5b8ec2a 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -526,11 +526,11 @@
-     "vendorHash": "sha256-9FzpBgb3BzIVhx8kqhyDJw/liH6X8jUhFmwtbic4uVw="
-   },
-   "hashicorp_azuread": {
--    "hash": "sha256-BkQwLkGu8Xmb4laoXOLDbSPyya5v8HBBNIya5hUBlV8=",
-+    "hash": "sha256-mEYEZIztDjyqWSJFoJPXtV0E9YikumtwGVtZA4Jfw3U=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azuread",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azuread",
--    "rev": "v3.8.0",
-+    "rev": "v3.9.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536774`
+Commit: `e38ad5489b84e5a86229f0d8ca5734b234999553`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kulala-fmt
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kulala-fmt
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kulala-fmt
