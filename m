@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_eas-cli_18.7.0_=E2=86=92_20.3.0?=
-Date: Mon, 29 Jun 2026 23:13:35 +0000
-Message-ID: <535117.closed.1782774815@nixpkgs.nixlore.dev>
-In-Reply-To: <535117@nixpkgs.nixlore.dev>
-References: <535117@nixpkgs.nixlore.dev>
+Subject: Re: firefox-unwrapped: Doesn't build on aarch64-darwin since June 22nd
+Date: Tue, 30 Jun 2026 00:53:14 +0000
+Message-ID: <535545.c4838892921@nixpkgs.nixlore.dev>
+In-Reply-To: <535545@nixpkgs.nixlore.dev>
+References: <535545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535117
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535545#issuecomment-4838892921
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@vcunat I think thunderbird-esr-unwrapped in both unstable and 26.05 is affected. Could you please restart these?
