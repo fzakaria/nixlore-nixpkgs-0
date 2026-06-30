@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boat-cli: init at 0.9.1
-Date: Mon, 29 Jun 2026 09:43:27 +0000
-Message-ID: <512362.merged.1782726207@nixpkgs.nixlore.dev>
-In-Reply-To: <512362@nixpkgs.nixlore.dev>
-References: <512362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd-nml: 0.8.1 -> 0.9.0
+Date: Tue, 30 Jun 2026 18:46:41 +0000
+Message-ID: <512467.closed.1782845201@nixpkgs.nixlore.dev>
+In-Reply-To: <512467@nixpkgs.nixlore.dev>
+References: <512467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512362
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512467
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c81e6abee3f1bba970fe156f5b0deac84a40313.
+Closed without merging.
