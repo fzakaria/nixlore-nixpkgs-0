@@ -1,15 +1,15 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigi: 3.7.1 -> 3.8.0
-Date: Tue, 30 Jun 2026 17:37:34 +0000
-Message-ID: <534804.closed.1782841054@nixpkgs.nixlore.dev>
-In-Reply-To: <534804@nixpkgs.nixlore.dev>
-References: <534804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: Refactor to add Darwin support
+Date: Tue, 30 Jun 2026 17:44:44 +0000
+Message-ID: <535029.c4846352136@nixpkgs.nixlore.dev>
+In-Reply-To: <535029@nixpkgs.nixlore.dev>
+References: <535029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534804
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#issuecomment-4846352136
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Running `nix eval --json -L .\#pkgsCross.aarch64-darwin.deskflow.meta.broken` returns `false`, so I too am perplexed.
