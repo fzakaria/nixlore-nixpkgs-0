@@ -1,46 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librashader: 0.11.1 -> 0.11.2
-Date: Tue, 30 Jun 2026 07:45:59 +0000
-Message-ID: <536919.patch.cf7c4768639e@nixpkgs.nixlore.dev>
-In-Reply-To: <536919@nixpkgs.nixlore.dev>
-References: <536919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 2.1.4 -> 2.2.1
+Date: Tue, 30 Jun 2026 07:46:23 +0000
+Message-ID: <536859.c4841074479@nixpkgs.nixlore.dev>
+In-Reply-To: <536859@nixpkgs.nixlore.dev>
+References: <536859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536919/commits/cf7c4768639e244414d07f493c87da379f6dacce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536859#issuecomment-4841074479
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librashader/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librashader/package.nix b/pkgs/by-name/li/librashader/package.nix
-index 0b16b54579c4..f5503ab2d078 100644
---- a/pkgs/by-name/li/librashader/package.nix
-+++ b/pkgs/by-name/li/librashader/package.nix
-@@ -8,20 +8,20 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "librashader";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "SnowflakePowered";
-     repo = "librashader";
-     tag = "librashader-v${finalAttrs.version}";
--    hash = "sha256-oo4XbDjnrDR5vYYiOa/wjvKGm4a1KPzGsCQeNy9V07E=";
-+    hash = "sha256-MdValg4bCyvrZJ4527N1eMeTE7Qo8EsxI/mMjZcVj7c=";
-   };
- 
-   patches = [
-     ./patches/fix-optional-dep-syntax.patch
-   ];
- 
--  cargoHash = "sha256-9u/5Mv/Hng5iZzdCvl7oMWnxzKvDpvLeP34CdhHnQHU=";
-+  cargoHash = "sha256-cc9C8IzCLkepJNvL1UNAfuHUUBeXkgrATQBOX9DPijM=";
- 
-   buildPhase = ''
-     runHook preBuild
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 536859`
+Commit: [`3a68b2acef33818f17c5f796ed52991b32e9f72e`](https://github.com/NixOS/nixpkgs/commit/3a68b2acef33818f17c5f796ed52991b32e9f72e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a68b2acef33818f17c5f796ed52991b32e9f72e..pull/536859/head))
+Merge: [`a30ea64bbc37adae39414c41471190a188ba2795`](https://github.com/NixOS/nixpkgs/commit/a30ea64bbc37adae39414c41471190a188ba2795)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/28428491911/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- proton-pass-cli
