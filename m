@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] folo: 0.6.3 -> 1.10.0; add nix-update-script
-Date: Tue, 30 Jun 2026 08:40:57 +0000
-Message-ID: <536906.merged.1782808857@nixpkgs.nixlore.dev>
-In-Reply-To: <536906@nixpkgs.nixlore.dev>
-References: <536906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.16.1 -> 0.17.0
+Date: Tue, 30 Jun 2026 08:41:20 +0000
+Message-ID: <536714.c4841496334@nixpkgs.nixlore.dev>
+In-Reply-To: <536714@nixpkgs.nixlore.dev>
+References: <536714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536906
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536714#issuecomment-4841496334
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 59ea80b4479cc95281cafff0b483cb6be3402e93.
+@NixOS/nixpkgs-merge-bot merge
