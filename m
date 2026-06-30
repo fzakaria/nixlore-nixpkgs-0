@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libtransmission_4: 4.1.2 -> 4.1.3
-Date: Tue, 30 Jun 2026 16:39:05 +0000
-Message-ID: <536992.merged.1782837545@nixpkgs.nixlore.dev>
-In-Reply-To: <536992@nixpkgs.nixlore.dev>
-References: <536992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.9.6 -> 0.10.1
+Date: Tue, 30 Jun 2026 16:39:17 +0000
+Message-ID: <536796.r4602303888@nixpkgs.nixlore.dev>
+In-Reply-To: <536796@nixpkgs.nixlore.dev>
+References: <536796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536992
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536796#pullrequestreview-4602303888
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fb466df52153e5f8805de146e7717d62ae62a513.
+Approved.
+
+Reviewed-by: codgician <codgician@users.noreply.github.com>
