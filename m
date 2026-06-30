@@ -1,19 +1,27 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.9.6 -> 0.10.1
-Date: Tue, 30 Jun 2026 16:46:28 +0000
-Message-ID: <536796.r4602365443@nixpkgs.nixlore.dev>
-In-Reply-To: <536796@nixpkgs.nixlore.dev>
-References: <536796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.25.1 -> 1.26.0
+Date: Tue, 30 Jun 2026 16:47:29 +0000
+Message-ID: <536745.c4845891448@nixpkgs.nixlore.dev>
+In-Reply-To: <536745@nixpkgs.nixlore.dev>
+References: <536745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536796#pullrequestreview-4602365443
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536745#issuecomment-4845891448
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: codgician <codgician@users.noreply.github.com>
+Command: `nixpkgs-review pr 536745`
+Commit: `8925d23eb1298e5e48f97e09e3adb22324393151`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- starship
