@@ -1,68 +1,52 @@
 From: "Taeer Bar-Yam" <taeer@bar-yam.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] nixos/nominatim: rename cliPackage to cli.package
-Date: Tue, 30 Jun 2026 07:52:31 +0000
-Message-ID: <536923.patch.8b330b2b12fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] nixos/nominatim: use /var/lib/nominatim subdirectories
+Date: Tue, 30 Jun 2026 07:52:32 +0000
+Message-ID: <536923.patch.6c499ec9d335@nixpkgs.nixlore.dev>
 In-Reply-To: <536923@nixpkgs.nixlore.dev>
 References: <536923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536923/commits/8b330b2b12fdf6d9603c73e93f1e656fbc7cbac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536923/commits/6c499ec9d335dc888f4b2b0dd20aa80cab6878cd
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Ivan Mincik <ivan.mincik@gmail.com>
+
+this is to keep the top level /var/lib/nominatim less cluttered and make
+it more clear what the files are for
 ---
- nixos/modules/services/search/nominatim.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/search/nominatim.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/search/nominatim.nix b/nixos/modules/services/search/nominatim.nix
-index 464263e41ea7..1691b4c6dec3 100644
+index 1691b4c6dec3..e6f9d46e0877 100644
 --- a/nixos/modules/services/search/nominatim.nix
 +++ b/nixos/modules/services/search/nominatim.nix
-@@ -26,7 +26,7 @@ in
-     };
+@@ -380,8 +380,8 @@ in
+               }:
+               lib.optionalString enable ''
+                 cd "$STATE_DIRECTORY"
+-                mkdir -p "${mapName}"
+-                cd "${mapName}"
++                mkdir -p "import-map-data/${mapName}"
++                cd "import-map-data/${mapName}"
+                 export NOMINATIM_REPLICATION_URL="${replicationUrl}"
  
-     package = lib.mkPackageOption pkgs.python3Packages "nominatim-api" { };
--    cliPackage = lib.mkPackageOption pkgs "nominatim" { };
-+    cli.package = lib.mkPackageOption pkgs "nominatim" { };
+                 if [[ ! -f ./initial-setup-done ]]; then
+@@ -459,9 +459,12 @@ in
  
-     hostName = lib.mkOption {
-       type = lib.types.str;
-@@ -265,7 +265,7 @@ in
-     in
-     lib.mkIf cfg.enable {
-       # CLI package
--      environment.systemPackages = [ cfg.cliPackage ];
-+      environment.systemPackages = [ cfg.cli.package ];
+           (flock -n 9 || ( echo "failed to acquire lock" && exit 1 ) # Don't try to update map data and importance files at the same time
  
-       # Database
-       users.users.${cfg.database.superUser} = lib.mkIf localDb {
-@@ -304,7 +304,7 @@ in
-           db_exists=$(${pkgs.postgresql}/bin/psql --dbname postgres -tAc "$sql")
++            mkdir -p "$STATE_DIRECTORY/import-importance-data"
++            cd "$STATE_DIRECTORY/import-importance-data"
++
+             echo ">>> downloading wikimedia importance files"
+-            curl --silent -L -A "Wget/1.21.2" ${cfg.importanceData.url} -o "$STATE_DIRECTORY/wikimedia-importance.sql.gz"
+-            curl --silent -L -A "Wget/1.21.2" ${cfg.importanceData.secondaryUrl} -o "$STATE_DIRECTORY/secondary_importance.sql.gz"
++            curl --silent -L -A "Wget/1.21.2" ${cfg.importanceData.url} -o "wikimedia-importance.sql.gz"
++            curl --silent -L -A "Wget/1.21.2" ${cfg.importanceData.secondaryUrl} -o "secondary_importance.sql.gz"
  
-           if [ "$db_exists" == "0" ]; then
--            ${lib.getExe cfg.cliPackage} import --prepare-database
-+            ${lib.getExe cfg.cli.package} import --prepare-database
-           else
-             echo "Database ${cfg.database.dbname} already exists. Skipping ..."
-           fi
-@@ -435,7 +435,7 @@ in
-             ) 9>"$STATE_DIRECTORY/update-lock"
-           '';
-         path = [
--          cfg.cliPackage
-+          cfg.cli.package
-           pkgs.curl
-           config.services.postgresql.package
-           pkgs.flock
-@@ -472,7 +472,7 @@ in
-           ) 9>"$STATE_DIRECTORY/update-lock"
-         '';
-         path = [
--          cfg.cliPackage
-+          cfg.cli.package
-           pkgs.curl
-           config.services.postgresql.package
-           pkgs.flock
+             echo ">>> Refresh data"
+             nominatim refresh --wiki-data --secondary-importance --importance --project-dir "$STATE_DIRECTORY"
