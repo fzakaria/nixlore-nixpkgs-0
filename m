@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-nvidia-gpu-exporter: 1.4.1 -> 1.6.0
-Date: Tue, 30 Jun 2026 13:23:29 +0000
-Message-ID: <537031.merged.1782825809@nixpkgs.nixlore.dev>
-In-Reply-To: <537031@nixpkgs.nixlore.dev>
-References: <537031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite_modern_cpp: init at 3.2-unstable-2023-12-03
+Date: Tue, 30 Jun 2026 13:24:30 +0000
+Message-ID: <537032.r4600675197@nixpkgs.nixlore.dev>
+In-Reply-To: <537032@nixpkgs.nixlore.dev>
+References: <537032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537031
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537032#pullrequestreview-4600675197
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 955319824b280d527e09caf5d35c2cc8036c2434.
+Changes requested.
