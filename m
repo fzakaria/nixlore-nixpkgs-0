@@ -1,17 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdarr{,-node,-server}: add nixosTest to passthru.tests
-Date: Tue, 30 Jun 2026 17:10:42 +0000
-Message-ID: <536630.c4846076043@nixpkgs.nixlore.dev>
-In-Reply-To: <536630@nixpkgs.nixlore.dev>
-References: <536630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgop: 0.2.2 -> 0.2.3
+Date: Tue, 30 Jun 2026 17:15:55 +0000
+Message-ID: <536957.c4846117263@nixpkgs.nixlore.dev>
+In-Reply-To: <536957@nixpkgs.nixlore.dev>
+References: <536957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536630#issuecomment-4846076043
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536957#issuecomment-4846117263
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now that I think about it, realistically the only thing it could catch is a change in the API spec
+## `nixpkgs-review` result
 
-is it then worth adding this passthru or should we close this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536957`
+Commit: `f302b00003bbb45ee5ff7bdcd37d415c38c2168b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dgop
