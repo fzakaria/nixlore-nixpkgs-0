@@ -1,71 +1,66 @@
-From: "mm1995tk" <jimi.woodstock1995@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dalfox: build with rustPlatform
-Date: Tue, 30 Jun 2026 13:37:10 +0000
-Message-ID: <537065.patch.f286327a1aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dalfox: modernize
+Date: Tue, 30 Jun 2026 13:37:11 +0000
+Message-ID: <537065.patch.a028392a35f2@nixpkgs.nixlore.dev>
 In-Reply-To: <537065@nixpkgs.nixlore.dev>
 References: <537065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065/commits/f286327a1aa469e8404b2c187bc3d56a1de9794b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065/commits/a028392a35f2b6d1af51fd804f04f4c46f94a26c
 X-GitHub-Login: mm1995tk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dalfox was rewritten from Go to Rust in v3.0.0, but the package was still
-built with buildGoModule (vendorHash = null). With no Go module in the
-source tree, the build produced an empty output containing no `dalfox`
-binary, so the package has been broken since 3.0.0.
-
-Build it with rustPlatform.buildRustPackage instead. Keep doCheck = false:
-many unit tests perform live HTTP / OOB interactsh requests and fail in the
-sandbox, same as for the previous Go package.
-
-Assisted-by: Claude Code (Claude Opus 4.8)
 ---
- pkgs/by-name/da/dalfox/package.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ pkgs/by-name/da/dalfox/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/da/dalfox/package.nix b/pkgs/by-name/da/dalfox/package.nix
-index f20c03219d1e..71a562905e48 100644
+index 71a562905e48..1d0872f47438 100644
 --- a/pkgs/by-name/da/dalfox/package.nix
 +++ b/pkgs/by-name/da/dalfox/package.nix
-@@ -1,10 +1,12 @@
+@@ -1,9 +1,10 @@
  {
    lib,
--  buildGoModule,
-+  rustPlatform,
+-  rustPlatform,
    fetchFromGitHub,
+-  pkg-config,
+   openssl,
 +  pkg-config,
-+  openssl,
++  rustPlatform,
++  versionCheckHook,
  }:
  
--buildGoModule (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dalfox";
-   version = "3.1.2";
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,22 +20,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-@@ -15,14 +17,18 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-0amVlnLwwb7YAUbTce9gRmjv3W1FMgc2/XZQKCettTY=";
-   };
+   cargoHash = "sha256-pxlUEGCrJjoakAVpXFq2q73wEWiODsHvdax12quDlec=";
  
--  vendorHash = null;
-+  cargoHash = "sha256-pxlUEGCrJjoakAVpXFq2q73wEWiODsHvdax12quDlec=";
- 
--  ldflags = [
--    "-w"
--    "-s"
-+  nativeBuildInputs = [
-+    pkg-config
-   ];
- 
--  # Tests require network access
-+  buildInputs = [
-+    openssl
-+  ];
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
 +
-+  # Many unit tests perform live HTTP requests / OOB interactsh lookups and
-+  # fail in the sandbox.
++  buildInputs = [ openssl ];
+ 
+-  buildInputs = [
+-    openssl
+-  ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   # Many unit tests perform live HTTP requests / OOB interactsh lookups and
+   # fail in the sandbox.
    doCheck = false;
  
++  doInstallCheck = true;
++
    meta = {
+-    description = "Tool for analysing parameter and XSS scanning";
++    description = "Tool for analyzing parameter and XSS scanning";
+     homepage = "https://github.com/hahwul/dalfox";
+-    changelog = "https://github.com/hahwul/dalfox/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/hahwul/dalfox/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "dalfox";
