@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] servarr-ffmpeg: align config flags on upstream
-Date: Tue, 30 Jun 2026 09:52:16 +0000
-Message-ID: <536979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] servarr-ffmpeg: align config flags on upstream
+Date: Tue, 30 Jun 2026 09:52:17 +0000
+Message-ID: <536979.patch.d3ad7cb894c3@nixpkgs.nixlore.dev>
+In-Reply-To: <536979@nixpkgs.nixlore.dev>
+References: <536979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536979/commits/d3ad7cb894c354127b5e85e3339a4e530a9d6fbe
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535570.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 743719421e530e5ad054f74701ecd902fdf28f36)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536979
-base-commit: 73d721bd0c55385b5bacf114402cf5a4026c1db8
+ pkgs/by-name/se/servarr-ffmpeg/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/se/servarr-ffmpeg/package.nix b/pkgs/by-name/se/servarr-ffmpeg/package.nix
+index 0692c8a38bc2..023bfab478a0 100644
+--- a/pkgs/by-name/se/servarr-ffmpeg/package.nix
++++ b/pkgs/by-name/se/servarr-ffmpeg/package.nix
+@@ -38,6 +38,8 @@ in
+   withCudaLLVM = false;
+   withCuvid = false;
+   withDrm = false;
++  withGmp = false;
++  withNetwork = false;
+   withNvcodec = false;
+   withFontconfig = false;
+   withFreetype = false;
