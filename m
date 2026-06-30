@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/14]_gnome-control-center:_50.2_=E2=86=92_50.3?=
-Date: Tue, 30 Jun 2026 14:34:04 +0000
-Message-ID: <537081.patch.8c0099bcb050@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/14]_gnome-maps:_50.1_=E2=86=92_50.2?=
+Date: Tue, 30 Jun 2026 14:34:05 +0000
+Message-ID: <537081.patch.58465d6d31c0@nixpkgs.nixlore.dev>
 In-Reply-To: <537081@nixpkgs.nixlore.dev>
 References: <537081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537081/commits/8c0099bcb05082b9ffaa3a1b594babfe8253c288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537081/commits/58465d6d31c0e6fd0d00e48974673c81d3d21d64
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/50.2...50.3
-(cherry picked from commit 896b3cb560adde101574f68d7a9f400ee61265d8)
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/50.1...50.2
+(cherry picked from commit 7948511947cc4696c53e2bf31f437187cd7cd611)
 ---
- pkgs/by-name/gn/gnome-control-center/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
-index d4d1d2eeaa6e..c019f5cdd555 100644
---- a/pkgs/by-name/gn/gnome-control-center/package.nix
-+++ b/pkgs/by-name/gn/gnome-control-center/package.nix
-@@ -77,11 +77,11 @@
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index c44e9313cb15..1964011ceb20 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -31,11 +31,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "50.2";
-+  version = "50.3";
+   pname = "gnome-maps";
+-  version = "50.1";
++  version = "50.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-tWvriHuUMumAp1e5juydMdiWlev/tHkbPDvUeWI6kmE=";
-+    hash = "sha256-Bu67D9MFbE2NeLvTdUyWEI84HXC3YNpCPFAklGlEKHw=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Qs3wNn+UXOPbEgOmvP0dX1822crDYcgcGFZ7kxMN6es=";
++    hash = "sha256-KKRGfR7J/jjrf4YmdMGZ6IQIbiXkwLDYDrUEVoICzr8=";
    };
  
-   patches = [
+   doCheck = !stdenv.hostPlatform.isDarwin;
