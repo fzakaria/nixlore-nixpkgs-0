@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-mcp: 2.30.0 -> 2.30.1
-Date: Tue, 30 Jun 2026 20:23:44 +0000
-Message-ID: <537175.patch.09181d5479c6@nixpkgs.nixlore.dev>
-In-Reply-To: <537175@nixpkgs.nixlore.dev>
-References: <537175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wamrc: 2.4.4 -> 2.4.5
+Date: Tue, 30 Jun 2026 20:27:47 +0000
+Message-ID: <537176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537175/commits/09181d5479c6a9791d8a318f053fdad32e603ff6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-mcp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #536882.
 
-diff --git a/pkgs/by-name/fo/forgejo-mcp/package.nix b/pkgs/by-name/fo/forgejo-mcp/package.nix
-index cf5cdef3bbc1..72b5cb81d249 100644
---- a/pkgs/by-name/fo/forgejo-mcp/package.nix
-+++ b/pkgs/by-name/fo/forgejo-mcp/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "forgejo-mcp";
--  version = "2.30.0";
-+  version = "2.30.1";
- 
-   src = fetchFromCodeberg {
-     owner = "goern";
-     repo = "forgejo-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DV8lL6Q/0gD8mFn3q5UusHv8ahNtmk9t9vtbhpvpxBs=";
-+    hash = "sha256-Xi75PFZuNKDfxFhnwYsArD9GphrRLxJlFZgzocMR4C4=";
-   };
- 
-   vendorHash = "sha256-QDJRbF4mZzBv1vxvo1ZQJaUJayRHj1jMgjaRfAmLMik=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537176
+base-commit: 95ca1e203c0750115fd4a6f17d5a245dfe6b1edd
