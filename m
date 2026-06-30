@@ -1,49 +1,53 @@
-From: "j0hax" <j0hax@users.noreply.github.com>
+From: "Johannes Arnold" <johannes@rnold.online>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-tuwunel: 1.7.1 -> 1.8.0
-Date: Tue, 30 Jun 2026 15:07:55 +0000
-Message-ID: <537093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-tuwunel: 1.7.1 -> 1.8.0
+Date: Tue, 30 Jun 2026 15:07:56 +0000
+Message-ID: <537093.patch.afe9dd32358d@nixpkgs.nixlore.dev>
+In-Reply-To: <537093@nixpkgs.nixlore.dev>
+References: <537093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537093/commits/afe9dd32358d5abd58c0ffdf08a63ce9aedc6a75
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Standard version bump 😄 as part of the 1.8.0 release upstream also updated its rocksdb fork, which has been addressed here as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537093
-base-commit: 7efd7ca3ea140e41069b0289c131eb0a2807fb51
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+index a7e994ee4dd7..f90a9ec93fa6 100644
+--- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -43,8 +43,8 @@ let
+             # The commit on the rocksdb fork, tuwunel-changes branch referenced by the upstream
+             # tuwunel flake.lock:
+             # https://github.com/matrix-construct/tuwunel/blob/main/flake.lock#L557C17-L557C57
+-            rev = "9a3a213b55df0b11408102c899a940675c0d90e4";
+-            hash = "sha256-aOV/jJjRjNJ3hrRqhCsXlIz05NvEhDF/j5Q5UOQuvp8=";
++            rev = "0bd7e6d6438d318d66e8374ec1fe24126204f3b3";
++            hash = "sha256-THAHov40punmqm3J9kNYwFXfdRZ2VwjR/+lmFhun/xk=";
+           };
+           version = "tuwunel-changes";
+           patches = [ ];
+@@ -88,16 +88,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-tuwunel";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-construct";
+     repo = "tuwunel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-KbcijWL4PwEUycE9pxdJjnBP0pxK6ywuf7wpuy2eA60=";
++    hash = "sha256-+VoJrUvjZOS3y59HbjHX0kwCT1AUvJo1jJQEC/OLYec=";
+   };
+ 
+-  cargoHash = "sha256-RsZWk+cm9JJ6+8xsWXNyN2QcHSMFOD3CikNm84DhXWU=";
++  cargoHash = "sha256-906VroeI1ZjUokOWKNBcfgZLZhca87p7sQuYDwQmPDI=";
+ 
+   nativeBuildInputs = [
+     pkg-config
