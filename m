@@ -1,25 +1,35 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.m2000: init at 0-unstable-2026-03-31
-Date: Tue, 30 Jun 2026 23:25:57 +0000
-Message-ID: <537223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kaistarkk
+Date: Tue, 30 Jun 2026 23:25:58 +0000
+Message-ID: <537223.patch.9c64ee03aeb3@nixpkgs.nixlore.dev>
+In-Reply-To: <537223@nixpkgs.nixlore.dev>
+References: <537223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537223/commits/9c64ee03aeb3c270cb285d0d5e899f8b463cb381
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
-
-Adds the `m2000` libretro core.
-
-## Things done
-
-- Built on x86_64-linux with `nix build --no-link -f . libretro.m2000`.
-
-Disclosure: AI was used to assist with this PR body, disclosed separately from commits as required by [CONTRIBUTING.md line 932](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L932). I am responsible for this contribution under [CONTRIBUTING.md line 908](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L908).
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537223
-base-commit: bac0e633198f0a59364cf28efb1f6debd1c21ac0
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5f63f53b5f37..351309bc2f83 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14620,6 +14620,11 @@
+     githubId = 6544084;
+     name = "Kai Harries";
+   };
++  kaistarkk = {
++    github = "KaiStarkk";
++    githubId = 1722064;
++    name = "KaiStarkk";
++  };
+   kalbasit = {
+     email = "wael.nasreddine@gmail.com";
+     matrix = "@kalbasit:matrix.org";
