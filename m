@@ -1,23 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.systems: add xtensa + esp
-Date: Tue, 30 Jun 2026 19:45:03 +0000
-Message-ID: <537158.rc3501416482@nixpkgs.nixlore.dev>
-In-Reply-To: <537158.patch.c0f17718adab@nixpkgs.nixlore.dev>
-References: <537158@nixpkgs.nixlore.dev> <537158.patch.c0f17718adab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Tue, 30 Jun 2026 19:49:03 +0000
+Message-ID: <537139.c4847369436@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537158#discussion_r3501416482
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#issuecomment-4847369436
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -856,8 +863,16 @@ rec {
->            secondComponent = elemAt l 1;
->            thirdComponent = elemAt l 2;
->          in
-> +        # cpu-vendor-abi
-> +        if secondComponent == "esp" then
-
-Nit - can this condition go below the Linux one, since it's much less common?
+Sorry, i released https://github.com/LordGrimmauld/run0-sudo-shim/releases/tag/1.4.1, i forgot to set version field in Cargo.toml for 1.4.0, fixed now in 1.4.1 (i decided against force-pushing the existing tag, i heard of a package repository that does not like that for reproducibility reasons)
