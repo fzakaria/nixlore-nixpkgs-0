@@ -1,47 +1,31 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
-Date: Tue, 30 Jun 2026 04:15:25 +0000
-Message-ID: <536888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pdfcpu: small COMMIT file cut improvement
+Date: Tue, 30 Jun 2026 04:15:26 +0000
+Message-ID: <536888.patch.b87fdd03a6c6@nixpkgs.nixlore.dev>
+In-Reply-To: <536888@nixpkgs.nixlore.dev>
+References: <536888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888/commits/b87fdd03a6c68e5cdca9b87cb81233654b96e6e4
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536888
-base-commit: ec77a81b7a03db2ffc26520e37a47bc06491b123
+ pkgs/by-name/pd/pdfcpu/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pd/pdfcpu/package.nix b/pkgs/by-name/pd/pdfcpu/package.nix
+index 7a55adc0ed1f..1b7500e5d4f8 100644
+--- a/pkgs/by-name/pd/pdfcpu/package.nix
++++ b/pkgs/by-name/pd/pdfcpu/package.nix
+@@ -77,7 +77,7 @@ buildGoModule (finalAttrs: {
+       if stdenv.hostPlatform.isDarwin then "Library/Application Support" else ".config"
+     }"/pdfcpu
+     versionOutput="$($out/bin/pdfcpu version)"
+-    for part in ${finalAttrs.version} $(cat COMMIT | cut -c1-8) $(cat SOURCE_DATE); do
++    for part in ${finalAttrs.version} $(cut -c1-8 COMMIT) $(cat SOURCE_DATE); do
+       if [[ ! "$versionOutput" =~ "$part" ]]; then
+           echo version output did not contain expected part $part . Output was:
+           echo "$versionOutput"
