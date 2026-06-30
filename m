@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.22.0 -> 15.22.3
-Date: Tue, 30 Jun 2026 20:58:02 +0000
-Message-ID: <537121.merged.1782853082@nixpkgs.nixlore.dev>
-In-Reply-To: <537121@nixpkgs.nixlore.dev>
-References: <537121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ciscodevnet_aci: 2.19.0 -> 2.20.0
+Date: Tue, 30 Jun 2026 20:58:22 +0000
+Message-ID: <537077.merged.1782853102@nixpkgs.nixlore.dev>
+In-Reply-To: <537077@nixpkgs.nixlore.dev>
+References: <537077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537121
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537077
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0ab4fc7cd184c3efbad114cc68cf7e6bb4f6ff8.
+Merged into master as 546435aaf242f5820e1ae473cfaa0b966bb41302.
