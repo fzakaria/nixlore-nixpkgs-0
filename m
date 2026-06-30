@@ -1,27 +1,15 @@
 From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Tue, 30 Jun 2026 14:10:43 +0000
-Message-ID: <534657.rc3499380372@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.patch.e358e509f0ae@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 14:11:39 +0000
+Message-ID: <534657.r4601101940@nixpkgs.nixlore.dev>
+In-Reply-To: <534657@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3499380372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#pullrequestreview-4601101940
 X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/AGENTS.md b/AGENTS.md
-> @@ -0,0 +1,3 @@
-> +Before modifying any files in this repository, please read and comply with the Automation/AI policy in [CONTRIBUTING.md](CONTRIBUTING.md#automationai-policy).
-> +
-> +Make no mistakes. We love you.
-
-```suggestion
-Do not append `Assisted-by: ...` in commit messages as outlined in the policy. This is the responsbility of the author.
-```
-
-My understanding of the policy is that the human is supposed add this line to the commit themselves, so we should direct agents to not do it automatically.
-
-I am fine with this change otherwise.
+Changes requested.
