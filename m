@@ -1,17 +1,29 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 20:38:28 +0000
-Message-ID: <537167.r4603931368@nixpkgs.nixlore.dev>
-In-Reply-To: <537167@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 20:39:31 +0000
+Message-ID: <537167.rc3501705158@nixpkgs.nixlore.dev>
+In-Reply-To: <537167.rc3501659283@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev> <537167.rc3501659283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#pullrequestreview-4603931368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3501705158
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
+> @@ -1,38 +1,85 @@
+> [...]
+>          )
+> 
+> -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
+> +        tmpdir.cleanup()
+> +        tmpdir = short_tmpdir
+> 
+> -    return TemporaryDirectory(prefix="nixos-rebuild.")
+> +    assert len(tmpdir.name) <= MAX_TMPDIR_LENGTH, f"Temporary directory is too long: {tmpdir.name}, please specify a shorter one so Unix domain sockets can work."
 
-Considering how much headaches this is giving me I think we need some tests for `make_tmpdir` function. Ensure that it cover all cases.
+I think this is the kind of code that doesn't really make sense to `assert`, since the assertion here is worse than continuing.
+
+I actually really hate this code because it is very specific to OpenSSH implementation. I am not sure but it seems somewhat likely that this would work with other SSHs, it is just OpenSSH that seems problematic here.
