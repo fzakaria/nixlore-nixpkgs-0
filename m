@@ -1,17 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dalfox: build with rustPlatform
-Date: Tue, 30 Jun 2026 16:02:16 +0000
-Message-ID: <537065.c4845519132@nixpkgs.nixlore.dev>
-In-Reply-To: <537065@nixpkgs.nixlore.dev>
-References: <537065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
+Date: Tue, 30 Jun 2026 16:02:32 +0000
+Message-ID: <537075.rc3500155278@nixpkgs.nixlore.dev>
+In-Reply-To: <537075.patch.0a7001f10724@nixpkgs.nixlore.dev>
+References: <537075@nixpkgs.nixlore.dev> <537075.patch.0a7001f10724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065#issuecomment-4845519132
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#discussion_r3500155278
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the impression that you are using the LLM to construct answers to the reviewer questions. This is absolutely not in line with the LLM policy, which you claim to be following. 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -598,8 +598,11 @@ with pkgs;
+>              inherit perl;
+>            };
+>            libssh2 = buildPackages.libssh2.override {
+> +            autoconf = autoconf.override { fetchurl = stdenv.fetchurlBoot; };
+> +            automake = automake.override { fetchurl = stdenv.fetchurlBoot; };
+> +            curl = curl.override { fetchurl = stdenv.fetchurlBoot; };
 
-> Contributors are expected to be able to answer questions about their contribution and respond to feedback appropriately, without simply forwarding messages back and forth to automated tools.
+This shouldn't be required, as the curl here isn't used in the build of libssh2, only as a test to see whether something that depends on libssh2 correctly builds.
+
+Edit: specifically only the curl override, in case it wasn't clear with the UI
