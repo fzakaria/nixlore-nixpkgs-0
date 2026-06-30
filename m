@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.24 -> 8.12.26
-Date: Tue, 30 Jun 2026 16:59:42 +0000
-Message-ID: <537118.merged.1782838782@nixpkgs.nixlore.dev>
-In-Reply-To: <537118@nixpkgs.nixlore.dev>
-References: <537118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumen: add `fzf` and `mdcat` to `PATH`
+Date: Tue, 30 Jun 2026 17:03:16 +0000
+Message-ID: <537122.r4602486448@nixpkgs.nixlore.dev>
+In-Reply-To: <537122@nixpkgs.nixlore.dev>
+References: <537122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537118
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537122#pullrequestreview-4602486448
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ddf36556b740e3ce6ec59d60739785c05218f9.
+Approved.
+
+Reasonable, thank you!
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
