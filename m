@@ -1,27 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.muon-optimizer: init at 0.1.0
-Date: Tue, 30 Jun 2026 19:49:36 +0000
-Message-ID: <533233.rc3501439535@nixpkgs.nixlore.dev>
-In-Reply-To: <533233.rc3501239157@nixpkgs.nixlore.dev>
-References: <533233@nixpkgs.nixlore.dev> <533233.rc3501239157@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 20:26:18 +0000
+Message-ID: <533233.merged.1782851178@nixpkgs.nixlore.dev>
+In-Reply-To: <533233@nixpkgs.nixlore.dev>
+References: <533233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533233#discussion_r3501439535
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533233
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/muon-optimizer/default.nix b/pkgs/development/python-modules/muon-optimizer/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  dependencies = [
-> +    torch
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Muon opimizer";
-
-@FliegendeWurst good point, thanks, I applied your suggestion.
+Merged into master as 2e28f6ca058c4c5e013695eea79875b196cbd15b.
