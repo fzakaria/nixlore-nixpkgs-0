@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.71.2 -> 0.72.0
-Date: Tue, 30 Jun 2026 10:40:10 +0000
-Message-ID: <536984.merged.1782816010@nixpkgs.nixlore.dev>
-In-Reply-To: <536984@nixpkgs.nixlore.dev>
-References: <536984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] trivy: 0.71.2 -> 0.72.0
+Date: Tue, 30 Jun 2026 10:40:54 +0000
+Message-ID: <536994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fb26a99a0ef942e3b20fd9d1a4a8bb61a83b2f1.
+Bot-based backport to `release-26.05`, triggered by a label in #536984.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536994
+base-commit: 590730b0f6ecfae89086dbf83a76433961b51ae1
