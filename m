@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
-Date: Tue, 30 Jun 2026 08:23:32 +0000
-Message-ID: <536654.rc3497253243@nixpkgs.nixlore.dev>
-In-Reply-To: <536654@nixpkgs.nixlore.dev>
-References: <536654@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 08:24:02 +0000
+Message-ID: <536654.rc3497256135@nixpkgs.nixlore.dev>
+In-Reply-To: <536654.rc3497253243@nixpkgs.nixlore.dev>
+References: <536654@nixpkgs.nixlore.dev> <536654.rc3497253243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654#discussion_r3497253243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654#discussion_r3497256135
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = with lib.maintainers; [ hexa ];
 > +    platforms = isa-l.meta.platforms;
 
-I don't see the point since it already depends on isa-l.
+Also, use `inherit`.
