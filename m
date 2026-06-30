@@ -1,52 +1,78 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Spice-vdagent: path traversal in file transfer via unsanitized filename
-Date: Tue, 30 Jun 2026 11:09:39 +0000
-Message-ID: <537003@nixpkgs.nixlore.dev>
+Subject: Stack-Based Buffer Overflow in libxml2
+Date: Tue, 30 Jun 2026 11:09:41 +0000
+Message-ID: <537004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537004
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2025)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2026)
 
-## [CVE-2026-57966](https://nvd.nist.gov/vuln/detail/CVE-2026-57966)
+## [CVE-2026-11979](https://nvd.nist.gov/vuln/detail/CVE-2026-11979)
 
-**4.4 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N
-- CVSS version (CVSS): 3.1
+**1.8 LOW** | CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:L/SC:L/SI:L/SA:N
+- CVSS version (CVSS): 4.0
 - Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): High (H)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
+- Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): High (H)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Spice-vdagent: path traversal in file transfer via unsanitized filename**
-A path traversal vulnerability was found in spice-vdagent. This flaw allows a malicious or compromised SPICE host to write arbitrary files to any location on the guest operating system. This occurs because the filename provided by the SPICE host during file transfers is not properly sanitized before being used. An attacker could exploit this to write to sensitive locations with the privileges of the spice-vdagent process, typically the logged-in user. This issue requires the SPICE host to be untrusted or compromised for exploitation.
+**Stack-Based Buffer Overflow in libxml2**
+libxml2 is vulnerable to multiple stack-based buffer overflows in the xmlcatalog utility when running in --shell mode. The usershell() function processes user input using fixed-size stack buffers without proper bounds checking.
+By supplying an overly long input line, an attacker can overflow internal buffers (command, arg, and argv) during input parsing. This results in memory corruption within the stack frame.
+Successful exploitation may cause a crash or potentially allow arbitrary code execution in the context of the xmlcatalog process.
+
+This issue has been fixed in the commit c2e233fc.
+
+NOTE:
+The maintainers of this project did not agree that this issue is a vulnerability and considered it a bug.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-57966 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2493582](https://bugzilla.redhat.com/show_bug.cgi?id=2493582) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://cert.pl/en/posts/2026/06/CVE-2026-11979 (`third-party-advisory`)
+- https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e (`patch`)
 
 ### Affected packages
 
-- `spice-vdagent` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+spice-vdagent+in%3Atitle+-%3E+in%3Atitle))
-  - 0.23.0@nixos-26.05
-  - 0.23.0@nixos-unstable
-Affected package maintainers: cc @aboseley
+- `libxml2` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libxml2+in%3Atitle+-%3E+in%3Atitle))
+  - 2.15.2@nixos-26.05
+  - 2.15.2@nixos-unstable
+- `libxml2_13` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libxml2_13+in%3Atitle+-%3E+in%3Atitle))
+  - 2.13.9@nixos-26.05
+  - 2.13.9@nixos-unstable
+Affected package maintainers: cc @jtojnar, @gepbird
 
 # Next steps
 
@@ -54,4 +80,4 @@ Affected package maintainers: cc @aboseley
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/537003
+GitHub: https://github.com/NixOS/nixpkgs/issues/537004
