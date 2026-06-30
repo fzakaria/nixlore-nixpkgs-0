@@ -1,53 +1,77 @@
-From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
+From: "Kieran Hannigan" <overyonderstudios@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.jollycv: init at 0-unstable-2026-04-02
-Date: Tue, 30 Jun 2026 23:20:53 +0000
-Message-ID: <537221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.jollycv: init at 0-unstable-2026-04-02
+Date: Tue, 30 Jun 2026 23:20:54 +0000
+Message-ID: <537221.patch.46a51d63dd13@nixpkgs.nixlore.dev>
+In-Reply-To: <537221@nixpkgs.nixlore.dev>
+References: <537221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537221/commits/46a51d63dd13b7b26f10790c86fa4265e18dfd0b
 X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `jollycv` libretro core.
-
-Built on x86_64-linux with `nix build --no-link -f . libretro.jollycv`.
-
-Disclosure: AI was used to assist with this PR body, disclosed separately from commits as required by [CONTRIBUTING.md line 932](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L932). I am responsible for this contribution under [CONTRIBUTING.md line 908](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#L908).
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537221
-base-commit: bee34696c780fc81f0558eb69d3ddb86b5c4a421
+ .../li/libretroPackages/cores/jollycv.nix     | 37 +++++++++++++++++++
+ pkgs/by-name/li/libretroPackages/packages.nix |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/li/libretroPackages/cores/jollycv.nix
+
+diff --git a/pkgs/by-name/li/libretroPackages/cores/jollycv.nix b/pkgs/by-name/li/libretroPackages/cores/jollycv.nix
+new file mode 100644
+index 000000000000..02fe4f7dee60
+--- /dev/null
++++ b/pkgs/by-name/li/libretroPackages/cores/jollycv.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchFromGitHub,
++  gitMinimal,
++  mkLibretroCore,
++}:
++mkLibretroCore {
++  core = "jollycv";
++  version = "0-unstable-2026-04-02";
++
++  src = fetchFromGitHub {
++    owner = "libretro";
++    repo = "jollycv";
++    rev = "9ceb88e4370b2e04a597b03a9ffe4551c899d6c2";
++    hash = "sha256-r0qqv6MipTJecCxxrSs0ptNT0hsWrdwuzdbyZQ5U1jU=";
++  };
++
++  sourceRoot = "source/libretro";
++  makefile = "Makefile";
++
++  extraNativeBuildInputs = [ gitMinimal ];
++
++  postPatch = ''
++    # The libretro Makefile writes object files outside sourceRoot.
++    chmod -R u+w ../deps ../src
++  '';
++
++  meta = {
++    description = "ColecoVision, CreatiVision, and My Vision emulator core for libretro";
++    homepage = "https://github.com/libretro/jollycv";
++    license = with lib.licenses; [
++      bsd3
++      mit
++    ];
++    maintainers = with lib.maintainers; [ kaistarkk ];
++  };
++}
+diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
+index 0a8296d5d411..bb6005d8c751 100644
+--- a/pkgs/by-name/li/libretroPackages/packages.nix
++++ b/pkgs/by-name/li/libretroPackages/packages.nix
+@@ -96,6 +96,8 @@ lib.makeScope newScope (self: {
+ 
+   jaxe = self.callPackage ./cores/jaxe.nix { };
+ 
++  jollycv = self.callPackage ./cores/jollycv.nix { };
++
+   mame = self.callPackage ./cores/mame.nix { };
+ 
+   mame2000 = self.callPackage ./cores/mame2000.nix { };
