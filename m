@@ -1,17 +1,24 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astropy: 7.2.0 -> 8.0.0
-Date: Tue, 30 Jun 2026 02:16:40 +0000
-Message-ID: <536746.c4839277409@nixpkgs.nixlore.dev>
-In-Reply-To: <536746@nixpkgs.nixlore.dev>
-References: <536746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] rust-cbindgen: 0.29.3 -> 0.29.4
+Date: Tue, 30 Jun 2026 02:16:44 +0000
+Message-ID: <536867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536746#issuecomment-4839277409
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536867
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI failure is unrelated:
+Bot-based backport to `staging-26.05`, triggered by a label in #531195.
 
-error: unable to download 'https://cache.nixos.org/nar/1d002g9yp52bam4mj2rxc2p6a9pmp4z7xvksl9jijpby78msdxz7.nar.xz': HTTP error 416
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536867
+base-commit: 7a26e17e583332b556295a9d753a49d6fe7fb8c4
