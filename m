@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.icalendar: 7.1.2 -> 7.2.0
-Date: Mon, 29 Jun 2026 23:07:58 +0000
-Message-ID: <533111.merged.1782774478@nixpkgs.nixlore.dev>
-In-Reply-To: <533111@nixpkgs.nixlore.dev>
-References: <533111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.49.89 -> 4.51.180
+Date: Tue, 30 Jun 2026 07:18:02 +0000
+Message-ID: <533086.r4598129049@nixpkgs.nixlore.dev>
+In-Reply-To: <533086@nixpkgs.nixlore.dev>
+References: <533086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533111
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533086#pullrequestreview-4598129049
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b96ec8250f106838ebe0902ee03bb94860bd7a.
+Approved.
+
+Diff LGTM, didn't test it though.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
