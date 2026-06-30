@@ -1,17 +1,30 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Tue, 30 Jun 2026 19:04:42 +0000
-Message-ID: <536623.c4847036934@nixpkgs.nixlore.dev>
-In-Reply-To: <536623@nixpkgs.nixlore.dev>
-References: <536623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnissa-horizon-client: fix blank desktop tile labels
+Date: Tue, 30 Jun 2026 19:07:04 +0000
+Message-ID: <536800.c4847056389@nixpkgs.nixlore.dev>
+In-Reply-To: <536800@nixpkgs.nixlore.dev>
+References: <536800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4847036934
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536800#issuecomment-4847056389
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Zulip is one of those that tries to install insecure pnpm-10.29.2
+@mhutter wants to merge this PR.
 
-Zulip should be fixed by the upgrade to 5.12.4: https://github.com/NixOS/nixpkgs/pull/535504 (backported to 26.05 in https://github.com/NixOS/nixpkgs/pull/536160)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mhutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mhutter is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
