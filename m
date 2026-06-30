@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x2010: 0-unstable-2026-06-15 -> 0-unstable-2026-06-29
-Date: Tue, 30 Jun 2026 22:25:03 +0000
-Message-ID: <537192.r4604482416@nixpkgs.nixlore.dev>
-In-Reply-To: <537192@nixpkgs.nixlore.dev>
-References: <537192@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us: `zopen` does not exist
+Date: Tue, 30 Jun 2026 22:25:59 +0000
+Message-ID: <537131.c4848411738@nixpkgs.nixlore.dev>
+In-Reply-To: <537131@nixpkgs.nixlore.dev>
+References: <537131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537192#pullrequestreview-4604482416
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537131#issuecomment-4848411738
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+what did this use to do? I just merged https://github.com/NixOS/nixpkgs/pull/535954 but I never used zopen
