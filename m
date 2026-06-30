@@ -1,29 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pillow-heif: 1.3.0 -> 1.4.0
-Date: Tue, 30 Jun 2026 22:56:16 +0000
-Message-ID: <537181.c4848574981@nixpkgs.nixlore.dev>
-In-Reply-To: <537181@nixpkgs.nixlore.dev>
-References: <537181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus-cpp: init at 0.10.0
+Date: Tue, 30 Jun 2026 22:58:52 +0000
+Message-ID: <537184.rc3502290500@nixpkgs.nixlore.dev>
+In-Reply-To: <537184.rc3502054777@nixpkgs.nixlore.dev>
+References: <537184@nixpkgs.nixlore.dev> <537184.rc3502054777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537181#issuecomment-4848574981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537184#discussion_r3502290500
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kuflierl wants to merge this PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4409,12 +4409,13 @@ with pkgs;
+>      jre = jre8;
+>    };
+>  
+> -  inherit (callPackage ../applications/editors/jupyter-kernels/xeus-cling { })
+> +  inherit (callPackage ../applications/editors/jupyter-kernels/xeus-cpp { })
+>      cpp11-kernel
+>      cpp14-kernel
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Oh okay -- FWIW, if I start a notebook with `cpp14-kernel`, it does start up and run code. Is it not really doing C++ 14 in this case?
 
-:x: Pull Request could not be merged (#305350)
+I can add a `c23-kernel` output then! I'm not too familiar with OpenMP, is there any other packaging I should be doing for that here?
