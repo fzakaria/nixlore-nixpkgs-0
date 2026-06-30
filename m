@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.32 -> 0.3.33
-Date: Tue, 30 Jun 2026 09:54:04 +0000
-Message-ID: <536939.merged.1782813244@nixpkgs.nixlore.dev>
-In-Reply-To: <536939@nixpkgs.nixlore.dev>
-References: <536939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: cleanup dependencies
+Date: Tue, 30 Jun 2026 09:54:11 +0000
+Message-ID: <536976.r4599251605@nixpkgs.nixlore.dev>
+In-Reply-To: <536976@nixpkgs.nixlore.dev>
+References: <536976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536939
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536976#pullrequestreview-4599251605
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d439076f257a2bdfb7b88234e115d8f87a1e754.
+The PR's base branch is set to `master`, and this PR causes 640 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
