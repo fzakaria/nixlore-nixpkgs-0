@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtransmission_4: 4.1.2 -> 4.1.3
-Date: Tue, 30 Jun 2026 10:27:23 +0000
-Message-ID: <536992.patch.5c818f5ac43c@nixpkgs.nixlore.dev>
-In-Reply-To: <536992@nixpkgs.nixlore.dev>
-References: <536992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysma: 1.1.2 -> 1.1.4
+Date: Tue, 30 Jun 2026 10:28:06 +0000
+Message-ID: <536954.c4842380972@nixpkgs.nixlore.dev>
+In-Reply-To: <536954@nixpkgs.nixlore.dev>
+References: <536954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536992/commits/5c818f5ac43cfaf8df508a0276d569d9c21e6fc4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536954#issuecomment-4842380972
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d88320c7b262d26674abdf7c0331a579c5ed8e1)
----
- pkgs/applications/networking/p2p/transmission/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index 0fdc124b89cd..05c02ee8f508 100644
---- a/pkgs/applications/networking/p2p/transmission/4.nix
-+++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -64,13 +64,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "transmission";
--  version = "4.1.2";
-+  version = "4.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "transmission";
-     repo = "transmission";
-     tag = finalAttrs.version;
--    hash = "sha256-FI/qH0VqhEjiN+31UCOiDLWkyucMKfH4i0bYW7lceQk=";
-+    hash = "sha256-4349gc7+1k0y5CwHTQe8bLQsuNW5w7pckR0MCeulIEE=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536954`
+Commit: `098fbfa684c0ac1cbb57671b987b881391f4cdc8`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- tests.home-assistant-components.sma
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pysma
+- python314Packages.pysma
+
+---
+
+tests.home-assistant-components.sma
+<pre>=========================== short test summary info ============================
+FAILED tests/components/sma/test_config_flow.py::test_form - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_form_already_configured - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_dhcp_discovery - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reauth - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+FAILED tests/components/sma/test_config_flow.py::test_reconfigure_mismatch_id - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
+================== 18 failed, 16 passed, 2 warnings in 1.67s ===================</pre>
