@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-06-27
-Date: Tue, 30 Jun 2026 10:07:31 +0000
-Message-ID: <535855.c4842204777@nixpkgs.nixlore.dev>
-In-Reply-To: <535855@nixpkgs.nixlore.dev>
-References: <535855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] Allow meta.problems while preventing internal use of certain kinds
+Date: Tue, 30 Jun 2026 11:07:37 +0000
+Message-ID: <535860.c4842717997@nixpkgs.nixlore.dev>
+In-Reply-To: <535860@nixpkgs.nixlore.dev>
+References: <535860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535855#issuecomment-4842204777
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535860#issuecomment-4842717997
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] broken linking of some packages on drawin, e.g. `pango` or `vim`
-  https://hydra.nixos.org/build/333587354#tabs-buildsteps
-  https://hydra.nixos.org/build/333440658#tabs-buildsteps
-  Several thousand jobs seem affected, transitively.
-  
-  https://github.com/NixOS/nixpkgs/pull/537038
+https://github.com/NixOS/nixpkgs/issues/503391 is the timeline issue, but I also just noticed because it's the end of the month, and we only have backports to two stable releases for ~one month :)
