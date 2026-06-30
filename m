@@ -1,15 +1,17 @@
-From: "limwa" <limwa@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/niri: always emit niri.service override as drop-in
-Date: Mon, 29 Jun 2026 18:26:01 +0000
-Message-ID: <520403.c4835704690@nixpkgs.nixlore.dev>
-In-Reply-To: <520403@nixpkgs.nixlore.dev>
-References: <520403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stakk: init at 1.17.1
+Date: Tue, 30 Jun 2026 11:51:06 +0000
+Message-ID: <520225.r4600031961@nixpkgs.nixlore.dev>
+In-Reply-To: <520225@nixpkgs.nixlore.dev>
+References: <520225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520403#issuecomment-4835704690
-X-GitHub-Login: limwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520225#pullrequestreview-4600031961
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should note that I ran into the same issue with gnome-session-monitor, and the fix is the same for that :)
+Approved.
+
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
