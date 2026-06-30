@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio-server: 3.5.2 -> 3.5.3
+Subject: Re: [PATCH 0/1] python3Packages.python-otcextensions: 0.34.1 -> 0.34.2
 Date: Tue, 30 Jun 2026 20:29:09 +0000
-Message-ID: <536762.merged.1782851349@nixpkgs.nixlore.dev>
-In-Reply-To: <536762@nixpkgs.nixlore.dev>
-References: <536762@nixpkgs.nixlore.dev>
+Message-ID: <536902.merged.1782851349@nixpkgs.nixlore.dev>
+In-Reply-To: <536902@nixpkgs.nixlore.dev>
+References: <536902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536762
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536902
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d0324008940649a53b1739f6ec53de7af989e4.
+Merged into master as 2a753f7e3f34e3c5ed75df529cb21bf36b1ac568.
