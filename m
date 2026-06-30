@@ -1,66 +1,53 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libretro.m2000: init at 0-unstable-2026-03-31
-Date: Tue, 30 Jun 2026 23:25:59 +0000
-Message-ID: <537223.patch.7f295feb94d6@nixpkgs.nixlore.dev>
-In-Reply-To: <537223@nixpkgs.nixlore.dev>
-References: <537223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cyberstrike: init at 1.1.14
+Date: Tue, 30 Jun 2026 23:27:31 +0000
+Message-ID: <537224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537223/commits/7f295feb94d6f300b547f49a3967d8f37a90e204
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537224
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- .../li/libretroPackages/cores/m2000.nix       | 26 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/m2000.nix
+AI-powered offensive security agent
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/m2000.nix b/pkgs/by-name/li/libretroPackages/cores/m2000.nix
-new file mode 100644
-index 000000000000..f479d23949fc
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/m2000.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  mkLibretroCore,
-+}:
-+mkLibretroCore {
-+  core = "m2000";
-+  version = "0-unstable-2026-03-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "p2000t";
-+    repo = "M2000";
-+    rev = "60e12fe9ee07f024b5a0d569ddf6ad8efbffcd4b";
-+    hash = "sha256-MnqeoQJ/JWdQ7VjuxLVliK65bnWwAc5slqNzr8visTU=";
-+  };
-+
-+  sourceRoot = "source/src/libretro";
-+  makefile = "Makefile";
-+
-+  meta = {
-+    description = "Philips P2000T emulator core for libretro";
-+    homepage = "https://github.com/p2000t/M2000";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kaistarkk ];
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 9aea44a64ecf..3e86a3e41a63 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -104,6 +104,8 @@ lib.makeScope newScope (self: {
- 
-   mame2016 = self.callPackage ./cores/mame2016.nix { };
- 
-+  m2000 = self.callPackage ./cores/m2000.nix { };
-+
-   melonds = self.callPackage ./cores/melonds.nix { };
- 
-   melondsds = self.callPackage ./cores/melondsds.nix { };
+https://github.com/CyberStrikeus/CyberStrike
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537224
+base-commit: 09b16373eac30451df389ef66e1eddc851ed479f
