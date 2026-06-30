@@ -1,65 +1,30 @@
-From: "Arnaud TANGUY" <arn.tanguy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fotowall: init at 1.1.0
-Date: Tue, 30 Jun 2026 11:19:08 +0000
-Message-ID: <537014.patch.f7576c972f0f@nixpkgs.nixlore.dev>
-In-Reply-To: <537014@nixpkgs.nixlore.dev>
-References: <537014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.70.2 -> 0.71.2
+Date: Tue, 30 Jun 2026 11:23:52 +0000
+Message-ID: <537013.c4842836365@nixpkgs.nixlore.dev>
+In-Reply-To: <537013@nixpkgs.nixlore.dev>
+References: <537013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537014/commits/f7576c972f0fabc422386139d01041dd51fd40dc
-X-GitHub-Login: arntanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537013#issuecomment-4842836365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fotowall/package.nix | 40 ++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/fo/fotowall/package.nix
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fotowall/package.nix b/pkgs/by-name/fo/fotowall/package.nix
-new file mode 100644
-index 000000000000..bcaa5c0235a0
---- /dev/null
-+++ b/pkgs/by-name/fo/fotowall/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  qt6,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "fotowall";
-+  version = "1.1.0";
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "fotowall";
-+    repo = "fotowall";
-+    rev = "v${version}";
-+    hash = "sha256-3zgZ9yuS7N/pqWF9CczMSjWb1afMFaNYPRgwEo/AZp8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtsvg
-+  ];
-+
-+  meta = {
-+    description = "Pictures collage & creativity tool";
-+    homepage = "https://github.com/fotowall/fotowall";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "fotowall";
-+  };
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
