@@ -1,43 +1,72 @@
-From: "Sveske-Juice" <Sveske-Juice@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unifi: open for admin portal when openFirewall is on
-Date: Tue, 30 Jun 2026 15:34:50 +0000
-Message-ID: <537103@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] electron-source.electron_41: 41.7.2 -> 41.9.1
+Date: Tue, 30 Jun 2026 15:34:51 +0000
+Message-ID: <537102.patch.fbc13d021459@nixpkgs.nixlore.dev>
+In-Reply-To: <537102@nixpkgs.nixlore.dev>
+References: <537102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537103
-X-GitHub-Login: Sveske-Juice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537102/commits/fbc13d021459486cbc8f19ba4a569011dff309d7
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using the unifi nixos module you quickly get confused because the admin ui portal is never opened. You would expect the port to the admin ui to be opened when you set `openFirewall = true`, but it's only when you inspect the module you realize that you have to manually open that port.
+- Changelog: https://github.com/electron/electron/releases/tag/v41.9.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v41.7.2...v41.9.1
 
-This change opens the admin ui port (`tcp/8443`) when `openFirewall = true`. This is very similar to the proposed fix in #285628, but that replaces port 8843 with 8443 instead. Both ports need to be open.
-
-You might argue that opening the admin port is a security risk, but IMO when you use `openFirewall` the responsibility to secure the software shifts to the user, for example setting it into a management VLAN or creating ACLs for it etc.
-
-This PR closes #285628.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+(cherry picked from commit 1f079da317cf85481def1e8596829b4bcddac275)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537103
-base-commit: eb54cf989ef3d457121f4d42340a65dd283bcabd
+ pkgs/development/tools/electron/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 38d24090d1dd..1477d8ff2b02 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -1446,10 +1446,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-Bvm6S7otVUmGjRWOA53ua/7EdyIImHJMbDtVH3Xa4wo=",
++                    "hash": "sha256-n7Ev30z9CSqMUifcjrInlk66WH0sfb1jFPcA0/vJOd4=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v41.7.2"
++                    "tag": "v41.9.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1783,10 +1783,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-Y4FP+AstENp1uTYBo8HeTRDwvKClTdrZ4RztLeHNP3k=",
++                    "hash": "sha256-LUV3ieY+bQ6qhft+xeTSxPuTlnmpbxkRIcIVBz86Aco=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.15.0"
++                    "tag": "v24.17.0"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -2749,7 +2749,7 @@
+             }
+         },
+         "electron_yarn_data": {
+-            "hash": "sha256-Ry8gzsdaR61djEgF+MpXAYGK00lRD5ZLq3cLUV1prFs=",
++            "hash": "sha256-KNbWANdqpF3rypdyGKgj9ykGXQ/+VtkE5L/XR1lqbps=",
+             "missing_hashes": {
+                 "@oxfmt/binding-android-arm-eabi@npm:0.42.0": "42c08d87ce491086843070241f8777fa2cb968f4a08f67b3f6c33a8f67e0b3eac50eae146daede743e90e3bc32326951c5188814eea02e9c3e4a9764a4b492ba",
+                 "@oxfmt/binding-android-arm64@npm:0.42.0": "73e6609498d05c655c6a435af9f3e4f341137c260c7ae27fbb0377573574ca5200bd9f187aa90d442879733bbd0c4e91ae023c3b4579c9a57413a0b2922c023a",
+@@ -2792,8 +2792,8 @@
+             }
+         },
+         "modules": "145",
+-        "node": "24.15.0",
+-        "version": "41.7.2"
++        "node": "24.17.0",
++        "version": "41.9.1"
+     },
+     "42": {
+         "chrome": "148.0.7778.254",
