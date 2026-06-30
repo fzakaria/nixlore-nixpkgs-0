@@ -1,51 +1,45 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] oniux: fix forced system deps
-Date: Tue, 30 Jun 2026 15:52:42 +0000
-Message-ID: <537108.patch.ca5b5d9d6fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] pnpm_12: fix forced system deps
+Date: Tue, 30 Jun 2026 15:52:43 +0000
+Message-ID: <537108.patch.2e394bfdf2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <537108@nixpkgs.nixlore.dev>
 References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/ca5b5d9d6fe765a3e77d0ccfcdd3a12e92914527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/2e394bfdf2add6ce03e9af0dfba203c17dd03350
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/oniux/package.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/development/tools/pnpm/generic-rust.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
-index 6d1bc59fca73..77b895531b9f 100644
---- a/pkgs/by-name/on/oniux/package.nix
-+++ b/pkgs/by-name/on/oniux/package.nix
-@@ -2,7 +2,11 @@
-   lib,
-   rustPlatform,
-   fetchFromGitLab,
--  perl,
+diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
+index d7379ed8cf31..ec9d2aa9a43e 100644
+--- a/pkgs/development/tools/pnpm/generic-rust.nix
++++ b/pkgs/development/tools/pnpm/generic-rust.nix
+@@ -3,6 +3,9 @@
+   fetchFromGitHub,
+   installShellFiles,
+   makeWrapper,
 +  pkg-config,
 +  aws-lc,
-+  openssl,
 +  sqlite,
-+  zstd,
-   nix-update-script,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -19,8 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-zNo7HI+p5grdTayXDehMwAeEq4aOPYGSPb06c4ib95s=";
- 
--  nativeBuildInputs = [
--    perl
-+  nativeBuildInputs = [ pkg-config ];
+   nodejs-slim,
+   rustPlatform,
+   stdenv,
+@@ -32,6 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+     installShellFiles
+     makeWrapper
++    pkg-config
++  ];
 +
 +  buildInputs = [
 +    aws-lc
-+    openssl
 +    sqlite
-+    zstd
    ];
  
-   passthru.updateScript = nix-update-script { };
+   postPatch = ''
