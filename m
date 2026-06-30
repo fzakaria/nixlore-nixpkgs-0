@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: don't require knownVulnerabilities to be set
-Date: Tue, 30 Jun 2026 13:49:48 +0000
-Message-ID: <536830.merged.1782827388@nixpkgs.nixlore.dev>
-In-Reply-To: <536830@nixpkgs.nixlore.dev>
-References: <536830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.195 -> 2.1.196
+Date: Tue, 30 Jun 2026 13:51:31 +0000
+Message-ID: <536899.merged.1782827491@nixpkgs.nixlore.dev>
+In-Reply-To: <536899@nixpkgs.nixlore.dev>
+References: <536899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536830
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536899
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8464bbd64e5b9e2a61adbb37c0ea22bea7940b2b.
+Merged into master as 08b736506f93dd347a0e75ede93e0c88b1db9cf0.
