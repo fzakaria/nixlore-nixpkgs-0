@@ -1,39 +1,131 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefoxpwa-unwrapped: 2.18.2 -> 2.18.4
-Date: Tue, 30 Jun 2026 15:26:28 +0000
-Message-ID: <537097.patch.2ddfb9f9347a@nixpkgs.nixlore.dev>
-In-Reply-To: <537097@nixpkgs.nixlore.dev>
-References: <537097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tree-sitter-grammars: misc updates
+Date: Tue, 30 Jun 2026 15:28:41 +0000
+Message-ID: <537086.c4845224697@nixpkgs.nixlore.dev>
+In-Reply-To: <537086@nixpkgs.nixlore.dev>
+References: <537086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537097/commits/2ddfb9f9347a7abb4aaf6343ca1d9bf4e0f25ee2
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537086#issuecomment-4845224697
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi coding agent / Mika (OpenAI GPT-5.5)
----
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index ffd28d2e605b..297083d0e04f 100644
---- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-+++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -16,13 +16,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "firefoxpwa-unwrapped";
--  version = "2.18.2";
-+  version = "2.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "filips123";
-     repo = "PWAsForFirefox";
-     rev = "v${version}";
--    hash = "sha256-eNJKR6dmG4dDKwvWjC0Nbzk5ixNJtnRXjWJgxc9W5i8=";
-+    hash = "sha256-Rz0H6dpeTnKHRnmBUZicjgzRSrcpamuGDJRw/lqD/7k=";
-   };
- 
-   sourceRoot = "${src.name}/native";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537086`
+Commit: `d98f4a92b895cdef2fd58fdb6f1b029bd287e6ce`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- diffsitter
+- evil-helix
+- helix
+- graphify
+- python313Packages.tree-sitter-grammars.tree-sitter-c
+- python313Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- python313Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python313Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python313Packages.tree-sitter-grammars.tree-sitter-gren
+- python313Packages.tree-sitter-grammars.tree-sitter-julia
+- python313Packages.tree-sitter-grammars.tree-sitter-llvm
+- python313Packages.tree-sitter-grammars.tree-sitter-scala
+- keymap-drawer (python313Packages.keymap-drawer)
+- python314Packages.keymap-drawer
+- python314Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python314Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python314Packages.tree-sitter-grammars.tree-sitter-gren
+- python314Packages.tree-sitter-grammars.tree-sitter-julia
+- python314Packages.tree-sitter-grammars.tree-sitter-llvm
+- python314Packages.tree-sitter-grammars.tree-sitter-scala
+- steelix
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-c-sharp
+- tree-sitter-grammars.tree-sitter-devicetree
+- tree-sitter-grammars.tree-sitter-gdscript
+- tree-sitter-grammars.tree-sitter-gren
+- tree-sitter-grammars.tree-sitter-julia
+- tree-sitter-grammars.tree-sitter-llvm
+- tree-sitter-grammars.tree-sitter-scala
+- python314Packages.tree-sitter-grammars.tree-sitter-c
+- python314Packages.tree-sitter-grammars.tree-sitter-c-sharp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- diffsitter
+- evil-helix
+- helix
+- keymap-drawer (python313Packages.keymap-drawer)
+- python313Packages.tree-sitter-grammars.tree-sitter-c
+- python313Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- python313Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python313Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python313Packages.tree-sitter-grammars.tree-sitter-gren
+- python313Packages.tree-sitter-grammars.tree-sitter-julia
+- python313Packages.tree-sitter-grammars.tree-sitter-llvm
+- python313Packages.tree-sitter-grammars.tree-sitter-scala
+- graphify
+- python314Packages.keymap-drawer
+- python314Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python314Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python314Packages.tree-sitter-grammars.tree-sitter-gren
+- python314Packages.tree-sitter-grammars.tree-sitter-julia
+- python314Packages.tree-sitter-grammars.tree-sitter-llvm
+- python314Packages.tree-sitter-grammars.tree-sitter-scala
+- python314Packages.tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-c-sharp
+- tree-sitter-grammars.tree-sitter-devicetree
+- tree-sitter-grammars.tree-sitter-gdscript
+- tree-sitter-grammars.tree-sitter-gren
+- tree-sitter-grammars.tree-sitter-julia
+- tree-sitter-grammars.tree-sitter-llvm
+- tree-sitter-grammars.tree-sitter-scala
+- python314Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- steelix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 31 packages built:
+
+- diffsitter
+- helix
+- evil-helix
+- keymap-drawer (python313Packages.keymap-drawer)
+- python313Packages.tree-sitter-grammars.tree-sitter-c
+- python313Packages.tree-sitter-grammars.tree-sitter-c-sharp
+- python313Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python313Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python313Packages.tree-sitter-grammars.tree-sitter-gren
+- python313Packages.tree-sitter-grammars.tree-sitter-julia
+- python313Packages.tree-sitter-grammars.tree-sitter-llvm
+- python313Packages.tree-sitter-grammars.tree-sitter-scala
+- graphify
+- python314Packages.keymap-drawer
+- python314Packages.tree-sitter-grammars.tree-sitter-devicetree
+- python314Packages.tree-sitter-grammars.tree-sitter-gdscript
+- python314Packages.tree-sitter-grammars.tree-sitter-gren
+- python314Packages.tree-sitter-grammars.tree-sitter-julia
+- python314Packages.tree-sitter-grammars.tree-sitter-llvm
+- python314Packages.tree-sitter-grammars.tree-sitter-scala
+- steelix
+- tree-sitter-grammars.tree-sitter-c
+- tree-sitter-grammars.tree-sitter-c-sharp
+- tree-sitter-grammars.tree-sitter-devicetree
+- tree-sitter-grammars.tree-sitter-gdscript
+- tree-sitter-grammars.tree-sitter-gren
+- tree-sitter-grammars.tree-sitter-julia
+- tree-sitter-grammars.tree-sitter-llvm
+- tree-sitter-grammars.tree-sitter-scala
+- python314Packages.tree-sitter-grammars.tree-sitter-c
+- python314Packages.tree-sitter-grammars.tree-sitter-c-sharp
