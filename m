@@ -1,33 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.marcusolsson-dynamictext-panel: 6.2.3 -> 6.3.0
-Date: Tue, 30 Jun 2026 06:20:27 +0000
-Message-ID: <536905.patch.7f10e1761e13@nixpkgs.nixlore.dev>
-In-Reply-To: <536905@nixpkgs.nixlore.dev>
-References: <536905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.11.12 -> 0.11.17
+Date: Tue, 30 Jun 2026 06:20:37 +0000
+Message-ID: <536891.c4840475428@nixpkgs.nixlore.dev>
+In-Reply-To: <536891@nixpkgs.nixlore.dev>
+References: <536891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536905/commits/7f10e1761e13c062b4e9658ef54536c4e659cb05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536891#issuecomment-4840475428
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../plugins/marcusolsson-dynamictext-panel/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result for [#536891](https://github.com/NixOS/nixpkgs/pull/536891)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-index cc50b6028da4..0af32211f723 100644
---- a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-dynamictext-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "marcusolsson-dynamictext-panel";
--  version = "6.2.3";
--  zipHash = "sha256-Z2R/kl6y4OaN8JRqPaKOuVLRZvPy2M43wVE+al4YquI=";
-+  version = "6.3.0";
-+  zipHash = "sha256-nobTHc/GucfwyDGMsxPpDim9txzfygi1UFjd6XR+nLc=";
-   meta = {
-     description = "Dynamic, data-driven text panel for Grafana";
-     license = lib.licenses.asl20;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 536891`
+Commit: [`416ad80f7520cfbe37eab2ac67366d2c5c14d833`](https://github.com/NixOS/nixpkgs/commit/416ad80f7520cfbe37eab2ac67366d2c5c14d833) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/416ad80f7520cfbe37eab2ac67366d2c5c14d833..pull/536891/head))
+Merge: [`b1ef316d5314df0b01428ba2dfdae08dd704be36`](https://github.com/NixOS/nixpkgs/commit/b1ef316d5314df0b01428ba2dfdae08dd704be36)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28422783749
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-536891-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://eljamm-untrusted.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  eljamm-untrusted.cachix.org-1:SwaioIF3bHK/3aboi29Xe7hAIVuJZsLEd5AGEXSqbLM=
+  ' \
+  /nix/store/cydghp0nzjhqnq2xln10jcxa305b5g4w-readest-0.11.17
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-536891-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://eljamm-untrusted.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  eljamm-untrusted.cachix.org-1:SwaioIF3bHK/3aboi29Xe7hAIVuJZsLEd5AGEXSqbLM=
+  ' \
+  /nix/store/s8bmyixfm87h9m61rkw4cpln9lvcwh7s-readest-0.11.17
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
