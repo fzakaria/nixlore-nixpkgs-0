@@ -1,29 +1,25 @@
-From: "BratishkaErik" <BratishkaErik@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: remove
-Date: Tue, 30 Jun 2026 20:56:42 +0000
-Message-ID: <536889.c4847848477@nixpkgs.nixlore.dev>
-In-Reply-To: <536889@nixpkgs.nixlore.dev>
-References: <536889@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
+Date: Tue, 30 Jun 2026 20:57:07 +0000
+Message-ID: <536888.rc3501800488@nixpkgs.nixlore.dev>
+In-Reply-To: <536888.rc3501409064@nixpkgs.nixlore.dev>
+References: <536888@nixpkgs.nixlore.dev> <536888.rc3501409064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536889#issuecomment-4847848477
-X-GitHub-Login: BratishkaErik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888#discussion_r3501800488
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I have fork here with Zig 0.16 support:
+> diff --git a/pkgs/by-name/pd/pdfcpu/package.nix b/pkgs/by-name/pd/pdfcpu/package.nix
+> @@ -77,9 +77,9 @@ buildGoModule (finalAttrs: {
+>        if stdenv.hostPlatform.isDarwin then "Library/Application Support" else ".config"
+>      }"/pdfcpu
+>      versionOutput="$($out/bin/pdfcpu version)"
+> -    for part in ${finalAttrs.version} $(cat COMMIT | cut -c1-8) $(cat SOURCE_DATE); do
+> +    for part in ${finalAttrs.version} $(cut -c1-8 COMMIT) "$(sed -e 's/T/ /;s/Z/ UTC/' SOURCE_DATE)"; do
 
-https://github.com/BratishkaErik/ncdu
+> Another path forward would be to use an entirely different date format to write to `SOURCE_DATE`.
 
-You may want to try this for meantime (I tried to avoid any changes in NCDU release, except for new Zig version support and modernizing build logic)
-
-https://github.com/BratishkaErik/ncdu/releases/tag/v2.10.1-dev.10
-(with patch that should have help https://www.github.com/void-linux/void-packages/pull/59955#issuecomment-4783076311)
-
-or just grab patches from here if you don't trust:
-https://github.com/BratishkaErik/ncdu/releases/tag/v2.10.0
-
-
-Some context:
-https://code.blicky.net/yorhel/ncdu/issues/276
+That's what I was thinking, and that's what you did in the initial version of the PR right?
