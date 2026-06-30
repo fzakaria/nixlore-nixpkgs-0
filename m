@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vg: 1.75.0 -> 1.75.1
-Date: Tue, 30 Jun 2026 17:44:05 +0000
-Message-ID: <537099.merged.1782841445@nixpkgs.nixlore.dev>
-In-Reply-To: <537099@nixpkgs.nixlore.dev>
-References: <537099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] frr: fix cross build with lua scripting
+Date: Tue, 30 Jun 2026 17:46:38 +0000
+Message-ID: <537136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537136
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6724ce9f24d2c0c20d70b2aab548b0986475c8ad.
+Bot-based backport to `release-26.05`, triggered by a label in #524390.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537136
+base-commit: fb466df52153e5f8805de146e7717d62ae62a513
