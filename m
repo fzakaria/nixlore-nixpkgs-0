@@ -1,56 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shogihome: 1.27.3 -> 1.28.0
-Date: Tue, 30 Jun 2026 19:37:31 +0000
-Message-ID: <537159.patch.97406dc5373b@nixpkgs.nixlore.dev>
-In-Reply-To: <537159@nixpkgs.nixlore.dev>
-References: <537159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper8 init at 1.0.1
+Date: Tue, 30 Jun 2026 19:40:17 +0000
+Message-ID: <537137.rc3501392809@nixpkgs.nixlore.dev>
+In-Reply-To: <537137.rc3501324714@nixpkgs.nixlore.dev>
+References: <537137@nixpkgs.nixlore.dev> <537137.rc3501324714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537159/commits/97406dc5373b654f35b61ae719edf1ecd6385fd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537137#discussion_r3501392809
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shogihome/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/hy/hyper8/package.nix b/pkgs/by-name/hy/hyper8/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromCodeberg,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index df92032feb84..dd1f87a138e4 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -4,7 +4,7 @@
-   buildNpmPackage,
-   fetchFromGitHub,
-   makeWrapper,
--  electron_40,
-+  electron_42,
-   makeDesktopItem,
-   copyDesktopItems,
-   commandLineArgs ? [ ],
-@@ -17,20 +17,20 @@
- }:
- 
- let
--  electron = electron_40;
-+  electron = electron_42;
- in
- buildNpmPackage (finalAttrs: {
-   pname = "shogihome";
--  version = "1.27.3";
-+  version = "1.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "sunfish-shogi";
-     repo = "shogihome";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-25Iu/bKUCotJdQESxPPOiYehwn+D3RYnZiJfMWJ4cn0=";
-+    hash = "sha256-icFWpyfdnm0wIkTVa2ijcnBcDmxrutV38vN3/8AY4cg=";
-   };
- 
--  npmDepsHash = "sha256-gWI21dPha7yX367r50U3C9wpX5/6oBzHGJNtFmG/GQ8=";
-+  npmDepsHash = "sha256-SSpw8bBbf6saWwR3ZpqMrbrdjDJTCeARBAlHO65O+Zc=";
- 
-   postPatch = ''
-     substituteInPlace package.json \
+added, thanks!
