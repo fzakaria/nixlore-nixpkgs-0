@@ -1,17 +1,18 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libssh2: apply security patches
-Date: Tue, 30 Jun 2026 13:36:31 +0000
-Message-ID: <533237.c4844060191@nixpkgs.nixlore.dev>
-In-Reply-To: <533237@nixpkgs.nixlore.dev>
-References: <533237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.triton: 3.7.0 -> 3.7.1; python3Packages.torch: 2.12.0 -> 2.13.0
+Date: Tue, 30 Jun 2026 13:43:30 +0000
+Message-ID: <533426.r4600868232@nixpkgs.nixlore.dev>
+In-Reply-To: <533426@nixpkgs.nixlore.dev>
+References: <533426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533237#issuecomment-4844060191
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533426#pullrequestreview-4600868232
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I vote to continue adding the patches until a proper release is cut upstream as it is unclear when it's going to happen. Especially when new CVEs with public PoCs continue to arrive (https://github.com/NixOS/nixpkgs/issues/537001 https://github.com/NixOS/nixpkgs/issues/537002).
-
-For reference Debian also pulled the patches: https://salsa.debian.org/debian/libssh2/-/tree/master/debian/patches?ref_type=heads
+The PR's base branch is set to `master`, and this PR causes 725 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
