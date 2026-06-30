@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memento: 2.0.0 -> 2.0.1
-Date: Tue, 30 Jun 2026 20:15:43 +0000
-Message-ID: <536651.merged.1782850543@nixpkgs.nixlore.dev>
-In-Reply-To: <536651@nixpkgs.nixlore.dev>
-References: <536651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.354 -> 2.15.371
+Date: Tue, 30 Jun 2026 20:17:34 +0000
+Message-ID: <536877.r4603802205@nixpkgs.nixlore.dev>
+In-Reply-To: <536877@nixpkgs.nixlore.dev>
+References: <536877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536651
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536877#pullrequestreview-4603802205
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 590cb00f4db3226252729eea2e27c12de2f09326.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
