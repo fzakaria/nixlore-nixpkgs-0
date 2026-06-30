@@ -1,27 +1,15 @@
 From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] astropy: 7.2.0 -> 8.0.0
-Date: Tue, 30 Jun 2026 15:50:31 +0000
-Message-ID: <536746.c4845417437@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 15:50:38 +0000
+Message-ID: <536746.c4845418521@nixpkgs.nixlore.dev>
 In-Reply-To: <536746@nixpkgs.nixlore.dev>
 References: <536746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536746#issuecomment-4845417437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536746#issuecomment-4845418521
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536746 --package python3Packages.astropy`
-Commit: `3121bc49c6ac97f29c298a635f544ed89f519ce2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.astropy
+Retried without --checkout
