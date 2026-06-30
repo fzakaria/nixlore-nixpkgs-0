@@ -1,39 +1,22 @@
-From: "fsagbuya" <fa@m-labs.ph>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flarum: add passthru test
-Date: Tue, 30 Jun 2026 08:22:50 +0000
-Message-ID: <536936.patch.440f2226c78e@nixpkgs.nixlore.dev>
-In-Reply-To: <536936@nixpkgs.nixlore.dev>
-References: <536936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
+Date: Tue, 30 Jun 2026 08:23:32 +0000
+Message-ID: <536654.rc3497253243@nixpkgs.nixlore.dev>
+In-Reply-To: <536654@nixpkgs.nixlore.dev>
+References: <536654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536936/commits/440f2226c78e78ad07eede75f050e98a6065f758
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654#discussion_r3497253243
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flarum/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/python-modules/isal/default.nix b/pkgs/development/python-modules/isal/default.nix
+> @@ -60,5 +60,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/pycompression/python-isal";
+>      license = lib.licenses.psfl;
+>      maintainers = with lib.maintainers; [ hexa ];
+> +    platforms = isa-l.meta.platforms;
 
-diff --git a/pkgs/by-name/fl/flarum/package.nix b/pkgs/by-name/fl/flarum/package.nix
-index 227eb5b395fe..d79a26a5bb34 100644
---- a/pkgs/by-name/fl/flarum/package.nix
-+++ b/pkgs/by-name/fl/flarum/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   php,
-   fetchFromGitHub,
-+  nixosTests,
- }:
- 
- php.buildComposerProject2 (finalAttrs: {
-@@ -19,6 +20,8 @@ php.buildComposerProject2 (finalAttrs: {
-   composerStrictValidation = false;
-   vendorHash = "sha256-EHl+Mr6y5A51EpLPAWUGtiPkLOky6KvsSY4JWHeyO28=";
- 
-+  passthru.tests.module = nixosTests.flarum;
-+
-   meta = {
-     changelog = "https://github.com/flarum/framework/blob/main/CHANGELOG.md";
-     description = "Delightfully simple discussion platform for your website";
+I don't see the point since it already depends on isa-l.
