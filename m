@@ -1,39 +1,47 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sleuthkit: use finalAttrs.src.name instead of hardcoding `source`
-Date: Tue, 30 Jun 2026 13:25:16 +0000
-Message-ID: <537062.patch.c0baf70601ae@nixpkgs.nixlore.dev>
-In-Reply-To: <537062@nixpkgs.nixlore.dev>
-References: <537062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dumpifs: use finalAttrs.src.name instead of hardcoding `source`
+Date: Tue, 30 Jun 2026 13:25:51 +0000
+Message-ID: <537063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537062/commits/c0baf70601ae9de91ff7433d69ccff209587a504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537063
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/sleuthkit/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/sl/sleuthkit/package.nix b/pkgs/by-name/sl/sleuthkit/package.nix
-index d91930eaa07f..85e26a31d01f 100644
---- a/pkgs/by-name/sl/sleuthkit/package.nix
-+++ b/pkgs/by-name/sl/sleuthkit/package.nix
-@@ -67,11 +67,11 @@ stdenv.mkDerivation (finalAttrs: {
-     export ANT_ARGS="-Doffline=true -Ddefault-jar-location=$IVY_HOME/lib"
- 
-     # pre-positioning these jar files allows -Doffline=true to work
--    mkdir -p source/{bindings,case-uco}/java $IVY_HOME
--    cp -r ${finalAttrs.rdeps}/bindings/java/lib source/bindings/java
--    chmod -R 755 source/bindings/java
--    cp -r ${finalAttrs.rdeps}/case-uco/java/lib source/case-uco/java
--    chmod -R 755 source/case-uco/java
-+    mkdir -p ${finalAttrs.src.name}/{bindings,case-uco}/java $IVY_HOME
-+    cp -r ${finalAttrs.rdeps}/bindings/java/lib ${finalAttrs.src.name}/bindings/java
-+    chmod -R 755 ${finalAttrs.src.name}/bindings/java
-+    cp -r ${finalAttrs.rdeps}/case-uco/java/lib ${finalAttrs.src.name}/case-uco/java
-+    chmod -R 755 ${finalAttrs.src.name}/case-uco/java
-     cp -r ${finalAttrs.rdeps}/lib $IVY_HOME
-     chmod -R 755 $IVY_HOME
-   '';
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537063
+base-commit: 955319824b280d527e09caf5d35c2cc8036c2434
