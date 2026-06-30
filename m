@@ -1,48 +1,49 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rundeck: 5.20.1 -> 6.0.0
-Date: Tue, 30 Jun 2026 07:12:38 +0000
-Message-ID: <536907.c4840816245@nixpkgs.nixlore.dev>
-In-Reply-To: <536907@nixpkgs.nixlore.dev>
-References: <536907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python314Packages.ipython: disable timing sensitive tests
+Date: Tue, 30 Jun 2026 07:16:57 +0000
+Message-ID: <536908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536907#issuecomment-4840816245
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536908
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+They timed out on a machine with only load 20.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 536907`
-Commit: [`067e394c8bdd5a39a373c1ad8cc34292ab4c80b5`](https://github.com/NixOS/nixpkgs/commit/067e394c8bdd5a39a373c1ad8cc34292ab4c80b5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/067e394c8bdd5a39a373c1ad8cc34292ab4c80b5..pull/536907/head))
-Merge: [`b0386ccd5c9d90de14aee0f2e63ecacb49355562`](https://github.com/NixOS/nixpkgs/commit/b0386ccd5c9d90de14aee0f2e63ecacb49355562)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/28426768400/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rundeck
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rundeck
+GitHub: https://github.com/NixOS/nixpkgs/pull/536908
+base-commit: e085df16b3ae5ff00b2590b52f3f0b0723d39bf4
