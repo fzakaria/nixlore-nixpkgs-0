@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel-llm: 1.0.5 -> 1.6.1
-Date: Tue, 30 Jun 2026 11:15:40 +0000
-Message-ID: <531907.merged.1782818140@nixpkgs.nixlore.dev>
-In-Reply-To: <531907@nixpkgs.nixlore.dev>
-References: <531907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] python3Packages.{langchain,langgraph}: bump
+Date: Tue, 30 Jun 2026 15:41:15 +0000
+Message-ID: <531801.c4845336283@nixpkgs.nixlore.dev>
+In-Reply-To: <531801@nixpkgs.nixlore.dev>
+References: <531801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531907
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531801#issuecomment-4845336283
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 180d7bfe54b45e024fc1f2e7505411a69b9d60bc.
+> Can we somehow speed up the langgraph-checkpoint-postgres tests? They take for me like 30 minutes and then one fails. 😅
+
+@SuperSandro2000 What system is this? Also, there's a top 5 tests durations table printed at the end which would be helpful.
+
+FYI, I don't see this problem on my machines. Could it be a system load issue that the tests are handling poorly?
