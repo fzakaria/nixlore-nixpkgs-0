@@ -1,19 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
-Date: Tue, 30 Jun 2026 05:48:26 +0000
-Message-ID: <534663.r4597626437@nixpkgs.nixlore.dev>
-In-Reply-To: <534663@nixpkgs.nixlore.dev>
-References: <534663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
+Date: Tue, 30 Jun 2026 06:52:49 +0000
+Message-ID: <534657.r4597939372@nixpkgs.nixlore.dev>
+In-Reply-To: <534657@nixpkgs.nixlore.dev>
+References: <534657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#pullrequestreview-4597626437
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#pullrequestreview-4597939372
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm tho. nice work and thanks. my `anki` addiction appreciates you :)
+I'm sure this can be improved upon (perhaps mentioning commonly noted pitfalls or failures), but it's a start.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
