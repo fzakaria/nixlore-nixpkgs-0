@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dask: fix numpy 2.5 update
-Date: Tue, 30 Jun 2026 09:02:04 +0000
-Message-ID: <536865.merged.1782810124@nixpkgs.nixlore.dev>
-In-Reply-To: <536865@nixpkgs.nixlore.dev>
-References: <536865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ocamlPackages.grace: init at 0.3.0
+Date: Tue, 30 Jun 2026 09:04:28 +0000
+Message-ID: <536964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536865
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536964
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 8964b7533dbd87358412e464279bb3915e630cb8.
+Bot-based backport to `release-26.05`, triggered by a label in #535549.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536964
+base-commit: d676d4493f9a21ed07627c799a6c489135a61cb6
