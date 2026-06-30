@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-25.11] Allow meta.problems while preventing internal use of certain kinds
-Date: Tue, 30 Jun 2026 12:29:58 +0000
-Message-ID: <535860.c4843473509@nixpkgs.nixlore.dev>
-In-Reply-To: <535860@nixpkgs.nixlore.dev>
-References: <535860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] GNOME updates 2026-06-27
+Date: Tue, 30 Jun 2026 14:32:54 +0000
+Message-ID: <536024.merged.1782829974@nixpkgs.nixlore.dev>
+In-Reply-To: <536024@nixpkgs.nixlore.dev>
+References: <536024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535860#issuecomment-4843473509
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536024
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah it's not that well explained there. The release wiki has more info: https://nixos.github.io/release-wiki/EOL-Cleanup.html
-
-In particular, the source of truth for unmaintained channels is here: https://github.com/NixOS/infra/commits/main/channels.nix
-
-You can also see from the commit history that it generally happens about a month after the new release went out :)
+Merged into master as 74b53c275a77ed7cf1974d3fe63eb8ce3bf27982.
