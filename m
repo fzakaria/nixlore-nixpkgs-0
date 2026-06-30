@@ -1,15 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-desktop: fix video playback
-Date: Tue, 30 Jun 2026 19:23:34 +0000
-Message-ID: <536760.c4847179879@nixpkgs.nixlore.dev>
-In-Reply-To: <536760@nixpkgs.nixlore.dev>
-References: <536760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-niri: 2.2.0 -> 2.3.1
+Date: Tue, 30 Jun 2026 19:24:16 +0000
+Message-ID: <536648.c4847185486@nixpkgs.nixlore.dev>
+In-Reply-To: <536648@nixpkgs.nixlore.dev>
+References: <536648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536760#issuecomment-4847179879
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536648#issuecomment-4847185486
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@voronind-com: Can you elaborate on the thumbs down? I realize this isn't perfect, but AFAICT it changes the program from fully broken(?) to much less broken, and that's valuable to me (and hopefully other people).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536648`
+Commit: `f1abb347c9ccf83ebb26f110946374b92e4f1bf5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iio-niri
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iio-niri
