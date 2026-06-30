@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_10_29_2: mark insecure
-Date: Mon, 29 Jun 2026 22:52:45 +0000
-Message-ID: <535889.rc3495144802@nixpkgs.nixlore.dev>
-In-Reply-To: <535889.rc3495122449@nixpkgs.nixlore.dev>
-References: <535889@nixpkgs.nixlore.dev> <535889.rc3495122449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-25.11] Allow meta.problems while preventing internal use of certain kinds
+Date: Tue, 30 Jun 2026 09:49:48 +0000
+Message-ID: <535860.c4842034717@nixpkgs.nixlore.dev>
+In-Reply-To: <535860@nixpkgs.nixlore.dev>
+References: <535860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535889#discussion_r3495144802
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535860#issuecomment-4842034717
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
-> @@ -35,6 +44,7 @@ let
->      variant:
->      callPackage ./generic.nix {
->        inherit (variant) version hash;
-> +      knownVulnerabilities = variant.knownVulnerabilities or [ ];
-
-This looks like a nice solution to me: https://github.com/NixOS/nixpkgs/pull/536830
+Also not confident, but should we really bother with this? 25.11 is expected to be deprecated end of today
