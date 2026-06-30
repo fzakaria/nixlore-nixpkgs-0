@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pyright: 1.1.410 -> 1.1.411
-Date: Tue, 30 Jun 2026 12:23:41 +0000
-Message-ID: <536991.c4843420167@nixpkgs.nixlore.dev>
-In-Reply-To: <536991@nixpkgs.nixlore.dev>
-References: <536991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] element-call: 0.20.2 -> 0.20.3
+Date: Tue, 30 Jun 2026 12:23:42 +0000
+Message-ID: <537015.c4843420345@nixpkgs.nixlore.dev>
+In-Reply-To: <537015@nixpkgs.nixlore.dev>
+References: <537015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536991#issuecomment-4843420167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537015#issuecomment-4843420345
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalekseev wants to merge this PR.
+@bartoostveen wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kalekseev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kalekseev is a maintainer of all touched packages on the release-26.05 branch.
+- :white_check_mark: bartoostveen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bartoostveen is a maintainer of all touched packages on the release-26.05 branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
