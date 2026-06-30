@@ -1,24 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
-Date: Tue, 30 Jun 2026 21:36:12 +0000
-Message-ID: <537057.rc3501973181@nixpkgs.nixlore.dev>
-In-Reply-To: <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
-References: <537057@nixpkgs.nixlore.dev> <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
+Date: Tue, 30 Jun 2026 21:36:58 +0000
+Message-ID: <537108.c4848116212@nixpkgs.nixlore.dev>
+In-Reply-To: <537108@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#discussion_r3501973181
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#issuecomment-4848116212
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-> @@ -106,6 +111,9 @@ let
->        outputHashAlgo = if hash == "" then "sha256" else null;
->        outputHashMode = "recursive";
->      }
-> +    // lib.optionalAttrs (cratesMirrorUrl != null) {
-> +      env.CARGO_VENDOR_CRATES_MIRROR_URL = cratesMirrorUrl;
-> +    }
-
-I think this will be broken if `(args ? env) == true`
+I think my only concern is dealing with the fallout. I might try and do some form of spot check of major non-leaf packages that blow up because of this.
