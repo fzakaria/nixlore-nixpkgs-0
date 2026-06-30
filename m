@@ -1,38 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p2pool: 4.17 -> 4.17.1
-Date: Tue, 30 Jun 2026 12:01:43 +0000
-Message-ID: <537024.patch.0afa8fcc94d2@nixpkgs.nixlore.dev>
-In-Reply-To: <537024@nixpkgs.nixlore.dev>
-References: <537024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "netavark: 1.17.2 -> 2.0.0"
+Date: Tue, 30 Jun 2026 12:03:47 +0000
+Message-ID: <537016.c4843181990@nixpkgs.nixlore.dev>
+In-Reply-To: <537016@nixpkgs.nixlore.dev>
+References: <537016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537024/commits/0afa8fcc94d2cf950c22e6d44805c8018bf10ab2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537016#issuecomment-4843181990
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/p2/p2pool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/p2/p2pool/package.nix b/pkgs/by-name/p2/p2pool/package.nix
-index a9c80f2d578c..5cdeb4a14027 100644
---- a/pkgs/by-name/p2/p2pool/package.nix
-+++ b/pkgs/by-name/p2/p2pool/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p2pool";
--  version = "4.17";
-+  version = "4.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "SChernykh";
-     repo = "p2pool";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Sy+bJHrRX4QvV6X1II+twF53EAl0cxRvpLYvFBZ1DhU=";
-+    hash = "sha256-a08ER4PARZ3sHhmRwnQSd6Grhprj1jvFDIZGcZMExpg=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 537016`
+Commit: [`04cbd125326bad5943f8fbb4ef8ae5cb0a1e8811`](https://github.com/NixOS/nixpkgs/commit/04cbd125326bad5943f8fbb4ef8ae5cb0a1e8811) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/04cbd125326bad5943f8fbb4ef8ae5cb0a1e8811..pull/537016/head))
+Merge: [`a117793e280712cb57eab7fbc6f1261a3bf30f60`](https://github.com/NixOS/nixpkgs/commit/a117793e280712cb57eab7fbc6f1261a3bf30f60)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/28441685164/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- glances
+
+  :white_check_mark: 14 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- buildah
+- krunvm
+- netavark
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- glances
+- snouty
+
+  :white_check_mark: 13 packages built:
+
+- ansible-builder (python313Packages.ansible-builder)
+- ansible-navigator
+- apx
+- apx-gui
+- buildah
+- krunvm
+- netavark
+- out-of-tree
+- podman
+- podman-desktop
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
