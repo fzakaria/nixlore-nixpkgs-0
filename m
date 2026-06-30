@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: remove
-Date: Tue, 30 Jun 2026 07:39:05 +0000
-Message-ID: <536889.c4841014749@nixpkgs.nixlore.dev>
-In-Reply-To: <536889@nixpkgs.nixlore.dev>
-References: <536889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nitter: 0-unstable-2026-01-29 -> 0-unstable-2026-06-16
+Date: Tue, 30 Jun 2026 07:39:25 +0000
+Message-ID: <536913.r4598273336@nixpkgs.nixlore.dev>
+In-Reply-To: <536913@nixpkgs.nixlore.dev>
+References: <536913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536889#issuecomment-4841014749
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536913#pullrequestreview-4598273336
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the problem that is solved by removal, instead of treating the program as completed (if for unfortunate reasons) or waiting for a fork if there are necessary fixes?
+Approved.
+
+Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
