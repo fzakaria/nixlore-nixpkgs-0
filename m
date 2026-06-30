@@ -1,47 +1,69 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "zimward" <zimward@zimward.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
-Date: Tue, 30 Jun 2026 18:02:01 +0000
-Message-ID: <537139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Tue, 30 Jun 2026 18:02:02 +0000
+Message-ID: <537139.patch.fffd6bc64699@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139/commits/fffd6bc64699c3b94d051203c74b8b6c5a1f2781
 X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Grimmauld <soeren@benjos.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537139
-base-commit: a6205d05f5441f65dc62a07246b7e150606e96a7
+ pkgs/by-name/ru/run0-sudo-shim/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/run0-sudo-shim/package.nix b/pkgs/by-name/ru/run0-sudo-shim/package.nix
+index 937d0da8bfae..e9e8eb0ff4c4 100644
+--- a/pkgs/by-name/ru/run0-sudo-shim/package.nix
++++ b/pkgs/by-name/ru/run0-sudo-shim/package.nix
+@@ -5,22 +5,31 @@
+   nix-update-script,
+   coreutils,
+   polkit-stdin-agent,
++  installShellFiles,
++  versionCheckHook,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "run0-sudo-shim";
+-  version = "1.3.1";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "LordGrimmauld";
+     repo = "run0-sudo-shim";
+     tag = finalAttrs.version;
+-    hash = "sha256-QkDoEBgcWh/eKX8jxctMNEy08Sf8kpxXFhWbsygTWz8=";
++    hash = "sha256-J/I7VPXpOwNtEk9H+lbZVT+xJYBsSKgnMlwzlVIJSWk=";
+   };
+ 
+-  cargoHash = "sha256-ly2e2x1Z1XEXblGqWi+/r5q2FmvpekVfzGVGm+S1xio=";
++  cargoHash = "sha256-JfxMmYgYLKxVqj8H0/qRGn9z8XNoNpPK3RcIhb/RKOc=";
+ 
+   __structuredAttrs = true;
+ 
++  nativeBuildInputs = [
++    installShellFiles
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++
+   env = {
+     POLKIT_STDIN_AGENT = lib.getExe polkit-stdin-agent;
+     TRUE = lib.getExe' coreutils "true";
+@@ -28,6 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   postInstall = ''
+     ln -s $out/bin/run0-sudo-shim $out/bin/sudo
++    installManPage target/tmp/run0-sudo-shim/manpage/*
++    installShellCompletion \
++      target/tmp/run0-sudo-shim/completion/sudo.{bash,fish} \
++      --zsh target/tmp/run0-sudo-shim/completion/_sudo
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
