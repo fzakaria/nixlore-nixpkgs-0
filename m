@@ -1,53 +1,35 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: fix webUISupport build
-Date: Tue, 30 Jun 2026 17:55:54 +0000
-Message-ID: <537138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: fix webUISupport build
+Date: Tue, 30 Jun 2026 17:55:55 +0000
+Message-ID: <537138.patch.450e805ef013@nixpkgs.nixlore.dev>
+In-Reply-To: <537138@nixpkgs.nixlore.dev>
+References: <537138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537138/commits/450e805ef013af7ebadd08c8ac3913924e411364
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream moved the Web UI build helper to crates/xtask, so the existing
+emcc substitution targeted a removed path and failed during patchPhase.
+
 Fixes #493699
-
-This fixes the `webUISupport` build by updating the `emcc` substitution target after upstream moved the Web UI build helper from `cli/loader/src/lib.rs` to `crates/xtask/src/build_wasm.rs`.
-
-This is intentionally separate from the runtime `tree-sitter build --wasm` / WASI SDK path issue. It only fixes the package build failure and does not add a `pkgsCross` dependency or wrap the installed CLI.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537138
-base-commit: 6724ce9f24d2c0c20d70b2aab548b0986475c8ad
+ pkgs/by-name/tr/tree-sitter/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
+index cc4522b35f21..c52f390e7e49 100644
+--- a/pkgs/by-name/tr/tree-sitter/package.nix
++++ b/pkgs/by-name/tr/tree-sitter/package.nix
+@@ -167,7 +167,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   postPatch =
+     lib.optionalString webUISupport ''
+-      substituteInPlace cli/loader/src/lib.rs \
++      substituteInPlace crates/xtask/src/build_wasm.rs \
+           --replace-fail 'let emcc_name = if cfg!(windows) { "emcc.bat" } else { "emcc" };' 'let emcc_name = "${lib.getExe' emscripten "emcc"}";'
+     ''
+     # when building on static platforms:
