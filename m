@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CherryKitten" <CherryKitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 3.0.0 -> 3.0.1
-Date: Tue, 30 Jun 2026 09:34:28 +0000
-Message-ID: <536938.c4841913074@nixpkgs.nixlore.dev>
-In-Reply-To: <536938@nixpkgs.nixlore.dev>
-References: <536938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gotosocial: 0.21.3 -> 0.22.0
+Date: Tue, 30 Jun 2026 09:35:07 +0000
+Message-ID: <536969.c4841918170@nixpkgs.nixlore.dev>
+In-Reply-To: <536969@nixpkgs.nixlore.dev>
+References: <536969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536938#issuecomment-4841913074
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536969#issuecomment-4841918170
+X-GitHub-Login: CherryKitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536938`
-Commit: `11b14fd416c8f665c7e9206487fd741b85f59f1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyenphase
-- python314Packages.pyenphase
-- tests.home-assistant-components.enphase_envoy
+Any opinions if the quoted part above is enough of a reason to include a line or two in the nixpkgs release notes?
