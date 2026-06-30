@@ -1,52 +1,46 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "Pavel Borzenkov" <pavel@borzenkov.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qman: a few minor improvements
-Date: Tue, 30 Jun 2026 12:24:56 +0000
-Message-ID: <537030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qman: do version check
+Date: Tue, 30 Jun 2026 12:24:57 +0000
+Message-ID: <537030.patch.4e3b9ed8ccba@nixpkgs.nixlore.dev>
+In-Reply-To: <537030@nixpkgs.nixlore.dev>
+References: <537030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537030/commits/4e3b9ed8ccbaffd23db2d72cf7642a82b452ce0d
 X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR does a few minor improvements to the `qman` derivation:
-
-  - adds version check
-  - switches to `patchShebangs` instead of manual `substituteInPlace`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537030
-base-commit: e52c192be9d7b2c4bd4aed326c8731b35f8bb75c
+ pkgs/by-name/qm/qman/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/qm/qman/package.nix b/pkgs/by-name/qm/qman/package.nix
+index dc3c90618df1..f686f7168a1b 100644
+--- a/pkgs/by-name/qm/qman/package.nix
++++ b/pkgs/by-name/qm/qman/package.nix
+@@ -17,6 +17,7 @@
+   xz,
+   cunit,
+   nix-update-script,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -64,6 +65,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dconfigdir=${placeholder "out"}/etc/xdg/qman"
+   ];
+ 
++  doInstallCheck = true;
++  versionCheckKeepEnvironment = [
++    "TERM"
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
