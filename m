@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scantpaper: add desktop entry
-Date: Tue, 30 Jun 2026 15:30:04 +0000
-Message-ID: <536303.merged.1782833404@nixpkgs.nixlore.dev>
-In-Reply-To: <536303@nixpkgs.nixlore.dev>
-References: <536303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: 0.14.1 -> 0.15.0
+Date: Tue, 30 Jun 2026 15:30:27 +0000
+Message-ID: <536554.r4601774134@nixpkgs.nixlore.dev>
+In-Reply-To: <536554@nixpkgs.nixlore.dev>
+References: <536554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536303
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536554#pullrequestreview-4601774134
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ded05d03f8e151c52e8a98b7970cf7ecba981a5.
+Approved.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
