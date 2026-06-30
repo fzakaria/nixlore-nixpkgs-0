@@ -1,19 +1,15 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 20:50:57 +0000
-Message-ID: <537167.c4847809044@nixpkgs.nixlore.dev>
-In-Reply-To: <537167@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Tue, 30 Jun 2026 20:51:22 +0000
+Message-ID: <537139.c4847812324@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#issuecomment-4847809044
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#issuecomment-4847812324
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick review, @thiagokokada!
-
-> Considering how much headaches this is giving me I think we need some tests for make_tmpdir function. Ensure that it cover all cases.
-
-Happy to add tests, but it would help for you to share what test cases you have in mind. In my opinion, it would be sufficient to have a unit test that makes sure this function doesn't crash, and then a nixos integration test that makes sure we can actually deploy to a machine even when our tempdir is long.
+Refactorings are because i played around with the thought of introducing other shims (such as for `doas`) as a multicall binary. Everything for that is in place and i am happy with the code structure now, but the changes needed to properly separate things into individual files produced quite long diffs
