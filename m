@@ -1,15 +1,15 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pi-coding-agent: Skip version check and telemetry
-Date: Tue, 30 Jun 2026 13:35:39 +0000
-Message-ID: <536724.c4844052303@nixpkgs.nixlore.dev>
-In-Reply-To: <536724@nixpkgs.nixlore.dev>
-References: <536724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.torchaudio: skip the most time-consuming tests
+Date: Tue, 30 Jun 2026 13:35:55 +0000
+Message-ID: <536703.merged.1782826555@nixpkgs.nixlore.dev>
+In-Reply-To: <536703@nixpkgs.nixlore.dev>
+References: <536703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536724#issuecomment-4844052303
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536703
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Merged into master as 1e9eeb9cece9548446c17eceaca3d378463d93b5.
