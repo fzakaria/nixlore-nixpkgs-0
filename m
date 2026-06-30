@@ -1,15 +1,29 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rusty-v8: generalize and adopt it for all packages requiring rusty-v8 where feasible
-Date: Tue, 30 Jun 2026 21:22:46 +0000
-Message-ID: <533935.c4848029672@nixpkgs.nixlore.dev>
-In-Reply-To: <533935@nixpkgs.nixlore.dev>
-References: <533935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.13.8 -> 5.13.9
+Date: Tue, 30 Jun 2026 21:27:42 +0000
+Message-ID: <533660.c4848060110@nixpkgs.nixlore.dev>
+In-Reply-To: <533660@nixpkgs.nixlore.dev>
+References: <533660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533935#issuecomment-4848029672
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533660#issuecomment-4848060110
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I invite anyone to leave a review on this PR, including all package maintainers of the packages I modify here. In particular, I hope to get a review from @06kellyjac and @ofalvai, as you are deno co-maintainers.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533660`
+Commit: `d5e79aa57ec2fb595a526c375998106a4d3b3bd4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- hyprpanel
