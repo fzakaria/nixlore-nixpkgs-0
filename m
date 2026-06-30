@@ -1,115 +1,66 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tree-sitter-grammars: consume scoped package set
-Date: Tue, 30 Jun 2026 13:06:40 +0000
-Message-ID: <537058.patch.f8a16a306851@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] helix: use top-level tree-sitter grammars
+Date: Tue, 30 Jun 2026 13:06:41 +0000
+Message-ID: <537058.patch.a8fad7e641f1@nixpkgs.nixlore.dev>
 In-Reply-To: <537058@nixpkgs.nixlore.dev>
 References: <537058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058/commits/f8a16a306851039b0623d3354681e5ea51f17814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058/commits/a8fad7e641f10ca1c565c651378ea5158c06808f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Read grammars from the public tree-sitter-grammars scope, via its derivations and allGrammars views, in emacs treesit-grammars, diffsitter, the python bindings, and nvim-treesitter, instead of tree-sitter.builtGrammars. An overrideScope override of the set now propagates to these packages.
+Apply Helix's locked grammar overlay to pkgs.tree-sitter-grammars so global grammar-scope overrides compose through the public extension point.
 ---
- .../treesit-grammars/package.nix              |  4 +--
- .../vim/plugins/nvim-treesitter/overrides.nix |  3 ++-
- pkgs/by-name/di/diffsitter/package.nix        | 25 +++++--------------
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 11 insertions(+), 23 deletions(-)
+ pkgs/by-name/he/helix/package.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-index aa1931869d6b..ed8e4eaa3521 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/treesit-grammars/package.nix
-@@ -15,9 +15,9 @@ let
- 
-   # Usage:
-   # treesit-grammars.with-grammars (p: [ p.tree-sitter-bash p.tree-sitter-c ... ])
--  with-grammars = fn: grammarPackage (fn pkgs.tree-sitter.builtGrammars);
-+  with-grammars = fn: grammarPackage (fn pkgs.tree-sitter-grammars.derivations);
- 
--  with-all-grammars = grammarPackage pkgs.tree-sitter.allGrammars;
-+  with-all-grammars = grammarPackage pkgs.tree-sitter-grammars.allGrammars;
- in
- {
-   inherit with-grammars with-all-grammars;
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-index 84051feecadc..9eb050654f91 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-@@ -4,6 +4,7 @@
-   symlinkJoin,
-   vimUtils,
-   tree-sitter,
-+  tree-sitter-grammars,
-   neovim,
-   neovimUtils,
-   runCommand,
-@@ -127,7 +128,7 @@ let
-   withPlugins =
-     f:
-     let
--      selectedGrammars = f (tree-sitter.builtGrammars // builtGrammars);
-+      selectedGrammars = f (tree-sitter-grammars.derivations // builtGrammars);
- 
-       grammarPlugins = map grammarToPlugin selectedGrammars;
- 
-diff --git a/pkgs/by-name/di/diffsitter/package.nix b/pkgs/by-name/di/diffsitter/package.nix
-index 5397cd711ed1..30b802e3149f 100644
---- a/pkgs/by-name/di/diffsitter/package.nix
-+++ b/pkgs/by-name/di/diffsitter/package.nix
-@@ -4,32 +4,19 @@
-   linkFarm,
-   makeWrapper,
-   rustPlatform,
+diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
+index fe7aca303770..e301693489f6 100644
+--- a/pkgs/by-name/he/helix/package.nix
++++ b/pkgs/by-name/he/helix/package.nix
+@@ -6,7 +6,7 @@
+   helix-unwrapped,
+   removeReferencesTo,
+   pkgs,
 -  tree-sitter,
 +  tree-sitter-grammars,
-   gitUpdater,
-   versionCheckHook,
- }:
+   lockedGrammars ? lib.importJSON ./grammars.json,
+   grammarsOverlay ? (
+     final: prev: {
+@@ -66,13 +66,9 @@ let
+         }
+     ) prev;
  
- let
-   # based on https://github.com/NixOS/nixpkgs/blob/aa07b78b9606daf1145a37f6299c6066939df075/pkgs/development/tools/parsing/tree-sitter/default.nix#L85-L104
--  withPlugins =
--    grammarFn:
--    let
--      grammars = grammarFn tree-sitter.builtGrammars;
--    in
--    linkFarm "grammars" (
--      map (
--        drv:
--        let
--          name = lib.strings.getName drv;
--        in
--        {
--          name = "lib" + (lib.strings.removeSuffix "-grammar" name) + ".so";
--          path = "${drv}/parser";
--        }
--      ) grammars
--    );
-+  grammarToAttrSet = drv: {
-+    name = "lib" + (lib.strings.removeSuffix "-grammar" (lib.strings.getName drv)) + ".so";
-+    path = "${drv}/parser";
-+  };
+-  tree-sitter-grammars =
++  helixTreeSitterGrammars =
+     lib.filterAttrs (drvName: _: lib.hasAttr (lib.removePrefix "tree-sitter-" drvName) lockedGrammars)
+-      (
+-        tree-sitter.grammarsScope.overrideScope (
+-          lib.composeExtensions lockedVersionsOverlay grammarsOverlay
+-        )
+-      );
++      (tree-sitter-grammars.overrideScope (lib.composeExtensions lockedVersionsOverlay grammarsOverlay));
  
--  libPath = withPlugins (_: tree-sitter.allGrammars);
-+  libPath = linkFarm "grammars" (map grammarToAttrSet tree-sitter-grammars.allGrammars);
- in
- rustPlatform.buildRustPackage rec {
-   pname = "diffsitter";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81b1bd4dac5a..ee00178ee9c7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20302,7 +20302,7 @@ self: super: with self; {
-             "tree-sitter-sshclientconfig"
-             "tree-sitter-templ"
-           ])
--        ) pkgs.tree-sitter.builtGrammars
-+        ) pkgs.tree-sitter-grammars.derivations
-       )
+   # Dynamic libraries for the grammars always use the `.so` extension, also on Darwin (should use `.dylib`)
+   # See here: https://github.com/helix-editor/helix/pull/14982
+@@ -82,7 +78,7 @@ let
+     lib.concatMapAttrsStringSep "\n" (_: grammar: ''
+       install -D ${grammar}/parser $out/${grammar.language}.so
+       ${lib.getExe removeReferencesTo} -t ${grammar} $out/${grammar.language}.so
+-    '') (lib.filterAttrs (_: lib.isDerivation) tree-sitter-grammars)
++    '') helixTreeSitterGrammars
    );
  
+   lockedGrammarsCount = lib.length (lib.attrNames lockedGrammars);
+@@ -113,7 +109,7 @@ symlinkJoin {
+   passthru = {
+     updateScript = ./update.sh;
+     runtime = runtimeDir;
+-    inherit tree-sitter-grammars;
++    tree-sitter-grammars = helixTreeSitterGrammars;
+   };
+ 
+   meta = {
