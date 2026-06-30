@@ -1,61 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 8.12.24 -> 8.12.26
-Date: Tue, 30 Jun 2026 16:30:30 +0000
-Message-ID: <537118.patch.043f26c4dd93@nixpkgs.nixlore.dev>
-In-Reply-To: <537118@nixpkgs.nixlore.dev>
-References: <537118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: patch CVE-2026-13482
+Date: Tue, 30 Jun 2026 16:32:03 +0000
+Message-ID: <537116.c4845769076@nixpkgs.nixlore.dev>
+In-Reply-To: <537116@nixpkgs.nixlore.dev>
+References: <537116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537118/commits/043f26c4dd93b1af7ea1d10599db3d18daddbc74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537116#issuecomment-4845769076
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_1/_1password-gui/sources.json | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/_1/_1password-gui/sources.json b/pkgs/by-name/_1/_1password-gui/sources.json
-index bdb05412f5eb..5aabcd7861f1 100644
---- a/pkgs/by-name/_1/_1password-gui/sources.json
-+++ b/pkgs/by-name/_1/_1password-gui/sources.json
-@@ -1,28 +1,28 @@
- {
-   "stable": {
-     "linux": {
--      "version": "8.12.24",
-+      "version": "8.12.26",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.24.x64.tar.gz",
--          "hash": "sha256-XzxS1fLuqA1gxddrMToeqO/MI1RT2s5ntaPQ3trxieI="
-+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.26.x64.tar.gz",
-+          "hash": "sha256-xInPbZ1mE0ZqUrBr1EIR1UtvAy/fYSzVxkf8iO7d2uQ="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.24.arm64.tar.gz",
--          "hash": "sha256-Ebdezv4dZcT3035hf9PQsm1ahnJLXpxQWc4vVcUvjRg="
-+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.26.arm64.tar.gz",
-+          "hash": "sha256-J6ejEEWioo3WPvtK8ra7wnM+r1pOWJ2KbAHpgzJ1zYg="
-         }
-       }
-     },
-     "darwin": {
--      "version": "8.12.24",
-+      "version": "8.12.26",
-       "sources": {
-         "x86_64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.12.24-x86_64.zip",
--          "hash": "sha256-ofZhY3fsQ86N+ooQYwv6ZYEGE/fpx5nWvRLosgLIToI="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.26-x86_64.zip",
-+          "hash": "sha256-TZrnrxq71ImKDBqtUnABaIQTmrnTXAnFoEIYp7Rgejw="
-         },
-         "aarch64": {
--          "url": "https://downloads.1password.com/mac/1Password-8.12.24-aarch64.zip",
--          "hash": "sha256-6mCv+YbIXqp57t/E/3Xv+lsWDjlUmoOHQS/hh+ma0WY="
-+          "url": "https://downloads.1password.com/mac/1Password-8.12.26-aarch64.zip",
-+          "hash": "sha256-bZD8LCLTGXRpNF/FqoSHvI69pquAcQGa1mdagWypgDU="
-         }
-       }
-     }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d7cf78c`](https://github.com/Defelo/nixpkgs-review-gha/commit/d7cf78ce912f8037e2de9b00f33f2a18b8253e7a))
+
+Command: `nixpkgs-review pr 537116`
+Commit: [`e810e87b29f982f1c228852385af0f4d2c40c30b`](https://github.com/NixOS/nixpkgs/commit/e810e87b29f982f1c228852385af0f4d2c40c30b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e810e87b29f982f1c228852385af0f4d2c40c30b..pull/537116/head))
+Merge: [`9439f2b8c171974723c36c58f82b311da86b7f68`](https://github.com/NixOS/nixpkgs/commit/9439f2b8c171974723c36c58f82b311da86b7f68)
+
+Logs: https://github.com/daspk04/nixpkgs-review-gha/actions/runs/28459769873/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- skypilot
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- skypilot
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- skypilot
