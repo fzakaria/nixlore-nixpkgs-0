@@ -1,47 +1,39 @@
-From: "AwesomeQubic" <AwesomeQubic@users.noreply.github.com>
+From: "Qubic" <ThatQubicFox@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {gns3-gui, gns3-server}: 2.2.56.1 -> 2.2.59
-Date: Tue, 30 Jun 2026 16:01:38 +0000
-Message-ID: <537111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gns3-server: 2.2.56.1 -> 2.2.59
+Date: Tue, 30 Jun 2026 16:01:39 +0000
+Message-ID: <537111.patch.7c846f416a92@nixpkgs.nixlore.dev>
+In-Reply-To: <537111@nixpkgs.nixlore.dev>
+References: <537111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537111/commits/7c846f416a928b619d94cfcdd7836d48dec99a98
 X-GitHub-Login: AwesomeQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537111
-base-commit: 43b9a879ea84ee663d67e395c96b904b2f13cc42
+ pkgs/by-name/gn/gns3-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gns3-server/package.nix b/pkgs/by-name/gn/gns3-server/package.nix
+index 2405e322bc9f..93eb36561d8d 100644
+--- a/pkgs/by-name/gn/gns3-server/package.nix
++++ b/pkgs/by-name/gn/gns3-server/package.nix
+@@ -14,14 +14,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "gns3-server";
+-  version = "2.2.56.1";
++  version = "2.2.59";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "GNS3";
+     repo = "gns3-server";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1eYUJtrOfe1DXzxJbT1HQ6oiiiS+xHRG/wg9gOs0uTU=";
++    hash = "sha256-xsiwD+o9M/ZwR8t+EA9mWxAlfSKLCvNr1U2qRcmSDzg=";
+   };
+ 
+   # GNS3 2.3.26 requires a static BusyBox for the Docker integration
