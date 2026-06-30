@@ -1,17 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: don't require knownVulnerabilities to be set
-Date: Tue, 30 Jun 2026 08:33:06 +0000
-Message-ID: <536830.r4598689181@nixpkgs.nixlore.dev>
-In-Reply-To: <536830@nixpkgs.nixlore.dev>
-References: <536830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teamspeak6-client: fix libstdc++.so.6 not being found
+Date: Tue, 30 Jun 2026 08:34:09 +0000
+Message-ID: <536953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536830#pullrequestreview-4598689181
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #536248.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536953
+base-commit: 7c67aaa713d48fd67160e5f7e8618da8c8565df3
