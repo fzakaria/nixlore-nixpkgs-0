@@ -1,25 +1,15 @@
-From: "Borgvall" <Borgvall@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oci-containers: assert user's membership in podman
-Date: Tue, 30 Jun 2026 20:06:59 +0000
-Message-ID: <536388.rc3501532889@nixpkgs.nixlore.dev>
-In-Reply-To: <536388.rc3497887118@nixpkgs.nixlore.dev>
-References: <536388@nixpkgs.nixlore.dev> <536388.rc3497887118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turn-rs: 4.1.3 -> 4.1.4
+Date: Tue, 30 Jun 2026 20:15:43 +0000
+Message-ID: <536551.merged.1782850543@nixpkgs.nixlore.dev>
+In-Reply-To: <536551@nixpkgs.nixlore.dev>
+References: <536551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536388#discussion_r3501532889
-X-GitHub-Login: Borgvall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536551
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -618,6 +618,14 @@ in
->                      requires that its running user ${podman.user} has a statically specified uid.
->                    '';
->                  }
-> +                {
-> +                  assertion =
-> +                    cfg.backend == "podman" && podman.user != "root"
-> +                    -> lib.elem "podman" config.users.users.${podman.user}.extraGroups;
-
-@truh please check the newest version. I have extended the check there.
+Merged into master as bb82f6ca8b8801d516b26189eeadad2f042a337e.
