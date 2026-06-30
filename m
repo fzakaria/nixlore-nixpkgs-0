@@ -1,50 +1,289 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "Axel Karjalainen" <axel@axka.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atostekid: init at 4.6.0.0
-Date: Tue, 30 Jun 2026 09:52:05 +0000
-Message-ID: <536978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atostekid: init at 4.6.0.0
+Date: Tue, 30 Jun 2026 09:52:06 +0000
+Message-ID: <536978.patch.d875cd13cde9@nixpkgs.nixlore.dev>
+In-Reply-To: <536978@nixpkgs.nixlore.dev>
+References: <536978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536978/commits/d875cd13cde9598c99e105180d8c4c60c4ce4518
 X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Desktop application for Finnish electronic ID cards (main binary with GUI and custom protocol servers + PKCS#11 module).
-https://dvv.fi/en/linux-versions
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536978
-base-commit: cfc5d1e05e9905caa165332ba2f17da35b4ed2c0
+ pkgs/by-name/at/atostekid/package.nix | 264 ++++++++++++++++++++++++++
+ 1 file changed, 264 insertions(+)
+ create mode 100644 pkgs/by-name/at/atostekid/package.nix
+
+diff --git a/pkgs/by-name/at/atostekid/package.nix b/pkgs/by-name/at/atostekid/package.nix
+new file mode 100644
+index 000000000000..e22180e0cc1c
+--- /dev/null
++++ b/pkgs/by-name/at/atostekid/package.nix
+@@ -0,0 +1,264 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  directoryListingUpdater,
++  dpkg,
++  autoPatchelfHook,
++  makeWrapper,
++  makeDesktopItem,
++  copyDesktopItems,
++  findutils,
++  firefox,
++  util-linux,
++  gnused,
++  gnugrep,
++  coreutils,
++  nss,
++  pcsclite,
++  qt6,
++  libjpeg8,
++  minizip,
++  bash,
++  testers,
++}:
++stdenv.mkDerivation (finalAttrs: rec {
++  pname = "atostekid";
++  version = "4.6.0.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  # Download from https://dvv.fi/en/linux-versions
++  src = fetchurl {
++    url = "https://files.fineid.fi/download/atostek/${lib.versions.majorMinor version}/linux/AtostekID_DEB_${version}.deb";
++    hash = "sha256-ASXtI8X6kfgnkeMNiplDC4Xdl8K3e/5uor7k6Cyc+JI=";
++  };
++
++  nativeBuildInputs = [
++    dpkg # for unpacking
++    autoPatchelfHook
++    makeWrapper
++    copyDesktopItems
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    nss
++    pcsclite
++    qt6.qtbase
++
++    libjpeg8
++    minizip
++
++    bash # required for patchShebangs
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    # etc contains only "etc/dconf/db/local.d/00-extensions-atostekid" with the Ubuntu GNOME AppIndicator extension; skip it
++    cp -r usr/bin $out
++    cp -r usr/lib $out
++    cp -r usr/share $out
++
++    # Link PKCS#11 module to standard location
++    mkdir $out/lib/pkcs11
++    ln -s $out/lib/{,pkcs11/}Atostek-ID-PKCS11.so
++
++    mkdir -p $out/share/p11-kit/modules
++    # Note that p11-kit does not currently read configs using $XDG_DATA_DIRS so this file is ignored by default when installed into /run/current-system/sw/share.
++    echo "module: $out/lib/pkcs11/Atostek-ID-PKCS11.so" > $out/share/p11-kit/modules/atostekid.module
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    pushd $out/lib/atostekid/
++
++    # The bundled libcrypto.so.3 is required because the binary was compiled against that OpenSSL version.
++    # Rename its SONAME so it doesn't collide with Nixpkgs's libcrypto required by Qt6's TLS backend.
++    patchelf --set-soname libcrypto_atostekid.so.3 libcrypto.so.3
++    mv libcrypto.so.3 libcrypto_atostekid.so.3
++    patchelf --replace-needed libcrypto.so.3 libcrypto_atostekid.so.3 libqpdf.so.29
++
++    # Add a NEEDED entry so the renamed library satisfies the symbols instead of the one from Nixpkgs.
++    patchelf --add-needed libcrypto_atostekid.so.3 $out/bin/atostekid
++
++    # Use Nixpkgs versions
++    rm libjpeg.so.8 \
++       libminizip.so \
++       libz.so.1*
++
++    popd
++  '';
++
++  postFixup = ''
++    # /etc/AtostekIDConfig is optional so don't die when it's missing
++    substituteInPlace $out/bin/atostekid-setup-user-browser.sh \
++      --replace-fail 'parse_config_file /etc/AtostekIDConfig' \
++                      'parse_config_file /etc/AtostekIDConfig || true'
++
++    # Split on nulls to handle paths with spaces (e.g. profile names)
++    substituteInPlace $out/bin/atostekid-setup-user-browser.sh \
++      --replace-fail 'set -- $(''${FIND_BIN} $firefox_dirs -maxdepth 4 -type f -regex ".*cert[0-9]\.db" 2>/dev/null)' \
++                      'mapfile -d "" temp_array < <(''${FIND_BIN} $firefox_dirs -maxdepth 4 -type f -regex ".*cert[0-9]\.db" -print0 2>/dev/null) ; set -- "''${temp_array[@]}"'
++
++    # Add `.config/mozilla` to list of standard paths
++    substituteInPlace $out/bin/atostekid-setup-user-browser.sh \
++      --replace-fail '"''${HOME_DIR}/.mozilla" \' '"''${HOME_DIR}/.mozilla" "''${XDG_CONFIG_HOME:-''${HOME_DIR}/.config}/mozilla" \'
++
++    # Wrap the script with dependencies
++    wrapProgram $out/bin/atostekid-setup-user-browser.sh \
++      --set ATOSTEK_ID_BIN "$out/bin/atostekid" \
++      --set CERTUTIL_BIN "${nss.tools}/bin/certutil" \
++      --set FIND_BIN "${findutils}/bin/find" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          util-linux
++          gnugrep
++          gnused
++          coreutils
++        ]
++      }"
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "atostekid";
++      type = "Application";
++      desktopName = "Atostek ID";
++      genericName = "Card Reader Software";
++      comment = "Authenticate and sign documents using your Finnish ID card (citizen certificate)";
++      exec = finalAttrs.meta.mainProgram;
++      categories = [
++        "Utility"
++        "Security"
++        "Qt"
++      ];
++
++      extraConfig."GenericName[fi]" = "Kortinlukijaohjelmisto";
++      extraConfig."Comment[fi]" =
++        "Tunnistaudu ja allekirjoita asiakirjoja suomalaisella henkilökortillasi (kansalaisvarmenteella)";
++    })
++  ];
++
++  passthru.updateScript = directoryListingUpdater {
++    # The lister matches file names against the given pname.
++    pname = "AtostekID_DEB";
++    url = "https://dvv.fi/en/linux-versions";
++  };
++
++  passthru.tests.p11-kit = testers.runNixOSTest {
++    name = "atostekid-p11-kit";
++    containers.machine =
++      { pkgs, ... }:
++      {
++        # Enable PC/SC Smart Card Daemon
++        services.pcscd.enable = true;
++
++        # Tell p11-kit to load/proxy Atostek ID
++        environment.etc."pkcs11/modules/atostekid.module".source =
++          "${finalAttrs.finalPackage}/share/p11-kit/modules/atostekid.module";
++
++        environment.systemPackages = [
++          pkgs.p11-kit
++        ];
++      };
++    testScript = ''
++      machine.succeed("p11-kit list-modules | grep atostekid")
++      machine.fail("p11-kit list-modules | grep \"couldn't load module info\"")
++    '';
++  };
++
++  passthru.tests.user-setup-browser-help = testers.runCommand {
++    name = "atostekid-user-setup-browser-help";
++    script = ''
++      ${lib.getExe' finalAttrs.finalPackage "atostekid-setup-user-browser.sh"} --help > /dev/null
++      touch $out
++    '';
++  };
++  passthru.tests.user-setup-browser = testers.runCommand {
++    name = "atostekid-user-setup-browser";
++    script = ''
++      export HOME=$TMPDIR
++      ${lib.getExe' finalAttrs.finalPackage "atostekid-setup-user-browser.sh"}
++      touch $out
++    '';
++  };
++
++  passthru.tests.user-setup-browser-firefox = testers.runCommand {
++    name = "atostekid-user-setup-browser-firefox";
++    script = ''
++      export HOME=$(mktemp -d)
++      export XDG_CONFIG_HOME=$HOME/.config2
++      TEST_PROF_DIR="$XDG_CONFIG_HOME/mozilla/firefox/test with space.default"
++
++      # Create a Firefox profile
++      ${lib.getExe firefox} --headless --createprofile "test $TEST_PROF_DIR" > /dev/null 2>&1
++      # Launch it so it generates the NSS database (cert9.db)
++      ${lib.getExe firefox} --headless --profile "$TEST_PROF_DIR" about:blank > /dev/null 2>&1 &
++      FF_PID=$!
++      for _ in {1..30}; do
++        [ -f "$TEST_PROF_DIR/cert9.db" ] && break
++        sleep 1
++      done
++      kill $FF_PID 2>/dev/null || true
++      wait $FF_PID 2>/dev/null || true
++      [ -f "$TEST_PROF_DIR/cert9.db" ] || {
++        echo "Firefox did not create cert9.db" >&2
++        exit 1
++      }
++
++      # Install the CAs into the profile
++      ${lib.getExe' finalAttrs.finalPackage "atostekid-setup-user-browser.sh"}
++
++      # Verify the CAs landed in the profile's trust store
++      ${lib.getExe' nss.tools "certutil"} -d sql:"$TEST_PROF_DIR" -L \
++        | grep -qE 'AID-SCSCA'
++      ${lib.getExe' nss.tools "certutil"} -d sql:"$TEST_PROF_DIR" -L \
++        | grep -qE 'AID-ERASMARTCARD-EHOITO-FI-CA'
++
++      touch $out
++    '';
++  };
++
++  meta = {
++    description = "Card reader software for Finnish electronic ID cards";
++    longDescription = ''
++      Authenticate and sign documents using your Finnish ID card (citizen certificate).
++
++      To use Suomi.fi authentication, only PKCS#11 needs to be enabled. Add the following to your NixOS configuration to enable that in Firefox:
++
++      ```nix
++      { pkgs, ... }:
++      {
++        # Enable PC/SC Smart Card Daemon
++        services.pcscd.enable = true;
++
++        # Tell p11-kit to load/proxy Atostek ID
++        environment.etc."pkcs11/modules/atostekid.module".source = "''${pkgs.atostekid}/share/p11-kit/modules/atostekid.module";
++
++        # Tell Firefox to use p11-kit
++        programs.firefox = {
++          enable = true;
++          policies.SecurityDevices.Add.p11-kit-proxy = "''${pkgs.p11-kit}/lib/p11-kit-proxy.so";
++        };
++
++        # Install the system tray application
++        environment.systemPackages = [
++          pkgs.atostekid
++        ];
++      }
++      ```
++    '';
++    mainProgram = "atostekid";
++    homepage = "https://dvv.fi/en/linux-versions";
++    changelog = "https://files.fineid.fi/download/atostek/${lib.versions.majorMinor version}/documents/Atostek%20ID%20Release%20Notes.pdf";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ axka ];
++  };
++})
