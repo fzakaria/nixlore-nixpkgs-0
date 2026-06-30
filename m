@@ -1,19 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mortyccp" <mortyccp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] repoconductor, himitsu-bako: init
-Date: Tue, 30 Jun 2026 17:08:55 +0000
-Message-ID: <525584.c4846062235@nixpkgs.nixlore.dev>
-In-Reply-To: <525584@nixpkgs.nixlore.dev>
-References: <525584@nixpkgs.nixlore.dev>
+Subject: Re: fetchPnpmDeps: pnpm 11 build spams logs on darwin and gets SIGKILL on GHA runners
+Date: Tue, 30 Jun 2026 19:17:27 +0000
+Message-ID: <525627.c4847135150@nixpkgs.nixlore.dev>
+In-Reply-To: <525627@nixpkgs.nixlore.dev>
+References: <525627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525584#issuecomment-4846062235
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/525627#issuecomment-4847135150
+X-GitHub-Login: mortyccp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello?
-
-You can try to ask in the channels on the nixos discord or discourse https://discourse.nixos.org/t/prs-ready-for-review/3032 to get more reviews and at some point this will be merged, but this might take some time.
-
-The PR title may be rejected by the maintainers, it's best to stick with the convention described in the contribution documents.
+The root cause is a V8 `std::hash` ODR violation in Node.js 24, not pnpm itself. See the detailed analysis here: https://github.com/NixOS/nixpkgs/issues/536039#issuecomment-4846977926
