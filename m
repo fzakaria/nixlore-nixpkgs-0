@@ -1,15 +1,25 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] iperf2: fix iperf2 cross compilation
-Date: Tue, 30 Jun 2026 19:26:25 +0000
-Message-ID: <537148.merged.1782847585@nixpkgs.nixlore.dev>
-In-Reply-To: <537148@nixpkgs.nixlore.dev>
-References: <537148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper8 init at 1.0.1
+Date: Tue, 30 Jun 2026 19:27:00 +0000
+Message-ID: <537137.rc3501324714@nixpkgs.nixlore.dev>
+In-Reply-To: <537137.patch.b42b7c89d063@nixpkgs.nixlore.dev>
+References: <537137@nixpkgs.nixlore.dev> <537137.patch.b42b7c89d063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537148
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537137#discussion_r3501324714
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 95ca1e203c0750115fd4a6f17d5a245dfe6b1edd.
+> diff --git a/pkgs/by-name/hy/hyper8/package.nix b/pkgs/by-name/hy/hyper8/package.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  lib,
+> +  rustPlatform,
+> +  fetchFromCodeberg,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+finalAttrs perhaps? ( not required but allows overrideAttrs ).
