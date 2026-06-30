@@ -1,15 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scarab: 2.6.0.0 -> 2.7.0.0
-Date: Fri, 19 Jun 2026 18:44:28 +0000
-Message-ID: <476404.c4753985364@nixpkgs.nixlore.dev>
-In-Reply-To: <476404@nixpkgs.nixlore.dev>
-References: <476404@nixpkgs.nixlore.dev>
+Subject: Re: nixos/security.pam: Update in gcp pam_oslogin_login rejects normal user logins
+Date: Tue, 30 Jun 2026 17:46:37 +0000
+Message-ID: <476160.c4846366023@nixpkgs.nixlore.dev>
+In-Reply-To: <476160@nixpkgs.nixlore.dev>
+References: <476160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/476404#issuecomment-4753985364
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/476160#issuecomment-4846366023
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke the display scaling functionality - it no longer scales to fit the DPI, nor with `AVALONIA_GLOBAL_SCALE_FACTOR`,
+I ran into a similar issue: on 26.05, I could not get shell access on google-compute images at all, either via the gcloud tool or direct SSH. Using @vypxl 's workaround, I'm able to log in now.
