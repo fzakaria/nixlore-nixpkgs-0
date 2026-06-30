@@ -1,25 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix riscv64-linux build
-Date: Tue, 30 Jun 2026 11:48:28 +0000
-Message-ID: <536619.c4843044806@nixpkgs.nixlore.dev>
-In-Reply-To: <536619@nixpkgs.nixlore.dev>
-References: <536619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libtransmission_4: 4.1.2 -> 4.1.3
+Date: Tue, 30 Jun 2026 11:49:05 +0000
+Message-ID: <536992.r4600017625@nixpkgs.nixlore.dev>
+In-Reply-To: <536992@nixpkgs.nixlore.dev>
+References: <536992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536619#issuecomment-4843044806
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536992#pullrequestreview-4600017625
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, I'm not comfortable disabling tests _just_ because they fail. Those tests are there for a reason, and we should understand what the failure means or implies before disabling it.
+Approved.
 
-Hi,
-
-Me too.
-That is why I am waiting for the tests to finish and for further feedback before trying to reproduce it.
-I can move it to draft if you like.
-PS : To be precise, it’s not the entire test that’s failing.
-But I’m still waiting for some feedback sorry, it’s taking a very, very long time.
-
-Best Regards
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
