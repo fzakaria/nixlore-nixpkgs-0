@@ -1,49 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python314Packages.ipython: disable timing sensitive tests
-Date: Tue, 30 Jun 2026 07:16:57 +0000
-Message-ID: <536908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.ipython: disable timing sensitive tests
+Date: Tue, 30 Jun 2026 07:16:58 +0000
+Message-ID: <536908.patch.d0a2b56b4fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <536908@nixpkgs.nixlore.dev>
+References: <536908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536908/commits/d0a2b56b4fd0927ebf3a4ef599b388f21bbb619b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They timed out on a machine with only load 20.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536908
-base-commit: e085df16b3ae5ff00b2590b52f3f0b0723d39bf4
+ pkgs/development/python-modules/ipython/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index 9d9e1d227c5b..208bc638c649 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -85,7 +85,12 @@ buildPythonPackage (finalAttrs: {
+     testpath
+   ];
+ 
+-  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
++  disabledTests = [
++    # timing sensitive
++    "test_debug_magic_passes_through_generators"
++    "test_nest_embed"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # FileNotFoundError: [Errno 2] No such file or directory: 'pbpaste'
+     "test_clipboard_get"
+   ];
