@@ -1,17 +1,24 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ocamlPackages.cohttp-server-lwt-unix: init at 6.2.1
-Date: Tue, 30 Jun 2026 14:07:59 +0000
-Message-ID: <537056.r4601078558@nixpkgs.nixlore.dev>
-In-Reply-To: <537056@nixpkgs.nixlore.dev>
-References: <537056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dalfox: build with rustPlatform
+Date: Tue, 30 Jun 2026 14:14:35 +0000
+Message-ID: <537065.c4844431547@nixpkgs.nixlore.dev>
+In-Reply-To: <537065@nixpkgs.nixlore.dev>
+References: <537065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537056#pullrequestreview-4601078558
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065#issuecomment-4844431547
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi, please review the [AI/Automation Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy), notably [the part about signing commits correctly](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy:~:text=contribution%2E-,In,policy).
 
-Reviewed-by: vog <vog@users.noreply.github.com>
+**Once that is done**, add the following checkbox to your PR description:
+```md
+- [x] Follows the [automation/AI policy].
+
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+```
+
+In the future, please restrain from editing the "Things done" list in the future; you can leave things that you haven't done unchecked, and reviewers will judge whether or not that's relevant to the PR.
