@@ -1,32 +1,17 @@
-From: "Neila" <neilaspace@outlook.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Add strictDeps and __structuredAttrs to xmcl package
-Date: Tue, 30 Jun 2026 11:41:00 +0000
-Message-ID: <537020.patch.802d083eaea5@nixpkgs.nixlore.dev>
-In-Reply-To: <537020@nixpkgs.nixlore.dev>
-References: <537020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fotowall: init at 1.1.0
+Date: Tue, 30 Jun 2026 11:41:05 +0000
+Message-ID: <537014.r4599961156@nixpkgs.nixlore.dev>
+In-Reply-To: <537014@nixpkgs.nixlore.dev>
+References: <537014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537020/commits/802d083eaea5f77c376281c519c85231e89e0524
-X-GitHub-Login: neila-a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537014#pullrequestreview-4599961156
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmcl/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/xm/xmcl/package.nix b/pkgs/by-name/xm/xmcl/package.nix
-index 3d01ea000be4..b8fe32f6aa99 100644
---- a/pkgs/by-name/xm/xmcl/package.nix
-+++ b/pkgs/by-name/xm/xmcl/package.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "xmcl";
-   version = "0.61.0";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "Voxelum";
-     repo = "x-minecraft-launcher";
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
