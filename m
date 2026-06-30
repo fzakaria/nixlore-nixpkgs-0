@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.flask-expects-json: migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Tue, 30 Jun 2026 19:46:14 +0000
-Message-ID: <535276.merged.1782848774@nixpkgs.nixlore.dev>
-In-Reply-To: <535276@nixpkgs.nixlore.dev>
-References: <535276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: use vendored protobuf extensions only
+Date: Tue, 30 Jun 2026 20:10:19 +0000
+Message-ID: <535344.c4847520323@nixpkgs.nixlore.dev>
+In-Reply-To: <535344@nixpkgs.nixlore.dev>
+References: <535344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535276
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535344#issuecomment-4847520323
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9255fc86eb1148ca00c027f0dabbe6766ed8674.
+Successfully created backport PR for `release-25.11`:
+- #537170
