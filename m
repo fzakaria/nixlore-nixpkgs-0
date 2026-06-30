@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm: don't require knownVulnerabilities to be set
-Date: Tue, 30 Jun 2026 13:52:34 +0000
-Message-ID: <537069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm: don't require knownVulnerabilities to be set
+Date: Tue, 30 Jun 2026 13:52:35 +0000
+Message-ID: <537069.patch.3d698d7f17b7@nixpkgs.nixlore.dev>
+In-Reply-To: <537069@nixpkgs.nixlore.dev>
+References: <537069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537069/commits/3d698d7f17b7fccce7d1ecc3c720cc3f5740ecb1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536830.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4a5f675c7890b4e8c44f669e061d2131acc9bbbe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537069
-base-commit: fac950e69a54914d0adb572baac47b6a95a9a57c
+ pkgs/development/tools/pnpm/default.nix | 13 +++++++------
+ pkgs/development/tools/pnpm/generic.nix |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 4339c86d09cb..49ab2f14ee5e 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -42,12 +42,13 @@ let
+ 
+   callPnpm =
+     variant:
+-    callPackage ./generic.nix {
+-      inherit (variant) version hash;
+-      knownVulnerabilities = variant.knownVulnerabilities or [ ];
+-      #FIXME: remove this hack in a future version.
+-      nodejs = null; # Passing null to detect out-of-tree overrides
+-    };
++    callPackage ./generic.nix (
++      variant
++      // {
++        #FIXME: remove this hack in a future version.
++        nodejs = null; # Passing null to detect out-of-tree overrides
++      }
++    );
+ 
+   mkPnpm = versionSuffix: variant: nameValuePair "pnpm_${versionSuffix}" (callPnpm variant);
+ in
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index f3cdc920f26d..9de5e0ab6bef 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -17,7 +17,7 @@
+   withNode ? true,
+   version,
+   hash,
+-  knownVulnerabilities,
++  knownVulnerabilities ? [ ],
+ }:
+ let
+   majorVersion = lib.versions.major version;
