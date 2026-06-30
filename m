@@ -1,49 +1,45 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-authentication-service: add matrix team to maintainers
-Date: Tue, 30 Jun 2026 07:25:49 +0000
-Message-ID: <536915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-authentication-service: add matrix team to maintainers
+Date: Tue, 30 Jun 2026 07:25:50 +0000
+Message-ID: <536915.patch.0e8889de25fa@nixpkgs.nixlore.dev>
+In-Reply-To: <536915@nixpkgs.nixlore.dev>
+References: <536915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536915/commits/0e8889de25fafc1e376be3787e4d1b67e9ae3263
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to have more eyes on this package now that we have a NixOS module and tests. Please consider this an invitation that you can decline, if you do not want to maintain this package.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536915
-base-commit: 8324be806fbbc2a153046161841b98597eb2e7c5
+ nixos/tests/matrix/matrix-authentication-service.nix      | 2 +-
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/matrix/matrix-authentication-service.nix b/nixos/tests/matrix/matrix-authentication-service.nix
+index 7fac403e8421..2e93652b495e 100644
+--- a/nixos/tests/matrix/matrix-authentication-service.nix
++++ b/nixos/tests/matrix/matrix-authentication-service.nix
+@@ -67,7 +67,7 @@ in
+ 
+   name = "matrix-authentication-service-upstream";
+   meta = {
+-    maintainers = pkgs.matrix-authentication-service.meta.maintainers ++ lib.teams.matrix.members;
++    teams = [ lib.teams.matrix ];
+   };
+ 
+   nodes = {
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 9d063b4fa960..38b359752e54 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -113,7 +113,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/element-hq/matrix-authentication-service";
+     changelog = "https://github.com/element-hq/matrix-authentication-service/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ teutat3s ];
++    teams = [ lib.teams.matrix ];
+     mainProgram = "mas-cli";
+   };
+ })
