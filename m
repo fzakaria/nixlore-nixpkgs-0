@@ -1,21 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Tue, 30 Jun 2026 13:14:45 +0000
-Message-ID: <534657.rc3498987545@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.rc3494540897@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.rc3494540897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 26.04.0.73 -> 26.04.0.105
+Date: Tue, 30 Jun 2026 13:18:26 +0000
+Message-ID: <534861.c4843902993@nixpkgs.nixlore.dev>
+In-Reply-To: <534861@nixpkgs.nixlore.dev>
+References: <534861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3498987545
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534861#issuecomment-4843902993
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CLAUDE.md b/CLAUDE.md
-> @@ -0,0 +1 @@
-> +AGENTS.md
+## `nixpkgs-review` result
 
-I don't think we should include this symlink, but instead add `CLAUDE.md` to `.gitignore` so it's trivial for Claude users to symlink themselves. Looking in that file we also exclude vscode, jetbrains, and helix files, and this feels equivalent to me when it comes to a specific/singular tool.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The bug for this is on Anthropic's side. We shouldn't create a file with their branding just because they refuse to support a de-facto standard.
+Command: `nixpkgs-review pr 534861`
+Commit: `a7a4716798167eb24b94d9a9a5a7f14f961db2bc`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- citrix-workspace
