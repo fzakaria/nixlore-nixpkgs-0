@@ -1,49 +1,41 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basiliskii: unstable-2025-07-16 -> unstable-2026-06-30
-Date: Tue, 30 Jun 2026 15:11:09 +0000
-Message-ID: <537095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basiliskii: unstable-2025-07-16 -> unstable-2026-06-30
+Date: Tue, 30 Jun 2026 15:11:10 +0000
+Message-ID: <537095.patch.40e05909b27c@nixpkgs.nixlore.dev>
+In-Reply-To: <537095@nixpkgs.nixlore.dev>
+References: <537095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537095/commits/40e05909b27c81ba438256576f47a7c1a65a3b40
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Notably, this fixes a kernel panic found in the sheep-net kernel module provided by this package.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537095
-base-commit: 7efd7ca3ea140e41069b0289c131eb0a2807fb51
+ pkgs/by-name/ba/basiliskii/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ba/basiliskii/package.nix b/pkgs/by-name/ba/basiliskii/package.nix
+index 256055aa1ca4..061f9be79724 100644
+--- a/pkgs/by-name/ba/basiliskii/package.nix
++++ b/pkgs/by-name/ba/basiliskii/package.nix
+@@ -11,15 +11,15 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "basiliskii";
+-  version = "unstable-2025-07-16";
++  version = "unstable-2026-06-30";
+ 
+   # This src is also used to build pkgs/os-specific/linux/sheep-net
+   # Therefore changes to it may effect the sheep-net package
+   src = fetchFromGitHub {
+     owner = "kanjitalk755";
+     repo = "macemu";
+-    rev = "030599cf8d31cb80afae0e1b086b5706dbdd2eea";
+-    sha256 = "sha256-gxaj+2ymelH6uWmjMLXi64xMNrToo6HZcJ7RW7sVMzo=";
++    rev = "51b5255eead47203ae78636796a6e6d5713e6705";
++    sha256 = "sha256-/8k5NNnfl3PZWFXECtiNdLi2CwACp2b5uiIpSOmWcDI=";
+   };
+   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix";
+   patches = [ ./remove-redhat-6-workaround-for-scsi-sg.h.patch ];
