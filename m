@@ -1,60 +1,56 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stremio-linux-shell: 1.0.0 -> 1.0.2
-Date: Tue, 30 Jun 2026 19:58:20 +0000
-Message-ID: <537166.patch.5c39f3b5ccb9@nixpkgs.nixlore.dev>
-In-Reply-To: <537166@nixpkgs.nixlore.dev>
-References: <537166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Tue, 30 Jun 2026 19:59:55 +0000
+Message-ID: <537167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537166/commits/5c39f3b5ccb95ba3a3454fc7ec46dbde56da88e1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+This code tried to compute a `TMPDIR` short enough to guarantee OpenSSH could create a unix socket underneath it. However, that computation was flawed, as the logic predates our recent change from `%n` to `%C`: https://github.com/NixOS/nixpkgs/commit/f23bab46664a3a511fa10d3dcdfb8a9322b14502
 
-- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.0.1
-- https://github.com/Stremio/stremio-linux-shell/releases/tag/v1.0.2
+I ended up refactoring things here to put the ssh logic close to the tmpdir logic. I think that's appropriate as they really need to stay in sync, and this will hopefully help future developers keep them in sync. (I briefly explored trying to write the code in a way that forces them to stay in sync, but I abandoned that, as it made the code too obtuse.)
 
-Diff: https://github.com/Stremio/stremio-linux-shell/compare/v1.0.0...v1.0.2
-(cherry picked from commit cfe4459f97d8b93d46ef4bdca47adb1043e93dad)
+I've documented all the implementation details we depend on. I also removed our assumptions on the behavior of Python's `tempfile` module: we now just ask it for a tempdir and check the resulting length. Now nothing will have to change in the future if Python starts using 9 characters instead of 8 for avoiding name conflicts.
+
+For the record, we ran into this over in ngipkgs:
+https://github.com/ngi-nix/infra/issues/5, which is what triggered this investigation.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/st/stremio-linux-shell/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/st/stremio-linux-shell/package.nix b/pkgs/by-name/st/stremio-linux-shell/package.nix
-index 2ef8b4b9edbd..c93dffdd91e9 100644
---- a/pkgs/by-name/st/stremio-linux-shell/package.nix
-+++ b/pkgs/by-name/st/stremio-linux-shell/package.nix
-@@ -26,7 +26,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stremio-linux-shell";
--  version = "1.0.0";
-+  version = "1.0.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Stremio";
-     repo = "stremio-linux-shell";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iCX2YOF+I5oqnpOLnBKI5l7wRk4Ij8st2RTix5byu5c=";
-+    hash = "sha256-NbzUAv/L8xzdepqn677nlROumjlliZIHzPXIToHHeTU=";
-   };
- 
--  cargoHash = "sha256-4hioDrZAlZbi7ilUvfZJAVJoFAJmrErhxuemkmpKeCM=";
-+  cargoHash = "sha256-yafkD7D0E+lbFV7MlLwQM4iWC8Glo/Tn2F+TFff6GoM=";
- 
-   postPatch = ''
-     substituteInPlace data/com.stremio.Stremio.service \
-@@ -83,6 +83,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     wrapGApp $out/bin/stremio \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}" \
-       --prefix PATH : "${lib.makeBinPath [ nodejs ]}" \
-+      --prefix ANV_DEBUG : "video-decode,video-encode" \
-+      --prefix LC_NUMERIC : "C" \
-       --prefix SERVER_PATH : "$out/libexec/stremio/server.js"
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/537167
+base-commit: d10cd2bd6e84a60234d9a7ecf8b5a76eca35b905
