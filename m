@@ -1,47 +1,52 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] olm: modernize slightly
-Date: Tue, 30 Jun 2026 22:47:12 +0000
-Message-ID: <537207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] olm: modernize slightly
+Date: Tue, 30 Jun 2026 22:47:13 +0000
+Message-ID: <537207.patch.9aaffcdb9cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <537207@nixpkgs.nixlore.dev>
+References: <537207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537207/commits/9aaffcdb9cc988dbfeb03b17dfee82465d69faa9
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537207
-base-commit: 51dda1faa15ca7413c5cdd2bfacbd21090d7e834
+ pkgs/by-name/ol/olm/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ol/olm/package.nix b/pkgs/by-name/ol/olm/package.nix
+index 37ed67e9fb2f..0d0b15ee291a 100644
+--- a/pkgs/by-name/ol/olm/package.nix
++++ b/pkgs/by-name/ol/olm/package.nix
+@@ -5,16 +5,19 @@
+   cmake,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "olm";
+   version = "3.2.16";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitLab {
+     domain = "gitlab.matrix.org";
+     owner = "matrix-org";
+     repo = "olm";
+-    rev = version;
+-    sha256 = "sha256-JX20mpuLO+UoNc8iQlXEHAbH9sfblkBbM1gE27Ve0ac=";
++    tag = finalAttrs.version;
++    hash = "sha256-JX20mpuLO+UoNc8iQlXEHAbH9sfblkBbM1gE27Ve0ac=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -94,4 +97,4 @@ stdenv.mkDerivation rec {
+       ''
+     ];
+   };
+-}
++})
