@@ -1,13 +1,13 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openttd-nml: 0.8.1 -> 0.9.0, adopt, modernise, enable upstream tests
-Date: Tue, 30 Jun 2026 05:54:10 +0000
-Message-ID: <536900.c4840328669@nixpkgs.nixlore.dev>
-In-Reply-To: <536900@nixpkgs.nixlore.dev>
-References: <536900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.195 -> 2.1.196
+Date: Tue, 30 Jun 2026 05:56:37 +0000
+Message-ID: <536899.c4840341550@nixpkgs.nixlore.dev>
+In-Reply-To: <536899@nixpkgs.nixlore.dev>
+References: <536899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536900#issuecomment-4840328669
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536899#issuecomment-4840341550
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,33 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 536900`
-Commit: [`f6baf3bc9a5c881def3d472b3449d3a656202356`](https://github.com/NixOS/nixpkgs/commit/f6baf3bc9a5c881def3d472b3449d3a656202356) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6baf3bc9a5c881def3d472b3449d3a656202356..pull/536900/head))
-Merge: [`8e8854e31a5545c6ef569cd590c651c3d412b553`](https://github.com/NixOS/nixpkgs/commit/8e8854e31a5545c6ef569cd590c651c3d412b553)
+Command: `nixpkgs-review pr 536899`
+Commit: [`92e4d39ddd3d60189e9f2831611db0f9d3034278`](https://github.com/NixOS/nixpkgs/commit/92e4d39ddd3d60189e9f2831611db0f9d3034278) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92e4d39ddd3d60189e9f2831611db0f9d3034278..pull/536899/head))
+Merge: [`02936dce7363761f799af2281829fc993fbcb4bd`](https://github.com/NixOS/nixpkgs/commit/02936dce7363761f799af2281829fc993fbcb4bd)
 
-Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/28423336167/attempts/1
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/28423464582/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- openttd-nml
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- openttd-nml
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- openttd-nml
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
