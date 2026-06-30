@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jan: 0.8.2 -> 0.8.3
-Date: Tue, 30 Jun 2026 19:31:32 +0000
-Message-ID: <536752.r4603511097@nixpkgs.nixlore.dev>
-In-Reply-To: <536752@nixpkgs.nixlore.dev>
-References: <536752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: 0.12.1 -> 0.12.3
+Date: Tue, 30 Jun 2026 19:32:16 +0000
+Message-ID: <536742.r4603516457@nixpkgs.nixlore.dev>
+In-Reply-To: <536742@nixpkgs.nixlore.dev>
+References: <536742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536752#pullrequestreview-4603511097
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536742#pullrequestreview-4603516457
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split commits according to contributing conventions.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
