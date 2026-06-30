@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_veloren:_fix_build_with_ru?= =?utf-8?q?st_=E2=89=A5_1.95?=
-Date: Tue, 30 Jun 2026 23:08:37 +0000
-Message-ID: <537216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_veloren:_fix_build_with_rust_=E2=89=A5_1.95?=
+Date: Tue, 30 Jun 2026 23:08:38 +0000
+Message-ID: <537216.patch.75eb9eeb2181@nixpkgs.nixlore.dev>
+In-Reply-To: <537216@nixpkgs.nixlore.dev>
+References: <537216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537216/commits/75eb9eeb2181f9c86572920b8f2a1fa7d88b550b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536955.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 076581a3c6bfba3338c8df0c0a2ee9bada7ac675)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537216
-base-commit: b7349175b7bccf7edbcbd861f3fd757b0658e806
+ pkgs/by-name/ve/veloren/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index 43b515447dd7..209cd7ff9ab2 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -50,6 +50,13 @@ rustPlatform.buildRustPackage {
+   cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
+ 
+   postPatch = ''
++    # Fix hashbrown on rust ≥1.95
++    # (https://github.com/rust-lang/hashbrown/pull/662)
++    substituteInPlace "$cargoDepsCopy"/*/hashbrown-0.16.0/src/lib.rs \
++      --replace-fail 'strict_provenance_lints' 'strict_provenance_lints,trivial_clone'
++    substituteInPlace "$cargoDepsCopy"/*/hashbrown-0.16.0/src/raw/mod.rs \
++      --replace-fail 'T: Copy,' 'T: core::clone::TrivialClone,'
++
+     # Force vek to build in unstable mode
+     tee "$cargoDepsCopy"/*/vek-*/build.rs > /dev/null <<'EOF'
+     fn main() {
