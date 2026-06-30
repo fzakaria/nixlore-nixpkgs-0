@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openttd-nml: 0.8.1 -> 0.9.0, adopt, modernise, enable upstream tests
-Date: Tue, 30 Jun 2026 18:46:40 +0000
-Message-ID: <536900.merged.1782845200@nixpkgs.nixlore.dev>
-In-Reply-To: <536900@nixpkgs.nixlore.dev>
-References: <536900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: fix otfautohint variable-font hinting regression
+Date: Tue, 30 Jun 2026 18:46:46 +0000
+Message-ID: <536673.r4603182378@nixpkgs.nixlore.dev>
+In-Reply-To: <536673@nixpkgs.nixlore.dev>
+References: <536673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536900
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536673#pullrequestreview-4603182378
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3494b62909261ac40b44603819533570b85f72.
+Approved.
+
+Reviewed-by: ZainKergaye <ZainKergaye@users.noreply.github.com>
