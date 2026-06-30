@@ -1,17 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.afdko: fix otfautohint variable-font hinting regression
-Date: Tue, 30 Jun 2026 15:34:34 +0000
-Message-ID: <536673.c4845276415@nixpkgs.nixlore.dev>
-In-Reply-To: <536673@nixpkgs.nixlore.dev>
-References: <536673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] astropy: 7.2.0 -> 8.0.0
+Date: Tue, 30 Jun 2026 15:34:41 +0000
+Message-ID: <536746.c4845277370@nixpkgs.nixlore.dev>
+In-Reply-To: <536746@nixpkgs.nixlore.dev>
+References: <536746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536673#issuecomment-4845276415
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536746#issuecomment-4845277370
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm planning on merging this today unless there is an :x: so my system closure builds.
+> > Seems like a dependency is failing on staging-next
+> 
+> Without `--checkout commit` it is trying to rebase this PR on master, while this PR both needs and fixes `staging-next`
 
-Reminder to non-committers: you can and should approve PRs that you believe ought to be merged.
+Are you sure it rebases the PR on `master`? According to [this part of nixpkgs-review's README](https://github.com/Mic92/nixpkgs-review#checkout-strategy-recommend-for-r-ryantm--cachix):
+
+> By default, nixpkgs-review pr will merge the pull request into the pull request's target branch (most commonly master).
