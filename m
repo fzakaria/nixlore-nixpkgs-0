@@ -1,15 +1,19 @@
-From: "DazWorrall" <DazWorrall@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos/cloud-images: add configFile hooks
-Date: Tue, 30 Jun 2026 16:26:59 +0000
-Message-ID: <534637.c4845728832@nixpkgs.nixlore.dev>
-In-Reply-To: <534637@nixpkgs.nixlore.dev>
-References: <534637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: 3.19.2 -> 3.20.0
+Date: Tue, 30 Jun 2026 17:04:48 +0000
+Message-ID: <534972.r4602497727@nixpkgs.nixlore.dev>
+In-Reply-To: <534972@nixpkgs.nixlore.dev>
+References: <534972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534637#issuecomment-4845728832
-X-GitHub-Login: DazWorrall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534972#pullrequestreview-4602497727
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp @phaer any feedback on this one?
+Approved.
+
+LGTM
+
+Reviewed-by: Eschguy <Eschguy@users.noreply.github.com>
