@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ndisc6: update, modernize, adopt
-Date: Tue, 30 Jun 2026 19:48:09 +0000
-Message-ID: <533125.merged.1782848889@nixpkgs.nixlore.dev>
-In-Reply-To: <533125@nixpkgs.nixlore.dev>
-References: <533125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.muon-optimizer: init at 0.1.0
+Date: Tue, 30 Jun 2026 19:49:36 +0000
+Message-ID: <533233.rc3501439535@nixpkgs.nixlore.dev>
+In-Reply-To: <533233.rc3501239157@nixpkgs.nixlore.dev>
+References: <533233@nixpkgs.nixlore.dev> <533233.rc3501239157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533125
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533233#discussion_r3501439535
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 500b77405f727209783ef7cba7d53b3b65edd737.
+> diff --git a/pkgs/development/python-modules/muon-optimizer/default.nix b/pkgs/development/python-modules/muon-optimizer/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  dependencies = [
+> +    torch
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Muon opimizer";
+
+@FliegendeWurst good point, thanks, I applied your suggestion.
