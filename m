@@ -1,15 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] gprbuild-boot: Mark broken on darwin
-Date: Tue, 30 Jun 2026 21:28:43 +0000
-Message-ID: <536669.merged.1782854923@nixpkgs.nixlore.dev>
-In-Reply-To: <536669@nixpkgs.nixlore.dev>
-References: <536669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-authentication-service: add matrix team to maintainers
+Date: Tue, 30 Jun 2026 21:38:31 +0000
+Message-ID: <536915.rc3501982444@nixpkgs.nixlore.dev>
+In-Reply-To: <536915.patch.0e8889de25fa@nixpkgs.nixlore.dev>
+References: <536915@nixpkgs.nixlore.dev> <536915.patch.0e8889de25fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536669
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536915#discussion_r3501982444
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e7d76949968dca581b40bed4229f79946e69b115.
+> diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+> @@ -113,7 +113,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      homepage = "https://github.com/element-hq/matrix-authentication-service";
+>      changelog = "https://github.com/element-hq/matrix-authentication-service/releases/tag/v${finalAttrs.version}";
+>      license = lib.licenses.agpl3Only;
+> -    maintainers = with lib.maintainers; [ teutat3s ];
+> +    maintainers = lib.teams.matrix.members;
+
+Aren't we supposed to use the `teams`-field here?
