@@ -1,56 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jakob1379" <jakob1379@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysma: 1.1.2 -> 1.1.4
-Date: Tue, 30 Jun 2026 10:28:06 +0000
-Message-ID: <536954.c4842380972@nixpkgs.nixlore.dev>
-In-Reply-To: <536954@nixpkgs.nixlore.dev>
-References: <536954@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_t3code:_v0.0.27_=E2=86=92_v0.0.28?=
+Date: Tue, 30 Jun 2026 10:29:45 +0000
+Message-ID: <536993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536954#issuecomment-4842380972
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536993
+X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/pingdotgg/t3code/releases/tag/v0.0.28
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 536954`
-Commit: `098fbfa684c0ac1cbb57671b987b881391f4cdc8`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows [automation/AI policy].
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.sma
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pysma
-- python314Packages.pysma
-
----
-
-tests.home-assistant-components.sma
-<pre>=========================== short test summary info ============================
-FAILED tests/components/sma/test_config_flow.py::test_form - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_form_already_configured - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_dhcp_discovery - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_dhcp_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.CRE...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reauth - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_reauth_flow_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaConnectionException-cannot_connect] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaAuthenticationException-invalid_auth] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[SmaReadException-cannot_retrieve_device_info] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_full_flow_reconfigure_exceptions[Exception-unknown] - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-FAILED tests/components/sma/test_config_flow.py::test_reconfigure_mismatch_id - AssertionError: assert &lt;FlowResultType.FORM: &#x27;form&#x27;&gt; is &lt;FlowResultType.ABO...
-================== 18 failed, 16 passed, 2 warnings in 1.67s ===================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/536993
+base-commit: 7db2ba07d8246c5e367a2e301d77c804f30b86b9
