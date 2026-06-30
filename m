@@ -1,95 +1,65 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] beamPackages.hex: 2.4.2 -> 2.5.0
-Date: Tue, 30 Jun 2026 13:36:18 +0000
-Message-ID: <536851.c4844058145@nixpkgs.nixlore.dev>
-In-Reply-To: <536851@nixpkgs.nixlore.dev>
-References: <536851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: fix per-arch exec error
+Date: Tue, 30 Jun 2026 13:38:03 +0000
+Message-ID: <537022.c4844073497@nixpkgs.nixlore.dev>
+In-Reply-To: <537022@nixpkgs.nixlore.dev>
+References: <537022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536851#issuecomment-4844058145
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537022#issuecomment-4844073497
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+also tested in a private repo
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```shellsession
+$ helm unittest REDACTED
 
-Command: `nixpkgs-review pr 536851`
-Commit: `8b26bde917b1e06e2f83b9ccc884ee13093fbec3`
+### Chart [ REDACTED ] REDACTED
 
----
-### `x86_64-linux`
+ PASS  secrets	REDACTED/tests/secrets_test.yaml
 
-  :white_check_mark: 33 packages built:
+Charts:      1 passed, 1 total
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshot:    0 passed, 0 total
+Time:        14.212299ms
 
-- akkoma
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.expert
-- beam27Packages.hex
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+$ which helm
+/nix/store/5fkk3kykdkaf2z4ix57dl7d3r2lvy3im-helm-4.2.2/bin/helm
 
----
-### `aarch64-darwin`
+$ tree /nix/store/5fkk3kykdkaf2z4ix57dl7d3r2lvy3im-helm-4.2.2/
+/nix/store/5fkk3kykdkaf2z4ix57dl7d3r2lvy3im-helm-4.2.2/
+├── bin
+│   └── helm
+├── helm-diff
+│   ├── bin
+│   │   └── diff -> /nix/store/1mir28s166v85f6y7wcvzv13bfyqrqxw-helm-diff-3.15.9/helm-diff/bin/diff
+│   └── plugin.yaml -> /nix/store/1mir28s166v85f6y7wcvzv13bfyqrqxw-helm-diff-3.15.9/helm-diff/plugin.yaml
+├── helm-unittest
+│   ├── helm-unittest -> /nix/store/fxfmzmfrxizq3whksw7cs75yqm0f3g97-helm-unittest-1.1.1/helm-unittest/helm-unittest
+│   └── plugin.yaml -> /nix/store/fxfmzmfrxizq3whksw7cs75yqm0f3g97-helm-unittest-1.1.1/helm-unittest/plugin.yaml
+└── share
+    ├── bash-completion
+    │   └── completions
+    │       └── helm.bash -> /nix/store/ddbnas115nhfl91ypa7sfi5zhhnrnyfy-kubernetes-helm-4.2.2/share/bash-completion/completions/helm.bash
+    ├── fish
+    │   └── vendor_completions.d
+    │       └── helm.fish -> /nix/store/ddbnas115nhfl91ypa7sfi5zhhnrnyfy-kubernetes-helm-4.2.2/share/fish/vendor_completions.d/helm.fish
+    └── zsh
+        └── site-functions
+            └── _helm -> /nix/store/ddbnas115nhfl91ypa7sfi5zhhnrnyfy-kubernetes-helm-4.2.2/share/zsh/site-functions/_helm
 
-  :white_check_mark: 30 packages built:
+12 directories, 8 files
 
-- akkoma
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.expert
-- beam27Packages.hex
-- beam27Packages.livebook
-- beam28Packages.ex_doc
-- beam28Packages.expert
-- beam28Packages.hex
-- beam28Packages.livebook
-- beam29Packages.ex_doc
-- beam29Packages.expert
-- beam29Packages.hex
-- beam29Packages.livebook
-- beamMinimal27Packages.ex_doc
-- beamMinimal27Packages.expert
-- beamMinimal27Packages.hex
-- beamMinimal27Packages.livebook
-- beamMinimal28Packages.ex_doc
-- beamMinimal28Packages.expert
-- beamMinimal28Packages.hex
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- mobilizon
-- pinchflat
-- plausible
-- pleroma
-- protoc-gen-elixir
+$ cat /nix/store/5fkk3kykdkaf2z4ix57dl7d3r2lvy3im-helm-4.2.2//helm-unittest/plugin.yaml 
+name: "unittest"
+version: "1.1.1"
+usage: "unittest for helm charts"
+description: "Unit test for helm chart in YAML with ease to keep your chart functional and robust."
+ignoreFlags: false
+platformCommand:
+  - command: "$HELM_PLUGIN_DIR/helm-unittest"
+```
