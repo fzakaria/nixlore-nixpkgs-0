@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsearch: 0.3.1 -> 0.3.2
-Date: Tue, 30 Jun 2026 10:24:59 +0000
-Message-ID: <536960.merged.1782815099@nixpkgs.nixlore.dev>
-In-Reply-To: <536960@nixpkgs.nixlore.dev>
-References: <536960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.10.6 -> 0.10.7
+Date: Tue, 30 Jun 2026 10:25:02 +0000
+Message-ID: <536897.r4599480662@nixpkgs.nixlore.dev>
+In-Reply-To: <536897@nixpkgs.nixlore.dev>
+References: <536897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536960
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536897#pullrequestreview-4599480662
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b9e77b41d61768cf206995dda999e5279cc4cd8.
+Approved.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
