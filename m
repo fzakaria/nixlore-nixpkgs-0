@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/nix: Support local-only store
-Date: Tue, 30 Jun 2026 17:41:23 +0000
-Message-ID: <536721.rc3500749738@nixpkgs.nixlore.dev>
-In-Reply-To: <536721.patch.80958945e2c2@nixpkgs.nixlore.dev>
-References: <536721@nixpkgs.nixlore.dev> <536721.patch.80958945e2c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nugget-doom: 5.0.0 -> 5.1.0
+Date: Tue, 30 Jun 2026 17:42:04 +0000
+Message-ID: <536890.merged.1782841324@nixpkgs.nixlore.dev>
+In-Reply-To: <536890@nixpkgs.nixlore.dev>
+References: <536890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536721#discussion_r3500749738
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536890
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/nix-daemon.nix b/nixos/modules/services/system/nix-daemon.nix
-> @@ -166,21 +146,12 @@ in
->  
->      nix = {
->  
-> -      enable = lib.mkOption {
-> +      enableDaemon = lib.mkOption {
-
-```suggestion
-      daemon.enable = lib.mkOption {
-```
+Merged into master as 6df2532f29502a4973e6900434a0721a957b4250.
