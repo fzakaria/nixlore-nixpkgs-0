@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ahoy: 2.5.0 -> 3.0.1
-Date: Tue, 30 Jun 2026 07:19:00 +0000
-Message-ID: <536909.patch.12940bd2b2c6@nixpkgs.nixlore.dev>
-In-Reply-To: <536909@nixpkgs.nixlore.dev>
-References: <536909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pi-coding-agent: Skip version check and telemetry
+Date: Tue, 30 Jun 2026 07:19:09 +0000
+Message-ID: <536724.r4598141037@nixpkgs.nixlore.dev>
+In-Reply-To: <536724@nixpkgs.nixlore.dev>
+References: <536724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536909/commits/12940bd2b2c6d0e8ff6698677e881f327bc9837b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536724#pullrequestreview-4598141037
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ah/ahoy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ah/ahoy/package.nix b/pkgs/by-name/ah/ahoy/package.nix
-index b51c95a77f5d..e584cff6aac8 100644
---- a/pkgs/by-name/ah/ahoy/package.nix
-+++ b/pkgs/by-name/ah/ahoy/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ahoy";
--  version = "2.5.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "ahoy-cli";
-     repo = "ahoy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HBR35sr5WY8bnGmFm5V4ut7AJJj+nSRiJUri4XxycCI=";
-+    hash = "sha256-zHtM9B7+hRe4GVUY58j8iW1OXzBrkiny5kclLjuVutw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/v2";
+Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
