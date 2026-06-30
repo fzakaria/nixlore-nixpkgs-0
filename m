@@ -1,46 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-cloud-sdk: use vendored protobuf extensions only
-Date: Tue, 30 Jun 2026 16:23:05 +0000
-Message-ID: <535344.c4845698179@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 16:55:10 +0000
+Message-ID: <535344.r4602427003@nixpkgs.nixlore.dev>
 In-Reply-To: <535344@nixpkgs.nixlore.dev>
 References: <535344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535344#issuecomment-4845698179
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535344#pullrequestreview-4602427003
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 535344`
-Commit: `e86e85b2a9f9f409d7445a91e640d3d378905d83`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cve-bin-tool
-- google-cloud-sdk
-- google-cloud-sdk-gce
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cve-bin-tool
-- google-cloud-sdk
-- google-cloud-sdk-gce
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- cve-bin-tool
-- google-cloud-sdk
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
