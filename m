@@ -1,17 +1,15 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pipeweaver: init at 0.1.6
-Date: Tue, 30 Jun 2026 06:53:33 +0000
-Message-ID: <536754.r4597943195@nixpkgs.nixlore.dev>
-In-Reply-To: <536754@nixpkgs.nixlore.dev>
-References: <536754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint: Add patches to support more hardware
+Date: Tue, 30 Jun 2026 06:55:08 +0000
+Message-ID: <536898.c4840697781@nixpkgs.nixlore.dev>
+In-Reply-To: <536898@nixpkgs.nixlore.dev>
+References: <536898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536754#pullrequestreview-4597943195
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536898#issuecomment-4840697781
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saadndm <saadndm@users.noreply.github.com>
+nixpkgs-review without errors on NixOS x64.
