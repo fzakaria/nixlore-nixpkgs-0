@@ -1,45 +1,34 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] pnpm_12: fix forced system deps
-Date: Tue, 30 Jun 2026 15:52:43 +0000
-Message-ID: <537108.patch.2e394bfdf2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <537108@nixpkgs.nixlore.dev>
-References: <537108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.20.3-Beta -> 0.21.0-Beta
+Date: Tue, 30 Jun 2026 15:53:53 +0000
+Message-ID: <537106.c4845446210@nixpkgs.nixlore.dev>
+In-Reply-To: <537106@nixpkgs.nixlore.dev>
+References: <537106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/2e394bfdf2add6ce03e9af0dfba203c17dd03350
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537106#issuecomment-4845446210
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pnpm/generic-rust.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
-index d7379ed8cf31..ec9d2aa9a43e 100644
---- a/pkgs/development/tools/pnpm/generic-rust.nix
-+++ b/pkgs/development/tools/pnpm/generic-rust.nix
-@@ -3,6 +3,9 @@
-   fetchFromGitHub,
-   installShellFiles,
-   makeWrapper,
-+  pkg-config,
-+  aws-lc,
-+  sqlite,
-   nodejs-slim,
-   rustPlatform,
-   stdenv,
-@@ -32,6 +35,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     installShellFiles
-     makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    aws-lc
-+    sqlite
-   ];
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537106`
+Commit: [`3a40b52cc7bf2a32e3523e09731bca8055477a82`](https://github.com/NixOS/nixpkgs/commit/3a40b52cc7bf2a32e3523e09731bca8055477a82) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a40b52cc7bf2a32e3523e09731bca8055477a82..pull/537106/head))
+Merge: [`5026220e3894d84eab5d47f67323cf155388de0b`](https://github.com/NixOS/nixpkgs/commit/5026220e3894d84eab5d47f67323cf155388de0b)
+
+Triggered by @alexandru0-dev (45104896)
+Logs: https://github.com/alexandru0-dev/nixpkgs-review-gha/actions/runs/28457257856/attempts/1
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- aerospace
