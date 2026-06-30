@@ -1,22 +1,27 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
-Date: Tue, 30 Jun 2026 20:30:08 +0000
-Message-ID: <537139.r4603876884@nixpkgs.nixlore.dev>
-In-Reply-To: <537139@nixpkgs.nixlore.dev>
-References: <537139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Tue, 30 Jun 2026 20:30:36 +0000
+Message-ID: <537167.rc3501659283@nixpkgs.nixlore.dev>
+In-Reply-To: <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev> <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#pullrequestreview-4603876884
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3501659283
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
+> @@ -1,38 +1,85 @@
+> [...]
+>          )
+> 
+> -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
+> +        tmpdir.cleanup()
+> +        tmpdir = short_tmpdir
+> 
+> -    return TemporaryDirectory(prefix="nixos-rebuild.")
+> +    assert len(tmpdir.name) <= MAX_TMPDIR_LENGTH, f"Temporary directory is too long: {tmpdir.name}, please specify a shorter one so Unix domain sockets can work."
 
-Upstream: 
-LGTM, read the diff no backdoors :P. A lot of refactoring though. Manpage generation Also looks fine
-Downstream:
-Gota fix the version but rest looks fine. Will have to test the build though
-
-Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
+This assert is useless, please remove.
