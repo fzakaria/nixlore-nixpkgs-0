@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mm1995tk" <mm1995tk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poethepoet: 0.46.0 -> 0.48.0
-Date: Tue, 30 Jun 2026 16:27:41 +0000
-Message-ID: <537117.patch.27ff9bb305a9@nixpkgs.nixlore.dev>
-In-Reply-To: <537117@nixpkgs.nixlore.dev>
-References: <537117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dalfox: build with rustPlatform
+Date: Tue, 30 Jun 2026 16:28:43 +0000
+Message-ID: <537065.c4845742345@nixpkgs.nixlore.dev>
+In-Reply-To: <537065@nixpkgs.nixlore.dev>
+References: <537065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537117/commits/27ff9bb305a9ecb37db114a9607243bb7c9f376e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065#issuecomment-4845742345
+X-GitHub-Login: mm1995tk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poethepoet/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+i'm so sorry.
 
-diff --git a/pkgs/by-name/po/poethepoet/package.nix b/pkgs/by-name/po/poethepoet/package.nix
-index 7b7647dd650a..878dbcee059e 100644
---- a/pkgs/by-name/po/poethepoet/package.nix
-+++ b/pkgs/by-name/po/poethepoet/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "poethepoet";
--  version = "0.46.0";
-+  version = "0.48.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nat-n";
-     repo = "poethepoet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-K2ARb70vTEYdnNOKtUES6n5FPapdq6BFMVg25dTb12U=";
-+    hash = "sha256-vxbdNzjPp7Jhfd2XDfjMYQ8iDiaIn6DfL/mCOLdjRtA=";
-   };
- 
-   nativeBuildInputs = [
+i used llm to reply by generating english messages from my intension in japanese.
+
+i checked this code by running it in my linux pc.
+i confirmed that it works. so i create pr.
+```sh
+2026-06-30T13:54:48+00:00
+mm1995tk in 🌐 93641bab51cb in ~ via 🐍 v3.13.12
+⬢ [Docker] ❯ dalfox -v
+error: unexpected argument '-v' found
+
+  tip: to pass '-v' as a value, use '-- -v'
+
+Usage: dalfox [COMMAND] [TARGET] <FLAGS>
+e.g., dalfox scan https://dalfox.hahwul.com
+
+For more information, try '--help'.
+
+```
+however, the reason of working is missing sandboxing. that's why test failed.
+
+i should have to executed nixpkgs-review before create pr.
+i should read contribution.md by myself instead of using llm.
+i'm sorry.
+
+in next time, i will do it.
