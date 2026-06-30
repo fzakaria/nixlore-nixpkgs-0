@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.weather-radar-card: 3.7.0 -> 3.7.1
-Date: Tue, 30 Jun 2026 22:24:55 +0000
-Message-ID: <537199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.weather-radar-card: 3.7.0 -> 3.7.1
+Date: Tue, 30 Jun 2026 22:24:56 +0000
+Message-ID: <537199.patch.a4b490dcf52b@nixpkgs.nixlore.dev>
+In-Reply-To: <537199@nixpkgs.nixlore.dev>
+References: <537199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537199/commits/a4b490dcf52b7087feb8cddb5815d2b597ddac8a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,36 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jpettitt/weather-radar-card/compare/v3.7.0...v3.7.1
 
 Changelog: https://github.com/jpettitt/weather-radar-card/blob/refs/tags/v3.7.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537199
-base-commit: 4b066fcf71c7b22baff5913f9b806d3cc08d101b
+ .../custom-lovelace-modules/weather-radar-card/package.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+index 3cbdb19ab8f9..378aabf760f8 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/weather-radar-card/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "weather-radar-card";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jpettitt";
+     repo = "weather-radar-card";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZEd27lt5S7pnGGzTnxLV6voEpzXjvRjubjmusLuISZg=";
++    hash = "sha256-FdLphMRZAAFBg0jD2oQT0AQgBaUryX4Deaw3LmywPMs=";
+   };
+ 
+   postPatch = ''
+@@ -23,7 +23,7 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmDepsFetcherVersion = 2;
+   npmFlags = [ "--legacy-peer-deps" ];
+-  npmDepsHash = "sha256-S3PZOcKBseohCKOUSRFCQj6fAJTrZLRD5916iB35rrc=";
++  npmDepsHash = "sha256-SWb9LYbGXu/ga8Q0+g2s7I3gTCsEgAvDwWoB7EMdiko=";
+ 
+   installPhase = ''
+     runHook preInstall
