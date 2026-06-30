@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint: 0.28.1 -> 0.29.0
-Date: Tue, 30 Jun 2026 19:56:00 +0000
-Message-ID: <532788.merged.1782849360@nixpkgs.nixlore.dev>
-In-Reply-To: <532788@nixpkgs.nixlore.dev>
-References: <532788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 14.3.0 -> 15.0.0
+Date: Tue, 30 Jun 2026 21:33:46 +0000
+Message-ID: <532958.c4848097474@nixpkgs.nixlore.dev>
+In-Reply-To: <532958@nixpkgs.nixlore.dev>
+References: <532958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532788
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532958#issuecomment-4848097474
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e99485295e5f9b5285568c3d2cdd5f7f3b76378e.
+We seem to have duplicate efforts
+
+* https://github.com/NixOS/nixpkgs/pull/532958
+* https://github.com/NixOS/nixpkgs/pull/534415
+
+Since i don't have the `requiredFile`, could you perhaps nixpkgs-review one or the other?
