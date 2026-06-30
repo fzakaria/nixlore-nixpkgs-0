@@ -1,53 +1,41 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glitchtip: 6.1.8 -> 6.2.0
-Date: Tue, 30 Jun 2026 22:23:22 +0000
-Message-ID: <537198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.django-vtasks: 2.1.1 -> 2.1.2
+Date: Tue, 30 Jun 2026 22:23:23 +0000
+Message-ID: <537198.patch.2606a235af55@nixpkgs.nixlore.dev>
+In-Reply-To: <537198@nixpkgs.nixlore.dev>
+References: <537198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537198/commits/2606a235af555f170d1564b67a6b7354318a81ba
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.0/CHANGELOG
-Diff: https://gitlab.com/glitchtip/glitchtip-backend/-/compare/v6.1.8...v6.2.0
-
-Supersedes and closes #536625
-Resolves #536238
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://gitlab.com/glitchtip/django-vtasks/-/releases/v2.1.2
+Diff: https://gitlab.com/glitchtip/django-vtasks/-/compare/v2.1.1...v2.1.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537198
-base-commit: d5855ce82af840c8310dc32605c7d9ca74078c34
+ pkgs/development/python-modules/django-vtasks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-vtasks/default.nix b/pkgs/development/python-modules/django-vtasks/default.nix
+index d890b5894ef3..f582ae5992e9 100644
+--- a/pkgs/development/python-modules/django-vtasks/default.nix
++++ b/pkgs/development/python-modules/django-vtasks/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-vtasks";
+-  version = "2.1.1";
++  version = "2.1.2";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "glitchtip";
+     repo = "django-vtasks";
+     tag = "v${version}";
+-    hash = "sha256-f9x6atPMYgQQ/jpCJdDj33l+mhyei+6IWi4bqqVWxU8=";
++    hash = "sha256-L2desiA5ZSdW6KcWuJ4UmtqDVuvAFeRplLgJex7inVM=";
+   };
+ 
+   postPatch = ''
