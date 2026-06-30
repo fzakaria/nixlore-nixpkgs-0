@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexandrucaraus" <alexandrucaraus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x2010: 0-unstable-2026-06-15 -> 0-unstable-2026-06-29
-Date: Tue, 30 Jun 2026 22:07:23 +0000
-Message-ID: <537192.patch.d361ab53b7af@nixpkgs.nixlore.dev>
-In-Reply-To: <537192@nixpkgs.nixlore.dev>
-References: <537192@nixpkgs.nixlore.dev>
+Subject: anydesk: version 8.0.2 fails to install, and not listed in downloads on the provider website
+Date: Tue, 30 Jun 2026 22:09:13 +0000
+Message-ID: <537193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537192/commits/d361ab53b7af4c95d52ed7ad858dbdf450080872
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537193
+X-GitHub-Login: alexandrucaraus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x2010.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-index 5ff0ec0c70e8..c332930e84f4 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "snes9x2010";
--  version = "0-unstable-2026-06-15";
-+  version = "0-unstable-2026-06-29";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "snes9x2010";
--    rev = "2f6beca3ada61bdb4dabf7afe8cb9293a699224a";
--    hash = "sha256-iM1xR4g3Bhv2XTj+CNA/KY3grjacrPfjpf/jfJkwYbs=";
-+    rev = "8b34285807d4825a5ab34b67f0c9d0a780a955c8";
-+    hash = "sha256-VF9ScwineHNAd7Poj6/U5KEL6uUMhXLmR8nJS9vDSXk=";
-   };
- 
-   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
+- Stable (26.05)
+
+### Describe the bug
+
+Build my system = 26.05 with anydesk, and it fails on the download step.
+The nixpkgs list verion 8.0.2 is used, however this version is not listed in the downloads options of the website
+
+https://github.com/user-attachments/assets/91fb29d0-225a-4ce2-bbe5-11f58a1cf488
+
+### Steps to reproduce
+
+do a nixos-switch rebuild for 26.05
+
+### Expected behaviour
+
+to rebuild
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 7.1.2, NixOS, 26.05 (Yarara), 26.05.20260629.1f01958`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.7`
+ - nixpkgs: `/nix/store/yzpbrhbmaxbrpvn1wfx06zbm1chykk8b-source`
+
+### Notify maintainers
+
+@FraioVeio
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537193
