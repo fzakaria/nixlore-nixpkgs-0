@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckdb: 1.5.3 -> 1.5.4
-Date: Tue, 30 Jun 2026 08:32:41 +0000
-Message-ID: <534641.merged.1782808361@nixpkgs.nixlore.dev>
-In-Reply-To: <534641@nixpkgs.nixlore.dev>
-References: <534641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
+Date: Tue, 30 Jun 2026 09:01:03 +0000
+Message-ID: <534663.rc3497475907@nixpkgs.nixlore.dev>
+In-Reply-To: <534663.rc3496454158@nixpkgs.nixlore.dev>
+References: <534663@nixpkgs.nixlore.dev> <534663.rc3496454158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534641
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#discussion_r3497475907
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0c20c79236e50470867d121a94ddd51fbb32e467.
+> diff --git a/pkgs/development/python-modules/briefcase/default.nix b/pkgs/development/python-modules/briefcase/default.nix
+
+done, thanks!
