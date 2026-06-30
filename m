@@ -1,52 +1,45 @@
-From: "Ross Carter" <rcarter@anduril.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioping: Fix cross compilation
-Date: Tue, 30 Jun 2026 17:06:14 +0000
-Message-ID: <537128.patch.b265f0d684fa@nixpkgs.nixlore.dev>
-In-Reply-To: <537128@nixpkgs.nixlore.dev>
-References: <537128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vg: 1.75.0 -> 1.75.1
+Date: Tue, 30 Jun 2026 17:11:13 +0000
+Message-ID: <537099.r4602548436@nixpkgs.nixlore.dev>
+In-Reply-To: <537099@nixpkgs.nixlore.dev>
+References: <537099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537128/commits/b265f0d684fa43dc53f0d6bd7781a7a38cb539cd
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537099#pullrequestreview-4602548436
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/io/ioping/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/io/ioping/package.nix b/pkgs/by-name/io/ioping/package.nix
-index 125a3ab42eb2..7f2a08763bab 100644
---- a/pkgs/by-name/io/ioping/package.nix
-+++ b/pkgs/by-name/io/ioping/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  pkgsCross,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -15,13 +16,20 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-9lJEjns8ttjgI52ZXeWgL77GMd7o7IvefBJ5UH9y9ks=";
-   };
- 
--  makeFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "CC:=$(CC)"
-+  ];
- 
-   outputs = [
-     "out"
-     "man"
-   ];
- 
-+  passthru.tests = {
-+    aarch64-cross = pkgsCross.aarch64-multiplatform.ioping;
-+  };
-+
-   meta = {
-     description = "Disk I/O latency measuring tool";
-     maintainers = with lib.maintainers; [ raskin ];
+@NixOS/nixpkgs-merge-bot merge
+
+---
+
+## `nixpkgs-review` result for [#537099](https://github.com/NixOS/nixpkgs/pull/537099)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 537099`
+Commit: [`047a8b839cecac9e5da95a027f3fa7dca25bf3b9`](https://github.com/NixOS/nixpkgs/commit/047a8b839cecac9e5da95a027f3fa7dca25bf3b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/047a8b839cecac9e5da95a027f3fa7dca25bf3b9..pull/537099/head))
+Merge: [`b8237f0dce3f46e01f67b7ee3a545503adc09685`](https://github.com/NixOS/nixpkgs/commit/b8237f0dce3f46e01f67b7ee3a545503adc09685)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/28459066863
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vg
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
