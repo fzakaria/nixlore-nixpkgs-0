@@ -1,25 +1,15 @@
-From: "sorooris" <sorooris@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyper8 init at 1.0.1
-Date: Tue, 30 Jun 2026 19:40:17 +0000
-Message-ID: <537137.rc3501392809@nixpkgs.nixlore.dev>
-In-Reply-To: <537137.rc3501324714@nixpkgs.nixlore.dev>
-References: <537137@nixpkgs.nixlore.dev> <537137.rc3501324714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgrest: 14.13 -> 14.14
+Date: Tue, 30 Jun 2026 19:40:28 +0000
+Message-ID: <537153.merged.1782848428@nixpkgs.nixlore.dev>
+In-Reply-To: <537153@nixpkgs.nixlore.dev>
+References: <537153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537137#discussion_r3501392809
-X-GitHub-Login: sorooris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537153
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyper8/package.nix b/pkgs/by-name/hy/hyper8/package.nix
-> @@ -0,0 +1,29 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromCodeberg,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-
-added, thanks!
+Merged into master as 9f761eb2cedd7ed2c401006980c6b07fe7456b10.
