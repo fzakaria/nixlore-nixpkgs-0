@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_awscc: 1.89.0 -> 1.90.0
-Date: Tue, 30 Jun 2026 20:37:13 +0000
-Message-ID: <537070.r4603924103@nixpkgs.nixlore.dev>
-In-Reply-To: <537070@nixpkgs.nixlore.dev>
-References: <537070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Tue, 30 Jun 2026 20:38:28 +0000
+Message-ID: <537167.r4603931368@nixpkgs.nixlore.dev>
+In-Reply-To: <537167@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537070#pullrequestreview-4603924103
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#pullrequestreview-4603931368
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Considering how much headaches this is giving me I think we need some tests for `make_tmpdir` function. Ensure that it cover all cases.
