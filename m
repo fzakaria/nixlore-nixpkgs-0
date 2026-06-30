@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pict-rs: 0.5.23 -> 0.5.24
-Date: Tue, 30 Jun 2026 22:13:31 +0000
-Message-ID: <537052.merged.1782857611@nixpkgs.nixlore.dev>
-In-Reply-To: <537052@nixpkgs.nixlore.dev>
-References: <537052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pgrok: 1.5.0 -> 1.7.0, use pnpm 11
+Date: Tue, 30 Jun 2026 22:30:39 +0000
+Message-ID: <536615.merged.1782858639@nixpkgs.nixlore.dev>
+In-Reply-To: <536615@nixpkgs.nixlore.dev>
+References: <536615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537052
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536615
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b066fcf71c7b22baff5913f9b806d3cc08d101b.
+Merged into release-26.05 as b7349175b7bccf7edbcbd861f3fd757b0658e806.
