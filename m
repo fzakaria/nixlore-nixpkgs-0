@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wamrc: 2.4.4 -> 2.4.5
-Date: Tue, 30 Jun 2026 20:27:47 +0000
-Message-ID: <537176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wamrc: 2.4.4 -> 2.4.5
+Date: Tue, 30 Jun 2026 20:27:48 +0000
+Message-ID: <537176.patch.a60791ad1610@nixpkgs.nixlore.dev>
+In-Reply-To: <537176@nixpkgs.nixlore.dev>
+References: <537176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537176/commits/a60791ad16100a17a9fad06633f740847082fc75
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #536882.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 54c1ba4236827dae9acb40c953637bcec8630e6d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537176
-base-commit: 95ca1e203c0750115fd4a6f17d5a245dfe6b1edd
+ pkgs/by-name/wa/wamrc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wamrc/package.nix b/pkgs/by-name/wa/wamrc/package.nix
+index e945de824167..8207b35ea391 100644
+--- a/pkgs/by-name/wa/wamrc/package.nix
++++ b/pkgs/by-name/wa/wamrc/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wamrc";
+-  version = "2.4.4";
++  version = "2.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasm-micro-runtime";
+     tag = "WAMR-${finalAttrs.version}";
+-    hash = "sha256-pNudBKnhdR/Ye0m2tVZB/wSfJZYK8+gdCpCp0rDp0o4=";
++    hash = "sha256-HBew8kbi7AaKrAEZbPIlXqiO+1wDljSzEsE9+FWzxHE=";
+   };
+ 
+   nativeBuildInputs = [
