@@ -1,67 +1,21 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.emuscv: init at 0-unstable-2026-06-20
-Date: Tue, 30 Jun 2026 23:05:40 +0000
-Message-ID: <537214.patch.561922a32acd@nixpkgs.nixlore.dev>
-In-Reply-To: <537214@nixpkgs.nixlore.dev>
-References: <537214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
+Date: Tue, 30 Jun 2026 23:06:29 +0000
+Message-ID: <537108.c4848629419@nixpkgs.nixlore.dev>
+In-Reply-To: <537108@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537214/commits/561922a32acd8517fe34b68ad54c323f179b19f4
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#issuecomment-4848629419
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- .../li/libretroPackages/cores/emuscv.nix      | 27 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/emuscv.nix
+a few ones from [nix-init's list](https://github.com/nix-community/nix-init/blob/54326f98105207f7a2ec4597e8b6fee40413a4eb/src/lang/rust/deps.rs)
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/emuscv.nix b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
-new file mode 100644
-index 000000000000..be21f395d38c
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/emuscv.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  fetchFromGitLab,
-+  mkLibretroCore,
-+  SDL2,
-+}:
-+mkLibretroCore {
-+  core = "emuscv";
-+  version = "0-unstable-2026-06-20";
-+
-+  src = fetchFromGitLab {
-+    owner = "MaaaX-EPOCH84";
-+    repo = "libretro-emuscv";
-+    rev = "9c94f7c7fc9906133092ba1cf2adb8f4354236fb";
-+    hash = "sha256-dY5rePjFPWljyqvJox2yTEkV2nsT9IDcT4ViT0HF9dE=";
-+  };
-+
-+  extraBuildInputs = [ SDL2 ];
-+  buildFlags = [ "build-all" ];
-+
-+  meta = {
-+    description = "Epoch/Yeno Super Cassette Vision emulator core for libretro";
-+    homepage = "https://gitlab.com/MaaaX-EPOCH84/libretro-emuscv";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kaistarkk ];
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index 0a8296d5d411..681ad120dfce 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -64,6 +64,8 @@ lib.makeScope newScope (self: {
- 
-   eightyone = self.callPackage ./cores/eightyone.nix { };
- 
-+  emuscv = self.callPackage ./cores/emuscv.nix { };
-+
-   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
- 
-   fbneo = self.callPackage ./cores/fbneo.nix { };
+- `LIBGIT2_NO_VENDOR` from `libgit2-sys`
+- `SODIUM_USE_PKG_CONFIG` from `libsodium-sys` and `libsodium-sys-stable`
+- `RUSTONIG_SYSTEM_LIBONIG` from `onig_sys`
+
+this is gonna break a lot of things, we should probably check the lock files (or let cargo resolve the features to reduce false positives) and add the missing dependencies automatically, which should cover most of the use cases
