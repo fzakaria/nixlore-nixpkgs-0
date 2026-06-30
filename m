@@ -1,15 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gocron: init at 0.9.14
-Date: Tue, 30 Jun 2026 15:52:34 +0000
-Message-ID: <519182.merged.1782834754@nixpkgs.nixlore.dev>
-In-Reply-To: <519182@nixpkgs.nixlore.dev>
-References: <519182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: catch OSError for compressed ELF parsing failures
+Date: Tue, 30 Jun 2026 21:25:01 +0000
+Message-ID: <519339.merged.1782854701@nixpkgs.nixlore.dev>
+In-Reply-To: <519339@nixpkgs.nixlore.dev>
+References: <519339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519182
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519339
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e94ca44b06d98544b67e87b1076cb2faa7b33fb.
+Merged into staging as 92ff23e5872b44061dd8f82949bc09ece54a6e97.
