@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] files-cli: 2.15.354 -> 2.15.371
-Date: Tue, 30 Jun 2026 02:50:23 +0000
-Message-ID: <536877.patch.e295d0ab7eca@nixpkgs.nixlore.dev>
-In-Reply-To: <536877@nixpkgs.nixlore.dev>
-References: <536877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xedit: 1.2.4 -> 1.2.5
+Date: Tue, 30 Jun 2026 02:57:24 +0000
+Message-ID: <536640.c4839453061@nixpkgs.nixlore.dev>
+In-Reply-To: <536640@nixpkgs.nixlore.dev>
+References: <536640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536877/commits/e295d0ab7eca6cfe2400d7c015d8fc823d0f6b29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536640#issuecomment-4839453061
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/files-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#536640](https://github.com/NixOS/nixpkgs/pull/536640)
 
-diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
-index bab5a30aa4d8..34d845627381 100644
---- a/pkgs/by-name/fi/files-cli/package.nix
-+++ b/pkgs/by-name/fi/files-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "files-cli";
--  version = "2.15.354";
-+  version = "2.15.371";
- 
-   src = fetchFromGitHub {
-     repo = "files-cli";
-     owner = "files-com";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-L1oF3KBB6q7YQvqfDq9jqY+onZrnIXECdD7RrdcYQtw=";
-+    hash = "sha256-buIG/U51GembJuFJF5ngzSlYzMiej0e44eg7KCQrx/0=";
-   };
- 
--  vendorHash = "sha256-RpihAKjYC6+TMrCZ4+ex6YBrXJwDrYeWp/a99NKCFQo=";
-+  vendorHash = "sha256-qNm/3FWhzH5BfKO1oqlB0g7Ecv6tteMROWyZCis1Ngk=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+
+Command: `nixpkgs-review pr 536640`
+Commit: [`74c070466c97057f3fd873e5921d7e9320c949ef`](https://github.com/NixOS/nixpkgs/commit/74c070466c97057f3fd873e5921d7e9320c949ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74c070466c97057f3fd873e5921d7e9320c949ef..pull/536640/head))
+Merge: [`f488f3d94034a75cf2d1746f64b9b3f7d8241e82`](https://github.com/NixOS/nixpkgs/commit/f488f3d94034a75cf2d1746f64b9b3f7d8241e82)
+
+Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/28409942826/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xedit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xedit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
