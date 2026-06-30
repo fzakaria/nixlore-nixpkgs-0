@@ -1,18 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.triton: 3.7.0 -> 3.7.1; python3Packages.torch: 2.12.0 -> 2.13.0
-Date: Tue, 30 Jun 2026 13:43:30 +0000
-Message-ID: <533426.r4600868232@nixpkgs.nixlore.dev>
-In-Reply-To: <533426@nixpkgs.nixlore.dev>
-References: <533426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libssh2: apply security patches
+Date: Tue, 30 Jun 2026 13:49:37 +0000
+Message-ID: <533237.c4844184309@nixpkgs.nixlore.dev>
+In-Reply-To: <533237@nixpkgs.nixlore.dev>
+References: <533237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533426#pullrequestreview-4600868232
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533237#issuecomment-4844184309
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 725 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> I vote to continue adding the patches until a proper release is cut upstream as it is unclear when it's going to happen. Especially when new CVEs with public PoCs continue to arrive (#537001 #537002).
+> 
+> For reference Debian also pulled the patches: [salsa.debian.org/debian/libssh2/-/tree/master/debian/patches?ref_type=heads](https://salsa.debian.org/debian/libssh2/-/tree/master/debian/patches?ref_type=heads)
+
+OK, I'll cut another branch with current HEAD of libssh2, then we can see how we go from there.
