@@ -1,41 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dalfox: 3.1.1 -> 3.1.2
-Date: Tue, 30 Jun 2026 08:03:16 +0000
-Message-ID: <536930.patch.16c8d7cf3a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <536930@nixpkgs.nixlore.dev>
-References: <536930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
+Date: Tue, 30 Jun 2026 08:05:36 +0000
+Message-ID: <536888.rc3497135347@nixpkgs.nixlore.dev>
+In-Reply-To: <536888.patch.88cd12125a8d@nixpkgs.nixlore.dev>
+References: <536888@nixpkgs.nixlore.dev> <536888.patch.88cd12125a8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536930/commits/16c8d7cf3a6b4a7a163c64a97db7a236a1218866
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888#discussion_r3497135347
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hahwul/dalfox/compare/v3.1.1...v3.1.2
+> diff --git a/pkgs/by-name/pd/pdfcpu/package.nix b/pkgs/by-name/pd/pdfcpu/package.nix
+> @@ -33,12 +33,12 @@ buildGoModule (finalAttrs: {
+>      postFetch = ''
+>        cd "$out"
+>        git rev-parse HEAD > $out/COMMIT
+> -      git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
+> +      git log -1 --pretty=%cd --date=format:'%Y-%m-%d %H:%M:%S %Z' > $out/SOURCE_DATE
 
-Changelog: https://github.com/hahwul/dalfox/releases/tag/v3.1.2
----
- pkgs/by-name/da/dalfox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/da/dalfox/package.nix b/pkgs/by-name/da/dalfox/package.nix
-index d3d0492acfb9..f20c03219d1e 100644
---- a/pkgs/by-name/da/dalfox/package.nix
-+++ b/pkgs/by-name/da/dalfox/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dalfox";
--  version = "3.1.1";
-+  version = "3.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "hahwul";
-     repo = "dalfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V+5/+UYj9Pd727olIOwXij/XUh2NMzGHQDuupTO9DMk=";
-+    hash = "sha256-0amVlnLwwb7YAUbTce9gRmjv3W1FMgc2/XZQKCettTY=";
-   };
- 
-   vendorHash = null;
+Why is this & subsequent changes are needed?
