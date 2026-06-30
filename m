@@ -1,17 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Tue, 30 Jun 2026 17:02:46 +0000
-Message-ID: <535735.c4846010027@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.locust-cloud: disable set of flaky tests
+Date: Tue, 30 Jun 2026 17:12:10 +0000
+Message-ID: <535598.c4846087516@nixpkgs.nixlore.dev>
+In-Reply-To: <535598@nixpkgs.nixlore.dev>
+References: <535598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4846010027
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535598#issuecomment-4846087516
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @fzakaria I know this touches a touchy subject. Yes I've read all of the diffs, blogs (guix-hpc included), pdfs, the co-authored-by:s, and I promise I have a point I'm trying to make which I consider important enough to warrant the tone. It's not an easy one to make diplomacy-wise. I, of course, offer my sincere apologies for the offense, and if I'd known how to go about this better I certainly would. I earnestly urge you that we temporarily hide the last three messages (including this one of mine) before they spawn more heat, and restart after a short break. If you concur and trust me, I encourage you to hide them yourselves.
+## `nixpkgs-review` result
 
-EDIT: Otherwise, read the review _carefully_.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 535598`
+Commit: `bd7a3cd2ac4f4dc3e45948bc5505e55f578c1a4a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.locust
+- python313Packages.locust-cloud
+- python314Packages.locust
+- python314Packages.locust-cloud
