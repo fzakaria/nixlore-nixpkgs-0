@@ -1,19 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.2 -> 4.6.3
-Date: Tue, 30 Jun 2026 15:14:11 +0000
-Message-ID: <537085.r4601644861@nixpkgs.nixlore.dev>
-In-Reply-To: <537085@nixpkgs.nixlore.dev>
-References: <537085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libssh2: 1.11.1 -> 1.11.1-unstable-2026-06-30
+Date: Tue, 30 Jun 2026 15:15:05 +0000
+Message-ID: <537075.r4601598417@nixpkgs.nixlore.dev>
+In-Reply-To: <537075@nixpkgs.nixlore.dev>
+References: <537075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537085#pullrequestreview-4601644861
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537075#pullrequestreview-4601598417
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The infinite recursion you are having with automake is because automake uses fetchurl, which in nixpkgs uses curl by default, which in turn takes this, which then calls automake again, and we have the infinite loop. A quick look, replacing fetchurl with fetchurlBoot in automake should fix this problem, as this doesn't use curl, instead using the underlying nix builtin fetchurl. Maybe you could even just override this in the header of the file, as the fetchurl we have here is likely the boot one, something like this should work:
 
-Approved automatically on behalf of @Defelo (41747605) following the successful run of `nixpkgs-review` ([Logs](https://github.com/Defelo/nixpkgs-review-gha/actions/runs/28454600405/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+```nix
+{
+  ...,
+  fetchurl,
+  ...,
+  automake,
+  automake' ? automake.override { inherit fetchurl; },
+  autoconf,
+  autoconf' ? autoconf.override { inherit fetchurl; },
+}:
+```
