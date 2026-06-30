@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Tue, 30 Jun 2026 03:11:42 +0000
-Message-ID: <534657.c4839517007@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
+Date: Tue, 30 Jun 2026 05:41:56 +0000
+Message-ID: <534663.c4840263561@nixpkgs.nixlore.dev>
+In-Reply-To: <534663@nixpkgs.nixlore.dev>
+References: <534663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#issuecomment-4839517007
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#issuecomment-4840263561
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noting that we’re taking a look at this and related PRs (https://github.com/NixOS/nixpkgs/pull/536518, https://github.com/NixOS/nixpkgs/pull/536668) in response to the pings and hope to engage here in the next few days. I’d like to ask people to consider slowing the tempo here a little in the meantime to help keep things manageable :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3139
