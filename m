@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 1.24.4 -> 1.25.0
-Date: Tue, 30 Jun 2026 09:13:40 +0000
-Message-ID: <536965.patch.9460cafcb0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <536965@nixpkgs.nixlore.dev>
-References: <536965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
+Date: Tue, 30 Jun 2026 09:15:42 +0000
+Message-ID: <536719.c4841764247@nixpkgs.nixlore.dev>
+In-Reply-To: <536719@nixpkgs.nixlore.dev>
+References: <536719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536965/commits/9460cafcb0d94220a464567549ff0b2c5a39883a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#issuecomment-4841764247
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komga/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Re: [00d31a0](https://github.com/NixOS/nixpkgs/commit/00d31a0f62493efd2e73819fd2fdbd7d9a708267) the changes get rid of the errors in CI, but I don't fully appreciate:
+> 
+> 1. Whether this is definitely the right way to solve the problem.
+> 2. That the way I have set these options also applies to nextcloud32 & nextcloud33, not just nextcloud34, which may not be desired?
+> 
+> Reading around the options I _think_ it's fine? (e.g. no use of `passAsFile`) Beyond ci & tests, I've built locally and clicked around, all seems fine?
 
-diff --git a/pkgs/by-name/ko/komga/package.nix b/pkgs/by-name/ko/komga/package.nix
-index fc7e34984b43..ea35ad3bfd2b 100644
---- a/pkgs/by-name/ko/komga/package.nix
-+++ b/pkgs/by-name/ko/komga/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.24.4";
-+  version = "1.25.0";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/${version}/${pname}-${version}.jar";
--    sha256 = "sha256-O06bHt4MgGL4Ffz0llUyX0VM/6MmnjSNGFjy3R8/J1I=";
-+    sha256 = "sha256-NlL5rBpCFbiZ+HHNoOgLE0Ht3lXXul2qIb8rq9qEzhM=";
-   };
- 
-   nativeBuildInputs = [
+This is fine. Modernization of 'old' packages, if they keep working as before, is almost always good. Enabling structured attrs gives more 'consistent' behavior inside build scripts referencing derivation attributes, so that is why it is enforced for new packages.
