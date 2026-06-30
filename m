@@ -1,17 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfprint: Add patches to support more hardware
-Date: Tue, 30 Jun 2026 06:43:59 +0000
-Message-ID: <536898.c4840627460@nixpkgs.nixlore.dev>
-In-Reply-To: <536898@nixpkgs.nixlore.dev>
-References: <536898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixinsight: 1.9.4-20260522 -> 1.9.4-20260621
+Date: Tue, 30 Jun 2026 06:46:25 +0000
+Message-ID: <536663.merged.1782801985@nixpkgs.nixlore.dev>
+In-Reply-To: <536663@nixpkgs.nixlore.dev>
+References: <536663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536898#issuecomment-4840627460
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah.. this breaks some of the tod packages... they seem out of date
-
-Fixed
+Merged into master as 2c51b55beb3ff7fa587cc94342f10ff80cd57c5b.
