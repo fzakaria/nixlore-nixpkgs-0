@@ -1,50 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
-Date: Tue, 30 Jun 2026 04:22:20 +0000
-Message-ID: <536888.c4839841676@nixpkgs.nixlore.dev>
-In-Reply-To: <536888@nixpkgs.nixlore.dev>
-References: <536888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncdu: remove
+Date: Tue, 30 Jun 2026 04:22:54 +0000
+Message-ID: <536889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888#issuecomment-4839841676
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536889
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
+Removed due to https://github.com/NixOS/nixpkgs/issues/536471.
+Resolves #536471.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 536888`
-Commit: [`b4a120197d7e80d2eff9d32a3acf4d22cc89387a`](https://github.com/NixOS/nixpkgs/commit/b4a120197d7e80d2eff9d32a3acf4d22cc89387a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4a120197d7e80d2eff9d32a3acf4d22cc89387a..pull/536888/head))
-Merge: [`be25b0d626cb044bdd0317eae8cef48a9811944a`](https://github.com/NixOS/nixpkgs/commit/be25b0d626cb044bdd0317eae8cef48a9811944a)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/28419880104/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- gotenberg
-- pdfcpu
-
----
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- gotenberg
-- pdfcpu
-
----
-### `x86_64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- pdfcpu
-
----
-### `aarch64-darwin` (sandbox = true)
-:x: 1 package failed to build:
-
-- pdfcpu
+GitHub: https://github.com/NixOS/nixpkgs/pull/536889
+base-commit: ff10f93605998ac9d8f14d92817188cf68b5bf4f
