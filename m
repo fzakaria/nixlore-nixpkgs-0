@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] firefox-unwrapped: 152.0.3 -> 152.0.4
-Date: Tue, 30 Jun 2026 17:45:50 +0000
-Message-ID: <536982.merged.1782841550@nixpkgs.nixlore.dev>
-In-Reply-To: <536982@nixpkgs.nixlore.dev>
-References: <536982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: remove
+Date: Tue, 30 Jun 2026 17:47:29 +0000
+Message-ID: <536889.c4846372335@nixpkgs.nixlore.dev>
+In-Reply-To: <536889@nixpkgs.nixlore.dev>
+References: <536889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536982
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536889#issuecomment-4846372335
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-25.11 as c9bfd86ed684d27e63b0ff9ebb18699f84f27a3b.
+As the reporter of #536471, I would prefer this package to remain with a warning on attribute access. I strongly believe there would be a fork with a new maintainer of this package once this situation becomes more well-known. Thank you!
