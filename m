@@ -1,34 +1,27 @@
-From: "timhae" <timhae@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AriaNg: fix build failure
-Date: Tue, 30 Jun 2026 19:34:08 +0000
-Message-ID: <529998.c4847263015@nixpkgs.nixlore.dev>
-In-Reply-To: <529998@nixpkgs.nixlore.dev>
-References: <529998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] various: migrate to by-name
+Date: Tue, 30 Jun 2026 19:34:45 +0000
+Message-ID: <529731.rc3501364268@nixpkgs.nixlore.dev>
+In-Reply-To: <529731.rc3381099454@nixpkgs.nixlore.dev>
+References: <529731@nixpkgs.nixlore.dev> <529731.rc3381099454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529998#issuecomment-4847263015
-X-GitHub-Login: timhae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529731#discussion_r3501364268
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spoofer-gui/package.nix b/pkgs/by-name/sp/spoofer-gui/package.nix
+> @@ -0,0 +1,11 @@
+> [...]
+> +  ...
+> +}@args:
+> +
+> +spoofer.override (
+> +  {
+> +    withGUI = true;
+> +  }
+> +  // removeAttrs args [ "spoofer" ]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 529998`
-Commit: `3ab2bae306302376b3d49f6bb9feb0bcde3bb9a7`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ariang
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ariang
+TIL, it should preserve the override interface which by-name overrides previous would clobber
