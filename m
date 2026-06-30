@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "goobertony" <goobertony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spacetimedb: 2.6.0 -> 2.7.0
-Date: Tue, 30 Jun 2026 03:13:57 +0000
-Message-ID: <536879.patch.c6e0ac3ddd0b@nixpkgs.nixlore.dev>
-In-Reply-To: <536879@nixpkgs.nixlore.dev>
-References: <536879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] meowfetch: init at 1.0.1
+Date: Tue, 30 Jun 2026 03:26:43 +0000
+Message-ID: <536880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536879/commits/c6e0ac3ddd0bf5ff8658569f53e5a94ed5970ec8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536880
+X-GitHub-Login: goobertony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spacetimedb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes:
+This adds [meowfetch](https://github.com/faynopi/meowfetch), a minimal fetch program with cat theming, to nixpkgs, and adds myself (goobertony) to the maintainers list for the package.
+https://github.com/user-attachments/assets/127251d9-3e6c-40eb-b6a9-8a011b720554
 
-diff --git a/pkgs/by-name/sp/spacetimedb/package.nix b/pkgs/by-name/sp/spacetimedb/package.nix
-index 965bb4d020bc..092c7bcabd65 100644
---- a/pkgs/by-name/sp/spacetimedb/package.nix
-+++ b/pkgs/by-name/sp/spacetimedb/package.nix
-@@ -15,16 +15,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "spacetimedb";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "clockworklabs";
-     repo = "spacetimedb";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vQ50ufMn/y5lqoXiyX0SjN15MkA0LMrpp5SkJExR/co=";
-+    hash = "sha256-J3W0TfsdRommVZuluJSG9xma27gH7niOsLG5t8Lpsew=";
-   };
- 
--  cargoHash = "sha256-YwhWgJP0znAN5H1ZBXWAwe8DimRC6cvs6gGyTUIRRuc=";
-+  cargoHash = "sha256-gi62QoXDCZxGponQrnwaPOiNLnUSBeeETRtYWkzxI1s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536880
+base-commit: ff10f93605998ac9d8f14d92817188cf68b5bf4f
