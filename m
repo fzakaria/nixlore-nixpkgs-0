@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit: 1.13.1 -> 1.13.2
-Date: Tue, 30 Jun 2026 20:04:07 +0000
-Message-ID: <536622.r4603711238@nixpkgs.nixlore.dev>
-In-Reply-To: <536622@nixpkgs.nixlore.dev>
-References: <536622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydralauncher: 4.0.2 -> 4.0.3
+Date: Tue, 30 Jun 2026 20:04:53 +0000
+Message-ID: <536647.r4603717111@nixpkgs.nixlore.dev>
+In-Reply-To: <536647@nixpkgs.nixlore.dev>
+References: <536647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536622#pullrequestreview-4603711238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536647#pullrequestreview-4603717111
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
