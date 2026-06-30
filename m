@@ -1,157 +1,42 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.torch: cleanup dependencies
-Date: Tue, 30 Jun 2026 09:49:20 +0000
-Message-ID: <536976.patch.10fee97c234c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pylance: re-enable torch compile tests on darwin
+Date: Tue, 30 Jun 2026 09:49:21 +0000
+Message-ID: <536976.patch.0c6b89df83e0@nixpkgs.nixlore.dev>
 In-Reply-To: <536976@nixpkgs.nixlore.dev>
 References: <536976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536976/commits/10fee97c234c9eac6c080fdd25fbcf73fc882984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536976/commits/0c6b89df83e03fb7e8ba234a4d8b6f9513eadcae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torch/source/default.nix   | 67 ++++++++++---------
- 1 file changed, 36 insertions(+), 31 deletions(-)
+ pkgs/development/python-modules/pylance/default.nix | 13 -------------
+ 1 file changed, 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 19a85037b016..b4301d294982 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -25,6 +25,7 @@
-   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
-   useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
-   withNvshmem ? (cudaSupport && cudaPackages.libnvshmem.meta.available),
-+  withTensorboard ? false,
-   MPISupport ? false,
-   mpi,
-   buildDocs ? false,
-@@ -33,34 +34,41 @@
-   # tests.cudaAvailable:
-   callPackage,
- 
--  # Native build inputs
-+  # build-system
-   cmake,
-+  ninja,
-+  numpy,
-+  packaging,
-+  pyyaml,
-+  requests,
-+  six,
-+
-+  # nativeBuildInputs
-   symlinkJoin,
-   which,
-   pybind11,
-   pkg-config,
-   removeReferencesTo,
- 
--  # Build inputs
-+  # buildInputs
-   openssl,
-   numactl,
-   llvmPackages,
- 
-   # dependencies
--  binutils,
--  expecttest,
-   filelock,
-   fsspec,
--  hypothesis,
-   jinja2,
-   networkx,
--  packaging,
--  psutil,
--  pyyaml,
--  requests,
-+  setuptools,
-   sympy,
--  types-dataclasses,
-   typing-extensions,
-+
-+  binutils,
-+  expecttest,
-+  hypothesis,
-+  psutil,
-+  types-dataclasses,
-   # ROCm build and `torch.compile` requires `triton`
-   tritonSupport ? (!stdenv.hostPlatform.isDarwin),
-   triton,
-@@ -84,12 +92,8 @@
-   # See https://github.com/NixOS/nixpkgs/pull/83888
-   blas,
- 
--  # ninja (https://ninja-build.org) must be available to run C++ extensions tests,
--  ninja,
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index 152d0ed0bcc0..2016c83e9c24 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -165,19 +165,6 @@ buildPythonPackage (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Build hangs after all the tests are run due to a torch subprocess not exiting
+     "test_multiprocess_loading"
 -
-   # dependencies for torch.utils.tensorboard
-   pillow,
--  six,
-   tensorboard,
-   protobuf,
- 
-@@ -531,10 +535,20 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     done
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cmake
--    which
-     ninja
-+    numpy
-+    packaging
-+    pyyaml
-+    requests
-+    setuptools
-+    six
-+    typing-extensions
-+  ];
-+
-+  nativeBuildInputs = [
-+    which
-     pybind11
-     pkg-config
-     removeReferencesTo
-@@ -597,32 +611,23 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     rocmPackages.clr # Added separately so setup hook applies
-   ];
- 
--  pythonRelaxDeps = [
--    "sympy"
--  ];
-   dependencies = [
--    expecttest
-     filelock
-     fsspec
--    hypothesis
-     jinja2
-     networkx
--    packaging
--    psutil
--    pyyaml
--    requests
-+    setuptools
-     sympy
--    types-dataclasses
-     typing-extensions
- 
--    # the following are required for tensorboard support
-+    # torch/csrc requires `pybind11` at runtime
-+    pybind11
-+  ]
-+  ++ lib.optionals withTensorboard [
-     pillow
-+    protobuf
-     six
-     tensorboard
--    protobuf
--
--    # torch/csrc requires `pybind11` at runtime
--    pybind11
+-    # torch._inductor.exc.InductorError: CppCompileError: C++ compile error
+-    # OpenMP support not found
+-    # TODO: figure out why this only happens on python 3.13 and not 3.14
+-    "test_cosine_distance"
+-    "test_ground_truth"
+-    "test_index_cast_centroids"
+-    "test_index_with_no_centroid_movement"
+-    "test_l2_distance"
+-    "test_l2_distance_f16_bf16_cpu"
+-    "test_pairwise_cosine"
+-    "test_torch_index_with_nans"
+-    "test_torch_kmeans_nans"
    ]
-   ++ lib.optionals tritonSupport [ _tritonEffective ]
-   ++ lib.optionals vulkanSupport [
+   ++ lib.optionals (pythonAtLeast "3.14") [
+     # RuntimeError: torch.compile is not supported on Python 3.14+
