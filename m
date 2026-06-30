@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 21:11:29 +0000
-Message-ID: <537167.rc3501871323@nixpkgs.nixlore.dev>
-In-Reply-To: <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev> <537167.patch.b484df87605e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospace: 0.20.3-Beta -> 0.21.0-Beta
+Date: Tue, 30 Jun 2026 21:11:36 +0000
+Message-ID: <537106.merged.1782853896@nixpkgs.nixlore.dev>
+In-Reply-To: <537106@nixpkgs.nixlore.dev>
+References: <537106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3501871323
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537106
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -1,38 +1,85 @@
-> [...]
->  
->  logger: Final = logging.getLogger(__name__)
->  
-> +# The Linux kernel hardcodes a limit of 108 bytes for Unix sockets [0],
-> +# but that includes one NULL byte at the very end, so the logical max
-> +# length is 107 bytes.
-> +# [0]: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/include/uapi/linux/un.h?h=v6.18.37#n7
-> +MAX_SOCKET_LENGTH: Final = 107
-
-```suggestion
-LINUX_MAX_SOCKET_LENGTH: Final = 107
-```
+Merged into master as a85fe67ace7b2183042080c5a111e69ed37b8dec.
