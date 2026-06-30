@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gccgo: fails to build in 26.05
-Date: Tue, 30 Jun 2026 19:50:30 +0000
-Message-ID: <535606.c4847379873@nixpkgs.nixlore.dev>
-In-Reply-To: <535606@nixpkgs.nixlore.dev>
-References: <535606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
+Date: Tue, 30 Jun 2026 19:56:49 +0000
+Message-ID: <535735.c4847423978@nixpkgs.nixlore.dev>
+In-Reply-To: <535735@nixpkgs.nixlore.dev>
+References: <535735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535606#issuecomment-4847379873
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-4847423978
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i believe this will be fixed by https://github.com/NixOS/nixpkgs/pull/532032. this was failing on unstable too, but that pr fixed it on staging-next: https://hydra.nixos.org/job/nixpkgs/staging-next/gccgo.x86_64-linux. haven't personally tested the fix on 26.05, though.
+> @domenkozar can we split this PR? First have one for patchelf and if this gets through staging, we look at the glibc stuff?
+
+Do you want to cherry-pick my commit and open it? That way you can push any changes needed and I'll rebase this PR.
