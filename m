@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diswall: move env variable into env for structuredAttrs
-Date: Tue, 30 Jun 2026 16:47:45 +0000
-Message-ID: <536626.merged.1782838065@nixpkgs.nixlore.dev>
-In-Reply-To: <536626@nixpkgs.nixlore.dev>
-References: <536626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 1.25.1 -> 1.26.0
+Date: Tue, 30 Jun 2026 16:49:24 +0000
+Message-ID: <536745.r4602389050@nixpkgs.nixlore.dev>
+In-Reply-To: <536745@nixpkgs.nixlore.dev>
+References: <536745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536626
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536745#pullrequestreview-4602389050
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 193b121882ecbb4a059b63702007d67c93ddb0fd.
+Approved.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
