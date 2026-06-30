@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_veloren:_fix_build_wit?= =?utf-8?q?h_rust_=E2=89=A5_1.95?=
-Date: Tue, 30 Jun 2026 23:21:43 +0000
-Message-ID: <537216.merged.1782861703@nixpkgs.nixlore.dev>
-In-Reply-To: <537216@nixpkgs.nixlore.dev>
-References: <537216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wp-scanner: init at 2.0.1-unstable-2026-03-17
+Date: Tue, 30 Jun 2026 23:23:15 +0000
+Message-ID: <537179.c4848721982@nixpkgs.nixlore.dev>
+In-Reply-To: <537179@nixpkgs.nixlore.dev>
+References: <537179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537216
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537179#issuecomment-4848721982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 2454d026e314bb5444f9c084d92472a93b858447.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537179`
+Commit: `6b5822b1d9f4cecf8c50d62578663deae836b524`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wp-scanner
