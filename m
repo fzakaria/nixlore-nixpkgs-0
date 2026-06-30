@@ -1,27 +1,15 @@
-From: "vog" <vog@users.noreply.github.com>
+From: "snifexx" <snifexx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
-Date: Tue, 30 Jun 2026 12:57:19 +0000
-Message-ID: <537035.rc3498877002@nixpkgs.nixlore.dev>
-In-Reply-To: <537035.rc3498787791@nixpkgs.nixlore.dev>
-References: <537035@nixpkgs.nixlore.dev> <537035.rc3498787791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hare: modified hook: added support for tools; hare-update: init at 0.26.0.0
+Date: Tue, 30 Jun 2026 12:57:57 +0000
+Message-ID: <536666.c4843713285@nixpkgs.nixlore.dev>
+In-Reply-To: <536666@nixpkgs.nixlore.dev>
+References: <536666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#discussion_r3498877002
-X-GitHub-Login: vog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536666#issuecomment-4843713285
+X-GitHub-Login: snifexx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/alcobar/default.nix b/pkgs/development/ocaml-modules/alcobar/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  checkInputs = [
-> +    calendar
-> +    fpath
-> +    pprint
-> +    uucp
-> +    uunf
-> +  ];
-> +  doCheck = true;
-
-Ok :+1:
+Before I respond to your reviews (@RossSmyth), I wanted to ask this: What should I do if I wanted to migrate hareToolsHook to hareHook? Since there's another maintaner already am I allowed to add myself? Is it ok to get into his "territory"? Also thank you for your patience and inputs!
