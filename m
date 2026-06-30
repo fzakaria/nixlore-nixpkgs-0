@@ -1,19 +1,15 @@
-From: "LovesTha" <LovesTha@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Multiple packages are pinned to a vulnerable version of pnpm
-Date: Tue, 30 Jun 2026 23:31:17 +0000
-Message-ID: <536623.c4848768883@nixpkgs.nixlore.dev>
-In-Reply-To: <536623@nixpkgs.nixlore.dev>
-References: <536623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] pango, tk: fix build on darwin
+Date: Tue, 30 Jun 2026 23:42:06 +0000
+Message-ID: <537038.r4604769157@nixpkgs.nixlore.dev>
+In-Reply-To: <537038@nixpkgs.nixlore.dev>
+References: <537038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536623#issuecomment-4848768883
-X-GitHub-Login: LovesTha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537038#pullrequestreview-4604769157
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In the meantime, allowing `pnpm_10_29_2` is fine from a technical perspective(at least from mine), and you won't need it eventually.
-
-If only it was that simple. I get a host of pnpm errors about lockfiles having no integrity field so it fails when building `session-desktop`
-
-And I don't understand where to insert the pnpm override snippets, so I'm going the option to just pin the vikunja packages to old nix pkgs. I don't expose it publicly anyway.
+Thanks! Could you split the `pango` fix out from the workaround commit so that I can revert the workarounds cleanly in the `staging` PR?
