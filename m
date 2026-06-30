@@ -1,26 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neard: 0.19-unstable-2024-07-02 -> 0.20
-Date: Tue, 30 Jun 2026 10:55:17 +0000
-Message-ID: <534392.rc3498164419@nixpkgs.nixlore.dev>
-In-Reply-To: <534392.patch.978ebe0ff8f8@nixpkgs.nixlore.dev>
-References: <534392@nixpkgs.nixlore.dev> <534392.patch.978ebe0ff8f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] corefonts: refactor
+Date: Tue, 30 Jun 2026 11:21:30 +0000
+Message-ID: <534354.rc3498307465@nixpkgs.nixlore.dev>
+In-Reply-To: <534354.rc3494910086@nixpkgs.nixlore.dev>
+References: <534354@nixpkgs.nixlore.dev> <534354.rc3494910086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534392#discussion_r3498164419
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534354#discussion_r3498307465
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neard/package.nix b/pkgs/by-name/ne/neard/package.nix
-> @@ -76,10 +75,11 @@ stdenv.mkDerivation {
->    '';
+> diff --git a/pkgs/by-name/co/corefonts/package.nix b/pkgs/by-name/co/corefonts/package.nix
+> @@ -127,11 +129,9 @@ stdenv.mkDerivation {
+>      mv verdanaz.ttf  Verdana_Bold_Italic.ttf
+>      mv webdings.ttf  Webdings.ttf.tmp
+>      mv Webdings.ttf.tmp  Webdings.ttf
+> +  '';
 >  
->    meta = {
-> +    changelog = "https://github.com/linux-nfc/neard/blob/${finalAttrs.version}/ChangeLog";
+> -    # using buildCommand means no phases are run
+> -    # so we run the function ourselves
+> -    installFonts
 
-```suggestion
-    changelog = "https://github.com/linux-nfc/neard/blob/${finalAttrs.src.tag}/ChangeLog";
-```
-
-semantically the correct thing
+Lol, lmao
