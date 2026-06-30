@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.*: compile a few test suites with threaded runtime
-Date: Tue, 30 Jun 2026 21:21:19 +0000
-Message-ID: <537144.c4848020801@nixpkgs.nixlore.dev>
-In-Reply-To: <537144@nixpkgs.nixlore.dev>
-References: <537144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tor-browser: 15.0.16 -> 15.0.17
+Date: Tue, 30 Jun 2026 21:22:51 +0000
+Message-ID: <537151.merged.1782854571@nixpkgs.nixlore.dev>
+In-Reply-To: <537151@nixpkgs.nixlore.dev>
+References: <537151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537144#issuecomment-4848020801
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537151
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why wouldn't upstream cabal files have these flags? Why do we need to amend this?
+Merged into release-26.05 as 5307b6bd87979110c6cfc7fb0db5631fc3e464ce.
