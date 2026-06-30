@@ -1,35 +1,15 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: fix webUISupport build
-Date: Tue, 30 Jun 2026 17:55:55 +0000
-Message-ID: <537138.patch.450e805ef013@nixpkgs.nixlore.dev>
-In-Reply-To: <537138@nixpkgs.nixlore.dev>
-References: <537138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gpsp: 0-unstable-2026-06-04 -> 0-unstable-2026-06-29
+Date: Tue, 30 Jun 2026 17:57:30 +0000
+Message-ID: <537100.merged.1782842250@nixpkgs.nixlore.dev>
+In-Reply-To: <537100@nixpkgs.nixlore.dev>
+References: <537100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537138/commits/450e805ef013af7ebadd08c8ac3913924e411364
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537100
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved the Web UI build helper to crates/xtask, so the existing
-emcc substitution targeted a removed path and failed during patchPhase.
-
-Fixes #493699
----
- pkgs/by-name/tr/tree-sitter/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/tr/tree-sitter/package.nix b/pkgs/by-name/tr/tree-sitter/package.nix
-index cc4522b35f21..c52f390e7e49 100644
---- a/pkgs/by-name/tr/tree-sitter/package.nix
-+++ b/pkgs/by-name/tr/tree-sitter/package.nix
-@@ -167,7 +167,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   postPatch =
-     lib.optionalString webUISupport ''
--      substituteInPlace cli/loader/src/lib.rs \
-+      substituteInPlace crates/xtask/src/build_wasm.rs \
-           --replace-fail 'let emcc_name = if cfg!(windows) { "emcc.bat" } else { "emcc" };' 'let emcc_name = "${lib.getExe' emscripten "emcc"}";'
-     ''
-     # when building on static platforms:
+Merged into master as 630753d91cf18e5f0383b0c60bc24eea7d417f56.
