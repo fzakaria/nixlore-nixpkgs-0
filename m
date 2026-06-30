@@ -1,36 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "neila-a" <neila-a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fotowall: init at 1.1.0
-Date: Tue, 30 Jun 2026 11:40:39 +0000
-Message-ID: <537014.c4842972864@nixpkgs.nixlore.dev>
-In-Reply-To: <537014@nixpkgs.nixlore.dev>
-References: <537014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] xmcl: init at 0.59.1
+Date: Tue, 30 Jun 2026 11:40:55 +0000
+Message-ID: <537020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537014#issuecomment-4842972864
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537020
+X-GitHub-Login: neila-a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Added package [XMCL](https://github.com/Voxelum/x-minecraft-launcher).  It's a Minecraft launcher which uses symbolic and hard links.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`8edbb88`](https://github.com/Defelo/nixpkgs-review-gha/commit/8edbb886bee84e2771f1a6de42bcc059e058fdcb))
+In theory, as XMCL is open-source (MIT), this package can be built from source code.  
+However, I encountered issues with jq when `fetchPnpmDeps`, so I still used the method of building from the already built binary.
 
-Command: `nixpkgs-review pr 537014`
-Commit: [`f7576c972f0fabc422386139d01041dd51fd40dc`](https://github.com/NixOS/nixpkgs/commit/f7576c972f0fabc422386139d01041dd51fd40dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7576c972f0fabc422386139d01041dd51fd40dc..pull/537014/head))
-Merge: [`f45d1603d349359b390b9ac90651744a41c2bf1b`](https://github.com/NixOS/nixpkgs/commit/f45d1603d349359b390b9ac90651744a41c2bf1b)
+Since this program is run by Electron, theoretically it should support aarch. But I don't have aarch hardware for testing. MacOS (darwin) is the same.  
+However, I believe that aarch's Linux should follow the same architecture, so this package is marked as usable with aarch; for MacOS, I can't even unpack dmg files, and I  think I should not work on something completely unexpected.
 
-Triggered by @Br1ght0ne (12615679)
-Logs: https://github.com/Br1ght0ne/nixpkgs-review-gha/actions/runs/28441200862/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- fotowall
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- fotowall
+GitHub: https://github.com/NixOS/nixpkgs/pull/537020
+base-commit: 68d270955128d6f97ebed5c7c437e2dbecf76c9b
