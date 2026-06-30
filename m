@@ -1,21 +1,33 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] pgrok: 1.5.0 -> 1.7.0, use pnpm 11
-Date: Tue, 30 Jun 2026 20:33:04 +0000
-Message-ID: <536615.r4603896450@nixpkgs.nixlore.dev>
-In-Reply-To: <536615@nixpkgs.nixlore.dev>
-References: <536615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rundeck: 5.20.1 -> 6.0.0
+Date: Tue, 30 Jun 2026 20:34:37 +0000
+Message-ID: <536997.r4603909276@nixpkgs.nixlore.dev>
+In-Reply-To: <536997@nixpkgs.nixlore.dev>
+References: <536997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536615#pullrequestreview-4603896450
-X-GitHub-Login: tbutter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536997#pullrequestreview-4603909276
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks good to me!
+Seems fine, major version but the only potential BC I see in the release notes is the change in the supported versions of Java runtime which is not really for nixpkgs/NixOS users.
 
-(original pnpm11 PR mentions "darwin failures will be fixed once https://github.com/NixOS/nixpkgs/issues/525627 gets closed.")
+## `nixpkgs-review` result
 
-Reviewed-by: tbutter <tbutter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536997`
+Commit: `85c93693f84a0d89d5913824c75e258fc7cca3fb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
