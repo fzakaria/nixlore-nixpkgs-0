@@ -1,91 +1,52 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gearcoleco: init at 1.6.6
-Date: Tue, 30 Jun 2026 07:23:17 +0000
-Message-ID: <536911.patch.9c4fd2079041@nixpkgs.nixlore.dev>
-In-Reply-To: <536911@nixpkgs.nixlore.dev>
-References: <536911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] music-assistant-desktop: 0.4.2 -> 0.4.4
+Date: Tue, 30 Jun 2026 07:23:25 +0000
+Message-ID: <536912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536911/commits/9c4fd20790418c85a5d7959af6cd1e3c88fbdf5f
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536912
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- maintainers/maintainer-list.nix               |  5 +++
- .../emulators/libretro/cores/gearcoleco.nix   | 34 +++++++++++++++++++
- .../emulators/libretro/default.nix            |  2 ++
- 3 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/emulators/libretro/cores/gearcoleco.nix
+Diff: https://github.com/music-assistant/desktop-app/compare/0.4.2...0.4.4
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cde90b19938c..73a7b0af2db6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14026,6 +14026,11 @@
-     githubId = 6544084;
-     name = "Kai Harries";
-   };
-+  kaistarkk = {
-+    github = "KaiStarkk";
-+    githubId = 1722064;
-+    name = "KaiStarkk";
-+  };
-   kalbasit = {
-     email = "wael.nasreddine@gmail.com";
-     matrix = "@kalbasit:matrix.org";
-diff --git a/pkgs/applications/emulators/libretro/cores/gearcoleco.nix b/pkgs/applications/emulators/libretro/cores/gearcoleco.nix
-new file mode 100644
-index 000000000000..2a9fe53024f4
---- /dev/null
-+++ b/pkgs/applications/emulators/libretro/cores/gearcoleco.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  mkLibretroCore,
-+}:
-+
-+mkLibretroCore {
-+  core = "gearcoleco";
-+  version = "1.6.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "drhelius";
-+    repo = "Gearcoleco";
-+    tag = "1.6.6";
-+    hash = "sha256-4zxHejYWlmVpeLxlTpbYSA34ICUBjiEXrH0WyWygdj8=";
-+  };
-+
-+  sourceRoot = "source/platforms/libretro";
-+  makefile = "Makefile";
-+
-+  extraNativeBuildInputs = [ gitMinimal ];
-+
-+  postPatch = ''
-+    chmod -R u+w ../..
-+  '';
-+
-+  meta = {
-+    description = "ColecoVision emulator core for libretro";
-+    homepage = "https://github.com/drhelius/Gearcoleco";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kaistarkk ];
-+  };
-+}
-diff --git a/pkgs/applications/emulators/libretro/default.nix b/pkgs/applications/emulators/libretro/default.nix
-index 9aea44a64ecf..a31d50dbff43 100644
---- a/pkgs/applications/emulators/libretro/default.nix
-+++ b/pkgs/applications/emulators/libretro/default.nix
-@@ -82,6 +82,8 @@ lib.makeScope newScope (self: {
- 
-   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
- 
-+  gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
-+
-   gpsp = self.callPackage ./cores/gpsp.nix { };
- 
-   gw = self.callPackage ./cores/gw.nix { };
+Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.4.3
+Changelog: https://github.com/music-assistant/desktop-app/releases/tag/0.4.4
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/536912
+base-commit: 2c51b55beb3ff7fa587cc94342f10ff80cd57c5b
