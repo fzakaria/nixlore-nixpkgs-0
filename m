@@ -1,50 +1,55 @@
 From: "nicknb" <nicknb@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tlp: fix makefile patch
-Date: Tue, 30 Jun 2026 15:29:54 +0000
-Message-ID: <537098.patch.45de554dee6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tlp: 1.9.1 -> 1.10.2
+Date: Tue, 30 Jun 2026 15:29:55 +0000
+Message-ID: <537098.patch.cab0078c256d@nixpkgs.nixlore.dev>
 In-Reply-To: <537098@nixpkgs.nixlore.dev>
 References: <537098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537098/commits/45de554dee6fd66881f95bdef12ee0d266fe75e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537098/commits/cab0078c256d1bf79d15881c157036d177573fc2
 X-GitHub-Login: fk29g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream removed the TLP_CONF variable in
-c2d04fb3c35d250a9c79bc5b50a7d0ce89157f4d.
+tlp-pd:
+Remove dbus-python from dependencies. See commit [0] b2b5f74a69.
 
-See https://github.com/linrunner/TLP/commit/c2d04fb3c35d250a9c79bc5b50a7d0ce89157f4d
+[0]: https://github.com/linrunner/TLP/commit/b2b5f74a69
 ---
- .../tlp/patches/0001-makefile-correctly-sed-paths.patch    | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/tl/tlp-pd/package.nix | 1 -
+ pkgs/tools/misc/tlp/default.nix    | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/tlp/patches/0001-makefile-correctly-sed-paths.patch b/pkgs/tools/misc/tlp/patches/0001-makefile-correctly-sed-paths.patch
-index 46ac58f4099a..959861da1d48 100644
---- a/pkgs/tools/misc/tlp/patches/0001-makefile-correctly-sed-paths.patch
-+++ b/pkgs/tools/misc/tlp/patches/0001-makefile-correctly-sed-paths.patch
-@@ -22,8 +22,8 @@ diff --git a/Makefile b/Makefile
- index 41eb38d..df3abb7 100644
- --- a/Makefile
- +++ b/Makefile
--@@ -57,17 +57,17 @@ _VAR     = $(DESTDIR)$(TLP_VAR)
-- 
-+@@ -70,16 +70,16 @@
-+
-  SED = sed \
-  	-e "s|@TLPVER@|$(TLPVER)|g" \
- -	-e "s|@TLP_SBIN@|$(TLP_SBIN)|g" \
-@@ -41,11 +41,10 @@ index 41eb38d..df3abb7 100644
- -	-e "s|@TLP_CONFDEF@|$(TLP_CONFDEF)|g" \
- -	-e "s|@TLP_CONFREN@|$(TLP_CONFREN)|g" \
- -	-e "s|@TLP_CONFDPR@|$(TLP_CONFDPR)|g" \
---	-e "s|@TLP_CONF@|$(TLP_CONF)|g" \
- +	-e "s|@TLP_CONFDEF@|$(_CONFDEF)|g" \
- +	-e "s|@TLP_CONFREN@|$(_CONFREN)|g" \
- +	-e "s|@TLP_CONFDPR@|$(_CONFDPR)|g" \
--+	-e "s|@TLP_CONF@|$(_CONF)|g" \
-+ 	-e "s|@TLP_SDSL@|$(TLP_SDSL)|g" \
-  	-e "s|@TLP_RUN@|$(TLP_RUN)|g"   \
-  	-e "s|@TLP_VAR@|$(TLP_VAR)|g"
-  
+diff --git a/pkgs/by-name/tl/tlp-pd/package.nix b/pkgs/by-name/tl/tlp-pd/package.nix
+index c24d878bd11d..70ce050802d8 100644
+--- a/pkgs/by-name/tl/tlp-pd/package.nix
++++ b/pkgs/by-name/tl/tlp-pd/package.nix
+@@ -18,7 +18,6 @@ python3Packages.buildPythonApplication {
+ 
+   dependencies = with python3Packages; [
+     pygobject3
+-    dbus-python
+   ];
+ 
+   makeFlags = [ "DESTDIR=${placeholder "out"}" ];
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index c85c5ba129f6..c66fa0e1de67 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -30,13 +30,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "tlp";
+-  version = "1.9.1";
++  version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linrunner";
+     repo = "TLP";
+     rev = version;
+-    hash = "sha256-23B+KV0VrvfSneKIFB9sm9iZZm8uZRk+r60W13++J4g=";
++    hash = "sha256-/xTg53eJ+AKrlG++nQGLsosaWzg1JrwGIGB2+h0MZDI=";
+   };
+ 
+   # XXX: See patch files for relevant explanations.
