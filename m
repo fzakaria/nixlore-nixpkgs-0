@@ -1,37 +1,36 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "KaiStarkk" <KaiStarkk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.9.6 -> 0.10.1
-Date: Tue, 30 Jun 2026 07:20:52 +0000
-Message-ID: <536796.c4840885382@nixpkgs.nixlore.dev>
-In-Reply-To: <536796@nixpkgs.nixlore.dev>
-References: <536796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] a7800: init at 5.2
+Date: Tue, 30 Jun 2026 07:22:53 +0000
+Message-ID: <536910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536796#issuecomment-4840885382
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536910
+X-GitHub-Login: KaiStarkk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adds A7800, a standalone Atari 7800 emulator forked from MAME's Atari 7800 driver.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+The package installs the emulator binary as `a7800`, installs the bundled support data under `$out/opt/a7800`, and runs `a7800 -help` during install checks.
 
-Command: `nixpkgs-review pr 536796`
-Commit: [`01c36952b2fb01091e5d645e4caff3753760427a`](https://github.com/NixOS/nixpkgs/commit/01c36952b2fb01091e5d645e4caff3753760427a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/01c36952b2fb01091e5d645e4caff3753760427a..pull/536796/head))
-Merge: [`dd221f5727ee38f1951fc69d977b2c23edc7c011`](https://github.com/NixOS/nixpkgs/commit/dd221f5727ee38f1951fc69d977b2c23edc7c011)
+Validation:
+- `nix build --no-link .#a7800`
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28427105563/attempts/1
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+  - `versionCheckHook` runs `a7800 -help` during the build.
+- [x] Checked the package against the relevant Nixpkgs contribution and packaging guidance.
+
+Disclosure: I used OpenAI Codex (GPT-5) to help prepare this PR.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- open-webui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- open-webui
+GitHub: https://github.com/NixOS/nixpkgs/pull/536910
+base-commit: ba9e3ed198e4a17334d1a16c000541e85b9115bd
