@@ -1,19 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghdl-llvm-jit: init at 6.0.0
-Date: Tue, 30 Jun 2026 10:49:51 +0000
-Message-ID: <536971.r4599630540@nixpkgs.nixlore.dev>
-In-Reply-To: <536971@nixpkgs.nixlore.dev>
-References: <536971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertop-macos: init at 1.3.3
+Date: Tue, 30 Jun 2026 10:52:02 +0000
+Message-ID: <536974.c4842601567@nixpkgs.nixlore.dev>
+In-Reply-To: <536974@nixpkgs.nixlore.dev>
+References: <536974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536971#pullrequestreview-4599630540
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536974#issuecomment-4842601567
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Derivations are the same as on master, everything builds as intended.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+Command: `nixpkgs-review pr 536974`
+Commit: `e8a3e73cf42c8f7f8406fe32b089a11c3ff215e0`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- powertop-macos
