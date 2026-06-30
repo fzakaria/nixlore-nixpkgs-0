@@ -1,75 +1,29 @@
-From: "Kieran Hannigan" <overyonderstudios@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gearcoleco: init at 1.6.6
-Date: Tue, 30 Jun 2026 22:55:31 +0000
-Message-ID: <537211.patch.1a3dce4b9e20@nixpkgs.nixlore.dev>
-In-Reply-To: <537211@nixpkgs.nixlore.dev>
-References: <537211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pillow-heif: 1.3.0 -> 1.4.0
+Date: Tue, 30 Jun 2026 22:56:16 +0000
+Message-ID: <537181.c4848574981@nixpkgs.nixlore.dev>
+In-Reply-To: <537181@nixpkgs.nixlore.dev>
+References: <537181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537211/commits/1a3dce4b9e200e83a3c014b60e04e4d8277d1b63
-X-GitHub-Login: KaiStarkk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537181#issuecomment-4848574981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- .../li/libretroPackages/cores/gearcoleco.nix  | 35 +++++++++++++++++++
- pkgs/by-name/li/libretroPackages/packages.nix |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
+@kuflierl wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
-new file mode 100644
-index 000000000000..9b96f85a77c7
---- /dev/null
-+++ b/pkgs/by-name/li/libretroPackages/cores/gearcoleco.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gitMinimal,
-+  mkLibretroCore,
-+}:
-+
-+mkLibretroCore {
-+  core = "gearcoleco";
-+  version = "1.6.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "drhelius";
-+    repo = "Gearcoleco";
-+    tag = "1.6.6";
-+    hash = "sha256-4zxHejYWlmVpeLxlTpbYSA34ICUBjiEXrH0WyWygdj8=";
-+  };
-+
-+  sourceRoot = "source/platforms/libretro";
-+  makefile = "Makefile";
-+
-+  extraNativeBuildInputs = [ gitMinimal ];
-+
-+  postPatch = ''
-+    # The libretro Makefile writes object files outside sourceRoot.
-+    chmod -R u+w ../../src ../shared/dependencies/miniz
-+  '';
-+
-+  meta = {
-+    description = "ColecoVision emulator core for libretro";
-+    homepage = "https://github.com/drhelius/Gearcoleco";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ kaistarkk ];
-+  };
-+}
-diff --git a/pkgs/by-name/li/libretroPackages/packages.nix b/pkgs/by-name/li/libretroPackages/packages.nix
-index cb762108f18c..f6ed79d7b5e9 100644
---- a/pkgs/by-name/li/libretroPackages/packages.nix
-+++ b/pkgs/by-name/li/libretroPackages/packages.nix
-@@ -82,6 +82,8 @@ lib.makeScope newScope (self: {
- 
-   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
- 
-+  gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
-+
-   gpsp = self.callPackage ./cores/gpsp.nix { };
- 
-   gw = self.callPackage ./cores/gw.nix { };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kuflierl is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
