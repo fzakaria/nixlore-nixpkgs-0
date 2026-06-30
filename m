@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "bohanubis" <bohanubis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcon: migrate to pcre2
-Date: Tue, 30 Jun 2026 10:28:11 +0000
-Message-ID: <533273.r4599492215@nixpkgs.nixlore.dev>
-In-Reply-To: <533273@nixpkgs.nixlore.dev>
-References: <533273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbfc-linux: 0.3.19 -> 0.5.2
+Date: Tue, 30 Jun 2026 10:50:16 +0000
+Message-ID: <533449.c4842588886@nixpkgs.nixlore.dev>
+In-Reply-To: <533449@nixpkgs.nixlore.dev>
+References: <533449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533273#pullrequestreview-4599492215
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533449#issuecomment-4842588886
+X-GitHub-Login: bohanubis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The package builds without pcre, and the output is identical. Therefore we should remove it as a dependency.
+@Celibistrial so idk if a week is acceptable or if I should wait another week before asking if this can be merged but yeah
+sorry if a week is not enough times between emails I guess
+anyway yeah
