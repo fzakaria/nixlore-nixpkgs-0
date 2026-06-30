@@ -1,17 +1,46 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 20:05:01 +0000
-Message-ID: <537167.r4603718242@nixpkgs.nixlore.dev>
-In-Reply-To: <537167@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.systems: add xtensa + esp
+Date: Tue, 30 Jun 2026 20:07:36 +0000
+Message-ID: <537158.rc3501536719@nixpkgs.nixlore.dev>
+In-Reply-To: <537158.rc3501416482@nixpkgs.nixlore.dev>
+References: <537158@nixpkgs.nixlore.dev> <537158.rc3501416482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#pullrequestreview-4603718242
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537158#discussion_r3501536719
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -856,8 +863,16 @@ rec {
+>            secondComponent = elemAt l 1;
+>            thirdComponent = elemAt l 2;
+>          in
+> +        # cpu-vendor-abi
+> +        if secondComponent == "esp" then
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+That won’t evaluate since `elf` matches `linuxComponents` in the `||` of the next branch
+
+```console
+$ nix-instantiate --eval --strict -E '(import ./lib).systems.parse.mkSystemFromString "xtensa-esp-elf"'
+
+error:
+       … in the condition of the assert statement
+         at nixpkgs/lib/systems/parse.nix:793:5:
+          792|     components:
+          793|     assert verify components;
+             |     ^
+          794|     components
+
+       … in the left operand of the AND (&&) operator
+         at nixpkgs/lib/systems/parse.nix:783:67:
+          782|       }:
+          783|       verifyCpu cpu && verifyVendor vendor && verifyKernel kernel && verifyAbi abi;
+             |                                                                   ^
+          784|   };
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Unknown kernel: esp
+```
