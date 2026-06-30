@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nexia: 2.12.0 -> 2.13.0
-Date: Tue, 30 Jun 2026 15:52:41 +0000
-Message-ID: <537109.patch.dd37af7c57d5@nixpkgs.nixlore.dev>
-In-Reply-To: <537109@nixpkgs.nixlore.dev>
-References: <537109@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] oniux: fix forced system deps
+Date: Tue, 30 Jun 2026 15:52:42 +0000
+Message-ID: <537108.patch.ca5b5d9d6fe7@nixpkgs.nixlore.dev>
+In-Reply-To: <537108@nixpkgs.nixlore.dev>
+References: <537108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537109/commits/dd37af7c57d5fc72c3b242c2ccbb4582369dbc46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/ca5b5d9d6fe765a3e77d0ccfcdd3a12e92914527
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nexia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/on/oniux/package.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
-index c5065c62e16b..1417f7a378ee 100644
---- a/pkgs/development/python-modules/nexia/default.nix
-+++ b/pkgs/development/python-modules/nexia/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/on/oniux/package.nix b/pkgs/by-name/on/oniux/package.nix
+index 6d1bc59fca73..77b895531b9f 100644
+--- a/pkgs/by-name/on/oniux/package.nix
++++ b/pkgs/by-name/on/oniux/package.nix
+@@ -2,7 +2,11 @@
+   lib,
+   rustPlatform,
+   fetchFromGitLab,
+-  perl,
++  pkg-config,
++  aws-lc,
++  openssl,
++  sqlite,
++  zstd,
+   nix-update-script,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,8 +23,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "nexia";
--  version = "2.12.0";
-+  version = "2.13.0";
-   pyproject = true;
+   cargoHash = "sha256-zNo7HI+p5grdTayXDehMwAeEq4aOPYGSPb06c4ib95s=";
  
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "nexia";
-     tag = finalAttrs.version;
--    hash = "sha256-d3mV7kzUoM6JvZ82FLNxapkRZDjFH7V/rf4qjIyf2is=";
-+    hash = "sha256-jkyosr829jyR/aSDL9L+8xYZwwja0/TRETYFFBbwiFg=";
-   };
+-  nativeBuildInputs = [
+-    perl
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    aws-lc
++    openssl
++    sqlite
++    zstd
+   ];
  
-   build-system = [ poetry-core ];
+   passthru.updateScript = nix-update-script { };
