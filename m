@@ -1,27 +1,15 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_t3code:_v0.0.27_=E2=86=92_v0.0.28?=
-Date: Tue, 30 Jun 2026 10:34:53 +0000
-Message-ID: <536993.c4842445991@nixpkgs.nixlore.dev>
-In-Reply-To: <536993@nixpkgs.nixlore.dev>
-References: <536993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.10.6 -> 0.10.7
+Date: Tue, 30 Jun 2026 10:38:07 +0000
+Message-ID: <536897.merged.1782815887@nixpkgs.nixlore.dev>
+In-Reply-To: <536897@nixpkgs.nixlore.dev>
+References: <536897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536993#issuecomment-4842445991
-X-GitHub-Login: jakob1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536897
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 536993`
-Commit: `84995b6b93f78f46bccebf99b03cbc300bcc2674`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- t3code
+Merged into master as 59e3624675266d3e60086bab4af13e5545047a5a.
