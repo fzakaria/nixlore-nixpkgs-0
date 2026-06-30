@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proj: enable strictDeps
-Date: Tue, 30 Jun 2026 20:50:43 +0000
-Message-ID: <537164.r4604004926@nixpkgs.nixlore.dev>
-In-Reply-To: <537164@nixpkgs.nixlore.dev>
-References: <537164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Tue, 30 Jun 2026 20:50:57 +0000
+Message-ID: <537167.c4847809044@nixpkgs.nixlore.dev>
+In-Reply-To: <537167@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537164#pullrequestreview-4604004926
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#issuecomment-4847809044
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the quick review, @thiagokokada!
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+> Considering how much headaches this is giving me I think we need some tests for make_tmpdir function. Ensure that it cover all cases.
+
+Happy to add tests, but it would help for you to share what test cases you have in mind. In my opinion, it would be sufficient to have a unit test that makes sure this function doesn't crash, and then a nixos integration test that makes sure we can actually deploy to a machine even when our tempdir is long.
