@@ -1,51 +1,68 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: fix per-arch exec error
-Date: Tue, 30 Jun 2026 12:08:23 +0000
-Message-ID: <537022.c4843221087@nixpkgs.nixlore.dev>
-In-Reply-To: <537022@nixpkgs.nixlore.dev>
-References: <537022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pyright: 1.1.410 -> 1.1.411
+Date: Tue, 30 Jun 2026 12:08:49 +0000
+Message-ID: <536991.c4843224879@nixpkgs.nixlore.dev>
+In-Reply-To: <536991@nixpkgs.nixlore.dev>
+References: <536991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537022#issuecomment-4843221087
-X-GitHub-Login: matdibu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536991#issuecomment-4843224879
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 537022`
-Commit: [`1671355b764dba703ef998db52dd6392df03342e`](https://github.com/NixOS/nixpkgs/commit/1671355b764dba703ef998db52dd6392df03342e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1671355b764dba703ef998db52dd6392df03342e..pull/537022/head))
-Merge: [`5dbc9e4132b41f20f5d61a97622ac1029e164793`](https://github.com/NixOS/nixpkgs/commit/5dbc9e4132b41f20f5d61a97622ac1029e164793)
-
-Logs: https://github.com/matdibu/nixpkgs-review-gha/actions/runs/28442593960/attempts/1
+Command: `nixpkgs-review pr 536991`
+Commit: `0536966bb4ce4085011ac3d96c8308dadef7cf59`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- kubernetes-helmPlugins.helm-unittest
+- nixpkgs-openjdk-updater
+
+  :white_check_mark: 14 packages built:
+
+- iocsearcher (python313Packages.iocsearcher)
+- pyright
+- python313Packages.docx2python
+- python313Packages.nexusrpc
+- python313Packages.temporalio
+- python313Packages.types-lxml
+- python313Packages.viser
+- python314Packages.docx2python
+- python314Packages.iocsearcher
+- python314Packages.nexusrpc
+- python314Packages.temporalio
+- python314Packages.types-lxml
+- python314Packages.viser
+- vscode-extensions.ms-python.vscode-pylance
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+nixpkgs-openjdk-updater
+<pre>    |
+144 |       prefetch_result = subprocess.run(  # noqa: S603
+145 | /         (
+146 | |             &quot;nix&quot;,
+147 | |             &quot;--extra-experimental-features&quot;,
+148 | |             &quot;nix-command&quot;,
+149 | |             &quot;store&quot;,
+150 | |             &quot;prefetch-file&quot;,
+151 | |             &quot;--json&quot;,
+152 | |             &quot;--unpack&quot;,
+153 | |             &quot;--name&quot;,
+154 | |             &quot;source&quot;,
+155 | |             repo.get_archive_link(&quot;tarball&quot;, latest_release_ref_name),
+156 | |         ),
+    | |_________^
+157 |           check=True,
+158 |           stdout=subprocess.PIPE,
+    |
 
-- kubernetes-helmPlugins.helm-unittest
-
----
-### `x86_64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helmPlugins.helm-unittest
-
----
-### `aarch64-darwin` (sandbox = false)
-
-  :white_check_mark: 1 package built:
-
-- kubernetes-helmPlugins.helm-unittest
+Found 1 error.</pre>
