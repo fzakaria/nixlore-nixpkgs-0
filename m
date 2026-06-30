@@ -1,29 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Tue, 30 Jun 2026 20:39:31 +0000
-Message-ID: <537167.rc3501705158@nixpkgs.nixlore.dev>
-In-Reply-To: <537167.rc3501659283@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev> <537167.rc3501659283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
+Date: Tue, 30 Jun 2026 20:39:46 +0000
+Message-ID: <537162.r4603938414@nixpkgs.nixlore.dev>
+In-Reply-To: <537162@nixpkgs.nixlore.dev>
+References: <537162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3501705158
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#pullrequestreview-4603938414
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -1,38 +1,85 @@
-> [...]
->          )
-> 
-> -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
-> +        tmpdir.cleanup()
-> +        tmpdir = short_tmpdir
-> 
-> -    return TemporaryDirectory(prefix="nixos-rebuild.")
-> +    assert len(tmpdir.name) <= MAX_TMPDIR_LENGTH, f"Temporary directory is too long: {tmpdir.name}, please specify a shorter one so Unix domain sockets can work."
+Approved.
 
-I think this is the kind of code that doesn't really make sense to `assert`, since the assertion here is worse than continuing.
+I don't see obvious issues here. Then again, i literally watched while this was written, and screamed at all obvious issues i could see immediately. However, I certainly want someone that knows more Lix things and has opinions to take a look.
 
-I actually really hate this code because it is very specific to OpenSSH implementation. I am not sure but it seems somewhat likely that this would work with other SSHs, it is just OpenSSH that seems problematic here.
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
