@@ -1,28 +1,40 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] claude-code: 2.1.195 -> 2.1.196
+Subject: [PATCH 0/6] openttd-nml: 0.8.1 -> 0.9.0, adopt, modernise, enable upstream tests
 Date: Tue, 30 Jun 2026 05:46:53 +0000
-Message-ID: <536899@nixpkgs.nixlore.dev>
+Message-ID: <536900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536899
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536900
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.196.
+# Updates to `openttd-nml`
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+### Version Bump from 0.8.1 -> 0.9.0
+- Changelog: https://github.com/OpenTTD/nml/releases/tag/0.9.0
+- Closes: https://github.com/NixOS/nixpkgs/pull/512467
 
-> [!NOTE]
-> Prepared with the assistance of Claude Code (Claude Opus 4.8). Version and hash bumps were produced by the standard `maintainers/scripts/update.nix` script; the change was built locally and validated across arches via `nixpkgs-review`, and reviewed by a human (@markus1189) before being marked ready.
+### Adopt
+- As this package is unmaintained, I have adopted it.
+
+### Update / Modernise
+- The `meta.homepage`  has been updated.
+- `meta.changelog` has been added.
+- Use `pyproject = true` instead of `format = "setuptools"`, updating the derivation accordingly.
+- Add `__structuredAttrs = true` and `strictDeps = true`. I have cross-compiled to `pkgsCross.aarch64-multiplatform` for verification that the dependencies are set correctly.
+- Remove `doInstallCheck = true` as it is enabled by default.
+
+### Enable Upstream Tests
+- The upstream repository includes a set of regression tests, these have been enabled.
 
 ## Things done
 
 - Built on platform:
   - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
@@ -50,5 +62,5 @@ https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/536899
+GitHub: https://github.com/NixOS/nixpkgs/pull/536900
 base-commit: c1253ef64122d121d276aaa87123f212cefec15e
