@@ -1,23 +1,19 @@
-From: "FatBoyXPC" <FatBoyXPC@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fosrl-pangolin: allow edition to be overridden
-Date: Tue, 30 Jun 2026 05:22:30 +0000
-Message-ID: <526560.rc3496360788@nixpkgs.nixlore.dev>
-In-Reply-To: <526560.rc3486917040@nixpkgs.nixlore.dev>
-References: <526560@nixpkgs.nixlore.dev> <526560.rc3486917040@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 05:35:56 +0000
+Message-ID: <526560.r4597569948@nixpkgs.nixlore.dev>
+In-Reply-To: <526560@nixpkgs.nixlore.dev>
+References: <526560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526560#discussion_r3496360788
-X-GitHub-Login: FatBoyXPC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526560#pullrequestreview-4597569948
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-> @@ -15,6 +16,12 @@ assert lib.assertOneOf "databaseType" databaseType [
->    "pg"
->  ];
->  
-> +assert lib.assertOneOf "edition" edition [
-> +  "enterprise"
+Approved.
 
-Ah, I see. That makes sense! Changes incoming :)
+All good.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
