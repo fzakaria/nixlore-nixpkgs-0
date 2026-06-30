@@ -1,80 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protozero: 1.8.1 -> 1.8.2
-Date: Tue, 30 Jun 2026 21:41:27 +0000
-Message-ID: <537161.c4848141673@nixpkgs.nixlore.dev>
-In-Reply-To: <537161@nixpkgs.nixlore.dev>
-References: <537161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
+Date: Tue, 30 Jun 2026 21:42:29 +0000
+Message-ID: <537057.rc3501998817@nixpkgs.nixlore.dev>
+In-Reply-To: <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
+References: <537057@nixpkgs.nixlore.dev> <537057.patch.cda468e67867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537161#issuecomment-4848141673
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#discussion_r3501998817
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+Crazy idea: since this PR causes a massive rebuild, let's also set `__structuredAttrs = true` here to amortize the number of rebuilds. I guess this has a tiny potential of breaking some things, but I think it should be negligible.
 
-Command: `nixpkgs-review pr 537161`
-Commit: [`801431c6deea492dd608d5b28522add2d13fe14f`](https://github.com/NixOS/nixpkgs/commit/801431c6deea492dd608d5b28522add2d13fe14f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/801431c6deea492dd608d5b28522add2d13fe14f..pull/537161/head))
-Merge: [`c2443f0e0e1c1689b0fd5eefa460de8265f957d8`](https://github.com/NixOS/nixpkgs/commit/c2443f0e0e1c1689b0fd5eefa460de8265f957d8)
+--- 
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/28475631767/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 10 packages built:
-
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- libosmium
-- mapnik
-- nominatim
-- osm2pgsql
-- osmium-tool
-- perlPackages.Tirex (perl5Packages.Tirex)
-- protozero
-- python313Packages.pyosmium
-- python314Packages.pyosmium
-
----
-### `aarch64-linux`
-:white_check_mark: 10 packages built:
-
-- apacheHttpdPackages.mod_tile (apacheHttpdPackages_2_4.mod_tile)
-- libosmium
-- mapnik
-- nominatim
-- osm2pgsql
-- osmium-tool
-- perlPackages.Tirex (perl5Packages.Tirex)
-- protozero
-- python313Packages.pyosmium
-- python314Packages.pyosmium
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 7 packages built:
-
-- libosmium
-- nominatim
-- osm2pgsql
-- osmium-tool
-- protozero
-- python313Packages.pyosmium
-- python314Packages.pyosmium
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 9 packages built:
-
-- libosmium
-- mapnik
-- nominatim
-- osm2pgsql
-- osmium-tool
-- perlPackages.Tirex (perl5Packages.Tirex)
-- protozero
-- python313Packages.pyosmium
-- python314Packages.pyosmium
+Less crazy idea: set `enableParallelBuilding = false;` here.
+Basically same thing as https://github.com/NixOS/nixpkgs/pull/172962/changes#diff-168a1b3fe1c05db77230fc7e1afb3c91ee596f11999743c5e4ef48993164877bR8-R11
