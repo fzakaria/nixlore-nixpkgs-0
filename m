@@ -1,57 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: 15.0.16 -> 15.0.17
-Date: Tue, 30 Jun 2026 19:00:47 +0000
-Message-ID: <537151.patch.6f723ac9f6cf@nixpkgs.nixlore.dev>
-In-Reply-To: <537151@nixpkgs.nixlore.dev>
-References: <537151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.granian: 2.7.5 -> 2.7.8
+Date: Tue, 30 Jun 2026 19:01:06 +0000
+Message-ID: <537140.c4847009605@nixpkgs.nixlore.dev>
+In-Reply-To: <537140@nixpkgs.nixlore.dev>
+References: <537140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537151/commits/6f723ac9f6cf26a0185b7baedcbe210eca03e9b4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537140#issuecomment-4847009605
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-15.0.17-build1/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
-tor changelog: https://gitlab.torproject.org/tpo/core/tor/-/raw/tor-0.4.9.11/ReleaseNotes
+## `nixpkgs-review` result
 
-this is an unscheduled release to update little t-tor from 0.4.9.9 to
-0.4.9.11.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Fixes: TROVE-2026-025, TROVE-2026-026
-(cherry picked from commit a39c33ca8b14467f636df8edb2e2ef7234b428d3)
+Command: `nixpkgs-review pr 537140 --extra-nixpkgs-config '{  }'`
+Commit: `dd41f01aecfd10aa49e26c7709fbcd577717eb89`
+
 ---
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 7797eb1bfc3e..94533b096c75 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.16";
-+  version = "15.0.17";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-EVQMUSBKVErtMoXzjxWd+ga6tptS7GsnJvdw0e2s5Qc=";
-+      hash = "sha256-WJFDd+DVj4oKHjv7py3yVrttrrCHFcHJbyvLNOwCjhs=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-c4sA3uKZZdPSdSmIOs536s5fHUw39+y/l4vS6H4cYrI=";
-+      hash = "sha256-pKmAKDWutSp7ptJ66PMiS59aV+pRs3Oz9pV64kRuebI=";
-     };
-   };
- 
+  :white_check_mark: 23 packages built:
+
+- glitchtip
+- granian (python313Packages.granian)
+- granian.dist (python313Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python313Packages.prowlpy
+- python313Packages.prowlpy.dist
+- python313Packages.pyreqwest
+- python313Packages.pyreqwest.dist
+- python313Packages.reflex
+- python313Packages.reflex.dist
+- python314Packages.granian
+- python314Packages.granian.dist
+- python314Packages.prowlpy
+- python314Packages.prowlpy.dist
+- python314Packages.pyreqwest
+- python314Packages.pyreqwest.dist
+- python314Packages.reflex
+- python314Packages.reflex.dist
+- tests.home-assistant-components.prowl
+- weblate
+- weblate.dist
+- weblate.static
