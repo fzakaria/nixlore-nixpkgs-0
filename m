@@ -1,15 +1,17 @@
-From: "drafolin" <drafolin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] teamspeak6-client: fix libstdc++.so.6 not being found
-Date: Tue, 30 Jun 2026 08:42:56 +0000
-Message-ID: <536953.c4841508120@nixpkgs.nixlore.dev>
-In-Reply-To: <536953@nixpkgs.nixlore.dev>
-References: <536953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isa-l: mark unbroken for aarch64-darwin and i686-linux
+Date: Tue, 30 Jun 2026 08:43:33 +0000
+Message-ID: <536654.r4598761016@nixpkgs.nixlore.dev>
+In-Reply-To: <536654@nixpkgs.nixlore.dev>
+References: <536654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536953#issuecomment-4841508120
-X-GitHub-Login: drafolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536654#pullrequestreview-4598761016
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
