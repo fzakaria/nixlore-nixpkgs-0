@@ -1,37 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Tue, 30 Jun 2026 22:22:59 +0000
-Message-ID: <535735.rc3502164132@nixpkgs.nixlore.dev>
-In-Reply-To: <535735.rc3499134124@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev> <535735.rc3499134124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.128.0 -> 3.129.0
+Date: Tue, 30 Jun 2026 22:23:54 +0000
+Message-ID: <535833.c4848401458@nixpkgs.nixlore.dev>
+In-Reply-To: <535833@nixpkgs.nixlore.dev>
+References: <535833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#discussion_r3502164132
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535833#issuecomment-4848401458
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/ldcache.patch b/pkgs/development/libraries/glibc/ldcache.patch
-> @@ -0,0 +1,208 @@
-> [...]
-> ++              && note->n_type == NT_NIXOS_LD_CACHE
-> ++              && memcmp (note + 1, ELF_NOTE_NIXOS, sizeof ELF_NOTE_NIXOS) == 0)
-> ++            {
-> ++              const char *desc = (const char *) note
-> ++                                 + ELF_NOTE_DESC_OFFSET (note->n_namesz, align);
-> ++              /* The descriptor must lie within the segment and end with two
-> ++                 NULs (the empty pair terminating the needed/path-list).  */
-> ++              if (note->n_descsz > 2
+@cbrxyz wants to merge this PR.
 
-> 2 also rejects a bare "\0\0" carrying no pairs
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cbrxyz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cbrxyz is a maintainer of all touched packages on the master branch.
 
-@domenkozar It now says
-
-```
-+                 NULs: the NUL terminating the final path-list string, and the
-+                 empty needed-string that terminates the (needed, path-list)
-+                 pair sequence.  This trailing pair
-```
-
-* What's an "_empty needed-string_ that terminates the pair sequence"? Please explain.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
