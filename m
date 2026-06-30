@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp-scanner: init at 2.0.1-unstable-2026-03-17
-Date: Tue, 30 Jun 2026 23:23:15 +0000
-Message-ID: <537179.c4848721982@nixpkgs.nixlore.dev>
-In-Reply-To: <537179@nixpkgs.nixlore.dev>
-References: <537179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] radicle-ci-broker: 0.28.1 -> 0.29.0
+Date: Tue, 30 Jun 2026 23:24:45 +0000
+Message-ID: <537209.merged.1782861885@nixpkgs.nixlore.dev>
+In-Reply-To: <537209@nixpkgs.nixlore.dev>
+References: <537209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537179#issuecomment-4848721982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537209
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537179`
-Commit: `6b5822b1d9f4cecf8c50d62578663deae836b524`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wp-scanner
+Merged into release-26.05 as 36f2e6c0b6b6de4e7269e8996cf2dbb9cb5a29ac.
