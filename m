@@ -1,52 +1,51 @@
-From: "goobertony" <tonygameing@proton.me>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add goobertony
-Date: Tue, 30 Jun 2026 03:26:45 +0000
-Message-ID: <536880.patch.7359c8558c56@nixpkgs.nixlore.dev>
-In-Reply-To: <536880@nixpkgs.nixlore.dev>
-References: <536880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crush: 0.80.0 -> 0.81.0
+Date: Tue, 30 Jun 2026 03:32:34 +0000
+Message-ID: <536858.c4839613739@nixpkgs.nixlore.dev>
+In-Reply-To: <536858@nixpkgs.nixlore.dev>
+References: <536858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536880/commits/7359c8558c562dcee3cd1cf72811b308650bb5ea
-X-GitHub-Login: goobertony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536858#issuecomment-4839613739
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meowfetch: nixfmt
+## `nixpkgs-review` result
 
-maintainers: add goobertony
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`04076f7`](https://github.com/Defelo/nixpkgs-review-gha/commit/04076f7df04b66831d730e9cb4f24e1664b6cb76))
+
+Command: `nixpkgs-review pr 536858`
+Commit: [`86c075b744aba9dec6e8ae230a41be94992b6952`](https://github.com/NixOS/nixpkgs/commit/86c075b744aba9dec6e8ae230a41be94992b6952) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86c075b744aba9dec6e8ae230a41be94992b6952..pull/536858/head))
+Merge: [`0100f8f89f5bf750caa51be899a6221a42e5a7fe`](https://github.com/NixOS/nixpkgs/commit/0100f8f89f5bf750caa51be899a6221a42e5a7fe)
+
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/28417463857
+
 ---
- maintainers/maintainer-list.nix       | 6 ++++++
- pkgs/by-name/me/meowfetch/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cde90b19938c..fabc8dfbef69 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10169,6 +10169,12 @@
-     githubId = 2041764;
-     name = "Andreas Wendleder";
-   };
-+  goobertony = {
-+    github = "goobertony";
-+    email = "tonygameing@proton.me";
-+    githubId = 133613491;
-+    name = "Tonii Bittersweet";
-+  };
-   goodrone = {
-     email = "goodrone@gmail.com";
-     github = "goodrone";
-diff --git a/pkgs/by-name/me/meowfetch/package.nix b/pkgs/by-name/me/meowfetch/package.nix
-index a147cbd3afbe..b09773b39da3 100644
---- a/pkgs/by-name/me/meowfetch/package.nix
-+++ b/pkgs/by-name/me/meowfetch/package.nix
-@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/faynopi/meowfetch";
-     changelog = "https://github.com/faynopi/meowfetch/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [goobertony ];
-+    maintainers = with lib.maintainers; [ goobertony ];
-     mainProgram = "meowfetch";
-   };
- })
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- crush
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- crush
