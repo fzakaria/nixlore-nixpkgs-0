@@ -1,46 +1,39 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] arti: fix forced system deps
+Subject: [PATCH 1/1] python3Packages.nexia: 2.12.0 -> 2.13.0
 Date: Tue, 30 Jun 2026 15:52:41 +0000
-Message-ID: <537108.patch.93b590222c03@nixpkgs.nixlore.dev>
-In-Reply-To: <537108@nixpkgs.nixlore.dev>
-References: <537108@nixpkgs.nixlore.dev>
+Message-ID: <537109.patch.dd37af7c57d5@nixpkgs.nixlore.dev>
+In-Reply-To: <537109@nixpkgs.nixlore.dev>
+References: <537109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108/commits/93b590222c0327b3d952e8e30905e2bd5fed3293
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537109/commits/dd37af7c57d5fc72c3b242c2ccbb4582369dbc46
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arti/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nexia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 8e69f3e6c3db..c4289797c91b 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   sqlite,
-   openssl,
-+  zstd,
-   versionCheckHook,
-   nix-update-script,
-   nixosTests,
-@@ -36,9 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildAndTestSubdir = "crates/arti";
-   cargoHash = "sha256-g+t5X1t0koUzqoHpY8+lncqRobdDuZggXtD3HRk9ryE=";
+diff --git a/pkgs/development/python-modules/nexia/default.nix b/pkgs/development/python-modules/nexia/default.nix
+index c5065c62e16b..1417f7a378ee 100644
+--- a/pkgs/development/python-modules/nexia/default.nix
++++ b/pkgs/development/python-modules/nexia/default.nix
+@@ -14,14 +14,14 @@
  
--  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config ];
+ buildPythonPackage (finalAttrs: {
+   pname = "nexia";
+-  version = "2.12.0";
++  version = "2.13.0";
+   pyproject = true;
  
--  buildInputs = [ sqlite ] ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
-+  buildInputs = [
-+    sqlite
-+    zstd
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "nexia";
+     tag = finalAttrs.version;
+-    hash = "sha256-d3mV7kzUoM6JvZ82FLNxapkRZDjFH7V/rf4qjIyf2is=";
++    hash = "sha256-jkyosr829jyR/aSDL9L+8xYZwwja0/TRETYFFBbwiFg=";
+   };
  
-   # `full` includes all stable and non-conflicting feature flags. the primary
-   # downsides are increased binary size and memory usage for building, but
+   build-system = [ poetry-core ];
