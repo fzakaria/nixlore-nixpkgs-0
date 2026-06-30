@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-core: 0.14.1 -> 0.26.1
-Date: Tue, 30 Jun 2026 09:58:35 +0000
-Message-ID: <536775.merged.1782813515@nixpkgs.nixlore.dev>
-In-Reply-To: <536775@nixpkgs.nixlore.dev>
-References: <536775@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_kulala-core_0.14.1_=E2=86=92_0.26.1?=
+Date: Tue, 30 Jun 2026 09:58:37 +0000
+Message-ID: <536743.closed.1782813517@nixpkgs.nixlore.dev>
+In-Reply-To: <536743@nixpkgs.nixlore.dev>
+References: <536743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536743
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97723572ab13e3fb248db9bbc178c06be7fb9375.
+Closed.
