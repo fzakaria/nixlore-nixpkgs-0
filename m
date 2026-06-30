@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] citrix-workspace: 26.04.0.73 -> 26.04.0.105
-Date: Tue, 30 Jun 2026 13:42:20 +0000
-Message-ID: <534861.c4844111316@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jun 2026 13:44:08 +0000
+Message-ID: <534861.c4844127552@nixpkgs.nixlore.dev>
 In-Reply-To: <534861@nixpkgs.nixlore.dev>
 References: <534861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534861#issuecomment-4844111316
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534861#issuecomment-4844127552
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
