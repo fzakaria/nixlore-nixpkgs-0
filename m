@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.23.0 -> 3.23.1
-Date: Tue, 30 Jun 2026 19:04:23 +0000
-Message-ID: <536375.r4603316481@nixpkgs.nixlore.dev>
-In-Reply-To: <536375@nixpkgs.nixlore.dev>
-References: <536375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sampo: 0.18.0 -> 0.18.1
+Date: Tue, 30 Jun 2026 19:08:05 +0000
+Message-ID: <536216.merged.1782846485@nixpkgs.nixlore.dev>
+In-Reply-To: <536216@nixpkgs.nixlore.dev>
+References: <536216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536375#pullrequestreview-4603316481
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536216
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2567518a3a39115f2123c03e500484a4bf523c9e.
