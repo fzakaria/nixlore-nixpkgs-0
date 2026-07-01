@@ -1,15 +1,15 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-cloud: 0.193.0 -> 1.15.0
-Date: Wed, 01 Jul 2026 10:13:37 +0000
-Message-ID: <537342.r4607917931@nixpkgs.nixlore.dev>
-In-Reply-To: <537342@nixpkgs.nixlore.dev>
-References: <537342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: 2.9.5 -> 2.9.6
+Date: Wed, 01 Jul 2026 10:13:57 +0000
+Message-ID: <537266.r4607919945@nixpkgs.nixlore.dev>
+In-Reply-To: <537266@nixpkgs.nixlore.dev>
+References: <537266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537342#pullrequestreview-4607917931
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537266#pullrequestreview-4607919945
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that's valid
+Works. Though I did not test the new feature.
