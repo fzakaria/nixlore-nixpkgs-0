@@ -1,41 +1,19 @@
-From: "yaya" <github@uwu.is>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] .github/labeler-no-sync: Remove `backport release-25.11`
-Date: Wed, 01 Jul 2026 11:37:52 +0000
-Message-ID: <537382.patch.fd782901e5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <537382@nixpkgs.nixlore.dev>
-References: <537382@nixpkgs.nixlore.dev>
+Subject: Re: redis: flaky tests?
+Date: Wed, 01 Jul 2026 11:38:03 +0000
+Message-ID: <537321.c4854081016@nixpkgs.nixlore.dev>
+In-Reply-To: <537321@nixpkgs.nixlore.dev>
+References: <537321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382/commits/fd782901e5c4c00431c8cb423c411784fcebea77
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537321#issuecomment-4854081016
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 25.11 is end-of-life.
----
- .github/labeler-no-sync.yml | 11 -----------
- 1 file changed, 11 deletions(-)
+Attaching logs for three subsequent runs (all failed)
 
-diff --git a/.github/labeler-no-sync.yml b/.github/labeler-no-sync.yml
-index 77d09a0ef8c0..88a2b267484a 100644
---- a/.github/labeler-no-sync.yml
-+++ b/.github/labeler-no-sync.yml
-@@ -22,17 +22,6 @@
-               - doc/**/*
-               - nixos/doc/**/*
- 
--"backport release-25.11":
--  - all:
--      - changed-files:
--          - any-glob-to-any-file:
--              - .github/actions/**/*
--              - .github/workflows/*
--              - .github/labeler*.yml
--              - ci/**/*.*
--              - maintainers/github-teams.json
--      - base-branch: ['master']
--
- "backport release-26.05":
-   - all:
-       - changed-files:
+[redis3.log](https://github.com/user-attachments/files/29549567/redis3.log)
+[redis2.log](https://github.com/user-attachments/files/29549569/redis2.log)
+[redis.log](https://github.com/user-attachments/files/29549568/redis.log)
