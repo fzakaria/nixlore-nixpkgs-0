@@ -1,48 +1,49 @@
-From: "Joseph LaFreniere" <git@lafreniere.xyz>
+From: "nielmin" <nielmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tsgolint: 0.23.0 -> 0.24.0
-Date: Wed, 01 Jul 2026 22:53:41 +0000
-Message-ID: <537613.patch.e353dfc02353@nixpkgs.nixlore.dev>
-In-Reply-To: <537613@nixpkgs.nixlore.dev>
-References: <537613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gopodder: init at 1.2.1
+Date: Wed, 01 Jul 2026 22:54:06 +0000
+Message-ID: <537614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537613/commits/e353dfc0235322ab71e40859e81eb7a8d2beaa9b
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537614
+X-GitHub-Login: nielmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/oxc-project/tsgolint/releases/tag/v0.24.0
----
- pkgs/by-name/ts/tsgolint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/cbrgm/gopodder
 
-diff --git a/pkgs/by-name/ts/tsgolint/package.nix b/pkgs/by-name/ts/tsgolint/package.nix
-index 4b7f4f25a6b8..b3746c94595e 100644
---- a/pkgs/by-name/ts/tsgolint/package.nix
-+++ b/pkgs/by-name/ts/tsgolint/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGo126Module (finalAttrs: {
-   pname = "tsgolint";
--  version = "0.23.0";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "oxc-project";
-     repo = "tsgolint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lwOjdc+q7u1zVHynYpnyUXMDQxlfSxey/Jnry02VWYM=";
-+    hash = "sha256-6HTVsCz4lh/SM8nlaFT3U+TEOoEajqPr+60fn9PV4+w=";
-     fetchSubmodules = true;
-   };
- 
-@@ -41,7 +41,7 @@ buildGo126Module (finalAttrs: {
-     '';
- 
-   proxyVendor = true;
--  vendorHash = "sha256-k16zfFZNCGMg9n8btdWAy11wzg7CVntKgsSPujIJRtE=";
-+  vendorHash = "sha256-FVngoARi1ci/h5nE3CVwxkS6XuMvzpZH5j2Nl7suhFg=";
- 
-   subPackages = [ "cmd/tsgolint" ];
- 
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537614
+base-commit: ea3c357a82610d3fba62421c70002f42a0e6c9a9
