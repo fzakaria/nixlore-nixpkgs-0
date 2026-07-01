@@ -1,16 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: roslyn-ls: include razor extensions
-Date: Thu, 18 Jun 2026 18:40:38 +0000
-Message-ID: <472357.c4745077918@nixpkgs.nixlore.dev>
-In-Reply-To: <472357@nixpkgs.nixlore.dev>
-References: <472357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] rpPPPoE: update src
+Date: Wed, 01 Jul 2026 11:29:24 +0000
+Message-ID: <472115.closed.1782905364@nixpkgs.nixlore.dev>
+In-Reply-To: <472115@nixpkgs.nixlore.dev>
+References: <472115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/472357#issuecomment-4745077918
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472115
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm having the same issue in x86_64-linux.
-for now I've switched to ms-dotnettools.csharp version 2.143.56 since that has the new roslyn version
+Closed without merging.
