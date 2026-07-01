@@ -1,51 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pycfmodel: migrate to finalAttrs
-Date: Wed, 01 Jul 2026 22:10:14 +0000
-Message-ID: <537601.patch.3803eeb718e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cfripper: 1.20.1 -> 1.21.0
+Date: Wed, 01 Jul 2026 22:10:15 +0000
+Message-ID: <537601.patch.e4bb7470aa36@nixpkgs.nixlore.dev>
 In-Reply-To: <537601@nixpkgs.nixlore.dev>
 References: <537601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537601/commits/3803eeb718e0b1cf2a0b804002d376d4fa13c84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537601/commits/e4bb7470aa36247a240428e6f56246067aeb9dbb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/Skyscanner/cfripper/releases/tag/v1.21.0
 ---
- pkgs/development/python-modules/pycfmodel/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/cf/cfripper/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
-index 4b6d7d5559b7..4bd9057b9d9b 100644
---- a/pkgs/development/python-modules/pycfmodel/default.nix
-+++ b/pkgs/development/python-modules/pycfmodel/default.nix
-@@ -9,7 +9,7 @@
-   setuptools-scm,
- }:
+diff --git a/pkgs/by-name/cf/cfripper/package.nix b/pkgs/by-name/cf/cfripper/package.nix
+index b5e915bb043f..93e0ce49fcf0 100644
+--- a/pkgs/by-name/cf/cfripper/package.nix
++++ b/pkgs/by-name/cf/cfripper/package.nix
+@@ -6,14 +6,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pycfmodel";
-   version = "2.1.1";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "cfripper";
+-  version = "1.20.1";
++  version = "1.21.0";
    pyproject = true;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "Skyscanner";
-     repo = "pycfmodel";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-fI6CeBJc1ry0vbXCxq7sfGiNDIrb3TiyimNacoOg8Lw=";
+     repo = "cfripper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HE9n28q1HX1HRSiXyEuUrAJGp4d5i1e0lROcsqpsobA=";
++    hash = "sha256-psuUG8Kk+pl9Qv9vpH7yCn2X6leciftgFN1Ft+zEgtg=";
    };
  
-@@ -57,8 +57,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Model for Cloud Formation scripts";
-     homepage = "https://github.com/Skyscanner/pycfmodel";
--    changelog = "https://github.com/Skyscanner/pycfmodel/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Skyscanner/pycfmodel/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   pythonRelaxDeps = [
