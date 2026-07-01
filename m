@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.61 -> 1.0.73
-Date: Wed, 01 Jul 2026 07:21:17 +0000
-Message-ID: <534884.c4851425440@nixpkgs.nixlore.dev>
-In-Reply-To: <534884@nixpkgs.nixlore.dev>
-References: <534884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chunkfs: drop
+Date: Wed, 01 Jul 2026 08:59:29 +0000
+Message-ID: <534934.c4852412430@nixpkgs.nixlore.dev>
+In-Reply-To: <534934@nixpkgs.nixlore.dev>
+References: <534934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534884#issuecomment-4851425440
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534934#issuecomment-4852412430
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3141
+No, we are working on it.
