@@ -1,12 +1,12 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] Add clang64 toolchain to pkgsCross
+Subject: Re: [PATCH 0/1] [Backport release-25.11] nixVersions.nix_2_33: init
 Date: Wed, 01 Jul 2026 11:29:02 +0000
-Message-ID: <480388.closed.1782905342@nixpkgs.nixlore.dev>
-In-Reply-To: <480388@nixpkgs.nixlore.dev>
-References: <480388@nixpkgs.nixlore.dev>
+Message-ID: <480542.closed.1782905342@nixpkgs.nixlore.dev>
+In-Reply-To: <480542@nixpkgs.nixlore.dev>
+References: <480542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480542
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
