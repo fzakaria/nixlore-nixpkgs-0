@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.granian: 2.7.5 -> 2.7.8
-Date: Wed, 01 Jul 2026 22:46:04 +0000
-Message-ID: <537140.merged.1782945964@nixpkgs.nixlore.dev>
-In-Reply-To: <537140@nixpkgs.nixlore.dev>
-References: <537140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-140-unwrapped: 140.12.0esr -> 140.12.1esr
+Date: Wed, 01 Jul 2026 22:51:22 +0000
+Message-ID: <537456.c4860657523@nixpkgs.nixlore.dev>
+In-Reply-To: <537456@nixpkgs.nixlore.dev>
+References: <537456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537456#issuecomment-4860657523
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c49d4a1373df2965d1b624e8d10bbcd996e9638.
+Checked the app starts with no issues on Darwin with a fresh profile.
