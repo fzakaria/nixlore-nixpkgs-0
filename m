@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202606301 -> 0.1.202607011
-Date: Wed, 01 Jul 2026 07:59:20 +0000
-Message-ID: <537307.c4851814207@nixpkgs.nixlore.dev>
-In-Reply-To: <537307@nixpkgs.nixlore.dev>
-References: <537307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Wed, 01 Jul 2026 07:59:44 +0000
+Message-ID: <537139.r4606905224@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537307#issuecomment-4851814207
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#pullrequestreview-4606905224
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537307`
-Commit: `24f5ec9a8333432333f235f2b125c26cb850d375`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- prowler
-- python313Packages.iamdata
-- python313Packages.py-iam-expand
-- python314Packages.iamdata
-- python314Packages.py-iam-expand
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
