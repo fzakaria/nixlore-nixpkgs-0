@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyhomee: 1.4.0 -> 1.4.1
-Date: Wed, 01 Jul 2026 19:06:42 +0000
-Message-ID: <537539.patch.31876af59c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <537539@nixpkgs.nixlore.dev>
-References: <537539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.plasma-bigscreen: missing cec dep
+Date: Wed, 01 Jul 2026 19:07:42 +0000
+Message-ID: <537528.merged.1782932862@nixpkgs.nixlore.dev>
+In-Reply-To: <537528@nixpkgs.nixlore.dev>
+References: <537528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537539/commits/31876af59c9cc71384dcd74571e047de96094171
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537528
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyhomee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyhomee/default.nix b/pkgs/development/python-modules/pyhomee/default.nix
-index e2f91641c678..89393645b849 100644
---- a/pkgs/development/python-modules/pyhomee/default.nix
-+++ b/pkgs/development/python-modules/pyhomee/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyhomee";
--  version = "1.4.0";
-+  version = "1.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Taraman17";
-     repo = "pyHomee";
-     tag = "v${version}";
--    hash = "sha256-kFsg1abnH9aL5dwSNwQ1WHPdZ6EApc48j8si92kR8ts=";
-+    hash = "sha256-SH31V/9Z1fw63K7SLQeBQcpQ0DnDVOrngggBNsG5Kk4=";
-   };
- 
-   build-system = [ setuptools ];
+Merged into master as eac54ffc44085309d59c43179b5583937122b13c.
