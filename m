@@ -1,49 +1,39 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icinga2: 2.16.2 -> 2.16.3
-Date: Wed, 01 Jul 2026 10:07:10 +0000
-Message-ID: <537346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icinga2: 2.16.2 -> 2.16.3
+Date: Wed, 01 Jul 2026 10:07:11 +0000
+Message-ID: <537346.patch.42f6c68c40f5@nixpkgs.nixlore.dev>
+In-Reply-To: <537346@nixpkgs.nixlore.dev>
+References: <537346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537346/commits/42f6c68c40f54ec06d208f9344c5e29c6efcab18
 X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Icinga/icinga2/releases/tag/v2.16.3
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537346
-base-commit: c5871d2171158d150e869eed7358ec22f740d48f
+ pkgs/by-name/ic/icinga2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ic/icinga2/package.nix b/pkgs/by-name/ic/icinga2/package.nix
+index c0230cffa753..0f75802365bd 100644
+--- a/pkgs/by-name/ic/icinga2/package.nix
++++ b/pkgs/by-name/ic/icinga2/package.nix
+@@ -33,13 +33,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "icinga2${nameSuffix}";
+-  version = "2.16.2";
++  version = "2.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "icinga";
+     repo = "icinga2";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+9NveqbvOsw9ipoWCk5HA0ykVZS8WxBTuOzdoSb8HH8=";
++    hash = "sha256-0gKNHtSc6uaabDHujlUKrcZfx6wz0vDp7Z4YMSem4iY=";
+   };
+ 
+   patches = [
