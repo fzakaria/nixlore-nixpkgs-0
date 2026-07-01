@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2026-05-28 -> 0.12-unstable-2026-06-29
-Date: Wed, 01 Jul 2026 05:06:23 +0000
-Message-ID: <537060.r4605898302@nixpkgs.nixlore.dev>
-In-Reply-To: <537060@nixpkgs.nixlore.dev>
-References: <537060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remnote: 1.26.11 -> 1.26.20
+Date: Wed, 01 Jul 2026 05:07:56 +0000
+Message-ID: <537180.c4850434996@nixpkgs.nixlore.dev>
+In-Reply-To: <537180@nixpkgs.nixlore.dev>
+References: <537180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537060#pullrequestreview-4605898302
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537180#issuecomment-4850434996
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537180`
+Commit: `d7a2ca0226934ea5c1a33a118c47ad7a1546027e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- remnote
