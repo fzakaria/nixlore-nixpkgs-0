@@ -1,49 +1,36 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
-Date: Wed, 01 Jul 2026 11:37:50 +0000
-Message-ID: <537382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .github/workflows: Remove 25.11 workflows
+Date: Wed, 01 Jul 2026 11:37:51 +0000
+Message-ID: <537382.patch.976c1f007e45@nixpkgs.nixlore.dev>
+In-Reply-To: <537382@nixpkgs.nixlore.dev>
+References: <537382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382/commits/976c1f007e4589f4850994a00d04a0f706a1d416
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 NixOS 25.11 is end-of-life.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537382
-base-commit: b690c8b0e6b012693fa139535222af91421cb8d1
+ .github/workflows/periodic-merge-24h.yml | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 3aac3ccf8b73..d14c482df755 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -31,12 +31,6 @@ jobs:
+       max-parallel: 1
+       matrix:
+         pairs:
+-          - from: release-25.11
+-            into: staging-next-25.11
+-          - from: staging-next-25.11
+-            into: staging-25.11
+-          - from: release-25.11
+-            into: staging-nixos-25.11
+           - from: release-26.05
+             into: staging-next-26.05
+           - from: staging-next-26.05
