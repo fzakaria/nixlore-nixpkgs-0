@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] holo-cli: 0.5.0-unstable-2025-09-22 -> 0-unstable-2026-04-28
-Date: Wed, 17 Jun 2026 11:55:58 +0000
-Message-ID: <473191.closed.1781697358@nixpkgs.nixlore.dev>
-In-Reply-To: <473191@nixpkgs.nixlore.dev>
-References: <473191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] pyrseas: fix rev
+Date: Wed, 01 Jul 2026 11:28:49 +0000
+Message-ID: <473134.closed.1782905329@nixpkgs.nixlore.dev>
+In-Reply-To: <473134@nixpkgs.nixlore.dev>
+References: <473134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473191
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/473134
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
