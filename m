@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
-Date: Wed, 01 Jul 2026 11:57:39 +0000
-Message-ID: <537382.r4608674565@nixpkgs.nixlore.dev>
-In-Reply-To: <537382@nixpkgs.nixlore.dev>
-References: <537382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: update via Varlink instead of parsing bootctl status
+Date: Wed, 01 Jul 2026 11:57:41 +0000
+Message-ID: <537350.c4854377566@nixpkgs.nixlore.dev>
+In-Reply-To: <537350@nixpkgs.nixlore.dev>
+References: <537350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#pullrequestreview-4608674565
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537350#issuecomment-4854377566
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zowoq <zowoq@users.noreply.github.com>
+Can we do the same varlink thing for the `bootctl install` path as well? Would be great to just get rid of the old way of using `bootctl` altogether. Other than that, this LGTM.
