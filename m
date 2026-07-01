@@ -1,44 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rufin: 0.7.8 -> 0.7.13
-Date: Wed, 01 Jul 2026 22:58:52 +0000
-Message-ID: <537616.patch.72498fc3754a@nixpkgs.nixlore.dev>
-In-Reply-To: <537616@nixpkgs.nixlore.dev>
-References: <537616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixpkgs-review: 3.8.0 -> 3.9.0
+Date: Wed, 01 Jul 2026 23:02:22 +0000
+Message-ID: <537610.c4860712711@nixpkgs.nixlore.dev>
+In-Reply-To: <537610@nixpkgs.nixlore.dev>
+References: <537610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537616/commits/72498fc3754ac5447d5151b73a9f441b05ba97ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537610#issuecomment-4860712711
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rufin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
-index 17fdd59bffc6..32e470326425 100644
---- a/pkgs/by-name/ru/rufin/package.nix
-+++ b/pkgs/by-name/ru/rufin/package.nix
-@@ -14,7 +14,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rufin";
--  version = "0.7.8";
-+  version = "0.7.13";
- 
-   __structuredAttrs = true;
- 
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "screwys";
-     repo = "Rufin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TgPjv3s0ERLSnncbtzyr+K1cVscr0PbPxFuDuiPwuV4=";
-+    hash = "sha256-gY/Y+9D/9VlVrmYH+Cf7uP787yxhTyb0RyFRhiTjynM=";
-   };
- 
--  cargoHash = "sha256-hddBiTzJBSk37/Lq7GQ+kTOx6ikLh641B0ISWN2Z2qI=";
-+  cargoHash = "sha256-DQRURA9IvUZC9gTvKIsAmO8uq8DwGGYTySDI7cGSxMU=";
- 
-   strictDeps = true;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537610`
+Commit: `82fa6137cf0bbf86bb5e09ab6835f22a2086ed1f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nixpkgs-review
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.latest.nix-update (lixPackageSets.lix_2_95.nix-update)
+- lixPackageSets.latest.nixpkgs-review (lixPackageSets.lix_2_95.nixpkgs-review)
+- lixPackageSets.latest.nixpkgs-reviewFull (lixPackageSets.lix_2_95.nixpkgs-reviewFull)
+- lixPackageSets.stable.nix-update (lixPackageSets.lix_2_94.nix-update)
+- lixPackageSets.stable.nixpkgs-review (lixPackageSets.lix_2_94.nixpkgs-review)
+- lixPackageSets.stable.nixpkgs-reviewFull (lixPackageSets.lix_2_94.nixpkgs-reviewFull)
+- nix-update
+- nixpkgs-review
+- nixpkgs-reviewFull
