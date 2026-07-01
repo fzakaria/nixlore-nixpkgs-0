@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] skypilot: fix for incompat. w/ defaults handling in click >= 8.2; wrap websocket_proxy.py with wrapPythonProgramsIn
-Date: Wed, 01 Jul 2026 20:08:53 +0000
-Message-ID: <537544.c4859650984@nixpkgs.nixlore.dev>
-In-Reply-To: <537544@nixpkgs.nixlore.dev>
-References: <537544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/fixed-point-arguments: restructure chapter to make it more approachable
+Date: Wed, 01 Jul 2026 20:10:08 +0000
+Message-ID: <537509.rc3508767365@nixpkgs.nixlore.dev>
+In-Reply-To: <537509.rc3508706931@nixpkgs.nixlore.dev>
+References: <537509@nixpkgs.nixlore.dev> <537509.rc3508706931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537544#issuecomment-4859650984
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537509#discussion_r3508767365
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@daspk04 wants to merge this PR.
+> diff --git a/doc/build-helpers/fixed-point-arguments.chapter.md b/doc/build-helpers/fixed-point-arguments.chapter.md
+> @@ -1,46 +1,41 @@
+>  # Fixed-point arguments of build helpers {#chap-build-helpers-finalAttrs}
+>  
+> -As mentioned in the beginning of this part, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of this function, typically named `finalAttrs`, is expected to be the final state of the attribute set.  A build helper like this is said to accept **fixed-point arguments**.
+> +`stdenv.mkDerivation` accepts a fixed-point function instead of a plain attribute set:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: daspk04 is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Also may be worth linking "fixed-point function" to `lib.fix` docs. Fixed points are one of the most magical concepts in Nixpkgs, and the earlier new readers find that piece, which IMO does a very good job at demystifying it, the better.
