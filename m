@@ -1,50 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pretix: 2026.5.3 -> 2026.6.0
-Date: Wed, 01 Jul 2026 23:05:30 +0000
-Message-ID: <537617.patch.5ade122efad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pretix.plugins.fontpack-free: init at 1.11.1
+Date: Wed, 01 Jul 2026 23:05:31 +0000
+Message-ID: <537617.patch.be7ff5320456@nixpkgs.nixlore.dev>
 In-Reply-To: <537617@nixpkgs.nixlore.dev>
 References: <537617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537617/commits/5ade122efad02e6efc1af449f2bfbe54650a1b62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537617/commits/be7ff532045690baa3514aa2779ce05750ed7113
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20260701-release-2026-6-0/
-https://github.com/pretix/pretix/compare/v2026.5.3...v2026.6.0
 ---
- pkgs/by-name/pr/pretix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../pretix/plugins/fontpack-free/package.nix  | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/fontpack-free/package.nix
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 4ca8a8995841..22f3855b68e9 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -54,14 +54,14 @@ let
- in
- pythonPackages.buildPythonApplication (finalAttrs: {
-   pname = "pretix";
--  version = "2026.5.3";
-+  version = "2026.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretix";
-     repo = "pretix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-R77jPwcRgu5+NBR9H0tD14QfbUtoHme6z9maYzDVmPg=";
-+    hash = "sha256-yKJGJziMpOB8ttz0n4USay03wJTId77bYT7id4OgoIE=";
-   };
- 
-   patches = [
-@@ -87,7 +87,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-Gkcz/QJCNuvhIdZnP/mPx5GD0EOJzxoP1dGI43pyOro=";
-+    hash = "sha256-DJCvNcgDIY71Q9qg4Ng7SAM9i9wHhHOdJonpt5t/Xx8=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/by-name/pr/pretix/plugins/fontpack-free/package.nix b/pkgs/by-name/pr/pretix/plugins/fontpack-free/package.nix
+new file mode 100644
+index 000000000000..2c4b91cc706f
+--- /dev/null
++++ b/pkgs/by-name/pr/pretix/plugins/fontpack-free/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pretix-plugin-build,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "pretix-fontpack-free";
++  version = "1.11.1";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "pretix";
++    repo = "pretix-fontpack-free";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eeU8awLf/PSsLuAOobZhXVyQ3KM7jOEIz1ZLt4eDxzQ=";
++  };
++
++  build-system = [
++    pretix-plugin-build
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "pretix_fontpackfree"
++  ];
++
++  meta = {
++    description = "Set of free fonts for pretix";
++    homepage = "https://github.com/pretix/pretix-fontpack-free";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++})
