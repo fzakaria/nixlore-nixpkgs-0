@@ -1,17 +1,28 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anydesk: version 8.0.2 fails to install, and not listed in downloads on the provider website
-Date: Wed, 01 Jul 2026 09:16:01 +0000
-Message-ID: <537193.c4852579664@nixpkgs.nixlore.dev>
-In-Reply-To: <537193@nixpkgs.nixlore.dev>
-References: <537193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
+Date: Wed, 01 Jul 2026 09:16:03 +0000
+Message-ID: <537279.rc3504669121@nixpkgs.nixlore.dev>
+In-Reply-To: <537279.patch.143f125da8f3@nixpkgs.nixlore.dev>
+References: <537279@nixpkgs.nixlore.dev> <537279.patch.143f125da8f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537193#issuecomment-4852579664
-X-GitHub-Login: FraioVeio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#discussion_r3504669121
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! This should already be fixed by #518524 , which was merged into master. There's an open backport for release-26.05 here: #535865
+> diff --git a/doc/functions/newer-builtins.section.md b/doc/functions/newer-builtins.section.md
+> @@ -0,0 +1,39 @@
+> +# Using Newer Builtins {#sec-newer-builtins}
+> +
+> +Newer versions of Nix sometimes create new builtin functions, which can add new functionality or be more efficient versions of existing functions in `lib`.
+> +However, these new builtins can only be used in limited ways until they have been supported for a significant period of time by all popular implementations of Nix.
 
-Once that's merged this should be resolved.
+Timeline could be more concrete, cut filler words.
+
+```suggestion
+These new builtins can only be used in limited ways until they have been supported by all popular implementations of Nix.
+```
+
+Add links to what *popular implementations* refers to.
