@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "niklasthorild" <niklasthorild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xaos: various
-Date: Wed, 01 Jul 2026 10:31:27 +0000
-Message-ID: <537271.merged.1782901887@nixpkgs.nixlore.dev>
-In-Reply-To: <537271@nixpkgs.nixlore.dev>
-References: <537271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qidi-studio: 2.06.00.51 -> 2.07.01.57
+Date: Wed, 01 Jul 2026 10:37:56 +0000
+Message-ID: <537344.r4608078355@nixpkgs.nixlore.dev>
+In-Reply-To: <537344@nixpkgs.nixlore.dev>
+References: <537344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537271
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537344#pullrequestreview-4608078355
+X-GitHub-Login: niklasthorild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df0924052ecc0d0ea0757ac9641d5c3c049eaf42.
+Approved.
+
+LGTM
+
+Reviewed-by: niklasthorild <niklasthorild@users.noreply.github.com>
