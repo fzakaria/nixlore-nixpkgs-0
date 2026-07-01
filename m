@@ -1,15 +1,17 @@
-From: "brainwave0" <brainwave0@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot install Steam and GDM without compiling pandas
-Date: Wed, 01 Jul 2026 20:07:54 +0000
-Message-ID: <536791.closed.1782936474@nixpkgs.nixlore.dev>
-In-Reply-To: <536791@nixpkgs.nixlore.dev>
-References: <536791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nasm: 3.01 -> 3.02
+Date: Wed, 01 Jul 2026 20:38:42 +0000
+Message-ID: <536818.c4859853956@nixpkgs.nixlore.dev>
+In-Reply-To: <536818@nixpkgs.nixlore.dev>
+References: <536818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536791
-X-GitHub-Login: brainwave0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536818#issuecomment-4859853956
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looks good. I wanted to link the upstream commit, but It seems I got lost in my tabs. :wink: 
+
+Ready to be merged from my side.
