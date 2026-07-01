@@ -1,15 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headscale: 0.28.0 -> 0.29.2
-Date: Wed, 01 Jul 2026 21:50:47 +0000
-Message-ID: <537545.c4860316655@nixpkgs.nixlore.dev>
-In-Reply-To: <537545@nixpkgs.nixlore.dev>
-References: <537545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zarr: 3.1.5 -> 3.2.1
+Date: Wed, 01 Jul 2026 21:52:50 +0000
+Message-ID: <537555.c4860328181@nixpkgs.nixlore.dev>
+In-Reply-To: <537555@nixpkgs.nixlore.dev>
+References: <537555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537545#issuecomment-4860316655
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537555#issuecomment-4860328181
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mark this draft, go 1.26.4 still isn't in master :sob: .
+Please see <https://github.com/NixOS/nixpkgs/pull/534597>.
