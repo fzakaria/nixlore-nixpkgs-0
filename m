@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-mcp-server: 1.4.0 -> 1.5.0
-Date: Wed, 01 Jul 2026 06:30:58 +0000
-Message-ID: <537294.patch.84b180042ce8@nixpkgs.nixlore.dev>
-In-Reply-To: <537294@nixpkgs.nixlore.dev>
-References: <537294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rich-rst: 2.0.1 -> 2.0.2
+Date: Wed, 01 Jul 2026 06:31:03 +0000
+Message-ID: <537107.merged.1782887463@nixpkgs.nixlore.dev>
+In-Reply-To: <537107@nixpkgs.nixlore.dev>
+References: <537107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537294/commits/84b180042ce809ee5651dad026c77d9965c25860
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537107
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-mcp-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gi/github-mcp-server/package.nix b/pkgs/by-name/gi/github-mcp-server/package.nix
-index 3cab6eaa7ee1..8789264aba3d 100644
---- a/pkgs/by-name/gi/github-mcp-server/package.nix
-+++ b/pkgs/by-name/gi/github-mcp-server/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "github-mcp-server";
--  version = "1.4.0";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "github-mcp-server";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5INN7B/F1KcyZwZ3xeOBiCnfAdK1PXVnMZf3t8JIk6I=";
-+    hash = "sha256-O8ooNaFmWXMhsn7UQITgo48VkdYbVTCC4WkHoU9abyo=";
-   };
- 
-   vendorHash = "sha256-J1hC4hdEKLENXLJrsyV41TaJ9+2CuPz5KoIMm2mXvTE=";
+Merged into master as f188d6a2bed75e281fd1ec8fbdc279fdc9c04c82.
