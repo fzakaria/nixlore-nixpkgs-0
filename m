@@ -1,25 +1,42 @@
-From: "karlbeecken" <karlbeecken@users.noreply.github.com>
+From: "ElXreno" <ElXreno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome-device-builder: init at 1.6.1
-Date: Wed, 01 Jul 2026 19:34:44 +0000
-Message-ID: <535285.c4859404372@nixpkgs.nixlore.dev>
-In-Reply-To: <535285@nixpkgs.nixlore.dev>
-References: <535285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Wed, 01 Jul 2026 20:45:41 +0000
+Message-ID: <535319.rc3508938763@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc3491141468@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc3491141468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535285#issuecomment-4859404372
-X-GitHub-Login: karlbeecken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r3508938763
+X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @karlbeecken As far as I understand, the device builder doesn't really take the same place the dashboard currently has, it is pretty much a standalone application. As a result, it should be sufficient to simply remove the old dashboard completely with the next major release (upstream already removed it in master).
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -496,489 +656,315 @@ in
+> [...]
+> +        config_paths.config_dir
+> +        config_paths.data_dir
+> +        config_paths.hub_dir
+> +        config_paths.notification_dir
+> +        config_paths.plugin_dir
+> +        cfg.settings.config.crowdsec_service.acquisition_dir
+> +        "${config_paths.config_dir}/console"
+> +        "${config_paths.config_dir}/scenarios"
 
-I must admit I did not look so deep into it yet, but that makes sense. Then it should be pretty much a drop-in replacement in the [NixOS module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/home-automation/esphome.nix) (apart from some things like socket listen which device-builder doesn't support (yet), although I'm planning to open a PR upstream for this sometime in the next weeks, as it should be trivial to add).
+The symlinks only cover the nix-generated configs. `crowdsec-setup` also runs `cscli ... install` as the crowdsec user, which writes hub items into the same stage dirs (e.g. `crowdsecurity/syslog-logs` → `parsers/s00-raw/`). tmpfiles creates those dirs root:root, so setup fails with `mkdir /etc/crowdsec/parsers/s00-raw: permission denied` on plain `hub.collections = [ "crowdsecurity/linux" ]`.
 
-> Looking at zeroconf, apparently updating that has historically been a bit of an annoyance since lots of packages, including the entire Home Assistant ecosystem, depend on it, so I'm not sure how soon we'll be able to ship a newer version.
+Also turns out the `parsers`/`postoverflows` parents need to be crowdsec-owned too: on a fresh system tmpfiles auto-creates them root:root and then skips everything below with `Detected unsafe path transition /etc/crowdsec (owned by crowdsec) → /etc/crowdsec/parsers (owned by root)`. Full list:
 
-As HA 2026.7 also depends on it, I guess we need it rather soon anyway, right? But I would agree with you, lets keep device-builder at 1.0.22 for now to not be blocked by that.
+```nix
+"${config_paths.config_dir}/parsers"
+"${config_paths.config_dir}/parsers/s00-raw"
+"${config_paths.config_dir}/parsers/s01-parse"
+"${config_paths.config_dir}/parsers/s02-enrich"
+"${config_paths.config_dir}/postoverflows"
+"${config_paths.config_dir}/postoverflows/s00-enrich"
+"${config_paths.config_dir}/postoverflows/s01-whitelist"
+"${config_paths.config_dir}/contexts"
+```
 
-> Finally, would you be interested in being added as a maintainer to the esphome-device-builder @karlbeecken? (anyone else is also welcome, of course)
-
-I'd be glad to, feel free to add me in :)
+Verified on a tmpfs-root machine across reboots.
