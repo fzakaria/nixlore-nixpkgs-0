@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] notblood: init at 1.0.0
-Date: Wed, 01 Jul 2026 10:39:08 +0000
-Message-ID: <525870.r4608084933@nixpkgs.nixlore.dev>
-In-Reply-To: <525870@nixpkgs.nixlore.dev>
-References: <525870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] sogo: 5.12.8 -> 5.12.9
+Date: Wed, 01 Jul 2026 11:25:10 +0000
+Message-ID: <525638.closed.1782905110@nixpkgs.nixlore.dev>
+In-Reply-To: <525638@nixpkgs.nixlore.dev>
+References: <525638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525870#pullrequestreview-4608084933
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525638
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also squash the commits.
+Closed without merging.
