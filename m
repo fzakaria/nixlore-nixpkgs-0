@@ -1,41 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headplane: 0.6.2 -> 0.6.3
-Date: Wed, 01 Jul 2026 21:26:57 +0000
-Message-ID: <537576.patch.a48a99c881a9@nixpkgs.nixlore.dev>
-In-Reply-To: <537576@nixpkgs.nixlore.dev>
-References: <537576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] skypilot: patch CVE-2026-13482
+Date: Wed, 01 Jul 2026 21:30:39 +0000
+Message-ID: <537570.c4860196521@nixpkgs.nixlore.dev>
+In-Reply-To: <537570@nixpkgs.nixlore.dev>
+References: <537570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537576/commits/a48a99c881a96f160f4286adb5667675ecd2c0fd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537570#issuecomment-4860196521
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tale/headplane/compare/v0.6.2...v0.6.3
+@daspk04 wants to merge this PR.
 
-Changelog: https://github.com/tale/headplane/releases/tag/0.6.3
----
- pkgs/by-name/he/headplane/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: daspk04 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: daspk04 is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/he/headplane/package.nix b/pkgs/by-name/he/headplane/package.nix
-index 2d71367644ea..61201296d950 100644
---- a/pkgs/by-name/he/headplane/package.nix
-+++ b/pkgs/by-name/he/headplane/package.nix
-@@ -15,13 +15,13 @@
- let
-   pname = "headplane";
-   # Note, if you are upgrading this, you should upgrade headplane-agent at the same time
--  version = "0.6.2";
-+  version = "0.6.3";
-   pnpmDepsHash = "sha256-CsmffCo9Se/4oiOqbcuhjPMuGmR2GL+YfcyWgzBTAh8=";
-   src = fetchFromGitHub {
-     owner = "tale";
-     repo = "headplane";
-     tag = "v${version}";
--    hash = "sha256-2C/Pn2M2aHADtoljSFg9hz6xOaZp6IRI77jjy+LDAgw=";
-+    hash = "sha256-zvJUTKRIlHyPMq80teVXBSb7K9Zz44Kuuj2PPi6qIOw=";
-   };
- 
-   headplaneSshWasm = buildGoModule {
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
