@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.96.0 -> 1.96.1
-Date: Wed, 01 Jul 2026 02:02:13 +0000
-Message-ID: <537054.merged.1782871333@nixpkgs.nixlore.dev>
-In-Reply-To: <537054@nixpkgs.nixlore.dev>
-References: <537054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-cloud-datacatalog: 3.29.0 -> 3.31.0
+Date: Wed, 01 Jul 2026 02:06:09 +0000
+Message-ID: <536864.merged.1782871569@nixpkgs.nixlore.dev>
+In-Reply-To: <536864@nixpkgs.nixlore.dev>
+References: <536864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536864
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e79413ead3bb57f936d4078b6bc6af388771913a.
+Merged into staging-next as 1fdbf3ef8281f46a132d94f527d8d797510c3e62.
