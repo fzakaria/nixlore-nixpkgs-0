@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tmux: 3.7 -> 3.7b
-Date: Wed, 01 Jul 2026 21:54:01 +0000
-Message-ID: <537538.c4860334925@nixpkgs.nixlore.dev>
-In-Reply-To: <537538@nixpkgs.nixlore.dev>
-References: <537538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.193.0 -> 1.15.0
+Date: Wed, 01 Jul 2026 21:55:07 +0000
+Message-ID: <537342.c4860341424@nixpkgs.nixlore.dev>
+In-Reply-To: <537342@nixpkgs.nixlore.dev>
+References: <537342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537538#issuecomment-4860334925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537342#issuecomment-4860341424
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+@aln730, squashed.
