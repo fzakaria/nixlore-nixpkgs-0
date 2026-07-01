@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.digital-dance: 1.1.3-unstable-2026-06-22 -> 1.1.4-unstable-2026-06-30
-Date: Wed, 01 Jul 2026 17:13:38 +0000
-Message-ID: <537504.patch.a14a77f04913@nixpkgs.nixlore.dev>
-In-Reply-To: <537504@nixpkgs.nixlore.dev>
-References: <537504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: fix systemd-boot assertion issue introducted in #535309
+Date: Wed, 01 Jul 2026 17:15:51 +0000
+Message-ID: <537505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537504/commits/a14a77f04913f752939806a031480a1c12d69fcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537505
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/digital-dance.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@K900 @ninelore 
 
-diff --git a/pkgs/by-name/it/itgmania/themes/digital-dance.nix b/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-index 7a502dc9f249..f7ecc099fc25 100644
---- a/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-+++ b/pkgs/by-name/it/itgmania/themes/digital-dance.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "digital-dance";
--  version = "1.1.3-unstable-2026-06-22";
-+  version = "1.1.4-unstable-2026-06-30";
- 
-   src = fetchFromCodeberg {
-     owner = "JNero";
-     repo = "Digital-Dance-ITGMania";
--    rev = "14d3d31a4f79f1557e3515de41a7907130d7b163";
--    hash = "sha256-e/lOhwI+Q4sMn0EL5sPMhCaxoN6eOLVLBs7bMOPJUxY=";
-+    rev = "90087bfd1182d1240f22e48fb348df52f784e799";
-+    hash = "sha256-iZ3N1+epG8EF8H9KViI3fgtHeayxmWaumxkOOK9qK0c=";
-   };
- 
-   postInstall = ''
+As requested in https://github.com/NixOS/nixpkgs/pull/535825#issuecomment-4817029881 I checked treewide all the assertions checking `kernel.features`.
+
+There's 3 of them:
+
+The one @ninelore reported that defaults to true:
+https://github.com/NixOS/nixpkgs/blob/aab6fe761bf869a49fa1d422e9cb49257b9131e6/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix#L555
+
+One in the firewall that defaults to false:
+https://github.com/NixOS/nixpkgs/blob/c82077ea1b3506164fbf72488189a7a9be84bc08/nixos/modules/services/networking/firewall-iptables.nix#L46
+
+One in graphics that defaults to false:
+https://github.com/NixOS/nixpkgs/blob/6f0d45a61e26ea874e70a42717d1eb2480b14b86/nixos/modules/hardware/graphics.nix#L128
+
+Only the one in `systemd-boot` needed change to be robust against `features` being `{}` so this PR only contains a one-line change.
+
+As I said before, I am not a fan of `efiBootStub` defaulting to `true` but I think we agreed that this was the best fix for now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537505
+base-commit: 6f0d45a61e26ea874e70a42717d1eb2480b14b86
