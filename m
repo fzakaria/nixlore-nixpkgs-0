@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] ultrastar-creator: 2019-04-23 -> 1.3.1
-Date: Wed, 01 Jul 2026 20:07:15 +0000
-Message-ID: <529123.c4859639489@nixpkgs.nixlore.dev>
-In-Reply-To: <529123@nixpkgs.nixlore.dev>
-References: <529123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yscan: init at 0.1.0
+Date: Wed, 01 Jul 2026 22:51:27 +0000
+Message-ID: <529090.c4860657921@nixpkgs.nixlore.dev>
+In-Reply-To: <529090@nixpkgs.nixlore.dev>
+References: <529090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529123#issuecomment-4859639489
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529090#issuecomment-4860657921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 25.11 is end-of-life and will no longer receive any updates.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 529090`
+Commit: `774f85f0091f260ef05a2c2c05a67a5f55d4134f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yscan
