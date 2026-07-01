@@ -1,49 +1,72 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sage: tweak cpu threshold to decrease test flakiness
-Date: Wed, 01 Jul 2026 18:33:26 +0000
-Message-ID: <537530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sage: tweak cpu threshold to decrease test flakiness
+Date: Wed, 01 Jul 2026 18:33:27 +0000
+Message-ID: <537530.patch.1acf7f6f3eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <537530@nixpkgs.nixlore.dev>
+References: <537530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537530/commits/1acf7f6f3eb8bc96351c239d3863083690ba90fd
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test has been annoying me for a while (see, e.g., #531438). https://github.com/sagemath/sage/issues/42473 explains the reason behind the flakiness, and this patch tweaks a CPU time threshold to hopefully improve flakiness. If I see further failures locally, I will just disable the test altogether.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537530
-base-commit: 1e0581d4312206ab9933702d989914262acec8c2
+ .../patches/lower-sleep2-test-threshold.patch | 32 +++++++++++++++++++
+ pkgs/by-name/sa/sage/sage-src.nix             |  3 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/sa/sage/patches/lower-sleep2-test-threshold.patch
+
+diff --git a/pkgs/by-name/sa/sage/patches/lower-sleep2-test-threshold.patch b/pkgs/by-name/sa/sage/patches/lower-sleep2-test-threshold.patch
+new file mode 100644
+index 000000000000..1ac7f5571baf
+--- /dev/null
++++ b/pkgs/by-name/sa/sage/patches/lower-sleep2-test-threshold.patch
+@@ -0,0 +1,32 @@
++diff --git a/src/sage/doctest/test.py b/src/sage/doctest/test.py
++index 812f8167c12..a4822642f0c 100644
++--- a/src/sage/doctest/test.py
+++++ b/src/sage/doctest/test.py
++@@ -49,11 +49,11 @@ Check that :issue:`2235` has been fixed::
++ 
++ Check slow doctest warnings are correctly raised::
++ 
++-    sage: subprocess.call(["python3", "-m", "sage.doctest", "--warn-long",     # long time
+++    sage: subprocess.call(["python3", "-m", "sage.doctest", "--warn-long", "0.2",     # long time
++     ....:       "--random-seed=0", "--optional=sage", "sleep2.rst"], **kwds)
++     Running doctests...
++     Doctesting 1 file.
++-    ... --warn-long --random-seed=0 sleep2.rst
+++    ... --warn-long 0.2 --random-seed=0 sleep2.rst
++     **********************************************************************
++     File "sleep2.rst", line 4, in sage.doctest.tests.sleep2
++     Warning: slow doctest:
++@@ -66,11 +66,11 @@ Check slow doctest warnings are correctly raised::
++     ----------------------------------------------------------------------
++     ...
++     0
++-    sage: subprocess.call(["python3", "-m", "sage.doctest", "--format=github", "--warn-long",     # long time
+++    sage: subprocess.call(["python3", "-m", "sage.doctest", "--format=github", "--warn-long", "0.2",    # long time
++     ....:       "--random-seed=0", "--optional=sage", "sleep2.rst"], **kwds)
++     Running doctests...
++     Doctesting 1 file.
++-    ... --warn-long --random-seed=0 sleep2.rst
+++    ... --warn-long 0.2 --random-seed=0 sleep2.rst
++     **********************************************************************
++     ::warning title=Warning: slow doctest:,file=sleep2.rst,line=4::slow doctest:: Test ran for ...s cpu, ...s wall%0ACheck ran for ...s cpu, ...s wall%0A
++         while walltime(t) < 2: pass
+diff --git a/pkgs/by-name/sa/sage/sage-src.nix b/pkgs/by-name/sa/sage/sage-src.nix
+index eae82d4c9d6e..7362bf8f3897 100644
+--- a/pkgs/by-name/sa/sage/sage-src.nix
++++ b/pkgs/by-name/sa/sage/sage-src.nix
+@@ -78,6 +78,9 @@ stdenv.mkDerivation rec {
+     # a more conservative version of https://github.com/sagemath/sage/pull/37951
+     ./patches/gap-element-crash.patch
+ 
++    # https://github.com/sagemath/sage/issues/42473
++    ./patches/lower-sleep2-test-threshold.patch
++
+     # https://github.com/sagemath/sage/pull/42009, landed in 10.10.beta0
+     (fetchpatch2 {
+       name = "gap-root-paths.patch";
