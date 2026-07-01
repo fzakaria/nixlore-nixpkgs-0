@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sylfn" <sylfn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.marcusolsson-json-datasource: 1.3.28 -> 1.4.0
-Date: Wed, 01 Jul 2026 13:27:08 +0000
-Message-ID: <537423.patch.8b4914f6d740@nixpkgs.nixlore.dev>
-In-Reply-To: <537423@nixpkgs.nixlore.dev>
-References: <537423@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gram_2.2.0_=E2=86=92_3.0.1?=
+Date: Wed, 01 Jul 2026 13:27:16 +0000
+Message-ID: <537424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537423/commits/8b4914f6d7406dc1af56c6a54fefc281144a8482
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537424
+X-GitHub-Login: sylfn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/marcusolsson-json-datasource/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
-index e3c57d8d3ae7..a0b60969d2d4 100644
---- a/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/marcusolsson-json-datasource/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "marcusolsson-json-datasource";
--  version = "1.3.28";
--  zipHash = "sha256-YosFDERsbi4etIuBfAVo8/x4LyTJjRGiAGfxVZZtpcA=";
-+  version = "1.4.0";
-+  zipHash = "sha256-DkBZzzLaFfQuiFoElzluUJMXgUx0ZAdTsf6K1/Cv16w=";
-   meta = {
-     description = "Grafana JSON Datasource plugin empowers you to seamlessly integrate JSON data into Grafana";
-     license = lib.licenses.asl20;
+- Unstable (26.11)
+
+### Package name
+
+gram
+
+### Upstream version
+
+3.0.1
+
+### Nixpkgs version
+
+2.2.0
+
+### Changelog
+
+https://codeberg.org/GramEditor/gram/releases/tag/3.0.1
+
+### Additional context
+
+3.0.0 ([changelog](https://codeberg.org/GramEditor/gram/releases/tag/3.0.1)) has dropped libgit2-rs dependency and is now apparently using `git` binary instead
+
+### Notify maintainers
+
+@niklaskorz
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537424
