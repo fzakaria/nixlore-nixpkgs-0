@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] perlPackages.HTMLForm: 6.11 -> 6.13
-Date: Wed, 01 Jul 2026 14:34:57 +0000
-Message-ID: <537366.merged.1782916497@nixpkgs.nixlore.dev>
-In-Reply-To: <537366@nixpkgs.nixlore.dev>
-References: <537366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basiliskii: unstable-2025-07-16 -> unstable-2026-06-30
+Date: Wed, 01 Jul 2026 14:35:32 +0000
+Message-ID: <537095.rc3506784306@nixpkgs.nixlore.dev>
+In-Reply-To: <537095.patch.40e05909b27c@nixpkgs.nixlore.dev>
+References: <537095@nixpkgs.nixlore.dev> <537095.patch.40e05909b27c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537366
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537095#discussion_r3506784306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as b1c96ca033e5210ab2575c5be93fe7daf8512857.
+> diff --git a/pkgs/by-name/ba/basiliskii/package.nix b/pkgs/by-name/ba/basiliskii/package.nix
+> @@ -11,15 +11,15 @@
+>  }:
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "basiliskii";
+> -  version = "unstable-2025-07-16";
+> +  version = "unstable-2026-06-30";
+
+Do the release tags here mean anything? https://github.com/kanjitalk755/macemu/tags
