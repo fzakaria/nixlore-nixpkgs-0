@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gb-backup: unstable-2021-10-27 -> 0-unstable-2026-06-05; lepton: remove
-Date: Wed, 01 Jul 2026 18:09:33 +0000
-Message-ID: <536806.rc3508138697@nixpkgs.nixlore.dev>
-In-Reply-To: <536806.rc3500832831@nixpkgs.nixlore.dev>
-References: <536806@nixpkgs.nixlore.dev> <536806.rc3500832831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] thorium-reader: add `.app` bundle on macOS
+Date: Wed, 01 Jul 2026 18:09:40 +0000
+Message-ID: <536588.merged.1782929380@nixpkgs.nixlore.dev>
+In-Reply-To: <536588@nixpkgs.nixlore.dev>
+References: <536588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536806#discussion_r3508138697
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536588
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gb/gb-backup/package.nix b/pkgs/by-name/gb/gb-backup/package.nix
-> @@ -1,36 +1,30 @@
-> [...]
-> -  nativeBuildInputs = [ makeWrapper ];
-> -
-> -  nativeCheckInputs = [ lepton ];
-> -
-> -  postFixup = ''
-> -    wrapProgram $out/bin/gb --prefix PATH : ${lib.makeBinPath [ lepton ]}
-> -  '';
-> +  buildInputs = [ fuse ];
-
-Done
+Merged into master as 3591b32c05ef23870d00c6b239ce3ef46c05662f.
