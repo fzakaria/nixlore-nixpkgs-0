@@ -1,25 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
-Date: Wed, 01 Jul 2026 06:51:10 +0000
-Message-ID: <537279.rc3503831241@nixpkgs.nixlore.dev>
-In-Reply-To: <537279.rc3503675652@nixpkgs.nixlore.dev>
-References: <537279@nixpkgs.nixlore.dev> <537279.rc3503675652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.30.2 -> 1.30.3
+Date: Wed, 01 Jul 2026 06:54:15 +0000
+Message-ID: <537289.merged.1782888855@nixpkgs.nixlore.dev>
+In-Reply-To: <537289@nixpkgs.nixlore.dev>
+References: <537289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#discussion_r3503831241
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537289
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/newer-builtins.section.md b/doc/functions/newer-builtins.section.md
-> @@ -0,0 +1,38 @@
-> +# Using Newer Builtins {#sec-newer-builtins}
-> +
-> +Newer versions of Nix sometimes create new builtin functions, which can add new functionality or be more efficient versions of existing functions in `lib`.
-> +However, these new builtins can only be used in limited ways for a significant period of time after they were added.
-> +This is because of Nixpkgs' compatibility promise with older versions of Nix.
-> +
-> +The oldest version of Nix that Nixpkgs supports is listed in `lib/minfeatures.nix`.
-
-Thanks for explaining. I've added a comment to the file to make this more clear from a quick lookthrough.
+Merged into release-26.05 as 677a406d412bda6608d291b5d4958afd02aabaab.
