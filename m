@@ -1,68 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: n8n - AST Validator Bypass in Python Code Node
-Date: Wed, 01 Jul 2026 10:27:41 +0000
-Message-ID: <537355@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?In_hostapd_before_2.12,_a_missing_bounds_check_in_AP-mode_?= =?utf-8?q?=E2=80=A6?=
+Date: Wed, 01 Jul 2026 10:27:43 +0000
+Message-ID: <537356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537356
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2038)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2039)
 
-## [CVE-2026-56777](https://nvd.nist.gov/vuln/detail/CVE-2026-56777)
+## [CVE-2026-58374](https://nvd.nist.gov/vuln/detail/CVE-2026-58374)
 
-**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+**6.5 MEDIUM** | CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Adjacent (A)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): None (N)
-- Subsequent System Impact Confidentiality (SC): Low (L)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Adjacent (A)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
-- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**n8n - AST Validator Bypass in Python Code Node**
-n8n before 2.25.7 and 2.26.x before 2.26.2 contains an abstract syntax tree (AST) security validator bypass in the Python Code node. An authenticated user with permission to create or modify workflows containing a Python Code node can bypass the validator and access the task executor module namespace. The issue only affects self-hosted instances where the Python Task Runner is enabled; where N8N_BLOCK_RUNNER_ENV_ACCESS is configured to allow it, this can disclose environment variables accessible to the task runner process.
+**In hostapd before 2.12, a missing bounds check in AP-mode …**
+In hostapd before 2.12, a missing bounds check in AP-mode Wi-Fi 7 (IEEE 802.11be) Multi-Link Operation (MLO) association request processing allows an unauthenticated attacker within wireless range to send a crafted management frame containing a malformed Multi-Link Element or Per-STA Profile subelement. In hostapd_process_ml_assoc_req() in src/ap/ieee802_11_eht.c, the received link_id field can be parsed as value 15, but the corresponding links[] storage only has valid entries for lower link IDs (0 through 14). This causes an out-of-bounds write / small memory corruption during association processing before the 4-way handshake. The attack does not require network credentials, prior authentication, or user interaction. The confirmed practical impact is denial of service through hostapd process termination. This affects hostapd v2.11 and newer development snapshots before v2.12 when built with CONFIG_IEEE80211BE enabled. The issue is fixed in hostapd v2.12 and the upstream 2026-1 fixes.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-jwm3-qcfw-c5pp)](https://github.com/n8n-io/n8n/security/advisories/GHSA-jwm3-qcfw-c5pp) (`vendor-advisory`)
-- [VulnCheck Advisory: n8n - AST Validator Bypass in Python Code Node](https://www.vulncheck.com/advisories/n8n-ast-validator-bypass-in-python-code-node) (`third-party-advisory`)
+- [hostap security advisory 2026-1: Missing multi-link parsing validation in wpa_supplicant and hostapd](https://w1.fi/security/2026-1/missing-ml-parsing-validation.txt) (`vendor-advisory`)
+- [hostap security advisory 2026-1 patch directory](https://w1.fi/security/2026-1/) (`patch`, `vendor-advisory`)
+- [Fix commit 46dd5a4 - missing link ID bounds check](https://git.w1.fi/cgit/hostap/commit/?id=46dd5a4ffc9bcf44cf8fc45120b3e1e5ec922187) (`patch`)
+- [Fix commit aa9d345 - BSS bounds check for link_id](https://git.w1.fi/cgit/hostap/commit/?id=aa9d345887389a251c63a3781d2ad2940d079193) (`patch`)
+- https://www.openwall.com/lists/oss-security/2026/06/30/1
 
 ### Affected packages
 
-- `n8n` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+n8n+in%3Atitle+-%3E+in%3Atitle))
-  - 2.22.5@nixos-26.05
-  - 2.22.5@nixos-unstable
-Affected package maintainers: cc @wrbbz, @gepbird, @AdrienLemaire, @sweenu
+- `hostapd` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+hostapd+in%3Atitle+-%3E+in%3Atitle))
+  - 2.11@nixos-26.05
+  - 2.11@nixos-unstable
+Affected package maintainers: cc @oddlama
 
 # Next steps
 
@@ -70,4 +57,4 @@ Affected package maintainers: cc @wrbbz, @gepbird, @AdrienLemaire, @sweenu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/537355
+GitHub: https://github.com/NixOS/nixpkgs/issues/537356
