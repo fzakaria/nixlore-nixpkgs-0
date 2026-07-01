@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchdata: add missing test dependency
-Date: Wed, 01 Jul 2026 23:14:45 +0000
-Message-ID: <537572.r4613414865@nixpkgs.nixlore.dev>
-In-Reply-To: <537572@nixpkgs.nixlore.dev>
-References: <537572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.19 -> 2.20
+Date: Wed, 01 Jul 2026 23:17:22 +0000
+Message-ID: <537606.c4860792662@nixpkgs.nixlore.dev>
+In-Reply-To: <537606@nixpkgs.nixlore.dev>
+References: <537606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537572#pullrequestreview-4613414865
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537606#issuecomment-4860792662
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+passthru tests works on my side
+https://github.com/user-attachments/assets/97204e7e-6aad-4579-ab9f-ab53ca81141e
