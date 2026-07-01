@@ -1,90 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] air-formatter: add shell completions
-Date: Wed, 01 Jul 2026 23:03:10 +0000
-Message-ID: <537602.c4860716724@nixpkgs.nixlore.dev>
-In-Reply-To: <537602@nixpkgs.nixlore.dev>
-References: <537602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pretix: 2026.5.3 -> 2026.6.0
+Date: Wed, 01 Jul 2026 23:05:29 +0000
+Message-ID: <537617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537602#issuecomment-4860716724
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537617
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://pretix.eu/about/en/blog/20260701-release-2026-6-0/
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
+## Things done
 
-Command: `nixpkgs-review pr 537602`
-Commit: [`c6914f42d8400b68e24c9bdadc7d6c9dfe94d441`](https://github.com/NixOS/nixpkgs/commit/c6914f42d8400b68e24c9bdadc7d6c9dfe94d441) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6914f42d8400b68e24c9bdadc7d6c9dfe94d441..pull/537602/head))
-Merge: [`a67b94b7ea652bae93c8838bc0dc108bb3765e08`](https://github.com/NixOS/nixpkgs/commit/a67b94b7ea652bae93c8838bc0dc108bb3765e08)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28552778387/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/d77wh4ga1c4zv9w9p9k5bhmc9rwcxbac-air-formatter-0.10.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/1nmb7bif2d9r3iyd2psb4fxh0bm1diz0-air-formatter-0.10.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/vnacpxvxlww01mfr8a43s24r0j5rya6b-air-formatter-0.10.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/4wy77w73v6j3h9ilja0z49dlfb9y4fv6-air-formatter-0.10.0
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- air-formatter
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- air-formatter
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- air-formatter
+GitHub: https://github.com/NixOS/nixpkgs/pull/537617
+base-commit: a284c5009aff8aec0a28debe51e8cbb68f58f9ea
