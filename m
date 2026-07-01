@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] podman-desktop: disable pnpm auto-bump & derive `.desktop` entry
-Date: Wed, 01 Jul 2026 22:50:37 +0000
-Message-ID: <536832.merged.1782946237@nixpkgs.nixlore.dev>
-In-Reply-To: <536832@nixpkgs.nixlore.dev>
-References: <536832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: Allow disallowed attrs to depend on other disallowed attrs
+Date: Wed, 01 Jul 2026 22:51:43 +0000
+Message-ID: <537051.merged.1782946303@nixpkgs.nixlore.dev>
+In-Reply-To: <537051@nixpkgs.nixlore.dev>
+References: <537051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536832
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537051
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 34bfdcf13a4af01831e1387f91dc616b94c8db00.
+Merged into master as 3476904664fdfc92fb315fa3a4b2b1bc51397f8a.
