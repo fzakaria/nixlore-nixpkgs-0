@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dumpifs: use finalAttrs.src.name instead of hardcoding `source`
-Date: Wed, 01 Jul 2026 11:44:33 +0000
-Message-ID: <537063.c4854175095@nixpkgs.nixlore.dev>
-In-Reply-To: <537063@nixpkgs.nixlore.dev>
-References: <537063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
+Date: Wed, 01 Jul 2026 11:45:55 +0000
+Message-ID: <537382.c4854194892@nixpkgs.nixlore.dev>
+In-Reply-To: <537382@nixpkgs.nixlore.dev>
+References: <537382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537063#issuecomment-4854175095
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#issuecomment-4854194892
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #537385
+This needs to be removed as well?
+https://github.com/NixOS/nixpkgs/blob/9035b4a2a82b15e662d6f190d0c000d3db5f7b8c/.github/labeler-no-sync.yml#L25-L34
