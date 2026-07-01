@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/68] python3Packages.openinference-instrumentation: 0.1.53 -> 0.1.54
-Date: Wed, 01 Jul 2026 21:44:20 +0000
-Message-ID: <537589.patch.26c67f7ed3d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/68] checkstyle: 13.6.0 -> 13.7.0
+Date: Wed, 01 Jul 2026 21:44:21 +0000
+Message-ID: <537589.patch.28b39eb67289@nixpkgs.nixlore.dev>
 In-Reply-To: <537589@nixpkgs.nixlore.dev>
 References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/26c67f7ed3d69fd462d62d0316f231f10f07548c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/28b39eb67289dbe245b8b52d0653c953d544b9ad
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Arize-ai/openinference/compare/python-openinference-instrumentation-v0.1.53...python-openinference-instrumentation-v0.1.54
-
-Changelog: https://github.com/Arize-ai/openinference/releases/tag/python-openinference-instrumentation-v0.1.54
 ---
- .../python-modules/openinference-instrumentation/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/checkstyle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openinference-instrumentation/default.nix b/pkgs/development/python-modules/openinference-instrumentation/default.nix
-index 6c2e2fbf3a3b..d86bfeefe993 100644
---- a/pkgs/development/python-modules/openinference-instrumentation/default.nix
-+++ b/pkgs/development/python-modules/openinference-instrumentation/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
+index 5eb0d22fef51..acdc60aef140 100644
+--- a/pkgs/by-name/ch/checkstyle/package.nix
++++ b/pkgs/by-name/ch/checkstyle/package.nix
+@@ -8,17 +8,17 @@
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "openinference-instrumentation";
--  version = "0.1.53";
-+  version = "0.1.54";
-   pyproject = true;
+ maven.buildMavenPackage (finalAttrs: {
+-  version = "13.6.0";
++  version = "13.7.0";
+   pname = "checkstyle";
  
-   __structuredAttrs = true;
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Arize-ai";
-     repo = "openinference";
-     tag = "python-openinference-instrumentation-v${finalAttrs.version}";
--    hash = "sha256-1FzAiO3Vxt2o9YCzwPfHOn4hwvOLDt9Luv3zQTJ6J2Q=";
-+    hash = "sha256-6GWZmgb9ZcT/yx7MvGUQlht5fljQGCKMHMpJWZQKpPI=";
+   src = fetchFromGitHub {
+     owner = "checkstyle";
+     repo = "checkstyle";
+     tag = "checkstyle-${finalAttrs.version}";
+-    hash = "sha256-5E3GTE4fPmJYoSm2lK4tW1Dcu+SuyQKL396JLg3J22E=";
++    hash = "sha256-BrgjkqkVnLYMlouyopUoCTby2z4YWZl4UK7m3Ktm5bE=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python/${finalAttrs.pname}";
+-  mvnHash = "sha256-r0adD/80UguRCIznE6hGdhRifm29GxMhQRSmd2/nabc=";
++  mvnHash = "sha256-IKO61ugVjF03zA6pCwYKmwMVx/Ogy8hrt70ArOUm0NA=";
+ 
+   nativeBuildInputs = [
+     maven
