@@ -1,41 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.lance-namespace: 0.7.7 -> 0.8.6
-Date: Wed, 01 Jul 2026 15:04:13 +0000
-Message-ID: <537458.patch.244df2079a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pylance: 7.0.0 -> 8.0.0
+Date: Wed, 01 Jul 2026 15:04:14 +0000
+Message-ID: <537458.patch.3ccfbb53819c@nixpkgs.nixlore.dev>
 In-Reply-To: <537458@nixpkgs.nixlore.dev>
 References: <537458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537458/commits/244df2079a907b44efaca5785b5364e427a9990b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537458/commits/3ccfbb53819c9c4c5b911eb5db81ffb542a58906
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance-namespace/compare/v0.7.7...v0.8.6
----
- pkgs/development/python-modules/lance-namespace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/lancedb/lance/compare/v7.0.0...v8.0.0
 
-diff --git a/pkgs/development/python-modules/lance-namespace/default.nix b/pkgs/development/python-modules/lance-namespace/default.nix
-index f16d173c4514..1f570a3a5be5 100644
---- a/pkgs/development/python-modules/lance-namespace/default.nix
-+++ b/pkgs/development/python-modules/lance-namespace/default.nix
-@@ -30,7 +30,7 @@
+Changelog: https://github.com/lancedb/lance/releases/tag/v8.0.0
+---
+ pkgs/development/python-modules/pylance/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index e9a7a659caef..c2e27186d9d9 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -34,7 +34,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "lance-namespace";
--  version = "0.7.7";
-+  version = "0.8.6";
+   pname = "pylance";
+-  version = "7.0.0";
++  version = "8.0.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
+@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
      owner = "lancedb";
-     repo = "lance-namespace";
+     repo = "lance";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-f+jtRAq4mI6y3q9Jt2ZqAMhXhNRavld88vWKz3VypBs=";
-+    hash = "sha256-QYzVsarjTg2arNNuCFbVgtA7rfLTm6AJD3liNr3QuSU=";
+-    hash = "sha256-wOFfG2CPt292WkdLUM+5Rl0OKej9b8WzV9LRpCoao3M=";
++    hash = "sha256-pxggvF23u3Wfm6YdaHwbDUZDUwtJ4tOaTLViUfGZ0B8=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python/lance_namespace";
+   sourceRoot = "${finalAttrs.src.name}/python";
+@@ -54,7 +54,7 @@ buildPythonPackage (finalAttrs: {
+       src
+       sourceRoot
+       ;
+-    hash = "sha256-8ngtq1AlOj0ZgiAwsibz1MGxSJ8kfIbXCafsIneOMqA=";
++    hash = "sha256-VSy1cOshPLAic+1HkTGiavdNRffiEVAlWThNeebJSyg=";
+   };
+ 
+   nativeBuildInputs = [
