@@ -1,21 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Wed, 01 Jul 2026 15:51:30 +0000
-Message-ID: <537167.rc3507334003@nixpkgs.nixlore.dev>
-In-Reply-To: <537167.rc3501691301@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev> <537167.rc3501691301@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 15:53:04 +0000
+Message-ID: <537167.rc3507344023@nixpkgs.nixlore.dev>
+In-Reply-To: <537167.rc3507287414@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev> <537167.rc3507287414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3507334003
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3507344023
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -1,38 +1,85 @@
+> @@ -1,38 +1,91 @@
 > [...]
-> +            "tempdir '%s' exceeds %s bytes limit, defaulting to %s instead",
 > +            tmpdir,
 > +            MAX_TMPDIR_LENGTH,
 > +            short_tmpdir,
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
 > +        tmpdir.cleanup()
+> +        tmpdir = short_tmpdir
 
-If you're really that bothered about making sure the code is correct or not please write a test. It should be possible to set the `TMPDIR` to something and ensure that returned directory from this function is smaller than `MAX_TMPDIR_LENGTH`.
+Done!
