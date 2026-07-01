@@ -1,49 +1,48 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <sergei@zimmerman.foo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: revert accursed curl patch from nix too
-Date: Wed, 01 Jul 2026 00:03:37 +0000
-Message-ID: <537234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: revert accursed curl patch from nix too
+Date: Wed, 01 Jul 2026 00:03:38 +0000
+Message-ID: <537234.patch.78abbcee5c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <537234@nixpkgs.nixlore.dev>
+References: <537234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537234/commits/78abbcee5c5a050c5ae68c61a2d776294095b115
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixpkgs/pull/537230 but for unstable.
+Nix got affected less tragically than Lix. Symptoms include explosive
+~~diarrhea~~ waiting on the first download to start. I have yet to root
+cause this and why this is surfaced so infrequently and only in some cases.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+See: b8366ce116010da7a7cba3451f9832397b29a20d
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537234
-base-commit: 0f6198ead0b48c454c9c1a9fd84dbd7da2669caf
+ pkgs/tools/package-management/nix/dependencies.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nix/dependencies.nix b/pkgs/tools/package-management/nix/dependencies.nix
+index ed5a63ce3ecf..8cc79235f87d 100644
+--- a/pkgs/tools/package-management/nix/dependencies.nix
++++ b/pkgs/tools/package-management/nix/dependencies.nix
+@@ -4,6 +4,7 @@ regular@{
+   aws-sdk-cpp,
+   fetchFromGitHub,
+   pkgs,
++  curl,
+ }:
+ 
+ {
+@@ -34,5 +35,12 @@ regular@{
+       # only a stripped down version is built which takes a lot less resources to build
+       requiredSystemFeatures = [ ];
+     };
++
++    # curl_multi_wakeup is busted since https://github.com/NixOS/nixpkgs/pull/525953 and missed the wakeup (seems like) on first download enqueue?
++    curl = curl.overrideAttrs (prevAttrs: {
++      patches = lib.filter (
++        patch: !lib.strings.hasSuffix "fix-wakeup-consumption.patch" patch
++      ) prevAttrs.patches;
++    });
+   };
+ }
