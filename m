@@ -1,27 +1,15 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Tue, 30 Jun 2026 20:38:49 +0000
-Message-ID: <520557.rc3501701893@nixpkgs.nixlore.dev>
-In-Reply-To: <520557.rc3488168145@nixpkgs.nixlore.dev>
-References: <520557@nixpkgs.nixlore.dev> <520557.rc3488168145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-25.11] open-webui: 0.8.12 -> 0.9.5
+Date: Wed, 01 Jul 2026 11:25:06 +0000
+Message-ID: <520908.closed.1782905106@nixpkgs.nixlore.dev>
+In-Reply-To: <520908@nixpkgs.nixlore.dev>
+References: <520908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#discussion_r3501701893
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520908
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cardwire/package.nix b/pkgs/by-name/ca/cardwire/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    hash = "sha256-dN9F6nd7ypOnxHWC7rSu3oskDhBSN6QqLxRrWYW/9wI=";
-> +  };
-> +  cargoHash = "sha256-WStOjlZSh8/MHyTEo8Yd4SfMG7flQ7Uo/hBDt2clnpQ=";
-> +  meta = {
-> +    description = "GPU manager for laptop and workstation";
-> +    platforms = [ "x86_64-linux" ];
-> +    homepage = "https://opengamingcollective.github.io/cardwire/";
-> +    license = lib.licenses.gpl3;
-
-gpl3Only, fixed
+Closed without merging.
