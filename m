@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyhomee: 1.4.0 -> 1.4.1
-Date: Wed, 01 Jul 2026 19:25:26 +0000
-Message-ID: <537539.merged.1782933926@nixpkgs.nixlore.dev>
-In-Reply-To: <537539@nixpkgs.nixlore.dev>
-References: <537539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfaketime: add patch for gcc 16
+Date: Wed, 01 Jul 2026 19:26:06 +0000
+Message-ID: <537420.c4859343148@nixpkgs.nixlore.dev>
+In-Reply-To: <537420@nixpkgs.nixlore.dev>
+References: <537420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537539
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537420#issuecomment-4859343148
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bca594dbdfb5ae996f7ac2cf27858a8ec3b55bca.
+my understanding on `fetchpatch` vs. `fetchpatch2` is that `fetchpatch` is preferred where it works, and `fetchpatch2` should be used as a fallback when it doesn't. they each have different failure modes and though the docs say `fetchpatch2`, folks on matrix have said to prefer `fetchpatch` as said. i don't have a good enough memory of the differences to provide rationale, though.
+
+as for patch vs. flag: my reason for pulling an upstream patch was that it'd easily tell on itself (i.e. fail loudly) when incorporated upstream, whereas a flag wouldn't, and that's nice. and since it's already merged, it's low-risk. but i don't feel strongly and am happy to switch it; imo `-Werror` is always an anti-pattern for distros anyway.
