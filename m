@@ -1,17 +1,23 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-documentserver: update v8
-Date: Wed, 01 Jul 2026 11:59:28 +0000
-Message-ID: <537154.r4608688302@nixpkgs.nixlore.dev>
-In-Reply-To: <537154@nixpkgs.nixlore.dev>
-References: <537154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
+Date: Wed, 01 Jul 2026 11:59:36 +0000
+Message-ID: <537382.rc3505668886@nixpkgs.nixlore.dev>
+In-Reply-To: <537382@nixpkgs.nixlore.dev>
+References: <537382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537154#pullrequestreview-4608688302
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#discussion_r3505668886
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 26842 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -474,7 +474,7 @@ in
+>    */
+>    oldestSupportedRelease =
+>      # Update on master only. Do not backport.
+> -    2511;
+> +    2605;
+
+Doesn't this need to go in a separate PR as the CI and label changes will be backported?
