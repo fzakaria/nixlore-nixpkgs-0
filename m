@@ -1,19 +1,29 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rundeck: 5.20.1 -> 6.0.0
-Date: Wed, 01 Jul 2026 06:58:08 +0000
-Message-ID: <536997.c4851194983@nixpkgs.nixlore.dev>
-In-Reply-To: <536997@nixpkgs.nixlore.dev>
-References: <536997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.simplisafe-python: 2024.01.0 -> 2026.06.0
+Date: Wed, 01 Jul 2026 07:05:28 +0000
+Message-ID: <536894.c4851297554@nixpkgs.nixlore.dev>
+In-Reply-To: <536894@nixpkgs.nixlore.dev>
+References: <536894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536997#issuecomment-4851194983
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536894#issuecomment-4851297554
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @LeSuisse 
+## `nixpkgs-review` result
 
-Just for information before the backport, I also validated the PR directly in 26.05 to ensure there were no regressions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Best Regards
+Command: `nixpkgs-review pr 536894`
+Commit: `f3d7d953c32c19300f1d384fd7defc1f358bba6c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.simplisafe-python
+- python314Packages.simplisafe-python
+- tests.home-assistant-components.simplisafe
