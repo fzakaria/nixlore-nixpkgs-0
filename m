@@ -1,67 +1,27 @@
-From: "Oleksii Filonenko" <github@brightone.cloud>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanarenshu: init at 0.1.1
-Date: Wed, 01 Jul 2026 21:45:27 +0000
-Message-ID: <537590.patch.39f2b84e475d@nixpkgs.nixlore.dev>
-In-Reply-To: <537590@nixpkgs.nixlore.dev>
-References: <537590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.30.0 -> 1.36.0
+Date: Wed, 01 Jul 2026 21:46:01 +0000
+Message-ID: <537577.c4860289109@nixpkgs.nixlore.dev>
+In-Reply-To: <537577@nixpkgs.nixlore.dev>
+References: <537577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537590/commits/39f2b84e475de8928882c4c0579ba279b0553f18
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537577#issuecomment-4860289109
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nuixyz/kanarenshu
+## `nixpkgs-review` result
 
-Assisted-by: nix-init
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537577`
+Commit: `b39e765aca948ddc74df0f81872e44e8d22c92f9`
+
 ---
- pkgs/by-name/ka/kanarenshu/package.nix | 39 ++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ka/kanarenshu/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ka/kanarenshu/package.nix b/pkgs/by-name/ka/kanarenshu/package.nix
-new file mode 100644
-index 000000000000..27b39c78ed7c
---- /dev/null
-+++ b/pkgs/by-name/ka/kanarenshu/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "kanarenshu";
-+  version = "0.1.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "nuixyz";
-+    repo = "kanarenshu";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ea3wDS5AsXXFvhff3RoYj1HTcVrUq3Cd4Vjz80R2seI=";
-+  };
-+
-+  vendorHash = "sha256-ES9+l6aDY8Y38yi4ufw2bpBPCW58L2oSlfXzh1TWGRE=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${finalAttrs.version}"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Minimal TUI application to practise Japanese from the terminal";
-+    homepage = "https://github.com/nuixyz/kanarenshu";
-+    changelog = "https://github.com/nuixyz/kanarenshu/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ Br1ght0ne ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "kanarenshu";
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- nerva
