@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Gambled23" <Gambled23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.low-index: 1.2.1 -> 1.3
-Date: Wed, 01 Jul 2026 15:36:05 +0000
-Message-ID: <532367.merged.1782920165@nixpkgs.nixlore.dev>
-In-Reply-To: <532367@nixpkgs.nixlore.dev>
-References: <532367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] swipe-card: init
+Date: Wed, 01 Jul 2026 15:51:05 +0000
+Message-ID: <532375.rc3507331237@nixpkgs.nixlore.dev>
+In-Reply-To: <532375.rc3503852714@nixpkgs.nixlore.dev>
+References: <532375@nixpkgs.nixlore.dev> <532375.rc3503852714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532367
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532375#discussion_r3507331237
+X-GitHub-Login: Gambled23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7309290d14ecd465f9a2b2c2b356aabf827108bd.
+> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-card/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Card that allows you to swipe throught multiple cards for Home Assistant Lovelace";
+> +    homepage = "https://github.com/bramkragten/swipe-card";
+> +    changelog = "https://github.com/bramkragten/swipe-card/blob/v${finalAttrs.version}/CHANGELOG.md";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ gambled23 ];
+
+Solved in [pr](https://github.com/NixOS/nixpkgs/pull/519926#event-27437766529)
