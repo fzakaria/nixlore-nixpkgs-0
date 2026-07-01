@@ -1,31 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: deal with data races in tests
-Date: Wed, 01 Jul 2026 18:42:22 +0000
-Message-ID: <537531.c4859019049@nixpkgs.nixlore.dev>
-In-Reply-To: <537531@nixpkgs.nixlore.dev>
-References: <537531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.6.0 -> 13.7.0
+Date: Wed, 01 Jul 2026 18:42:39 +0000
+Message-ID: <537534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537531#issuecomment-4859019049
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**nixpkgs-review** (x86_64-linux, with `--package nixosTests.cockpit`) finished: https://github.com/lucasew/nixcfg/actions/runs/28539778132
+Bot-based backport to `release-26.05`, triggered by a label in #537370.
 
-Conclusion: **success**
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-## `nixpkgs-review` result
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537531 --package nixosTests.cockpit`
-Commit: `2bbedd083d6c436bb922a402a85cb1df31785016`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.cockpit
+GitHub: https://github.com/NixOS/nixpkgs/pull/537534
+base-commit: 007ee0e9f0d0dfb9d24776a503c4b85acb2bdcdd
