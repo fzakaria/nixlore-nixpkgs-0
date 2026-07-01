@@ -1,49 +1,47 @@
-From: "kkanden" <kkanden@users.noreply.github.com>
+From: "oliwia" <oliwia@kanden.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] air-formatter: add shell completions
-Date: Wed, 01 Jul 2026 22:19:49 +0000
-Message-ID: <537602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] air-formatter: add shell completions
+Date: Wed, 01 Jul 2026 22:19:50 +0000
+Message-ID: <537602.patch.c6914f42d840@nixpkgs.nixlore.dev>
+In-Reply-To: <537602@nixpkgs.nixlore.dev>
+References: <537602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537602/commits/c6914f42d8400b68e24c9bdadc7d6c9dfe94d441
 X-GitHub-Login: kkanden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds shell completions provided by the `air-formatter` package.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537602
-base-commit: 1d8ffdca7618fc60a5cb0833221e8477a873da1b
+ pkgs/by-name/ai/air-formatter/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
+index 383a59b4a058..7ecf545ef2a3 100644
+--- a/pkgs/by-name/ai/air-formatter/package.nix
++++ b/pkgs/by-name/ai/air-formatter/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  installShellFiles,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "air-formatter";
+@@ -32,6 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     updateScript = nix-update-script { };
+   };
+ 
++  nativeBuildInputs = [ installShellFiles ];
++  # TODO: Upstream also provides Elvish and PowerShell completions,
++  # but `installShellCompletion` only has support for Bash, Zsh and Fish at the moment.
++  postInstall = ''
++    installShellCompletion --cmd air-formatter \
++      --bash <($out/bin/air generate-shell-completion bash) \
++      --fish <($out/bin/air generate-shell-completion fish) \
++      --zsh  <($out/bin/air generate-shell-completion zsh)
++  '';
++
+   meta = {
+     description = "Extremely fast R code formatter";
+     homepage = "https://posit-dev.github.io/air";
