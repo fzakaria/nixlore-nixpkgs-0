@@ -1,37 +1,31 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "nkalupahana" <nkalupahana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fastlane: fails to launch on aarch64-darwin
-Date: Wed, 01 Jul 2026 16:46:49 +0000
-Message-ID: <534404.c4857884443@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 16:52:25 +0000
+Message-ID: <534404.c4857945414@nixpkgs.nixlore.dev>
 In-Reply-To: <534404@nixpkgs.nixlore.dev>
 References: <534404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534404#issuecomment-4857884443
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534404#issuecomment-4857945414
+X-GitHub-Login: nkalupahana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this issue.
+Very strange...
 
+Unfortunately `--ignore-env` / `nix run` produce the same error for me:
 ```
-> nix shell github:NixOS/nixpkgs/nixos-26.05#fastlane
-> fastlane --version
+nisala@Nisalas-MacBook-Pro-7 ~ % nix run github:NixOS/nixpkgs/nixos-26.05#fastlane -- --help
+[⠋] 🚀 /nix/store/y8xkl171l3av8v0q4mxjd5q7bckdxczl-ruby3.4-fastlane-2.232.2/lib/ruby/gems/3.4.0/gems/fastlane-2.232.2/fastlane/lib/fastlane/cli_tools_distributor.rb:142:in 'Fastlane::CLIToolsDistributor.take_off': uninitialized constant #<Class:Fastlane::CLIToolsDistributor>::UI (NameError)
 
-fastlane installation at path:
-/nix/store/m6jdvii1vjw2ylf9c4a8phwlc8pmijgj-fastlane-2.232.2/lib/ruby/gems/3.4.0/gems/fastlane-2.232.2/bin/fastlane
------------------------------
-[✔] 🚀
-fastlane 2.232.2
-> nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.5.0, macOS 26.5.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.34.7+1`
- - nixpkgs: `/nix/store/vlq3lnsh2xij0d9blab16pq0sr09z4nl-source`
+          UI.error(e.to_s)
+          ^^
+	from /nix/store/m6jdvii1vjw2ylf9c4a8phwlc8pmijgj-fastlane-2.232.2/lib/ruby/gems/3.4.0/gems/fastlane-2.232.2/bin/fastlane:23:in '<top (required)>'
+	from /nix/store/m6jdvii1vjw2ylf9c4a8phwlc8pmijgj-fastlane-2.232.2/bin/.fastlane-wrapped:35:in 'Kernel#load'
+	from /nix/store/m6jdvii1vjw2ylf9c4a8phwlc8pmijgj-fastlane-2.232.2/bin/.fastlane-wrapped:35:in '<main>'
+/nix/store/y8xkl171l3av8v0q4mxjd5q7bckdxczl-ruby3.4-fastlane-2.232.2/lib/ruby/gems/3.4.0/gems/fastlane-2.232.2/fastlane/lib/fastlane/cli_tools_distributor.rb:139:in 'Fastlane::CLIToolsDistributor.take_off': uninitialized constant FastlaneCore::UpdateChecker (NameError)
+
+          FastlaneCore::UpdateChecker.show_update_status('fastlane', Fastlane::VERSION)
+...
 ```
-
-It's interesting that you're using determinate nix, but I'd be quite shocked if that was the problem.  Does anything different happen if you use `nix shell --ignore-env`, or run `nix run github:NixOS/nixpkgs/nixos-26.05#fastlane -- --help`?
-
-I considered adding a simple install check to the package, but it looks like the bundlerApp function doesn't support that yet.  That should probably change.
