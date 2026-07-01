@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 149.0.7827.200 -> 150.0.7871.46 (Linux only)
-Date: Wed, 01 Jul 2026 23:12:46 +0000
-Message-ID: <537608.merged.1782947566@nixpkgs.nixlore.dev>
-In-Reply-To: <537608@nixpkgs.nixlore.dev>
-References: <537608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.1.6 -> 0.2.0
+Date: Wed, 01 Jul 2026 23:13:41 +0000
+Message-ID: <537609.r4613410579@nixpkgs.nixlore.dev>
+In-Reply-To: <537609@nixpkgs.nixlore.dev>
+References: <537609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537608
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537609#pullrequestreview-4613410579
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 89965dcd52e549dfd8e94c80252e8bc22e824068.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
