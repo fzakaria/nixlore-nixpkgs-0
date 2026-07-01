@@ -1,15 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ngff-zarr: 0.36.0 -> 0.37.0
-Date: Wed, 01 Jul 2026 22:48:39 +0000
-Message-ID: <537605.merged.1782946119@nixpkgs.nixlore.dev>
-In-Reply-To: <537605@nixpkgs.nixlore.dev>
-References: <537605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzip: security fixes
+Date: Wed, 01 Jul 2026 22:49:22 +0000
+Message-ID: <537595.c4860647802@nixpkgs.nixlore.dev>
+In-Reply-To: <537595@nixpkgs.nixlore.dev>
+References: <537595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537605
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537595#issuecomment-4860647802
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a72d6c48f2b92e4ccfddd81b2eb2fa5370907f76.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537595 --package gzip --package gzip.passthru.tests --package less`
+Commit: `a7a6bd99a28765c664f1863db885b36dc64f5547`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gzip
+- gzip.passthru.tests.makecheck
+- less
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gzip
+- gzip.passthru.tests.makecheck
+- less
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- gzip
+- gzip.passthru.tests.makecheck
+- less
