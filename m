@@ -1,17 +1,17 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] electron-mail: 5.3.7 -> 5.3.8
-Date: Wed, 01 Jul 2026 17:53:12 +0000
-Message-ID: <537500.r4611719546@nixpkgs.nixlore.dev>
-In-Reply-To: <537500@nixpkgs.nixlore.dev>
-References: <537500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frotz and sfrotz: fix changelog link
+Date: Wed, 01 Jul 2026 17:54:25 +0000
+Message-ID: <537516.r4611730178@nixpkgs.nixlore.dev>
+In-Reply-To: <537516@nixpkgs.nixlore.dev>
+References: <537516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537500#pullrequestreview-4611719546
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537516#pullrequestreview-4611730178
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
