@@ -1,58 +1,51 @@
-From: "Tatu Argillander" <tatu.argillander@kouralabs.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vtsls: add lsp initialization smoke test
-Date: Wed, 01 Jul 2026 20:58:31 +0000
-Message-ID: <537568.patch.0b0b9aa32d89@nixpkgs.nixlore.dev>
-In-Reply-To: <537568@nixpkgs.nixlore.dev>
-References: <537568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/btrfs: escape paths for scrubbing
+Date: Wed, 01 Jul 2026 20:59:41 +0000
+Message-ID: <537569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537568/commits/0b0b9aa32d89628c5ea741e92bbdb7909afb9711
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537569
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 389d1a8463a7efefed2a13a7f57678abb164c002)
----
- pkgs/by-name/vt/vtsls/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Escape the paths to the btrfs mount points used in systemd units for
+scrubbing the filesystem.  This means mount points that contain spaces
+or other characters that need escaping can still be used.
 
-diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
-index e5e6ad17db52..7fac88f81b36 100644
---- a/pkgs/by-name/vt/vtsls/package.nix
-+++ b/pkgs/by-name/vt/vtsls/package.nix
-@@ -9,6 +9,8 @@
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   nix-update-script,
-+  vtsls,
-+  runCommand,
- }:
- let
-   pnpm' = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
-@@ -94,6 +96,25 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = nix-update-script { };
-+
-+    tests.smoke =
-+      runCommand "vtsls-smoke-test"
-+        {
-+        }
-+        ''
-+          INIT_REQUEST='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"rootUri":"file:///tmp","workspaceFolders":[{"uri":"file:///tmp","name":"test"}],"capabilities":{}}}'
-+          CONTENT_LENGTH=''${#INIT_REQUEST}
-+
-+          RESPONSE=$(
-+            {
-+              printf "Content-Length: %d\r\n\r\n%s" "$CONTENT_LENGTH" "$INIT_REQUEST"
-+              sleep 1
-+            } | timeout 3  ${lib.getExe vtsls} --stdio 2>&1 | head -c 1000
-+          ) || true
-+
-+          echo "$RESPONSE" | grep -q '"capabilities"'
-+          touch $out
-+        '';
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537569
+base-commit: 0c7ee95e27a79ee8390cceacc8c839a60484af39
