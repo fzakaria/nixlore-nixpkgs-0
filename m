@@ -1,55 +1,42 @@
-From: "Guy Chronister" <guychronister@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/68] scss-lint: update ffi dependency
-Date: Wed, 01 Jul 2026 21:44:09 +0000
-Message-ID: <537589.patch.d67d2c224b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/68] stable-diffusion-cpp: master-703-bb90bfa -> master-719-f440ad9
+Date: Wed, 01 Jul 2026 21:44:10 +0000
+Message-ID: <537589.patch.29d2893ca38d@nixpkgs.nixlore.dev>
 In-Reply-To: <537589@nixpkgs.nixlore.dev>
 References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/d67d2c224b56cc16c919abd552390bf782c19a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/29d2893ca38dd3efa838d1d4e1eb9336fa11ac4d
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scss-lint/Gemfile.lock | 4 ++--
- pkgs/by-name/sc/scss-lint/gemset.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/st/stable-diffusion-cpp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scss-lint/Gemfile.lock b/pkgs/by-name/sc/scss-lint/Gemfile.lock
-index 8f6ebd379216..7b9e58ae45e4 100644
---- a/pkgs/by-name/sc/scss-lint/Gemfile.lock
-+++ b/pkgs/by-name/sc/scss-lint/Gemfile.lock
-@@ -1,7 +1,7 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    ffi (1.17.2)
-+    ffi (1.17.4)
-     rb-fsevent (0.11.2)
-     rb-inotify (0.11.1)
-       ffi (~> 1.0)
-@@ -20,4 +20,4 @@ DEPENDENCIES
-   scss_lint
+diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
+index db590a7f7fdf..3e72bad4ad3b 100644
+--- a/pkgs/by-name/st/stable-diffusion-cpp/package.nix
++++ b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
+@@ -42,7 +42,7 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "stable-diffusion-cpp";
+-  version = "master-703-bb90bfa";
++  version = "master-719-f440ad9";
  
- BUNDLED WITH
--   2.7.1
-+   2.7.2
-diff --git a/pkgs/by-name/sc/scss-lint/gemset.nix b/pkgs/by-name/sc/scss-lint/gemset.nix
-index 7300ead8b4b2..4a8ff7693705 100644
---- a/pkgs/by-name/sc/scss-lint/gemset.nix
-+++ b/pkgs/by-name/sc/scss-lint/gemset.nix
-@@ -4,10 +4,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "19kdyjg3kv7x0ad4xsd4swy5izsbb1vl1rpb6qqcqisr5s23awi9";
-+      sha256 = "1kqasqvy8d7r09ri4n6bkdwbk63j7afd9ilsw34nzlgh0qp69ldw";
-       type = "gem";
-     };
--    version = "1.17.2";
-+    version = "1.17.4";
+   outputs = [
+     "out"
+@@ -52,8 +52,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "leejet";
+     repo = "stable-diffusion.cpp";
+-    rev = "master-703-bb90bfa";
+-    hash = "sha256-5XRz7yO6N3Y7SN73smvuw/B1fhm2NrftKbL0W/lZrtE=";
++    rev = "master-719-f440ad9";
++    hash = "sha256-GkaEqBz5PR5hk1vMAVEAM32dYroHlZ0Qg/fISkhA8qs=";
+     fetchSubmodules = true;
    };
-   rb-fsevent = {
-     groups = [ "default" ];
+ 
