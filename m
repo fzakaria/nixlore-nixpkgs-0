@@ -1,19 +1,61 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "colin-small" <colin-small@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: redis: flaky tests?
-Date: Wed, 01 Jul 2026 11:38:03 +0000
-Message-ID: <537321.c4854081016@nixpkgs.nixlore.dev>
-In-Reply-To: <537321@nixpkgs.nixlore.dev>
-References: <537321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_orca-slicer_2.3.2_=E2=86=92_2.4.1?=
+Date: Wed, 01 Jul 2026 11:41:01 +0000
+Message-ID: <537383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537321#issuecomment-4854081016
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537383
+X-GitHub-Login: colin-small
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attaching logs for three subsequent runs (all failed)
+### Nixpkgs version
 
-[redis3.log](https://github.com/user-attachments/files/29549567/redis3.log)
-[redis2.log](https://github.com/user-attachments/files/29549569/redis2.log)
-[redis.log](https://github.com/user-attachments/files/29549568/redis.log)
+- Unstable (26.11)
+
+### Package name
+
+orca-slicer
+
+### Upstream version
+
+2.4.1
+
+### Nixpkgs version
+
+2.3.2
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@zhaofengli  @ovlach @pinpox @liberodark
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537383
