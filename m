@@ -1,43 +1,50 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] batman-adv: 2026.1 -> 2026.2
-Date: Wed, 01 Jul 2026 00:54:07 +0000
-Message-ID: <537210.c4849241956@nixpkgs.nixlore.dev>
-In-Reply-To: <537210@nixpkgs.nixlore.dev>
-References: <537210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libssh2: patch CVE-2025-15661, CVE-2026-55199, and CVE-2026-55200
+Date: Wed, 01 Jul 2026 00:57:53 +0000
+Message-ID: <537250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537210#issuecomment-4849241956
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537250
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+for vulnerability information, see: https://seclists.org/oss-sec/2026/q2/1010.
+patches are pulled from debian as upstream fixes don't cleanly apply.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 537210 --additional-package nixosTests.systemd-networkd-batadv`
-Commit: `eb9d0efb6ed3e67ff1fc8e8284fb8cbeb9e00aeb`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.systemd-networkd-batadv
-
-  :white_check_mark: 13 packages built:
-
-- alfred
-- batctl
-- linuxKernel.packages.linux_5_10.batman_adv
-- linuxKernel.packages.linux_5_15.batman_adv
-- linuxKernel.packages.linux_6_1.batman_adv
-- linuxKernel.packages.linux_6_12.batman_adv
-- linuxPackages.batman_adv (linuxKernel.packages.linux_6_18.batman_adv)
-- linuxKernel.packages.linux_6_6.batman_adv
-- linuxKernel.packages.linux_7_0.batman_adv
-- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_7_1.batman_adv)
-- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
-- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv, linuxPackages_xanmod_stable.batman_adv)
-- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+GitHub: https://github.com/NixOS/nixpkgs/pull/537250
+base-commit: c4c9ab3a7d5c6220ab7af2db605bcec5bccea3dc
