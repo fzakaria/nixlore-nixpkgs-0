@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.196 -> 2.1.197
-Date: Wed, 01 Jul 2026 12:04:13 +0000
-Message-ID: <537156.merged.1782907453@nixpkgs.nixlore.dev>
-In-Reply-To: <537156@nixpkgs.nixlore.dev>
-References: <537156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.msgspec: 0.20.0 -> 0.21.1
+Date: Wed, 01 Jul 2026 12:06:48 +0000
+Message-ID: <537392.r4608746569@nixpkgs.nixlore.dev>
+In-Reply-To: <537392@nixpkgs.nixlore.dev>
+References: <537392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537156
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537392#pullrequestreview-4608746569
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe759d59396db249b1a4479c52ea53ed3842451.
+The PR's base branch is set to `master`, but this PR causes 3550 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
