@@ -1,20 +1,15 @@
-From: "WiredMic" <WiredMic@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espeak-ng: Fix mbrola functionality due to broken path
-Date: Mon, 29 Jun 2026 22:08:23 +0000
-Message-ID: <511135.r4595725092@nixpkgs.nixlore.dev>
-In-Reply-To: <511135@nixpkgs.nixlore.dev>
-References: <511135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] picotool: add missing mbedtls
+Date: Wed, 01 Jul 2026 11:26:44 +0000
+Message-ID: <511190.closed.1782905204@nixpkgs.nixlore.dev>
+In-Reply-To: <511190@nixpkgs.nixlore.dev>
+References: <511190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511135#pullrequestreview-4595725092
-X-GitHub-Login: WiredMic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511190
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-Follows https://nixos.org/manual/nixpkgs/stable/#pkgs-replacevars.
-
-Reviewed-by: WiredMic <WiredMic@users.noreply.github.com>
+Closed without merging.
