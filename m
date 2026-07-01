@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.pillow: 12.2.0 -> 12.3.0
-Date: Wed, 01 Jul 2026 23:24:23 +0000
-Message-ID: <537619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pillow: 12.2.0 -> 12.3.0
+Date: Wed, 01 Jul 2026 23:24:24 +0000
+Message-ID: <537619.patch.2ca6a6c41db9@nixpkgs.nixlore.dev>
+In-Reply-To: <537619@nixpkgs.nixlore.dev>
+References: <537619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537619/commits/2ca6a6c41db974a0002b1c7549e505983e310320
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #537560.
+https://pillow.readthedocs.io/en/stable/releasenotes/12.3.0.html
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes:
+CVE-2026-55798, CVE-2026-54059, CVE-2026-54060, CVE-2026-55379,
+CVE-2026-55380
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f71b8a5c7d25f082f96687e56ae1b54723a2437f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537619
-base-commit: e66f7a675a359fd0374fa163273c2cc82194396c
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index e2c0b2eb75ad..e19a87b695eb 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -42,14 +42,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pillow";
+-  version = "12.2.0";
++  version = "12.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "python-pillow";
+     repo = "pillow";
+     tag = version;
+-    hash = "sha256-7w6FbZLTAoUMvLtSPvafk3wSRv8TrkAAfgZ/dfu3HpA=";
++    hash = "sha256-kmUlgR+f75Y8DAKKPdEbchLLgg0m95oyVP53WTQni88=";
+   };
+ 
+   build-system = [
