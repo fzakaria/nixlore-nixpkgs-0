@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/68] stable-diffusion-cpp-vulkan: master-703-bb90bfa -> master-719-f440ad9
-Date: Wed, 01 Jul 2026 21:44:11 +0000
-Message-ID: <537589.patch.70929cf74399@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/68] stable-diffusion-cpp-cuda: master-703-bb90bfa -> master-719-f440ad9
+Date: Wed, 01 Jul 2026 21:44:12 +0000
+Message-ID: <537589.patch.7c85452bdf55@nixpkgs.nixlore.dev>
 In-Reply-To: <537589@nixpkgs.nixlore.dev>
 References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/70929cf74399fef46e903ae1bb61592bd1abbcef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/7c85452bdf5586f764f1f9a69a8f6f3ed6058586
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
