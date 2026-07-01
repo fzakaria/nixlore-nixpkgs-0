@@ -1,31 +1,26 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioping: Fix cross compilation
-Date: Wed, 01 Jul 2026 17:30:12 +0000
-Message-ID: <537128.r4611557677@nixpkgs.nixlore.dev>
-In-Reply-To: <537128@nixpkgs.nixlore.dev>
-References: <537128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: replace gnu parallel with xargs for paralellism
+Date: Wed, 01 Jul 2026 17:32:27 +0000
+Message-ID: <537418.c4858397338@nixpkgs.nixlore.dev>
+In-Reply-To: <537418@nixpkgs.nixlore.dev>
+References: <537418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537128#pullrequestreview-4611557677
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537418#issuecomment-4858397338
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah I think so too.
 
-## `nixpkgs-review` result
+But parallel could help, in the cases where suppose:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Available bandwidth is: 100MB/s
+We have two models two download, one from huggingface
+another from ollama server.
 
-Command: `nixpkgs-review pr 537128`
-Commit: `b265f0d684fa43dc53f0d6bd7781a7a38cb539cd`
+1. official ollama server is providing 40MB/s
+2. remaining bandwidth (60MB/s) could be utilised if we download another model parallely from huggingface.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ioping
-
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+IMHO, keep this.
