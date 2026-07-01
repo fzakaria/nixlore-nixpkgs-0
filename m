@@ -1,17 +1,24 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tw: init at 0-unstable-2026-06-23
-Date: Wed, 01 Jul 2026 09:00:46 +0000
-Message-ID: <537035.r4607360876@nixpkgs.nixlore.dev>
-In-Reply-To: <537035@nixpkgs.nixlore.dev>
-References: <537035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Drop a lot of my maintainership
+Date: Wed, 01 Jul 2026 09:02:49 +0000
+Message-ID: <537033.rc3504574990@nixpkgs.nixlore.dev>
+In-Reply-To: <537033.rc3503679016@nixpkgs.nixlore.dev>
+References: <537033@nixpkgs.nixlore.dev> <537033.rc3503679016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537035#pullrequestreview-4607360876
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537033#discussion_r3504574990
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/icingaweb2/ipl.nix b/pkgs/servers/icingaweb2/ipl.nix
+> @@ -28,9 +28,6 @@ stdenvNoCC.mkDerivation rec {
+>      homepage = "https://github.com/Icinga/icinga-php-library";
+>      license = lib.licenses.mit;
+>      platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [
+> -      das_j
+> -      helsinki-Jo
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+woah i did not saw it :o
