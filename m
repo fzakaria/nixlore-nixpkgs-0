@@ -1,15 +1,33 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] skypilot: fix for incompat. w/ defaults handling in click >= 8.2; wrap websocket_proxy.py with wrapPythonProgramsIn
-Date: Wed, 01 Jul 2026 19:41:58 +0000
-Message-ID: <537544.c4859452887@nixpkgs.nixlore.dev>
-In-Reply-To: <537544@nixpkgs.nixlore.dev>
-References: <537544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmw: 0.50.0 -> 0.51.0
+Date: Wed, 01 Jul 2026 19:42:37 +0000
+Message-ID: <537174.rc3508623885@nixpkgs.nixlore.dev>
+In-Reply-To: <537174.patch.6a5ce8a41269@nixpkgs.nixlore.dev>
+References: <537174@nixpkgs.nixlore.dev> <537174.patch.6a5ce8a41269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537544#issuecomment-4859452887
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537174#discussion_r3508623885
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/op/openmw/package.nix b/pkgs/by-name/op/openmw/package.nix
+> @@ -133,6 +134,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "OPENMW_OSX_DEPLOYMENT" isDarwin)
+>    ];
+>  
+> +  env.LANG = "C.UTF-8";
+> +
+> +  passthru.updateScript = nix-update-script { };
+
+```suggestion
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "openmw-(.*)"
+    ];
+  };
+```
+
+Since they prefix the tag, this should be necessary.
