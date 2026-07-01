@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nak: 0.19.13 -> 0.20.0
-Date: Wed, 01 Jul 2026 18:28:01 +0000
-Message-ID: <537526.patch.eff113acd985@nixpkgs.nixlore.dev>
-In-Reply-To: <537526@nixpkgs.nixlore.dev>
-References: <537526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Wed, 01 Jul 2026 18:28:05 +0000
+Message-ID: <537167.rc3508235307@nixpkgs.nixlore.dev>
+In-Reply-To: <537167.rc3501659283@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev> <537167.rc3501659283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537526/commits/eff113acd985cb3e522eb90f9391eb09504ea62c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3508235307
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nak/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
+> @@ -1,38 +1,85 @@
+> [...]
+>          )
+> 
+> -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
+> +        tmpdir.cleanup()
+> +        tmpdir = short_tmpdir
+> 
+> -    return TemporaryDirectory(prefix="nixos-rebuild.")
+> +    assert len(tmpdir.name) <= MAX_TMPDIR_LENGTH, f"Temporary directory is too long: {tmpdir.name}, please specify a shorter one so Unix domain sockets can work."
 
-diff --git a/pkgs/by-name/na/nak/package.nix b/pkgs/by-name/na/nak/package.nix
-index 82897c04a719..76e04a15401b 100644
---- a/pkgs/by-name/na/nak/package.nix
-+++ b/pkgs/by-name/na/nak/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nak";
--  version = "0.19.13";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "fiatjaf";
-     repo = "nak";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bM91nnwQxcqzWFFFJXEmCJ1DKBIKb/o/qTwRjxCc15Q=";
-+    hash = "sha256-jewvap5dYDpW7kqN2BvJuaqXG8C+gya9y6NxwPQhR4I=";
-   };
- 
--  vendorHash = "sha256-hpvBJXtzKWY5Kuy72qMtw8wuS9ejGy1wT+h28gACsXw=";
-+  vendorHash = "sha256-gDBDN+loVtsTTj8J1sFlWqMgcdlKepj/16hLkiQEmTs=";
- 
-   ldflags = [
-     "-s"
+> What do other SSH implementations do to make this work? I'm happy to start a conversation with OpenSSH itself to see if they're willing to take on some of this burden.
+
+We don't really support any other OpenSSH except OpenSSH right now, but I think there exists others like dropbear and I am not sure they have the same limitations or even if the current code actually works on it or not.
