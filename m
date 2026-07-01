@@ -1,42 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux/common-config: update for 7.2-rc1
-Date: Wed, 01 Jul 2026 11:13:15 +0000
-Message-ID: <537372.patch.c9621f9d8393@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_testing: 7.1-rc7 -> 7.2-rc1
+Date: Wed, 01 Jul 2026 11:13:16 +0000
+Message-ID: <537372.patch.12b4e5801f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <537372@nixpkgs.nixlore.dev>
 References: <537372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537372/commits/c9621f9d8393981db316f9dd991b318bfc5ac707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537372/commits/12b4e5801f9b6a6b345c8e80c1bce138739e9a24
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8c1c48baf88ac745fb9a91818cc05d844446ba39)
+(cherry picked from commit 853901a31bddc8bdc9edde693f649f0e50edcfc5)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 0cd3cc6a99f5..87ec40c2105c 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -827,13 +827,15 @@ let
-       # enable temporary caching of the last request_key() result
-       KEYS_REQUEST_CACHE = yes;
-       # randomized slab caches
--      RANDOM_KMALLOC_CACHES = whenAtLeast "6.6" yes;
-+      RANDOM_KMALLOC_CACHES = whenBetween "6.6" "7.2" yes;
-+      KMALLOC_PARTITION_CACHES = whenAtLeast "7.2" yes;
-+      KMALLOC_PARTITION_RANDOM = whenAtLeast "7.2" yes;
- 
-       # NIST SP800-90A DRBG modes - enabled by most distributions
-       #   and required by some out-of-tree modules (ShuffleCake)
-       #   This does not include the NSA-backdoored Dual-EC mode from the same NIST publication.
--      CRYPTO_DRBG_HASH = yes;
--      CRYPTO_DRBG_CTR = yes;
-+      CRYPTO_DRBG_HASH = whenOlder "7.2" yes;
-+      CRYPTO_DRBG_CTR = whenOlder "7.2" yes;
- 
-       # Enable KFENCE
-       # See: https://docs.kernel.org/dev-tools/kfence.html
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index e861cafff263..37450a91758e 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.1-rc7",
+-        "hash": "sha256:1jncfqvbiwsvvhiqs23paiy7xvsbmqcpxj02jwvy0albp16kfxd7",
++        "version": "7.2-rc1",
++        "hash": "sha256:1gpwr6n3cc2hqg36gy9g9w4rxawpz3y126j752z4zyls6h80b43v",
+         "lts": false
+     },
+     "6.1": {
