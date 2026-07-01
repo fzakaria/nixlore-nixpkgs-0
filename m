@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.13.0 -> 3.18.0
-Date: Wed, 01 Jul 2026 15:24:38 +0000
-Message-ID: <537464.c4856920034@nixpkgs.nixlore.dev>
-In-Reply-To: <537464@nixpkgs.nixlore.dev>
-References: <537464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lix: init buildMachines
+Date: Wed, 01 Jul 2026 15:24:49 +0000
+Message-ID: <537162.rc3507145356@nixpkgs.nixlore.dev>
+In-Reply-To: <537162.rc3506762117@nixpkgs.nixlore.dev>
+References: <537162@nixpkgs.nixlore.dev> <537162.rc3506762117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537464#issuecomment-4856920034
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537162#discussion_r3507145356
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/nixos/modules/config/lix-remote-build.nix b/nixos/modules/config/lix-remote-build.nix
+> @@ -0,0 +1,211 @@
+> [...]
+> +    lix.buildMachines = lib.mkOption {
+> +      default = { };
+> +      description = ''
+> +        Lix TOML configuration for remote builders
+> +      '';
+> +      type = types.submodule {
+> +        options = {
+> +          version = mkOption {
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+A compromise could be setting `internal = true`. That would still be part of the rfc42-style config, allowing external changes, but the option would be hidden from docs and not fall within nixpkgs stability guarantees.
