@@ -1,19 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Wed, 01 Jul 2026 18:05:27 +0000
-Message-ID: <534657.rc3508117251@nixpkgs.nixlore.dev>
-In-Reply-To: <534657.rc3494540897@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev> <534657.rc3494540897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rufin: init at 0.7.8
+Date: Wed, 01 Jul 2026 18:10:24 +0000
+Message-ID: <534739.r4611831517@nixpkgs.nixlore.dev>
+In-Reply-To: <534739@nixpkgs.nixlore.dev>
+References: <534739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#discussion_r3508117251
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534739#pullrequestreview-4611831517
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CLAUDE.md b/CLAUDE.md
-> @@ -0,0 +1 @@
-> +AGENTS.md
+Approved.
 
-we could just patch the nixpkgs `claude-code` derivation to respect AGENTS.md.
+Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
