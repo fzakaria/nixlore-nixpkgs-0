@@ -1,27 +1,19 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _3beans: init at 0-unstable-2026-06-17
-Date: Wed, 01 Jul 2026 06:23:06 +0000
-Message-ID: <528345.c4850866285@nixpkgs.nixlore.dev>
-In-Reply-To: <528345@nixpkgs.nixlore.dev>
-References: <528345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.41.0 -> 3.44.0
+Date: Wed, 01 Jul 2026 11:49:54 +0000
+Message-ID: <528136.r4608615275@nixpkgs.nixlore.dev>
+In-Reply-To: <528136@nixpkgs.nixlore.dev>
+References: <528136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528345#issuecomment-4850866285
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528136#pullrequestreview-4608615275
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 528345`
-Commit: `80079fe2beb6d8ffc8f496492a58e4b54780f54b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _3beans
+Reviewed-by: blitz <blitz@users.noreply.github.com>
