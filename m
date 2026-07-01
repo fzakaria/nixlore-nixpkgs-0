@@ -1,27 +1,17 @@
-From: "talal" <talal@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remnote: 1.26.11 -> 1.26.20
-Date: Wed, 01 Jul 2026 05:07:56 +0000
-Message-ID: <537180.c4850434996@nixpkgs.nixlore.dev>
-In-Reply-To: <537180@nixpkgs.nixlore.dev>
-References: <537180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Wed, 01 Jul 2026 05:08:54 +0000
+Message-ID: <537139.c4850439351@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537180#issuecomment-4850434996
-X-GitHub-Login: talal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#issuecomment-4850439351
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Sorry, i released https://github.com/LordGrimmauld/run0-sudo-shim/releases/tag/1.4.1, i forgot to set version field in Cargo.toml for 1.4.0, fixed now in 1.4.1 (i decided against force-pushing the existing tag, i heard of a package repository that does not like that for reproducibility reasons)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537180`
-Commit: `d7a2ca0226934ea5c1a33a118c47ad7a1546027e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- remnote
+ok, updated.
