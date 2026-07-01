@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jacobmichels" <jacobmichels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/tailscale: order tailscaled after network-online.target
-Date: Wed, 01 Jul 2026 15:38:12 +0000
-Message-ID: <529035.rc3507247295@nixpkgs.nixlore.dev>
-In-Reply-To: <529035.patch.71b1e12368eb@nixpkgs.nixlore.dev>
-References: <529035@nixpkgs.nixlore.dev> <529035.patch.71b1e12368eb@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 17:22:13 +0000
+Message-ID: <529035.rc3507876183@nixpkgs.nixlore.dev>
+In-Reply-To: <529035.rc3507247295@nixpkgs.nixlore.dev>
+References: <529035@nixpkgs.nixlore.dev> <529035.rc3507247295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#discussion_r3507247295
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#discussion_r3507876183
+X-GitHub-Login: jacobmichels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        lib.optional config.networking.networkmanager.enable "NetworkManager-wait-online.service"
 > +        # `wants` pulls the barrier in so this `after` isn't inert (#527403)
 
-Please make the comment so, that they contain the most relevant information without vising the issues. Also please use direct links.
+Done 👍
