@@ -1,55 +1,81 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ollama: replace gnu parallel with xargs for paralellism
-Date: Wed, 01 Jul 2026 13:14:19 +0000
-Message-ID: <537418.patch.5fbdffc22319@nixpkgs.nixlore.dev>
-In-Reply-To: <537418@nixpkgs.nixlore.dev>
-References: <537418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.swh-shard: 2.2.0 -> 2.2.1
+Date: Wed, 01 Jul 2026 13:14:24 +0000
+Message-ID: <537398.c4855310889@nixpkgs.nixlore.dev>
+In-Reply-To: <537398@nixpkgs.nixlore.dev>
+References: <537398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537418/commits/5fbdffc22319914cc1e03a439b4b37a55cfd6878
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537398#issuecomment-4855310889
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch the model pulling mechanism from pkgs.parallel to standard xargs paired with nproc. This removes GNU Parallel (Perl runtime dependency) from system closure.
+## :x: `nixpkgs-review` result
 
-Dynamically limit parallel execution threads to the system core count using nproc.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537398`
+Commit: [`0e5c6e5e7f19e54a95f66d51235c95f614dbdf41`](https://github.com/NixOS/nixpkgs/commit/0e5c6e5e7f19e54a95f66d51235c95f614dbdf41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e5c6e5e7f19e54a95f66d51235c95f614dbdf41..pull/537398/head))
+Merge: [`766ec8d9232cc0fe52be1eb0fe7ac1df605390b5`](https://github.com/NixOS/nixpkgs/commit/766ec8d9232cc0fe52be1eb0fe7ac1df605390b5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/28519624321/attempts/1
+
 ---
- nixos/modules/services/misc/ollama.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index bc1693f1902e..4ba0ccb6db7d 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -306,16 +306,18 @@ in
-       script =
-         let
-           binaryInputs = lib.mapAttrs (_: lib.getExe) {
--            parallel = pkgs.parallel;
-             awk = pkgs.gawk;
-             sed = pkgs.gnused;
-           };
-+
-           inherit (binaryInputs)
--            parallel
-             awk
-             sed
-             ;
- 
-+          nproc = lib.getExe' pkgs.coreutils "nproc";
-+          xargs = lib.getExe' pkgs.findutils "xargs";
-+
-           declaredModelsRegex = lib.pipe cfg.loadModels [
-             (map lib.escapeRegex)
-             (lib.concatStringsSep "|")
-@@ -344,7 +346,7 @@ in
-             fi
-           ''}
- 
--          '${parallel}' --tag '${ollama}' pull ::: ${lib.escapeShellArgs cfg.loadModels}
-+          printf "%s\0" ${lib.escapeShellArgs cfg.loadModels} | '${xargs}' -0 -r -n 1 -P "$('${nproc}')" '${ollama}' pull
-         '';
-     };
- 
+  :white_check_mark: 11 packages built:
+
+- python313Packages.swh-export
+- python313Packages.swh-objstorage
+- python313Packages.swh-scheduler
+- python313Packages.swh-shard
+- python313Packages.swh-storage
+- python314Packages.swh-export
+- python314Packages.swh-objstorage
+- python314Packages.swh-scheduler
+- python314Packages.swh-shard
+- python314Packages.swh-storage
+- swh
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- python313Packages.swh-export
+- python313Packages.swh-objstorage
+- python313Packages.swh-scheduler
+- python313Packages.swh-shard
+- python313Packages.swh-storage
+- python314Packages.swh-export
+- python314Packages.swh-objstorage
+- python314Packages.swh-scheduler
+- python314Packages.swh-shard
+- python314Packages.swh-storage
+- swh
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- python313Packages.swh-export
+- python314Packages.swh-export
+- swh
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.swh-objstorage
+- python313Packages.swh-scheduler
+- python313Packages.swh-shard
+- python313Packages.swh-storage
+- python314Packages.swh-objstorage
+- python314Packages.swh-scheduler
+- python314Packages.swh-shard
+- python314Packages.swh-storage
