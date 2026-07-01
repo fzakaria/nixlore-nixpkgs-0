@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: Allow disallowed attrs to depend on other disallowed attrs
-Date: Wed, 01 Jul 2026 22:52:54 +0000
-Message-ID: <537051.c4860664901@nixpkgs.nixlore.dev>
-In-Reply-To: <537051@nixpkgs.nixlore.dev>
-References: <537051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gb-backup: unstable-2021-10-27 -> 0-unstable-2026-06-05; lepton: remove
+Date: Wed, 01 Jul 2026 23:20:09 +0000
+Message-ID: <536806.rc3509563784@nixpkgs.nixlore.dev>
+In-Reply-To: <536806.rc3509063881@nixpkgs.nixlore.dev>
+References: <536806@nixpkgs.nixlore.dev> <536806.rc3509063881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537051#issuecomment-4860664901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536806#discussion_r3509563784
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #537612
+> diff --git a/pkgs/by-name/gb/gb-backup/package.nix b/pkgs/by-name/gb/gb-backup/package.nix
+> @@ -1,36 +1,27 @@
+> [...]
+> -  lepton,
+>  }:
+>  
+> -buildGoModule {
+> +buildGoModule (finalAttrs: {
+>    pname = "gb-backup";
+> -  version = "unstable-2021-10-27";
+> +  version = "0-unstable-2026-06-05";
+
+Done
