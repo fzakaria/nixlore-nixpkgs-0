@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Reapply "postgresql: fix overrides being forgotten on withPackages"
-Date: Wed, 01 Jul 2026 21:34:33 +0000
-Message-ID: <536758.r4613004991@nixpkgs.nixlore.dev>
-In-Reply-To: <536758@nixpkgs.nixlore.dev>
-References: <536758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_pdfcpu:_0.12.1_=E2=86=92_0.13.0?=
+Date: Wed, 01 Jul 2026 21:55:18 +0000
+Message-ID: <536888.c4860342521@nixpkgs.nixlore.dev>
+In-Reply-To: <536888@nixpkgs.nixlore.dev>
+References: <536888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536758#pullrequestreview-4613004991
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536888#issuecomment-4860342521
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Still evaluates successfully for me.
-
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
