@@ -1,44 +1,18 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "colin-small" <colin-small@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdfind: autoreconf to fix build with gcc 16
-Date: Wed, 01 Jul 2026 18:26:01 +0000
-Message-ID: <537417.c4858903585@nixpkgs.nixlore.dev>
-In-Reply-To: <537417@nixpkgs.nixlore.dev>
-References: <537417@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_orca-slicer_2.3.2_=E2=86=92_2.4.1?=
+Date: Wed, 01 Jul 2026 18:26:37 +0000
+Message-ID: <537383.c4858907696@nixpkgs.nixlore.dev>
+In-Reply-To: <537383@nixpkgs.nixlore.dev>
+References: <537383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537417#issuecomment-4858903585
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537383#issuecomment-4858907696
+X-GitHub-Login: colin-small
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> https://github.com/NixOS/nixpkgs/pull/534163
+> This exists, do you still want 2.4.1?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
-
-Command: `nixpkgs-review pr 537417 -p rdfind`
-Commit: [`8f4a585ef78fec392aa9b33b73f595e7b3d660ba`](https://github.com/NixOS/nixpkgs/commit/8f4a585ef78fec392aa9b33b73f595e7b3d660ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f4a585ef78fec392aa9b33b73f595e7b3d660ba..pull/537417/head))
-Merge: [`ad8c6c89f817a28e727f72e3a4e0b81d7f034485`](https://github.com/NixOS/nixpkgs/commit/ad8c6c89f817a28e727f72e3a4e0b81d7f034485)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/28538707796/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rdfind
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rdfind
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- rdfind
+I would prefer 2.4.1 if possible but 2.4.0 would be acceptable as well.
