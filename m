@@ -2,14 +2,14 @@ From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-aws-lc-sys: init at 5.0.0
 Date: Wed, 01 Jul 2026 00:58:45 +0000
-Message-ID: <537243.c4849268649@nixpkgs.nixlore.dev>
+Message-ID: <537243.closed.1782867525@nixpkgs.nixlore.dev>
 In-Reply-To: <537243@nixpkgs.nixlore.dev>
 References: <537243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537243#issuecomment-4849268649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537243
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since I last looked at this, aws-lc-rs added better pkg-config support, so there's no need for this anymore.
+Closed without merging.
