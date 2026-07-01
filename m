@@ -1,27 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyberstrike: init at 1.1.14
-Date: Wed, 01 Jul 2026 20:55:33 +0000
-Message-ID: <537224.c4859965257@nixpkgs.nixlore.dev>
-In-Reply-To: <537224@nixpkgs.nixlore.dev>
-References: <537224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: patch CVE-2026-13482
+Date: Wed, 01 Jul 2026 21:04:07 +0000
+Message-ID: <537116.c4860021390@nixpkgs.nixlore.dev>
+In-Reply-To: <537116@nixpkgs.nixlore.dev>
+References: <537116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537224#issuecomment-4859965257
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537116#issuecomment-4860021390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537224`
-Commit: `e07a1255a85d2b8eb757aa96005caca8ee8dd5ae`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cyberstrike
+Successfully created backport PR for `release-26.05`:
+- #537570
