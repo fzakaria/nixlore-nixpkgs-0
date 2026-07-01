@@ -1,51 +1,243 @@
-From: "skwig" <skwig@users.noreply.github.com>
+From: "skwig" <16136203+skwig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freelens: init at 1.10.3
-Date: Wed, 01 Jul 2026 21:40:50 +0000
-Message-ID: <537587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freelens: init at 1.10.3
+Date: Wed, 01 Jul 2026 21:40:51 +0000
+Message-ID: <537587.patch.3e9a85fa1e66@nixpkgs.nixlore.dev>
+In-Reply-To: <537587@nixpkgs.nixlore.dev>
+References: <537587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537587/commits/3e9a85fa1e66f7df1781514424f780e1d097a21b
 X-GitHub-Login: skwig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[freelens](https://github.com/freelensapp/freelens) is a user interface for managing Kubernetes clusters.
-
-This built from source package would supersede the existing appimage based [freelens-bin](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/fr/freelens-bin/package.nix) package, which is also maintained by me.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenCode (opencode/big-pickle)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537587
-base-commit: e9518a982afd402d4e3dc71c2d5449e80b76998a
+ pkgs/by-name/fr/freelens/package.nix | 217 +++++++++++++++++++++++++++
+ 1 file changed, 217 insertions(+)
+ create mode 100644 pkgs/by-name/fr/freelens/package.nix
+
+diff --git a/pkgs/by-name/fr/freelens/package.nix b/pkgs/by-name/fr/freelens/package.nix
+new file mode 100644
+index 000000000000..cdb2e624247d
+--- /dev/null
++++ b/pkgs/by-name/fr/freelens/package.nix
+@@ -0,0 +1,217 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  buildGoModule,
++  pnpm_10,
++  nodejs,
++  electron_41,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  autoPatchelfHook,
++  writeShellScript,
++  nix-update,
++  kubectl,
++  kubernetes-helm,
++}:
++
++let
++  electron = electron_41;
++  pnpm = pnpm_10;
++
++  k8sProxy = buildGoModule rec {
++    pname = "freelens-k8s-proxy";
++    version = "1.8.0";
++
++    src = fetchFromGitHub {
++      owner = "freelensapp";
++      repo = "freelens-k8s-proxy";
++      tag = "v${version}";
++      hash = "sha256-PixT2vIO38f93HwzKfeFTHutyN9o1bs34ebeLYoNHGY=";
++    };
++
++    vendorHash = "sha256-wpkzK4mdL+veKOoMoYvGYu9nkdUlScScLXuSHgEgMhw=";
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X main.version=${version}"
++    ];
++  };
++
++  resourcesDir =
++    if stdenv.hostPlatform.isLinux then
++      "$out/share/freelens/resources"
++    else if stdenv.hostPlatform.isDarwin then
++      "$out/Applications/Freelens.app/Contents/Resources"
++    else
++      throw "unsupported platform: ${stdenv.hostPlatform.parsed.kernel.name}";
++
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "freelens";
++  version = "1.10.3";
++
++  src = fetchFromGitHub {
++    owner = "freelensapp";
++    repo = "freelens";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-lkIFlYZ989qVZHVj7M8/suxcmpJBSN9Uc43eyALaIqs=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 4;
++    hash = "sha256-trQIr20n1yhg/GAW2lwtSvEpMDRjZHDJw6T6C5Ua2JM=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpmConfigHook
++    pnpm
++    makeWrapper
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    copyDesktopItems
++    autoPatchelfHook
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    (lib.getLib stdenv.cc.cc)
++  ];
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  postPatch = ''
++    # Disable postbuild which downloads prebuilt freelens-k8s-proxy, kubectl and helm.
++    # We symlink them into the resources directory instead.
++    substituteInPlace package.json --replace-fail '"postbuild"' '"_postbuild"'
++
++    substituteInPlace packages/core/src/common/vars/lens-resources-dir.injectable.ts \
++      --replace-fail "process.resourcesPath" "\"${resourcesDir}\""
++  '';
++
++  preBuild = ''
++    cp -r ${electron.dist} electron-dist
++    chmod -R u+w electron-dist
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm build
++
++    cd freelens
++    pnpm build:resources:license
++    pnpm build:resources:tray
++    cd ..
++
++    touch freelens/pnpm-lock.yaml
++
++    cd freelens
++    pnpm exec electron-builder --dir \
++      -c.electronDist=$(realpath ../electron-dist) \
++      -c.electronVersion=${electron.version} \
++      ${lib.optionalString stdenv.hostPlatform.isDarwin "-c.mac.identity=null"}
++    cd ..
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++  ''
++  + lib.optionalString stdenv.hostPlatform.isLinux ''
++    mkdir -p $out/share/freelens
++    cp -r freelens/dist/*-unpacked/resources $out/share/freelens/
++    find $out/share/freelens/resources -name '*musl.node' -exec rm -f {} + 2>/dev/null || true
++
++    mkdir -p "$out/share/freelens/resources/${stdenv.hostPlatform.node.arch}"
++    ln -sf ${lib.getExe kubectl} "$out/share/freelens/resources/${stdenv.hostPlatform.node.arch}/kubectl"
++    ln -sf ${lib.getExe kubernetes-helm} "$out/share/freelens/resources/${stdenv.hostPlatform.node.arch}/helm"
++    ln -sf ${k8sProxy}/bin/freelens-k8s-proxy "$out/share/freelens/resources/${stdenv.hostPlatform.node.arch}/freelens-k8s-proxy"
++
++    for size in 16 22 24 32 36 48 64 72 96 128 192 256 512; do
++      icon="freelens/build/icons/''${size}x''${size}.png"
++      if [ -f "$icon" ]; then
++        install -Dm644 "$icon" "$out/share/icons/hicolor/''${size}x''${size}/apps/freelens.png"
++      fi
++    done
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    cp -r freelens/dist/mac*/Freelens.app $out/Applications/
++
++    mkdir -p "$out/Applications/Freelens.app/Contents/Resources/${stdenv.hostPlatform.node.arch}"
++    ln -sf ${lib.getExe kubectl} "$out/Applications/Freelens.app/Contents/Resources/${stdenv.hostPlatform.node.arch}/kubectl"
++    ln -sf ${lib.getExe kubernetes-helm} "$out/Applications/Freelens.app/Contents/Resources/${stdenv.hostPlatform.node.arch}/helm"
++    ln -sf ${k8sProxy}/bin/freelens-k8s-proxy "$out/Applications/Freelens.app/Contents/Resources/${stdenv.hostPlatform.node.arch}/freelens-k8s-proxy"
++  ''
++  + ''
++
++    runHook postInstall
++  '';
++
++  postFixup =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      makeShellWrapper ${lib.getExe electron} $out/bin/freelens \
++        --set ELECTRON_FORCE_IS_PACKAGED 1 \
++        --set ELECTRON_IS_DEV 0 \
++        --add-flags $out/share/freelens/resources/app.asar \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      makeShellWrapper $out/Applications/Freelens.app/Contents/MacOS/Freelens $out/bin/freelens
++    '';
++
++  desktopItems = lib.optional stdenv.hostPlatform.isLinux (makeDesktopItem {
++    name = "freelens";
++    desktopName = "Freelens";
++    exec = "freelens %U";
++    icon = "freelens";
++    type = "Application";
++    comment = "Free IDE for Kubernetes";
++    categories = [
++      "Development"
++      "Network"
++    ];
++    startupWMClass = "Freelens";
++    keywords = [
++      "kubernetes"
++      "k8s"
++      "lens"
++    ];
++  });
++
++  passthru = {
++    inherit (finalAttrs) pnpmDeps;
++    inherit k8sProxy;
++    updateScript = writeShellScript "update-freelens" ''
++      set -euo pipefail
++      ${lib.getExe nix-update} freelens --override-filename ${toString ./package.nix}
++      ${lib.getExe nix-update} freelens-k8s-proxy --override-filename ${toString ./package.nix}
++    '';
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Free IDE for Kubernetes";
++    longDescription = ''
++      Freelens is a free and open-source user interface designed for managing Kubernetes clusters. It provides a standalone application compatible with macOS, Windows, and Linux operating systems, making it accessible to a wide range of users. The application aims to simplify the complexities of Kubernetes management by offering an intuitive and user-friendly interface.
++    '';
++    homepage = "https://github.com/freelensapp/freelens/";
++    changelog = "https://github.com/freelensapp/freelens/releases";
++    license = lib.licenses.mit;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++    maintainers = with lib.maintainers; [ skwig ];
++    platforms = electron.meta.platforms;
++    mainProgram = "freelens";
++  };
++})
