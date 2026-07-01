@@ -1,13 +1,13 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryfs: fix static build and tests
-Date: Wed, 01 Jul 2026 09:51:30 +0000
-Message-ID: <530314.closed.1782899490@nixpkgs.nixlore.dev>
-In-Reply-To: <530314@nixpkgs.nixlore.dev>
-References: <530314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] colloid-cursors: init at 2025-07-19
+Date: Wed, 01 Jul 2026 11:25:12 +0000
+Message-ID: <530080.closed.1782905112@nixpkgs.nixlore.dev>
+In-Reply-To: <530080@nixpkgs.nixlore.dev>
+References: <530080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530314
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530080
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
