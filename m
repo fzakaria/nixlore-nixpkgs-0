@@ -1,215 +1,319 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] esphome-device-builder: init at 1.0.22
-Date: Wed, 01 Jul 2026 10:27:23 +0000
-Message-ID: <537354.patch.d408bb863570@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] esptool: move to python-modules
+Date: Wed, 01 Jul 2026 10:27:24 +0000
+Message-ID: <537354.patch.f6e197fcb929@nixpkgs.nixlore.dev>
 In-Reply-To: <537354@nixpkgs.nixlore.dev>
 References: <537354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537354/commits/d408bb8635709d04492bc78f9be6e7aaaefa9126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537354/commits/f6e197fcb9295217b7c748774187b12d3db0542f
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../es/esphome-device-builder/package.nix     | 190 ++++++++++++++++++
- 1 file changed, 190 insertions(+)
- create mode 100644 pkgs/by-name/es/esphome-device-builder/package.nix
+ pkgs/by-name/es/esptool/package.nix           | 125 +--------------
+ .../python-modules/esptool/default.nix        | 149 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 152 insertions(+), 124 deletions(-)
+ create mode 100644 pkgs/development/python-modules/esptool/default.nix
 
-diff --git a/pkgs/by-name/es/esphome-device-builder/package.nix b/pkgs/by-name/es/esphome-device-builder/package.nix
+diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
+index 6480217bb0a1..69e21f562750 100644
+--- a/pkgs/by-name/es/esptool/package.nix
++++ b/pkgs/by-name/es/esptool/package.nix
+@@ -1,124 +1 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3Packages,
+-  softhsm,
+-  installShellFiles,
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "esptool";
+-  version = "5.3.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "espressif";
+-    repo = "esptool";
+-    tag = "v${version}";
+-    hash = "sha256-NRfXLf8u35/9RD1QxEuV06K3h030qXj5GM+QjvLC6FM=";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs ci
+-
+-    substituteInPlace test/test_espsecure_hsm.py \
+-      --replace-fail "/usr/lib/softhsm" "${lib.getLib softhsm}/lib/softhsm"
+-  '';
+-
+-  build-system = with python3Packages; [
+-    setuptools
+-  ];
+-
+-  dependencies = with python3Packages; [
+-    bitstring
+-    click
+-    cryptography
+-    intelhex
+-    pyserial
+-    pyyaml
+-    reedsolo
+-    rich-click
+-  ];
+-
+-  optional-dependencies = with python3Packages; {
+-    hsm = [ python-pkcs11 ];
+-  };
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
+-
+-  postInstall = ''
+-    rm -v $out/bin/*.py
+-  ''
+-  +
+-    lib.strings.concatMapStrings
+-      (
+-        cmd:
+-        # Unfortunately, espsecure and espefuse do not run in cross-compilation
+-        lib.optionalString
+-          (
+-            python3Packages.stdenv.buildPlatform.canExecute python3Packages.stdenv.hostPlatform
+-            || cmd == "esptool"
+-          )
+-          ''
+-            installShellCompletion --cmd ${cmd} \
+-              --bash <(_${lib.toUpper cmd}_COMPLETE=bash_source $out/bin/${cmd}) \
+-              --zsh <(_${lib.toUpper cmd}_COMPLETE=zsh_source $out/bin/${cmd}) \
+-              --fish <(_${lib.toUpper cmd}_COMPLETE=fish_source $out/bin/${cmd})
+-          ''
+-      )
+-      [
+-        "esptool"
+-        "espsecure"
+-        "espefuse"
+-      ];
+-
+-  nativeCheckInputs =
+-    with python3Packages;
+-    [
+-      pyelftools
+-      pytestCheckHook
+-      requests
+-      softhsm
+-    ]
+-    ++ lib.concatAttrValues optional-dependencies;
+-
+-  preCheck = ''
+-    export PATH="$out/bin:$PATH"
+-  '';
+-
+-  pytestFlags = [
+-    "-m"
+-    "host_test"
+-  ];
+-
+-  disabledTests = [
+-    # remove the deprecated .py entrypoints, because our wrapper tries to
+-    # import esptool and finds esptool.py in $out/bin, which breaks.
+-    "test_esptool_py"
+-    "test_espefuse_py"
+-    "test_espsecure_py"
+-    "test_esp_rfc2217_server_py"
+-  ];
+-
+-  postCheck = ''
+-    export SOFTHSM2_CONF=$(mktemp)
+-    echo "directories.tokendir = $(mktemp -d)" > "$SOFTHSM2_CONF"
+-    ./ci/setup_softhsm2.sh
+-
+-    pytest test/test_espsecure_hsm.py
+-  '';
+-
+-  meta = {
+-    changelog = "https://github.com/espressif/esptool/blob/${src.tag}/CHANGELOG.md";
+-    description = "ESP8266 and ESP32 serial bootloader utility";
+-    homepage = "https://github.com/espressif/esptool";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [
+-      dotlambda
+-    ];
+-    platforms = with lib.platforms; linux ++ darwin;
+-    mainProgram = "esptool";
+-  };
+-}
++{ python3Packages }: with python3Packages; toPythonApplication esptool
+diff --git a/pkgs/development/python-modules/esptool/default.nix b/pkgs/development/python-modules/esptool/default.nix
 new file mode 100644
-index 000000000000..55afa9e2e1b6
+index 000000000000..b4a539d91535
 --- /dev/null
-+++ b/pkgs/by-name/es/esphome-device-builder/package.nix
-@@ -0,0 +1,190 @@
++++ b/pkgs/development/python-modules/esptool/default.nix
+@@ -0,0 +1,149 @@
 +{
++  stdenv,
 +  lib,
-+  python3Packages,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  nodejs,
-+  fetchNpmDeps,
-+  npmHooks,
-+  git,
-+  versionCheckHook,
-+  nix-update-script,
-+  platformio,
-+  esphome,
++  installShellFiles,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  bitstring,
++  click,
++  cryptography,
++  intelhex,
++  pyserial,
++  pyyaml,
++  reedsolo,
++  rich-click,
++  softhsm,
++  python-pkcs11,
++
++  # check inputs
++  pyelftools,
++  pytestCheckHook,
++  requests,
++  pytest-rerunfailures,
 +}:
 +
-+let
-+  python = python3Packages.python.override {
-+    self = python;
-+    packageOverrides = self: super: {
-+      esphome-device-builder-frontend = super.buildPythonPackage (finalAttrs: {
-+        pname = "esphome-device-builder-frontend";
-+        version = "0.1.194";
-+        pyproject = true;
-+
-+        __structuredAttrs = true;
-+        strictDeps = true;
-+
-+        src = fetchFromGitHub {
-+          owner = "esphome";
-+          repo = "device-builder-frontend";
-+          tag = finalAttrs.version;
-+          hash = "sha256-RrmaAmSoyhK5YcY48A+Cpjz3kxVN5h2AEPvjkzuGsoY=";
-+        };
-+
-+        npmDeps = fetchNpmDeps {
-+          inherit (finalAttrs) src;
-+          hash = "sha256-Qr2ZUmHr0YEUQOebYQxhCRKXZmGO2t/ur2J7QMDK+JQ=";
-+        };
-+
-+        postPatch = ''
-+          substituteInPlace pyproject.toml \
-+            --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
-+        '';
-+
-+        nativeBuildInputs = [
-+          nodejs
-+          npmHooks.npmConfigHook
-+        ];
-+
-+        build-system = with super.python.pkgs; [
-+          setuptools
-+        ];
-+
-+        preBuild = ''
-+          npm run build
-+        '';
-+
-+        pythonImportsCheck = [
-+          "esphome_device_builder_frontend"
-+        ];
-+      });
-+    };
-+  };
-+in
-+
-+python.pkgs.buildPythonApplication (finalAttrs: {
-+  pname = "esphome-device-builder";
-+  version = "1.0.22";
++buildPythonPackage (finalAttrs: {
++  pname = "esptool";
++  version = "5.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "esphome";
-+    repo = "device-builder";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3nBpi5tUxOBgz0w4jJ8bYf5R2n7IUBy/Z319Pnt+beM=";
++    owner = "espressif";
++    repo = "esptool";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-NRfXLf8u35/9RD1QxEuV06K3h030qXj5GM+QjvLC6FM=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
++    patchShebangs ci
++
++    substituteInPlace test/test_espsecure_hsm.py \
++      --replace-fail "/usr/lib/softhsm" "${lib.getLib softhsm}/lib/softhsm"
 +  '';
 +
 +  __structuredAttrs = true;
-+  strictDeps = true;
 +
-+  build-system = with python.pkgs; [
++  build-system = [
 +    setuptools
 +  ];
 +
-+  dependencies = with python.pkgs; [
-+    python.pkgs.esphome
-+    esphome-device-builder-frontend
-+
-+    aiohttp
-+    aiohttp-asyncmdnsresolver
-+    colorlog
++  dependencies = [
++    bitstring
++    click
 +    cryptography
-+    fnv-hash-fast
-+    mashumaro
-+    orjson
++    intelhex
++    pyserial
 +    pyyaml
-+    ruamel-yaml
-+    voluptuous
++    reedsolo
++    rich-click
 +  ];
 +
-+  nativeCheckInputs = with python.pkgs; [
-+    versionCheckHook
++  optional-dependencies = {
++    hsm = [ python-pkcs11 ];
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    rm -v $out/bin/*.py
++  ''
++  +
++    lib.strings.concatMapStrings
++      (
++        cmd:
++        # Unfortunately, espsecure and espefuse do not run in cross-compilation
++        lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform || cmd == "esptool") ''
++          installShellCompletion --cmd ${cmd} \
++            --bash <(_${lib.toUpper cmd}_COMPLETE=bash_source $out/bin/${cmd}) \
++            --zsh <(_${lib.toUpper cmd}_COMPLETE=zsh_source $out/bin/${cmd}) \
++            --fish <(_${lib.toUpper cmd}_COMPLETE=fish_source $out/bin/${cmd})
++        ''
++      )
++      [
++        "esptool"
++        "espsecure"
++        "espefuse"
++        "esp_rfc2217_server"
++      ];
++
++  pythonImportsCheck = [
++    "esptool"
++    "espefuse"
++    "espsecure"
++    "esp_rfc2217_server"
++  ];
++
++  nativeCheckInputs = [
++    pyelftools
 +    pytestCheckHook
-+    pytest-aiohttp
-+    pytest-codspeed
-+    pytest-cov-stub
-+    pytest-timeout
-+    pytest-xdist
-+    blockbuster
-+  ];
-+
-+  # Needed for tests
-+  __darwinAllowLocalNetworking = true;
-+
-+  pytestFlags = [
-+    "--timeout=30"
-+  ];
++    pytest-rerunfailures
++    requests
++    softhsm
++  ]
++  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 +
 +  preCheck = ''
-+    export PATH=$PATH:${
-+      lib.makeBinPath [
-+        esphome
-+        platformio
-+        git
-+      ]
-+    }
++    export PATH="$out/bin:$PATH"
 +  '';
 +
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [
-+      esphome
-+      platformio
-+      git
-+    ])
-+
-+    # The dashboard requires esphome to be importable
-+    # dependencies are added to show better error messages
-+    "--prefix"
-+    "PYTHONPATH"
-+    ":"
-+    "$out/${python.sitePackages}:${python.pkgs.makePythonPath finalAttrs.passthru.dependencies}"
-+  ];
-+
-+  disabledTestPaths = [
-+    # consider disabling these tests if test phase is taking excessively long
-+    # "tests/e2e/slow"
-+
-+    # presumably fails due to required network access to download LibreTiny
-+    "tests/e2e/slow/boards/test_create_all_boards.py"
++  pytestFlags = [
++    "-m"
++    "host_test"
 +  ];
 +
 +  disabledTests = [
-+    # tests that try to access GitHub
-+    "test_esp_idf_compile_download_round_trip"
-+    "test_libretiny_bk7231n_compile_download_round_trip"
-+
-+    # timeout
-+    "test_get_component_bodies_returns_full_batch_larger_than_cache"
++    # remove the deprecated .py entrypoints, because our wrapper tries to
++    # import esptool and finds esptool.py in $out/bin, which breaks.
++    "test_esptool_py"
++    "test_espefuse_py"
++    "test_espsecure_py"
++    "test_esp_rfc2217_server_py"
 +  ];
 +
-+  passthru = {
-+    frontend = python.pkgs.esphome-device-builder-frontend;
++  postCheck = ''
++    export SOFTHSM2_CONF=$(mktemp)
++    echo "directories.tokendir = $(mktemp -d)" > "$SOFTHSM2_CONF"
++    ./ci/setup_softhsm2.sh
 +
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
-+  };
++    pytest test/test_espsecure_hsm.py
++  '';
 +
 +  meta = {
-+    changelog = "https://github.com/esphome/device-builder/releases/tag/${finalAttrs.src.tag}";
-+    description = "ESPHome Device Builder Dashboard ";
-+    homepage = "https://esphome.io/";
-+    license = [ lib.licenses.asl20 ];
++    changelog = "https://github.com/espressif/esptool/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "ESP8266 and ESP32 serial bootloader utility";
++    homepage = "https://github.com/espressif/esptool";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [
-+      tmarkus
-+      karlbeecken
++      dotlambda
 +    ];
-+    mainProgram = "esphome-device-builder";
++    platforms = with lib.platforms; linux ++ darwin;
++    mainProgram = "esptool";
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a86fd4280ecd..c7d5be8230a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5198,6 +5198,8 @@ self: super: with self; {
+ 
+   esprima = callPackage ../development/python-modules/esprima { };
+ 
++  esptool = callPackage ../development/python-modules/esptool { };
++
+   essent-dynamic-pricing = callPackage ../development/python-modules/essent-dynamic-pricing { };
+ 
+   essentials = callPackage ../development/python-modules/essentials { };
