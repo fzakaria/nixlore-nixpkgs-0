@@ -1,47 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shiru: 6.7.0 -> 6.7.1
-Date: Wed, 01 Jul 2026 17:35:04 +0000
-Message-ID: <537511.patch.076a6c3ba12f@nixpkgs.nixlore.dev>
-In-Reply-To: <537511@nixpkgs.nixlore.dev>
-References: <537511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: state benefit of fixed point arguments
+Date: Wed, 01 Jul 2026 17:35:56 +0000
+Message-ID: <537499.rc3507956943@nixpkgs.nixlore.dev>
+In-Reply-To: <537499.patch.8a2f69744c6c@nixpkgs.nixlore.dev>
+References: <537499@nixpkgs.nixlore.dev> <537499.patch.8a2f69744c6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537511/commits/076a6c3ba12f79afbacf0c1b46292aa4fc75c7a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537499#discussion_r3507956943
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shiru/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
 
-diff --git a/pkgs/by-name/sh/shiru/package.nix b/pkgs/by-name/sh/shiru/package.nix
-index 74532831db34..45315765b5c7 100644
---- a/pkgs/by-name/sh/shiru/package.nix
-+++ b/pkgs/by-name/sh/shiru/package.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shiru";
--  version = "6.7.0";
-+  version = "6.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "RockinChaos";
-     repo = "shiru";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+qXbtRucviNvdZYqIh/CjYX0AGIIxAmw8V5j41BocGE=";
-+    hash = "sha256-hlxwpTQp8ZD1dGeo2eKeE7MPZSi/qV74Q+5NEox5UkY=";
-   };
- 
-   patches = [
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-       cd electron
-     '';
-     fetcherVersion = 3;
--    hash = "sha256-y+CWr/YLmDjB9GDTFlsMni7uGAME3XOG3GB43KzZxOQ=";
-+    hash = "sha256-dBoVmqSnJG0KsvLuZQVoZWX4m1BEqLYumofbNHgPgz0=";
-   };
- 
-   buildPhase = ''
+Sadly, `version` and `src` are not the best example for overridability, as you'll still need to manually override `src` (or at least, override `src.hash`) when the inherited `version` changes. It's possible that talking about "overridability" next to this example could give the wrong impression about `src`.
+
+Not saying we should change anything, though — it's important to keep this example simple — I'm just saying that the "overridability" aspect of fixpoint-args really comes into its own with more interconnected attributes, like `makeWrapperArgs` and the like.
