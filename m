@@ -1,35 +1,24 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numbagg: unbreak with pandas 3.0
-Date: Wed, 01 Jul 2026 19:13:33 +0000
-Message-ID: <537543.patch.9af198a62feb@nixpkgs.nixlore.dev>
-In-Reply-To: <537543@nixpkgs.nixlore.dev>
-References: <537543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] skypilot: fix for incompat. w/ defaults handling in click >= 8.2; wrap websocket_proxy.py with wrapPythonProgramsIn
+Date: Wed, 01 Jul 2026 19:14:13 +0000
+Message-ID: <537544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537543/commits/9af198a62febc8db3610b434b78fb2f6de552b0d
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537544
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numbagg/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #519697.
 
-diff --git a/pkgs/development/python-modules/numbagg/default.nix b/pkgs/development/python-modules/numbagg/default.nix
-index 38d47436b392..68187a35dfc1 100644
---- a/pkgs/development/python-modules/numbagg/default.nix
-+++ b/pkgs/development/python-modules/numbagg/default.nix
-@@ -56,6 +56,12 @@ buildPythonPackage rec {
- 
-   pytestFlags = [ "--benchmark-disable" ];
- 
-+  disabledTests = [
-+    # Uses outdated pandas API as an oracle
-+    "nanargmin"
-+    "nanargmax"
-+  ];
-+
-   meta = {
-     description = "Fast N-dimensional aggregation functions with Numba";
-     homepage = "https://github.com/numbagg/numbagg";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537544
+base-commit: 007ee0e9f0d0dfb9d24776a503c4b85acb2bdcdd
