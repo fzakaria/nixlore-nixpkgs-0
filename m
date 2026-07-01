@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "czxtm" <czxtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.73.1 -> 0.73.2
-Date: Wed, 01 Jul 2026 01:32:24 +0000
-Message-ID: <537254.patch.13c49c79b8a1@nixpkgs.nixlore.dev>
-In-Reply-To: <537254@nixpkgs.nixlore.dev>
-References: <537254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.3.13 -> 1.3.14
+Date: Wed, 01 Jul 2026 01:32:46 +0000
+Message-ID: <537255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537254/commits/13c49c79b8a1e1794ffdfd9a2f4c97ca3698f643
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537255
+X-GitHub-Login: czxtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netbird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Updates bun from 1.3.13 to 1.3.14.
 
-diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
-index 776a158265de..b4966f187bbd 100644
---- a/pkgs/by-name/ne/netbird/package.nix
-+++ b/pkgs/by-name/ne/netbird/package.nix
-@@ -73,13 +73,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "netbird-${componentName}";
--  version = "0.73.1";
-+  version = "0.73.2";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = "netbird";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KDtu29DaiaQ3IdlaqNdgJWt+n853pnE2PbRnYVxpU8A=";
-+    hash = "sha256-cb8yUQWK6sjf947RuQTIhoHNxO9BrPbpwCQCjCyNGwg=";
-   };
- 
-   vendorHash = "sha256-qa++ONGrFsKJTK7R6Q/9FsMfptKNK9bza32nFKosDxY=";
+Changelog: https://bun.sh/blog/bun-v1.3.14
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+- Refreshed release hashes for all four platforms (aarch64-darwin, aarch64-linux, x86_64-darwin, x86_64-linux); each `passthru.sources.<platform>` fixed-output derivation builds successfully.
+- [x] Tested basic functionality: `./result/bin/bun --version` prints `1.3.14`.
+- [x] Follows the automation/AI policy.
+
+## Disclosure
+
+This change was prepared with assistance from Fugu in the Oh My Pi agent harness. The primary model name and version identifier exposed by the harness is `sakana/fugu`. The version bump and hashes were reviewed and verified by building the package and all per-platform source derivations. The commit carries the required `Assisted-by:` trailer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537255
+base-commit: fd1d19df900c7dbcb320df684cb7813c033a1aed
