@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] depdendeny-track: 4.13.6 -> 4.14.1
-Date: Wed, 01 Jul 2026 11:26:50 +0000
-Message-ID: <517717.closed.1782905210@nixpkgs.nixlore.dev>
-In-Reply-To: <517717@nixpkgs.nixlore.dev>
-References: <517717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-hyprland: add grim dependency
+Date: Wed, 01 Jul 2026 16:28:51 +0000
+Message-ID: <518010.r4611046124@nixpkgs.nixlore.dev>
+In-Reply-To: <518010@nixpkgs.nixlore.dev>
+References: <518010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517717
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518010#pullrequestreview-4611046124
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
