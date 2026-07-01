@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-25.11] filebrowser: use nodejs-slim for frontend, refactor
-Date: Wed, 01 Jul 2026 09:48:47 +0000
-Message-ID: <531316.closed.1782899327@nixpkgs.nixlore.dev>
-In-Reply-To: <531316@nixpkgs.nixlore.dev>
-References: <531316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: fix incomplete aggregator configuration
+Date: Wed, 01 Jul 2026 12:49:55 +0000
+Message-ID: <531462.r4609097114@nixpkgs.nixlore.dev>
+In-Reply-To: <531462@nixpkgs.nixlore.dev>
+References: <531462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531316
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531462#pullrequestreview-4609097114
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
