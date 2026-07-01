@@ -1,49 +1,32 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "magicquark" <198001825+magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/profiles/perlless: remove redundant default
-Date: Wed, 01 Jul 2026 10:27:06 +0000
-Message-ID: <537353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/profiles/perlless: remove redundant default
+Date: Wed, 01 Jul 2026 10:27:07 +0000
+Message-ID: <537353.patch.7a093e07deb4@nixpkgs.nixlore.dev>
+In-Reply-To: <537353@nixpkgs.nixlore.dev>
+References: <537353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537353/commits/7a093e07deb484da93941cea3f7a15932defcb83
 X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting in 26.05 `boot.initrd.systemd.enable = true` by default, so there is no need to set it in this profile. See #435781.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Starting in 26.05 `boot.initrd.systemd.enable = true` by default, so
+there is no need to set it in this profile. See #435781.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537353
-base-commit: 1e4c01acd91c6a9aec93fb00bf20b2a73dff1fa0
+ nixos/modules/profiles/perlless.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/profiles/perlless.nix b/nixos/modules/profiles/perlless.nix
+index 0c76742abab1..387a64723043 100644
+--- a/nixos/modules/profiles/perlless.nix
++++ b/nixos/modules/profiles/perlless.nix
+@@ -2,7 +2,6 @@
+ 
+ {
+   # Remove perl from activation
+-  boot.initrd.systemd.enable = lib.mkDefault true;
+   system.etc.overlay.enable = lib.mkDefault true;
+   services.userborn.enable = lib.mkDefault true;
+ 
