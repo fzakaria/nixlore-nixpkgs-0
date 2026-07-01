@@ -1,17 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redisinsight: 3.4.2 -> 3.6.0
-Date: Wed, 01 Jul 2026 08:30:38 +0000
-Message-ID: <532715.r4607124289@nixpkgs.nixlore.dev>
-In-Reply-To: <532715@nixpkgs.nixlore.dev>
-References: <532715@nixpkgs.nixlore.dev>
+Subject: Re: nixos/lib/test-driver: D-Bus breaks after nixos-rebuild in nspawn tests
+Date: Wed, 01 Jul 2026 11:26:57 +0000
+Message-ID: <533016.c4853919746@nixpkgs.nixlore.dev>
+In-Reply-To: <533016@nixpkgs.nixlore.dev>
+References: <533016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532715#pullrequestreview-4607124289
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533016#issuecomment-4853919746
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Closed in #533429.
