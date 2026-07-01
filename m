@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: use finalAttrs.src.name instead of hardcoding `source`
-Date: Wed, 01 Jul 2026 11:47:13 +0000
-Message-ID: <537062.c4854213008@nixpkgs.nixlore.dev>
-In-Reply-To: <537062@nixpkgs.nixlore.dev>
-References: <537062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: update via Varlink instead of parsing bootctl status
+Date: Wed, 01 Jul 2026 11:47:29 +0000
+Message-ID: <537350.rc3505590169@nixpkgs.nixlore.dev>
+In-Reply-To: <537350.rc3505565485@nixpkgs.nixlore.dev>
+References: <537350@nixpkgs.nixlore.dev> <537350.rc3505565485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537062#issuecomment-4854213008
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537350#discussion_r3505590169
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #537386
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -243,6 +243,38 @@ def run(
+> [...]
+> +    # SYSTEMD_ESP_PATH/SYSTEMD_XBOOTLDR_PATH, and is unavailable inside
+> +    # nixos-enter anyway.
+> +    env = os.environ | {
+> +        "SYSTEMD_VARLINK_LISTEN": "-",
+> +        "SYSTEMD_ESP_PATH": str(EFI_SYS_MOUNT_POINT),
+> +    }
+> +    if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
+> +        env["SYSTEMD_XBOOTLDR_PATH"] = str(BOOT_MOUNT_POINT)
+
+Unfortunately no, I tried. There is nothing in the varlink API AFAICT to pass these, and the CLI args are ignored when doing varlink.
