@@ -1,37 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 149.0.7827.200 -> 150.0.7871.46
-Date: Wed, 01 Jul 2026 22:01:03 +0000
-Message-ID: <537600.patch.8b266eba3a07@nixpkgs.nixlore.dev>
-In-Reply-To: <537600@nixpkgs.nixlore.dev>
-References: <537600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchdata: add missing test dependency
+Date: Wed, 01 Jul 2026 22:01:14 +0000
+Message-ID: <537572.c4860377361@nixpkgs.nixlore.dev>
+In-Reply-To: <537572@nixpkgs.nixlore.dev>
+References: <537572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537600/commits/8b266eba3a0771c00461183d9b4ca4a59bdd9be2
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537572#issuecomment-4860377361
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://chromereleases.googleblog.com/2026/06/stable-channel-update-for-desktop_0175352312.html
----
- pkgs/by-name/go/google-chrome/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index a0b030218353..e639b0005187 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -179,11 +179,11 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "149.0.7827.200";
-+    version = "150.0.7871.46";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_amd64.deb";
--      hash = "sha256-HDCPrhH44nKTr6Fzm9SqAV/Vdmtyx1znIZXsPkGmEqg=";
-+      hash = "sha256-abQBOftzoCGnSfMvzeCFP7F4G286izyvFzrY9nR/qnw=";
-     };
- 
-     # With strictDeps on, some shebangs were not being patched correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537572`
+Commit: `d26c99622b72808b1a773fc0354c21b6b62c9181`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.executorch
+- python313Packages.torchdata
+- python313Packages.torchtitan
+- python313Packages.torchtune
+- python314Packages.torchdata
+- python314Packages.torchtitan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.torchdata
+- python313Packages.torchtitan
+- python314Packages.torchdata
+- python314Packages.torchtitan
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.torchdata
+- python313Packages.torchtune
+- python314Packages.torchdata
