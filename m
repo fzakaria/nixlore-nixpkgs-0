@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-netapp: 0.10.0 -> 0.10.1
-Date: Wed, 01 Jul 2026 11:51:38 +0000
-Message-ID: <537390.patch.a5a9297b660d@nixpkgs.nixlore.dev>
-In-Reply-To: <537390@nixpkgs.nixlore.dev>
-References: <537390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: update via Varlink instead of parsing bootctl status
+Date: Wed, 01 Jul 2026 11:52:29 +0000
+Message-ID: <537350.rc3505623098@nixpkgs.nixlore.dev>
+In-Reply-To: <537350.rc3505565485@nixpkgs.nixlore.dev>
+References: <537350@nixpkgs.nixlore.dev> <537350.rc3505565485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537390/commits/a5a9297b660d08a7f2010688e14f501e1d9c5621
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537350#discussion_r3505623098
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-netapp/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -243,6 +243,38 @@ def run(
+> [...]
+> +    # SYSTEMD_ESP_PATH/SYSTEMD_XBOOTLDR_PATH, and is unavailable inside
+> +    # nixos-enter anyway.
+> +    env = os.environ | {
+> +        "SYSTEMD_VARLINK_LISTEN": "-",
+> +        "SYSTEMD_ESP_PATH": str(EFI_SYS_MOUNT_POINT),
+> +    }
+> +    if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
+> +        env["SYSTEMD_XBOOTLDR_PATH"] = str(BOOT_MOUNT_POINT)
 
-diff --git a/pkgs/development/python-modules/google-cloud-netapp/default.nix b/pkgs/development/python-modules/google-cloud-netapp/default.nix
-index 16f3bc89f087..ff8e7f33e73a 100644
---- a/pkgs/development/python-modules/google-cloud-netapp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-netapp/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-netapp";
--  version = "0.10.0";
-+  version = "0.10.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-netapp-v${finalAttrs.version}";
--    hash = "sha256-KJviH4dofYSvZu9S7VMBSnGjH66xMUEvhcmZN7GJ4Iw=";
-+    hash = "sha256-ywRS1BfK6s+gcU8QRem0cSnfZq4BUQ2ABNcgnOa01LI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-netapp";
+Ah ok that's unfortunate. Probably worth filing an issue upstream, especially given that means we wouldn't be able to do this for actual socket activation
