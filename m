@@ -1,51 +1,75 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yandex-cloud: 0.193.0 -> 1.15.0
-Date: Wed, 01 Jul 2026 09:39:17 +0000
-Message-ID: <537342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yandex-cloud: 0.193.0 -> 1.15.0
+Date: Wed, 01 Jul 2026 09:39:18 +0000
+Message-ID: <537342.patch.188d5259b68f@nixpkgs.nixlore.dev>
+In-Reply-To: <537342@nixpkgs.nixlore.dev>
+References: <537342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537342/commits/188d5259b68f16988068a544b825ad9cc83e7a13
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #492669 (that had broken hashes https://github.com/NixOS/nixpkgs/pull/492669#discussion_r3503750321).
-
-Changelog https://cloud.yandex/docs/cli/release-notes#version1.15.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537342
-base-commit: 31acdb877e64d8a3ed717db3dda9389a7b7ceae7
+ pkgs/by-name/ya/yandex-cloud/sources.json | 22 +++++++++++-----------
+ pkgs/by-name/ya/yandex-cloud/update.py    |  4 ++--
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yandex-cloud/sources.json b/pkgs/by-name/ya/yandex-cloud/sources.json
+index d6ff1cbd5b5c..5defb98d20c1 100644
+--- a/pkgs/by-name/ya/yandex-cloud/sources.json
++++ b/pkgs/by-name/ya/yandex-cloud/sources.json
+@@ -1,25 +1,25 @@
+ {
+-  "version": "0.193.0",
++  "version": "1.15.0",
+   "binaries": {
+     "aarch64-darwin": {
+-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.193.0/darwin/arm64/yc",
+-      "hash": "sha256-L+0KIhwBnJ3qSDRsILOE3ZLbFpi580UQhhYEnarFgaQ="
++      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.15.0/darwin/arm64/yc",
++      "hash": "sha256-F7rTM81S4Db0hWwvd9eceh+jj2pCjTw/QkhrUfZgINQ="
+     },
+     "aarch64-linux": {
+-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.193.0/linux/arm64/yc",
+-      "hash": "sha256-Vf9IIZOj5kb1c5TUM4vSpwNplCnHhDE1CYd5fyagZ9s="
++      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.15.0/linux/arm64/yc",
++      "hash": "sha256-LQctK3B/RtHi2K1hDxZYYSB9vDOtawtsR/956KHYt4I="
+     },
+     "i686-linux": {
+-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.193.0/linux/386/yc",
+-      "hash": "sha256-RQpyHlwy3bu9xdeLiqEuAt8WCAh6qafSaMXDGESkBEw="
++      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.15.0/linux/386/yc",
++      "hash": "sha256-8qUlnqZp1hYMOooAQl9Rxd0BE7W0qIBlEckVjMXTz9M="
+     },
+     "x86_64-darwin": {
+-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.193.0/darwin/amd64/yc",
+-      "hash": "sha256-k1mhTX9VtaCWDCbwwYooAOcWRB/xbSq2V0hrApVXlKE="
++      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.15.0/darwin/amd64/yc",
++      "hash": "sha256-0RTKfss7y/2zmBIARS5M61eyth4GE6UdOdP4Tl86Dq4="
+     },
+     "x86_64-linux": {
+-      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.193.0/linux/amd64/yc",
+-      "hash": "sha256-gv+mlrW1uSoSzDFDAoZeQK9dr0HIhgUuvVpppuKUe24="
++      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/1.15.0/linux/amd64/yc",
++      "hash": "sha256-laIc+9y4BE5IbW8IKCZRwPh5yw9RqQHcKUHgW+cKyLQ="
+     }
+   }
+ }
+diff --git a/pkgs/by-name/ya/yandex-cloud/update.py b/pkgs/by-name/ya/yandex-cloud/update.py
+index d6309118bf92..8a17fa12b3ec 100644
+--- a/pkgs/by-name/ya/yandex-cloud/update.py
++++ b/pkgs/by-name/ya/yandex-cloud/update.py
+@@ -79,8 +79,8 @@ for cpu, kernel in systems:
+             "nix",
+             "--extra-experimental-features", "nix-command",
+             "hash",
+-            "to-sri",
+-            "--type", "sha256",
++            "convert",
++            "--hash-algo", "sha256",
+             "--",
+             nix_hash,
+         ],
