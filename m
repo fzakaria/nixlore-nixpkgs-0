@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hoppscotch: 26.5.0-0 -> 26.7.0-0
-Date: Wed, 01 Jul 2026 15:24:00 +0000
-Message-ID: <537467.patch.223e6a1653c0@nixpkgs.nixlore.dev>
-In-Reply-To: <537467@nixpkgs.nixlore.dev>
-References: <537467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.13.0 -> 3.18.0
+Date: Wed, 01 Jul 2026 15:24:38 +0000
+Message-ID: <537464.c4856920034@nixpkgs.nixlore.dev>
+In-Reply-To: <537464@nixpkgs.nixlore.dev>
+References: <537464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537467/commits/223e6a1653c0b4881b6218044c6e515a1e707133
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537464#issuecomment-4856920034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hoppscotch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ho/hoppscotch/package.nix b/pkgs/by-name/ho/hoppscotch/package.nix
-index ddbfdba315b7..4450162d5879 100644
---- a/pkgs/by-name/ho/hoppscotch/package.nix
-+++ b/pkgs/by-name/ho/hoppscotch/package.nix
-@@ -8,18 +8,18 @@
- 
- let
-   pname = "hoppscotch";
--  version = "26.5.0-0";
-+  version = "26.7.0-0";
- 
-   src =
-     fetchurl
-       {
-         aarch64-darwin = {
-           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_aarch64.dmg";
--          hash = "sha256-RnLMpXkDAk89T5ogNiVz8zMMdLtXTlAg5nu+sjyczEk=";
-+          hash = "sha256-qR/eX9tDTBZzaTVyJVMO5l4BZfXoK2c763APcn87HYU=";
-         };
-         x86_64-linux = {
-           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_linux_x64.AppImage";
--          hash = "sha256-irPI613Y1l0j5F+Nzm9v/JXsiJY35D8dQpmMcPMYvmU=";
-+          hash = "sha256-yobIv1gjmM+y0ufIKr6azcbv17wORWa4tQivv2L4i38=";
-         };
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
