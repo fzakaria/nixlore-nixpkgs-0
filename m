@@ -1,38 +1,15 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] khronos-ocl-icd-loader: 2025.07.22 -> 2026.05.29
-Date: Wed, 01 Jul 2026 21:34:43 +0000
-Message-ID: <537580.patch.f13e197ec356@nixpkgs.nixlore.dev>
-In-Reply-To: <537580@nixpkgs.nixlore.dev>
-References: <537580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] skypilot: patch CVE-2026-13482
+Date: Wed, 01 Jul 2026 21:36:07 +0000
+Message-ID: <537570.merged.1782941767@nixpkgs.nixlore.dev>
+In-Reply-To: <537570@nixpkgs.nixlore.dev>
+References: <537570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537580/commits/f13e197ec3562f31e3190157a682c69abc98595c
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix b/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
-index ebd9e4b077f3..f36cfa1fa910 100644
---- a/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
-+++ b/pkgs/by-name/kh/khronos-ocl-icd-loader/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opencl-icd-loader";
--  version = "2025.07.22";
-+  version = "2026.05.29";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-ICD-Loader";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jwviNwX7C7b9lqIS4oZ4YLEFBfBdmQfXHxW3FPPYxYs=";
-+    hash = "sha256-PUfYCf2+0i+SatQerehPv97LOTDlBsQAmtHFX97UGzo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into release-26.05 as c7c0b21caaf96b4fda1a6fbfa58b5e40b341876b.
