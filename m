@@ -1,27 +1,19 @@
-From: "Gambled23" <Gambled23@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] swipe-card: init
-Date: Wed, 01 Jul 2026 15:51:05 +0000
-Message-ID: <532375.rc3507331237@nixpkgs.nixlore.dev>
-In-Reply-To: <532375.rc3503852714@nixpkgs.nixlore.dev>
-References: <532375@nixpkgs.nixlore.dev> <532375.rc3503852714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiro-cli: workaround the embedded bun - fixes #516857
+Date: Wed, 01 Jul 2026 16:00:49 +0000
+Message-ID: <532447.c4857368714@nixpkgs.nixlore.dev>
+In-Reply-To: <532447@nixpkgs.nixlore.dev>
+References: <532447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532375#discussion_r3507331237
-X-GitHub-Login: Gambled23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532447#issuecomment-4857368714
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-card/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/swipe-card/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    description = "Card that allows you to swipe throught multiple cards for Home Assistant Lovelace";
-> +    homepage = "https://github.com/bramkragten/swipe-card";
-> +    changelog = "https://github.com/bramkragten/swipe-card/blob/v${finalAttrs.version}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ gambled23 ];
+@truh yes, I've read through CONTRIBUTING.md (including the Automation/AI policy), pkgs/README.md, and maintainers/README.md.
 
-Solved in [pr](https://github.com/NixOS/nixpkgs/pull/519926#event-27437766529)
+This change was developed with the help of Kiro CLI (claude-opus-4.8). I've reviewed and understand the full approach and am accountable for it. I've amended the commit to include the required disclosure.
+
+Happy to walk through any part of it. Let me know if you have any other concerns.
