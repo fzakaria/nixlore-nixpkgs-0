@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchtune: 0.6.2-unstable-2026-02-19 -> 0.6.1-unstable-2026-04-23
-Date: Wed, 01 Jul 2026 21:00:48 +0000
-Message-ID: <537564.c4860000691@nixpkgs.nixlore.dev>
-In-Reply-To: <537564@nixpkgs.nixlore.dev>
-References: <537564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] skypilot: patch CVE-2026-13482
+Date: Wed, 01 Jul 2026 21:04:05 +0000
+Message-ID: <537570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537564#issuecomment-4860000691
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537570
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preparation for https://github.com/NixOS/nixpkgs/pull/536976.
+Bot-based backport to `release-26.05`, triggered by a label in #537116.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537570
+base-commit: cdc5eed1113d58dbd8b32aa96a0e91057d552867
