@@ -1,16 +1,27 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
-Date: Wed, 01 Jul 2026 16:24:46 +0000
-Message-ID: <537471.c4857634341@nixpkgs.nixlore.dev>
-In-Reply-To: <537471@nixpkgs.nixlore.dev>
-References: <537471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 5.3.7 -> 5.3.8
+Date: Wed, 01 Jul 2026 16:29:09 +0000
+Message-ID: <537484.c4857683256@nixpkgs.nixlore.dev>
+In-Reply-To: <537484@nixpkgs.nixlore.dev>
+References: <537484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4857634341
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537484#issuecomment-4857683256
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About switching away from GitHub:, it has been considered by a lot of clever people, but the sheer amount of CI we're getting for free from GitHub sponsoring the project could not easily be replaced in a non-costly way, and the project is, unfortunately, very underfunded.
-I am not the best person to talk about this, maybe the Nixpkgs Infra team on Matrix can be of help for getting better answers.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537484`
+Commit: `1b42ae4853d39d21c330be9cfd701add226e85e7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electron-mail
