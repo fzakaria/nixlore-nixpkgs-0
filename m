@@ -1,55 +1,63 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: state benefit of fixed point arguments
-Date: Wed, 01 Jul 2026 17:06:06 +0000
-Message-ID: <537499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: state benefit of fixed point arguments
+Date: Wed, 01 Jul 2026 17:06:07 +0000
+Message-ID: <537499.patch.8a2f69744c6c@nixpkgs.nixlore.dev>
+In-Reply-To: <537499@nixpkgs.nixlore.dev>
+References: <537499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537499/commits/8a2f69744c6cf67793393ef7c1798ac7d72c2579
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Less words, more clarity.
-
-The section sends a user to the fixed-points chapter. Neither source states why anyone would want to use fixed-point arguments.
-
-The Python chapter is particularly hard to understand due to a lot of unnecessary front-loaded theory.
-
-Expect more PRs of this kind inbound
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+drop rec and theoretical introduction
+just state the pattern that should be used
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537499
-base-commit: 13b7595b146dc6efcc92abda25f41c90d7f1e355
+ doc/languages-frameworks/python.section.md | 24 +++++-----------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 957037b95f4f..809f397407a7 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -204,25 +204,9 @@ following are specific to `buildPythonPackage`:
+ * `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
+ * `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+ 
+-##### Using fixed-point arguments {#buildpythonpackage-fixed-point-arguments}
++##### Writing override-compatible packages {#buildpythonpackage-fixed-point-arguments}
+ 
+-Both `buildPythonPackage` and `buildPythonApplication` support [fixed-point arguments](#chap-build-helpers-finalAttrs), similar to `stdenv.mkDerivation`.
+-This allows you to reference the final attributes of the derivation.
+-
+-Instead of using `rec`:
+-
+-```nix
+-buildPythonPackage rec {
+-  pname = "pyspread";
+-  version = "2.4";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-...";
+-  };
+-}
+-```
+-
+-You can use the `finalAttrs` pattern:
++Use `finalAttrs` to make a package easy to update and override:
+ 
+ ```nix
+ buildPythonPackage (finalAttrs: {
+@@ -236,7 +220,9 @@ buildPythonPackage (finalAttrs: {
+ })
+ ```
+ 
+-See the [general documentation on fixed-point arguments](#chap-build-helpers-finalAttrs) for more details on the benefits of this pattern.
++When a downstream callsite *overrides* `version` the override becomes visible as `finalAttrs.version`.
++
++Both `buildPythonPackage` and `buildPythonApplication` support [fixed-point arguments](#chap-build-helpers-finalAttrs), similar to `stdenv.mkDerivation`.
+ 
+ ::: {.note}
+ 
