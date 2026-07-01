@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libetpan: 1.10 -> 1.10.1
-Date: Tue, 30 Jun 2026 20:13:33 +0000
-Message-ID: <531883.merged.1782850413@nixpkgs.nixlore.dev>
-In-Reply-To: <531883@nixpkgs.nixlore.dev>
-References: <531883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scid: fix the build after `enable stubs by default` change
+Date: Wed, 01 Jul 2026 07:10:04 +0000
+Message-ID: <531779.merged.1782889804@nixpkgs.nixlore.dev>
+In-Reply-To: <531779@nixpkgs.nixlore.dev>
+References: <531779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531883
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531779
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34743c9026868fdef8a306e3fec6dfbc7073d6e3.
+Merged into master as d76c14fa9330676833a71de32b1db36c93dd3bc5.
