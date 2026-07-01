@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
-Date: Wed, 01 Jul 2026 11:59:36 +0000
-Message-ID: <537382.rc3505668886@nixpkgs.nixlore.dev>
-In-Reply-To: <537382@nixpkgs.nixlore.dev>
-References: <537382@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 12:01:03 +0000
+Message-ID: <537382.rc3505677827@nixpkgs.nixlore.dev>
+In-Reply-To: <537382.rc3505668886@nixpkgs.nixlore.dev>
+References: <537382@nixpkgs.nixlore.dev> <537382.rc3505668886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#discussion_r3505668886
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#discussion_r3505677827
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    2511;
 > +    2605;
 
-Doesn't this need to go in a separate PR as the CI and label changes will be backported?
+oh, I didn't notice the automated backport label creation. I'll split this out.
