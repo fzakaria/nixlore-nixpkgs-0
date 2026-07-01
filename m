@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 26.6.16 -> 26.6.22
-Date: Wed, 01 Jul 2026 15:19:26 +0000
-Message-ID: <537447.merged.1782919166@nixpkgs.nixlore.dev>
-In-Reply-To: <537447@nixpkgs.nixlore.dev>
-References: <537447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.13.0 -> 3.18.0
+Date: Wed, 01 Jul 2026 15:20:05 +0000
+Message-ID: <537464.r4610433470@nixpkgs.nixlore.dev>
+In-Reply-To: <537464@nixpkgs.nixlore.dev>
+References: <537464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537447
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537464#pullrequestreview-4610433470
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5426830f5c212887dae70726e42ff5756ad081.
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
