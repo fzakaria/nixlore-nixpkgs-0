@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] .github/workflows: Remove 25.11 workflows
-Date: Wed, 01 Jul 2026 13:20:49 +0000
-Message-ID: <537421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] .github/workflows: Remove 25.11 workflows
+Date: Wed, 01 Jul 2026 13:20:50 +0000
+Message-ID: <537421.patch.5e35bc8c1bab@nixpkgs.nixlore.dev>
+In-Reply-To: <537421@nixpkgs.nixlore.dev>
+References: <537421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537421/commits/5e35bc8c1bab3d13d3dcc44a4587bbed93e13c3f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #537382.
+NixOS 25.11 is end-of-life.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 976c1f007e4589f4850994a00d04a0f706a1d416)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537421
-base-commit: b1d6161e98a19c576455c85d452467b83accab96
+ .github/workflows/periodic-merge-24h.yml | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index 3aac3ccf8b73..d14c482df755 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -31,12 +31,6 @@ jobs:
+       max-parallel: 1
+       matrix:
+         pairs:
+-          - from: release-25.11
+-            into: staging-next-25.11
+-          - from: staging-next-25.11
+-            into: staging-25.11
+-          - from: release-25.11
+-            into: staging-nixos-25.11
+           - from: release-26.05
+             into: staging-next-26.05
+           - from: staging-next-26.05
