@@ -1,19 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.196 -> 2.1.197
-Date: Wed, 01 Jul 2026 05:59:37 +0000
-Message-ID: <537156.r4606131828@nixpkgs.nixlore.dev>
-In-Reply-To: <537156@nixpkgs.nixlore.dev>
-References: <537156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.30.2 -> 1.30.3
+Date: Wed, 01 Jul 2026 06:06:48 +0000
+Message-ID: <537287.c4850761270@nixpkgs.nixlore.dev>
+In-Reply-To: <537287@nixpkgs.nixlore.dev>
+References: <537287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537156#pullrequestreview-4606131828
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537287#issuecomment-4850761270
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
