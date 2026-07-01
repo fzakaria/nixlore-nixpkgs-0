@@ -1,17 +1,23 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.16.15 -> 3.16.17
-Date: Wed, 01 Jul 2026 16:53:40 +0000
-Message-ID: <537487.r4611262103@nixpkgs.nixlore.dev>
-In-Reply-To: <537487@nixpkgs.nixlore.dev>
-References: <537487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
+Date: Wed, 01 Jul 2026 16:54:12 +0000
+Message-ID: <537429.rc3507724534@nixpkgs.nixlore.dev>
+In-Reply-To: <537429.patch.629b4ee09394@nixpkgs.nixlore.dev>
+References: <537429@nixpkgs.nixlore.dev> <537429.patch.629b4ee09394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537487#pullrequestreview-4611262103
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#discussion_r3507724534
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -245,7 +245,7 @@ let
+>                netbsd = "NetBSD";
+>                freebsd = "FreeBSD";
+>                openbsd = "OpenBSD";
+> -              wasi = "Wasi";
+> +              wasip1 = "WasiP1";
 
-Reviewed-by: 7karni <7karni@users.noreply.github.com>
+Is there any actual `uname -s` that supports WASI and will output this? It seems like the `null` default may be more honest.
