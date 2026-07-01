@@ -1,48 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] skypilot: patch CVE-2026-13482
+Subject: [PATCH 34/68] gamemac: init at 0.8.328 (#536282)
 Date: Wed, 01 Jul 2026 21:44:42 +0000
-Message-ID: <537570.c4860281759@nixpkgs.nixlore.dev>
-In-Reply-To: <537570@nixpkgs.nixlore.dev>
-References: <537570@nixpkgs.nixlore.dev>
+Message-ID: <537589.patch.a3a744eacd0d@nixpkgs.nixlore.dev>
+In-Reply-To: <537589@nixpkgs.nixlore.dev>
+References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537570#issuecomment-4860281759
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/a3a744eacd0daa46e28f61e511ddf6b40c087b68
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537570`
-Commit: `3d906ba7c3715b4f902a83e385e0d56070343e07`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- skypilot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- skypilot
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- skypilot
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- skypilot
+[nixlore: commit a3a744eacd0daa46e28f61e511ddf6b40c087b68 is a merge and has no patch of its own.]
