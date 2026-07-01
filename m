@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matrix-authentication-service: fail read secret file
-Date: Wed, 01 Jul 2026 19:31:43 +0000
-Message-ID: <537365.c4859382255@nixpkgs.nixlore.dev>
-In-Reply-To: <537365@nixpkgs.nixlore.dev>
-References: <537365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
+Date: Wed, 01 Jul 2026 19:31:57 +0000
+Message-ID: <537471.c4859383947@nixpkgs.nixlore.dev>
+In-Reply-To: <537471@nixpkgs.nixlore.dev>
+References: <537471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537365#issuecomment-4859382255
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4859383947
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To quote `systemd.exec(5)`:
-
-> For system services the path may also be referenced as "/run/credentials/UNITNAME"  in cases where no interpolation is possible, e.g. configuration files of software that does not yet support credentials natively.  $CREDENTIALS_DIRECTORY is considered the primary interface to look for credentials, though, since it also works for user services.
-
-So the way I read this it's actually fine.
-
-The other option would be to run envsubst, but without the whole environmentFile dance before just to substitute CREDENTIALS_DIRECTORY, but I'm not sure if it's worth it tbh.
+Pushing to remove the patch from the first 1.8.3 commit
