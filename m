@@ -1,15 +1,16 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "bew" <bew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketsphinx: 5.0.4 -> 5.1.1
-Date: Wed, 01 Jul 2026 16:38:47 +0000
-Message-ID: <534665.merged.1782923927@nixpkgs.nixlore.dev>
-In-Reply-To: <534665@nixpkgs.nixlore.dev>
-References: <534665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.8.46
+Date: Wed, 01 Jul 2026 16:51:38 +0000
+Message-ID: <534726.c4857937021@nixpkgs.nixlore.dev>
+In-Reply-To: <534726@nixpkgs.nixlore.dev>
+References: <534726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534665
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534726#issuecomment-4857937021
+X-GitHub-Login: bew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2cb22616e1e1d48136d92530875330866a1ea46.
+Note: last release is 0.9.14 now 😀
+https://github.com/safishamsi/graphify/releases
