@@ -1,15 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [RFC] Handling the loss of overridability during by-name migrations
-Date: Wed, 01 Jul 2026 11:55:36 +0000
-Message-ID: <537188.c4854343805@nixpkgs.nixlore.dev>
-In-Reply-To: <537188@nixpkgs.nixlore.dev>
-References: <537188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
+Date: Wed, 01 Jul 2026 11:57:39 +0000
+Message-ID: <537382.r4608674565@nixpkgs.nixlore.dev>
+In-Reply-To: <537382@nixpkgs.nixlore.dev>
+References: <537382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537188#issuecomment-4854343805
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#pullrequestreview-4608674565
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm all for abstraction of the boilerplate pattern into a lib function, it will improve the readability of the override wrapper.
+Approved.
+
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
