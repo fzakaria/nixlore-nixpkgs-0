@@ -1,17 +1,15 @@
 From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mysql: rename mariadb exes due to deprecation
-Date: Wed, 01 Jul 2026 22:00:39 +0000
-Message-ID: <461420.r4613120920@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 22:01:19 +0000
+Message-ID: <461420.c4860377913@nixpkgs.nixlore.dev>
 In-Reply-To: <461420@nixpkgs.nixlore.dev>
 References: <461420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461420#pullrequestreview-4613120920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461420#issuecomment-4860377913
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 6543 <6543@users.noreply.github.com>
+@ofborg test mariadb-galera
