@@ -1,19 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Jeidnx" <Jeidnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsepol: 3.10 -> 3.11
-Date: Wed, 01 Jul 2026 21:08:04 +0000
-Message-ID: <537562.r4612879308@nixpkgs.nixlore.dev>
-In-Reply-To: <537562@nixpkgs.nixlore.dev>
-References: <537562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opentelemetry-collector: 0.151.0 -> 0.155.0
+Date: Wed, 01 Jul 2026 21:08:06 +0000
+Message-ID: <537571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537562#pullrequestreview-4612879308
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537571
+X-GitHub-Login: Jeidnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated opentelemetry-collector to match the version of the builder, which was updated in #486411. This is not the first time that the builder was updated without the releases, causing the versioning to break. More details here #480348 and here #525828
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Currently the `passthru` test fail because of the missmatched version, but since the builder update doesn't touch the releases file, these tests don't get run. I would really like to fix this issue, but i don't know what a solution could look like.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537571
+base-commit: e8eeb909d60d6c52fc3cae5c28b77e44fd9505f6
