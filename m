@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] allure: 2.43.0 -> 2.44.0
-Date: Wed, 01 Jul 2026 15:42:42 +0000
-Message-ID: <537470.patch.7c103644dc00@nixpkgs.nixlore.dev>
-In-Reply-To: <537470@nixpkgs.nixlore.dev>
-References: <537470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-nixos-26.05]: busybox: backport tar symlink bug fix
+Date: Wed, 01 Jul 2026 15:43:25 +0000
+Message-ID: <537410.merged.1782920605@nixpkgs.nixlore.dev>
+In-Reply-To: <537410@nixpkgs.nixlore.dev>
+References: <537410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537470/commits/7c103644dc00a6fa7ae18e9046a1926524cb6ae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537410
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/allure/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/al/allure/package.nix b/pkgs/by-name/al/allure/package.nix
-index 0c85aa04c277..3f265620777a 100644
---- a/pkgs/by-name/al/allure/package.nix
-+++ b/pkgs/by-name/al/allure/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "allure";
--  version = "2.43.0";
-+  version = "2.44.0";
- 
-   src = fetchurl {
-     url = "https://github.com/allure-framework/allure2/releases/download/${finalAttrs.version}/allure-${finalAttrs.version}.tgz";
--    hash = "sha256-Hrp4vTrtdPNSRpMVCdQKBg9v8He6VyhHiThGiPMQdsg=";
-+    hash = "sha256-cCGpCCjADNbsmSAnzOSOipS9h/rUPQwtysR5XK3BeNc=";
-   };
- 
-   dontConfigure = true;
+Merged into staging-nixos-26.05 as 5c36c9aa1ea3b9c5d019d0225f1c6bf9358c4a3d.
