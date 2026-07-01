@@ -1,38 +1,33 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.pylance: add missing psutil to test dependencies
-Date: Wed, 01 Jul 2026 15:04:15 +0000
-Message-ID: <537458.patch.55456f1c1508@nixpkgs.nixlore.dev>
-In-Reply-To: <537458@nixpkgs.nixlore.dev>
-References: <537458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avml: 0.18.0 -> 0.19.0
+Date: Wed, 01 Jul 2026 15:07:18 +0000
+Message-ID: <537231.r4610309305@nixpkgs.nixlore.dev>
+In-Reply-To: <537231@nixpkgs.nixlore.dev>
+References: <537231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537458/commits/55456f1c1508be1487d6b9074b7e1fe04864a8dc
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537231#pullrequestreview-4610309305
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylance/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index c2e27186d9d9..152d0ed0bcc0 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -28,6 +28,7 @@
-   pandas,
-   pillow,
-   polars,
-+  psutil,
-   pytestCheckHook,
-   tqdm,
- }:
-@@ -94,6 +95,7 @@ buildPythonPackage (finalAttrs: {
-     pandas
-     pillow
-     polars
-+    psutil
-     pytestCheckHook
-     tqdm
-   ]
+Looks fine
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537231`
+Commit: `d74b61a16f931fb26f1b7487a72a5d3815c81df6`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avml
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
