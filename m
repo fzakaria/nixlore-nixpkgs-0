@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reolink-aio: 0.21.1 -> 0.21.3
-Date: Wed, 01 Jul 2026 07:12:19 +0000
-Message-ID: <537301.r4606604637@nixpkgs.nixlore.dev>
-In-Reply-To: <537301@nixpkgs.nixlore.dev>
-References: <537301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-26.05] electron_{40,41,42}: updates
+Date: Wed, 01 Jul 2026 07:14:50 +0000
+Message-ID: <537102.c4851380503@nixpkgs.nixlore.dev>
+In-Reply-To: <537102@nixpkgs.nixlore.dev>
+References: <537102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537301#pullrequestreview-4606604637
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537102#issuecomment-4851380503
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Built `electron_42`, `electron_41`, `electron_40` on `x86_64-linux` with success.
