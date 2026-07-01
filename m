@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] linuxPackages.nvidiaPackages.latest: 580.119.02 -> 590.48.01
-Date: Wed, 01 Jul 2026 11:29:26 +0000
-Message-ID: <472908.closed.1782905366@nixpkgs.nixlore.dev>
-In-Reply-To: <472908@nixpkgs.nixlore.dev>
-References: <472908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code2prompt: update to 4.2.0
+Date: Wed, 01 Jul 2026 22:26:23 +0000
+Message-ID: <472632.c4860525302@nixpkgs.nixlore.dev>
+In-Reply-To: <472632@nixpkgs.nixlore.dev>
+References: <472632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472908
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/472632#issuecomment-4860525302
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Superseded by https://github.com/NixOS/nixpkgs/pull/487812
