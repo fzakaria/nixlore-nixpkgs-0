@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.boto3-stubs: 1.43.37 -> 1.43.38
-Date: Wed, 01 Jul 2026 07:44:05 +0000
-Message-ID: <537312.patch.02934505cea8@nixpkgs.nixlore.dev>
-In-Reply-To: <537312@nixpkgs.nixlore.dev>
-References: <537312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publicsuffix-list: 0-unstable-2026-05-13 -> 0-unstable-2026-06-24
+Date: Wed, 01 Jul 2026 07:45:13 +0000
+Message-ID: <537303.c4851616871@nixpkgs.nixlore.dev>
+In-Reply-To: <537303@nixpkgs.nixlore.dev>
+References: <537303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537312/commits/02934505cea8a7e416c7b810965f14f7e7065ac0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537303#issuecomment-4851616871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `staging-25.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 604908d6d0ab..a3b4e459a23d 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.37";
-+  version = "1.43.38";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-Fr5uizegW2n+8iLKxmBJwnYhr+6zlpvI7uBMcdZ/rtU=";
-+    hash = "sha256-VXAQCPqRDWCqKlk6owfRIchakaiSyyQYK8+OxB8pqfU=";
-   };
- 
-   build-system = [ setuptools ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-25.11
+git worktree add -d .worktree/backport-537303-to-staging-25.11 origin/staging-25.11
+cd .worktree/backport-537303-to-staging-25.11
+git switch --create backport-537303-to-staging-25.11
+git cherry-pick -x b7b9f65c486108453f26e48de473a154558c8a6d
+```
