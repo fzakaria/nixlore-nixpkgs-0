@@ -1,50 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "IQubic" <IQubic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.azure-mgmt-kusto: migrate to finalAttrs
-Date: Wed, 01 Jul 2026 03:01:05 +0000
-Message-ID: <537273.patch.5446a2d3b0bc@nixpkgs.nixlore.dev>
-In-Reply-To: <537273@nixpkgs.nixlore.dev>
-References: <537273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Poptracker_0.35.1=E2=86=92_0.35.3?=
+Date: Wed, 01 Jul 2026 03:03:47 +0000
+Message-ID: <537274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537273/commits/5446a2d3b0bc214f5156e0c9235944a319bfe679
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537274
+X-GitHub-Login: IQubic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-kusto/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-index 35e013d508e9..cb1e1ac37e7c 100644
---- a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-@@ -8,14 +8,14 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "azure-mgmt-kusto";
-   version = "4.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "azure_mgmt_kusto";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-osN6N5zsZQukc/81g1hzJ15lYnAv0VezEjGh3a2FLn0=";
-   };
- 
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Microsoft Azure Kusto Management Client Library for Python";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
--    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-kusto_${version}/sdk/kusto/azure-mgmt-kusto/CHANGELOG.md";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-kusto_${finalAttrs.version}/sdk/kusto/azure-mgmt-kusto/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+- Unstable (26.11)
+
+### Package name
+
+poptracker
+
+### Upstream version
+
+0.35.3
+
+### Nixpkgs version
+
+0.35.1
+
+### Changelog
+
+https://github.com/black-sliver/PopTracker/blob/v0.35.3/CHANGELOG.md
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@freyacodes @pyrox0 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537274
