@@ -1,29 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civicrm init at 6.15.3
-Date: Wed, 01 Jul 2026 18:16:09 +0000
-Message-ID: <537513.rc3508172868@nixpkgs.nixlore.dev>
-In-Reply-To: <537513.patch.c6a64e8e4562@nixpkgs.nixlore.dev>
-References: <537513@nixpkgs.nixlore.dev> <537513.patch.c6a64e8e4562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 30.2.4 -> 30.2.6
+Date: Wed, 01 Jul 2026 18:16:26 +0000
+Message-ID: <537510.r4611865152@nixpkgs.nixlore.dev>
+In-Reply-To: <537510@nixpkgs.nixlore.dev>
+References: <537510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537513#discussion_r3508172868
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537510#pullrequestreview-4611865152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cv/cv/package.nix b/pkgs/by-name/cv/cv/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    meta = {
-> +      homepage = "https://civicrm.org/";
-> +      changelog = "https://github.com/civicrm/cv/releases/tag/v${oldAttrs.version}";
-> +      description = "CiviCRM CLI Utility";
-> +      license = lib.licenses.agpl3Plus;
-> +      maintainers = [ lib.maintainers.b12f ];
-> +    };
-> +  })
+Approved.
 
-this whole thing better be replaced by a [`wrapProgram`](https://nixos.org/manual/nixpkgs/unstable/#fun-wrapProgram) call in `postInstall`, if you need it in that specific way
+LGTM
 
-otherwise refer to the PHP section of the Nixpkgs manual
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
