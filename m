@@ -1,27 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] installIconsHook: init
-Date: Wed, 01 Jul 2026 21:14:33 +0000
-Message-ID: <527753.rc3509073979@nixpkgs.nixlore.dev>
-In-Reply-To: <527753.rc3508529618@nixpkgs.nixlore.dev>
-References: <527753@nixpkgs.nixlore.dev> <527753.rc3508529618@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 21:16:25 +0000
+Message-ID: <527753.c4860109314@nixpkgs.nixlore.dev>
+In-Reply-To: <527753@nixpkgs.nixlore.dev>
+References: <527753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#discussion_r3509073979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527753#issuecomment-4860109314
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/installIconsHook/icon-install-hook.sh b/pkgs/by-name/in/installIconsHook/icon-install-hook.sh
-> @@ -0,0 +1,194 @@
-> [...]
-> +  echo "installIconsHook: Running..."
-> +
-> +  local -ra RASTER_SIZES=(
-> +    "8x8"
-> +    "16x16"
-> +    "32x32"
-> +    "46x46"
-> +    "64x64"
+> I'm not exactly sure of what name we'd want for this one, but we probably want some key for the nonstandard (EDIT: as in unusual, they are spec compliant) icons that live directly in $out/share/icons/<name>.png
 
-TBH do all those other sizes really matter? I can add them but I'm unsure of their benefit.
+I am aware that they exist, but I'm not sure how to detect when they need to be used, and really what the difference is from the hidpi icons.
