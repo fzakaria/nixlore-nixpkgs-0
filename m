@@ -1,36 +1,44 @@
-From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "ctranslate2: don't set default nvcc arch flags"
-Date: Wed, 01 Jul 2026 19:34:49 +0000
-Message-ID: <537548.patch.9800cfc08b24@nixpkgs.nixlore.dev>
-In-Reply-To: <537548@nixpkgs.nixlore.dev>
-References: <537548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.28.0 -> 0.29.2
+Date: Wed, 01 Jul 2026 19:35:07 +0000
+Message-ID: <537545.c4859407032@nixpkgs.nixlore.dev>
+In-Reply-To: <537545@nixpkgs.nixlore.dev>
+References: <537545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537548/commits/9800cfc08b24d54beab6b987de7905c671699c89
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537545#issuecomment-4859407032
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctranslate2/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#537545](https://github.com/NixOS/nixpkgs/pull/537545)
 
-diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-index 35e175647aaf..812a6d88286f 100644
---- a/pkgs/by-name/ct/ctranslate2/package.nix
-+++ b/pkgs/by-name/ct/ctranslate2/package.nix
-@@ -51,13 +51,6 @@ stdenv'.mkDerivation (finalAttrs: {
-         'CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)'
- 
-     sed -e '1i #include <cstdint>' -i third_party/cxxopts/include/cxxopts.hpp
--
--    # Prevent setting the default nvcc arch flags, which can be
--    # ones that don't work with the current CUDA version
--    substituteInPlace CMakeLists.txt \
--      --replace-fail \
--        'list(APPEND CUDA_NVCC_FLAGS ''${ARCH_FLAGS})' \
--        ""
-   '';
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537545`
+Commit: [`4d3d8455a83b91e61cc0a0c47d859d6d6ad5c27a`](https://github.com/NixOS/nixpkgs/commit/4d3d8455a83b91e61cc0a0c47d859d6d6ad5c27a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d3d8455a83b91e61cc0a0c47d859d6d6ad5c27a..pull/537545/head))
+Merge: [`6809ecb8785cff5ecdcc40a445de838ec129c39f`](https://github.com/NixOS/nixpkgs/commit/6809ecb8785cff5ecdcc40a445de838ec129c39f)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/28542275217/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- headscale
