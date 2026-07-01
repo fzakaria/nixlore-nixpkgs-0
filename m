@@ -1,22 +1,30 @@
-From: "aciceri" <aciceri@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-sitter: make tree-sitter-grammars an overridable scope
-Date: Wed, 01 Jul 2026 13:11:00 +0000
-Message-ID: <537058.rc3506163952@nixpkgs.nixlore.dev>
-In-Reply-To: <537058.patch.a8fad7e641f1@nixpkgs.nixlore.dev>
-References: <537058@nixpkgs.nixlore.dev> <537058.patch.a8fad7e641f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reqable: 3.1.3 -> 3.2.3
+Date: Wed, 01 Jul 2026 13:13:26 +0000
+Message-ID: <537387.c4855300667@nixpkgs.nixlore.dev>
+In-Reply-To: <537387@nixpkgs.nixlore.dev>
+References: <537387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537058#discussion_r3506163952
-X-GitHub-Login: aciceri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537387#issuecomment-4855300667
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helix/package.nix b/pkgs/by-name/he/helix/package.nix
-> @@ -82,7 +78,7 @@ let
->      lib.concatMapAttrsStringSep "\n" (_: grammar: ''
->        install -D ${grammar}/parser $out/${grammar.language}.so
->        ${lib.getExe removeReferencesTo} -t ${grammar} $out/${grammar.language}.so
-> -    '') (lib.filterAttrs (_: lib.isDerivation) tree-sitter-grammars)
+@chillcicada wants to merge this PR.
 
-It's not entirely clear to me why this isn't necessary anymore considering that we are no using the new `.derivation` attrset. Or perhaps it wasn't needed even before this PR?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
