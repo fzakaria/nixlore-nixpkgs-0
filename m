@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 8.0.4033.50 -> 8.0.4033.54
-Date: Tue, 30 Jun 2026 23:59:00 +0000
-Message-ID: <537233.patch.b2a8dd2e5543@nixpkgs.nixlore.dev>
-In-Reply-To: <537233@nixpkgs.nixlore.dev>
-References: <537233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.*: compile a few test suites with threaded runtime
+Date: Wed, 01 Jul 2026 00:03:33 +0000
+Message-ID: <537144.c4848967014@nixpkgs.nixlore.dev>
+In-Reply-To: <537144@nixpkgs.nixlore.dev>
+References: <537144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537233/commits/b2a8dd2e5543c2dab0a8f20742eb93ebf94a2759
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537144#issuecomment-4848967014
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivaldi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Why wouldn't upstream cabal files have these flags? Why do we need to amend this?
 
-diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-index de2af51620bc..f1f08fc50e47 100644
---- a/pkgs/by-name/vi/vivaldi/package.nix
-+++ b/pkgs/by-name/vi/vivaldi/package.nix
-@@ -67,7 +67,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "8.0.4033.50";
-+  version = "8.0.4033.54";
- 
-   suffix =
-     {
-@@ -80,8 +80,8 @@ stdenv.mkDerivation rec {
-     url = "https://downloads.vivaldi.com/stable/vivaldi-stable_${version}-1_${suffix}.deb";
-     hash =
-       {
--        aarch64-linux = "sha256-5n5+DY03lRDKLWX/WPX17Wg7IeTl4MDKEWOZEYHaPDE=";
--        x86_64-linux = "sha256-IVytlw5NzxV1TwLHeX81AgWEHHVzksVC3a0S/WuWEaA=";
-+        aarch64-linux = "sha256-i2FAMp3MFsnXTjQoF4Y/BuB6j+x3ugfsu0ePGI/h5Po=";
-+        x86_64-linux = "sha256-a4ZLX/DpygZgPPjt4BQxTuRbFoPmNuRgdZFiI6UclQI=";
-       }
-       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
+Good point. PR'd and applied patches here in the meantime
