@@ -1,39 +1,31 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] cosmic-applets: 1.1.0 -> 1.2.0
-Date: Wed, 01 Jul 2026 01:41:01 +0000
-Message-ID: <537256.patch.63b6e26531d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/26] cosmic-initial-setup: 1.1.0 -> 1.2.0
+Date: Wed, 01 Jul 2026 01:41:02 +0000
+Message-ID: <537256.patch.493726cd8594@nixpkgs.nixlore.dev>
 In-Reply-To: <537256@nixpkgs.nixlore.dev>
 References: <537256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/63b6e26531d6342c65bfaa441360fb12ad4065a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/493726cd8594de091ba2733c870c4f438dc68799
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-applets/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/cosmic-initial-setup/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
-index 3bf2a2fbc3e2..097703ec410f 100644
---- a/pkgs/by-name/co/cosmic-applets/package.nix
-+++ b/pkgs/by-name/co/cosmic-applets/package.nix
-@@ -20,14 +20,14 @@
- 
+diff --git a/pkgs/by-name/co/cosmic-initial-setup/package.nix b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+index e862e2929846..aff99a5238e2 100644
+--- a/pkgs/by-name/co/cosmic-initial-setup/package.nix
++++ b/pkgs/by-name/co/cosmic-initial-setup/package.nix
+@@ -14,7 +14,7 @@
+ }:
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-applets";
+   pname = "cosmic-initial-setup";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-applets";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-A8Qk9u3Q83Q4AjzTrdptfS9UNoyKq39YihC4d/dNBYc=";
-+    hash = "sha256-tygAgaafoU0CnTzKPb00uVaYTieCJ4uNjux3AYyYtXQ=";
-   };
- 
-   cargoPatches = [
