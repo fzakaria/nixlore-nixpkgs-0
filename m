@@ -1,31 +1,39 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] cosmic-workspaces-epoch: 1.1.0 -> 1.2.0
-Date: Wed, 01 Jul 2026 01:40:55 +0000
-Message-ID: <537256.patch.c4633ba3bfeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] cosmic-greeter: 1.1.0 -> 1.2.0
+Date: Wed, 01 Jul 2026 01:40:56 +0000
+Message-ID: <537256.patch.0d2dcf196cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <537256@nixpkgs.nixlore.dev>
 References: <537256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/c4633ba3bfebdc8c30fbccfe201700c9b9638eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/0d2dcf196cd80a7611385d4c306396831d1b8a01
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-workspaces-epoch/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index 27e938258398..f4b3c8100cd2 100644
---- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-+++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index c64dd85dfb4f..39c474e32fcd 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -19,14 +19,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-workspaces-epoch";
+   pname = "cosmic-greeter";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "cosmic-greeter";
+     tag = "epoch-${finalAttrs.version}";
+-    hash = "sha256-oxXCAvBISkZu76VpvQ9AliFRJ8r5Ay7mjWf4sEwV0Xs=";
++    hash = "sha256-JaPF2kFXQLumPBn8JFBiaSJ/tP3QqK/hwhy5rZrLuY4=";
+   };
+ 
+   postPatch = ''
