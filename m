@@ -1,15 +1,15 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GSmartControl: error on launch
-Date: Sat, 20 Jun 2026 16:35:19 +0000
-Message-ID: <477289.c4759046853@nixpkgs.nixlore.dev>
-In-Reply-To: <477289@nixpkgs.nixlore.dev>
-References: <477289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [Backport release-25.11] treewide: use overlays to pass a custom stdenv to buildPythonPackage / bulidPythonApplication
+Date: Wed, 01 Jul 2026 11:28:56 +0000
+Message-ID: <477273.closed.1782905336@nixpkgs.nixlore.dev>
+In-Reply-To: <477273@nixpkgs.nixlore.dev>
+References: <477273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477289#issuecomment-4759046853
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477273
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NicoWeio did you test with NixOS 26.05 ? Shall I close this issue?
+Closed without merging.
