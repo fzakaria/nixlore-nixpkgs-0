@@ -1,44 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tofu-ls: 0.5.0 -> 0.5.1
-Date: Wed, 01 Jul 2026 19:37:04 +0000
-Message-ID: <537549.patch.73f14bddfff4@nixpkgs.nixlore.dev>
-In-Reply-To: <537549@nixpkgs.nixlore.dev>
-References: <537549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
+Date: Wed, 01 Jul 2026 19:38:44 +0000
+Message-ID: <537429.rc3508605860@nixpkgs.nixlore.dev>
+In-Reply-To: <537429.rc3507745161@nixpkgs.nixlore.dev>
+References: <537429@nixpkgs.nixlore.dev> <537429.rc3507745161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537549/commits/73f14bddfff4a5ad01fcc76042a06be08a2cc21a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#discussion_r3508605860
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tofu-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -601,7 +601,7 @@ rec {
+>          execFormat = elf;
+>          families = { };
+>        };
+> -      wasi = {
+> +      wasip1 = {
+>          execFormat = wasm;
+>          families = { };
+>        };
 
-diff --git a/pkgs/by-name/to/tofu-ls/package.nix b/pkgs/by-name/to/tofu-ls/package.nix
-index 00c2ba918d7a..e881984bea59 100644
---- a/pkgs/by-name/to/tofu-ls/package.nix
-+++ b/pkgs/by-name/to/tofu-ls/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tofu-ls";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
-     owner = "opentofu";
-     repo = "tofu-ls";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v6oqCRsiTAOGqhVZD6Zwhq0/bSl55PhH9+aEYxjlQcA=";
-+    hash = "sha256-lmTvFtgXV8u4GNR3Bof+bfLMoq+luFdT1YeQq7ooLg8=";
-   };
- 
--  vendorHash = "sha256-vugyEaOD7diOiymo9nDEfIez++mPYWq1qVj3a9wCqoc=";
-+  vendorHash = "sha256-+yG4Tz29NJ3m2is0ERMqW8vC/HJv4uudyDg9KSA/z/o=";
- 
-   ldflags = [
-     "-s"
+What're the criteria for considering something a 'family'? I would actually be quite suspicious of non-trivial things claiming to not care about p1 vs p2; they really are very different. (p2 and p3 have a lot of commonality, but that's looking further ahead than this PR.)
