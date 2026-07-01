@@ -1,51 +1,49 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xaos: various
-Date: Wed, 01 Jul 2026 04:14:11 +0000
-Message-ID: <537271.c4850189873@nixpkgs.nixlore.dev>
-In-Reply-To: <537271@nixpkgs.nixlore.dev>
-References: <537271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.epaper-dithering: 5.0.6 -> 5.0.7
+Date: Wed, 01 Jul 2026 04:16:20 +0000
+Message-ID: <537281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537271#issuecomment-4850189873
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537281
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Builds on top of #537269. Relaxes `python3Packages.py-opendisplay`'s dependency on `epaper-dithering`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 537271`
-Commit: [`384606f24ec41e6fe8fb3c767707952e98e13aa2`](https://github.com/NixOS/nixpkgs/commit/384606f24ec41e6fe8fb3c767707952e98e13aa2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/384606f24ec41e6fe8fb3c767707952e98e13aa2..pull/537271/head))
-Merge: [`36bc00168da80bd99482e16488ee3a55483da6ea`](https://github.com/NixOS/nixpkgs/commit/36bc00168da80bd99482e16488ee3a55483da6ea)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/28492806630
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xaos
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xaos
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xaos
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- xaos
+GitHub: https://github.com/NixOS/nixpkgs/pull/537281
+base-commit: 0813ec5292fe3184ededa5995a5944f72d65804b
