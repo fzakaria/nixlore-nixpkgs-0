@@ -1,15 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldash: init at 1.3.1
-Date: Wed, 01 Jul 2026 16:41:41 +0000
-Message-ID: <537481.merged.1782924101@nixpkgs.nixlore.dev>
-In-Reply-To: <537481@nixpkgs.nixlore.dev>
-References: <537481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: pnpm_10_29_2 -> pnpm_10
+Date: Wed, 01 Jul 2026 16:42:13 +0000
+Message-ID: <537293.c4857829479@nixpkgs.nixlore.dev>
+In-Reply-To: <537293@nixpkgs.nixlore.dev>
+References: <537293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537481
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537293#issuecomment-4857829479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2956224cef573aec47516a7b287fb365c62e64ab.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-537293-to-release-26.05 origin/release-26.05
+cd .worktree/backport-537293-to-release-26.05
+git switch --create backport-537293-to-release-26.05
+git cherry-pick -x 988618b2be679c95e47ee5f404534a200a8e5b3c
+```
