@@ -1,36 +1,42 @@
-From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/68] Revert "ctranslate2: don't set default nvcc arch flags"
-Date: Wed, 01 Jul 2026 21:45:04 +0000
-Message-ID: <537589.patch.9800cfc08b24@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/68] bitcomet: 2.19.2 -> 2.21.2
+Date: Wed, 01 Jul 2026 21:45:05 +0000
+Message-ID: <537589.patch.f339648a1d9f@nixpkgs.nixlore.dev>
 In-Reply-To: <537589@nixpkgs.nixlore.dev>
 References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/9800cfc08b24d54beab6b987de7905c671699c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/f339648a1d9fa28176ae16ce9b9456025a690fec
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ct/ctranslate2/package.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/by-name/bi/bitcomet/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-index 35e175647aaf..812a6d88286f 100644
---- a/pkgs/by-name/ct/ctranslate2/package.nix
-+++ b/pkgs/by-name/ct/ctranslate2/package.nix
-@@ -51,13 +51,6 @@ stdenv'.mkDerivation (finalAttrs: {
-         'CMAKE_MINIMUM_REQUIRED(VERSION 3.10 FATAL_ERROR)'
+diff --git a/pkgs/by-name/bi/bitcomet/package.nix b/pkgs/by-name/bi/bitcomet/package.nix
+index 515c995451b9..bbcd2a03bc74 100644
+--- a/pkgs/by-name/bi/bitcomet/package.nix
++++ b/pkgs/by-name/bi/bitcomet/package.nix
+@@ -13,7 +13,7 @@
  
-     sed -e '1i #include <cstdint>' -i third_party/cxxopts/include/cxxopts.hpp
--
--    # Prevent setting the default nvcc arch flags, which can be
--    # ones that don't work with the current CUDA version
--    substituteInPlace CMakeLists.txt \
--      --replace-fail \
--        'list(APPEND CUDA_NVCC_FLAGS ''${ARCH_FLAGS})' \
--        ""
-   '';
+ let
+   pname = "bitcomet";
+-  version = "2.19.2";
++  version = "2.21.2";
  
-   nativeBuildInputs = [
+   meta = {
+     homepage = "https://www.bitcomet.com";
+@@ -45,8 +45,8 @@ let
+       fetchurl {
+         url = "https://download.bitcomet.com/linux/${arch}/BitComet-${version}-${arch}.deb";
+         hash = selectSystem {
+-          x86_64-linux = "sha256-26hpKNCetqV0whfzNo950EAmK+LKC1RsN5f/9HU9zKs=";
+-          aarch64-linux = "sha256-VrrjQ4dcj0XL2xmNspo2mJ+3BVy9vKyVw6QaHkha0LY=";
++          x86_64-linux = "sha256-qHPr4G921W1Pl7n0Wv98yLRbsAkJBrOcyg9kHHjtBGc=";
++          aarch64-linux = "sha256-VC/dvAGmhqlmZT5XB41x/fTGvMZjYCuz/tSp9MYFUHo=";
+         };
+       };
+ 
