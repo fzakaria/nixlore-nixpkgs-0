@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Borgvall" <Borgvall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wgpu-py: 0.31.0 -> 0.31.1, python3Packages.rendercanvas: 2.5.2 -> 2.6.3
-Date: Wed, 01 Jul 2026 09:43:50 +0000
-Message-ID: <536378.c4852900907@nixpkgs.nixlore.dev>
-In-Reply-To: <536378@nixpkgs.nixlore.dev>
-References: <536378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/oci-containers: assert user's membership in podman
+Date: Wed, 01 Jul 2026 10:11:17 +0000
+Message-ID: <536388.rc3505013462@nixpkgs.nixlore.dev>
+In-Reply-To: <536388.rc3504397904@nixpkgs.nixlore.dev>
+References: <536388@nixpkgs.nixlore.dev> <536388.rc3504397904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536378#issuecomment-4852900907
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536388#discussion_r3505013462
+X-GitHub-Login: Borgvall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still fails with the same error
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_search.nix b/pkgs/servers/sql/postgresql/ext/pg_search.nix
+
+No! This seems to come from some `git rebase -i` weirdness. I will drop this commit later.
