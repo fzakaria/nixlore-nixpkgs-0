@@ -1,19 +1,24 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squix: 0.4.0-beta -> 0.5.0-beta
-Date: Wed, 01 Jul 2026 16:36:37 +0000
-Message-ID: <537422.r4611118984@nixpkgs.nixlore.dev>
-In-Reply-To: <537422@nixpkgs.nixlore.dev>
-References: <537422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bencher-cli: init at 0.6.8
+Date: Wed, 01 Jul 2026 16:37:24 +0000
+Message-ID: <537489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537422#pullrequestreview-4611118984
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #527756.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537489
+base-commit: 51354eb11282ac482b20b21135436810e91b951b
