@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 152.0.2-1 -> 152.0.4-1
-Date: Wed, 01 Jul 2026 17:48:31 +0000
-Message-ID: <537501.c4858618458@nixpkgs.nixlore.dev>
-In-Reply-To: <537501@nixpkgs.nixlore.dev>
-References: <537501@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ctranslate2
+Date: Wed, 01 Jul 2026 17:48:33 +0000
+Message-ID: <537515.c4858618714@nixpkgs.nixlore.dev>
+In-Reply-To: <537515@nixpkgs.nixlore.dev>
+References: <537515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537501#issuecomment-4858618458
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537515#issuecomment-4858618714
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Duplicate of #537514 — submitted twice by mistake. Closing this one.
