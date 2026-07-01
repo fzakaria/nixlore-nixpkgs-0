@@ -1,17 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riotx: init at 1.15.0; riot-redis: drop
-Date: Wed, 01 Jul 2026 19:39:51 +0000
-Message-ID: <529257.r4612368415@nixpkgs.nixlore.dev>
-In-Reply-To: <529257@nixpkgs.nixlore.dev>
-References: <529257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] ultrastar-creator: 2019-04-23 -> 1.3.1
+Date: Wed, 01 Jul 2026 20:07:15 +0000
+Message-ID: <529123.c4859639489@nixpkgs.nixlore.dev>
+In-Reply-To: <529123@nixpkgs.nixlore.dev>
+References: <529123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529257#pullrequestreview-4612368415
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529123#issuecomment-4859639489
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+NixOS 25.11 is end-of-life and will no longer receive any updates.
