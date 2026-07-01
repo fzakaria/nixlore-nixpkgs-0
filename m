@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenmask: 0.2.21 -> 0.2.22
-Date: Wed, 01 Jul 2026 22:22:04 +0000
-Message-ID: <537582.merged.1782944524@nixpkgs.nixlore.dev>
-In-Reply-To: <537582@nixpkgs.nixlore.dev>
-References: <537582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.30.0 -> 1.36.0
+Date: Wed, 01 Jul 2026 22:22:30 +0000
+Message-ID: <537577.merged.1782944550@nixpkgs.nixlore.dev>
+In-Reply-To: <537577@nixpkgs.nixlore.dev>
+References: <537577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537577
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12d75f0f2165f313eb42543f948199c0c0e0ac97.
+Merged into master as f5ec4d60cefe4b6bbaddee1478afbce74553e5bd.
