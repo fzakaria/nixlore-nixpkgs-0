@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-25.11] crowdsec-firewall-bouncer: use cscli from the nix store instead of /run/current-system/sw/bin
-Date: Wed, 01 Jul 2026 11:28:08 +0000
-Message-ID: <495379.closed.1782905288@nixpkgs.nixlore.dev>
-In-Reply-To: <495379@nixpkgs.nixlore.dev>
-References: <495379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian-headless: init at 0.0.3
+Date: Wed, 01 Jul 2026 12:56:09 +0000
+Message-ID: <495287.rc3506054470@nixpkgs.nixlore.dev>
+In-Reply-To: <495287.rc3004797444@nixpkgs.nixlore.dev>
+References: <495287@nixpkgs.nixlore.dev> <495287.rc3004797444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495379
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495287#discussion_r3506054470
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ob/obsidian-headless/package.nix b/pkgs/by-name/ob/obsidian-headless/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  pnpm,
+> +  pnpmConfigHook,
+> +  stdenv,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "obsidian-headless";
+> +  version = "0.0.3";
+
+Since 0.0.10, releases are tagged. So the PR should be updated to 0.0.11.
