@@ -1,75 +1,58 @@
 From: "Tatu Argillander" <tatu.argillander@kouralabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vtsls: 0.2.9 -> 0.3.0
-Date: Wed, 01 Jul 2026 20:58:30 +0000
-Message-ID: <537568.patch.b258e214324b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vtsls: add lsp initialization smoke test
+Date: Wed, 01 Jul 2026 20:58:31 +0000
+Message-ID: <537568.patch.0b0b9aa32d89@nixpkgs.nixlore.dev>
 In-Reply-To: <537568@nixpkgs.nixlore.dev>
 References: <537568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537568/commits/b258e214324be01a213ef5040954809aab8d354f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537568/commits/0b0b9aa32d89628c5ea741e92bbdb7909afb9711
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 097e117e4addaf98b945d411f5e92354445e38f7)
+(cherry picked from commit 389d1a8463a7efefed2a13a7f57678abb164c002)
 ---
- pkgs/by-name/vt/vtsls/package.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/vt/vtsls/package.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/by-name/vt/vtsls/package.nix b/pkgs/by-name/vt/vtsls/package.nix
-index 7cd84da104b5..e5e6ad17db52 100644
+index e5e6ad17db52..7fac88f81b36 100644
 --- a/pkgs/by-name/vt/vtsls/package.nix
 +++ b/pkgs/by-name/vt/vtsls/package.nix
-@@ -5,23 +5,23 @@
-   nodejs-slim_22,
-   gitMinimal,
-   gitSetupHook,
--  pnpm_8,
-+  pnpm_11,
+@@ -9,6 +9,8 @@
    fetchPnpmDeps,
    pnpmConfigHook,
    nix-update-script,
++  vtsls,
++  runCommand,
  }:
  let
--  pnpm' = pnpm_8.override { nodejs-slim = nodejs-slim_22; };
-+  pnpm' = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vtsls";
--  version = "0.2.9";
-+  version = "0.3.0";
+   pnpm' = pnpm_11.override { nodejs-slim = nodejs-slim_22; };
+@@ -94,6 +96,25 @@ stdenv.mkDerivation (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "yioneko";
-     repo = "vtsls";
-     tag = "server-v${finalAttrs.version}";
--    hash = "sha256-vlw84nigvQqRB9OQBxOmrR9CClU9M4dNgF/nrvGN+sk=";
-+    hash = "sha256-RuxaT3u9OOUMbDN6A2biIeUC+Z4leELF3OhKXxmCqbM=";
-     fetchSubmodules = true;
+   passthru = {
+     updateScript = nix-update-script { };
++
++    tests.smoke =
++      runCommand "vtsls-smoke-test"
++        {
++        }
++        ''
++          INIT_REQUEST='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"processId":null,"rootUri":"file:///tmp","workspaceFolders":[{"uri":"file:///tmp","name":"test"}],"capabilities":{}}}'
++          CONTENT_LENGTH=''${#INIT_REQUEST}
++
++          RESPONSE=$(
++            {
++              printf "Content-Length: %d\r\n\r\n%s" "$CONTENT_LENGTH" "$INIT_REQUEST"
++              sleep 1
++            } | timeout 3  ${lib.getExe vtsls} --stdio 2>&1 | head -c 1000
++          ) || true
++
++          echo "$RESPONSE" | grep -q '"capabilities"'
++          touch $out
++        '';
    };
  
-@@ -36,7 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ nodejs-slim_22 ];
- 
--  pnpmWorkspaces = [ "@vtsls/language-server" ];
-+  pnpmWorkspaces = [
-+    "@vtsls/language-server"
-+    "@vtsls/language-service"
-+    "@vtsls/vscode-fuzzy"
-+  ];
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs)
-@@ -46,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-       version
-       ;
-     pnpm = pnpm';
--    fetcherVersion = 3;
--    hash = "sha256-1P2ph8ZX6/KptkLP4wk0dZzuvnYCLOWorM1b9+otKsE=";
-+    fetcherVersion = 4;
-+    hash = "sha256-jYh79MtcfW/p6twuDM1JDwukSnn2/TJQYvHBlut0QnE=";
-   };
- 
-   # Patches to get submodule sha from file instead of 'git submodule status'
+   meta = {
