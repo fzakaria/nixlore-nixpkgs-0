@@ -1,90 +1,51 @@
-From: "ZeHuaJun" <zehuajun@zehuajun.top>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lark-cli: add updateScript
-Date: Wed, 01 Jul 2026 13:06:38 +0000
-Message-ID: <537416.patch.441c65f443dc@nixpkgs.nixlore.dev>
-In-Reply-To: <537416@nixpkgs.nixlore.dev>
-References: <537416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdfind: autoreconf to fix build with gcc 16
+Date: Wed, 01 Jul 2026 13:07:12 +0000
+Message-ID: <537417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537416/commits/441c65f443dcd2fd0d3a542e64062f84b8f456e0
-X-GitHub-Login: zehuajun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537417
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: wrvsrx <wrvsrx@outlook.com>
----
- pkgs/by-name/la/lark-cli/package.nix | 43 +++++++++++++++-------------
- 1 file changed, 23 insertions(+), 20 deletions(-)
+the configure script in the tarball was generated with autoconf 2.72, which tries to switch to c++ 11 and causes failing builds with gcc 16 (which defaults to c++20). an update to 1.8.0 does not fix this issue, so we autoreconf using the version from Nixpkgs (presently autoconf 2.73).
 
-diff --git a/pkgs/by-name/la/lark-cli/package.nix b/pkgs/by-name/la/lark-cli/package.nix
-index e485d848a2e1..f857827a96f1 100644
---- a/pkgs/by-name/la/lark-cli/package.nix
-+++ b/pkgs/by-name/la/lark-cli/package.nix
-@@ -3,9 +3,9 @@
-   buildGoModule,
-   fetchFromGitHub,
-   fetchurl,
--  runCommand,
-   jq,
-   testers,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -25,26 +25,19 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ "." ];
- 
--  postPatch =
--    let
--      metaDataRaw = fetchurl {
--        name = "meta_dataraw.json";
--        url = "https://web.archive.org/web/20260626061256/https://open.feishu.cn/api/tools/open/api_definition?protocol=meta&client_version=v${finalAttrs.version}";
--        hash = "sha256-W6KOtDW6gkZIqGa0A5QL0rVjVkRjM+gwW4S3AddPN1M=";
--      };
--
--      metaData =
--        runCommand "meta_data.json"
--          {
--            nativeBuildInputs = [ jq ];
--          }
--          ''
--            jq '.data' ${metaDataRaw} > $out
--          '';
--    in
--    ''
--      cp ${metaData} internal/registry/meta_data.json
-+  metaData = fetchurl {
-+    name = "meta_data.json";
-+    url = "https://open.feishu.cn/api/tools/open/api_definition?protocol=meta&client_version=v${finalAttrs.version}";
-+    hash = "sha256-ihPrq/VzFIBnlrKxE2762NpQZzBRk7ylM3Mvg0iJfCE=";
-+    postFetch = ''
-+      ${lib.getExe jq} -S ".data" "$out" > normalized
-+      mv normalized "$out"
-     '';
-+  };
-+
-+  postPatch = ''
-+    cp ${finalAttrs.metaData} internal/registry/meta_data.json
-+  '';
- 
-   postInstall = ''
-     mv $out/bin/cli $out/bin/lark-cli
-@@ -57,6 +50,16 @@ buildGoModule (finalAttrs: {
-     "-X github.com/larksuite/cli/internal/build.Date=2026-06-01"
-   ];
- 
-+  passthru = {
-+    inherit (finalAttrs) metaData;
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--custom-dep"
-+        "metaData"
-+      ];
-+    };
-+  };
-+
-   passthru.tests.version = testers.testVersion {
-     package = finalAttrs.finalPackage;
-     command = "lark-cli --version";
+(part of submitting some fixes to prepare for making gcc 16 the default later this release cycle: #537781)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux (both on this commit and with `default-gcc-version = 16;` in all-packages.nix)
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537417
+base-commit: c7d02e13a3c80493db7fb38e76cfafa43ab6331e
