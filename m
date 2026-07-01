@@ -1,81 +1,49 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] xaos: add darwin,aarch64 support
-Date: Wed, 01 Jul 2026 13:38:12 +0000
-Message-ID: <537427.c4855532579@nixpkgs.nixlore.dev>
-In-Reply-To: <537427@nixpkgs.nixlore.dev>
-References: <537427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wasm-component-ld: init at 0.5.25
+Date: Wed, 01 Jul 2026 13:38:38 +0000
+Message-ID: <537431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537427#issuecomment-4855532579
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537431
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This is on the critical path to wasip2 targets.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 537427`
-Commit: [`63a03262cedb3e4c97c91af82ca6575adaae8099`](https://github.com/NixOS/nixpkgs/commit/63a03262cedb3e4c97c91af82ca6575adaae8099) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63a03262cedb3e4c97c91af82ca6575adaae8099..pull/537427/head))
-Merge: [`d5a659f581499b64220c38f32e336c9379e98c2b`](https://github.com/NixOS/nixpkgs/commit/d5a659f581499b64220c38f32e336c9379e98c2b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/28521393802
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xaos
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xaos
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- xaos
-
----
-
-xaos
-<pre>Running phase: qmakePrePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qmakePrePhase&quot; }
-Running phase: qtPreHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtPreHook&quot; }
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/sgh4q5hh0vf2fqw83xcvc2vvx9czfl0n-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-substituteStream() in derivation xaos-4.3.4: ERROR: pattern QMAKE_APPLE_DEVICE_ARCHS\ =\ x86_64\ arm64 doesn&#x27;t match anything in file &#x27;XaoS.pro&#x27;</pre>
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- xaos
-
----
-
-xaos
-<pre>Running phase: qmakePrePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qmakePrePhase&quot; }
-Running phase: qtPreHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;qtPreHook&quot; }
-Running phase: unpackPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;unpackPhase&quot; }
-unpacking source archive /nix/store/sgh4q5hh0vf2fqw83xcvc2vvx9czfl0n-source
-source root is source
-Running phase: patchPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;patchPhase&quot; }
-substituteStream() in derivation xaos-4.3.4: ERROR: pattern QMAKE_APPLE_DEVICE_ARCHS\ =\ x86_64\ arm64 doesn&#x27;t match anything in file &#x27;XaoS.pro&#x27;</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/537431
+base-commit: cf720c15e108d432d29041cc5a185630809acefb
