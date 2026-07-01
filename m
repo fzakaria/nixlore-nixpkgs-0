@@ -1,51 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinfoil-cli: 0.14.2 -> 0.14.7
-Date: Wed, 01 Jul 2026 04:22:36 +0000
-Message-ID: <537282.patch.002909ee2f11@nixpkgs.nixlore.dev>
-In-Reply-To: <537282@nixpkgs.nixlore.dev>
-References: <537282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.epaper-dithering: 5.0.6 -> 5.0.7
+Date: Wed, 01 Jul 2026 04:23:33 +0000
+Message-ID: <537281.c4850233064@nixpkgs.nixlore.dev>
+In-Reply-To: <537281@nixpkgs.nixlore.dev>
+References: <537281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537282/commits/002909ee2f1192feaf8ca7c13f69f16e6772b6b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537281#issuecomment-4850233064
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinfoil-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tinfoil-cli/package.nix b/pkgs/by-name/ti/tinfoil-cli/package.nix
-index eb750457aeb9..87cd3b02c8a1 100644
---- a/pkgs/by-name/ti/tinfoil-cli/package.nix
-+++ b/pkgs/by-name/ti/tinfoil-cli/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tinfoil-cli";
--  version = "0.14.2";
-+  version = "0.14.7";
- 
-   src = fetchFromGitHub {
-     owner = "tinfoilsh";
-     repo = "tinfoil-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ET6fPEE6LKbB3UmMgSGC9/EuzdmNRe4ELmJegrWJpZU=";
-+    hash = "sha256-csFYToNR1CyVNtrXxdFJ90qAotWa/EDcRE2rvC/MG18=";
-   };
- 
--  vendorHash = "sha256-b6UmayV913SVyV5+1BMZiRM7SV/Asau6xkx87DWTf9k=";
-+  vendorHash = "sha256-VyZfBhmbH8PiY4RE7e6XFrYztSRzFo3BzFFcf4QcU34=";
- 
-   # The attestation test requires internet access
-   checkFlags = [ "-skip=TestAttestationVerifySEV" ];
-@@ -31,7 +31,7 @@ buildGoModule (finalAttrs: {
-     description = "Command-line interface for making verified HTTP requests to Tinfoil enclaves and validating attestation documents";
-     homepage = "https://github.com/tinfoilsh/tinfoil-cli";
-     changelog = "https://github.com/tinfoilsh/tinfoil-cli/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.agpl3Plus;
-+    license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.haylin ];
-     mainProgram = "tinfoil";
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537281`
+Commit: [`2b2f322e9873a5223ec23c9581606937afa09a61`](https://github.com/NixOS/nixpkgs/commit/2b2f322e9873a5223ec23c9581606937afa09a61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b2f322e9873a5223ec23c9581606937afa09a61..pull/537281/head))
+Merge: [`429aea253f60a0eebdc3f6e7bb7b690d008fa900`](https://github.com/NixOS/nixpkgs/commit/429aea253f60a0eebdc3f6e7bb7b690d008fa900)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/28493127639/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.epaper-dithering
+- python313Packages.py-opendisplay
+- python314Packages.epaper-dithering
+- python314Packages.py-opendisplay
+- tests.home-assistant-components.opendisplay
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.epaper-dithering
+- python313Packages.py-opendisplay
+- python314Packages.epaper-dithering
+- python314Packages.py-opendisplay
+- tests.home-assistant-components.opendisplay
