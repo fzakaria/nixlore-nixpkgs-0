@@ -1,38 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pear-desktop: fix darwin build
-Date: Wed, 01 Jul 2026 16:39:35 +0000
-Message-ID: <537490.patch.4ff1f6b4e446@nixpkgs.nixlore.dev>
-In-Reply-To: <537490@nixpkgs.nixlore.dev>
-References: <537490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Wed, 01 Jul 2026 16:39:39 +0000
+Message-ID: <537167.c4857798805@nixpkgs.nixlore.dev>
+In-Reply-To: <537167@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537490/commits/4ff1f6b4e4464f44697d1e38a2979056c67cc933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#issuecomment-4857798805
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pear-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+I'm looking into unit tests today, @thiagokokada. You asked for this:
 
-diff --git a/pkgs/by-name/pe/pear-desktop/package.nix b/pkgs/by-name/pe/pear-desktop/package.nix
-index d1748c3592f1..902c753439a0 100644
---- a/pkgs/by-name/pe/pear-desktop/package.nix
-+++ b/pkgs/by-name/pe/pear-desktop/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   makeWrapper,
-+  actool,
-   electron,
-   python3,
-   copyDesktopItems,
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpmConfigHook
-     pnpm_10
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ copyDesktopItems ];
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+> I expect the unit tests to cover at least:
+> 
+> The common cases: `TMPDIR=/tmp` and `TMPDIR=/var/tmp`
+> The case that broke for you: `TMPDIR=/home/runner/work/_temp`
+
+Which I can do, but it's a little weird:
+
+- `tempfile` [caches the discovered tempdir in `tempfile.tempdir`](https://github.com/python/cpython/blob/v3.14.6/Lib/tempfile.py#L296-L308), so I need to clear it out to actually test various tempdirs.
+- Creating paths like `/home/runner/work/_temp` is requires root access and is impolite to developers running these tests outside of the build sandbox, so I don't think we should do that.
+
+I added a few tests that I think are reasonable, and give us complete code coverage. WDYT?
