@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/malloc: check legacy scudo options exist before use
-Date: Tue, 30 Jun 2026 22:18:10 +0000
-Message-ID: <533463.merged.1782857890@nixpkgs.nixlore.dev>
-In-Reply-To: <533463@nixpkgs.nixlore.dev>
-References: <533463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/victoriametrics: migrate to container tests
+Date: Wed, 01 Jul 2026 05:09:32 +0000
+Message-ID: <533105.merged.1782882572@nixpkgs.nixlore.dev>
+In-Reply-To: <533105@nixpkgs.nixlore.dev>
+References: <533105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533463
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533105
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as de5a80f930bd18182398dc950b3f7d23d27add11.
+Merged into master as 70fba2e8033aba79fa1653da198726549dc20d71.
