@@ -1,17 +1,21 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dovecot: add mysql-config dependency
-Date: Wed, 01 Jul 2026 09:41:29 +0000
-Message-ID: <537202.r4607690083@nixpkgs.nixlore.dev>
-In-Reply-To: <537202@nixpkgs.nixlore.dev>
-References: <537202@nixpkgs.nixlore.dev>
+Subject: Re: redis: flaky tests?
+Date: Wed, 01 Jul 2026 09:41:45 +0000
+Message-ID: <537321.c4852883528@nixpkgs.nixlore.dev>
+In-Reply-To: <537321@nixpkgs.nixlore.dev>
+References: <537321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537202#pullrequestreview-4607690083
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537321#issuecomment-4852883528
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> When rebuilding redis locally, it kept failing various tests. After a bunch of retries it finally built.
 
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+I had similar issues in the past. It was mostly memory tests that sometimes kept failing and needed 2-3 tries to succeed. Since hydra always built the package fine I didn't bother. 
+
+> It might be worse on a machine that's not super powerful? Would there be an easy way to do per-test retries? Or move some of the heavier tests to `passthru`?
+
+The redis test suite is very heavy compared to the normal build. Redis without tests takes me around 30 seconds to build. With tests up to 20 minutes. Some packages set `doCheck` to false for the standard package and enable tests in a overwritten package in passthrough.
