@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publicsuffix-list: 0-unstable-2026-05-13 -> 0-unstable-2026-06-24
-Date: Wed, 01 Jul 2026 07:24:53 +0000
-Message-ID: <537303.r4606674509@nixpkgs.nixlore.dev>
-In-Reply-To: <537303@nixpkgs.nixlore.dev>
-References: <537303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Wed, 01 Jul 2026 07:25:23 +0000
+Message-ID: <537139.c4851453017@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537303#pullrequestreview-4606674509
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#issuecomment-4851453017
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+added the `versionCheckHook` this should be good to go now.
