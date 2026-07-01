@@ -1,52 +1,31 @@
-From: "FraioVeio" <FraioVeio@users.noreply.github.com>
+From: "FraioVeio" <fraiomobile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: fix githubId for fraioveio
-Date: Wed, 01 Jul 2026 16:51:44 +0000
-Message-ID: <537497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: fix githubId for fraioveio
+Date: Wed, 01 Jul 2026 16:51:45 +0000
+Message-ID: <537497.patch.576a40e0be90@nixpkgs.nixlore.dev>
+In-Reply-To: <537497@nixpkgs.nixlore.dev>
+References: <537497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537497/commits/576a40e0be905cc8151fef3fdc44d2388dd057f2
 X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corrects the `githubId` for the `fraioveio` maintainer entry.
-
-The entry listed `181361445`, which resolves to a different, unrelated GitHub
-account. The correct account is [@FraioVeio](https://github.com/FraioVeio),
-whose ID is `44584365`
-
-## Things done
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537497
-base-commit: bcf0cd8cc633accdc0ac3dbfea7ea0d4576ce96f
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d39199428af3..b4271ca418e4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9333,7 +9333,7 @@
+   fraioveio = {
+     email = "francesco@vecchia.lol";
+     github = "FraioVeio";
+-    githubId = 181361445;
++    githubId = 44584365;
+     name = "Francesco Vecchia";
+   };
+   franciscod = {
