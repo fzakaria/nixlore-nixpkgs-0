@@ -1,15 +1,15 @@
-From: "kryzar" <kryzar@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage: requireSageTests defaults to true, forcing sage-tests builds
-Date: Wed, 01 Jul 2026 18:58:38 +0000
-Message-ID: <536700.c4859139668@nixpkgs.nixlore.dev>
-In-Reply-To: <536700@nixpkgs.nixlore.dev>
-References: <536700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AGENTS.md: init
+Date: Wed, 01 Jul 2026 19:07:59 +0000
+Message-ID: <536668.c4859213998@nixpkgs.nixlore.dev>
+In-Reply-To: <536668@nixpkgs.nixlore.dev>
+References: <536668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536700#issuecomment-4859139668
-X-GitHub-Login: kryzar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536668#issuecomment-4859213998
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot, I'll look into that :)
+(Watching [bullet points like this](https://github.com/NixOS/nixpkgs/compare/516d4db1a26aaba11218420cc7b53dc41e1a6a8d..b82822bf75e4edb5d52265702df9fba74b37e3a7) being appended to this PR is direct evidence for [my argument here](https://github.com/NixOS/nixpkgs/pull/536668#issuecomment-4835808414).)
