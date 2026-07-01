@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] riotx: init at 1.15.0; riot-redis: drop
-Date: Wed, 01 Jul 2026 09:43:47 +0000
-Message-ID: <529257.c4852900449@nixpkgs.nixlore.dev>
-In-Reply-To: <529257@nixpkgs.nixlore.dev>
-References: <529257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-25.11] ultrastar-creator: 2019-04-23 -> 1.3.1
+Date: Wed, 01 Jul 2026 11:25:12 +0000
+Message-ID: <529123.closed.1782905112@nixpkgs.nixlore.dev>
+In-Reply-To: <529123@nixpkgs.nixlore.dev>
+References: <529123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529257#issuecomment-4852900449
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529123
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `versionCheckHook` is nice to have as another review suggested
-
-I don't see the need in our case since we are just fetching upstreams bytecode.
+Closed without merging.
