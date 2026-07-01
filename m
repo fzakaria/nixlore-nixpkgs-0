@@ -1,28 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sunshine: 2026.516.143833 -> 2026.914.233613
-Date: Wed, 01 Jul 2026 19:17:38 +0000
-Message-ID: <533497.rc3508496530@nixpkgs.nixlore.dev>
-In-Reply-To: <533497.patch.67d12d232283@nixpkgs.nixlore.dev>
-References: <533497@nixpkgs.nixlore.dev> <533497.patch.67d12d232283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zerostack: init at 1.5.0
+Date: Wed, 01 Jul 2026 21:44:11 +0000
+Message-ID: <533263.r4613045679@nixpkgs.nixlore.dev>
+In-Reply-To: <533263@nixpkgs.nixlore.dev>
+References: <533263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533497#discussion_r3508496530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533263#pullrequestreview-4613045679
+X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
-> @@ -98,21 +98,21 @@ let
-> [...]
->      repo = "Sunshine";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-3yuhOyW1Rqz4ddZ40z2ZzpAReZQFva0SL595XrnFB60=";
-> +    hash = "sha256-7c5dCSlfLP1TINVmbgNQXFVqE4vBSVqygqDmizBee80=";
->      fetchSubmodules = true;
->    };
->  
->    # build webui
+## Pull request overview
 
-```suggestion
-```
+This PR introduces a new Nixpkgs package for `zerostack` (v1.5.0), a Rust-based minimal coding agent, and adds the contributor as a listed maintainer so the package can be properly maintained going forward.
+
+**Changes:**
+- Added a new `rustPlatform.buildRustPackage` expression for `zerostack` v1.5.0, including test configuration (HOME setup + single-threaded tests).
+- Added a new maintainer entry (`TheCodedKid`) to the maintainer registry.
+
+### Reviewed changes
+
+Copilot reviewed 2 out of 2 changed files in this pull request and generated no comments.
+
+| File | Description |
+| ---- | ----------- |
+| pkgs/by-name/ze/zerostack/package.nix | Adds the new `zerostack` Rust package definition, dependencies, and test settings. |
+| maintainers/maintainer-list.nix | Registers `TheCodedKid` as a maintainer for use in `meta.maintainers`. |
+
+---
+
+💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
