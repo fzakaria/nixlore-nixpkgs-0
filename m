@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 2.21.0 -> 2.23.0
-Date: Wed, 01 Jul 2026 08:08:38 +0000
-Message-ID: <537316.patch.780013d45ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <537316@nixpkgs.nixlore.dev>
-References: <537316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 2.9.0 -> 2.10.0
+Date: Wed, 01 Jul 2026 08:09:21 +0000
+Message-ID: <537305.merged.1782893361@nixpkgs.nixlore.dev>
+In-Reply-To: <537305@nixpkgs.nixlore.dev>
+References: <537305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537316/commits/780013d45ea1264f011e331efc8c2ecff23af4fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skaffold/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sk/skaffold/package.nix b/pkgs/by-name/sk/skaffold/package.nix
-index 5d6ebf6c067b..485ce51bbb1e 100644
---- a/pkgs/by-name/sk/skaffold/package.nix
-+++ b/pkgs/by-name/sk/skaffold/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "skaffold";
--  version = "2.21.0";
-+  version = "2.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ny1iWispfR9V4SBhTTn8e8lShi2X+HLjVT6RcqigCR8=";
-+    hash = "sha256-mFJOveUkOJC7bIzxrjQgDKhCf0WvOTgSDqBSIVgZZzw=";
-   };
- 
-   vendorHash = null;
+Merged into master as 4f1a494bc08e69011e2bc4b076ffe9a937f29ae5.
