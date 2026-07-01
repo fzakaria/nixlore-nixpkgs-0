@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/workflows: Remove 25.11 workflows
-Date: Wed, 01 Jul 2026 13:20:52 +0000
-Message-ID: <537382.c4855375568@nixpkgs.nixlore.dev>
-In-Reply-To: <537382@nixpkgs.nixlore.dev>
-References: <537382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-flakes: Accept URL-like flakerefs in nix.registry options
+Date: Wed, 01 Jul 2026 13:23:01 +0000
+Message-ID: <537397.c4855394461@nixpkgs.nixlore.dev>
+In-Reply-To: <537397@nixpkgs.nixlore.dev>
+References: <537397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537382#issuecomment-4855375568
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537397#issuecomment-4855394461
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #537421
+Manually tested that these work, by running `nixos-rebuild test` and checking `/etc/nix/registry.json`.
+
+```nix
+nix.registry.templates.to = {
+  type = "path";
+  path = ./flake-templates;
+};
+```
+```nix
+nix.registry.templates.to = ./flake-templates;
+```
+```nix
+nix.registry.templates.to = "github:org/repo";
+```
