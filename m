@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tt-perf-report: init at 1.2.4
-Date: Wed, 01 Jul 2026 11:31:05 +0000
-Message-ID: <533431.merged.1782905465@nixpkgs.nixlore.dev>
-In-Reply-To: <533431@nixpkgs.nixlore.dev>
-References: <533431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nspawn: skip root-only operations for `switch-to-configuration` in nspawn driver
+Date: Wed, 01 Jul 2026 11:34:48 +0000
+Message-ID: <533439.closed.1782905688@nixpkgs.nixlore.dev>
+In-Reply-To: <533439@nixpkgs.nixlore.dev>
+References: <533439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533431
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533439
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee6ca4145bbd7f48a82110505c7a736b9715cb3e.
+Closed without merging.
