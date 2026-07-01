@@ -1,15 +1,17 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] civicrm init at 6.15.3
-Date: Wed, 01 Jul 2026 18:00:26 +0000
-Message-ID: <537513.c4858702101@nixpkgs.nixlore.dev>
-In-Reply-To: <537513@nixpkgs.nixlore.dev>
-References: <537513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-tube: 1.7.3 -> 1.8.0
+Date: Wed, 01 Jul 2026 18:00:29 +0000
+Message-ID: <537275.r4611771867@nixpkgs.nixlore.dev>
+In-Reply-To: <537275@nixpkgs.nixlore.dev>
+References: <537275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537513#issuecomment-4858702101
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537275#pullrequestreview-4611771867
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please keep the branch linear for easier per-commit review (and cleanliness) and rebase it onto fresher master _if necessary_, not merge master into the branch
+Approved.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
