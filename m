@@ -1,37 +1,51 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbsigntool: make unused-but-set-variable non-fatal for gcc 16
-Date: Wed, 01 Jul 2026 14:22:15 +0000
-Message-ID: <537411.c4856161428@nixpkgs.nixlore.dev>
-In-Reply-To: <537411@nixpkgs.nixlore.dev>
-References: <537411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/preface: preface is a custom type, not a chapter
+Date: Wed, 01 Jul 2026 14:22:37 +0000
+Message-ID: <537449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537411#issuecomment-4856161428
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537449
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Preface is its own type in nixos-render-docs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19a7901`](https://github.com/Defelo/nixpkgs-review-gha/commit/19a79016d8320d672b290ee46185540067f241e8))
+Including the preface as chapter is a misleading and inconsistent with the nixos-manual
 
-Command: `nixpkgs-review pr 537411 --pkgs=pkgsLLVM --package=sbsigntool`
-Commit: [`775b8685460eedfa44a686bc453b9078616c5edc`](https://github.com/NixOS/nixpkgs/commit/775b8685460eedfa44a686bc453b9078616c5edc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/775b8685460eedfa44a686bc453b9078616c5edc..pull/537411/head))
-Merge: [`a2600b86ed1ba206720a1f47a4f84025329e9b5a`](https://github.com/NixOS/nixpkgs/commit/a2600b86ed1ba206720a1f47a4f84025329e9b5a)
+## Things done
 
-Logs: https://github.com/hmenke/nixpkgs-review-gha/actions/runs/28520298294/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsLLVM.sbsigntool
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- pkgsLLVM.sbsigntool
+GitHub: https://github.com/NixOS/nixpkgs/pull/537449
+base-commit: 51dd02f8b41ebb33bc982e56add75073878c4cad
