@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.slack-sdk: 3.42.0 -> 3.43.0
-Date: Wed, 01 Jul 2026 21:48:44 +0000
-Message-ID: <537594.patch.1e68b909e4ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.slack-bolt: 1.28.0 -> 1.29.0
+Date: Wed, 01 Jul 2026 21:48:45 +0000
+Message-ID: <537594.patch.fe86804fdbac@nixpkgs.nixlore.dev>
 In-Reply-To: <537594@nixpkgs.nixlore.dev>
 References: <537594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537594/commits/1e68b909e4ac21c4338fd10824b9646f646ee490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537594/commits/fe86804fdbac7a86b9fdbcfb1bad983aaf2e8699
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/slackapi/python-slack-sdk/compare/v3.42.0...v3.43.0
+Diff: https://github.com/slackapi/bolt-python/compare/v1.28.0...v1.29.0
 
-Changelog: https://github.com/slackapi/python-slack-sdk/releases/tag/v3.43.0
+Changelog: https://github.com/slackapi/bolt-python/releases/tag/v1.29.0
 ---
- pkgs/development/python-modules/slack-sdk/default.nix | 4 ++--
+ pkgs/development/python-modules/slack-bolt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slack-sdk/default.nix b/pkgs/development/python-modules/slack-sdk/default.nix
-index b6eeaa14fc7e..a434650c1ed3 100644
---- a/pkgs/development/python-modules/slack-sdk/default.nix
-+++ b/pkgs/development/python-modules/slack-sdk/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
+index 93e5b09cd7e4..4588046e0c26 100644
+--- a/pkgs/development/python-modules/slack-bolt/default.nix
++++ b/pkgs/development/python-modules/slack-bolt/default.nix
+@@ -41,14 +41,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "slack-sdk";
--  version = "3.42.0";
-+  version = "3.43.0";
+   pname = "slack-bolt";
+-  version = "1.28.0";
++  version = "1.29.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "slackapi";
-     repo = "python-slack-sdk";
+     repo = "bolt-python";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-d0XuzBhn2Ex57xjeAF1q5RcwoWVsFWnlsWUufB3Um4g=";
-+    hash = "sha256-slgf9U/Rm0pSV84CZR/8gGhvEi1zowjzE7YG9FsqwKk=";
+-    hash = "sha256-1AJO7+7YG/NFh6Rmqwkm6yua2LWdYQ9Rv1oadfHAlhE=";
++    hash = "sha256-3U15V++q/x73LuEgw9uWaIGWulJmPkmkpUxxK1EXuzU=";
    };
  
    build-system = [ setuptools ];
