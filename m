@@ -1,53 +1,69 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-aws-lc-sys: init at 5.0.0
-Date: Wed, 01 Jul 2026 00:22:06 +0000
-Message-ID: <537243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-aws-lc-sys: init at 5.0.0
+Date: Wed, 01 Jul 2026 00:22:07 +0000
+Message-ID: <537243.patch.ee7675df4db9@nixpkgs.nixlore.dev>
+In-Reply-To: <537243@nixpkgs.nixlore.dev>
+References: <537243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537243/commits/ee7675df4db9c77b31360d2464a8df8e0f3c7c09
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows dynamic linking of aws-lc for aws-lc-rs: [aws/aws-lc-rs@main/aws-lc-sys/README.md#using-a-system-installed-aws-lc](https://github.com/aws/aws-lc-rs/blob/main/aws-lc-sys/README.md#using-a-system-installed-aws-lc)
-
-Notably, aws-lc-sys requires a singular output for `AWS_LC_SYS_SYSTEM_DIR`, hence the symlinks.
-
-This does require a very new version of aws-lc-rs to work (v1.17.1). As such, I don't think changing the `default-crate-overrides.nix` makes sense yet.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537243
-base-commit: 612cfb30cb08c6d2b9a849e40cdd33dd7c07f536
+ pkgs/by-name/ru/rust-aws-lc-sys/package.nix   | 35 +++++++++++++++++++
+ pkgs/by-name/ru/rust-aws-lc-sys/setup-hook.sh |  1 +
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rust-aws-lc-sys/package.nix
+ create mode 100644 pkgs/by-name/ru/rust-aws-lc-sys/setup-hook.sh
+
+diff --git a/pkgs/by-name/ru/rust-aws-lc-sys/package.nix b/pkgs/by-name/ru/rust-aws-lc-sys/package.nix
+new file mode 100644
+index 000000000000..7d7ede1641ee
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-aws-lc-sys/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenvNoCC,
++  writeText,
++  aws-lc,
++}:
++
++stdenvNoCC.mkDerivation {
++  inherit (aws-lc) version;
++  pname = "rust-aws-lc-sys";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    ln -s ${lib.getLib aws-lc}/lib $out/lib
++    ln -s ${lib.getDev aws-lc}/include $out/include
++    ln -s ${lib.getDev aws-lc}/share $out/share
++
++    runHook postInstall
++  '';
++
++  setupHook = ./setup-hook.sh;
++
++  meta = {
++    inherit (aws-lc.meta) license platforms maintainers;
++    description = "Low-level bindings to the AWS-LC library for the Rust programming language";
++    homepage = "https://github.com/aws/aws-lc-rs";
++  };
++}
+diff --git a/pkgs/by-name/ru/rust-aws-lc-sys/setup-hook.sh b/pkgs/by-name/ru/rust-aws-lc-sys/setup-hook.sh
+new file mode 100644
+index 000000000000..15fd303e2688
+--- /dev/null
++++ b/pkgs/by-name/ru/rust-aws-lc-sys/setup-hook.sh
+@@ -0,0 +1 @@
++export AWS_LC_SYS_SYSTEM_DIR="@out@"
