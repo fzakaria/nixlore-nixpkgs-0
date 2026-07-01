@@ -1,12 +1,12 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interval-tree: 3.1.1 -> 3.1.2
-Date: Wed, 01 Jul 2026 22:37:31 +0000
-Message-ID: <537574.r4613275619@nixpkgs.nixlore.dev>
-In-Reply-To: <537574@nixpkgs.nixlore.dev>
-References: <537574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 6.4.0 -> 6.5.0
+Date: Wed, 01 Jul 2026 22:37:49 +0000
+Message-ID: <537575.r4613276646@nixpkgs.nixlore.dev>
+In-Reply-To: <537575@nixpkgs.nixlore.dev>
+References: <537575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537574#pullrequestreview-4613275619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537575#pullrequestreview-4613276646
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
