@@ -1,77 +1,55 @@
-From: "Daniel Hwang" <whadmia@gmail.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gopodder: init at 1.2.1
-Date: Wed, 01 Jul 2026 22:54:08 +0000
-Message-ID: <537614.patch.94b29b15e747@nixpkgs.nixlore.dev>
-In-Reply-To: <537614@nixpkgs.nixlore.dev>
-References: <537614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] etcd_3_6: 3.6.12 -> 3.6.13, etcd_3_4: drop
+Date: Wed, 01 Jul 2026 22:56:53 +0000
+Message-ID: <537615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537614/commits/94b29b15e7479bc4df4307db1a8557a5a3a5fc1f
-X-GitHub-Login: nielmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537615
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopodder/package.nix | 52 ++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/go/gopodder/package.nix
+CC @superherointj
 
-diff --git a/pkgs/by-name/go/gopodder/package.nix b/pkgs/by-name/go/gopodder/package.nix
-new file mode 100644
-index 000000000000..944c70fe416e
---- /dev/null
-+++ b/pkgs/by-name/go/gopodder/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "gopodder";
-+  version = "1.2.1";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cbrgm";
-+    repo = "gopodder";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-o/iQnr8WLArecRyMttCluuEYwKirKsOJyj5a7tdulVo=";
-+  };
-+
-+  vendorHash = "sha256-iG2IUfBVLQ7P0W4HOiGShVyD4mGUQ0dfGjG4XIYVtWU=";
-+
-+  ldflags = [
-+    "-s"
-+    "-X main.Version=${finalAttrs.version}"
-+    "-X main.Revision=${finalAttrs.src.tag}"
-+    "-X main.BuildDate=1970-01-01"
-+  ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  passthru.updateScript = gitUpdater {
-+    rev-prefix = "v";
-+  };
-+
-+  meta = {
-+    description = "Self-hostable podcast synchronization server compatible with the gPodder API";
-+    homepage = "https://github.com/cbrgm/gopodder";
-+    changelog = "https://github.com/cbrgm/gopodder/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ nielmin ];
-+    mainProgram = "gopodder";
-+  };
-+})
+changelog:  https://github.com/etcd-io/etcd/releases/tag/v3.6.13
+
+Automation: I've a script: https://github.com/dtomvan/puntbestanden/blob/1342a1e6dcc1f7a732eb19094954131711ca5918/modules/dev/nixpkgs-update-etcd.nix
+
+The drop was done manually, of course.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537615
+base-commit: b2f2b0c72c6cda9f05f0d73822d661296b7f593b
