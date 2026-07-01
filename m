@@ -1,50 +1,56 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libssh2: patch CVE-2025-15661, CVE-2026-55199, and CVE-2026-55200
-Date: Wed, 01 Jul 2026 00:57:53 +0000
-Message-ID: <537250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libssh2: patch CVE-2025-15661, CVE-2026-55199, and CVE-2026-55200
+Date: Wed, 01 Jul 2026 00:57:54 +0000
+Message-ID: <537250.patch.4bb77f4c8289@nixpkgs.nixlore.dev>
+In-Reply-To: <537250@nixpkgs.nixlore.dev>
+References: <537250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537250/commits/4bb77f4c82891ac3a0ba769b714432bf94f9d8d0
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for vulnerability information, see: https://seclists.org/oss-sec/2026/q2/1010.
+for vulnerability information, see: https://seclists.org/oss-sec/2026/q2/1010
 patches are pulled from debian as upstream fixes don't cleanly apply.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537250
-base-commit: c4c9ab3a7d5c6220ab7af2db605bcec5bccea3dc
+ pkgs/by-name/li/libssh2/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
+index 71ed533d7a74..1e987379f73c 100644
+--- a/pkgs/by-name/li/libssh2/package.nix
++++ b/pkgs/by-name/li/libssh2/package.nix
+@@ -26,6 +26,31 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # https://github.com/libssh2/libssh2/commit/256d04b60d80bf1190e96b0ad1e91b2174d744b1
+     ./CVE-2026-7598.patch
++
++    (fetchurl {
++      name = "CVE-2025-15661.patch";
++      url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2025-15661.patch";
++      hash = "sha256-Rz6i/881CbObUDcZbcPlgVPaKizSp6ZRTdmJNJ9HLHE=";
++    })
++
++    (fetchurl {
++      name = "CVE-2026-55199.patch";
++      url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2026-55199.patch";
++      hash = "sha256-AFZa5kohha62aE0if5ckmAdJ0TZNcjfP32yDznoEhNo=";
++    })
++
++    (fetchurl {
++      name = "CVE-2026-55200.patch";
++      url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/CVE-2026-55200.patch";
++      hash = "sha256-wCAglr8BsBWIhnh3SiFeyKzZmIp8rC5MVfFgoEzp/hE=";
++    })
++
++    # necessary for the fix for CVE-2026-15661
++    (fetchurl {
++      name = "libssh-unconst-backport.patch";
++      url = "https://salsa.debian.org/debian/libssh2/-/raw/1d4906e6ebe85a9da2931ba33677ead96a61f07f/debian/patches/libssh-unconst-backport.patch";
++      hash = "sha256-jc01Fb70GbaD9+RYeSjRaLFBtKLiMPTMuXas21aC0Ag=";
++    })
+   ];
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
