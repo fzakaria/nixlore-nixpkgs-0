@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 2.19 -> 2.20
-Date: Wed, 01 Jul 2026 23:06:25 +0000
-Message-ID: <537606.c4860733409@nixpkgs.nixlore.dev>
-In-Reply-To: <537606@nixpkgs.nixlore.dev>
-References: <537606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil-ng: 0.1.6 -> 0.2.0
+Date: Wed, 01 Jul 2026 23:06:34 +0000
+Message-ID: <537609.c4860734171@nixpkgs.nixlore.dev>
+In-Reply-To: <537609@nixpkgs.nixlore.dev>
+References: <537609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537606#issuecomment-4860733409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537609#issuecomment-4860734171
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0a7f1f5`](https://github.com/Defelo/nixpkgs-review-gha/commit/0a7f1f518b85e767ddcd17d7a21a5178335ec954))
 
-Command: `nixpkgs-review pr 537606`
-Commit: [`6e3e19c92f3c24ee83083586ea1542a456a8110c`](https://github.com/NixOS/nixpkgs/commit/6e3e19c92f3c24ee83083586ea1542a456a8110c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e3e19c92f3c24ee83083586ea1542a456a8110c..pull/537606/head))
-Merge: [`b81fc43080ec9eb66a11be1236172fd685bbecc0`](https://github.com/NixOS/nixpkgs/commit/b81fc43080ec9eb66a11be1236172fd685bbecc0)
+Command: `nixpkgs-review pr 537609`
+Commit: [`f1fd88161c06331c9e58eadf2089705b878ccb53`](https://github.com/NixOS/nixpkgs/commit/f1fd88161c06331c9e58eadf2089705b878ccb53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f1fd88161c06331c9e58eadf2089705b878ccb53..pull/537609/head))
+Merge: [`7813c94e07e2252f2940eeebe00e5ba9785eb4d4`](https://github.com/NixOS/nixpkgs/commit/7813c94e07e2252f2940eeebe00e5ba9785eb4d4)
 
 Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28552931926/attempts/1
+Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/28552874677/attempts/1
 
 Download packages from cache:
 
@@ -33,7 +33,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/1nv4hwi3hnkzjh6i3wzsxvhkn9k6df1x-ft2-clone-2.20
+  /nix/store/0lgam9s54xbcvbgccwi3akkfdy9ncphc-yggdrasil-ng-0.2.0
 ```
 - `aarch64-linux`
 ```shell
@@ -43,7 +43,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/5115cskhwl820j69v86yd2haskwlycap-ft2-clone-2.20
+  /nix/store/4bxc8fryvjpclvj2cr5v3pr562l9cb4j-yggdrasil-ng-0.2.0
 ```
 - `x86_64-darwin`
 ```shell
@@ -53,7 +53,7 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/8aa685m8dp2hpl91p3jch6pz6bvarpgy-ft2-clone-2.20
+  /nix/store/d24w0dy8n87rpzdizs3rglx7hrg6i3dl-yggdrasil-ng-0.2.0
 ```
 - `aarch64-darwin`
 ```shell
@@ -63,28 +63,28 @@ nix-store -r \
     cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
     nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
   ' \
-  /nix/store/v975f0mmfqglqp4w17q4l2z7kirga4a2-ft2-clone-2.20
+  /nix/store/kbgmwxwqnd2ajgb20kfvbb05j722wpzi-yggdrasil-ng-0.2.0
 ```
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- ft2-clone
+- yggdrasil-ng
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- ft2-clone
+- yggdrasil-ng
 
 ---
 ### `x86_64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- ft2-clone
+- yggdrasil-ng
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 :white_check_mark: 1 package built:
 
-- ft2-clone
+- yggdrasil-ng
