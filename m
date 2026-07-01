@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: always depend on pkg-config
-Date: Tue, 30 Jun 2026 20:42:04 +0000
-Message-ID: <509848.merged.1782852124@nixpkgs.nixlore.dev>
-In-Reply-To: <509848@nixpkgs.nixlore.dev>
-References: <509848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11]: mas: 2.2.2 -> 6.0.1
+Date: Wed, 01 Jul 2026 11:26:41 +0000
+Message-ID: <509715.closed.1782905201@nixpkgs.nixlore.dev>
+In-Reply-To: <509715@nixpkgs.nixlore.dev>
+References: <509715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509848
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509715
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33bc39603cb33ede30d82a6583115a6072ff268b.
+Closed without merging.
