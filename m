@@ -1,28 +1,27 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-flakes: Accept URL-like flakerefs in nix.registry options
-Date: Wed, 01 Jul 2026 13:23:01 +0000
-Message-ID: <537397.c4855394461@nixpkgs.nixlore.dev>
-In-Reply-To: <537397@nixpkgs.nixlore.dev>
-References: <537397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: replace gnu parallel with xargs for paralellism
+Date: Wed, 01 Jul 2026 13:25:35 +0000
+Message-ID: <537418.rc3506269515@nixpkgs.nixlore.dev>
+In-Reply-To: <537418.rc3506203949@nixpkgs.nixlore.dev>
+References: <537418@nixpkgs.nixlore.dev> <537418.rc3506203949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537397#issuecomment-4855394461
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537418#discussion_r3506269515
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually tested that these work, by running `nixos-rebuild test` and checking `/etc/nix/registry.json`.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -344,7 +346,7 @@ in
+>              fi
+>            ''}
+>  
+> -          '${parallel}' --tag '${ollama}' pull ::: ${lib.escapeShellArgs cfg.loadModels}
+> +          printf "%s\n" ${lib.escapeShellArgs cfg.loadModels} | '${xargs}' -I {} -P "$('${nproc}')" '${ollama}' pull {}
 
-```nix
-nix.registry.templates.to = {
-  type = "path";
-  path = ./flake-templates;
-};
+Invalid. as we are checking it here.
+
 ```
-```nix
-nix.registry.templates.to = ./flake-templates;
-```
-```nix
-nix.registry.templates.to = "github:org/repo";
+systemd.services.ollama-model-loader = lib.mkIf (cfg.loadModels != [ ] || cfg.syncModels) {
 ```
