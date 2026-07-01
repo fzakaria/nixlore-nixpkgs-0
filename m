@@ -1,16 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python3Packages.yalexs: refactor
-Date: Wed, 01 Jul 2026 21:54:51 +0000
-Message-ID: <537598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
+Date: Wed, 01 Jul 2026 21:59:31 +0000
+Message-ID: <537599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537599
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Changelog: https://github.com/bdraco/yalexs/blob/v9.2.10/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +43,5 @@ Changelog: https://github.com/bdraco/yalexs/blob/v9.2.10/CHANGELOG.md
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537598
-base-commit: e7ab892fbf7ab051249214c4bcc8188a6ffe212a
+GitHub: https://github.com/NixOS/nixpkgs/pull/537599
+base-commit: 9094d87eacb60aad693d4574b6ecf572f4245825
