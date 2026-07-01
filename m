@@ -1,23 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
-Date: Wed, 01 Jul 2026 16:54:12 +0000
-Message-ID: <537429.rc3507724534@nixpkgs.nixlore.dev>
-In-Reply-To: <537429.patch.629b4ee09394@nixpkgs.nixlore.dev>
-References: <537429@nixpkgs.nixlore.dev> <537429.patch.629b4ee09394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchCargoVendor: make crates.io URL configurable
+Date: Wed, 01 Jul 2026 16:55:58 +0000
+Message-ID: <537057.rc3507733280@nixpkgs.nixlore.dev>
+In-Reply-To: <537057.rc3501973181@nixpkgs.nixlore.dev>
+References: <537057@nixpkgs.nixlore.dev> <537057.rc3501973181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#discussion_r3507724534
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537057#discussion_r3507733280
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -245,7 +245,7 @@ let
->                netbsd = "NetBSD";
->                freebsd = "FreeBSD";
->                openbsd = "OpenBSD";
-> -              wasi = "Wasi";
-> +              wasip1 = "WasiP1";
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -106,6 +111,9 @@ let
+>        outputHashAlgo = if hash == "" then "sha256" else null;
+>        outputHashMode = "recursive";
+>      }
+> +    // lib.optionalAttrs (cratesMirrorUrl != null) {
+> +      env.CARGO_VENDOR_CRATES_MIRROR_URL = cratesMirrorUrl;
+> +    }
 
-Is there any actual `uname -s` that supports WASI and will output this? It seems like the `null` default may be more honest.
+Good catch. I've made a change to address that, let me know your thoughts
