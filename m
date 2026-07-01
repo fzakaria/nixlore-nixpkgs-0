@@ -1,46 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deebot-client: 18.3.0 -> 18.4.0
-Date: Wed, 01 Jul 2026 12:56:36 +0000
-Message-ID: <537414.patch.9ee6bef3f336@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.deebot-client: update disabled
+Date: Wed, 01 Jul 2026 12:56:37 +0000
+Message-ID: <537414.patch.e244aaf7aac7@nixpkgs.nixlore.dev>
 In-Reply-To: <537414@nixpkgs.nixlore.dev>
 References: <537414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537414/commits/9ee6bef3f336aa69fb2623ad91593157dce2d1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537414/commits/e244aaf7aac7f24259b3f7b816bb65529359434f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 6357af360a4f..3db4e12e229e 100644
+index 3db4e12e229e..2d0a0e2670e5 100644
 --- a/pkgs/development/python-modules/deebot-client/default.nix
 +++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "deebot-client";
--  version = "18.3.0";
-+  version = "18.4.0";
+@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
+   version = "18.4.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.13";
-@@ -31,12 +31,12 @@ buildPythonPackage (finalAttrs: {
+-  disabled = pythonOlder "3.13";
++  disabled = pythonOlder "3.14";
+ 
+   src = fetchFromGitHub {
      owner = "DeebotUniverse";
-     repo = "client.py";
-     tag = finalAttrs.version;
--    hash = "sha256-dQh98CIEbxpRga2BbB8X1KtGZ18jvVv4DhyJ1LFNNuw=";
-+    hash = "sha256-SFOwIK1rjvbLw5W0d6vzXVUDlUOlBYOu/GMvlwwFDs0=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-MNMLOF3j+bGEhDeRln5wLOG6gY+ssSQqrb8vdmyJdtA=";
-+    hash = "sha256-mvHHwfeP7k8bvOMFcNTn7wZlumMJ8wx7H+p8SNreIuE=";
-   };
- 
-   nativeBuildInputs = [
