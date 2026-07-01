@@ -1,47 +1,15 @@
-From: "oliwia" <oliwia@kanden.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air-formatter: add shell completions
-Date: Wed, 01 Jul 2026 22:19:50 +0000
-Message-ID: <537602.patch.c6914f42d840@nixpkgs.nixlore.dev>
-In-Reply-To: <537602@nixpkgs.nixlore.dev>
-References: <537602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenmask: 0.2.21 -> 0.2.22
+Date: Wed, 01 Jul 2026 22:22:04 +0000
+Message-ID: <537582.merged.1782944524@nixpkgs.nixlore.dev>
+In-Reply-To: <537582@nixpkgs.nixlore.dev>
+References: <537582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537602/commits/c6914f42d8400b68e24c9bdadc7d6c9dfe94d441
-X-GitHub-Login: kkanden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537582
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/air-formatter/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/by-name/ai/air-formatter/package.nix b/pkgs/by-name/ai/air-formatter/package.nix
-index 383a59b4a058..7ecf545ef2a3 100644
---- a/pkgs/by-name/ai/air-formatter/package.nix
-+++ b/pkgs/by-name/ai/air-formatter/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-+  installShellFiles,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "air-formatter";
-@@ -32,6 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+  # TODO: Upstream also provides Elvish and PowerShell completions,
-+  # but `installShellCompletion` only has support for Bash, Zsh and Fish at the moment.
-+  postInstall = ''
-+    installShellCompletion --cmd air-formatter \
-+      --bash <($out/bin/air generate-shell-completion bash) \
-+      --fish <($out/bin/air generate-shell-completion fish) \
-+      --zsh  <($out/bin/air generate-shell-completion zsh)
-+  '';
-+
-   meta = {
-     description = "Extremely fast R code formatter";
-     homepage = "https://posit-dev.github.io/air";
+Merged into master as 12d75f0f2165f313eb42543f948199c0c0e0ac97.
