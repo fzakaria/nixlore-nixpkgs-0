@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.free-proxy: 1.1.3 -> 1.2.1
-Date: Wed, 01 Jul 2026 07:21:18 +0000
-Message-ID: <531426.merged.1782890478@nixpkgs.nixlore.dev>
-In-Reply-To: <531426@nixpkgs.nixlore.dev>
-References: <531426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-25.11] filebrowser: use nodejs-slim for frontend, refactor
+Date: Wed, 01 Jul 2026 09:48:47 +0000
+Message-ID: <531316.c4852939690@nixpkgs.nixlore.dev>
+In-Reply-To: <531316@nixpkgs.nixlore.dev>
+References: <531316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531426
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531316#issuecomment-4852939690
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42070de5e97bf9e68057381d924517e0cc8b9b3a.
+25.11 is EOL
