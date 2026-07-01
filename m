@@ -1,17 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: fix incomplete aggregator configuration
-Date: Wed, 01 Jul 2026 12:49:55 +0000
-Message-ID: <531462.r4609097114@nixpkgs.nixlore.dev>
-In-Reply-To: <531462@nixpkgs.nixlore.dev>
-References: <531462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thokr: adopt
+Date: Wed, 01 Jul 2026 15:39:09 +0000
+Message-ID: <531168.r4610618060@nixpkgs.nixlore.dev>
+In-Reply-To: <531168@nixpkgs.nixlore.dev>
+References: <531168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531462#pullrequestreview-4609097114
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531168#pullrequestreview-4610618060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
