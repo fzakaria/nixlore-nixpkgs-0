@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratatouille-lv2: init at 0.9.11
-Date: Wed, 01 Jul 2026 04:51:17 +0000
-Message-ID: <526514.c4850357019@nixpkgs.nixlore.dev>
-In-Reply-To: <526514@nixpkgs.nixlore.dev>
-References: <526514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Wed, 01 Jul 2026 07:26:42 +0000
+Message-ID: <526318.rc3504008052@nixpkgs.nixlore.dev>
+In-Reply-To: <526318.rc3465637743@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev> <526318.rc3465637743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526514#issuecomment-4850357019
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#discussion_r3504008052
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/hardware/fw-fanctrl.nix b/nixos/modules/hardware/fw-fanctrl.nix
+> @@ -95,34 +135,44 @@ in
+> [...]
+> -          ExecStart = "${lib.getExe cfg.package} --output-format JSON run --config ${configFile} --silent ${lib.optionalString cfg.disableBatteryTempCheck "--no-battery-sensors"}";
+> -          ExecStopPost = "${lib.getExe cfg.ectoolPackage} autofanctrl";
+> +          ExecStart = "${lib.getExe fw-fanctrl} --output-format JSON run --config ${finalConfig} --silent ${lib.optionalString cfg.disableBatteryTempCheck "--no-battery-sensors"}";
+> +          ExecStopPost = "${lib.getExe cfg.frameworkToolPackage} --autofanctrl";
+>          };
+>          wantedBy = [ "multi-user.target" ];
+>        };
+> +      wantedBy = [ "multi-user.target" ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7161
+done
