@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage: requireSageTests defaults to true, forcing sage-tests builds
-Date: Wed, 01 Jul 2026 18:01:44 +0000
-Message-ID: <536700.closed.1782928904@nixpkgs.nixlore.dev>
-In-Reply-To: <536700@nixpkgs.nixlore.dev>
-References: <536700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpl-typst: 0.2.1 -> 0.3.1
+Date: Wed, 01 Jul 2026 18:03:45 +0000
+Message-ID: <536576.merged.1782929025@nixpkgs.nixlore.dev>
+In-Reply-To: <536576@nixpkgs.nixlore.dev>
+References: <536576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536700
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536576
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as c84aedad860cb917955d0c5a0fc19be3640faa40.
