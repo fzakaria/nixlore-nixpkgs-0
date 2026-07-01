@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itgmaniaPackages.itgmania-unwrapped: 1.2.1 -> 1.3.0
-Date: Wed, 01 Jul 2026 19:17:55 +0000
-Message-ID: <537502.c4859285561@nixpkgs.nixlore.dev>
-In-Reply-To: <537502@nixpkgs.nixlore.dev>
-References: <537502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itgmaniaPackages.itg3encore: 0-unstable-2026-06-22 -> 0-unstable-2026-06-28
+Date: Wed, 01 Jul 2026 19:17:56 +0000
+Message-ID: <537503.c4859285683@nixpkgs.nixlore.dev>
+In-Reply-To: <537503@nixpkgs.nixlore.dev>
+References: <537503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537502#issuecomment-4859285561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537503#issuecomment-4859285683
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
