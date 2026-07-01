@@ -1,26 +1,24 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: rename services.ollama.models to modelsDir
-Date: Wed, 01 Jul 2026 19:41:49 +0000
-Message-ID: <537550.r4612378263@nixpkgs.nixlore.dev>
-In-Reply-To: <537550@nixpkgs.nixlore.dev>
-References: <537550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.md-toc: fix build
+Date: Wed, 01 Jul 2026 19:41:50 +0000
+Message-ID: <537552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537550#pullrequestreview-4612378263
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537552
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+Bot-based backport to `release-26.05`, triggered by a label in #527272.
 
-This PR clarifies the Ollama NixOS module option naming by renaming `services.ollama.models` to `services.ollama.modelsDir`, reducing ambiguity with `services.ollama.loadModels` while preserving backward compatibility via an option rename module.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-**Changes:**
-- Add `lib.mkRenamedOptionModule` to map `services.ollama.models` → `services.ollama.modelsDir`.
-- Rename the option definition to `modelsDir` (including defaults and documentation text).
-- Update the systemd service environment and `ReadWritePaths` wiring to use `cfg.modelsDir`.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-💡 Add Copilot custom instructions </NixOS/nixpkgs/new/master?filename=.github/instructions/*.instructions.md> for smarter, more guided reviews. Learn how to get started <https://docs.github.com/en/copilot/customizing-copilot/adding-repository-custom-instructions-for-github-copilot>.
+GitHub: https://github.com/NixOS/nixpkgs/pull/537552
+base-commit: 3582712523b7cde989710d44aa16cc36753d055b
