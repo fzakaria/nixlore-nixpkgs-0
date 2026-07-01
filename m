@@ -1,15 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] gnomeExtensions: auto-update
-Date: Wed, 01 Jul 2026 12:31:07 +0000
-Message-ID: <487971.c4854820784@nixpkgs.nixlore.dev>
-In-Reply-To: <487971@nixpkgs.nixlore.dev>
-References: <487971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code2prompt: use new cargo fetcher, 1.1.0 -> 4.2.0, modernize
+Date: Wed, 01 Jul 2026 13:49:35 +0000
+Message-ID: <487812.rc3506453216@nixpkgs.nixlore.dev>
+In-Reply-To: <487812.patch.ef767014902d@nixpkgs.nixlore.dev>
+References: <487812@nixpkgs.nixlore.dev> <487812.patch.ef767014902d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487971#issuecomment-4854820784
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487812#discussion_r3506453216
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 25.11 has reached end-of-life and will no longer receive any updates. This is part of my [EOL cleanup](https://nixos.github.io/release-wiki/EOL-Cleanup.html).
+> diff --git a/pkgs/by-name/co/code2prompt/package.nix b/pkgs/by-name/co/code2prompt/package.nix
+> @@ -4,31 +4,30 @@
+> [...]
+>  
+> -  cargoLock = {
+> -    lockFile = ./Cargo.lock;
+> -  };
+> -
+> -  postPatch = ''
+> -    # src is missing Cargo.lock
+> -    ln -s ${./Cargo.lock} Cargo.lock
+
+You can also remove `pkgs/by-name/co/code2prompt/Cargo.lock` now.
