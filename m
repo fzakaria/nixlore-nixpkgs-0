@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kermit: fix build
-Date: Mon, 29 Jun 2026 16:48:42 +0000
-Message-ID: <504607.closed.1782751722@nixpkgs.nixlore.dev>
-In-Reply-To: <504607@nixpkgs.nixlore.dev>
-References: <504607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] fakedir: init at 0-unstable-2025-12-02
+Date: Wed, 01 Jul 2026 11:27:29 +0000
+Message-ID: <504715.closed.1782905249@nixpkgs.nixlore.dev>
+In-Reply-To: <504715@nixpkgs.nixlore.dev>
+References: <504715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504607
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504715
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
