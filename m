@@ -1,16 +1,16 @@
-From: "bew" <bew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphify: 0.4.23 -> 0.8.46
-Date: Wed, 01 Jul 2026 16:51:38 +0000
-Message-ID: <534726.c4857937021@nixpkgs.nixlore.dev>
-In-Reply-To: <534726@nixpkgs.nixlore.dev>
-References: <534726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 30.0.4 -> 30.2.4
+Date: Wed, 01 Jul 2026 17:27:51 +0000
+Message-ID: <534636.c4858344747@nixpkgs.nixlore.dev>
+In-Reply-To: <534636@nixpkgs.nixlore.dev>
+References: <534636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534726#issuecomment-4857937021
-X-GitHub-Login: bew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534636#issuecomment-4858344747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: last release is 0.9.14 now 😀
-https://github.com/safishamsi/graphify/releases
+Successfully created backport PR for `release-26.05`:
+- #537508
