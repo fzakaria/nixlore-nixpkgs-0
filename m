@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scid: fix the build after `enable stubs by default` change
-Date: Wed, 01 Jul 2026 07:10:04 +0000
-Message-ID: <531779.merged.1782889804@nixpkgs.nixlore.dev>
-In-Reply-To: <531779@nixpkgs.nixlore.dev>
-References: <531779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] notepad-next: 0.12 -> 0.14, adopt package
+Date: Wed, 01 Jul 2026 08:04:38 +0000
+Message-ID: <531973.c4851886686@nixpkgs.nixlore.dev>
+In-Reply-To: <531973@nixpkgs.nixlore.dev>
+References: <531973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531779
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531973#issuecomment-4851886686
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d76c14fa9330676833a71de32b1db36c93dd3bc5.
+Fixed and force-pushed. Thanks!
