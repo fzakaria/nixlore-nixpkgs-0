@@ -1,48 +1,31 @@
 From: "Salva" <salva.hg01@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/26] cosmic-bg: 1.1.0 -> 1.2.0
-Date: Wed, 01 Jul 2026 01:40:41 +0000
-Message-ID: <537256.patch.f196895b005b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/26] cosmic-idle: 1.1.0 -> 1.2.0
+Date: Wed, 01 Jul 2026 01:40:42 +0000
+Message-ID: <537256.patch.03f41f4018e9@nixpkgs.nixlore.dev>
 In-Reply-To: <537256@nixpkgs.nixlore.dev>
 References: <537256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/f196895b005b2392130418cde03ffe87d601e108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256/commits/03f41f4018e91929f41aa143188183a3d34c72c0
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-bg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-idle/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-index 6a27f2f4a9dc..3ed2a20f6e01 100644
---- a/pkgs/by-name/co/cosmic-bg/package.nix
-+++ b/pkgs/by-name/co/cosmic-bg/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/co/cosmic-idle/package.nix b/pkgs/by-name/co/cosmic-idle/package.nix
+index 00ba10327ef2..03dea1383acd 100644
+--- a/pkgs/by-name/co/cosmic-idle/package.nix
++++ b/pkgs/by-name/co/cosmic-idle/package.nix
+@@ -16,7 +16,7 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-bg";
+   pname = "cosmic-idle";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = "cosmic-bg";
-     tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-bczUWa91l52P6Q46/lkX1j9eKasM154D82fBaLFHF1M=";
-+    hash = "sha256-r/7eyaUwxXNbfzO+7TCa25JaOefGF/hY+PBHFJtpoiw=";
-   };
- 
-   postPatch = ''
-@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
-   '';
- 
--  cargoHash = "sha256-UDhXKg4lO6op/lfi3aZ4iclzUqcf5xQI85UWAHVTWig=";
-+  cargoHash = "sha256-jU6KesqaHnfVZfCtDKrG/pVaJzh3Q5Q6UDMlOoFiLeY=";
- 
-   separateDebugInfo = true;
-   __structuredAttrs = true;
