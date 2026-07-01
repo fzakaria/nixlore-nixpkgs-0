@@ -1,29 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
-Date: Wed, 01 Jul 2026 15:46:22 +0000
-Message-ID: <537167.rc3507299798@nixpkgs.nixlore.dev>
-In-Reply-To: <537167.rc3501691301@nixpkgs.nixlore.dev>
-References: <537167@nixpkgs.nixlore.dev> <537167.rc3501691301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci: use nixos-render-docs from tree
+Date: Wed, 01 Jul 2026 15:46:34 +0000
+Message-ID: <537472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#discussion_r3507299798
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537472
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-> @@ -1,38 +1,85 @@
-> [...]
-> +            "tempdir '%s' exceeds %s bytes limit, defaulting to %s instead",
-> +            tmpdir,
-> +            MAX_TMPDIR_LENGTH,
-> +            short_tmpdir,
->          )
->  
-> -        return TemporaryDirectory(prefix="nixos-rebuild.", dir="/tmp")
-> +        tmpdir.cleanup()
+Bot-based backport to `release-26.05`, triggered by a label in #535702.
 
-> I've implemented a version of your suggested refactor that does always check if the tempdir is short enough before returning it. WDYT?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I really prefer that we don't. It is not like that the user has any way to fix this. It is still perfectly debuggable because the resulting directory will show in the debug logs eventually.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537472
+base-commit: 7309290d14ecd465f9a2b2c2b356aabf827108bd
