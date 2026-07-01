@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutilsDualAs: drop
-Date: Wed, 01 Jul 2026 02:07:44 +0000
-Message-ID: <536135.merged.1782871664@nixpkgs.nixlore.dev>
-In-Reply-To: <536135@nixpkgs.nixlore.dev>
-References: <536135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.{neovim-project,neovim-session-manager}: init
+Date: Wed, 01 Jul 2026 02:34:34 +0000
+Message-ID: <536100.c4849749223@nixpkgs.nixlore.dev>
+In-Reply-To: <536100@nixpkgs.nixlore.dev>
+References: <536100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536135
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536100#issuecomment-4849749223
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0fa85059f9035b5916f15f704c5ae86839e683eb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 536100`
+Commit: `80f750db8dd5196fd2fcebecd625da0e2f551129`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.neovim-project
+- vimPlugins.neovim-session-manager
