@@ -1,249 +1,197 @@
 From: "Sam Pointon" <sampointon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] systems: rename extant wasi targets to wasip1
-Date: Wed, 01 Jul 2026 13:35:05 +0000
-Message-ID: <537429.patch.629b4ee09394@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] systems: also rename pkgsCross.wasi32, leaving aliases
+Date: Wed, 01 Jul 2026 13:35:06 +0000
+Message-ID: <537429.patch.bd6051aa5f85@nixpkgs.nixlore.dev>
 In-Reply-To: <537429@nixpkgs.nixlore.dev>
 References: <537429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429/commits/629b4ee093941ee8338a68b3f018e27a2e415b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429/commits/bd6051aa5f850e4f9ff80d6c86201e9337c3bad3
 X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wasi P2 is different enough to Wasi P1 to warrant being treated entirely
-separately, rather than as two minor variants of the same thing. P3 will
-likewise want to be a different target.
-
-I've left aliases in place; maybe eventually, those can be deprecated
-and removed. I've tested this, but it's possible there might be breakage
-somewhere (e.g., the canonical doubles for P1 have changed, though I
-can't imagine why anyone would rely on that).
-
-Fixes https://github.com/NixOS/nixpkgs/issues/435954
 ---
- lib/systems/default.nix                           | 12 +++++-------
- lib/systems/doubles.nix                           |  4 ++--
- lib/systems/examples.nix                          |  3 ++-
- lib/systems/inspect.nix                           |  7 +++++--
- lib/systems/parse.nix                             |  3 ++-
- nixos/lib/binfmt-magics.nix                       |  4 ++--
- nixos/modules/system/boot/binfmt.nix              |  2 +-
- nixos/tests/systemd-binfmt.nix                    |  2 +-
- pkgs/build-support/build-mozilla-mach/default.nix |  4 ++--
- pkgs/by-name/ex/extism-js-core/package.nix        |  8 +++++---
- pkgs/development/compilers/rust/binary.nix        |  2 +-
- 11 files changed, 28 insertions(+), 23 deletions(-)
+ doc/languages-frameworks/neovim.section.md        | 6 +++---
+ doc/languages-frameworks/rust.section.md          | 2 +-
+ lib/systems/examples.nix                          | 7 ++++++-
+ nixos/tests/systemd-binfmt.nix                    | 2 +-
+ pkgs/build-support/build-mozilla-mach/default.nix | 6 +++---
+ pkgs/by-name/ex/extism-js/package.nix             | 4 ++--
+ pkgs/by-name/tr/tree-sitter/grammars/README.md    | 4 ++--
+ pkgs/by-name/ze/zellij/plugins/rust/default.nix   | 2 +-
+ pkgs/top-level/release-cross.nix                  | 4 +++-
+ 9 files changed, 22 insertions(+), 15 deletions(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 05da6815ceba..273c07a0a8f9 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -245,7 +245,7 @@ let
-               netbsd = "NetBSD";
-               freebsd = "FreeBSD";
-               openbsd = "OpenBSD";
--              wasi = "Wasi";
-+              wasip1 = "WasiP1";
-               redox = "Redox";
-               genode = "Genode";
-             }
-@@ -470,6 +470,8 @@ let
-                   rust.platform.os or "none"
-                 else if final.isDarwin then
-                   "macos"
-+                else if final.isWasi then
-+                  "wasi"
-                 else if final.isWasm && !final.isWasi then
-                   "unknown" # Needed for {wasm32,wasm64}-unknown-unknown.
-                 else
-@@ -528,11 +530,7 @@ let
-                   abi.name;
+diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+index 5846417eb0a0..164ebd163807 100644
+--- a/doc/languages-frameworks/neovim.section.md
++++ b/doc/languages-frameworks/neovim.section.md
+@@ -267,13 +267,13 @@ You can install the standalone parsers and queries directly without installing `
+ ### Treesitter setup using WASM parsers and queries {#neovim-plugin-treesitter-wasm}
  
-               inferred =
--                if final.isWasi then
--                  # Rust uses `wasm32-wasip?` rather than `wasm32-unknown-wasi`.
--                  # We cannot know which subversion does the user want, and
--                  # currently use WASI 0.1 as default for compatibility. Custom
--                  # users can set `rust.rustcTargetSpec` to override it.
-+                if final.isWasiP1 then
-                   "${cpu_}-wasip1"
-                 else
-                   "${cpu_}-${vendor_}-${kernel.name}${optionalString (abi.name != "unknown") "-${abi_}"}";
-@@ -595,7 +593,7 @@ let
-               "wasm32" = "wasm";
-             }
-             .${final.parsed.cpu.name} or null;
--          GOOS = if final.isWasi then "wasip1" else final.parsed.kernel.name;
-+          GOOS = if final.isWasiP1 then "wasip1" else final.parsed.kernel.name;
+ Neovim can load WASM parsers when it is built with Wasmtime support.
+-In nixpkgs, WASM parser plugins are available from the `wasi32` cross package set:
++In nixpkgs, WASM parser plugins are available from the `wasm32-wasip1` cross package set:
  
-           # See https://go.dev/wiki/GoArm
-           GOARM = toString (lib.intersectLists [ (final.parsed.cpu.version or "") ] [ "5" "6" "7" ]);
-diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
-index 3970b69735a9..5b3bf2630b6d 100644
---- a/lib/systems/doubles.nix
-+++ b/lib/systems/doubles.nix
-@@ -112,8 +112,8 @@ let
-     "x86_64-redox"
+ ```nix
+ (pkgs.wrapNeovim (pkgs.neovim-unwrapped.override { wasmSupport = true; }) {
+   configure = {
+     packages.myPlugins =
+-      with pkgs.pkgsCross.wasi32.vimPlugins;
++      with pkgs.pkgsCross.wasm32-wasip1.vimPlugins;
+       let
+         # Select the grammars you need
+         treesitter-grammars = with nvim-treesitter-parsers; [
+@@ -296,7 +296,7 @@ In nixpkgs, WASM parser plugins are available from the `wasi32` cross package se
  
-     # WASI
--    "wasm64-wasi"
--    "wasm32-wasi"
-+    "wasm64-wasip1"
-+    "wasm32-wasip1"
+ Do not install both native and WASM parsers for the same language.
+ For example, installing both `pkgs.vimPlugins.nvim-treesitter-parsers.nix` and
+-`pkgs.pkgsCross.wasi32.vimPlugins.nvim-treesitter-parsers.nix` is invalid because Neovim
++`pkgs.pkgsCross.wasm32-wasip1.vimPlugins.nvim-treesitter-parsers.nix` is invalid because Neovim
+ loads the first `parser/nix.*` found on `runtimepath`.
  
-     # Windows
-     "aarch64-windows"
+ Use `:checkhealth vim.treesitter` to verify Nix-managed WASM parsers.
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index b700dde1c27c..f6d798ff6cee 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -739,7 +739,7 @@ stdenv.mkDerivation (finalAttrs: {
+ ### Compiling `wasm32-wasip1` package {#compiling-wasm32-wasip1-package}
+ 
+ ```nix
+-pkgsCross.wasi32.callPackage (
++pkgsCross.wasm32-wasip1.callPackage (
+   {
+     fetchFromGitHub,
+     rustPlatform,
 diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-index ab062f82bce3..1a88d1605ebc 100644
+index 1a88d1605ebc..d0eac0eb030a 100644
 --- a/lib/systems/examples.nix
 +++ b/lib/systems/examples.nix
-@@ -443,8 +443,9 @@ rec {
+@@ -443,7 +443,12 @@ rec {
    # WASM
    #
  
-+  # For historical reasons, Nixpkgs's wasi32 (i.e., without a revision number) corresponds to WASI p1.
-   wasi32 = {
--    config = "wasm32-unknown-wasi";
-+    config = "wasm32-unknown-wasip1";
-     useLLVM = true;
-   };
- 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index 9ef67e0ec2cf..627d7e1ad38c 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -392,8 +392,11 @@ rec {
-       kernel = kernels.windows;
-       abi = abis.msvc;
-     };
--    isWasi = {
--      kernel = kernels.wasi;
-+    isWasi = [
-+      { kernel = kernels.wasip1; }
-+    ];
-+    isWasiP1 = {
-+      kernel = kernels.wasip1;
-     };
-     isRedox = {
-       kernel = kernels.redox;
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index cdfeafe7c18d..1cd608d7c760 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -601,7 +601,7 @@ rec {
-         execFormat = elf;
-         families = { };
-       };
--      wasi = {
-+      wasip1 = {
-         execFormat = wasm;
-         families = { };
-       };
-@@ -640,6 +640,7 @@ rec {
-       darwin = kernels.macos;
-       watchos = kernels.ios;
-       tvos = kernels.ios;
-+      wasi = kernels.wasip1;
-       win32 = kernels.windows;
-     };
- 
-diff --git a/nixos/lib/binfmt-magics.nix b/nixos/lib/binfmt-magics.nix
-index 0d8ae95d73d1..2859f9ff1b19 100644
---- a/nixos/lib/binfmt-magics.nix
-+++ b/nixos/lib/binfmt-magics.nix
-@@ -95,11 +95,11 @@
-     magicOrExtension = ''\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x02\x01'';
-     mask = ''\xff\xff\xff\xff\xff\xff\xff\xfc\x00\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff'';
-   };
--  wasm32-wasi = {
+-  # For historical reasons, Nixpkgs's wasi32 (i.e., without a revision number) corresponds to WASI p1.
 +  wasm32-wasip1 = {
-     magicOrExtension = ''\x00asm'';
-     mask = ''\xff\xff\xff\xff'';
-   };
--  wasm64-wasi = {
-+  wasm64-wasip1 = {
-     magicOrExtension = ''\x00asm'';
-     mask = ''\xff\xff\xff\xff'';
-   };
-diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index c31245352846..5506dc16bdc4 100644
---- a/nixos/modules/system/boot/binfmt.nix
-+++ b/nixos/modules/system/boot/binfmt.nix
-@@ -189,7 +189,7 @@ in
-       emulatedSystems = mkOption {
-         default = [ ];
-         example = [
--          "wasm32-wasi"
-+          "wasm32-wasip1"
-           "x86_64-windows"
-           "aarch64-linux"
-         ];
++    config = "wasm32-unknown-wasip1";
++    useLLVM = true;
++  };
++
++  # Historical-reasons alias for wasm32-wasip1.
+   wasi32 = {
+     config = "wasm32-unknown-wasip1";
+     useLLVM = true;
 diff --git a/nixos/tests/systemd-binfmt.nix b/nixos/tests/systemd-binfmt.nix
-index bab073954a9a..c062acbde10d 100644
+index c062acbde10d..7ac4df5ff479 100644
 --- a/nixos/tests/systemd-binfmt.nix
 +++ b/nixos/tests/systemd-binfmt.nix
-@@ -112,7 +112,7 @@ in
-       {
-         boot.binfmt.emulatedSystems = [
-           "aarch64-linux"
--          "wasm32-wasi"
-+          "wasm32-wasip1"
-         ];
-         boot.binfmt.preferStaticEmulators = true;
- 
+@@ -121,7 +121,7 @@ in
+             set -euo pipefail
+             mkdir -p /tmp/chroot
+             cp ${lib.getExe' pkgs.pkgsCross.aarch64-multiplatform.pkgsStatic.busybox "busybox"} /tmp/chroot/busybox
+-            cp ${lib.getExe pkgs.pkgsCross.wasi32.yaml2json} /tmp/chroot/yaml2json # wasi binaries that build are hard to come by
++            cp ${lib.getExe pkgs.pkgsCross.wasm32-wasip1.yaml2json} /tmp/chroot/yaml2json # wasi binaries that build are hard to come by
+             chroot /tmp/chroot /busybox uname -m | grep aarch64
+             echo 42 | chroot /tmp/chroot /yaml2json | grep 42
+           '')
 diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-index 09eef8b2496f..277c6a83f25f 100644
+index 277c6a83f25f..566d1f1a3a75 100644
 --- a/pkgs/build-support/build-mozilla-mach/default.nix
 +++ b/pkgs/build-support/build-mozilla-mach/default.nix
-@@ -245,9 +245,9 @@ let
-   # https://hacks.mozilla.org/2021/12/webassembly-and-back-again-fine-grained-sandboxing-in-firefox-95/
+@@ -246,7 +246,7 @@ let
    # We only link c++ libs here, our compiler wrapper can find wasi libc and crt itself.
    wasiSysRoot = runCommand "wasi-sysroot" { } ''
--    mkdir -p $out/lib/wasm32-wasi
-+    mkdir -p $out/lib/wasm32-wasip1
-     for lib in ${pkgsCross.wasi32.llvmPackages.libcxx}/lib/*; do
--      ln -s $lib $out/lib/wasm32-wasi
-+      ln -s $lib $out/lib/wasm32-wasip1
+     mkdir -p $out/lib/wasm32-wasip1
+-    for lib in ${pkgsCross.wasi32.llvmPackages.libcxx}/lib/*; do
++    for lib in ${pkgsCross.wasm32-wasip1.llvmPackages.libcxx}/lib/*; do
+       ln -s $lib $out/lib/wasm32-wasip1
      done
    '';
+@@ -426,8 +426,8 @@ buildStdenv.mkDerivation {
+     export MACH_BUILD_PYTHON_NATIVE_PACKAGE_SOURCE=system
  
-diff --git a/pkgs/by-name/ex/extism-js-core/package.nix b/pkgs/by-name/ex/extism-js-core/package.nix
-index 6b6963677b9e..1a1e72fd1011 100644
---- a/pkgs/by-name/ex/extism-js-core/package.nix
-+++ b/pkgs/by-name/ex/extism-js-core/package.nix
-@@ -67,8 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # TODO: revisit when https://github.com/DelSkayn/rquickjs/pull/648 is released and extism updated
-   env.WASI_SDK = runCommand "wasi-sdk" { } ''
-     mkdir -p $out/bin
--    ln -s ${lib.getExe' stdenv.cc "wasm32-unknown-wasi-clang"} $out/bin/clang
--    ln -s ${lib.getExe' stdenv.cc "wasm32-unknown-wasi-ar"} $out/bin/ar
-+    ln -s ${lib.getExe' stdenv.cc "wasm32-unknown-wasip1-clang"} $out/bin/clang
-+    ln -s ${lib.getExe' stdenv.cc "wasm32-unknown-wasip1-ar"} $out/bin/ar
-     ln -s ${stdenv.cc}/nix-support $out/nix-support
-     mkdir -p $out/share
-     ln -s ${stdenv.cc.libc} $out/share/wasi-sysroot
-@@ -90,6 +90,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       lib.maintainers.diogotcorreia
-       lib.maintainers.dotlambda
-     ];
--    platforms = lib.platforms.wasi;
-+    platforms = [
-+      "wasm32-wasip1"
-+    ];
+     # RBox WASM Sandboxing
+-    export WASM_CC=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}cc
+-    export WASM_CXX=${pkgsCross.wasi32.stdenv.cc}/bin/${pkgsCross.wasi32.stdenv.cc.targetPrefix}c++
++    export WASM_CC=${pkgsCross.wasm32-wasip1.stdenv.cc}/bin/${pkgsCross.wasm32-wasip1.stdenv.cc.targetPrefix}cc
++    export WASM_CXX=${pkgsCross.wasm32-wasip1.stdenv.cc}/bin/${pkgsCross.wasm32-wasip1.stdenv.cc.targetPrefix}c++
+   ''
+   + lib.optionalString pgoSupport ''
+     if [ -e "$TMPDIR/merged.profdata" ]; then
+diff --git a/pkgs/by-name/ex/extism-js/package.nix b/pkgs/by-name/ex/extism-js/package.nix
+index 05cbad45f4ce..748f126bc823 100644
+--- a/pkgs/by-name/ex/extism-js/package.nix
++++ b/pkgs/by-name/ex/extism-js/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ 
+ let
+-  inherit (pkgsCross.wasi32) extism-js-core;
++  inherit (pkgsCross.wasm32-wasip1) extism-js-core;
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "extism-js";
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # fs-set-times v0.20.3 uses #![feature]
+   env.RUSTC_BOOTSTRAP = 1;
+ 
+-  env.EXTISM_ENGINE_PATH = "${pkgsCross.wasi32.extism-js-core}/bin/js_pdk_core.wasm";
++  env.EXTISM_ENGINE_PATH = "${pkgsCross.wasm32-wasip1.extism-js-core}/bin/js_pdk_core.wasm";
+   env.ZSTD_SYS_USE_PKG_CONFIG = true;
+ 
+   cargoBuildFlags = [ "--package=js-pdk-cli" ];
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/README.md b/pkgs/by-name/tr/tree-sitter/grammars/README.md
+index c829bf6aaa2e..7357fd18fcad 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/README.md
++++ b/pkgs/by-name/tr/tree-sitter/grammars/README.md
+@@ -165,10 +165,10 @@ builtins.attrValues pkgs.tree-sitter-grammars.derivations
+ ## Building WebAssembly Parsers
+ 
+ `buildGrammar` builds a native `$out/parser`.
+-To build grammars as WebAssembly instead, use the `wasi32` cross package set, which installs `$out/parser.wasm`:
++To build grammars as WebAssembly instead, use the `wasm32-wasip1` cross package set, which installs `$out/parser.wasm`:
+ 
+ ```nix
+-pkgsCross.wasi32.tree-sitter.builtGrammars.tree-sitter-nix
++pkgsCross.wasm32-wasip1.tree-sitter.builtGrammars.tree-sitter-nix
+ ```
+ 
+ The Wasm build compiles `parser.c` and a C `scanner.c`.
+diff --git a/pkgs/by-name/ze/zellij/plugins/rust/default.nix b/pkgs/by-name/ze/zellij/plugins/rust/default.nix
+index 4de3f7567f85..37d4164a8c2e 100644
+--- a/pkgs/by-name/ze/zellij/plugins/rust/default.nix
++++ b/pkgs/by-name/ze/zellij/plugins/rust/default.nix
+@@ -1,7 +1,7 @@
+ { pkgsCross, lib }:
+ let
+   root = ./.;
+-  pkgs' = pkgsCross.wasi32;
++  pkgs' = pkgsCross.wasm32-wasip1;
+ 
+   call = name: override (pkgs'.callPackage (root + "/${name}") { });
+   override =
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 13fda84028dd..52b383d9a8ef 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -123,7 +123,8 @@ let
+     hello = nativePlatforms;
+     tree-sitter.builtGrammars =
+       mapAttrs (_: _: nativePlatforms)
+-        (pkgsForCross systems.examples.wasi32 (builtins.head supportedSystems)).tree-sitter.builtGrammars;
++        (pkgsForCross systems.examples.wasm32-wasip1 (builtins.head supportedSystems))
++        .tree-sitter.builtGrammars;
+     zlib = nativePlatforms;
    };
- })
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index f540e775dfd9..82643f4a6f41 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -120,7 +120,7 @@ rec {
-         "riscv64-netbsd"
-         "riscv32-none"
-         "x86_64-redox"
--        "wasm32-wasi"
-+        "wasm32-wasip1"
-       ];
-       badTargetPlatforms = [
-         # Rust is currently unable to target the n32 ABI
+ 
+@@ -269,6 +270,7 @@ in
+   android64 = mapTestOnCross systems.examples.aarch64-android-prebuilt linuxCommon;
+   android32 = mapTestOnCross systems.examples.armv7a-android-prebuilt linuxCommon;
+ 
++  wasm32-wasip1 = mapTestOnCross systems.examples.wasm32-wasip1 wasiCommon;
+   wasi32 = mapTestOnCross systems.examples.wasi32 wasiCommon;
+ 
+   msp430 = mapTestOnCross systems.examples.msp430 embedded;
