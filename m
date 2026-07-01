@@ -1,13 +1,13 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "GregTaoo" <GregTaoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/clashtui: add module and test
-Date: Wed, 01 Jul 2026 12:36:13 +0000
-Message-ID: <527656.rc3505913233@nixpkgs.nixlore.dev>
-In-Reply-To: <527656.patch.f3d19a4b2519@nixpkgs.nixlore.dev>
-References: <527656@nixpkgs.nixlore.dev> <527656.patch.f3d19a4b2519@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 13:11:34 +0000
+Message-ID: <527656.rc3506167948@nixpkgs.nixlore.dev>
+In-Reply-To: <527656.rc3505913233@nixpkgs.nixlore.dev>
+References: <527656@nixpkgs.nixlore.dev> <527656.rc3505913233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527656#discussion_r3505913233
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527656#discussion_r3506167948
+X-GitHub-Login: GregTaoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # to the NixOS packages instead of copying binaries into mutable storage.
 > +    systemd.tmpfiles.rules = [
 
-Please use [systemd.tmpfiles.settings](https://search.nixos.org/options?channel=26.05&query=systemd.tmpfiles.settings#show=option%253Asystemd.tmpfiles.settings) instead because if I recall correctly `systemd.tmpfiles.rules` has the disadvantage that entries which are getting removed, aren't getting "removed" on the system.
+Thank you. I have changed it to `systemd.tmpfiles.settings` now.
