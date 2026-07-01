@@ -1,10 +1,12 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headscale: 0.28.0 -> 0.29.2
-Date: Wed, 01 Jul 2026 19:23:23 +0000
-Message-ID: <537545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headscale: 0.28.0 -> 0.29.2
+Date: Wed, 01 Jul 2026 19:23:24 +0000
+Message-ID: <537545.patch.4d3d8455a83b@nixpkgs.nixlore.dev>
+In-Reply-To: <537545@nixpkgs.nixlore.dev>
+References: <537545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537545/commits/4d3d8455a83b91e61cc0a0c47d859d6d6ad5c27a
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,44 @@ Content-Transfer-Encoding: 8bit
 
 Resolves: #534721
 Supercedes: #534746
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537545
-base-commit: f02abe1d58866b93a5323b865de06903b3cf6316
+ pkgs/by-name/he/headscale/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 6eb54176001a..95c7c9e616d5 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "headscale";
+-  version = "0.28.0";
++  version = "0.29.2";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gR5kOFv4/+87mOhMYjejBMhZlrwYhABZpG0zjIL5vtI=";
++    hash = "sha256-zQ3dmb96fLhFwZjZUiifI73F+CRvDz6aiVafHaTuU/c=";
+   };
+ 
+   postPatch = ''
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
+   '';
+ 
+-  vendorHash = "sha256-jkeB9XUTEGt58fPOMpE4/e3+JQoMQTgf0RlthVBmfG0=";
++  vendorHash = "sha256-fzKyXNMw/2yAEhaTZu0n1NXatPO2IP0HFA2ey1vZIYM=";
+ 
+   subPackages = [ "cmd/headscale" ];
+ 
+@@ -76,6 +76,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       kradalby
+       misterio77
++      debtquity
+     ];
+   };
+ })
