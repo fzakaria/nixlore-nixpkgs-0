@@ -1,17 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: 2.2.0 -> 3.0.1
-Date: Wed, 01 Jul 2026 18:55:48 +0000
-Message-ID: <537461.c4859115870@nixpkgs.nixlore.dev>
-In-Reply-To: <537461@nixpkgs.nixlore.dev>
-References: <537461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: patch CVE-2026-13482
+Date: Wed, 01 Jul 2026 18:55:51 +0000
+Message-ID: <537116.c4859116245@nixpkgs.nixlore.dev>
+In-Reply-To: <537116@nixpkgs.nixlore.dev>
+References: <537116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537461#issuecomment-4859115870
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537116#issuecomment-4859116245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sandboxed darwin build failure is triggered by bindgen not finding libclang, I suspect adding `rustPlatform.bindgenHook` will fix it. The build did pass for me unsandboxed.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Edit: Hm, even in relaxed and strict sandbox, the buildPhase passes for me.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-537116-to-release-26.05 origin/release-26.05
+cd .worktree/backport-537116-to-release-26.05
+git switch --create backport-537116-to-release-26.05
+git cherry-pick -x c7d40d39db98d15348374c3bb3c7a89ca9308e2d
+```
