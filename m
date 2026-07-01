@@ -1,21 +1,30 @@
-From: "untio11" <untio11@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pulumi: 3.192.0 -> 3.234.0
-Date: Wed, 01 Jul 2026 17:08:39 +0000
-Message-ID: <516851.c4858130034@nixpkgs.nixlore.dev>
-In-Reply-To: <516851@nixpkgs.nixlore.dev>
-References: <516851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
+Date: Wed, 01 Jul 2026 19:39:07 +0000
+Message-ID: <516776.c4859434313@nixpkgs.nixlore.dev>
+In-Reply-To: <516776@nixpkgs.nixlore.dev>
+References: <516776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516851#issuecomment-4858130034
-X-GitHub-Login: untio11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#issuecomment-4859434313
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! I included your commits in #536699
-- [Adding you to the maintainer list](https://github.com/NixOS/nixpkgs/pull/536699/changes/46714b0550580902eb85e41abac4b4be8edb25d7)
-- [Adding `pulumiPackages.pulumi-bun`](https://github.com/NixOS/nixpkgs/pull/536699/changes/fabe4a9ad0e26295f32a42a99a79ac0784d29b73). This one is slightly modified from your original commit: it also includes your additions to the `passthru` property of the main pulumi `package.nix`.
+## :x: `nixpkgs-review` result
 
-Github marks the commits as unverified because you're the author of the commit and have vigilant mode enabled, and I can't sign them. I don't think there's anything I can do about that, but it shouldn't be a real problem.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-With that, #536699 subsumes this PR.
+Command: `nixpkgs-review pr 516776`
+Commit: [`43a4c26a0bbd8dcbb8b5768a2a2b6652a42416bc`](https://github.com/NixOS/nixpkgs/commit/43a4c26a0bbd8dcbb8b5768a2a2b6652a42416bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43a4c26a0bbd8dcbb8b5768a2a2b6652a42416bc..pull/516776/head))
+Merge: [`910dcfab5148f798538ad00469e861a297060950`](https://github.com/NixOS/nixpkgs/commit/910dcfab5148f798538ad00469e861a297060950)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/28542538635/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- traccar
