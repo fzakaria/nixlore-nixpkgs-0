@@ -1,15 +1,49 @@
-From: "twassman" <twassman@users.noreply.github.com>
+From: "yuannan" <yuannan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 151.0b9 -> 152.0b10
-Date: Mon, 29 Jun 2026 23:33:55 +0000
-Message-ID: <523181.c4838476899@nixpkgs.nixlore.dev>
-In-Reply-To: <523181@nixpkgs.nixlore.dev>
-References: <523181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] astal.source: 0-unstable-2025-11-26 -> 0-unstable-2026-06-21
+Date: Wed, 01 Jul 2026 09:10:12 +0000
+Message-ID: <523117.c4852526727@nixpkgs.nixlore.dev>
+In-Reply-To: <523117@nixpkgs.nixlore.dev>
+References: <523117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523181#issuecomment-4838476899
-X-GitHub-Login: twassman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523117#issuecomment-4852526727
+X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting back to 152.0b10 because 153.0b5 seems to require `cbindgen >= 0.29.4` (#531195); this is now in staging-next (#535855). Could also just target staging-next, but I think unstable really needs an update now, as the package is more than an entire release cycle behind.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 523117`
+Commit: `38024c93258f5ac8cffb6ee96de35c7387871321`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- ags
+- astal.apps
+- astal.astal3
+- astal.astal4
+- astal.auth
+- astal.battery
+- astal.bluetooth
+- astal.brightness
+- astal.cava
+- astal.gjs
+- astal.greet
+- astal.hyprland
+- astal.io
+- astal.mpris
+- astal.network
+- astal.notifd
+- astal.powerprofiles
+- astal.quarrel
+- astal.source
+- astal.tray
+- astal.wireplumber
+- hyprpanel
+- libcava
