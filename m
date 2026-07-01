@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.30.2 -> 1.30.3
-Date: Wed, 01 Jul 2026 05:05:42 +0000
-Message-ID: <537272.r4605895818@nixpkgs.nixlore.dev>
-In-Reply-To: <537272@nixpkgs.nixlore.dev>
-References: <537272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0.12-unstable-2026-05-28 -> 0.12-unstable-2026-06-29
+Date: Wed, 01 Jul 2026 05:06:23 +0000
+Message-ID: <537060.r4605898302@nixpkgs.nixlore.dev>
+In-Reply-To: <537060@nixpkgs.nixlore.dev>
+References: <537060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537272#pullrequestreview-4605895818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537060#pullrequestreview-4605898302
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
