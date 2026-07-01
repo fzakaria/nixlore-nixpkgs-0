@@ -1,29 +1,29 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: add AGENTS.md and symlink CLAUDE.md
-Date: Wed, 01 Jul 2026 11:44:31 +0000
-Message-ID: <534657.r4608572415@nixpkgs.nixlore.dev>
-In-Reply-To: <534657@nixpkgs.nixlore.dev>
-References: <534657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2026.3 -> 1.2026.6, build from source
+Date: Wed, 01 Jul 2026 14:54:57 +0000
+Message-ID: <534611.rc3506917504@nixpkgs.nixlore.dev>
+In-Reply-To: <534611.patch.6aa7ffd9fc8c@nixpkgs.nixlore.dev>
+References: <534611@nixpkgs.nixlore.dev> <534611.patch.6aa7ffd9fc8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534657#pullrequestreview-4608572415
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534611#discussion_r3506917504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
+> @@ -1,54 +1,122 @@
+> [...]
+>  
+> -  src = fetchurl {
+> -    url = "https://github.com/plantuml/plantuml/releases/download/v${finalAttrs.version}/plantuml-pdf-${finalAttrs.version}.jar";
+> -    hash = "sha256-ElMmvC2H8NRYwcEY5oIqo7fsiKAJBZDNqRFXOv2o5IE=";
+> +  src = fetchFromGitHub {
+> +    owner = "plantuml";
+> +    repo = "plantuml";
+> +    rev = "v${finalAttrs.version}";
 
-> The only reasonable `AGENTS.md` file is:
-> 
-> > Get the hell out of here.
-
-@wolfgangwalther I'm not sure I'd want to have your version (it likely wouldn't stop LLMs, or have any impact on them), but even if it did, and that was my goal, I'd want it in the CONTRIBUTING.md that these get redirected to.
-
-That way I'd stop them in a way that was DRY and with a single source of "get the hell out of here".
-
-Right now, if what this does is force the LLMs to read the CONTRIBUTING.md before slobbing up the review queue, instead of **the base case of them not reading it**, then that's a net positive whether you're for or against LLMs. 
-
-Right? And then the battle against LLMs in general is likely won elsewhere than this PR.
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
