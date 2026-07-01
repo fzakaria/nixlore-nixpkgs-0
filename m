@@ -1,17 +1,21 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: fix per-arch exec error
-Date: Wed, 01 Jul 2026 15:49:37 +0000
-Message-ID: <537022.c4857239539@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 16:13:27 +0000
+Message-ID: <537022.c4857508908@nixpkgs.nixlore.dev>
 In-Reply-To: <537022@nixpkgs.nixlore.dev>
 References: <537022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537022#issuecomment-4857239539
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537022#issuecomment-4857508908
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> verified on my x86_64-linux system
+@yurrriq it built successfully on darwin, both x86_64 and aarch64
 
-Since ofborg seems hung on the darwin tests, I've asked a colleague to verify as well. If anyone reading this can verify it's is working on darwin, I'd appreciate it.
+https://github.com/matdibu/nixpkgs-review-gha/actions/runs/28442593960/attempts/2
+
+you can see it in this comment: https://github.com/NixOS/nixpkgs/pull/537022#issuecomment-4843739913
+
+or were you referring to manual testing in a repo with helm unit tests?
