@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fstracke" <fstracke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _3beans: init at 0-unstable-2026-06-17
-Date: Wed, 01 Jul 2026 16:12:38 +0000
-Message-ID: <528345.rc3507466879@nixpkgs.nixlore.dev>
-In-Reply-To: <528345.patch.250a5883bf28@nixpkgs.nixlore.dev>
-References: <528345@nixpkgs.nixlore.dev> <528345.patch.250a5883bf28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamlib: update hamlib to version 4.7.1
+Date: Wed, 01 Jul 2026 16:51:05 +0000
+Message-ID: <528494.rc3507706924@nixpkgs.nixlore.dev>
+In-Reply-To: <528494.rc3507190158@nixpkgs.nixlore.dev>
+References: <528494@nixpkgs.nixlore.dev> <528494.rc3507190158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528345#discussion_r3507466879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528494#discussion_r3507706924
+X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_3/_3beans/package.nix b/pkgs/by-name/_3/_3beans/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    repo = "3Beans";
-> +    rev = "2fc156ca6e2067ac8e66fcb17052f05b163c36d8";
-> +    hash = "sha256-DwzHZ/hM+dJUzKT4DGxD50vK+a54JbYyusO2LtpJATo=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    wxwidgets_3_3
+> diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
 
-Why is wxwidgets in nativeBuildInputs?
+Done
