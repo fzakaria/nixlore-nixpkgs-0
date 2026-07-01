@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lockbook-desktop: 26.6.16 -> 26.6.22
-Date: Wed, 01 Jul 2026 14:12:47 +0000
-Message-ID: <537447.patch.f9595d61c875@nixpkgs.nixlore.dev>
-In-Reply-To: <537447@nixpkgs.nixlore.dev>
-References: <537447@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gram_2.2.0_=E2=86=92_3.0.1?=
+Date: Wed, 01 Jul 2026 14:13:06 +0000
+Message-ID: <537424.c4856037211@nixpkgs.nixlore.dev>
+In-Reply-To: <537424@nixpkgs.nixlore.dev>
+References: <537424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537447/commits/f9595d61c87575539b2431b91e68112ed9796f1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537424#issuecomment-4856037211
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Gram 3.0 requires Rust 1.96, so the current staging cycle will need to finish before the update can land, but we can already target the PR at staging-next: https://nixpk.gs/pr-tracker.html?pr=525279
 
-diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
-index 3425e2bbdfc1..7a553d786a10 100644
---- a/pkgs/by-name/lo/lockbook-desktop/package.nix
-+++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
-@@ -18,16 +18,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lockbook-desktop";
--  version = "26.6.16";
-+  version = "26.6.22";
- 
-   src = fetchFromGitHub {
-     owner = "lockbook";
-     repo = "lockbook";
-     tag = finalAttrs.version;
--    hash = "sha256-HtmuFN7iNNwuQ0CXzqnEJN4PNh0D7weHniegtF4EuqQ=";
-+    hash = "sha256-OgNscshw445uf2PtiYVlyCfx/l2BNZyZK5QwQSunCQ0=";
-   };
- 
--  cargoHash = "sha256-PUfXwtxuaheoyZA2fAyoc9CyD/oBAjkUsVrP6U7qvA0=";
-+  cargoHash = "sha256-USdDHcWexjAllH/kOZVc4XMehESoIozkvvOw47ZeBD8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Edit: currently testing if 3.0.1 still builds with 1.95 eventhough upstream release is built with 1.96
+Edit 2: yup works fine, no need to wait for staging-next
