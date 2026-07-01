@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tonearm: add auto-update script
-Date: Mon, 29 Jun 2026 16:42:49 +0000
-Message-ID: <518936.r4593690718@nixpkgs.nixlore.dev>
-In-Reply-To: <518936@nixpkgs.nixlore.dev>
-References: <518936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kopuz: init at 0.6.0
+Date: Wed, 01 Jul 2026 12:03:54 +0000
+Message-ID: <518849.r4608723846@nixpkgs.nixlore.dev>
+In-Reply-To: <518849@nixpkgs.nixlore.dev>
+References: <518849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518936#pullrequestreview-4593690718
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518849#pullrequestreview-4608723846
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
