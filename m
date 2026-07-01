@@ -1,42 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documenso Google OAuth Login handle-oauth-callback-url.ts improper authentication
-Date: Wed, 01 Jul 2026 10:27:54 +0000
-Message-ID: <537361@nixpkgs.nixlore.dev>
+Subject: Nitter - Server-Side Request Forgery in /video Media Proxy Endpoint
+Date: Wed, 01 Jul 2026 10:27:56 +0000
+Message-ID: <537362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537362
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2044)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2045)
 
-## [CVE-2026-13543](https://nvd.nist.gov/vuln/detail/CVE-2026-13543)
+## [CVE-2026-56285](https://nvd.nist.gov/vuln/detail/CVE-2026-56285)
 
-**2.9 LOW** | CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P
+**7.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:H/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
+- Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Confidentiality (VC): None (N)
 - Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
 - Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
@@ -48,22 +47,23 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Documenso Google OAuth Login handle-oauth-callback-url.ts improper authentication**
-A vulnerability was detected in Documenso up to 2.11.0. Affected by this vulnerability is an unknown functionality of the file packages/auth/server/lib/utils/handle-oauth-callback-url.ts of the component Google OAuth Login. The manipulation results in improper authentication. It is possible to launch the attack remotely. This attack is characterized by high complexity. The exploitation appears to be difficult. The exploit is now public and may be used. The pull request to fix this issue awaits acceptance.
+**Nitter - Server-Side Request Forgery in /video Media Proxy Endpoint**
+Nitter's /video media proxy endpoint fails to validate target URLs against Twitter/X domains and uses a hardcoded default HMAC key, allowing unauthenticated attackers to compute valid HMACs for arbitrary URLs. Attackers can retrieve HTTP responses from any host reachable by the server, including cloud metadata services and internal network resources.
 
 ### References
 
-- [VDB-374551 | Documenso Google OAuth Login handle-oauth-callback-url.ts improper authentication](https://vuldb.com/vuln/374551) (`vdb-entry`)
-- https://github.com/documenso/documenso/issues/2758 (`exploit`, `issue-tracking`)
-- https://github.com/documenso/documenso/pull/2837 (`patch`, `issue-tracking`)
+- [Researcher Disclosure](https://github.com/zedeus/nitter/issues/1411) (`exploit`, `issue-tracking`)
+- [Patch Commmit](https://github.com/zedeus/nitter/commit/44b2f096f67da2cc257a0e262a94a7ae79e95d47) (`patch`)
+- https://www.vulncheck.com/advisories/nitter-server-side-request-forgery-in-video-media-proxy-endpoint (`third-party-advisory`)
 
 ### Affected packages
 
-- `documenso` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+documenso+in%3Atitle+-%3E+in%3Atitle))
-  - 1.12.6@nixos-26.05
-  - 1.12.6@nixos-unstable
-Affected package maintainers: cc @happysalada
+- `nitter` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nitter+in%3Atitle+-%3E+in%3Atitle))
+  - 0-unstable-2026-01-29@nixos-26.05
+  - 0-unstable-2026-01-29@nixos-unstable
+Affected package maintainers: cc @Infinidoge, @erdnaxe
 
 # Next steps
 
@@ -71,4 +71,4 @@ Affected package maintainers: cc @happysalada
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/537361
+GitHub: https://github.com/NixOS/nixpkgs/issues/537362
