@@ -1,19 +1,27 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.3.0 -> 2.8.0
-Date: Wed, 01 Jul 2026 18:50:05 +0000
-Message-ID: <537527.r4612067018@nixpkgs.nixlore.dev>
-In-Reply-To: <537527@nixpkgs.nixlore.dev>
-References: <537527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civicrm init at 6.15.3
+Date: Wed, 01 Jul 2026 18:51:07 +0000
+Message-ID: <537513.rc3508356080@nixpkgs.nixlore.dev>
+In-Reply-To: <537513.rc3508184482@nixpkgs.nixlore.dev>
+References: <537513@nixpkgs.nixlore.dev> <537513.rc3508184482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537527#pullrequestreview-4612067018
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537513#discussion_r3508356080
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://civicrm.org/";
+> +    changelog = "https://download.civicrm.org/release/${finalAttrs.version}";
+> +    description = "Standalone version of CiviCRM, a CRM software for non-profit organizations";
+> +    license = lib.licenses.agpl3Plus;
 
-Looks good to me. I've also tested the package, and everything seems to work as expected.
-
-Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
+ah yes - both of the packages are actually available from source, should i rewrite this PR or make a new one from scratch?
