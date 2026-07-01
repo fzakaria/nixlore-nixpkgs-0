@@ -1,17 +1,21 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.{neovim-project,neovim-session-manager}: init
-Date: Wed, 01 Jul 2026 04:01:35 +0000
-Message-ID: <536100.rc3503198351@nixpkgs.nixlore.dev>
-In-Reply-To: <536100.patch.88ef80234b81@nixpkgs.nixlore.dev>
-References: <536100@nixpkgs.nixlore.dev> <536100.patch.88ef80234b81@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 04:36:11 +0000
+Message-ID: <536100.r4605664114@nixpkgs.nixlore.dev>
+In-Reply-To: <536100@nixpkgs.nixlore.dev>
+References: <536100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536100#discussion_r3503198351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536100#pullrequestreview-4605664114
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+Changes requested.
 
-issue: unrelated formatting change
+> Added [neovim-session-manager](https://github.com/Shatur/neovim-session-manager) too, should title of PR be changed?
+
+I think it's okay as is, as long as the commits each have their own title. 
+
+You could do something like `vimPlugins.{neovim-project,neovim-session-manager}: init` in the PR title.
