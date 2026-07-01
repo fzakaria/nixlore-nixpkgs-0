@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dalfox: build with rustPlatform
-Date: Wed, 01 Jul 2026 08:04:19 +0000
-Message-ID: <537065.r4606936212@nixpkgs.nixlore.dev>
-In-Reply-To: <537065@nixpkgs.nixlore.dev>
-References: <537065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] run0-sudo-shim: 1.3.1 -> 1.4.2
+Date: Wed, 01 Jul 2026 08:06:44 +0000
+Message-ID: <537139.r4606957564@nixpkgs.nixlore.dev>
+In-Reply-To: <537139@nixpkgs.nixlore.dev>
+References: <537139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537065#pullrequestreview-4606936212
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537139#pullrequestreview-4606957564
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+again, LGTM. 
+@LordGrimmauld Please really consider sleeping more.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: kuflierl <kuflierl@users.noreply.github.com>
