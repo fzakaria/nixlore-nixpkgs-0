@@ -1,15 +1,27 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 1.4.0 -> 1.5.0
-Date: Wed, 01 Jul 2026 19:35:12 +0000
-Message-ID: <537294.merged.1782934512@nixpkgs.nixlore.dev>
-In-Reply-To: <537294@nixpkgs.nixlore.dev>
-References: <537294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
+Date: Wed, 01 Jul 2026 19:36:06 +0000
+Message-ID: <537429.rc3508593206@nixpkgs.nixlore.dev>
+In-Reply-To: <537429.rc3507733571@nixpkgs.nixlore.dev>
+References: <537429@nixpkgs.nixlore.dev> <537429.rc3507733571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537294
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#discussion_r3508593206
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ebe9d87029530e9b38ad0c49b2b539827d38c8.
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -449,8 +449,9 @@ rec {
+> [...]
+>    #
+>  
+> +  # For historical reasons, Nixpkgs's wasi32 (i.e., without a revision number) corresponds to WASI p1.
+>    wasi32 = {
+> -    config = "wasm32-unknown-wasi";
+> +    config = "wasm32-unknown-wasip1";
+>      useLLVM = true;
+>    };
+
+Yeah, does make sense to hit this at the same time as everything else.
