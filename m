@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cvxpy: 1.9.1 -> 1.9.2
-Date: Wed, 01 Jul 2026 23:01:29 +0000
-Message-ID: <537451.merged.1782946889@nixpkgs.nixlore.dev>
-In-Reply-To: <537451@nixpkgs.nixlore.dev>
-References: <537451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: tweak cpu threshold to decrease test flakiness
+Date: Wed, 01 Jul 2026 23:11:37 +0000
+Message-ID: <537530.merged.1782947497@nixpkgs.nixlore.dev>
+In-Reply-To: <537530@nixpkgs.nixlore.dev>
+References: <537530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537451
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537530
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a284c5009aff8aec0a28debe51e8cbb68f58f9ea.
+Merged into master as 229d39a45334b451b2f9dc307fdc689b6413e74c.
