@@ -1,39 +1,27 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-kms: 3.9.0 -> 3.14.0
-Date: Wed, 01 Jul 2026 19:40:55 +0000
-Message-ID: <537551.patch.54a66157c1be@nixpkgs.nixlore.dev>
-In-Reply-To: <537551@nixpkgs.nixlore.dev>
-References: <537551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systems: rename extant wasi targets to wasip1
+Date: Wed, 01 Jul 2026 19:41:07 +0000
+Message-ID: <537429.rc3508617006@nixpkgs.nixlore.dev>
+In-Reply-To: <537429.rc3507755497@nixpkgs.nixlore.dev>
+References: <537429@nixpkgs.nixlore.dev> <537429.rc3507755497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537551/commits/54a66157c1be0a08a13f4678a4ea40a230be8a35
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537429#discussion_r3508617006
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-kms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/binfmt-magics.nix b/nixos/lib/binfmt-magics.nix
+> @@ -95,11 +95,11 @@
+> [...]
+>      magicOrExtension = ''\x00asm'';
+>      mask = ''\xff\xff\xff\xff'';
+>    };
+> -  wasm64-wasi = {
+> +  wasm64-wasip1 = {
+>      magicOrExtension = ''\x00asm'';
+>      mask = ''\xff\xff\xff\xff'';
+>    };
 
-diff --git a/pkgs/development/python-modules/google-cloud-kms/default.nix b/pkgs/development/python-modules/google-cloud-kms/default.nix
-index 46d1df626da1..7afa896fad59 100644
---- a/pkgs/development/python-modules/google-cloud-kms/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-kms/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-kms";
--  version = "3.9.0";
-+  version = "3.14.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-kms-v${version}";
--    hash = "sha256-JR3fcwCuMZkHyJHnMt4EGvTZZ7MLgQrgxCaTlJZ1zYE=";
-+    hash = "sha256-ywRS1BfK6s+gcU8QRem0cSnfZq4BUQ2ABNcgnOa01LI=";
-   };
- 
-   sourceRoot = "${src.name}/packages/google-cloud-kms";
+Yeah, I basically just hit these because they turned up while grepping. It's awkward because wasip2 will _also_ match these magic numbers. I'm somewhat reluctant to think too hard about this because it's unlikely anything too critical is relying on it and it can be fixed up later if it does turn out to matter.
