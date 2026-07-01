@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-cloud: 2.9.0 -> 2.10.0
-Date: Wed, 01 Jul 2026 07:25:36 +0000
-Message-ID: <537305.patch.a27c48ff6b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <537305@nixpkgs.nixlore.dev>
-References: <537305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-linkcheck2: cleanup, enable tests, and propagate cacert
+Date: Wed, 01 Jul 2026 07:27:54 +0000
+Message-ID: <537096.c4851473211@nixpkgs.nixlore.dev>
+In-Reply-To: <537096@nixpkgs.nixlore.dev>
+References: <537096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537305/commits/a27c48ff6b6e1c6c51084b09d0816a05d1414dd8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537096#issuecomment-4851473211
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-cloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-cloud/default.nix b/pkgs/development/python-modules/llama-cloud/default.nix
-index db6c820a0cd8..9c20619fa6e4 100644
---- a/pkgs/development/python-modules/llama-cloud/default.nix
-+++ b/pkgs/development/python-modules/llama-cloud/default.nix
-@@ -25,13 +25,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-cloud";
--  version = "2.9.0";
-+  version = "2.10.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_cloud";
-     inherit (finalAttrs) version;
--    hash = "sha256-yNRVw2Vdelkpn3N7lmhyEpRGi76LPyL3pAsbF16oUcU=";
-+    hash = "sha256-KzoEcyQVCM/yadbb/GkWNHrjL3csYsMSW3aFbwfMUBw=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537096`
+Commit: `7ef8f38fb08f413878649fc9225c1e51361911d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-linkcheck2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-linkcheck2
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mdbook-linkcheck2
