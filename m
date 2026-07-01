@@ -1,17 +1,27 @@
 From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryfs: fix static build and tests
-Date: Wed, 01 Jul 2026 07:28:13 +0000
-Message-ID: <530314.c4851476046@nixpkgs.nixlore.dev>
-In-Reply-To: <530314@nixpkgs.nixlore.dev>
-References: <530314@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 07:29:06 +0000
+Message-ID: <530314.rc3504020299@nixpkgs.nixlore.dev>
+In-Reply-To: <530314.rc3500961215@nixpkgs.nixlore.dev>
+References: <530314@nixpkgs.nixlore.dev> <530314.rc3500961215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530314#issuecomment-4851476046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530314#discussion_r3504020299
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could be removed before 26.11 releases due to its dependence on `fuse2`.
+> diff --git a/pkgs/by-name/cr/cryfs/package.nix b/pkgs/by-name/cr/cryfs/package.nix
+> @@ -66,38 +59,49 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ./blockstore/blockstore-test
+> +    ./blobstore/blobstore-test
+> +    ./cryfs/cryfs-test
+> +    # skip tests trying to access /dev/fuse
+> +    ./fspp/fspp-test '--gtest_filter=' # skip all
+> +    ./cryfs-cli/cryfs-cli-test '--gtest_filter=*-CliTest.WorksWithCommasInBasedir:CliTest_IntegrityCheck.*:CliTest_Setup.*:CliTest_Unmount.*:RunningInForeground*'
+> +    set +x
+> +    cd -
 
-No, `cryfs` depends on `fuse` which is FUSE 3.
+What exactly would any of that improve?
