@@ -1,30 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "mcbarton" <mcbarton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] isa-l: run upstream test suite
-Date: Wed, 01 Jul 2026 08:56:37 +0000
-Message-ID: <537327.patch.c181c999d910@nixpkgs.nixlore.dev>
-In-Reply-To: <537327@nixpkgs.nixlore.dev>
-References: <537327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xeus-cpp: init at 0.10.0
+Date: Wed, 01 Jul 2026 08:57:13 +0000
+Message-ID: <537184.rc3504542365@nixpkgs.nixlore.dev>
+In-Reply-To: <537184.rc3502054777@nixpkgs.nixlore.dev>
+References: <537184@nixpkgs.nixlore.dev> <537184.rc3502054777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537327/commits/c181c999d910e0bc0b7d839f2d092adfd93a02b9
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537184#discussion_r3504542365
+X-GitHub-Login: mcbarton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/isa-l/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4409,12 +4409,13 @@ with pkgs;
+>      jre = jre8;
+>    };
+>  
+> -  inherit (callPackage ../applications/editors/jupyter-kernels/xeus-cling { })
+> +  inherit (callPackage ../applications/editors/jupyter-kernels/xeus-cpp { })
+>      cpp11-kernel
+>      cpp14-kernel
 
-diff --git a/pkgs/by-name/is/isa-l/package.nix b/pkgs/by-name/is/isa-l/package.nix
-index 16d7a49a5658..16b1288c99ed 100644
---- a/pkgs/by-name/is/isa-l/package.nix
-+++ b/pkgs/by-name/is/isa-l/package.nix
-@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
-     versionCheckHook
-   ];
-   doInstallCheck = true;
-+  doCheck = true;
- 
-   passthru = {
-     tests = {
+To get the openmp kernels to work, you should hopefully just need an llvm openmp build at runtime, although it may not work and needs testing (it was quite tricky to get working and hasn't been tested to work outside the conda package manager ecosystem). Here are the kernels https://github.com/compiler-research/xeus-cpp/tree/main/share/jupyter/kernels . Anything with `-omp` is an openmp kernel. C++17/C++20 and OpenMP, and C11/C17 with OpenMP will also work, but were left out as some reviewers thought we were starting to have too many kernels.
