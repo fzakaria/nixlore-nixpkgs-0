@@ -1,12 +1,12 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: document when newer builtins become usable
-Date: Wed, 01 Jul 2026 09:16:47 +0000
-Message-ID: <537279.rc3504673528@nixpkgs.nixlore.dev>
-In-Reply-To: <537279.patch.143f125da8f3@nixpkgs.nixlore.dev>
-References: <537279@nixpkgs.nixlore.dev> <537279.patch.143f125da8f3@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 09:18:37 +0000
+Message-ID: <537279.rc3504684275@nixpkgs.nixlore.dev>
+In-Reply-To: <537279.rc3504673528@nixpkgs.nixlore.dev>
+References: <537279@nixpkgs.nixlore.dev> <537279.rc3504673528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#discussion_r3504673528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537279#discussion_r3504684275
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # In lib
 > +  addOne = builtins.addOne or (x: x + 1); # implementation without new builtins
 
-Invented, can't be validated; maybe use the real `groupBy` or other fallback?
+Maybe place the example first. This is policy so it might not as strictly need to follow the examples first convention. It might still make sense to show the example first before diving into the policy details.
