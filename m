@@ -1,29 +1,44 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopuz: 0.6.0 -> 0.8.2
-Date: Wed, 01 Jul 2026 14:43:59 +0000
-Message-ID: <537448.rc3506842434@nixpkgs.nixlore.dev>
-In-Reply-To: <537448.rc3506790223@nixpkgs.nixlore.dev>
-References: <537448@nixpkgs.nixlore.dev> <537448.rc3506790223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminusdb: 12.0.4 -> 12.0.6
+Date: Wed, 01 Jul 2026 14:45:21 +0000
+Message-ID: <537440.c4856510638@nixpkgs.nixlore.dev>
+In-Reply-To: <537440@nixpkgs.nixlore.dev>
+References: <537440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537448#discussion_r3506842434
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537440#issuecomment-4856510638
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kopuz/package.nix b/pkgs/by-name/ko/kopuz/package.nix
-> @@ -20,28 +21,30 @@
-> [...]
-> +  cargoHash = "sha256-fr65eE8wFWtW/PT5ZACGMcNCo/QNo9xf39LVBQMGLVk=";
->  
->    nativeBuildInputs = [
->      pkg-config
->      cmake
->      tailwindcss_4
->      dioxus-cli
-> +    git
+## :white_check_mark: `nixpkgs-review` result
 
-God that's so stupid
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-okay
+Command: `nixpkgs-review pr 537440`
+Commit: [`eca91bc4b32f1fd95a4bbffa8b09514d52f3d8dc`](https://github.com/NixOS/nixpkgs/commit/eca91bc4b32f1fd95a4bbffa8b09514d52f3d8dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eca91bc4b32f1fd95a4bbffa8b09514d52f3d8dc..pull/537440/head))
+Merge: [`4e93fa2f79e759adb748d25b79d92f71158e1c4d`](https://github.com/NixOS/nixpkgs/commit/4e93fa2f79e759adb748d25b79d92f71158e1c4d)
+
+Logs: https://github.com/daniel-fahey/nixpkgs-review-gha/actions/runs/28524633666/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terminusdb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- terminusdb
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- terminusdb
