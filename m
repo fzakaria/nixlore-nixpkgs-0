@@ -1,20 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: 14.3.0 -> 15
-Date: Tue, 30 Jun 2026 21:33:49 +0000
-Message-ID: <534415.c4848097767@nixpkgs.nixlore.dev>
-In-Reply-To: <534415@nixpkgs.nixlore.dev>
-References: <534415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-wanxiang: 15.14.2 -> 15.16.0
+Date: Wed, 01 Jul 2026 10:52:16 +0000
+Message-ID: <534168.r4608169932@nixpkgs.nixlore.dev>
+In-Reply-To: <534168@nixpkgs.nixlore.dev>
+References: <534168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534415#issuecomment-4848097767
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534168#pullrequestreview-4608169932
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We seem to have duplicate efforts
+Approved.
 
-* https://github.com/NixOS/nixpkgs/pull/532958
-* https://github.com/NixOS/nixpkgs/pull/534415
-
-Since i don't have the `requiredFile`, could you perhaps nixpkgs-review one or the other?
+Reviewed-by: rc-zb <rc-zb@users.noreply.github.com>
