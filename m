@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enzyme: 0.0.271 -> 0.0.277
-Date: Wed, 01 Jul 2026 16:11:15 +0000
-Message-ID: <537320.c4857485650@nixpkgs.nixlore.dev>
-In-Reply-To: <537320@nixpkgs.nixlore.dev>
-References: <537320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] butane: 0.28.0 -> 0.29.0
+Date: Wed, 01 Jul 2026 16:11:17 +0000
+Message-ID: <537403.c4857485783@nixpkgs.nixlore.dev>
+In-Reply-To: <537403@nixpkgs.nixlore.dev>
+References: <537403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537320#issuecomment-4857485650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537403#issuecomment-4857485783
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@activexray wants to merge this PR.
+@ruuda wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: activexray is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: activexray is a maintainer of all touched packages on the master branch.
+- :white_check_mark: ruuda is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ruuda is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
