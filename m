@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging-next] various: fix ld64 darwin build issues
-Date: Wed, 01 Jul 2026 13:34:14 +0000
-Message-ID: <537396.r4609484143@nixpkgs.nixlore.dev>
-In-Reply-To: <537396@nixpkgs.nixlore.dev>
-References: <537396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/trivial: Bump oldestSupportedRelease to 2605
+Date: Wed, 01 Jul 2026 13:34:15 +0000
+Message-ID: <537394.r4609490947@nixpkgs.nixlore.dev>
+In-Reply-To: <537394@nixpkgs.nixlore.dev>
+References: <537394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537396#pullrequestreview-4609484143
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537394#pullrequestreview-4609490947
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not have full context, just pointing out one trivial error about Emacs.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
