@@ -1,53 +1,55 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/68] opencl-headers: 2025.07.22 -> 2026.05.29; khronos-ocl-icd-loader: 2025.07.22 -> 2026.05.29
-Date: Wed, 01 Jul 2026 21:44:08 +0000
-Message-ID: <537589@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/68] scss-lint: update ffi dependency
+Date: Wed, 01 Jul 2026 21:44:09 +0000
+Message-ID: <537589.patch.d67d2c224b56@nixpkgs.nixlore.dev>
+In-Reply-To: <537589@nixpkgs.nixlore.dev>
+References: <537589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537589/commits/d67d2c224b56cc16c919abd552390bf782c19a8b
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`khronos-ocl-icd-loader` version 2026.05.29 requires newer types and functions (like `pfn_clDeinitLayer`) that are only available in the 2026 release of `opencl-headers`.
-Updating both together ensures the loader compiles successfully.
-
-khronos-ocl-icd-loader: https://github.com/KhronosGroup/OpenCL-ICD-Loader/compare/v2025.07.22...v2026.05.29
-opencl-headers: https://github.com/KhronosGroup/OpenCL-Headers/compare/v2025.07.22...v2026.05.29
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537589
-base-commit: 12425f1be9fe948a0baa4313914fdd8a1569bc25
+ pkgs/by-name/sc/scss-lint/Gemfile.lock | 4 ++--
+ pkgs/by-name/sc/scss-lint/gemset.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scss-lint/Gemfile.lock b/pkgs/by-name/sc/scss-lint/Gemfile.lock
+index 8f6ebd379216..7b9e58ae45e4 100644
+--- a/pkgs/by-name/sc/scss-lint/Gemfile.lock
++++ b/pkgs/by-name/sc/scss-lint/Gemfile.lock
+@@ -1,7 +1,7 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    ffi (1.17.2)
++    ffi (1.17.4)
+     rb-fsevent (0.11.2)
+     rb-inotify (0.11.1)
+       ffi (~> 1.0)
+@@ -20,4 +20,4 @@ DEPENDENCIES
+   scss_lint
+ 
+ BUNDLED WITH
+-   2.7.1
++   2.7.2
+diff --git a/pkgs/by-name/sc/scss-lint/gemset.nix b/pkgs/by-name/sc/scss-lint/gemset.nix
+index 7300ead8b4b2..4a8ff7693705 100644
+--- a/pkgs/by-name/sc/scss-lint/gemset.nix
++++ b/pkgs/by-name/sc/scss-lint/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "19kdyjg3kv7x0ad4xsd4swy5izsbb1vl1rpb6qqcqisr5s23awi9";
++      sha256 = "1kqasqvy8d7r09ri4n6bkdwbk63j7afd9ilsw34nzlgh0qp69ldw";
+       type = "gem";
+     };
+-    version = "1.17.2";
++    version = "1.17.4";
+   };
+   rb-fsevent = {
+     groups = [ "default" ];
