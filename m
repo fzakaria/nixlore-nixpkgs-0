@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxmaxima: 26.06.2 -> 26.07.0
-Date: Wed, 01 Jul 2026 16:44:44 +0000
-Message-ID: <537412.merged.1782924284@nixpkgs.nixlore.dev>
-In-Reply-To: <537412@nixpkgs.nixlore.dev>
-References: <537412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
+Date: Wed, 01 Jul 2026 16:45:24 +0000
+Message-ID: <537471.c4857865817@nixpkgs.nixlore.dev>
+In-Reply-To: <537471@nixpkgs.nixlore.dev>
+References: <537471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537412
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4857865817
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5ed0304d5ad76e3b3f8de5df4d3581401fc06da.
+I'm the maintainer of this package inside nixpkgs.
+Not sure what else you meant by migrating away from GitHub other than moving the entire nixpkgs project away from GitHub.
