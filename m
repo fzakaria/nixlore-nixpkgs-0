@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "talal" <talal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitrise: 2.40.5 -> 2.40.7
-Date: Wed, 01 Jul 2026 04:28:02 +0000
-Message-ID: <537284.patch.674f5ee0ad46@nixpkgs.nixlore.dev>
-In-Reply-To: <537284@nixpkgs.nixlore.dev>
-References: <537284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remnote: 1.26.11 -> 1.26.20
+Date: Wed, 01 Jul 2026 04:32:19 +0000
+Message-ID: <537180.c4850272333@nixpkgs.nixlore.dev>
+In-Reply-To: <537180@nixpkgs.nixlore.dev>
+References: <537180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537284/commits/674f5ee0ad46ba4e1ff219a3f5ef26a7f04aa0e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537180#issuecomment-4850272333
+X-GitHub-Login: talal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitrise/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
-index 81e9b035babc..b1292f138855 100644
---- a/pkgs/by-name/bi/bitrise/package.nix
-+++ b/pkgs/by-name/bi/bitrise/package.nix
-@@ -6,13 +6,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bitrise";
--  version = "2.40.5";
-+  version = "2.40.7";
- 
-   src = fetchFromGitHub {
-     owner = "bitrise-io";
-     repo = "bitrise";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-wuvtkbQ3QmYc/ZO/QDpq1DDoLUE3Hcq5H7oWpCdZVVg=";
-+    hash = "sha256-kVFsVXLPul/2EP0X0q+uSBIGx95dt6Q2olzWBtr+uHI=";
-   };
- 
-   # many tests rely on writable $HOME/.bitrise and require network access
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537180`
+Commit: `08b6b9ff139cf3b1160facd5f027c334248fb0a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- remnote
