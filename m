@@ -1,15 +1,18 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctranslate2: pass gencode flags to the CUDA build
-Date: Wed, 01 Jul 2026 19:33:48 +0000
-Message-ID: <537495.c4859397509@nixpkgs.nixlore.dev>
-In-Reply-To: <537495@nixpkgs.nixlore.dev>
-References: <537495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ctranslate2: don't set default nvcc arch flags"
+Date: Wed, 01 Jul 2026 19:34:48 +0000
+Message-ID: <537548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537495#issuecomment-4859397509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537548
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ignores the PR template, the contributing guide, the LLM policy. That's not going to work out that way.
+Reverts NixOS/nixpkgs#536525
+Closes NixOS/nixpkgs#537514
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537548
+base-commit: 75133623e26400be2cc808caaa84dd5fd3d30e42
