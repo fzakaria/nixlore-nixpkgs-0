@@ -1,27 +1,15 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-flakes: Accept URL-like flakerefs in nix.registry options
-Date: Wed, 01 Jul 2026 12:09:29 +0000
-Message-ID: <537397.rc3505731125@nixpkgs.nixlore.dev>
-In-Reply-To: <537397.patch.24cf197e3f21@nixpkgs.nixlore.dev>
-References: <537397@nixpkgs.nixlore.dev> <537397.patch.24cf197e3f21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.7.1 -> 2.8.0
+Date: Wed, 01 Jul 2026 12:13:04 +0000
+Message-ID: <537367.merged.1782907984@nixpkgs.nixlore.dev>
+In-Reply-To: <537367@nixpkgs.nixlore.dev>
+References: <537367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537397#discussion_r3505731125
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537367
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix-flakes.nix b/nixos/modules/config/nix-flakes.nix
-> @@ -55,24 +58,22 @@ in
-> [...]
->                    '';
-> +                  apply = maybeParseFlakeRef;
->                  };
->                  flake = mkOption {
->                    type = types.nullOr types.attrs;
->                    default = null;
-> -                  example = literalExpression "nixpkgs";
-> +                  example = literalExpression "inputs.nixpkgs";
-
-For me it was not obvious that it refers to nixpkgs from flake inputs, so I also changed this.
+Merged into master as cfc0295d882db2b13534716e5e40707e0a926258.
