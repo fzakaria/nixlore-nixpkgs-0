@@ -1,19 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 9747 -> 9842
-Date: Wed, 01 Jul 2026 09:08:30 +0000
-Message-ID: <536802.c4852503785@nixpkgs.nixlore.dev>
-In-Reply-To: <536802@nixpkgs.nixlore.dev>
-References: <536802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "netavark: 1.17.2 -> 2.0.0"
+Date: Wed, 01 Jul 2026 09:33:54 +0000
+Message-ID: <537016.c4852792926@nixpkgs.nixlore.dev>
+In-Reply-To: <537016@nixpkgs.nixlore.dev>
+References: <537016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536802#issuecomment-4852503785
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537016#issuecomment-4852792926
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ❌ nixpkgs-review failed
-> 
-> hmmm
-
-not sure why yours didn't even run, but mine was fine on my server.
+The bot opened https://github.com/NixOS/nixpkgs/pull/537339.
