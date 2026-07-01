@@ -1,15 +1,15 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matrix-authentication-service: fail read secret file
-Date: Wed, 01 Jul 2026 17:05:04 +0000
-Message-ID: <537365.c4858088882@nixpkgs.nixlore.dev>
-In-Reply-To: <537365@nixpkgs.nixlore.dev>
-References: <537365@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
+Date: Wed, 01 Jul 2026 17:05:09 +0000
+Message-ID: <537471.c4858089970@nixpkgs.nixlore.dev>
+In-Reply-To: <537471@nixpkgs.nixlore.dev>
+References: <537471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537365#issuecomment-4858088882
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4858089970
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On paper using LoadCredential= for those files would in fact be the best approach but you face the problem of $CREDENTIALS_DIRECTORY not being expanded by MAS when reading its config, leading to the file not being found. Specifying /run/credentials/... directly could work, but I think it's not very pretty, and as far as I know not recommended.
+That’s just my default notice that I want others to migrate away, even if Nixpkgs has themselves far too entrenched—like NanoBoyAdvance did! If no one talks about it, maintainers will be thinking everything is ‘fine’ as it is. I really do want to delete this last account with Microsoft, but projects are slow to migrate away—maybe a project like Nixpkgs still isn’t ready, but every small project is.
