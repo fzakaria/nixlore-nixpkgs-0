@@ -1,23 +1,22 @@
-From: "kryzar" <kryzar@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sage: requireSageTests defaults to true, forcing sage-tests builds
-Date: Wed, 01 Jul 2026 18:42:55 +0000
-Message-ID: <536700.c4859022896@nixpkgs.nixlore.dev>
+Date: Wed, 01 Jul 2026 18:43:04 +0000
+Message-ID: <536700.c4859023951@nixpkgs.nixlore.dev>
 In-Reply-To: <536700@nixpkgs.nixlore.dev>
 References: <536700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536700#issuecomment-4859022896
-X-GitHub-Login: kryzar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/536700#issuecomment-4859023951
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't the quick and easy way `sage.override { requireSageTests = false; }`?
+By the way, I think the real root problem is expressed here:
 
-Oh, I wasn't aware (new to Nix/NixOS). Thank you very much.
+> This significantly increases build time for users who simply want to install and use sagemath (several minutes to 30+).
 
-I install sage only on my home user space with `programs.sage.enable = True` in Home Manager. Do you know how to apply that there also? Sorry if it is a stupid question.
+It is not expected for users to build sage-tests locally! Under normal circumstances, sage-tests successfully builds in Hydra, and this gets cached, as with all other packages. Ideally, when sage-tests fail on Hydra, they will do so because of a package version mismatch, and the tests will also fail locally. So there are two problems:
 
-> Experienced users can say "OK, I'm fine with a broken Sage" by using the override I mentioned above, but I don't want to ship a silently broken Sage to unsuspecting users.
-
-That's fair, but I feel the current failures are only caught if the user reads the relevant parts of the log (which is thousands of lines long) and does not ignore them no? That's not silent but it's not very vocal either, I believe...
+1. When there's a mismatch between versions (or any other real test failure), users shouldn't need to build sage-tests; Nix should just tell them Sage is broken. This is what https://github.com/NixOS/nixpkgs/issues/55648 is all about, and I agree with that.
+2. Sage tests should be robust: If they fail on Hydra, that should be because of a real problem and not just a flaky test. I also agree with this, but the way to fix this problem is to report flaky tests! I filed https://github.com/NixOS/nixpkgs/pull/537530 to mitigate a particularly annoying intermittent test failure, hopefully this will address the immediate concern.
