@@ -1,15 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] ankama-launcher: 3.14.8 -> 3.14.14
-Date: Wed, 01 Jul 2026 21:58:35 +0000
-Message-ID: <534457.merged.1782943115@nixpkgs.nixlore.dev>
-In-Reply-To: <534457@nixpkgs.nixlore.dev>
-References: <534457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: add smoke passthru test
+Date: Wed, 01 Jul 2026 22:38:12 +0000
+Message-ID: <534190.c4860589755@nixpkgs.nixlore.dev>
+In-Reply-To: <534190@nixpkgs.nixlore.dev>
+References: <534190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534457
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534190#issuecomment-4860589755
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 22ccbde141338df08afa34f646432ad2d60528e4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 534190 --additional-package kubernetes-helmPlugins.helm-unittest.tests`
+Commit: `e4ee1b0ba74135885c32e9c54aa1ca28760aca44`
