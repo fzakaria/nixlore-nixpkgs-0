@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 322 -> 323
-Date: Wed, 01 Jul 2026 22:43:07 +0000
-Message-ID: <537186.merged.1782945787@nixpkgs.nixlore.dev>
-In-Reply-To: <537186@nixpkgs.nixlore.dev>
-References: <537186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: fix too long TMPDIR detection
+Date: Wed, 01 Jul 2026 22:45:17 +0000
+Message-ID: <537167.r4613303364@nixpkgs.nixlore.dev>
+In-Reply-To: <537167@nixpkgs.nixlore.dev>
+References: <537167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537186
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537167#pullrequestreview-4613303364
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30e6815966a8bce4106de48a6988c1ebaae15419.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
