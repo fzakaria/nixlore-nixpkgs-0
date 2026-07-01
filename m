@@ -1,15 +1,27 @@
-From: "olive007" <olive007@users.noreply.github.com>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot: add options for entry naming and date format
-Date: Tue, 30 Jun 2026 04:30:09 +0000
-Message-ID: <516959.c4839876281@nixpkgs.nixlore.dev>
-In-Reply-To: <516959@nixpkgs.nixlore.dev>
-References: <516959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
+Date: Wed, 01 Jul 2026 09:30:52 +0000
+Message-ID: <516776.rc3504765815@nixpkgs.nixlore.dev>
+In-Reply-To: <516776.patch.5a8fac718920@nixpkgs.nixlore.dev>
+References: <516776@nixpkgs.nixlore.dev> <516776.patch.5a8fac718920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516959#issuecomment-4839876281
-X-GitHub-Login: olive007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#discussion_r3504765815
+X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mio-19 I rebased and update the code
+> diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
+> @@ -1,43 +1,100 @@
+> [...]
+>    '';
+>  
+>    meta = {
+>      description = "Open source GPS tracking system";
+>      homepage = "https://www.traccar.org/";
+> -    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+> +    sourceProvenance = with lib.sourceTypes; [
+> +      binaryBytecode
+
+Is it still binaryBytecode?
