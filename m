@@ -1,15 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.translation-finder: 2.24 -> 3.1
-Date: Wed, 01 Jul 2026 15:34:21 +0000
-Message-ID: <519294.closed.1782920061@nixpkgs.nixlore.dev>
-In-Reply-To: <519294@nixpkgs.nixlore.dev>
-References: <519294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-desktop: 2.2.2 -> 2.3.0
+Date: Wed, 01 Jul 2026 16:58:13 +0000
+Message-ID: <519259.r4611297207@nixpkgs.nixlore.dev>
+In-Reply-To: <519259@nixpkgs.nixlore.dev>
+References: <519259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519294
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519259#pullrequestreview-4611297207
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
