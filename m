@@ -1,17 +1,24 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.13.0 -> 4.13.2
-Date: Wed, 01 Jul 2026 04:51:03 +0000
-Message-ID: <537277.r4605843444@nixpkgs.nixlore.dev>
-In-Reply-To: <537277@nixpkgs.nixlore.dev>
-References: <537277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] nixos/tests/flarum: init
+Date: Wed, 01 Jul 2026 04:59:36 +0000
+Message-ID: <537285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537277#pullrequestreview-4605843444
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #536936.
 
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537285
+base-commit: 756ae85cd700249f006af69f618a2bc23a41f168
