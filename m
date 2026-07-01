@@ -1,62 +1,48 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsync: fix pkgsStatic itemize test failure
-Date: Wed, 01 Jul 2026 17:02:03 +0000
-Message-ID: <537498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsync: fix pkgsStatic itemize test failure
+Date: Wed, 01 Jul 2026 17:02:04 +0000
+Message-ID: <537498.patch.c1f215aff8fd@nixpkgs.nixlore.dev>
+In-Reply-To: <537498@nixpkgs.nixlore.dev>
+References: <537498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537498/commits/c1f215aff8fd0051618054f2324d3de844514a61
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #537437
+When cross-compiling (e.g. pkgsStatic), configure cannot run the
+link()-hardlinks-symlinks probe and defaults to no. On Linux that
+leaves hardlink_symlinks false while --copy-dest/--link-dest still
+itemize identical symlinks with blank attribute flags, so
+testsuite/itemize.test fails.
 
-`pkgsStatic.rsync` failed in `testsuite/itemize.test` because configure
-defaults `rsync_cv_can_hardlink_symlink` to `no` when cross-compiling
-(cannot run the probe). On Linux, hardlinking symlinks works, and with
-matching attrs `--copy-dest` / `--link-dest` still itemize identical
-symlinks as `cL` with blank attribute flags. The test only expects that
-output when `hardlink_symlinks` is true (otherwise it expects `cLc.t......`).
+Set rsync_cv_can_hardlink_symlink=yes for Linux cross builds.
 
-Set the configure cache variable for Linux cross builds so capability
-detection matches the host kernel and the itemize expectations agree.
+Resolves: #537437
 
-Assisted-by: Grok (xAI) — investigation, patch, and PR text; human reviews
-and submits.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Grok (xAI)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537498
-base-commit: 81f9285594f71cd8c5a42f9665775486038b4692
+ pkgs/by-name/rs/rsync/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+index a102ff36cc15..cdeec0aac5a8 100644
+--- a/pkgs/by-name/rs/rsync/package.nix
++++ b/pkgs/by-name/rs/rsync/package.nix
+@@ -85,6 +85,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64) [
+     # fix `multiversioning needs 'ifunc' which is not supported on this target` error
+     "--disable-roll-simd"
++  ]
++  # Linux can hard-link symlinks; configure defaults this check to "no" when
++  # cross-compiling (e.g. pkgsStatic) because it cannot run the probe.
++  # That leaves hardlink_symlinks false while itemize still reports identical
++  # --copy-dest/--link-dest symlinks with blank attribute flags, so
++  # testsuite/itemize.test fails (https://github.com/NixOS/nixpkgs/issues/537437).
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform != stdenv.buildPlatform) [
++    "rsync_cv_can_hardlink_symlink=yes"
+   ];
+ 
+   enableParallelBuilding = true;
