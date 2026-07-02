@@ -1,27 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_=EF=BB=BFmusic-assistant:_2.9.4_->_2.9.6;_go-li?= =?utf-8?q?brespot:_init_at_0.7.4?=
-Date: Thu, 02 Jul 2026 16:44:58 +0000
-Message-ID: <537811.rc3514728487@nixpkgs.nixlore.dev>
-In-Reply-To: <537811.patch.0a480f1316db@nixpkgs.nixlore.dev>
-References: <537811@nixpkgs.nixlore.dev> <537811.patch.0a480f1316db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ida-settings: 3.4.1 -> 3.5.1
+Date: Thu, 02 Jul 2026 16:47:40 +0000
+Message-ID: <537758.r4619552763@nixpkgs.nixlore.dev>
+In-Reply-To: <537758@nixpkgs.nixlore.dev>
+References: <537758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811#discussion_r3514728487
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537758#pullrequestreview-4619552763
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-librespot/package.nix b/pkgs/by-name/go/go-librespot/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/devgianlu/go-librespot.version=v${finalAttrs.version}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    install -Dm755 $out/bin/daemon $out/bin/go-librespot
+Approved.
 
-This makes it so `$out/bin/` contains both `daemon` and `go-librespot`. Is that intentional?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
