@@ -1,34 +1,61 @@
-From: "XlNTARO" <dmitrolutianskiy@gmail.com>
+From: "rajil" <rajil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeoffice: 2024.1220 -> 2024.1234
-Date: Thu, 02 Jul 2026 18:36:58 +0000
-Message-ID: <537901.patch.7cb7e835aa5e@nixpkgs.nixlore.dev>
-In-Reply-To: <537901@nixpkgs.nixlore.dev>
-References: <537901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_immich_2.7.5_=E2=86=92_3.0.0?=
+Date: Thu, 02 Jul 2026 18:38:12 +0000
+Message-ID: <537902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537901/commits/7cb7e835aa5e1ead2f5d4e5571941e0bdcc84e15
-X-GitHub-Login: Xlntaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537902
+X-GitHub-Login: rajil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
-index 39cf3351dace..85a079b218f8 100644
---- a/pkgs/applications/office/softmaker/freeoffice.nix
-+++ b/pkgs/applications/office/softmaker/freeoffice.nix
-@@ -6,9 +6,9 @@
-   # overridable. This is useful when the upstream archive was replaced
-   # and nixpkgs is not in sync yet.
-   officeVersion ? {
--    version = "1220";
-+    version = "1234";
-     edition = "2024";
--    hash = "sha256-F1Srm3/4UPifYls21MhjbpxSyLaT0gEVzEMQF0gIzi0=";
-+    hash = "sha256-q5QUevkSxdh622ZMhwbO44HLJowpg0vwv9de7hdOUQQ=";
-   },
- 
-   ...
+- Unstable (26.11)
+
+### Package name
+
+immich
+
+### Upstream version
+
+3.0.0
+
+### Nixpkgs version
+
+2.7.5
+
+### Changelog
+
+https://github.com/immich-app/immich/releases/tag/v3.0.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+
+@dotlambda @jvanbruegge @Scrumplex @Titaniumtown 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/537902
