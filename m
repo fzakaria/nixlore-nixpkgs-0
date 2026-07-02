@@ -1,40 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/39] python3Packages.google-cloud-asset: 4.2.0 -> 4.4.0
-Date: Thu, 02 Jul 2026 11:06:44 +0000
-Message-ID: <537770.patch.92ea6d7b2fb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/39] python3Packages.google-cloud-dlp: 3.34.0 -> 3.38.0
+Date: Thu, 02 Jul 2026 11:06:45 +0000
+Message-ID: <537770.patch.ac6bdef3bc3f@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/92ea6d7b2fb7af7e3dbc124bd86283543a35e9ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/ac6bdef3bc3f4d7fdadba68fc535e49e516e3a61
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/googleapis/google-cloud-python/blob/google-cloud-asset-v4.4.0/packages/google-cloud-asset/CHANGELOG.md
+https://github.com/googleapis/google-cloud-python/blob/google-cloud-dlp-v3.38.0/packages/google-cloud-dlp/CHANGELOG.md
 ---
- .../development/python-modules/google-cloud-asset/default.nix | 4 ++--
+ pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-asset/default.nix b/pkgs/development/python-modules/google-cloud-asset/default.nix
-index f1be9e6ea0b4..9e8c9995c8fb 100644
---- a/pkgs/development/python-modules/google-cloud-asset/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-asset/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+index 4d6e46b35c30..cee8ca896753 100644
+--- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
++++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
+@@ -14,13 +14,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-asset";
--  version = "4.2.0";
-+  version = "4.4.0";
+ buildPythonPackage rec {
+   pname = "google-cloud-dlp";
+-  version = "3.34.0";
++  version = "3.38.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-asset-v${finalAttrs.version}";
--    sha256 = "sha256-dVgcnnInqjUjySL7wjxGzI33t1YZJ8e9mSsmjAJ+fBI=";
-+    sha256 = "sha256-M/7uDWWz4YCfxa4gyM9BaAo10iyTMvtR2MhNpdFYnis=";
+   src = fetchPypi {
+     pname = "google_cloud_dlp";
+     inherit version;
+-    hash = "sha256-bfoxclINWn+ozM5HqWIs3oFfA3tKpvttaZhP1Ze/gAc=";
++    hash = "sha256-BcdlhL62CzBcE9xRMhp9Aebj7DHd8QXxjVDy+DT3toQ=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-asset";
+   build-system = [ setuptools ];
