@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-cmt-cat: 26.03 -> 26.06
-Date: Thu, 02 Jul 2026 18:51:14 +0000
-Message-ID: <534608.merged.1783018274@nixpkgs.nixlore.dev>
-In-Reply-To: <534608@nixpkgs.nixlore.dev>
-References: <534608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
+Date: Thu, 02 Jul 2026 19:32:15 +0000
+Message-ID: <534663.rc3515645277@nixpkgs.nixlore.dev>
+In-Reply-To: <534663.patch.43ea0ebc2ffb@nixpkgs.nixlore.dev>
+References: <534663@nixpkgs.nixlore.dev> <534663.patch.43ea0ebc2ffb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534608
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#discussion_r3515645277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as faef4405c8b9866c97ba15c4f302f57c438ab77b.
+> diff --git a/pkgs/development/python-modules/briefcase/default.nix b/pkgs/development/python-modules/briefcase/default.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +    tenacity
+> +    tomli-w
+> +    truststore
+> +    wheel
+> +  ]
+> +  ++ lib.optionals (pythonOlder "3.11") [
+> +    tomli
+> +  ]
+
+```suggestion
+```
+We do not support these
