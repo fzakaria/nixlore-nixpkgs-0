@@ -1,19 +1,30 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] gitify: 6.17.0 -> 6.20.0
-Date: Thu, 02 Jul 2026 03:11:05 +0000
-Message-ID: <537537.r4614239504@nixpkgs.nixlore.dev>
-In-Reply-To: <537537@nixpkgs.nixlore.dev>
-References: <537537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drasl: 3.4.3 -> 3.4.4
+Date: Thu, 02 Jul 2026 03:57:31 +0000
+Message-ID: <537237.c4862057429@nixpkgs.nixlore.dev>
+In-Reply-To: <537237@nixpkgs.nixlore.dev>
+References: <537237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537537#pullrequestreview-4614239504
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537237#issuecomment-4862057429
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ungeskriptet wants to merge this PR.
 
-I will approve this before nixpkgs-review, since it requires recompiling electron.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ungeskriptet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ungeskriptet is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
