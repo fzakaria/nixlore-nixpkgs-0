@@ -1,15 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.11 -> 36.0.12
+Subject: Re: [PATCH 0/2] keka: 1.6.0 -> 1.6.7, add kinnrai to maintainers
 Date: Thu, 02 Jul 2026 16:23:30 +0000
-Message-ID: <537669.merged.1783009410@nixpkgs.nixlore.dev>
-In-Reply-To: <537669@nixpkgs.nixlore.dev>
-References: <537669@nixpkgs.nixlore.dev>
+Message-ID: <537832.c4867927945@nixpkgs.nixlore.dev>
+In-Reply-To: <537832@nixpkgs.nixlore.dev>
+References: <537832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537669
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537832#issuecomment-4867927945
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 400f9059b26dbb080ddbe938d9762c42ff956407.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 537832`
+Commit: [`d6b5a6979f9d350a2cac259b1381f659e8ccc73b`](https://github.com/NixOS/nixpkgs/commit/d6b5a6979f9d350a2cac259b1381f659e8ccc73b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6b5a6979f9d350a2cac259b1381f659e8ccc73b..pull/537832/head))
+Merge: [`aaee6342fdec26b73cdb39b6cf81189cbda15c5e`](https://github.com/NixOS/nixpkgs/commit/aaee6342fdec26b73cdb39b6cf81189cbda15c5e)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/28605100563/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- keka
