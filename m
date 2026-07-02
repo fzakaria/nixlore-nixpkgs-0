@@ -1,48 +1,47 @@
-From: "DESPsyched" <DESPsyched@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etcd_3_6: 3.6.12 -> 3.6.13, etcd_3_4: drop
-Date: Thu, 02 Jul 2026 04:48:14 +0000
-Message-ID: <537615.c4862294637@nixpkgs.nixlore.dev>
-In-Reply-To: <537615@nixpkgs.nixlore.dev>
-References: <537615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erigon: 3.3.7 -> 3.5.0
+Date: Thu, 02 Jul 2026 04:48:34 +0000
+Message-ID: <537666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537615#issuecomment-4862294637
-X-GitHub-Login: DESPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537666
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's fair to simply drop `etcd` related tests in `python-etcd` at this point (with a nice comment of course).
-```patch
---- a/pkgs/development/python-modules/python-etcd/default.nix
-+++ b/pkgs/development/python-modules/python-etcd/default.nix
-@@ -7,7 +7,6 @@
-   urllib3,
-   dnspython,
-   pytestCheckHook,
--  etcd_3_4,
-   mock,
-   pyopenssl,
- }:
-@@ -35,7 +34,6 @@ buildPythonPackage {
+## Things done
 
-   nativeCheckInputs = [
-     pytestCheckHook
--    etcd_3_4
-     mock
-     pyopenssl
-   ];
-@@ -50,6 +48,12 @@ buildPythonPackage {
-     done
-   '';
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-+  disabledTestPaths = [
-+    "src/etcd/tests/integration/test_simple.py"
-+    "src/etcd/tests/integration/test_ssl.py"
-+    "src/etcd/tests/test_auth.py"
-+  ];
-+
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Seems to be failing because of network restrictions
-     # AttributeError: Can't get local object 'TestWatch.test_watch_indexed_generator.<locals>.watch_value'
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537666
+base-commit: 3130a1cf8f7c794ea5a4760c3fa4c745d64ec269
