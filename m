@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] briefcase: init at 0.4.4
-Date: Thu, 02 Jul 2026 19:32:15 +0000
-Message-ID: <534663.rc3515645277@nixpkgs.nixlore.dev>
-In-Reply-To: <534663.patch.43ea0ebc2ffb@nixpkgs.nixlore.dev>
-References: <534663@nixpkgs.nixlore.dev> <534663.patch.43ea0ebc2ffb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_GNU_libidn_before_1.44_is_prone_to_out-of-bounds_reads_of_?= =?utf-8?q?=E2=80=A6?=
+Date: Thu, 02 Jul 2026 20:18:54 +0000
+Message-ID: <534935.closed.1783023534@nixpkgs.nixlore.dev>
+In-Reply-To: <534935@nixpkgs.nixlore.dev>
+References: <534935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534663#discussion_r3515645277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534935
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/briefcase/default.nix b/pkgs/development/python-modules/briefcase/default.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +    tenacity
-> +    tomli-w
-> +    truststore
-> +    wheel
-> +  ]
-> +  ++ lib.optionals (pythonOlder "3.11") [
-> +    tomli
-> +  ]
-
-```suggestion
-```
-We do not support these
+Closed.
