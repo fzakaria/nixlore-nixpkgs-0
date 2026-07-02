@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.31.0 -> 0.39.3
-Date: Thu, 02 Jul 2026 15:30:28 +0000
-Message-ID: <537843.c4867456184@nixpkgs.nixlore.dev>
-In-Reply-To: <537843@nixpkgs.nixlore.dev>
-References: <537843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjxl: 0.11.2 -> 0.12.0
+Date: Thu, 02 Jul 2026 15:31:31 +0000
+Message-ID: <537623.c4867465443@nixpkgs.nixlore.dev>
+In-Reply-To: <537623@nixpkgs.nixlore.dev>
+References: <537623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537843#issuecomment-4867456184
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537623#issuecomment-4867465443
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I'll attempt now to run a `nixpkgs-review` and see how far I'll get
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7166
+There are too many unrelated failures in this.
+
+Instead, I just bulit `gimp` and checked that it can open a `.jxl` file.
+
+Merging.
