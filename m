@@ -1,42 +1,24 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shogihome: fix build on darwin
+Subject: [PATCH 0/1] [Backport release-26.05] nixpkgs-vet: add Nixpkgs CI team as maintainers
 Date: Thu, 02 Jul 2026 17:16:38 +0000
-Message-ID: <537878.patch.c03414ca22b0@nixpkgs.nixlore.dev>
-In-Reply-To: <537878@nixpkgs.nixlore.dev>
-References: <537878@nixpkgs.nixlore.dev>
+Message-ID: <537879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537878/commits/c03414ca22b0b173b14055f74b6d078c42cc8dc1
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537879
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shogihome/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #537805.
 
-diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
-index dd1f87a138e4..f3a90eb4da32 100644
---- a/pkgs/by-name/sh/shogihome/package.nix
-+++ b/pkgs/by-name/sh/shogihome/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   electron_42,
-+  cacert,
-   makeDesktopItem,
-   copyDesktopItems,
-   commandLineArgs ? [ ],
-@@ -50,6 +51,11 @@ buildNpmPackage (finalAttrs: {
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-     npm_config_build_from_source = "true";
-+
-+  }
-+  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+    # Prevent "unable to get local issuer certificate" error
-+    NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-   };
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537879
+base-commit: 721be2608f425037939026ef94839680fe67b9a4
