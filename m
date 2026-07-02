@@ -1,77 +1,30 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Cosmic stable 1.2.0
-Date: Thu, 02 Jul 2026 08:59:43 +0000
-Message-ID: <537256.c4863991934@nixpkgs.nixlore.dev>
-In-Reply-To: <537256@nixpkgs.nixlore.dev>
-References: <537256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.14.1 -> 4.15.0
+Date: Thu, 02 Jul 2026 09:15:53 +0000
+Message-ID: <537189.c4864128062@nixpkgs.nixlore.dev>
+In-Reply-To: <537189@nixpkgs.nixlore.dev>
+References: <537189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537256#issuecomment-4863991934
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537189#issuecomment-4864128062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Mynacol wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Mynacol is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 537256 --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin-noxwayland`
-Commit: `c3c4c8bdf9391268af966d1daaf11f360d56b47c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 44 packages built:
-
-- cosmic-applets
-- cosmic-applibrary
-- cosmic-bg
-- cosmic-comp
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-monitor
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-protocols
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
