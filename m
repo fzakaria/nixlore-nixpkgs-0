@@ -1,27 +1,30 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorion: build with pnpm 10
-Date: Thu, 02 Jul 2026 12:13:05 +0000
-Message-ID: <537778.c4865543961@nixpkgs.nixlore.dev>
-In-Reply-To: <537778@nixpkgs.nixlore.dev>
-References: <537778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-rocm: master-719-f440ad9 -> master-741-484baa4
+Date: Thu, 02 Jul 2026 12:13:42 +0000
+Message-ID: <537742.c4865549213@nixpkgs.nixlore.dev>
+In-Reply-To: <537742@nixpkgs.nixlore.dev>
+References: <537742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537778#issuecomment-4865543961
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537742#issuecomment-4865549213
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@adrlau wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: adrlau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: adrlau is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 537778`
-Commit: `7b452b5d39284b6b3d1a89abddd8592b1fc44bd3`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dorion
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
