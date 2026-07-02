@@ -1,27 +1,15 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorion: build with pnpm 10
-Date: Thu, 02 Jul 2026 12:18:44 +0000
-Message-ID: <537778.c4865590207@nixpkgs.nixlore.dev>
-In-Reply-To: <537778@nixpkgs.nixlore.dev>
-References: <537778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-rocm: master-719-f440ad9 -> master-741-484baa4
+Date: Thu, 02 Jul 2026 12:19:12 +0000
+Message-ID: <537742.merged.1782994752@nixpkgs.nixlore.dev>
+In-Reply-To: <537742@nixpkgs.nixlore.dev>
+References: <537742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537778#issuecomment-4865590207
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537778`
-Commit: `7b452b5d39284b6b3d1a89abddd8592b1fc44bd3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dorion
+Merged into master as 983446b05dcc1d7bcedc2f7ebe2a110c94b279da.
