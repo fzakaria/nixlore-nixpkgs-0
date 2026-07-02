@@ -1,40 +1,23 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tombi: 1.1.6 -> 1.1.7
-Date: Thu, 02 Jul 2026 13:31:38 +0000
-Message-ID: <537801.patch.4ad5fc1a04f1@nixpkgs.nixlore.dev>
-In-Reply-To: <537801@nixpkgs.nixlore.dev>
-References: <537801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjxl: 0.11.2 -> 0.12.0
+Date: Thu, 02 Jul 2026 13:31:44 +0000
+Message-ID: <537623.r4617919460@nixpkgs.nixlore.dev>
+In-Reply-To: <537623@nixpkgs.nixlore.dev>
+References: <537623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801/commits/4ad5fc1a04f1307c10ae2cbfe3d1032d2dfdf0b5
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537623#pullrequestreview-4617919460
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tombi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/to/tombi/package.nix b/pkgs/by-name/to/tombi/package.nix
-index 8fc30b2a8e1d..a5ff79c98f2b 100644
---- a/pkgs/by-name/to/tombi/package.nix
-+++ b/pkgs/by-name/to/tombi/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tombi";
--  version = "1.1.6";
-+  version = "1.1.7";
- 
-   __structuredAttrs = true;
- 
-@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "tombi-toml";
-     repo = "tombi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h8P93ZgrTh5xgsvIDrbJPF1C4JJiovRht2oGLtWnyio=";
-+    hash = "sha256-Pm+OMtVd0zSPiE56N5WjpF8mM5pft+jVEQJufqiTkG8=";
-   };
- 
-   # Tests relies on the presence of network
+Upstream changelog looks good and the package itself builds.
+
+I'll attempt now to run a `nixpkgs-review` and see how far I'll get (`libjxl` has a ton of dependents by now).
+
+If I don't post here in the next 2 days, feel free to merge and we let Hydra do these builds.
+
+Reviewed-by: nh2 <nh2@users.noreply.github.com>
