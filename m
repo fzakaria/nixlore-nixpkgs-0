@@ -1,34 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260625 -> 1.0.2.20260702
-Date: Thu, 02 Jul 2026 22:04:03 +0000
-Message-ID: <537956.c4870831584@nixpkgs.nixlore.dev>
-In-Reply-To: <537956@nixpkgs.nixlore.dev>
-References: <537956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluxcd: 2.8.8 -> 2.9.0
+Date: Thu, 02 Jul 2026 22:07:07 +0000
+Message-ID: <537960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537956#issuecomment-4870831584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537960
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Changes
+- fluxcd: 2.8.8 -> 2.9.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Closes: #537779
 
-Command: `nixpkgs-review pr 537956`
-Commit: `bf6a764936d4680b57d667f41a9dca80ba3b3eae`
+## Changelog
+https://github.com/fluxcd/flux2/releases/tag/v2.9.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- parsedmarc (python313Packages.parsedmarc)
-- pretalx
-- python313Packages.checkdmarc
-- python313Packages.publicsuffixlist
-- python314Packages.checkdmarc
-- python314Packages.parsedmarc
-- python314Packages.publicsuffixlist
-- trustymail
+GitHub: https://github.com/NixOS/nixpkgs/pull/537960
+base-commit: 183640d5cc76adde9fdc4a4c5f63e205f3de119c
