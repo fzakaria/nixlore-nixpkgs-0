@@ -1,50 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/39] python3Packages.django-q2: 1.9.0 -> 1.10.0
-Date: Thu, 02 Jul 2026 11:07:10 +0000
-Message-ID: <537770.patch.f17b9575111b@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/39] python3Packages.morfessor: fix build
+Date: Thu, 02 Jul 2026 11:07:11 +0000
+Message-ID: <537770.patch.e79c4b39b6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/f17b9575111bf3d214ab888b07d9992a0bc061e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/e79c4b39b6ae7b317d25dc4fde4cdc41ee44fe14
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/django-q2/django-q2/releases/tag/v1.10.0
 ---
- pkgs/development/python-modules/django-q2/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/morfessor/default.nix            | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-q2/default.nix b/pkgs/development/python-modules/django-q2/default.nix
-index e5ebe7e58eda..f114e4a24eb7 100644
---- a/pkgs/development/python-modules/django-q2/default.nix
-+++ b/pkgs/development/python-modules/django-q2/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/morfessor/default.nix b/pkgs/development/python-modules/morfessor/default.nix
+index 969e2f347a99..0fda02a714f4 100644
+--- a/pkgs/development/python-modules/morfessor/default.nix
++++ b/pkgs/development/python-modules/morfessor/default.nix
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools_80,
++  pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "django-q2";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
+   pname = "morfessor";
+   version = "2.0.6";
+-
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "django-q2";
-     repo = "django-q2";
-     tag = "v${version}";
--    hash = "sha256-xqRm9vv/lD9HLX+ekdPgIGGwr5H7QZBATPx0CCjQAmw=";
-+    hash = "sha256-VwB3pvDAGsMvcKblRnmCYHzvEBCz8E13Qov4LjWEqxc=";
+   src = fetchPypi {
+     pname = "Morfessor";
+@@ -16,7 +17,13 @@ buildPythonPackage rec {
+     sha256 = "bb3beac234341724c5f640f65803071f62373a50dba854d5a398567f9aefbab2";
    };
  
-   build-system = [
-@@ -74,6 +74,9 @@ buildPythonPackage rec {
+-  checkPhase = "python -m unittest -v morfessor/test/*";
++  build-system = [ setuptools_80 ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  enabledTestPaths = [
++    "morfessor/test/*"
++  ];
  
-   disabledTestPaths = [
-     "django_q/tests/test_commands.py"
-+    #  assert 0 == 1 where 0 = <django_q.cluster.Sentinel object at 0x7ffff3861e50>.reincarnations
-+    "django_q/tests/test_cluster.py::test_recycle"
-+    "django_q/tests/test_cluster.py::test_max_rss"
-   ];
+   pythonImportsCheck = [ "morfessor" ];
  
-   pytestFlags = [ "-vv" ];
