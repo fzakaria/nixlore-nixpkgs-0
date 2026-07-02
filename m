@@ -1,33 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GitanElyon" <GitanElyon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 2.3.0 -> 2.4.0
-Date: Thu, 02 Jul 2026 04:34:35 +0000
-Message-ID: <537662.patch.a92c44f00f61@nixpkgs.nixlore.dev>
-In-Reply-To: <537662@nixpkgs.nixlore.dev>
-References: <537662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qst: init at 0.10.0
+Date: Thu, 02 Jul 2026 04:37:13 +0000
+Message-ID: <537663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537662/commits/a92c44f00f61f21d791e2b2ef28e6bbad15532e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537663
+X-GitHub-Login: GitanElyon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/amazonwebservices.amazon-q-vscode/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Initial package addition for `qst`, a community-driven CLI quick script tool written in Rust. I have also added myself to the maintainer list. The home page can be found at https://github.com/GitanElyon/qst.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-index d1d931df338f..ca8198d6c8cf 100644
---- a/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/amazonwebservices.amazon-q-vscode/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-   mktplcRef = {
-     name = "amazon-q-vscode";
-     publisher = "AmazonWebServices";
--    version = "2.3.0";
--    hash = "sha256-2EEhGU+I61yiVvPEIJlQUgTej9Oi7jW3n5znN2Y2vP4=";
-+    version = "2.4.0";
-+    hash = "sha256-K1G5D9S29jV+KkWrCWC7f1pP+ptKezZ4n/7eAnmTCAk=";
-   };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537663
+base-commit: 3130a1cf8f7c794ea5a4760c3fa4c745d64ec269
