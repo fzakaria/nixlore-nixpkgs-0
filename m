@@ -1,44 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vips: 8.18.2 -> 8.18.3
-Date: Thu, 02 Jul 2026 08:52:31 +0000
-Message-ID: <537730.patch.8bd87e860537@nixpkgs.nixlore.dev>
-In-Reply-To: <537730@nixpkgs.nixlore.dev>
-References: <537730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfel-llm: 1.6.1 -> 1.7.0
+Date: Thu, 02 Jul 2026 08:56:15 +0000
+Message-ID: <537664.c4863963917@nixpkgs.nixlore.dev>
+In-Reply-To: <537664@nixpkgs.nixlore.dev>
+References: <537664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537730/commits/8bd87e8605375cf79dc7a00e0f1908d3eac7d8fe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537664#issuecomment-4863963917
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libvips/libvips/compare/v8.18.2...v8.18.3
+Hi 👋 — friendly ping from the package maintainer.
 
-Changelog: https://github.com/libvips/libvips/blob/refs/tags/v8.18.3/ChangeLog
-(cherry picked from commit 50ba7068921d70a164cc9f09007b86199bab5e79)
----
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR has been open since 2026-07-01 and CI is green on aarch64-darwin. It's a straightforward version bump (1.6.1 → 1.7.0) touching only `pkgs/by-name/ap/apfel-llm/package.nix`.
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index 6a2516a3e2d3..b8416afee457 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -58,7 +58,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.18.2";
-+  version = "8.18.3";
- 
-   outputs = [
-     "bin"
-@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libvips";
-     repo = "libvips";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w42igzcvnCBoGHAvyb27Z6IciSuGeHctgSsZY30TtWo=";
-+    hash = "sha256-P8qjbCcpWNgKthZrXd+GykfPoU2x6avMNoYX1I+YE+k=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+As with the previous PR (#531907), r-ryantm structurally cannot handle this package (`meta.platforms = [ "aarch64-darwin" ]` only — the bot's x86_64-linux worker refuses to evaluate it). Committer action is the only path forward.
+
+Would any Darwin committer (@Br1ght0ne or anyone with bandwidth) be willing to take a look and merge if it looks good? CI is green and the change is minimal.
+
+Thanks in advance!
