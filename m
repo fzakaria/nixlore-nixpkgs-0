@@ -1,49 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anchor: 1.0.2 -> 1.1.2
-Date: Thu, 02 Jul 2026 20:23:54 +0000
-Message-ID: <537633.c4870168036@nixpkgs.nixlore.dev>
-In-Reply-To: <537633@nixpkgs.nixlore.dev>
-References: <537633@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [Backport release-26.05] hypr*: Enable separateDebugInfo
+Date: Thu, 02 Jul 2026 20:24:44 +0000
+Message-ID: <537928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537633#issuecomment-4870168036
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537928
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #537866.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 537633`
-Commit: `34bfd87e4a613dd407bfe4af9f7faaadaedfb56b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- anchor
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-
-anchor
-<pre>
-
----- program::tests::discover_solana_programs_lists_all_members_from_nested_member stdout ----
-
-thread &#x27;program::tests::discover_solana_programs_lists_all_members_from_nested_member&#x27; (1563401) panicked at cli/src/program.rs:2815:18:
-called `Result::unwrap()` on an `Err` value: &#x27;cargo metadata&#x27; failed with: shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
-error: couldn&#x27;t get the current directory of the process
-
-Caused by:
-  No such file or directory (os error 2)
-
-failures:
-    program::tests::discover_solana_programs_finds_sibling_programs_from_nested_member
-    program::tests::discover_solana_programs_lists_all_members_from_nested_member
-
-test result: FAILED. 115 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-
-error: test failed, to rerun pass `-p anchor-cli --lib`</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/537928
+base-commit: d3474199ff806484bfccd1fdef7afc27fb8d74b5
