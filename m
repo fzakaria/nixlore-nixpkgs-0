@@ -1,41 +1,44 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "magicquark" <magicquark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grub2_efi: apply patch for gcc 16
-Date: Thu, 02 Jul 2026 04:57:56 +0000
-Message-ID: <537671.patch.5cc1bf97155c@nixpkgs.nixlore.dev>
-In-Reply-To: <537671@nixpkgs.nixlore.dev>
-References: <537671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkbin: 0-unstable-2025-06-13 -> 0-unstable-2025-12-30
+Date: Thu, 02 Jul 2026 05:01:52 +0000
+Message-ID: <537665.c4862359574@nixpkgs.nixlore.dev>
+In-Reply-To: <537665@nixpkgs.nixlore.dev>
+References: <537665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537671/commits/5cc1bf97155c9ff2cf6534473966b5755a273d9e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537665#issuecomment-4862359574
+X-GitHub-Login: magicquark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcc 16 gains stricter analysis of whether attributes are ignored,
-leading to build failures when built with -Werror. we could silence the
-error, but this was fixed in a trivial commit upstream that is obviously
-correct, so we pull it in:
-https://cgit.git.savannah.gnu.org/cgit/grub.git/commit/?id=9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff
----
- pkgs/by-name/gr/grub2/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-index 0fba3264c7c8..0c8a57992686 100644
---- a/pkgs/by-name/gr/grub2/package.nix
-+++ b/pkgs/by-name/gr/grub2/package.nix
-@@ -583,6 +583,13 @@ stdenv.mkDerivation rec {
-       url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=ac1512b872af8567b408518a7efa01607a0219ae";
-       hash = "sha256-deyp6Yatlgv86bYMt7WcWhKg8J6StDPUEy4UPHqJYIc=";
-     })
-+    # Required to build grub2_efi with GCC 16, or fails with "error: 'regparm'
-+    # attribute ignored [-Werror=attributes]"
-+    (fetchpatch {
-+      name = "gcc16_make_regparm_attribute_more_conditional.patch";
-+      url = "https://git.savannah.gnu.org/cgit/grub.git/patch/?id=9922ed133c2c754ec9f37198da2b3e3e8a4fd5ff";
-+      hash = "sha256-V2vffDxL/qQ14YN5scc3CFPBFBWvkh57dc5/hWd/6F4=";
-+    })
-   ];
- 
-   postPatch =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537665`
+Commit: [`89ff3ccfc86f6bb938ce1f7e572d4b94e6a50fb2`](https://github.com/NixOS/nixpkgs/commit/89ff3ccfc86f6bb938ce1f7e572d4b94e6a50fb2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89ff3ccfc86f6bb938ce1f7e572d4b94e6a50fb2..pull/537665/head))
+Merge: [`3623144f8f43e1d794c2a01beeb2d26da964e107`](https://github.com/NixOS/nixpkgs/commit/3623144f8f43e1d794c2a01beeb2d26da964e107)
+
+Logs: https://github.com/magicquark/nixpkgs-review-gha/actions/runs/28566304926/attempts/1
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 15 packages built:
+
+- rkbin
+- rkboot
+- ubootCM3588NAS
+- ubootNanoPCT6
+- ubootNanoPiR5S
+- ubootOrangePi3B
+- ubootOrangePi5
+- ubootOrangePi5Max
+- ubootOrangePi5Plus
+- ubootQuartz64B
+- ubootRadxaZero3W
+- ubootRock3C
+- ubootRock5ModelB
+- ubootRock5ModelC
+- ubootTuringRK1
