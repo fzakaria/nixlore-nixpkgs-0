@@ -1,27 +1,18 @@
-From: "mulatta" <mulatta@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja-desktop: pnpm_10_29_2 -> pnpm_10
-Date: Thu, 02 Jul 2026 09:30:04 +0000
-Message-ID: <537731.c4864247811@nixpkgs.nixlore.dev>
-In-Reply-To: <537731@nixpkgs.nixlore.dev>
-References: <537731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdash, tamatool: fixup build after splitting SDL2_ttf.dev
+Date: Thu, 02 Jul 2026 09:32:07 +0000
+Message-ID: <537744.c4864263289@nixpkgs.nixlore.dev>
+In-Reply-To: <537744@nixpkgs.nixlore.dev>
+References: <537744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537731#issuecomment-4864247811
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537744#issuecomment-4864263289
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thank you for spotting this, i am too used to pkg-config, meson and cmake just doing the right thing.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537731`
-Commit: `b23799bfb6f33898c4a107d58318c89b84b4c5ee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vikunja-desktop
+https://github.com/NixOS/nixpkgs/blob/b5a7bf2648f5d614c0aabaaa84062691c8846633/pkgs/by-name/sd/sdlpop/package.nix#L43
+sdlpop looks like it'd break too, didn't check though.
