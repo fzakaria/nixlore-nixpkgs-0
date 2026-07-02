@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unityhub: 3.18.3 -> 3.19.1
-Date: Thu, 02 Jul 2026 02:29:49 +0000
-Message-ID: <537309.c4861653460@nixpkgs.nixlore.dev>
-In-Reply-To: <537309@nixpkgs.nixlore.dev>
-References: <537309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb: 2.28.0 -> 2.28.2
+Date: Thu, 02 Jul 2026 02:31:46 +0000
+Message-ID: <537518.c4861661899@nixpkgs.nixlore.dev>
+In-Reply-To: <537518@nixpkgs.nixlore.dev>
+References: <537518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537309#issuecomment-4861653460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537518#issuecomment-4861661899
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: huantianad is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: huantianad is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 537518`
+Commit: `f4f3cc613ff7a9d0e551f39784591dc39591df3d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
