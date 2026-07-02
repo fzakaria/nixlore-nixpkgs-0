@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drupal: 11.3.13 -> 11.4.0
-Date: Thu, 02 Jul 2026 10:37:54 +0000
-Message-ID: <537764.patch.5048e7a4cf5e@nixpkgs.nixlore.dev>
-In-Reply-To: <537764@nixpkgs.nixlore.dev>
-References: <537764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.3.3 -> 1.3.4
+Date: Thu, 02 Jul 2026 10:42:14 +0000
+Message-ID: <537763.c4864828525@nixpkgs.nixlore.dev>
+In-Reply-To: <537763@nixpkgs.nixlore.dev>
+References: <537763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537764/commits/5048e7a4cf5ea5b0b3a85608b9c916515cfe7dc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537763#issuecomment-4864828525
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drupal/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#537763](https://github.com/NixOS/nixpkgs/pull/537763)
 
-diff --git a/pkgs/by-name/dr/drupal/package.nix b/pkgs/by-name/dr/drupal/package.nix
-index fdc8cc848793..b95a0c00b191 100644
---- a/pkgs/by-name/dr/drupal/package.nix
-+++ b/pkgs/by-name/dr/drupal/package.nix
-@@ -8,18 +8,18 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "drupal";
--  version = "11.3.13";
-+  version = "11.4.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.drupalcode.org";
-     owner = "project";
-     repo = "drupal";
-     tag = finalAttrs.version;
--    hash = "sha256-t60EbgN3r9KmSyZcvLtUy+H4eRizqFyI3bLFHH1/ciY=";
-+    hash = "sha256-om+WoR+uIGhHjttWpavBx3PJ4HUft4Hjtrr4F3csBsI=";
-   };
- 
-   composerNoPlugins = false;
--  vendorHash = "sha256-DaKWrdFNHppZm4a8wexfwapSPDhlNL45ftVQ+YSY18s=";
-+  vendorHash = "sha256-9MQ6C0gslubUlDeUSI5Tv4jO9SbxPzciOjry0KB7plI=";
- 
-   passthru = {
-     tests = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537763`
+Commit: [`dc6126f0ddde7857faf79ea9b716905ff8d84e09`](https://github.com/NixOS/nixpkgs/commit/dc6126f0ddde7857faf79ea9b716905ff8d84e09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc6126f0ddde7857faf79ea9b716905ff8d84e09..pull/537763/head))
+Merge: [`ef992ccc2ad1abfe21deb92fa4771ee441ad21d9`](https://github.com/NixOS/nixpkgs/commit/ef992ccc2ad1abfe21deb92fa4771ee441ad21d9)
+
+Logs: https://github.com/M0streng0/nixpkgs-review-gha/actions/runs/28584039285/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ostui
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- ostui
