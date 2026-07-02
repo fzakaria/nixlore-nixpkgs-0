@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.lambdabot: remove ncfavier as maintainer
-Date: Thu, 02 Jul 2026 20:03:23 +0000
-Message-ID: <537887.merged.1783022603@nixpkgs.nixlore.dev>
-In-Reply-To: <537887@nixpkgs.nixlore.dev>
-References: <537887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.github.codespaces: 1.18.13 -> 1.18.14
+Date: Thu, 02 Jul 2026 20:05:03 +0000
+Message-ID: <537883.merged.1783022703@nixpkgs.nixlore.dev>
+In-Reply-To: <537883@nixpkgs.nixlore.dev>
+References: <537883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537887
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537883
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as f61423d87c9bc0e3dc4cd67085f822da3da31af1.
+Merged into master as 2fec4c2081f906fb9f162f1fee374d017f58962e.
