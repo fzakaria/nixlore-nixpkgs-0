@@ -1,17 +1,28 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plumed: 2.10.0 -> 2.10.1
-Date: Thu, 02 Jul 2026 07:30:38 +0000
-Message-ID: <537553.r4615367543@nixpkgs.nixlore.dev>
-In-Reply-To: <537553@nixpkgs.nixlore.dev>
-References: <537553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.17.9 -> 1.17.12
+Date: Thu, 02 Jul 2026 07:36:14 +0000
+Message-ID: <537299.c4863326695@nixpkgs.nixlore.dev>
+In-Reply-To: <537299@nixpkgs.nixlore.dev>
+References: <537299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537553#pullrequestreview-4615367543
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537299#issuecomment-4863326695
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537299`
+Commit: `5c1ae64122ad43f24ce1b1a8139e2f459dc791dd`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
