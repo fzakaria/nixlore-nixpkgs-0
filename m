@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfr: 0.9.19 -> 0.9.20
-Date: Thu, 02 Jul 2026 02:33:08 +0000
-Message-ID: <537638.patch.719ab50c7973@nixpkgs.nixlore.dev>
-In-Reply-To: <537638@nixpkgs.nixlore.dev>
-References: <537638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20260601 -> 20260629
+Date: Thu, 02 Jul 2026 02:34:49 +0000
+Message-ID: <537636.c4861674749@nixpkgs.nixlore.dev>
+In-Reply-To: <537636@nixpkgs.nixlore.dev>
+References: <537636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537638/commits/719ab50c797391a7f3ff01a3affabe7ab2c0e92b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537636#issuecomment-4861674749
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xf/xfr/package.nix b/pkgs/by-name/xf/xfr/package.nix
-index f97c448f967c..015a5e167fcc 100644
---- a/pkgs/by-name/xf/xfr/package.nix
-+++ b/pkgs/by-name/xf/xfr/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "xfr";
--  version = "0.9.19";
-+  version = "0.9.20";
- 
-   src = fetchFromGitHub {
-     owner = "lance0";
-     repo = "xfr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O6jfK3oHzimmOsUPX7eeZmm1dPNIl98RxLrg+yiEJlo=";
-+    hash = "sha256-qEagafvSktcZzg5hTAhVwamnJ/xxjs2fwIcWgmrt0Oo=";
-   };
- 
--  cargoHash = "sha256-c6TYOGJN7HAzi+vibK30foBtDQN3EnBFt4YrvAnApoY=";
-+  cargoHash = "sha256-3OjzNSbK+bDaJ1HaO5S8t6SRSjmm2I5LQFmmXz8n2s0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537636`
+Commit: [`c3304ace55c36b467efc8b46d102bc91a1357c46`](https://github.com/NixOS/nixpkgs/commit/c3304ace55c36b467efc8b46d102bc91a1357c46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3304ace55c36b467efc8b46d102bc91a1357c46..pull/537636/head))
+Merge: [`664ede4abf3cd5c3ca9c8d1670e556cbe81b7211`](https://github.com/NixOS/nixpkgs/commit/664ede4abf3cd5c3ca9c8d1670e556cbe81b7211)
+
+Triggered by @atlarator (233668878)
+Logs: https://github.com/atlarator/nixpkgs-review-gha/actions/runs/28561238716/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- copybara
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- copybara
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- copybara
