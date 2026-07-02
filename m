@@ -1,19 +1,24 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] vips: 8.18.2 -> 8.18.3
-Date: Thu, 02 Jul 2026 09:04:23 +0000
-Message-ID: <537730.r4616016039@nixpkgs.nixlore.dev>
-In-Reply-To: <537730@nixpkgs.nixlore.dev>
-References: <537730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja-desktop: pnpm_10_29_2 -> pnpm_10
+Date: Thu, 02 Jul 2026 09:05:00 +0000
+Message-ID: <537731.rc3511789859@nixpkgs.nixlore.dev>
+In-Reply-To: <537731.patch.7bde67053f77@nixpkgs.nixlore.dev>
+References: <537731@nixpkgs.nixlore.dev> <537731.patch.7bde67053f77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537730#pullrequestreview-4616016039
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537731#discussion_r3511789859
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+> @@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        src
+>        sourceRoot
+>        ;
+> -    pnpm = pnpm_10_29_2;
+> +    pnpm = pnpm_10;
+>      fetcherVersion = 3;
 
-Tested on x86_64-linux
-
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+Can you update `fetcherVersion` to 4?
