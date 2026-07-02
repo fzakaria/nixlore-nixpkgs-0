@@ -1,102 +1,51 @@
-From: "Ole Strohm" <ole@strohm.com>
+From: "bokicoder" <bokicoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tracey: init at 1.4.0
-Date: Thu, 02 Jul 2026 18:15:18 +0000
-Message-ID: <537897.patch.9f6bde58823b@nixpkgs.nixlore.dev>
-In-Reply-To: <537897@nixpkgs.nixlore.dev>
-References: <537897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Reapply "nixos/pipewire: minor refactor"
+Date: Thu, 02 Jul 2026 18:22:51 +0000
+Message-ID: <537898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537897/commits/9f6bde58823b20642d38311e226761ccb034622e
-X-GitHub-Login: OleStrohm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537898
+X-GitHub-Login: bokicoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tracey/package.nix | 77 ++++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/tr/tracey/package.nix
+Reapplies #537519, reverted in #537857.
 
-diff --git a/pkgs/by-name/tr/tracey/package.nix b/pkgs/by-name/tr/tracey/package.nix
-new file mode 100644
-index 000000000000..7bf77da6eeb4
---- /dev/null
-+++ b/pkgs/by-name/tr/tracey/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  gitUpdater,
-+  git,
-+  lib,
-+  nodejs,
-+  pnpmConfigHook,
-+  pnpm,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "tracey";
-+  version = "1.4.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bearcove";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-S0uAAZpJrYp24ROMjGn3gcMjzzsBjOeICRO0qXXnmxg=";
-+  };
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-+  cargoHash = "sha256-AUDBWCWXBdCUK3535RlFWsbUVH0Uws6DxqWzcfyZrJI=";
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit pname src;
-+    sourceRoot = "${src.name}/crates/tracey/src/bridge/http/dashboard";
-+    fetcherVersion = 3;
-+    hash = "sha256-VppxlvJGqM+bJHAg/YwDq7/ZrfJt9fp1F9SZPEul0Vg=";
-+  };
-+  pnpmRoot = "crates/tracey/src/bridge/http/dashboard";
-+
-+  prePnpmInstall = ''
-+    # Approve build scripts of dependencies that require it
-+    pnpm config set --location=project --json allowBuilds '{ "esbuild": true, "@parcel/watcher": true }'
-+  '';
-+
-+  #preBuild = ''
-+  #  set -e
-+  #  pushd crates/tracey/src/bridge/http/dashboard
-+  #  ls -la
-+  #  pnpm approve-builds --all
-+  #  popd
-+  #'';
-+
-+  nativeBuildInputs = [
-+    nodejs
-+    pnpmConfigHook
-+    pnpm
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+  ];
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  meta = {
-+    description = "CLI, Web, LSP, and MCP toolkit to measure spec coverage in Rust codebases";
-+    homepage = "https://tracey.bearcove.eu/";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "tracey";
-+    maintainers = with lib.maintainers; [
-+      olestrohm
-+    ];
-+  };
-+}
+Fixed breakage.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537898
+base-commit: 27fbd73b93fd2cc5800b483d7a3951d92ea8919f
