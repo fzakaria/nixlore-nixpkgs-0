@@ -1,51 +1,44 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "Sam Estep" <sam@samestep.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-index-unwrapped: 0.1.10 -> 0.1.11
-Date: Thu, 02 Jul 2026 20:01:54 +0000
-Message-ID: <537920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-index-unwrapped: 0.1.10 -> 0.1.11
+Date: Thu, 02 Jul 2026 20:01:55 +0000
+Message-ID: <537920.patch.7647f73df896@nixpkgs.nixlore.dev>
+In-Reply-To: <537920@nixpkgs.nixlore.dev>
+References: <537920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537920/commits/7647f73df896909f212f8d12ed1b98cc0deba01e
 X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nix-community/nix-index/releases/tag/v0.1.11
-
-- https://github.com/nix-community/nix-index/pull/320
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537920
-base-commit: f136374c679c54171a3ace589d15e9e79a8bd086
+ pkgs/by-name/ni/nix-index-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nix-index-unwrapped/package.nix b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+index 060f79e0ff17..e7e791d817e0 100644
+--- a/pkgs/by-name/ni/nix-index-unwrapped/package.nix
++++ b/pkgs/by-name/ni/nix-index-unwrapped/package.nix
+@@ -11,7 +11,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nix-index";
+-  version = "0.1.10";
++  version = "0.1.11";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "nix-community";
+     repo = "nix-index";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IBVI/4hwq84/vZx7Kr/Ci/P/CzPTsn1/oiCIF2vPHXg=";
++    hash = "sha256-yl/acohrgP0C5w4eozNcWcpCGhmMMjFbzgHsKwXKw00=";
+   };
+ 
+-  cargoHash = "sha256-9xzC5PE2nyEtbhWGagCX2yZ0/tfo2v3fatnNU+GdVH8=";
++  cargoHash = "sha256-EJbNptLskphe+xfI8oQ0DVUx6y4dO52eeuPiG6FSQbI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
