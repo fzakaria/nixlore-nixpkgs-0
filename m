@@ -1,63 +1,24 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.should-dsl: migrate to pyproject
-Date: Thu, 02 Jul 2026 07:28:57 +0000
-Message-ID: <537707.c4863263232@nixpkgs.nixlore.dev>
-In-Reply-To: <537707@nixpkgs.nixlore.dev>
-References: <537707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mesa: 26.1.3 -> 26.1.4
+Date: Thu, 02 Jul 2026 07:29:49 +0000
+Message-ID: <537711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537707#issuecomment-4863263232
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537711
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #537704.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 537707`
-Commit: [`da2a4097c979c5458bf85ad3933ef7ca4b585aaa`](https://github.com/NixOS/nixpkgs/commit/da2a4097c979c5458bf85ad3933ef7ca4b585aaa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da2a4097c979c5458bf85ad3933ef7ca4b585aaa..pull/537707/head))
-Merge: [`e313a4e32d95220abb296aa6195e18d25cf8d594`](https://github.com/NixOS/nixpkgs/commit/e313a4e32d95220abb296aa6195e18d25cf8d594)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/28572649554
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.should-dsl
-- python313Packages.should-dsl.dist
-- python314Packages.should-dsl
-- python314Packages.should-dsl.dist
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.should-dsl
-- python313Packages.should-dsl.dist
-- python314Packages.should-dsl
-- python314Packages.should-dsl.dist
-
----
-### `x86_64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.should-dsl
-- python313Packages.should-dsl.dist
-- python314Packages.should-dsl
-- python314Packages.should-dsl.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.should-dsl
-- python313Packages.should-dsl.dist
-- python314Packages.should-dsl
-- python314Packages.should-dsl.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/537711
+base-commit: 307b8052d0826c3bcfa694ac0e149fdf410ca258
