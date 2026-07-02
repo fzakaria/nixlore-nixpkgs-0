@@ -1,81 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webcord: 4.13.0 -> 4.13.2
-Date: Thu, 02 Jul 2026 14:18:13 +0000
-Message-ID: <537821.patch.9e233e17ef9f@nixpkgs.nixlore.dev>
-In-Reply-To: <537821@nixpkgs.nixlore.dev>
-References: <537821@nixpkgs.nixlore.dev>
+Subject: Re: Plan for merging coqPackages and rocqPackages.
+Date: Thu, 02 Jul 2026 14:19:58 +0000
+Message-ID: <537813.c4866761580@nixpkgs.nixlore.dev>
+In-Reply-To: <537813@nixpkgs.nixlore.dev>
+References: <537813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537821/commits/9e233e17ef9fc62ed1de15ed3efd0dd37830548b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537813#issuecomment-4866761580
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/webcord-vencord/package.nix |  4 ++--
- pkgs/by-name/we/webcord/package.nix         | 10 +++++-----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+i strongly agree with this. also i feel like there's the need of cleaning up meta-fetch logic that's used by both coq scope and rocq scope (though this will cause pretty big change in coq-nix-toolbox
 
-diff --git a/pkgs/by-name/we/webcord-vencord/package.nix b/pkgs/by-name/we/webcord-vencord/package.nix
-index 24f36c08118b..3b4437fee96d 100644
---- a/pkgs/by-name/we/webcord-vencord/package.nix
-+++ b/pkgs/by-name/we/webcord-vencord/package.nix
-@@ -1,6 +1,6 @@
- {
-   # allow overriding electron
--  electron_41,
-+  electron_42,
-   webcord,
-   replaceVars,
-   lib,
-@@ -8,7 +8,7 @@
- }:
- 
- # nixpkgs-update: no auto update
--(webcord.override { inherit electron_41; }).overrideAttrs (old: {
-+(webcord.override { inherit electron_42; }).overrideAttrs (old: {
-   pname = "webcord-vencord";
- 
-   patches = (old.patches or [ ]) ++ [
-diff --git a/pkgs/by-name/we/webcord/package.nix b/pkgs/by-name/we/webcord/package.nix
-index 6b59db23ff8b..0b25cc21e296 100644
---- a/pkgs/by-name/we/webcord/package.nix
-+++ b/pkgs/by-name/we/webcord/package.nix
-@@ -5,23 +5,23 @@
-   copyDesktopItems,
-   python3,
-   xdg-utils,
--  electron_41,
-+  electron_42,
-   makeDesktopItem,
-   nodejs_22,
- }:
- 
- buildNpmPackage.override { nodejs = nodejs_22; } rec {
-   pname = "webcord";
--  version = "4.13.0";
-+  version = "4.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "SpacingBat3";
-     repo = "WebCord";
-     tag = "v${version}";
--    hash = "sha256-XUhaGZkHTLZlOuzh7aN9tIk7uBayiEID4MbmADhwvLs=";
-+    hash = "sha256-td04ayA1AVDy6WCPQH3Y8zmZ6VfObqzFvm+cD8WZum4=";
-   };
- 
--  npmDepsHash = "sha256-KJMHQlCW/2AYG2Z0oshyMEvFiKsZgG4NKmsHMYrnyUE=";
-+  npmDepsHash = "sha256-LLxDJOLLBnjHRHTH/q1o3szu+armmwx9ZIKYKHUO+Z0=";
- 
-   makeCacheWritable = true;
- 
-@@ -56,7 +56,7 @@ buildNpmPackage.override { nodejs = nodejs_22; } rec {
-       install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
- 
-       # Add xdg-utils to path via suffix, per PR #181171
--      makeWrapper '${lib.getExe electron_41}' $out/bin/webcord \
-+      makeWrapper '${lib.getExe electron_42}' $out/bin/webcord \
-         --suffix PATH : "${binPath}" \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-         --add-flags $out/lib/node_modules/webcord/
+Maybe in the newly merged scope, we can try and experiment by-name discoveries of packages
+
+ref https://github.com/NixOS/nixpkgs/issues/436776
