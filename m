@@ -1,49 +1,53 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "leiserfg" <leiserfg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-test: 1.4.1 -> 1.4.1-unstable-2026-7-2
-Date: Thu, 02 Jul 2026 09:40:35 +0000
-Message-ID: <537751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-test: 1.4.1 -> 1.4.1-unstable-2026-7-2
+Date: Thu, 02 Jul 2026 09:40:36 +0000
+Message-ID: <537751.patch.3fe652d3dae2@nixpkgs.nixlore.dev>
+In-Reply-To: <537751@nixpkgs.nixlore.dev>
+References: <537751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537751/commits/3fe652d3dae2dbe512ac18da619eb6467a165ddd
 X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes nvim-test dependent on the new tree-sitter instead of the legacy one.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Make nvim-test dependent on the new tree-sitter instead of the legacy one.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537751
-base-commit: 31ad102d454795b25d94fdb311f95029d02333c3
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 9b08c6a7f926..954963bff0d2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -13663,12 +13663,12 @@ final: prev: {
+ 
+   nvim-test = buildVimPlugin {
+     pname = "nvim-test";
+-    version = "1.4.1";
++    version = "1.4.1-unstable-2026-7-2";
+     src = fetchFromGitHub {
+       owner = "klen";
+       repo = "nvim-test";
+-      tag = "1.4.1";
+-      hash = "sha256-mMi07UbMWmC75DFfW1b+sR2uRPxizibFwS2qcN9rpLI=";
++      rev = "feb834cbc806029239479f501e8492c01a2bea65";
++      hash = "sha256-DTns8LG3PFFKYG6Ayt90Brf2lbZjNfDLLKUDxsqMisk=";
+     };
+     meta.homepage = "https://github.com/klen/nvim-test/";
+     meta.license = getLicenseFromSpdxId "MIT";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 908c0606ca88..67817980efd2 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3446,7 +3446,7 @@ assertNoAdditions {
+     # Optional toggleterm integration
+     checkInputs = [ self.toggleterm-nvim ];
+     dependencies = with self; [
+-      nvim-treesitter-legacy
++      nvim-treesitter
+       nvim-treesitter-parsers.c_sharp
+       nvim-treesitter-parsers.go
+       nvim-treesitter-parsers.haskell
