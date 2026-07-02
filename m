@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-netapp: 0.10.0 -> 0.10.1
-Date: Thu, 02 Jul 2026 15:30:47 +0000
-Message-ID: <537390.r4618984746@nixpkgs.nixlore.dev>
-In-Reply-To: <537390@nixpkgs.nixlore.dev>
-References: <537390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mshr-h.veriloghdl: 1.27.1 -> 1.27.4
+Date: Thu, 02 Jul 2026 15:31:36 +0000
+Message-ID: <537313.merged.1783006296@nixpkgs.nixlore.dev>
+In-Reply-To: <537313@nixpkgs.nixlore.dev>
+References: <537313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537390#pullrequestreview-4618984746
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537313
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as 0509394e79c212b98e6369e12b35fa1bdc3fd48a.
