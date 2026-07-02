@@ -1,52 +1,24 @@
-From: "mulatta" <67085791+mulatta@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vikunja-desktop: use non-vulnerable pnpm
-Date: Thu, 02 Jul 2026 08:06:03 +0000
-Message-ID: <537716.patch.f7ad273fd837@nixpkgs.nixlore.dev>
-In-Reply-To: <537716@nixpkgs.nixlore.dev>
-References: <537716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.19 -> 0.9.20
+Date: Thu, 02 Jul 2026 08:06:39 +0000
+Message-ID: <537717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537716/commits/f7ad273fd837fa43dce5b10b6f2bf3c12a0a560f
-X-GitHub-Login: mulatta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537717
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pnpm_10_29_2 is marked insecure on release-26.05, so nixpkgs-review cannot evaluate vikunja-desktop with default nixpkgs config.
+Bot-based backport to `release-26.05`, triggered by a label in #537638.
 
-Use the current pnpm_10 package instead. The existing pnpmDeps hash remains valid and both Linux and Darwin builds work with pnpm 10.34.0.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/vi/vikunja-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
-index 001c2c7c99f6..00da1678c2f0 100644
---- a/pkgs/by-name/vi/vikunja-desktop/package.nix
-+++ b/pkgs/by-name/vi/vikunja-desktop/package.nix
-@@ -4,7 +4,7 @@
-   makeWrapper,
-   makeDesktopItem,
-   darwin,
--  pnpm_10_29_2,
-+  pnpm_10,
-   pnpmConfigHook,
-   nodejs,
-   electron,
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    pnpm = pnpm_10_29_2;
-+    pnpm = pnpm_10;
-     fetcherVersion = 3;
-     hash = "sha256-phvNUUYh858CDt0O8GCWkgO402C0wiYtzEorOIV789M=";
-   };
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeWrapper
-     nodejs
--    pnpm_10_29_2
-+    pnpm_10
-     pnpmConfigHook
-     vikunja.passthru.frontend
-   ]
+GitHub: https://github.com/NixOS/nixpkgs/pull/537717
+base-commit: 8172c2b12789f3334228a0d81ff3abf4abddf227
