@@ -1,51 +1,33 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lerobot: disable flaky test
-Date: Thu, 02 Jul 2026 14:20:00 +0000
-Message-ID: <537822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lerobot: disable flaky test
+Date: Thu, 02 Jul 2026 14:20:01 +0000
+Message-ID: <537822.patch.f3b0558fca5b@nixpkgs.nixlore.dev>
+In-Reply-To: <537822@nixpkgs.nixlore.dev>
+References: <537822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537822/commits/f3b0558fca5b70e2d1931c1b60ae456ba8d9df04
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 discovered in https://github.com/NixOS/nixpkgs/pull/528833#issuecomment-4865692485
-
-full log: https://gist.github.com/pbsbot/ec0c610cc2d36b8803182649d61c6d63
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537822
-base-commit: da9a8e9ae6b6b4b045c6ce09503f8c44032d894e
+ pkgs/development/python-modules/lerobot/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/lerobot/default.nix b/pkgs/development/python-modules/lerobot/default.nix
+index ad6b56e46715..f0fab063e976 100644
+--- a/pkgs/development/python-modules/lerobot/default.nix
++++ b/pkgs/development/python-modules/lerobot/default.nix
+@@ -181,6 +181,9 @@ buildPythonPackage (finalAttrs: {
+ 
+     # Flakes under load with AssertionError: assert 'second' == 'last'
+     "test_get_last_item_multiple_items_with_torch_queue"
++
++    # Flaky, assert 88 == 90 (Encoder queue full)
++    "test_video_duration_matches_frame_count"
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # RuntimeError: Failed to initialize cpuinfo!
