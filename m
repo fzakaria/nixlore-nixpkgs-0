@@ -1,53 +1,52 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] qt5.qtbase: fix build on darwin
-Date: Thu, 02 Jul 2026 07:32:02 +0000
-Message-ID: <537712.patch.17cafcb3652f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pinentry-mac: fix build
+Date: Thu, 02 Jul 2026 07:32:03 +0000
+Message-ID: <537712.patch.3aa4bf236f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <537712@nixpkgs.nixlore.dev>
 References: <537712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537712/commits/17cafcb3652f5a7a36fe5a5c7fb46991cc7af851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537712/commits/3aa4bf236f9cc482420331fdbe805465e37fc564
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/security/pinentry/mac.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index c1e05d0a8b62..480bd31a6bc1 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -20,6 +20,8 @@
-   which,
-   # darwin support
-   xcbuild,
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index 6b354ef48d23..fd9dee1723a7 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -10,6 +10,8 @@
+   common-updater-scripts,
+   writers,
+   re-plistbuddy,
 +  # TODO: Clean up on `staging`
 +  llvmPackages,
+ }:
  
-   dbus,
-   fontconfig,
-@@ -192,6 +194,8 @@ stdenv.mkDerivation (
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         xcbuild
-+        # TODO: Clean up on `staging`
-+        llvmPackages.lld
-       ];
+ stdenv.mkDerivation rec {
+@@ -47,6 +49,8 @@ stdenv.mkDerivation rec {
+     makeBinaryWrapper
+     texinfo
+     re-plistbuddy
++    # TODO: Clean up on `staging`
++    llvmPackages.lld
+   ];
  
-     }
-@@ -373,6 +377,12 @@ stdenv.mkDerivation (
-         # if dependency paths contain the string "pq", which can occur in the hash.
-         # To prevent these failures, we need to override PostgreSQL detection.
-         PSQL_LIBS = "-L${libpq}/lib -lpq";
-+      }
-+      // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-+        # Fix for ld64 hardening issue
-+        #
-+        # TODO: Clean up on `staging`
-+        NIX_CFLAGS_LINK = "-fuse-ld=lld";
-       };
+   configureFlags = [
+@@ -56,6 +60,11 @@ stdenv.mkDerivation rec {
+     "--with-libassuan-prefix=${libassuan.dev}"
+   ];
  
-       prefixKey = "-prefix ";
++  # Fix for ld64 hardening issue
++  #
++  # TODO: Clean up on `staging`
++  env.NIX_CFLAGS_LINK = "-fuse-ld=lld";
++
+   installPhase = ''
+     mkdir -p $out/Applications $out/bin
+     mv macosx/pinentry-mac.app $out/Applications
