@@ -1,19 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-iam: 3.21.0 -> 3.24.0
-Date: Thu, 02 Jul 2026 16:55:06 +0000
-Message-ID: <537566.r4619611985@nixpkgs.nixlore.dev>
-In-Reply-To: <537566@nixpkgs.nixlore.dev>
-References: <537566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-metrics-datasource: 0.25.0 -> 0.25.1
+Date: Thu, 02 Jul 2026 16:56:01 +0000
+Message-ID: <537694.merged.1783011361@nixpkgs.nixlore.dev>
+In-Reply-To: <537694@nixpkgs.nixlore.dev>
+References: <537694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537566#pullrequestreview-4619611985
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537694
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Appreciate the help.
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Merged into master as b8fdb1ad739c5847e70af9cd9ea6d9ebe4c36c3e.
