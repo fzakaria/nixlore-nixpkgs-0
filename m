@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.protego: 0.6.0 -> 0.6.1
-Date: Thu, 02 Jul 2026 17:35:51 +0000
-Message-ID: <537885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.protego: 0.6.0 -> 0.6.1
+Date: Thu, 02 Jul 2026 17:35:52 +0000
+Message-ID: <537885.patch.2e47eefe2254@nixpkgs.nixlore.dev>
+In-Reply-To: <537885@nixpkgs.nixlore.dev>
+References: <537885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537885/commits/2e47eefe2254bf43a5475524391f91d71c3fd575
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531584.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 80b6ddbccc7e840fadd330489c179f5613a68177)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537885
-base-commit: 80ff6bcd39f03554e3aa2d788a6ef91209173e9f
+ pkgs/development/python-modules/protego/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/protego/default.nix b/pkgs/development/python-modules/protego/default.nix
+index a732efb982ac..4da1b264cb29 100644
+--- a/pkgs/development/python-modules/protego/default.nix
++++ b/pkgs/development/python-modules/protego/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "protego";
+-  version = "0.6.0";
++  version = "0.6.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "scrapy";
+     repo = "protego";
+     tag = finalAttrs.version;
+-    hash = "sha256-qyOY35gNFojewFMFVT58k1s5uM4j9IZzEURnPh+3htE=";
++    hash = "sha256-Me+bSJnHHJH0ryPoSS7EN2Px5FNElCWQzvKrmWll4mQ=";
+   };
+ 
+   build-system = [ hatchling ];
