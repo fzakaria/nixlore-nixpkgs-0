@@ -1,19 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: add smoke passthru test
-Date: Thu, 02 Jul 2026 14:49:31 +0000
-Message-ID: <534190.r4618658515@nixpkgs.nixlore.dev>
-In-Reply-To: <534190@nixpkgs.nixlore.dev>
-References: <534190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zeep: 4.3.2 -> 4.3.3
+Date: Thu, 02 Jul 2026 18:30:41 +0000
+Message-ID: <534257.c4869319120@nixpkgs.nixlore.dev>
+In-Reply-To: <534257@nixpkgs.nixlore.dev>
+References: <534257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534190#pullrequestreview-4618658515
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534257#issuecomment-4869319120
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm, I'll leave it up to you @booxter re: `runCommandLocal`
-
-Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.frigate.x86_64-linux
