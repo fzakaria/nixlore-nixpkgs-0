@@ -1,29 +1,31 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Wed, 01 Jul 2026 21:57:55 +0000
-Message-ID: <524127.rc3509262489@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3488169843@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3488169843@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 07:31:15 +0000
+Message-ID: <524127.rc3511240265@nixpkgs.nixlore.dev>
+In-Reply-To: <524127.rc3488156721@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev> <524127.rc3488156721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3509262489
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3511240265
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-> @@ -130,29 +240,83 @@ in
+> @@ -53,6 +109,60 @@ in
 > [...]
-> +            populatedClasses = lib.pipe cfg.ensureClasses [
-> +              (lib.mapAttrsToList populateClass)
-> +              concatNL
-> +            ];
-> +            enables = lib.pipe cfg.ensureClasses [
-> +              (attrMap enableClass)
-> +              concatNL
-> +            ];
+> +                A list of printers included in this class.
+> +
+> +                ::: {.warning}
+> +                Print jobs to this class will quietly fail if there are no
+> +                printers in this class. CUPS reports them as pending
+> +                :::
+> +              '';
+> +            };
 
-If we are doing this *per printer*, would that mean that empty classes would not be created? 
+Requiring that the printers are declaratively configured would probably be a good starting point. It would allow the example to be something like `literalExpression "[config.hardware.printers.ensurePrinter.foo.name, config.hardware.printers.ensurePrinter.bar.name]"`, which would fail at build time if either of those printers don't exist, rather than silently at runtime.
 
-There's an argument that they should not be created because they are useless, but on the other hand, they are listed in the configuration.
+(Another option be for the list to refer directly to the printers, not their names, as in `[config.hardware.printers.ensurePrinter.foo, config.hardware.printers.ensurePrinter.bar]`. That way, if this code ever needs to get some information from those printers, we can do `printer.property` rather than having to look it up first with `config.hardware.printers.ensurePrinter.${printer}.property`. (There's even the problem that the printer name property is not linked to the `ensurePrinter` attribute name, so this lookup will only work if the name is the same as the attribute name.) But since we don't need to do any such lookup in the current code, we can leave it as a set of strings. YAGNI.)
+
+If people want it, we could later add a free-form list of strings to refer to manually configured printers, or printers where the attribute name and the printer name are not the same.
