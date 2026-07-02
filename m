@@ -1,54 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: fix vsce-sign integrity check
-Date: Thu, 02 Jul 2026 09:16:08 +0000
-Message-ID: <537736.patch.d1d7a14e5808@nixpkgs.nixlore.dev>
-In-Reply-To: <537736@nixpkgs.nixlore.dev>
-References: <537736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.16.6 -> 2.16.7
+Date: Thu, 02 Jul 2026 09:16:12 +0000
+Message-ID: <537651.c4864130626@nixpkgs.nixlore.dev>
+In-Reply-To: <537651@nixpkgs.nixlore.dev>
+References: <537651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537736/commits/d1d7a14e58080de93080642a86a8fa2f8f9e831d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537651#issuecomment-4864130626
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extension updates fail with signature verification errors since
-1.125, because auto-patchelf messes up the vsce-sign binary somehow.
+@faukah wants to merge this PR.
 
-Instead, just copy the original back into place after all the fixups,
-and do the smallest amount of patchelfing possible.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: faukah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: faukah is a maintainer of all touched packages on the master branch.
 
-(also it's dotnet, not node)
----
- pkgs/applications/editors/vscode/generic.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 752ff76bf682..652b2fab1896 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -308,11 +308,6 @@ stdenv.mkDerivation (
-     dontConfigure = true;
-     noDumpEnvVars = true;
- 
--    stripExclude = lib.optional hasVsceSign [
--      # vsce-sign is a single executable application built with Node.js, and it becomes non-functional if stripped
--      "lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign"
--    ];
--
-     installPhase = ''
-       runHook preInstall
-     ''
-@@ -474,9 +469,11 @@ stdenv.mkDerivation (
-           --add-needed ${libglvnd}/lib/libEGL.so.1 \
-           $out/lib/${libraryName}/${executableName}
-       ''
-+      # restore original vsce-sign, which has integrity checks
-       + (lib.optionalString hasVsceSign ''
-+        cp -r ./resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign "$out/lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign"
-         patchelf \
--          --add-needed ${lib.getLib openssl}/lib/libssl.so \
-+          --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
-           $out/lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign
-       '')
-     );
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
