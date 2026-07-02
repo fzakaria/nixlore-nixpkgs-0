@@ -1,35 +1,51 @@
-From: "L1NC5" <L1NC5@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmage: 1.4.58 -> 1.4.60
-Date: Thu, 02 Jul 2026 20:45:28 +0000
-Message-ID: <537931.c4870318781@nixpkgs.nixlore.dev>
-In-Reply-To: <537931@nixpkgs.nixlore.dev>
-References: <537931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nagios: 4.5.11 -> 4.5.13
+Date: Thu, 02 Jul 2026 20:45:51 +0000
+Message-ID: <537932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537931#issuecomment-4870318781
-X-GitHub-Login: L1NC5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537932
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### nixpkgs-review output:
+Diff: https://github.com/NagiosEnterprises/nagioscore/compare/nagios-4.5.11...nagios-4.5.13
 
-```
---------- Impacted packages on 'x86_64-linux' ---------
-1 package updated:
-xmage (1.4.58-dev_2025-10-06_20-40 → 1.4.60-dev_2026-06-28_13-19)
+Changelog: https://github.com/NagiosEnterprises/nagioscore/blob/nagios-4.5.13/Changelog
 
-$ nix-eval-jobs --workers 1 --max-memory-size 4096 --no-instantiate --extra-experimental-features 'nix-command no-url-literals' --nix-path 'nixpkgs=/home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-105268-1438752362/tmpwqg1gwax' --no-allow-import-from-derivation --expr '(import /nix/store/985aacippcylvwhmma6rx6p3v4ddc4l4-nixpkgs-review-3.9.0/lib/python3.13/site-packages/nixpkgs_review/nix/evalAttrs.nix { attr-json = /tmp/nix-shell-105268-1438752362/tmpjo83uwro; })' --apply 'd: { inherit (d) exists broken; }'
-warning: experimental feature 'no-url-literals' has been stabilized and renamed; use 'lint-url-literals = fatal' setting instead
-$ nix build --file /nix/store/985aacippcylvwhmma6rx6p3v4ddc4l4-nixpkgs-review-3.9.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix --extra-experimental-features 'nix-command no-url-literals' --nix-path 'nixpkgs=/home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-105268-1438752362/tmpwqg1gwax' --no-allow-import-from-derivation --no-link --keep-going --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-105268-1438752362/tmpb932ey6a.nix --argstr attrs-path /home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/attrs.nix
-warning: experimental feature 'no-url-literals' has been stabilized and renamed; use 'lint-url-literals = fatal' setting instead
---------- Report for 'x86_64-linux' ---------
-1 package built:
-xmage
+## Things done
 
-Logs can be found under:
-[/home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/logs](file:///home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/logs)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-$ /nix/store/zcmqxhnaxlj4npbcdgxn1yq0m3g8b4gw-nix-2.34.7/bin/nix-shell --argstr local-system x86_64-linux --argstr nixpkgs-path /home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/nixpkgs --argstr nixpkgs-config-path /tmp/nix-shell-105268-1438752362/tmpb932ey6a.nix --argstr attrs-path /home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/attrs.nix --nix-path 'nixpkgs=/home/l1nc5/.cache/nixpkgs-review/rev-35f3e189a453b61656021a7fb7d0262f38a07f37-1/nixpkgs nixpkgs-overlays=/tmp/nix-shell-105268-1438752362/tmpwqg1gwax' /nix/store/985aacippcylvwhmma6rx6p3v4ddc4l4-nixpkgs-review-3.9.0/lib/python3.13/site-packages/nixpkgs_review/nix/review-shell.nix
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537932
+base-commit: c5121d85874dc24c941816698001fb424232de88
