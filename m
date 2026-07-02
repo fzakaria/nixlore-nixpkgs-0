@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.amply: 0.1.6 -> 0.1.7
-Date: Thu, 02 Jul 2026 15:22:43 +0000
-Message-ID: <537304.r4618925831@nixpkgs.nixlore.dev>
-In-Reply-To: <537304@nixpkgs.nixlore.dev>
-References: <537304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mshr-h.veriloghdl: 1.27.1 -> 1.27.4
+Date: Thu, 02 Jul 2026 15:23:00 +0000
+Message-ID: <537313.r4618927740@nixpkgs.nixlore.dev>
+In-Reply-To: <537313@nixpkgs.nixlore.dev>
+References: <537313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537304#pullrequestreview-4618925831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537313#pullrequestreview-4618927740
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
