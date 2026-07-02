@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livekit-cli: 2.16.6 -> 2.16.7
-Date: Thu, 02 Jul 2026 09:25:26 +0000
-Message-ID: <537651.merged.1782984326@nixpkgs.nixlore.dev>
-In-Reply-To: <537651@nixpkgs.nixlore.dev>
-References: <537651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] drawio: 30.2.4 -> 30.2.6
+Date: Thu, 02 Jul 2026 09:25:51 +0000
+Message-ID: <537743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537743
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1997e277953508677e132b5d65d25ffe0eb9409e.
+Bot-based backport to `release-26.05`, triggered by a label in #537510.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/537743
+base-commit: bed8ff325a68c34dca8ccf284ca2d9e5fad01ec1
