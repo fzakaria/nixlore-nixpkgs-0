@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-25.11] unvanquished: 0.55.3 -> 0.56.1
-Date: Wed, 01 Jul 2026 11:26:39 +0000
-Message-ID: <508153.closed.1782905199@nixpkgs.nixlore.dev>
-In-Reply-To: <508153@nixpkgs.nixlore.dev>
-References: <508153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] obsidian-headless: init at 0.0.9
+Date: Thu, 02 Jul 2026 12:28:51 +0000
+Message-ID: <508487.c4865676289@nixpkgs.nixlore.dev>
+In-Reply-To: <508487@nixpkgs.nixlore.dev>
+References: <508487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508153
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508487#issuecomment-4865676289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+see linked PR
