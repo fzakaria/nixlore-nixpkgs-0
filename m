@@ -1,44 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/39] python3Packages.influxdb: disable failing tests
-Date: Thu, 02 Jul 2026 11:07:01 +0000
-Message-ID: <537770.patch.70da982844f2@nixpkgs.nixlore.dev>
-In-Reply-To: <537770@nixpkgs.nixlore.dev>
-References: <537770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bendsql: init at 0.34.2
+Date: Thu, 02 Jul 2026 11:07:02 +0000
+Message-ID: <537762.c4865025996@nixpkgs.nixlore.dev>
+In-Reply-To: <537762@nixpkgs.nixlore.dev>
+References: <537762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/70da982844f2aca5b6f197e87313d6a3369c1ea9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537762#issuecomment-4865025996
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/influxdb/default.nix           | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/influxdb/default.nix b/pkgs/development/python-modules/influxdb/default.nix
-index d6785f77f8a9..71c865ed28e0 100644
---- a/pkgs/development/python-modules/influxdb/default.nix
-+++ b/pkgs/development/python-modules/influxdb/default.nix
-@@ -79,6 +79,21 @@ buildPythonPackage rec {
-     "test_write_points_from_dataframe_with_tag_escaped"
-     # AssertionError: 2 != 1 : <class 'influxdb.tests.helper_test.TestSeriesHelper.testWarnBulkSizeNoEffect.<locals>.WarnBulkSizeNoEffect'> call should have generated one warning.
-     "testWarnBulkSizeNoEffect"
-+    # Timestamp precision 10^9 vs 10^12
-+    "test_dataframe_write_points_with_whitespace_in_column_names"
-+    "test_dataframe_write_points_with_whitespace_measurement"
-+    "test_write_points_from_dataframe"
-+    "test_write_points_from_dataframe_with_leading_none_column"
-+    "test_write_points_from_dataframe_with_line_of_none"
-+    "test_write_points_from_dataframe_with_nan_line"
-+    "test_write_points_from_dataframe_with_none"
-+    "test_write_points_from_dataframe_with_numeric_column_names"
-+    "test_write_points_from_dataframe_with_period_index"
-+    "test_write_points_from_dataframe_with_tag_cols_and_defaults"
-+    "test_write_points_from_dataframe_with_tag_cols_and_global_tags"
-+    "test_write_points_from_dataframe_with_tag_columns"
-+    "test_write_points_from_dataframe_with_tags_and_nan_line"
-+    "test_write_points_from_dataframe_with_time_precision"
-   ];
- 
-   pythonImportsCheck = [ "influxdb" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537762`
+Commit: [`7aa206cf99d9d88afbcae7aaf8310ee45e9b8b19`](https://github.com/NixOS/nixpkgs/commit/7aa206cf99d9d88afbcae7aaf8310ee45e9b8b19) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7aa206cf99d9d88afbcae7aaf8310ee45e9b8b19..pull/537762/head))
+Merge: [`a97aa77fb87d50bd2d4c7630a6d0239912c33d44`](https://github.com/NixOS/nixpkgs/commit/a97aa77fb87d50bd2d4c7630a6d0239912c33d44)
+
+Triggered by @mnixry (32300164)
+Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/28584736391/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bendsql
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bendsql
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bendsql
