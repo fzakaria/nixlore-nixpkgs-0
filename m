@@ -1,19 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lean4: pin cmake deps via cmake-content.json; add updateScript
-Date: Thu, 02 Jul 2026 15:49:40 +0000
-Message-ID: <537536.c4867633186@nixpkgs.nixlore.dev>
-In-Reply-To: <537536@nixpkgs.nixlore.dev>
-References: <537536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shogihome: 1.27.3 -> 1.28.0
+Date: Thu, 02 Jul 2026 15:50:08 +0000
+Message-ID: <537159.rc3514391536@nixpkgs.nixlore.dev>
+In-Reply-To: <537159.rc3502959025@nixpkgs.nixlore.dev>
+References: <537159@nixpkgs.nixlore.dev> <537159.rc3502959025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537536#issuecomment-4867633186
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537159#discussion_r3514391536
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > actually maps very naturally into the Nixpkgs model
->
-> That may be true, but today it's a PITA to work with
+> diff --git a/pkgs/by-name/sh/shogihome/package.nix b/pkgs/by-name/sh/shogihome/package.nix
+> @@ -4,7 +4,7 @@
+>    buildNpmPackage,
+>    fetchFromGitHub,
+>    makeWrapper,
+> -  electron_40,
+> +  electron_42,
 
-The general solution is to refactor the dependencies (and the way they're consumed) to make them `find_package()`-able. This is compatible with `FetchContent`, which has a short circuit for when the would-be-fetched artifact is already provided by a `*Config.cmake` or a `find*.cmake`
+https://github.com/NixOS/nixpkgs/issues/537847
