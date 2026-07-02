@@ -1,50 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.sharedmem: migrate to pyproject
-Date: Thu, 02 Jul 2026 07:20:52 +0000
-Message-ID: <537709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.sharedmem: migrate to pyproject
+Date: Thu, 02 Jul 2026 07:20:53 +0000
+Message-ID: <537709.patch.bc7fda7d8c09@nixpkgs.nixlore.dev>
+In-Reply-To: <537709@nixpkgs.nixlore.dev>
+References: <537709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537709/commits/bc7fda7d8c090d51466d4d389521e2b7e783dfd7
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #515974 (Part Of)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537709
-base-commit: 52855536ee46e2fcd540fa805a9087707b4e7594
+ pkgs/development/python-modules/sharedmem/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sharedmem/default.nix b/pkgs/development/python-modules/sharedmem/default.nix
+index 0615feb911df..8a108b52da76 100644
+--- a/pkgs/development/python-modules/sharedmem/default.nix
++++ b/pkgs/development/python-modules/sharedmem/default.nix
+@@ -2,6 +2,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   lib,
++  setuptools,
+   numpy,
+ }:
+ 
+@@ -9,14 +10,16 @@ buildPythonPackage rec {
+ 
+   pname = "sharedmem";
+   version = "0.3.8";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "c654a6bee2e2f35c82e6cc8b6c262fcabd378f5ba11ac9ef71530f8dabb8e2f7";
+   };
+ 
+-  propagatedBuildInputs = [ numpy ];
++  build-system = [ setuptools ];
++
++  dependencies = [ numpy ];
+ 
+   meta = {
+     homepage = "http://rainwoodman.github.io/sharedmem/";
