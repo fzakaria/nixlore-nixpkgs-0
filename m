@@ -1,22 +1,15 @@
-From: "xoconoch" <xoconoch@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildOpenSCADPackage: init
-Date: Thu, 02 Jul 2026 18:10:49 +0000
-Message-ID: <536489.rc3515230509@nixpkgs.nixlore.dev>
-In-Reply-To: <536489.rc3511227908@nixpkgs.nixlore.dev>
-References: <536489@nixpkgs.nixlore.dev> <536489.rc3511227908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2025-06-24 -> 3.35-unstable-2026-04-21
+Date: Thu, 02 Jul 2026 18:43:54 +0000
+Message-ID: <536392.merged.1783017834@nixpkgs.nixlore.dev>
+In-Reply-To: <536392@nixpkgs.nixlore.dev>
+References: <536392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536489#discussion_r3515230509
-X-GitHub-Login: xoconoch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536392
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2672,6 +2672,8 @@ with pkgs;
->      openrgb-plugin-hardwaresync
->    ];
->  
-> +  openscadPackages = dontRecurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
-
-I understand, thank you for clarifying
+Merged into master as 4db6b2c0f5139fc34fe0f6cda79146e820f23e89.
