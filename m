@@ -1,15 +1,34 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2108 -> 0.24.2151
-Date: Thu, 02 Jul 2026 07:19:54 +0000
-Message-ID: <537482.c4863199455@nixpkgs.nixlore.dev>
-In-Reply-To: <537482@nixpkgs.nixlore.dev>
-References: <537482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb: 2.28.0 -> 2.28.2
+Date: Thu, 02 Jul 2026 07:30:01 +0000
+Message-ID: <537518.c4863271640@nixpkgs.nixlore.dev>
+In-Reply-To: <537518@nixpkgs.nixlore.dev>
+References: <537518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537482#issuecomment-4863199455
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537518#issuecomment-4863271640
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537518`
+Commit: `f4f3cc613ff7a9d0e551f39784591dc39591df3d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- postgresql15Packages.timescaledb
+- postgresql15Packages.timescaledb-apache
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql17Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql17Packages.timescaledb-apache)
+- postgresql18Packages.timescaledb
+- postgresql18Packages.timescaledb-apache
