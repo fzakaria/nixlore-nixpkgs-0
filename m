@@ -1,19 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.11 -> 36.0.12
-Date: Thu, 02 Jul 2026 15:27:58 +0000
-Message-ID: <537669.r4618963846@nixpkgs.nixlore.dev>
-In-Reply-To: <537669@nixpkgs.nixlore.dev>
-References: <537669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-kiosk: 0.31.0 -> 0.39.3
+Date: Thu, 02 Jul 2026 15:28:35 +0000
+Message-ID: <537843.c4867439376@nixpkgs.nixlore.dev>
+In-Reply-To: <537843@nixpkgs.nixlore.dev>
+References: <537843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537669#pullrequestreview-4618963846
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537843#issuecomment-4867439376
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Command: `nixpkgs-review pr 537843`
+Commit: `5ebbfed4c751f808c17b9a7e2f91e019074f6f1b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- immich-kiosk
