@@ -1,24 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lark-cli: add updateScript
-Date: Thu, 02 Jul 2026 16:33:45 +0000
-Message-ID: <537416.rc3514658856@nixpkgs.nixlore.dev>
-In-Reply-To: <537416.rc3509908990@nixpkgs.nixlore.dev>
-References: <537416@nixpkgs.nixlore.dev> <537416.rc3509908990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lean4: pin cmake deps via cmake-content.json; add updateScript
+Date: Thu, 02 Jul 2026 16:38:44 +0000
+Message-ID: <537536.c4868070867@nixpkgs.nixlore.dev>
+In-Reply-To: <537536@nixpkgs.nixlore.dev>
+References: <537536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537416#discussion_r3514658856
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537536#issuecomment-4868070867
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lark-cli/package.nix b/pkgs/by-name/la/lark-cli/package.nix
-> @@ -57,6 +57,8 @@ buildGoModule (finalAttrs: {
->      "-X github.com/larksuite/cli/internal/build.Date=2026-06-01"
->    ];
->  
-> +  passthru.updateScript = ./update.sh;
+> How would it look like in this case?
 
-I did a similar thing on flet-client-flutter that lacked a pubspec lockfile. The update script saves the file in the repo and r-ryantm updates that.
 
-Heck, impure derivations would help a lot in these cases.
+`buildInputs = [ mimalloc ]` or `buildInputs = [ (mimalloc.override { /* lean4-specific configuration */ }) ]`
+
+You'd possibly have to send a PR upstream to lean4 in case they're e.g. doing some kind of unconditional `target_compile_definitions(mimalloc ...)`, which would break the `find_package` short circuit.
