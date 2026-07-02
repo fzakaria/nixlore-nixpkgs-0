@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leetcode-cli: 0.5.0 -> 0.5.4
-Date: Thu, 02 Jul 2026 18:10:35 +0000
-Message-ID: <537896.patch.24c0debdd9ca@nixpkgs.nixlore.dev>
-In-Reply-To: <537896@nixpkgs.nixlore.dev>
-References: <537896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lux-cli: 0.33.3 -> 0.35.0
+Date: Thu, 02 Jul 2026 18:11:48 +0000
+Message-ID: <537871.c4869169219@nixpkgs.nixlore.dev>
+In-Reply-To: <537871@nixpkgs.nixlore.dev>
+References: <537871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537896/commits/24c0debdd9ca23da4b5ec2a85a9e34289ec7b97b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537871#issuecomment-4869169219
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/leetcode-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/leetcode-cli/package.nix b/pkgs/by-name/le/leetcode-cli/package.nix
-index 0e111b922c04..938ca1aa3a53 100644
---- a/pkgs/by-name/le/leetcode-cli/package.nix
-+++ b/pkgs/by-name/le/leetcode-cli/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "leetcode-cli";
--  version = "0.5.0";
-+  version = "0.5.4";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-EafEz5MhY9f56N1LCPaW+ktYrV01r9vHCbublDnfAKg=";
-+    hash = "sha256-+6DpMDWP2ApyoQTRXLy1mJn3MZzYqunhcoy+c6fHOAk=";
-   };
- 
--  cargoHash = "sha256-8bHpNckEsJ4VWlmEaDTeMW+Txi9SQh30lK5CKKperC8=";
-+  cargoHash = "sha256-bbwyuFY3i/pcWBJjaKIZf2zHEkp4raZp7i5cWZtS9w8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 537871`
+Commit: [`dec8c3ab78b4c4e9449a0301a783e50a12238397`](https://github.com/NixOS/nixpkgs/commit/dec8c3ab78b4c4e9449a0301a783e50a12238397) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dec8c3ab78b4c4e9449a0301a783e50a12238397..pull/537871/head))
+Merge: [`061b68b9c6225968bbfccd849e036ef939bfe81d`](https://github.com/NixOS/nixpkgs/commit/061b68b9c6225968bbfccd849e036ef939bfe81d)
+
+Logs: https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/28606533368/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- lua51Packages.lux-lua
+- luaPackages.lux-lua (lua52Packages.lux-lua)
+- lua53Packages.lux-lua
+- lua54Packages.lux-lua
+- lua55Packages.lux-lua
+- luajitPackages.lux-lua
+- lux-cli
