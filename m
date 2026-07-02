@@ -1,47 +1,85 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_=EF=BB=BFmusic-assistant:_2.9.4_->_2.9.6;_go-libres?= =?utf-8?q?pot:_init_at_0.7.4?=
-Date: Thu, 02 Jul 2026 13:56:41 +0000
-Message-ID: <537811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] go-librespot: init at 0.7.4
+Date: Thu, 02 Jul 2026 13:56:42 +0000
+Message-ID: <537811.patch.0a480f1316db@nixpkgs.nixlore.dev>
+In-Reply-To: <537811@nixpkgs.nixlore.dev>
+References: <537811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537811/commits/0a480f1316db1d9c739f43aa92763328dba2a8f4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/537811
-base-commit: 84c0119acf92e1cbe6fb43a431add2d095a8d595
+ pkgs/by-name/go/go-librespot/package.nix | 60 ++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/go/go-librespot/package.nix
+
+diff --git a/pkgs/by-name/go/go-librespot/package.nix b/pkgs/by-name/go/go-librespot/package.nix
+new file mode 100644
+index 000000000000..a69b9b977f86
+--- /dev/null
++++ b/pkgs/by-name/go/go-librespot/package.nix
+@@ -0,0 +1,60 @@
++{
++  alsa-lib,
++  buildGoModule,
++  fetchFromGitHub,
++  flac,
++  lib,
++  libogg,
++  libvorbis,
++  pkg-config,
++  stdenv,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "go-librespot";
++  version = "0.7.4";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "devgianlu";
++    repo = "go-librespot";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TJQMfZRuWDu83QZeCU+EQ90WX6gT5+nXbYRIqfvXRp8=";
++  };
++
++  vendorHash = "sha256-kCzzybOEP4Tp7OGFZBjIP1FgcQ9u+lgO3931gbaG9hA=";
++
++  subPackages = [ "cmd/daemon" ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    flac
++    libogg
++    libvorbis
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    alsa-lib
++  ];
++
++  ldflags = [
++    "-s"
++    "-X github.com/devgianlu/go-librespot.version=v${finalAttrs.version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/daemon $out/bin/go-librespot
++  '';
++
++  meta = {
++    description = "Yet another open source Spotify client, written in Go";
++    mainProgram = "go-librespot";
++    homepage = "https://github.com/devgianlu/go-librespot";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      sweenu
++      emilylange
++    ];
++  };
++})
