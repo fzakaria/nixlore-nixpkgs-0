@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rc-9front: 0-unstable-2026-05-01 -> 0-unstable-2026-06-20
-Date: Thu, 02 Jul 2026 17:53:57 +0000
-Message-ID: <535460.merged.1783014837@nixpkgs.nixlore.dev>
-In-Reply-To: <535460@nixpkgs.nixlore.dev>
-References: <535460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libusbsio: 2.2.0 -> 2.2.1
+Date: Thu, 02 Jul 2026 18:15:31 +0000
+Message-ID: <535154.merged.1783016131@nixpkgs.nixlore.dev>
+In-Reply-To: <535154@nixpkgs.nixlore.dev>
+References: <535154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535460
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535154
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48871b8c43fb8a2cc68d827959f04c963225acf7.
+Merged into master as 111e0532fa920c0f6f6c43d016ec051a91e903bc.
