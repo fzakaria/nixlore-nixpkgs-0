@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.ipython: disable timing sensitive tests
-Date: Thu, 02 Jul 2026 13:06:43 +0000
-Message-ID: <536908.merged.1782997603@nixpkgs.nixlore.dev>
-In-Reply-To: <536908@nixpkgs.nixlore.dev>
-References: <536908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Nextcloud34 & package updates
+Date: Thu, 02 Jul 2026 13:09:55 +0000
+Message-ID: <536719.r4617722943@nixpkgs.nixlore.dev>
+In-Reply-To: <536719@nixpkgs.nixlore.dev>
+References: <536719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536719#pullrequestreview-4617722943
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3e4be31224e1ce24307d49b170cb5298cbec5626.
+@JoePricey nitpick, but I believe the `nextcloud*: enable structuredAttrs, strictDeps` commit should be the first in this PR
