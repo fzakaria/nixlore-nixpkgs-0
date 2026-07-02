@@ -1,57 +1,30 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_nanoboyadvance:_1.8.2_=E2=86=92_1.8.3-unstable-?= =?utf-8?q?2026-05-17?=
-Date: Thu, 02 Jul 2026 19:13:31 +0000
-Message-ID: <537471.c4869650936@nixpkgs.nixlore.dev>
-In-Reply-To: <537471@nixpkgs.nixlore.dev>
-References: <537471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] stremio-linux-shell: 1.0.0-beta.13 -> 1.0.2
+Date: Thu, 02 Jul 2026 19:41:46 +0000
+Message-ID: <537166.c4869845341@nixpkgs.nixlore.dev>
+In-Reply-To: <537166@nixpkgs.nixlore.dev>
+References: <537166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537471#issuecomment-4869650936
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537166#issuecomment-4869845341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some change recommendations:
-```patch
-diff --git a/pkgs/by-name/na/nanoboyadvance/package.nix b/pkgs/by-name/na/nanoboyadvance/package.nix
-index 15530f66d8da..f80413b876cc 100644
---- a/pkgs/by-name/na/nanoboyadvance/package.nix
-+++ b/pkgs/by-name/na/nanoboyadvance/package.nix
-@@ -7,8 +7,6 @@
-   qt6,
-   sdl3,
-   fmt,
--  toml11,
--  libunarr,
- }:
+@thunze wants to merge this PR.
 
- stdenv.mkDerivation (finalAttrs: {
-@@ -42,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qtbase
-     sdl3
-     fmt
--    toml11
--    libunarr
-+    # Note: we could use the non-vendored unarr and toml11 libraries, however upstream has
-+    # minor patches applied in their vendored third-party code, so let's just use them
-   ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thunze is a maintainer of all touched packages on the release-26.05 branch.
 
-   cmakeFlags = [
-@@ -55,6 +53,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-
-   postPatch = ''
-+    # don't install unarr library to the package output
-+    substituteInPlace thirdparty/CMakeLists.txt \
-+      --replace-fail 'add_subdirectory(unarr-1.1.1-patch)' 'add_subdirectory(unarr-1.1.1-patch EXCLUDE_FROM_ALL)'
-+
-     substituteInPlace thirdparty/unarr-1.1.1-patch/CMakeLists.txt \
-       --replace-fail "-flto" ""
-   '';
-```
-
-Since we're no longer actually using our own libunarr, we can remove it from the dependencies.
-I also recommend removing toml11, as it's header only and very cheap to build, and upstream has some patches applied to it.
-
-Also, currently, the vendored libunarr is being installed to the output of the package, so I added a patch that disables libunarr's install targets.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
