@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pipewire: minor refactor
-Date: Thu, 02 Jul 2026 15:54:12 +0000
-Message-ID: <537519.c4867673454@nixpkgs.nixlore.dev>
-In-Reply-To: <537519@nixpkgs.nixlore.dev>
-References: <537519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202606212306 -> 202606302305
+Date: Thu, 02 Jul 2026 15:54:47 +0000
+Message-ID: <537348.merged.1783007687@nixpkgs.nixlore.dev>
+In-Reply-To: <537348@nixpkgs.nixlore.dev>
+References: <537348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537519#issuecomment-4867673454
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537348
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I see the problem, it's hitting the deprecated options. Reverting.
+Merged into master as 7a9cc4c16339bd717806ade13b82534d413beb0b.
