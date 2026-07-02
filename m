@@ -1,27 +1,29 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Thu, 02 Jul 2026 02:49:52 +0000
-Message-ID: <536538.rc3510145061@nixpkgs.nixlore.dev>
-In-Reply-To: <536538.r4614154242@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev> <536538.r4614154242@nixpkgs.nixlore.dev>
+Date: Thu, 02 Jul 2026 03:23:51 +0000
+Message-ID: <536538.rc3510257008@nixpkgs.nixlore.dev>
+In-Reply-To: <536538.patch.337890d592b1@nixpkgs.nixlore.dev>
+References: <536538@nixpkgs.nixlore.dev> <536538.patch.337890d592b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3510145061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3510257008
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -59,6 +57,12 @@
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -10,107 +9,94 @@ let
 > [...]
->  - `services.timesyncd.extraConfig` has been removed in favor of the structured [](#opt-services.timesyncd.settings.Time) option. Use `services.timesyncd.settings.Time` to set any `timesyncd.conf(5)` option directly. For example, replace `services.timesyncd.extraConfig = "PollIntervalMaxSec=180";` with `services.timesyncd.settings.Time.PollIntervalMaxSec = 180;`.
->  
-> +- `services.journald` has been migrated to the structured [](#opt-services.journald.settings.Journal) option, which accepts any `journald.conf(5)` option directly. As part of this:
-> +  - `services.journald.extraConfig` has been removed. Set the equivalent options under `services.journald.settings.Journal` instead. For example, replace `services.journald.extraConfig = "Storage=volatile";` with `services.journald.settings.Journal.Storage = "volatile";`.
-> +  - `services.journald.storage`, `services.journald.rateLimitInterval`, `services.journald.rateLimitBurst` and `services.journald.forwardToSyslog` have been renamed to `services.journald.settings.Journal.Storage`, `services.journald.settings.Journal.RateLimitIntervalSec`, `services.journald.settings.Journal.RateLimitBurst` and `services.journald.settings.Journal.ForwardToSyslog` respectively.
-> +  - `services.journald.console` has been removed. Set `services.journald.settings.Journal.ForwardToConsole = true;` together with `services.journald.settings.Journal.TTYPath` instead.
-> +  - `services.journald.audit` has been removed. Set `services.journald.settings.Journal.Audit` instead. The previous `"keep"` default corresponds to leaving the setting unset, so the generated configuration no longer emits a literal `Audit=keep` line by default.
-> +
+> +    (lib.mkRemovedOptionModule
+> +      [
+> +        "services"
+> +        "journald"
+> +        "audit"
+> +      ]
+> +      "Use services.journald.settings.Journal.Audit instead. The previous default of `keep` corresponds to leaving the setting unset."
+> +    )
 
-Release notes that just reiterate what's already made clear by the warnings / assertions from the module system are a waste of space and just make the release notes harder for end users to read through for no reason. I would simply not touch the release notes at all for this change. Everything about it is conveyed to the user via the module system messages.
+The default value we had set was actually load-bearing, so we need to set its default to `keep`. I think the previous description of the option was incorrect about what happens when the setting is unset. That's how it *used* to work, but it changed in 258 [and we had to switch to `keep` as the default](https://github.com/NixOS/nixpkgs/pull/427968/changes/5da25f9301751108d30562b4e86561a36f3cebcf) (my bad for not updating the description). Since that's not the upstream default, we do have to set that ourselves.
+
+Also, this should be a `mkRenamedOptionModule`. That still works fine even when there's no actual `mkOption` for a freeform module setting.
