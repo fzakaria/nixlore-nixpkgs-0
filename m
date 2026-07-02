@@ -1,25 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odhcp6c: 0-unstable-2026-01-25 -> 0-unstable-2026-06-27, set main program and structuredAttrs
-Date: Wed, 24 Jun 2026 18:02:34 +0000
-Message-ID: <448311.rc3469229873@nixpkgs.nixlore.dev>
-In-Reply-To: <448311.rc3424602651@nixpkgs.nixlore.dev>
-References: <448311@nixpkgs.nixlore.dev> <448311.rc3424602651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vita3k: init at 3821
+Date: Thu, 02 Jul 2026 17:31:43 +0000
+Message-ID: <448144.merged.1783013503@nixpkgs.nixlore.dev>
+In-Reply-To: <448144@nixpkgs.nixlore.dev>
+References: <448144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448311#discussion_r3469229873
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/448144
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/od/odhcp6c/package.nix b/pkgs/by-name/od/odhcp6c/package.nix
-> @@ -24,13 +25,17 @@ stdenv.mkDerivation {
->      "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
->    ];
->  
-> -  passthru.updateScript = unstableGitUpdater { };
-> +  passthru = {
-> +    updateScript = unstableGitUpdater { };
-> +    defaultScript = "${finalAttrs.src}/odhcp6c-example-script.sh";
-
-Probally yes, I am going to test this if I have the time.
+Merged into master as 9ccdd9279ff8acd31c46dfc9ba5f92be1056242e.
