@@ -1,85 +1,34 @@
-From: "Ephemeral" <ephemeral.those316@slmails.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar-lyric: 0.16.0 -> 0.17.0
-Date: Thu, 02 Jul 2026 05:29:36 +0000
-Message-ID: <537678.patch.251340313034@nixpkgs.nixlore.dev>
-In-Reply-To: <537678@nixpkgs.nixlore.dev>
-References: <537678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio: 3.1.14.1 -> 3.1.15.0
+Date: Thu, 02 Jul 2026 05:31:31 +0000
+Message-ID: <537607.c4862511779@nixpkgs.nixlore.dev>
+In-Reply-To: <537607@nixpkgs.nixlore.dev>
+References: <537607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537678/commits/251340313034a9a48444454740042fbff1e14508
-X-GitHub-Login: Nadim147c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537607#issuecomment-4862511779
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waybar-lyric/package.nix | 34 +++++++++++++++++-------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/waybar-lyric/package.nix b/pkgs/by-name/wa/waybar-lyric/package.nix
-index 94f9bc36a9fe..b65406565cc9 100644
---- a/pkgs/by-name/wa/waybar-lyric/package.nix
-+++ b/pkgs/by-name/wa/waybar-lyric/package.nix
-@@ -1,24 +1,27 @@
- {
-   stdenv,
-   lib,
-+  ffmpeg,
-+  makeWrapper,
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-   installShellFiles,
-+  withEmbeddedLyric ? false,
- }:
- buildGoModule (finalAttrs: {
-   pname = "waybar-lyric";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "Nadim147c";
-     repo = "waybar-lyric";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1kUAOR7p27pLMH7zlbj+tTlIh0f8JQuWhzQVWvOyKoo=";
-+    hash = "sha256-5tMRAq37CZQYemXfJwmj9cj1gR5i9Zii9fqTPDCw45A=";
-   };
- 
--  vendorHash = "sha256-pzHNa/55n84VSFaWmgOtwWmmDLoNE6o8mgpFCz7r8FQ=";
-+  vendorHash = "sha256-zVyUxpAqsWY3/dXlBhPX/o41UP5Afn38JauQsWUqLMk=";
- 
-   ldflags = [
-     "-s"
-@@ -26,13 +29,24 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=${finalAttrs.version}"
-   ];
- 
--  nativeBuildInputs = [ installShellFiles ];
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd waybar-lyric \
--      --bash <($out/bin/waybar-lyric _carapace bash) \
--      --fish <($out/bin/waybar-lyric _carapace fish) \
--      --zsh <($out/bin/waybar-lyric _carapace zsh)
--  '';
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+
-+  propagatedBuildInputs = lib.optional withEmbeddedLyric ffmpeg;
-+
-+  postInstall =
-+    lib.optionalString withEmbeddedLyric ''
-+      wrapProgram $out/bin/waybar-lyric \
-+        --prefix PATH : ${lib.makeBinPath finalAttrs.propagatedBuildInputs}
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd waybar-lyric \
-+        --bash <($out/bin/waybar-lyric _carapace bash) \
-+        --fish <($out/bin/waybar-lyric _carapace fish) \
-+        --zsh <($out/bin/waybar-lyric _carapace zsh)
-+    '';
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 537607 --package blender`
+Commit: `cb5edbd30e39e98485104b2556ad8df225b84086`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- blender
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- blender
