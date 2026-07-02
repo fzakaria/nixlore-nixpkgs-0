@@ -1,15 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.lightkeeper: 1.2.4 -> 1.3.0
-Date: Wed, 01 Jul 2026 21:35:17 +0000
-Message-ID: <510240.closed.1782941717@nixpkgs.nixlore.dev>
-In-Reply-To: <510240@nixpkgs.nixlore.dev>
-References: <510240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.11.0 -> 1.15.0
+Date: Thu, 02 Jul 2026 12:53:07 +0000
+Message-ID: <510296.c4865886686@nixpkgs.nixlore.dev>
+In-Reply-To: <510296@nixpkgs.nixlore.dev>
+References: <510296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510240
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510296#issuecomment-4865886686
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3143
