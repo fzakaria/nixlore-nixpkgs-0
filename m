@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-desktop-bin: init at 3.6.2
-Date: Thu, 02 Jul 2026 15:16:55 +0000
-Message-ID: <514489.c4867331494@nixpkgs.nixlore.dev>
-In-Reply-To: <514489@nixpkgs.nixlore.dev>
-References: <514489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otpclient: 4.2.0 -> 5.1.1; libcotp: 3.1.1 -> 4.1.0
+Date: Thu, 02 Jul 2026 15:31:36 +0000
+Message-ID: <514497.merged.1783006296@nixpkgs.nixlore.dev>
+In-Reply-To: <514497@nixpkgs.nixlore.dev>
+References: <514497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514489#issuecomment-4867331494
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514497
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There will be for arm-based macs, but nixpkgs as a while doesnt support the older intel-based kind as it isn't feasible...
+Merged into master as 33a05be671713ce911fb5dea77cbeaa768b95325.
