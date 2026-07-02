@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gb-backup: unstable-2021-10-27 -> 0-unstable-2026-06-05; lepton: remove
-Date: Thu, 02 Jul 2026 08:11:21 +0000
-Message-ID: <536806.merged.1782979881@nixpkgs.nixlore.dev>
-In-Reply-To: <536806@nixpkgs.nixlore.dev>
-References: <536806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Reapply "postgresql: fix overrides being forgotten on withPackages"
+Date: Thu, 02 Jul 2026 09:06:06 +0000
+Message-ID: <536758.r4616027524@nixpkgs.nixlore.dev>
+In-Reply-To: <536758@nixpkgs.nixlore.dev>
+References: <536758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536806
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536758#pullrequestreview-4616027524
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc15a8270479331bf415e416f602bd2a14089fc7.
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>
