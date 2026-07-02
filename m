@@ -1,17 +1,15 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.1.6 -> 1.1.7
-Date: Thu, 02 Jul 2026 15:25:00 +0000
-Message-ID: <537801.r4618941982@nixpkgs.nixlore.dev>
-In-Reply-To: <537801@nixpkgs.nixlore.dev>
-References: <537801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: meta: add changelog
+Date: Thu, 02 Jul 2026 15:26:00 +0000
+Message-ID: <537561.merged.1783005960@nixpkgs.nixlore.dev>
+In-Reply-To: <537561@nixpkgs.nixlore.dev>
+References: <537561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537801#pullrequestreview-4618941982
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537561
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+Merged into master as 2b3b2a779047a4cf9ac899a700da01f4ea1f8af3.
