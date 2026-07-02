@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lerobot: disable flaky test
-Date: Thu, 02 Jul 2026 16:03:56 +0000
-Message-ID: <537822.merged.1783008236@nixpkgs.nixlore.dev>
-In-Reply-To: <537822@nixpkgs.nixlore.dev>
-References: <537822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copybara: 20260601 -> 20260629
+Date: Thu, 02 Jul 2026 16:04:08 +0000
+Message-ID: <537636.r4619234034@nixpkgs.nixlore.dev>
+In-Reply-To: <537636@nixpkgs.nixlore.dev>
+References: <537636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537822
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537636#pullrequestreview-4619234034
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf0423e617bc73fc39ec7c61ca0bda014396e16d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
