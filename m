@@ -1,67 +1,17 @@
-From: "Stephane" <stephane@github.no-sp.am>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.30.7 -> 0.31.1 Assisted-by: github-copilot-cli, gpt-5.3-codex
-Date: Thu, 02 Jul 2026 20:47:53 +0000
-Message-ID: <537933.patch.33223e67c440@nixpkgs.nixlore.dev>
-In-Reply-To: <537933@nixpkgs.nixlore.dev>
-References: <537933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 2.7.5 -> 3.0.0
+Date: Thu, 02 Jul 2026 20:49:16 +0000
+Message-ID: <537930.r4621075515@nixpkgs.nixlore.dev>
+In-Reply-To: <537930@nixpkgs.nixlore.dev>
+References: <537930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537933/commits/33223e67c440e4e1a885dee343f3c663028f9115
-X-GitHub-Login: haskelious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537930#pullrequestreview-4621075515
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index b66a4af42253..5753e38b3c58 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -95,7 +95,7 @@ let
- 
-   cudaToolkit = buildEnv {
-     # ollama hardcodes the major version in the Makefile to support different variants.
--    # - https://github.com/ollama/ollama/blob/v0.21.1/CMakePresets.json#L21-L47
-+    # - https://github.com/ollama/ollama/blob/v0.31.1/CMakePresets.json#L21-L47
-     name = "cuda-merged-${cudaMajorVersion}";
-     paths = map lib.getLib cudaLibs ++ [
-       (lib.getOutput "static" cudaPackages.cuda_cudart)
-@@ -115,8 +115,8 @@ let
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
--    tag = "b9509";
--    hash = "sha256-bO1ucb/+vidj/EYzNCssotjte9NlVLdjC794jToNNeM=";
-+    tag = "b9840";
-+    hash = "sha256-SlcBqlUSeXgGltk7fz1blp4DobypzkT8cw8a7dkVGiU=";
-   };
- 
-   wrapperOptions = [
-@@ -152,13 +152,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.30.7";
-+  version = "0.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-pS6Wd//g+Q1Oqw32+mr2h5ag7C2HNwf/8ZVrTKOvdWE=";
-+    hash = "sha256-p4saQimdOVRWcJyrYcCuex7NViKC/u0tHUnLRZh6hwg=";
-   };
- 
-   vendorHash = "sha256-lZdGzGb9xRjTm1Rm7/wHjqM490gLznLEndmb4mNbCX0=";
-@@ -322,7 +322,7 @@ goBuild (finalAttrs: {
-   '';
- 
-   # ollama looks for acceleration libs in ../lib/ollama/ (now also for CPU-only with arch specific optimizations)
--  # https://github.com/ollama/ollama/blob/v0.21.1/docs/development.md#library-detection
-+  # https://github.com/ollama/ollama/blob/v0.31.1/docs/development.md#library-detection
-   postInstall = ''
-     mkdir -p $out/lib
-     cp -r build/lib/ollama $out/lib/
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
