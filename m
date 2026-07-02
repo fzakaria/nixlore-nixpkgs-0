@@ -1,15 +1,17 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.14.1 -> 4.15.0
-Date: Thu, 02 Jul 2026 08:35:52 +0000
-Message-ID: <537189.c4863799441@nixpkgs.nixlore.dev>
-In-Reply-To: <537189@nixpkgs.nixlore.dev>
-References: <537189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2026-05-08 -> 0-unstable-2026-06-25
+Date: Thu, 02 Jul 2026 08:54:28 +0000
+Message-ID: <537524.r4615946863@nixpkgs.nixlore.dev>
+In-Reply-To: <537524@nixpkgs.nixlore.dev>
+References: <537524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537189#issuecomment-4863799441
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537524#pullrequestreview-4615946863
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
