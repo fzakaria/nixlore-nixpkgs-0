@@ -1,41 +1,48 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-test: 1.4.1 -> 1.4.1-unstable-2026-7-2
+Subject: [PATCH 27/39] python3Packages.anyio: 4.14.0 -> 4.14.1
 Date: Thu, 02 Jul 2026 11:07:06 +0000
-Message-ID: <537751.c4865026557@nixpkgs.nixlore.dev>
-In-Reply-To: <537751@nixpkgs.nixlore.dev>
-References: <537751@nixpkgs.nixlore.dev>
+Message-ID: <537770.patch.6d36abafd2de@nixpkgs.nixlore.dev>
+In-Reply-To: <537770@nixpkgs.nixlore.dev>
+References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537751#issuecomment-4865026557
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/6d36abafd2de9a08fe99346c30cdf85d4dbcdc40
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 537751 --package vimPlugins.nvim-test`
-Commit: `3fe652d3dae2dbe512ac18da619eb6467a165ddd`
-
+https://github.com/agronholm/anyio/blob/4.14.1/docs/versionhistory.rst
 ---
-### `x86_64-linux`
+ pkgs/development/python-modules/anyio/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-test
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-test
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.nvim-test
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 2337ee8f6c8b..2aa45bf41a62 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -32,14 +32,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "4.14.0";
++  version = "4.14.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "agronholm";
+     repo = "anyio";
+     tag = version;
+-    hash = "sha256-g+2d/j3ke+RjwIYq0JyFfYxg80QXrura9Dsx7cQyMIQ=";
++    hash = "sha256-LPNRNb1RuSVQqsI6aAAiYWC2c2CZAhFS67XW9OfbIiE=";
+   };
+ 
+   build-system = [ setuptools-scm ];
+@@ -91,6 +91,7 @@ buildPythonPackage rec {
+     "test_nonexistent_main_module"
+     #  3 second timeout expired
+     "test_keyboardinterrupt_during_test"
++    "test_dynamic_async_fixture_access_does_not_hang"
+     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
+     "test_multiple_threads"
+ 
