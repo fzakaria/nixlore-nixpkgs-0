@@ -1,84 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/39] python3Packages.chardet_5: init at 5.2.0
-Date: Thu, 02 Jul 2026 11:06:59 +0000
-Message-ID: <537770.patch.8dd46a9af8e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/39] pretix: pin chardet 5.x
+Date: Thu, 02 Jul 2026 11:07:00 +0000
+Message-ID: <537770.patch.739c6e8f6327@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/8dd46a9af8e054f0cc279ed38e445392557acc4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/739c6e8f6327fb4607d8fd2a94c2d5eb8b53d5ee
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for Pretix, because otherwise tests have weird ass failures.
 ---
- pkgs/development/python-modules/chardet/5.nix | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/chardet/5.nix
+ pkgs/by-name/pr/pretix/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/chardet/5.nix b/pkgs/development/python-modules/chardet/5.nix
-new file mode 100644
-index 000000000000..50959e4753fd
---- /dev/null
-+++ b/pkgs/development/python-modules/chardet/5.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hypothesis,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "chardet";
-+  version = "5.2.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-Gztv9HmoxBS8P6LAhSmVaVxKAm3NbQYzst0JLKOcHPc=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # flaky; https://github.com/chardet/chardet/issues/256
-+    "test_detect_all_and_detect_one_should_agree"
-+  ];
-+
-+  pythonImportsCheck = [ "chardet" ];
-+
-+  meta = {
-+    changelog = "https://github.com/chardet/chardet/releases/tag/${finalAttrs.version}";
-+    description = "Universal encoding detector";
-+    mainProgram = "chardetect";
-+    homepage = "https://github.com/chardet/chardet";
-+    license = lib.licenses.lgpl21Plus;
-+    maintainers = [ ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 623c83d48724..0f47434af46d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2785,6 +2785,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index 22f3855b68e9..b16dc8903405 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -17,6 +17,7 @@ let
+   python = python3.override {
+     self = python;
+     packageOverrides = self: super: {
++      chardet = super.chardet_5;
+       django = super.django_5;
  
-   chardet = callPackage ../development/python-modules/chardet { };
- 
-+  chardet_5 = callPackage ../development/python-modules/chardet/5.nix { };
-+
-   charset-normalizer = callPackage ../development/python-modules/charset-normalizer { };
- 
-   chat-downloader = callPackage ../development/python-modules/chat-downloader { };
+       django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: rec {
