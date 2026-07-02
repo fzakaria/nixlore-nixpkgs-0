@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mace-torch: set CI env variable to skip intensive tests
-Date: Thu, 02 Jul 2026 07:52:49 +0000
-Message-ID: <537701.r4615512242@nixpkgs.nixlore.dev>
-In-Reply-To: <537701@nixpkgs.nixlore.dev>
-References: <537701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.showit: migrate to pyproject
+Date: Thu, 02 Jul 2026 07:53:15 +0000
+Message-ID: <537706.rc3511363563@nixpkgs.nixlore.dev>
+In-Reply-To: <537706.patch.48c4af4e5412@nixpkgs.nixlore.dev>
+References: <537706@nixpkgs.nixlore.dev> <537706.patch.48c4af4e5412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537701#pullrequestreview-4615512242
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537706#discussion_r3511363563
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/showit/default.nix b/pkgs/development/python-modules/showit/default.nix
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Shold use pytestCheckHook?
