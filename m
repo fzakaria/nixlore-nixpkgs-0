@@ -1,15 +1,27 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunk: init at 0.16.0
-Date: Thu, 02 Jul 2026 09:23:06 +0000
-Message-ID: <517626.c4864190849@nixpkgs.nixlore.dev>
-In-Reply-To: <517626@nixpkgs.nixlore.dev>
-References: <517626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ratpoison: 1.4.9 -> 1.4.10-beta
+Date: Thu, 02 Jul 2026 10:21:50 +0000
+Message-ID: <517628.rc3512278882@nixpkgs.nixlore.dev>
+In-Reply-To: <517628.patch.04de1ced554c@nixpkgs.nixlore.dev>
+References: <517628@nixpkgs.nixlore.dev> <517628.patch.04de1ced554c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517626#issuecomment-4864190849
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517628#discussion_r3512278882
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you please re-review this one?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -6087,11 +6087,11 @@
+> [...]
+>      keys = [ { fingerprint = "4779 D1D5 3C97 2EAE 34A5  ED3D D8AF C4BF 0567 0F9D"; } ];
+>    };
+> -  dariof4 = {
+> -    name = "dariof4";
+> -    email = "dazedtank@gmail.com";
+> -    github = "dariof4";
+> -    githubId = 9992814;
+> +  danrobi11 = {
+
+You should not remove the other entry ^^
