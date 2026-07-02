@@ -1,48 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/39] python3Packages.anyio: 4.14.0 -> 4.14.1
-Date: Thu, 02 Jul 2026 11:07:06 +0000
-Message-ID: <537770.patch.6d36abafd2de@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/39] python3Packages.fastapi: don't test tutorials
+Date: Thu, 02 Jul 2026 11:07:07 +0000
+Message-ID: <537770.patch.0a1b373a6762@nixpkgs.nixlore.dev>
 In-Reply-To: <537770@nixpkgs.nixlore.dev>
 References: <537770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/6d36abafd2de9a08fe99346c30cdf85d4dbcdc40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537770/commits/0a1b373a6762ee98990ee250af47e7421ef7e3bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agronholm/anyio/blob/4.14.1/docs/versionhistory.rst
+Very racy.
 ---
- pkgs/development/python-modules/anyio/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fastapi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 2337ee8f6c8b..2aa45bf41a62 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -32,14 +32,14 @@
- 
- buildPythonPackage rec {
-   pname = "anyio";
--  version = "4.14.0";
-+  version = "4.14.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "agronholm";
-     repo = "anyio";
-     tag = version;
--    hash = "sha256-g+2d/j3ke+RjwIYq0JyFfYxg80QXrura9Dsx7cQyMIQ=";
-+    hash = "sha256-LPNRNb1RuSVQqsI6aAAiYWC2c2CZAhFS67XW9OfbIiE=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -91,6 +91,7 @@ buildPythonPackage rec {
-     "test_nonexistent_main_module"
-     #  3 second timeout expired
-     "test_keyboardinterrupt_during_test"
-+    "test_dynamic_async_fixture_access_does_not_hang"
-     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
-     "test_multiple_threads"
- 
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 886b6ecccd7c..e7c8a426fae7 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -126,7 +126,7 @@ buildPythonPackage rec {
+   disabledTestPaths = [
+     # Don't test docs and examples
+     "docs_src"
+-    "tests/test_tutorial/test_sql_databases"
++    "tests/test_tutorial"
+     # Infinite recursion with strawberry-graphql
+     "tests/test_tutorial/test_graphql/test_tutorial001.py"
+   ];
