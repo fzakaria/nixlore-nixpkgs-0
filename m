@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "sorooris" <sorooris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: 2.2.0 -> 3.0.1
-Date: Thu, 02 Jul 2026 18:27:16 +0000
-Message-ID: <537461.c4869293772@nixpkgs.nixlore.dev>
-In-Reply-To: <537461@nixpkgs.nixlore.dev>
-References: <537461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civicrm init at 6.15.3
+Date: Thu, 02 Jul 2026 18:51:36 +0000
+Message-ID: <537513.rc3515444208@nixpkgs.nixlore.dev>
+In-Reply-To: <537513.rc3509874965@nixpkgs.nixlore.dev>
+References: <537513@nixpkgs.nixlore.dev> <537513.rc3509874965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537461#issuecomment-4869293772
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537513#discussion_r3515444208
+X-GitHub-Login: sorooris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khaneliman The logs seem cut off, I assume it also failed because of bindgen? I'll add the hook then...
+> diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "civicrm";
+> +    repo = "civicrm-core";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-BKiV2dZSFo5asnTwtnNsJrZKjFd9Ar3a3kaIlpuGDp8=";
+> +  };
+> +
+> +  __structuredAttrs = true;
+
+alright, moved it, thanks
