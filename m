@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpf-linker: 0.10.3 -> 0.10.4
-Date: Thu, 02 Jul 2026 15:12:50 +0000
-Message-ID: <532794.merged.1783005170@nixpkgs.nixlore.dev>
-In-Reply-To: <532794@nixpkgs.nixlore.dev>
-References: <532794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coin3d: 4.0.8 -> 4.0.10
+Date: Thu, 02 Jul 2026 18:14:01 +0000
+Message-ID: <532582.c4869192542@nixpkgs.nixlore.dev>
+In-Reply-To: <532582@nixpkgs.nixlore.dev>
+References: <532582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532582#issuecomment-4869192542
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da6d66159bccf11961c68500684e3919b0f9bf0a.
+freecad maintainers might wanna look into this one 
+
+@LordGrimmauld
+@srounce
